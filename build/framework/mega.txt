@@ -1,0 +1,608 @@
+# Mega framework: the consulting-interview trees merged with every CODE course tool, as one map.
+# Two spaces per level. " @step-id" = shows that theory step's diagram.
+# " [L]" on a branch puts it on the left. Lines starting with # are comments.
+Analysing a business case @u1-process
+  Purpose and stakeholders
+    Mission, vision, values, purpose @u2-mvv
+      Mission: what we do, for whom, how
+      Vision: where we want to be
+      Values: how we behave
+      Purpose: why we exist beyond profit
+    Objectives @u2-objectives
+      SMART: specific, measurable, achievable, relevant, time-bound
+      OKR: one objective, 3 to 5 key results
+      Cascade: purpose → objectives → strategy → KPIs
+    Stakeholders @u2-stakeholders
+      Mitchell: power, legitimacy, urgency
+        Definitive: all three
+        Dominant, dangerous, dependent: two
+        Dormant, discretionary, demanding: one
+      Power–interest grid
+        Manage closely · keep satisfied
+        Keep informed · monitor
+    Value creation @u2-value
+      Value = willingness to pay − cost
+      Split between customers, firm and suppliers
+      Fit between firm and industry
+  Environment
+    General vs specific environment @u3-environments
+    PESTEL @u3-pestel
+      Political: stability, trade policy, subsidies
+      Economic: GDP, inflation, interest and exchange rates
+      Social: demographics, tastes, health
+      Technological: digital, automation, R&D
+      Ecological: climate, resources, emissions rules
+      Legal: labour, competition and consumer law
+      Strategic profile: direction and impact of each factor
+    Porter's Diamond @u3-diamond
+      Factor conditions
+      Demand conditions
+      Related and supporting industries: clusters
+      Firm strategy, structure and rivalry
+      Government and chance
+  Market
+    Metrics
+      Market size
+        Sizing top-down and bottom-up @u3-sizing
+      Growth
+      Profitability
+      Life-cycle phase @u6-life-cycle
+    Segments
+      Product type
+      Price
+        Premium
+        Premium economy
+        Budget
+      Regions
+        Purchasing power
+        Geopolitical stability
+      Ages
+        Minimum age: cars, alcohol, technology
+    Competitors
+      Distribution and market share
+      Business models
+      Unit economics
+      Alternatives and substitutes
+      Strategic groups @u3-groups
+        Map rivals on the two dimensions that matter
+        Mobility barriers between groups
+        Competitive intelligence
+    Barriers to entry
+      Legal, regulation, standards
+      Financial
+      Infrastructure and technology
+      Patents
+      Access to sales channels
+      Talent
+    Five forces @u3-five-forces
+      Threat of new entrants: the barriers to entry
+      Rivalry: concentration, growth, fixed costs, exit barriers
+      Threat of substitutes
+      Buyer power: concentration, switching costs, information
+      Supplier power: concentration, uniqueness, forward integration
+  Customers
+    Segments
+      Age
+      Region
+      Purchasing power
+      Gender
+      Tastes
+      Value of a segment
+        WTP (willingness to pay) and average spend
+        Size
+        Barriers to entry
+        Price sensitivity
+    Marketing
+      Product awareness
+      Perceived quality
+      Pricing
+  Profitability
+    Revenue = customers × frequency × spend per customer @u5-profit-tree
+    Revenue
+      Number of customers
+        New products
+        New target customers
+          WTP (willingness to pay)
+          Average spend
+          Product awareness
+          Perceived quality
+        Product features
+          Compare with the market
+        Price
+          Compare with the market
+        Customer experience
+        Distribution channels
+          Retail
+          Online
+          Local shop
+        Capacity
+          New sites
+          More customers per site
+          More sales per m²
+          More footfall
+          Conversion rate
+      Spend per customer
+        Complementary products and services
+        Bundles and offers
+          Mix and match (2 for 1)
+        Cross-selling (add-ons)
+          Recommendations at check-out
+          Train the sales staff
+        Up-selling
+          +€1 for double size or premium version
+          Choose your seat, check a bag
+        Higher perceived quality
+          Premium products
+          Branding
+          Collaborations
+      Frequency
+        Loyalty
+          Loyalty programmes
+        Seasonality
+          Nature of the industry: tourism, education, audit
+          Seasonal products
+          Limited editions
+          Product rotation
+        Payment schedule
+          Payment cycle
+          Subscription vs one-off payment
+        Discounts on repeat purchases
+    Costs
+      Fixed
+        Rent
+        Insurance
+        Machinery
+          Maintenance
+          Replacement
+          Depreciation
+        Overheads
+          Salaries
+          Debt and financial services
+          Consulting and professional services
+          Tech and software
+        Buildings
+          Depreciation
+          Maintenance
+        Security
+        R&D
+      Variable
+        COGS
+          Raw materials
+          Transformation cost
+          Waste and defects
+          Quality control
+        Packaging
+          Waste and defects
+          Formats
+        Distribution
+          Transport
+          Storage
+          Damaged goods
+        Commissions
+        Electricity, water, gas
+        Fuel
+      Compare with competitors
+        Benchmarking @u4-benchmarking
+          Competitive, functional, internal, generic
+    Degree of operating leverage: fixed vs variable costs @u5-dol
+    Break-even: fixed costs ÷ unit contribution @u5-breakeven
+    Unit economics: CAC, LTV, churn @u5-unit-economics
+    Investment: payback, NPV, IRR @u5-npv
+    Ratios: margins, EBITDA, ROI, ROE @u5-kpis
+  Company
+    Capabilities and resources
+      Financial
+        Liquidity
+        Cost of debt
+      Operational
+        Machinery
+        Staff
+        Distributors
+        Suppliers
+        Infrastructure
+      R&D
+      Resources vs capabilities @u4-vrio
+        Tangible: financial, physical
+        Intangible: brand, technology, reputation
+        Human: skills, culture
+        Capability = resources combined into a routine
+      VRIO test @u4-vrio
+        Valuable? no → disadvantage
+        Rare? no → parity
+        Costly to imitate? no → temporary advantage
+        Organised to exploit it? yes → sustained advantage
+    Strategy
+      Brand and image
+      Pricing strategy
+      Geopolitical strategy
+      Business model
+    SWOT and cross-SWOT @u4-swot
+      Strengths, weaknesses: inside
+      Opportunities, threats: outside
+      Cross: SO attack · ST defend · WO reinforce · WT retreat
+    Portfolio of businesses
+      BCG matrix @u4-bcg
+        Stars · cash cows · question marks · dogs
+        Share × market growth
+      GE–McKinsey matrix @u4-ge
+        Industry attractiveness × business strength
+        Invest · select · harvest
+      ADL matrix @u4-adl
+        Industry maturity × competitive position
+  Value chain
+    Porter's value chain @u4-value-chain
+      Primary: inbound logistics, operations, outbound logistics, marketing and sales, service
+      Support: infrastructure, HR, technology, procurement
+      Margin: value created minus the cost of the activities
+    Demand
+      Number of customers
+      Order volume
+    Supply
+      Suppliers
+        Number
+        Location
+      Raw materials
+        Price
+          Renegotiate current contracts
+          New contracts
+        Quality
+        Availability
+    Production
+      Product
+        Overall Equipment Effectiveness (OEE) @u12-operations
+        Availability: hours a year the plant is open
+        Performance: % running vs planned
+        Quality: % defective products
+        How to raise OEE?
+          Outside
+            Cheaper labour
+            Transport costs
+            Loss of control
+          Inside
+            Invest in machinery
+            Train workers
+            Increase capacity
+            Lean manufacturing
+      Packaging
+        Format
+          Size
+          Shelf space
+          Weight
+          Waste: napkins, extra paper
+          Labelling: legal, recognisable
+          Protection
+        Material
+          Cost
+          Sustainability
+    Distribution
+      Transport
+        Last mile
+        First mile
+        Reverse supply chain
+          Returns
+          End-of-life management
+        Cold chain
+        Customs
+      Storage
+        Storage costs
+        Damage: expiry, defects
+      Channels
+        Online
+        Physical
+          Retail
+          Own store
+          Franchise
+          Local shops
+  Product
+    Features
+      Substitutes
+      Sales format
+      Value for the customer
+        Cost savings
+        Problem solved
+          Health
+          Tech
+          Fun
+    Unit economics (keep it MECE)
+      Sale price
+      Costs
+        Transport and distribution
+        Production
+        Raw materials
+  Competitive strategy [L]
+    Competitive advantage @u6-generic
+      More value or lower cost than rivals
+      Sustained only if VRIO
+    Generic strategies @u6-generic
+      Cost leadership
+      Differentiation
+      Focus: cost or differentiation in a niche
+      Stuck in the middle
+    Sources of advantage @u6-sources
+      Cost: scale, learning, capacity use, inputs, location
+      Differentiation: product, service, brand, channel
+    Risks of each strategy @u6-risks
+      Cost: technology shift, imitation, losing the customer
+      Differentiation: price gap too wide, imitation
+      Focus: niche shrinks, broad rivals move in
+    Bowman's clock @u6-bowman
+      Low price · hybrid · differentiation · focused differentiation
+      Failure: higher price for the same or lower value
+    Blue ocean @u6-blue-ocean
+      Strategy canvas
+      ERRC: eliminate, reduce, raise, create
+      Look at non-customers
+    Industry life cycle @u6-life-cycle
+      Introduction · growth · maturity · decline
+      In decline: leadership, niche, harvest, divest
+  Growth and corporate strategy [L]
+    Ansoff matrix @u7-ansoff
+      Market penetration
+      Product development
+      Market development
+      Diversification
+    Vertical integration @u7-integration
+      Backward and forward
+      Transaction costs vs the cost of doing it inside
+      Make or buy
+    Diversification @u7-diversification
+      Related: shared resources and synergies
+      Unrelated: financial logic
+      Parenting: does the centre add value?
+    Restructuring and exit @u7-restructuring
+      Portfolio, financial, organisational
+      Turnaround
+      Divest · harvest · close
+  Go-to-market (GTM) [L]
+    Independent
+    Joint venture / partnership
+    M&A
+    Franchise
+    Sell a licence to a third party
+    GTM factors
+      How much
+        Capital intensity
+      When
+      Access
+        Customers
+        Sales channels
+        Talent
+        Regulation
+        Local know-how
+      Available GTM alternatives
+      Time to market
+      Capabilities
+        Operations
+      Control
+        Financial
+        Cultural
+      Integration
+    Modes of growth @u7-modes
+      Organic
+      Alliances: non-equity, equity, joint venture
+      Mergers and acquisitions
+      Compare on control, commitment, speed, risk
+  M&A [L]
+    Value created = standalone value + synergies − premium @u7-ma
+    Synergies
+      Costs
+        Economies of scale
+          Labour
+          Buildings
+          Transport
+          Distribution
+          Production
+          R&D
+      Growth
+        Access
+          Patents, technology, new products
+          Sales channels
+          Customers
+          Talent
+      Other
+        Reputation
+        Stability
+        Diversification, capabilities
+    Risks
+      Financial
+        Cost and access to capital
+          Purchase cost
+          Management and integration cost
+        Model validity
+          Estimated free cash flow
+          Estimated discount rates and valuation multiples
+          Estimated impact of the synergies
+        Opportunity cost: other projects?
+        Fair price?
+      Legal
+        Patents
+        Sales permits, regulated markets
+        Competition law
+      Competitors
+        Reaction
+        Substitute products
+      Operational
+        Managing the new resources
+          Internal communication
+          Integrating capabilities
+            Transport
+            Distribution
+            Production
+            R&D
+      Cultural and reputation
+        Internal
+          Employee motivation: growth, ownership, vision, conditions
+            Social integration
+            Pay: base + bonus, shares, benefits in kind
+            Relocation
+            Integrating new hierarchies
+            Lack of leadership, power struggles
+          Internal communication
+        External
+          External communication
+          Customer reaction
+            Churn vs acquisitions
+          Brand image
+      Technological
+        Feasibility
+        Imitation, substitution
+        Scalability
+        Value proposition
+    Market
+      Metrics
+      Competitors
+        Market share
+    Company
+      Market share
+      Growth
+      Profitability
+        Revenue
+        Cost structure
+    Takeover defences and why deals fail @u7-ma
+      Overpaying: the winner's curse
+      Integration and culture clash
+  International strategy [L]
+    Motives and risks @u9-motives
+      Market, efficiency, resource and knowledge seeking
+      Political, currency and cultural risk
+    Internationalisation matrix @u9-matrix
+      Pressure for cost reduction × pressure for local adaptation
+      International: low, low
+      Multidomestic: low cost, high local
+      Global standardisation: high cost, low local
+      Transnational: high, high
+    Entry modes @u9-entry
+      Exporting
+      Licensing, franchising
+      Joint venture
+      Acquisition
+      Greenfield subsidiary
+      Trade-off: control and commitment vs risk and speed
+    CAGE distance @u9-cage
+      Cultural
+      Administrative
+      Geographic
+      Economic
+    ADDING value @u9-adding
+      Adding volume
+      Decreasing costs
+      Differentiating
+      Improving industry attractiveness
+      Normalising risk
+      Generating knowledge
+    Regional vs global @u9-regional
+      Most multinationals are regional
+      Regional vs global strategies
+  Business model, digital and sustainability [L]
+    Business Model Canvas @u2-bmc
+      Segments · value proposition · channels · relationships · revenue
+      Key resources · activities · partners · cost structure
+      Lean Canvas: problem, solution, key metrics, unfair advantage
+    Lean Startup @u2-lean
+      Build → measure → learn
+      Minimum viable product
+      Pivot or persevere
+    Digital business models (MIT) @u8-dbm
+      Supplier
+      Omnichannel
+      Modular producer
+      Ecosystem driver
+    Platforms and ecosystems @u8-platforms
+      Network effects, two-sided markets
+      Direct to consumer, subscription
+    ESG and SDGs @u8-esg
+      Environmental, social, governance
+      Materiality matrix
+    Circular economy and decarbonisation @u8-circular
+      Reduce, reuse, recycle
+      Life-cycle assessment
+  Implementation [L]
+    Formulation × implementation @u10-matrix
+      Success · roulette · trouble · failure
+    McKinsey 7S @u10-7s
+      Hard: strategy, structure, systems
+      Soft: shared values, style, staff, skills
+      Find the weakest link
+    Structure follows strategy @u10-structure
+      Functional · divisional · matrix
+      What headquarters decides, what units decide
+    Change @u10-change
+      Lewin: unfreeze → change → refreeze
+      Sources of resistance and how to handle them
+    Leadership and governance @u10-leadership
+      Leadership styles
+      Board and governance
+    People: from hire to retire @u8-hr-cycle
+      Attract · select · onboard · develop · reward · retain · exit
+    Performance appraisal and pay @u8-performance
+      Objectives, evaluation, fixed + variable pay
+  Control [L]
+    Planning and control systems @u10-control
+      Plan → execute → measure → correct
+      Responsibility centres: cost, revenue, profit, investment
+      Incentives tied to the targets
+    Balanced Scorecard @u10-bsc
+      Financial
+      Customers
+      Internal processes
+      Learning and growth
+      Strategy map: learning → processes → customers → financial
+    Milestones and exit triggers @u12-turnaround
+  Risks [L]
+    Financial
+      Cost and access to capital
+      Model validity
+        Estimated free cash flow
+        Estimated discount rates and valuation multiples
+        Estimated impact of measures: cost cuts, revenue growth
+    Legal
+      Internal
+        Intentional: corruption, manipulation, harassment, fraud
+        Unintentional: tax errors, breaches on data or CO₂
+      External
+        Patents
+        Sales permits, regulated markets
+        Competition law
+    Competitors
+      Hostile takeovers
+      Substitute products
+    Operational
+      Internal
+        Capabilities
+      External
+        Distribution
+        Production
+        Supply
+        Control measures
+          Quality control
+          Customer service
+          Delivery times
+          Loss of control
+          Cost control
+          Revenue control
+          Internal culture
+    Cultural
+      Internal
+        Employee motivation: growth, ownership, vision, conditions
+          Physical safety and conditions
+          Work–life balance
+          Exploitation, harassment
+          Burnout
+          Pay: base + bonus, shares, benefits in kind
+          Relocation
+          Lack of leadership
+        Internal communication
+      External
+        External communication
+        Product–market fit
+    Technological
+      Feasibility
+        Time to market
+        Capex
+      Imitation, substitution
+      Scalability
+      Value proposition
+      Damage and defects
+        Materials
+        Health
+        % defects

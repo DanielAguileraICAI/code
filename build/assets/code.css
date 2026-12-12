@@ -1,0 +1,69 @@
+/* CODE page: the few additions on top of the Deep Learning page's CSS (case statements, badges, model answers). */
+html[lang=es] details.ex > summary::after { content: "Ver respuesta"; }
+html[lang=es] details.ex[open] > summary::after { content: "Ocultar"; }
+.case-badge { font: 600 11px var(--font-body); letter-spacing: .06em; text-transform: uppercase; border-radius: 99px; padding: 2px 9px; margin-right: 6px; vertical-align: 1px; white-space: nowrap; }
+.case-badge.curso { background: #e7f4ed; color: #1f7a4d; border: 1px solid #bfe3cf; }
+.case-badge.nuevo { background: #fbece3; color: #b8460f; border: 1px solid #f3c9ae; }
+#cheat-quiz .test-head p.case-src { font-size: 13.5px; margin-top: 6px; }
+details.case-st { margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+details.case-st > summary { cursor: pointer; padding: 9px 14px; font: 600 14px var(--font-body); color: #2f5bd3; }
+details.case-st[open] > summary { border-bottom: 1px dashed var(--line); }
+details.case-st .case-body { padding: 10px 16px 12px; }
+#cheat-quiz .test-head details.case-st p { color: var(--fg); font-size: 15px; line-height: 1.62; margin: 0 0 10px; }
+#cheat-quiz .test-head details.case-st ul { margin: 0 0 10px; padding-left: 1.2em; font-size: 15px; line-height: 1.55; }
+.case-ex h4 { margin: 14px 0 4px; font: 700 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: #2f5bd3; }
+.case-ex .tbl table, .more .tbl table, .ex-a .tbl table, .why .tbl table { font-size: 13.5px; }
+.case-ex .tbl th, .more .tbl th, .ex-a .tbl th, .why .tbl th { background: #f6f8fb; font-weight: 700; font-size: 12.5px; color: #3c4656; }
+.case-ex td.num, .case-ex th.num, .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-ex figure, .why figure { margin: 8px 0; }
+.case-ex figure svg, .why figure svg { width: 100%; height: auto; display: block; }
+#cheat-quiz .why.model h4 { margin: 12px 0 4px; font: 700 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: #1f7a4d; }
+#cheat-quiz .why.model h4:first-child { margin-top: 2px; }
+#cheat-quiz .why.model { border-left: 3px solid #1f7a4d; padding: 4px 0 4px 14px; }
+#cheat-quiz .why.model p { margin: 0 0 8px; }
+#cheat-quiz .why.model p.reco { background: #f6fbf8; border: 1px solid #cfe6d9; border-radius: 8px; padding: 8px 12px; }
+.ex-a p { margin: 0 0 8px; }
+.ex-a p:last-child { margin-bottom: 0; }
+.ex-a ul, .ex-a ol { margin: 4px 0 8px; padding-left: 1.2em; }
+section.part .unit-intro p.src { font-size: 13.5px; color: var(--muted); }
+.home-map { margin: 0 0 30px; }
+#cheat-quiz textarea.qtext { font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+
+/* ---- Framework view: the mind map */
+body.view-frame main > :not(#cheat-frame) { display: none !important; }
+body.view-frame #cheat-frame { display: block; }
+body.view-frame nav.toc > :not(.cheat-toc.cfr) { display: none; }
+body.view-frame .cheat-toc.cfr { display: block; }
+body.view-frame main { max-width: 1500px; }
+#cheat-frame > p.sub { max-width: 900px; }
+#fw-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 10px; }
+#fw-bar input { font: 400 14px var(--font-body); padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; width: 280px; max-width: 100%; color: var(--fg); background: #fff; }
+#fw-bar input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#fw-n { font-size: 13px; color: var(--muted); min-width: 60px; }
+#fw-bar .fw-sp { flex: 1; }
+#fw-stage { position: relative; height: calc(100vh - 210px); min-height: 520px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe; overflow: hidden; touch-action: none; cursor: grab; }
+#fw-stage.drag { cursor: grabbing; }
+#fw-stage.fs { position: fixed; inset: 0; height: auto; min-height: 0; z-index: 60; border-radius: 0; border: 0; }
+body.fw-fs #view-switch, body.fw-fs #toc-toggle { z-index: 70; }
+#fw-svg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; font-family: Inter, system-ui, sans-serif; }
+#fw-svg .fn { cursor: pointer; }
+#fw-svg .kn { cursor: pointer; }
+#fw-svg .fn.hit rect.bx { stroke: #e0a100; stroke-width: 3; }
+#fw-svg .fn.cur rect.bx { stroke: #e0a100; stroke-width: 5; }
+#fw-svg.lod1 .fn.d3 text, #fw-svg.lod1 .fn.d4 text, #fw-svg.lod1 .kn text { display: none; }
+#fw-svg.lod2 .fn.d2 text, #fw-svg.lod2 .fn.d3 text, #fw-svg.lod2 .fn.d4 text, #fw-svg.lod2 .th, #fw-svg.lod2 .kn { display: none; }
+#fw-panel { position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(470px, calc(100% - 24px)); background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: auto; padding: 14px 18px 18px; display: none; cursor: auto; }
+#fw-panel.on { display: block; }
+#fw-panel h3 { font-family: var(--font-display); font-size: 20px; margin: 2px 0 10px; }
+#fw-panel .fw-path { font-size: 12.5px; color: var(--muted); margin: 0 26px 0 0; }
+#fw-panel .fw-fig { border: 1px solid var(--line); border-radius: 10px; padding: 6px; margin: 0 0 10px; }
+#fw-panel .fw-fig svg { width: 100%; height: auto; display: block; }
+#fw-panel .fw-kp { font-size: 15px; line-height: 1.55; }
+#fw-panel .fw-kp p { margin: 0 0 8px; }
+#fw-panel .fw-open { font-weight: 600; }
+#fw-panel .fw-x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+#fw-help { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.9); padding: 4px 9px; border-radius: 8px; pointer-events: none; }
+@media (max-width: 760px) { #fw-stage { height: calc(100vh - 260px); } #fw-help { display: none; } }
+#fw-bar button { font: 600 13px var(--font-body); color: var(--accent); background: #e8eefc; border: 0; border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+#fw-bar button:hover { background: #dbe4fb; }
+#fw-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -1,0 +1,182 @@
+  Case types [L]
+    M&A @u12-ma
+      Synergies
+        Cost Saving
+          Labour
+          Technology
+          Buildings
+          Economy of scale
+        Growth
+          International expansion
+          Sell both products in both shops
+        Others
+          Reputation
+          Stability
+          Diversification
+      Standalone value
+        Market
+          Phase
+          Competitors
+            Market share (monopoly, oligopoly, perfect competition)
+          Substitutes or alternatives
+        Company
+          Market share
+          Performance in last years
+          Profitability
+            Revenues
+            Cost - structure
+      Risks
+        Financial
+          Funding
+          Other projects in mind?
+          Fair price?
+        Others
+          Consumer reaction
+          Competitive response
+          Legal implications
+          Brand image
+          Integration
+            Costs associated
+            Might not be successful
+    Market entry @u12-market-entry
+      Market
+        Industry
+          Size
+          Regulatory environment
+        Competitors + substitutes
+          Distribution and market share
+            Monopoly, oligopoly, perfect competition...
+          Strategy
+          Reaction
+        Benchmark
+      Risks
+        Situation of country
+        Barriers of entry
+          Economic
+          Legal
+        Regulation
+      Company
+        Resources (what do we have for succeding)
+          Distribution Channels
+          Product
+          Suppliers
+          Partners
+          Expertise
+          Patents
+        Economics of decision
+          Payback period
+          Initial Investment
+          Expected market share, growth or profits
+        Capability
+          Operational
+            Machinery
+            Qualified labour
+          Financial
+            Funding
+          Regulatory
+      GTM
+        Organic growth
+        Merge
+          Competitors
+          Other type of companies
+        Acquisition
+        Sell licence to 3rd party
+    Increase profitability @u12-profitability
+      Organic
+        Revenues
+          nº clients
+            Marketing
+            Increase product line
+            Increase targeted customers
+            Characteristics offered
+            Price
+            Customer experience
+            Distribution channels
+            Capacity
+              New locals
+              More clients per local
+          $ / client
+            Complementary services
+            Bundle consumption
+          Frequency
+            Loyalty
+            Seasonality
+            Schedule
+        Costs
+          Fixed
+            Rent
+            Insurance
+            Depreciation - Machinery & Buildings
+            Fixed OH
+          Variable
+            COGS
+            Packaging
+            Delivery
+            Commission
+            Fuel
+          Benchmark with competitors
+      Inorganic
+        Merger
+        Acquisition
+    Comparison of business models @u12-business-models
+      Profitability
+        Revenues
+          Clients
+            Retention of clients
+          $/client
+            Services
+          Frequency
+        Costs
+          Customer acquisition
+          Platform
+      Risks
+        Competitors
+          Model they use
+          Reaction
+        Platform
+    Supply chain and operations @u12-operations
+      Orders
+        nº clients
+        Volume of orders
+      Supply
+        Suppliers
+          How many
+        RM Purchased
+          Price
+            Negotiate with current suppliers
+            New suppliers
+          Quality
+          Availability
+      Production
+        Product
+          Capacity
+          Efficiency
+        Packaging
+      Distribution
+        Sell (transport)
+          Externalised
+          Internal
+        Store
+          Stock costs
+          Material damage
+    Win new clients or keep current ones?
+    Commodities: interchangeable, no brand
+    Always add a benchmark against competitors
+    Growth strategy @u12-growth
+      Where to grow: Ansoff
+      How: organic, alliance or acquisition
+      Does it pay: NPV, payback
+    Going abroad @u9-matrix
+      Why and where: motives, CAGE
+      Which strategy: internationalisation matrix
+      How: entry mode
+      Does it add value: ADDING
+    Launching a product or startup @u12-launch
+      Lean Canvas and MVP
+      Market sizing
+      Unit economics: CAC, LTV
+    A plan that is not delivering @u12-turnaround
+      Gap vs plan, unit by unit
+      7S: the weakest link
+      Fix incentives and control: Balanced Scorecard
+      Triggers to correct or exit
