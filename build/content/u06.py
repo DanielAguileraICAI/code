@@ -1,7 +1,7 @@
 """Unit 6: how to compete. Generic strategies, value-chain sources, five forces and risks, Bowman's clock, blue ocean, life cycle."""
 import math
 
-from svg import Svg, C
+from svg import Svg, C, text_width
 
 N = 6
 TITLE = "How to compete: cost, differentiation and blue ocean (M4, Starbucks)"
@@ -61,7 +61,7 @@ def fig_generic():
              xlabel="Source of advantage", ylabel="Competitive scope")
     # right: price = cost + margin
     s.text(512, 18, "Two routes to a higher margin (€ per cup)", size=11.5, bold=True)
-    s.text(512, 34, "bar = price · grey = unit cost · top = margin", size=10, color="muted")
+    s.text(512, 34, "bar = price; grey = unit cost; top = margin", size=10, color="muted")
     bars = [("Industry\naverage", 2.50, 2.10, "green"), ("Cost\nleader", 2.30, 1.70, "green"),
             ("Differen-\ntiator", 3.50, 2.80, "green"), ("Stuck in\nthe middle", 2.50, 2.30, "red")]
     base, k = 236, 48
@@ -208,37 +208,42 @@ def mini_risks():
 
 # ------------------------------------------------------------------ 6.4 Bowman's clock
 def fig_bowman():
-    s = Svg(640, 312, "Bowman's strategy clock: price on the horizontal axis and perceived added value on the vertical axis, eight numbered routes around the centre, routes 6 to 8 shaded as likely failure; the list on the right names each route with an example.")
-    cx, cy, r = 178, 168, 100
-    s.path("M%d,%d L%d,%d A%d,%d 0 0 1 %d,%d Z" % (cx, cy, cx + r, cy, r, r, cx, cy + r), color="red_s", fill="red_s", sw=0.5)
-    s.text(cx + 52, cy + 48, "likely\nfailure", size=10, color="red", italic=True, valign="middle")
-    s.circle(cx, cy, r, tone="white", stroke="light", fill="none")
-    s.arrow(cx - r - 30, cy, cx + r + 26, cy, color="muted", sw=1.2)
-    s.arrow(cx, cy + r + 22, cx, cy - r - 30, color="muted", sw=1.2)
-    s.text(cx + r + 26, cy + 17, "price", size=10.5, color="fg", bold=True, anchor="end")
-    s.text(cx + 6, 24, "perceived added value", size=10.5, color="fg", bold=True, anchor="start")
+    s = Svg(640, 330, "Bowman's strategy clock: eight numbered routes radiate from the market average at the centre, with price increasing to the right "
+                      "and perceived added value upwards; routes 6 to 8 sit in the shaded quarter of likely failure. The list on the right names each "
+                      "route with an example.")
+    cx, cy, R = 190, 162, 90
+    s.path("M%d,%d L%d,%d A%d,%d 0 0 1 %d,%d Z" % (cx, cy, cx + R, cy, R, R, cx, cy + R), color="red_s", fill="red_s", sw=0.5)
+    s.path("M%d,%d A%d,%d 0 1 1 %d,%d A%d,%d 0 1 1 %d,%d" % (cx - R, cy, R, R, cx + R, cy, R, R, cx - R, cy), color="line", sw=1, dash="4 3")
+    s.text(cx + 68, cy + 27, "likely failure", size=9.5, color="red", italic=True, bold=True)
+    s.arrow(30, 300, 352, 300, color="muted", sw=1.2)
+    s.arrow(30, 300, 30, 30, color="muted", sw=1.2)
+    s.text(352, 316, "price", size=10.5, color="fg", bold=True, anchor="end")
+    s.vtext(18, 165, "perceived added value", size=10.5)
+    s.line(cx, 296, cx, 304, color="muted")
+    s.line(26, cy, 34, cy, color="muted")
+    s.text(cx, 316, "market average", size=10, color="muted")
+    s.circle(cx, cy, 4, tone="solid_dark")
     routes = [
-        (1, 225, "blue", "No frills", "end"), (2, 180, "blue", "Low price", "end"), (3, 135, "green", "Hybrid", "end"),
-        (4, 90, "purple", "Differentiation", "start"), (5, 45, "purple", "Focused\ndifferentiation", "start"),
+        (1, 225, "blue", "No frills", "end"), (2, 180, "blue", "Low price", "top"), (3, 135, "green", "Hybrid", "end"),
+        (4, 90, "purple", "Differentiation", "top"), (5, 45, "purple", "Focused\ndifferentiation", "start"),
         (6, 0, "red", "Price up,\nsame value", "start"), (7, -45, "red", "Price up,\nvalue down", "start"),
-        (8, -90, "red", "Less value,\nsame price", "start"),
+        (8, -90, "red", "Less value, same price", "bottom"),
     ]
-    for n, ang, tone, lab, anc in routes:
+    for n, ang, tone, lab, pos in routes:
         a = math.radians(ang)
-        x, y = cx + r * math.cos(a), cy - r * math.sin(a)
+        ca, sa = math.cos(a), math.sin(a)
+        x, y = cx + R * ca, cy - R * sa
+        s.arrow(cx + 6 * ca, cy - 6 * sa, cx + (R - 13) * ca, cy - (R - 13) * sa, color=tone, sw=1.5)
         s.circle(x, y, 12, tone="solid_" + tone if tone != "purple" else "purple", text=str(n), size=11, bold=True)
-        dx = -17 if anc == "end" else 17
-        dy = 0
-        if n == 4:
-            dy = -4
-        if n in (2, 6):
-            dy = -15
-        if n == 8:
-            dx, dy = 17, 6
-        s.text(x + dx, y + dy, lab, size=10.5, anchor=anc, valign="middle", bold=True,
-               color={"blue": "blue", "green": "green", "purple": "purple", "red": "red"}[tone])
+        col_ = {"blue": "blue", "green": "green", "purple": "purple", "red": "red"}[tone]
+        if pos == "top":
+            s.text(x, y - 20, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=col_)
+        elif pos == "bottom":
+            s.text(x, y + 26, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=col_)
+        else:
+            s.text(x + (16 if pos == "start" else -16), y, lab, size=10.5, anchor=pos, valign="middle", bold=True, color=col_)
     # right list
-    s.text(495, 16, "Eight routes, two criteria", size=11.5, bold=True)
+    s.text(512, 18, "Eight routes, two criteria", size=11.5, bold=True)
     rows = [("No frills", "lowest price for a basic offer: Ryanair", "blue"),
             ("Low price", "standard value, lower price: own brands", "blue"),
             ("Hybrid", "more value at a lower price: Ikea", "green"),
@@ -248,9 +253,9 @@ def fig_bowman():
             ("Price up, value down", "only possible with a monopoly", "red"),
             ("Less value, same price", "loses share fast", "red")]
     for i, (t, d, tone) in enumerate(rows):
-        y = 26 + i * 35
-        s.circle(372, y + 15, 10, tone="solid_" + tone if tone != "purple" else "purple", text=str(i + 1), size=10, bold=True)
-        s.box(388, y, 236, 31, d, title=t, tone=tone, size=9.5, title_size=10.5, align="start", pad=7)
+        y = 28 + i * 37
+        s.circle(378, y + 15, 10, tone="solid_" + tone if tone != "purple" else "purple", text=str(i + 1), size=10, bold=True)
+        s.box(394, y, 236, 31, d, title=t, tone=tone, size=9.5, title_size=10.5, align="start", pad=7)
     return s.render()
 
 
@@ -279,7 +284,7 @@ WII = [("Price", 4.5, 2, "orange"), ("Graphics\npower (HD)", 5, 2, "orange"), ("
 
 def fig_blue():
     s = Svg(640, 382, "Strategy canvas: rival consoles score high on price, graphics, film playback and hard-core games; the Wii scores low there and high on ease of use, motion control and family play. Below, the ERRC grid with the Wii's four actions.")
-    s.text(345, 18, "Strategy canvas: Nintendo Wii (2006) against rival consoles · illustrative scores 0–5", size=11.5, bold=True)
+    s.text(345, 18, "Strategy canvas: Nintendo Wii (2006) against rival consoles, illustrative scores 0–5", size=11.5, bold=True)
     x0, x1, y0, k = 70, 620, 216, 32
     for lv in range(6):
         y = y0 - lv * k
@@ -309,7 +314,7 @@ def fig_blue():
             ("Create", "blue", "the motion controller; games for people who never played (Wii Sports)")]
     for i, (t, tone, d) in enumerate(errc):
         s.box(20 + i * 152, 262, 146, 84, d, title=t, tone=tone, size=10, title_size=11.5)
-    s.text(320, 370, "Eliminate + reduce = cost ↓   ·   raise + create = buyer value ↑   ·   both at once = value innovation",
+    s.text(320, 370, "Eliminate + reduce = cost ↓; raise + create = buyer value ↑; both at once = value innovation",
            size=10.5, color="fg", bold=True)
     return s.render()
 
@@ -400,6 +405,287 @@ def mini_life():
     return s.render()
 
 
+# ------------------------------------------------------------------ backup slides (calculations and the course case)
+def _calc(s, x, y, w, rows, rh=40, tone="blue", size=10.5, start=1):
+    """Numbered calculation rows: (heading, formula with **result**). Raises if a line would not fit."""
+    for i, (h, f) in enumerate(rows):
+        yy = y + i * rh
+        if i:
+            s.line(x, yy - 6, x + w, yy - 6, color="light", sw=1)
+        if tone == "purple":
+            s.circle(x + 9, yy + 8, 9, tone="solid_blue", fill="purple", stroke="purple", text=str(start + i), size=10, bold=True)
+        else:
+            s.circle(x + 9, yy + 8, 9, tone="solid_" + tone, text=str(start + i), size=10, bold=True)
+        s.text(x + 25, yy + 12, h, size=size, bold=True, color=tone, anchor="start")
+        s.text(x + 25, yy + 28, f, size=size, anchor="start")
+        for t in (h, f):
+            if text_width(t, size, True) > w - 28:
+                raise ValueError("calc row too wide: " + t)
+    return y + len(rows) * rh
+
+
+def calc_price_war():
+    s = Svg(640, 296, "Margin per cup before and after a 12 percent price cut: the cost leader falls from 0.60 to 0.32 euros, the chain stuck in the "
+                      "middle from 0.20 to minus 0.10, the differentiator keeps 0.70 if its buyers stay loyal.")
+    s.text(20, 20, "Margin per cup (€), before and after the cut", size=11, bold=True, anchor="start")
+    base, k = 196, 190
+    py = lambda v: base - v * k
+    s.line(60, base, 330, base, color="muted")
+    s.text(54, base + 4, "0", size=10, color="muted", anchor="end")
+    groups = [(110, "A: cost\nleader", 0.60, 2.30 * 0.88 - 1.70, "blue"),
+              (200, "C: stuck in\nthe middle", 0.20, 2.50 * 0.88 - 2.30, "red"),
+              (290, "B: differen-\ntiator", 0.70, 0.70, "purple")]
+    for x, lab, a, b, c in groups:
+        for j, (v, f) in enumerate([(a, "light"), (b, c)]):
+            bx = x - 30 + j * 32
+            top, bot = min(py(v), base), max(py(v), base)
+            s.rect(bx, top, 28, max(bot - top, 1), fill=C[f] if f == "light" else C[c], stroke=C["line"] if f == "light" else C[c], rx=2,
+                   opacity=None if f == "light" else 0.85)
+            ty = top - 5 if v >= 0 else bot + 13
+            s.text(bx + 14, ty, ("%.2f" % v).replace("-", "−"), size=10, bold=True, color="fg" if j == 0 else c)
+        s.text(x, 248, lab, size=10, color="muted")
+    s.legend(64, 288, [("grey", "before")], size=10)
+    s.text(130, 289, "coloured: after a 12% cut (B: if buyers stay loyal)", size=10, color="muted", anchor="start")
+    _calc(s, 352, 26, 278, [
+        ("A, cost leader", "2.30 × 0.88 = 2.02; − 1.70 = **€0.32** (16%)"),
+        ("C, stuck in the middle", "2.50 × 0.88 = 2.20; − 2.30 = **−€0.10**"),
+        ("B, differentiator", "loyal buyers: keeps €3.50 and **€0.70**"),
+        ("If B had to follow", "3.50 × 0.88 = 3.08; − 2.80 = **€0.28**"),
+        ("So", "C must choose: **cut cost or add value**"),
+    ], size=10.5)
+    return s.render()
+
+
+def calc_experience():
+    s = Svg(640, 286, "An 80 percent experience curve: unit cost falls from 120 euros at 10,000 units to 96, 76.80 and 61.44 euros at 20,000, 40,000 "
+                      "and 80,000 units; the rival at 40,000 units is 36 percent cheaper.")
+    xs = [84 + i * 76 for i in range(4)]
+    py = lambda c: 240 - (c - 50) * 2.2
+    for c in (60, 90, 120):
+        s.line(64, py(c), 330, py(c), color="light", sw=1)
+        s.text(58, py(c) + 4, "%d" % c, size=10, color="muted", anchor="end")
+    s.line(64, 240, 330, 240, color="muted")
+    s.line(64, 56, 64, 240, color="muted")
+    s.vtext(22, 148, "unit cost (€)", size=10.5)
+    costs = [120 * 0.8 ** i for i in range(4)]
+    pts = [(x, py(c)) for x, c in zip(xs, costs)]
+    s.path("M" + " L".join("%.1f,%.1f" % p for p in pts), color="blue", sw=2.2)
+    for i, ((x, y), c) in enumerate(zip(pts, costs)):
+        s.circle(x, y, 4.5, tone="solid_orange" if i in (0, 3) else ("solid_red" if i == 2 else "solid_blue"))
+        s.text(x, 256, ["10k", "20k", "40k", "80k"][i], size=10, color="muted")
+    s.text(pts[0][0] + 9, pts[0][1] - 6, "us today: €120", size=10, bold=True, color="orange", anchor="start")
+    s.text(pts[1][0] + 9, pts[1][1] - 6, "€96", size=10, bold=True, color="blue", anchor="start")
+    s.text(pts[2][0] + 9, pts[2][1] - 10, "rival today: €76.80", size=10, bold=True, color="red", anchor="start")
+    s.text(pts[3][0] - 8, pts[3][1] + 20, "we reach €61.44 at 80k", size=10, bold=True, color="orange", anchor="end")
+    s.text(197, 276, "Cumulative units (each step doubles)", size=10.5, bold=True)
+    s.text(322, 70, "−20% per doubling", size=10, bold=True, color="blue", anchor="end")
+    _calc(s, 352, 26, 278, [
+        ("Each doubling", "unit cost × 0.8 on an 80% curve"),
+        ("Rival at 40,000: two doublings", "120 × 0.8 × 0.8 = **€76.80** (−36%)"),
+        ("Our target €61.44", "120 × 0.8³: three doublings = **80,000 units**"),
+        ("By then", "the rival has moved further down the curve"),
+        ("So", "we cannot win on cost: **differentiate or focus**"),
+    ], size=10.5)
+    return s.render()
+
+
+def calc_premium():
+    s = Svg(640, 262, "A café adds 0.60 euros of cost per cup for better beans, baristas and store and raises the price from 2.00 to 3.20 euros; "
+                      "with 15 percent fewer cups daily profit rises from 800 to 1,190 euros.")
+    s.text(150, 20, "One cup (€)", size=11, bold=True)
+    base, k = 220, 52
+    bars = [(48, "today\n1,000 cups", [(1.20, "cost 1.20", "light", "line"), (0.80, "margin 0.80", "green", "green")]),
+            (178, "differentiated\n850 cups", [(1.20, "cost 1.20", "light", "line"), (0.60, "extra 0.60", "orange_s", "orange"),
+                                               (1.40, "margin 1.40", "green", "green")])]
+    for x, lab, segs in bars:
+        y = base
+        for v, t, f, st in segs:
+            h = v * k
+            s.rect(x, y - h, 56, h, fill=f, stroke=st, rx=0, opacity=0.85 if f == "green" else None)
+            s.text(x + 63, y - h / 2 + 4, t, size=10, bold=True, anchor="start", color="green" if f == "green" else "fg")
+            y -= h
+        s.text(x + 28, y - 6, "€%.2f" % sum(v for v, *_ in segs), size=10.5, bold=True)
+        s.text(x + 28, base + 14, lab, size=10, color="muted")
+    _calc(s, 352, 26, 278, [
+        ("Today", "(2.00 − 1.20) × 1,000 = **€800 a day**"),
+        ("Better beans, baristas, store", "cost 1.20 + 0.60 = 1.80; margin **€1.40**"),
+        ("With 15% fewer cups", "1.40 × 850 = **€1,190 a day** (+49%)"),
+        ("How much volume can it lose?", "800 / 1.40 = 571 cups: up to **−43%**"),
+        ("Then check perception", "route 4, not route 6, on Bowman's clock"),
+    ], size=10.5, tone="purple")
+    return s.render()
+
+
+def calc_squeeze():
+    s = Svg(640, 292, "Strong buyers push the price of a cup from 2.50 to 2.20 euros: the firm stuck in the middle with a cost of 2.30 loses 0.10, "
+                      "the average firm keeps 0.10 and the cost leader keeps 0.50.")
+    py = lambda v: 240 - (v - 1.5) * 150
+    s.text(20, 20, "Price and unit cost per cup (€)", size=11, bold=True, anchor="start")
+    s.line(84, py(2.50), 304, py(2.50), color="muted", sw=1.4, dash="5 3")
+    s.text(78, py(2.50) + 4, "before €2.50", size=10, bold=True, color="muted", anchor="end")
+    s.line(84, py(2.20), 304, py(2.20), color="red", sw=1.8)
+    s.text(78, py(2.20) + 4, "after €2.20", size=10, bold=True, color="red", anchor="end")
+    s.arrow(318, py(2.50) + 2, 318, py(2.20) - 2, color="red", sw=1.6)
+    s.line(84, 240, 304, 240, color="muted")
+    for x, lab, c, was in [(124, "stuck", 2.30, 0.20), (204, "average", 2.10, 0.40), (284, "leader", 1.70, 0.80)]:
+        s.rect(x - 22, py(c), 44, 240 - py(c), fill="light", stroke="line", rx=0)
+        m = 2.20 - c
+        top, bot = min(py(c), py(2.20)), max(py(c), py(2.20))
+        tone = "green" if m > 0 else "red"
+        s.rect(x - 22, top, 44, bot - top, fill=tone, stroke=tone, rx=0, opacity=0.85)
+        s.text(x, py(2.20) - 25, ("+€%.2f" % m) if m > 0 else "−€%.2f" % -m, size=10.5, bold=True, color=tone)
+        s.text(x, 254, lab, size=10, bold=True)
+        s.text(x, 267, "cost €%.2f" % c, size=10, color="muted")
+        s.text(x, 280, "was +€%.2f" % was, size=10, color="muted")
+    _calc(s, 352, 26, 278, [
+        ("Buyers push the price", "€2.50 → **€2.20** (−12%)"),
+        ("Average firm, cost €2.10", "€0.40 → **€0.10** a cup"),
+        ("Stuck in the middle, cost €2.30", "€0.20 → **−€0.10**: loses money"),
+        ("Cost leader, cost €1.70", "€0.80 → **€0.50**: still profitable"),
+        ("Differentiator, beans +€0.20", "€0.70 → **€0.50**, or it passes it on"),
+    ], size=10.5)
+    return s.render()
+
+
+def fig_sbux_forces():
+    s = Svg(640, 318, "Starbucks in the centre with the five forces around it: new entrants, suppliers and buyers held back by brand, margin and "
+                      "loyalty; rivalry and substitutes put the premium under pressure.")
+    s.legend(14, 22, [("green", "held back")], size=10)
+    s.legend(14, 40, [("orange", "under pressure")], size=10)
+    s.box(230, 106, 180, 76, "a premium price for the experience: the third place", title="Starbucks", tone="solid_blue", size=10.5, title_size=12)
+    boxes = [
+        (200, 8, 240, 62, "Rivalry", "orange", "McDonald's McCafé and other chains copied espresso drinks at lower prices"),
+        (14, 100, 186, 88, "Suppliers", "green", "premium arabica; the high margin absorbs or passes on bean price rises"),
+        (440, 100, 186, 88, "Buyers", "green", "loyalty and the Rewards app: few equivalent alternatives, little price pressure"),
+        (40, 222, 250, 62, "New entrants", "green", "the brand and company-operated stores in prime locations are a barrier"),
+        (350, 222, 250, 62, "Substitutes", "orange", "coffee at home or capsules: only the experience defends the premium"),
+    ]
+    for x, y, w, h, t, tone, d in boxes:
+        s.box(x, y, w, h, d, title=t, tone=tone, size=10, title_size=11)
+    s.arrow(320, 71, 320, 105, color="orange", sw=1.5)
+    s.arrow(201, 144, 229, 144, color="green", sw=1.5)
+    s.arrow(439, 144, 411, 144, color="green", sw=1.5)
+    s.arrow(260, 221, 260, 183, color="green", sw=1.5)
+    s.arrow(380, 221, 380, 183, color="orange", sw=1.5)
+    s.text(320, 306, "2008: US stores closed for three hours to retrain baristas, defending the source of the premium",
+           size=10.5, bold=True, color="blue")
+    return s.render()
+
+
+def calc_value_for_money():
+    s = Svg(640, 292, "Four rivals placed by price index and perceived value index, market average 100: Beta 1.17, Gamma 1.04 and Alfa 1.00 sit on or "
+                      "above the diagonal where value equals price; Delta at 0.88 sits below it and loses share.")
+    X0, X1, Y0, Y1 = 64, 330, 250, 50
+    px = lambda v: X0 + (v - 70) / 60 * (X1 - X0)
+    py = lambda v: Y0 - (v - 70) / 60 * (Y0 - Y1)
+    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f Z" % (X0, Y0, X1, Y0, X1, Y1), color="red_s", fill="red_s", sw=0)
+    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f Z" % (X0, Y0, X0, Y1, X1, Y1), color="green_s", fill="green_s", sw=0)
+    s.line(X0, Y0, X1, Y1, color="fg", sw=1.2, dash="5 3")
+    s.line(X0, Y0, X1, Y0, color="muted")
+    s.line(X0, Y1, X0, Y0, color="muted")
+    for v in (70, 100, 130):
+        s.text(px(v), Y0 + 14, "%d" % v, size=10, color="muted")
+        s.text(X0 - 6, py(v) + 4, "%d" % v, size=10, color="muted", anchor="end")
+    s.text((X0 + X1) / 2, 284, "Price index (market = 100)", size=10.5, bold=True)
+    s.vtext(22, (Y0 + Y1) / 2, "perceived value index", size=10.5)
+    s.text(X0 + 6, 92, "better value: gains share", size=10, bold=True, color="green", anchor="start")
+    s.text(X1 - 4, 204, "worse value: loses share", size=10, bold=True, color="red", anchor="end")
+    s.circle(px(100), py(100), 3.5, tone="solid_dark")
+    s.text(px(100) + 7, py(100) + 15, "market", size=9.5, color="muted", anchor="start")
+    pts = [("Alfa: 1.00", 80, 80, "blue", 8, 16, "start"), ("Beta: 1.17", 92, 108, "green", -9, 4, "end"),
+           ("Gamma: 1.04", 120, 125, "purple", -9, 4, "end"), ("Delta: 0.88", 112, 98, "red", 9, 4, "start")]
+    for lab, p, v, c, dx, dy, anc in pts:
+        x, y = px(p), py(v)
+        s.circle(x, y, 5, tone="solid_" + c if c != "purple" else "purple")
+        s.text(x + dx, y + dy, lab, size=10, bold=True, color=c, anchor=anc)
+    _calc(s, 352, 26, 278, [
+        ("Value for money", "perceived value index / price index"),
+        ("Beta: 108 / 92", "= **1.17**: hybrid (route 3), gains share"),
+        ("Gamma: 125 / 120", "= **1.04**: differentiation that pays"),
+        ("Alfa: 80 / 80", "= **1.00**: no frills, needs the lowest cost"),
+        ("Delta: 98 / 112", "= **0.88**: failure zone (6 to 7), loses share"),
+    ], size=10.5)
+    s.box(352, 236, 278, 40, "Delta must cut its price or raise perceived value", tone="red", size=10.5)
+    return s.render()
+
+
+def calc_gym_errc():
+    s = Svg(640, 262, "Cost per member a month of a fictional gym: 45 euros, minus 18 for eliminating the pool and classes, minus 12 for reducing staff "
+                      "and reception, plus 4 for 24-hour app access, gives 19; at 29 euros the margin is 34 percent against 25 percent at 60 euros.")
+    s.text(176, 20, "Cost per member a month (€)", size=11, bold=True)
+    base, k, X, step, bw = 212, 3.3, 36, 68, 42
+    items = [("old\ncost", 45, "tot", "grey"), ("eliminate\npool, classes", -18, "d", "red"), ("reduce\nstaff, desk", -12, "d", "orange"),
+             ("create\n24h app", 4, "d", "blue"), ("new\ncost", 19, "tot", "green")]
+    level = 0
+    for i, (lab, v, kind, c) in enumerate(items):
+        bx = X + i * step
+        a, b = (0, v) if kind == "tot" else (level, level + v)
+        level = b
+        top, bot = base - max(a, b) * k, base - min(a, b) * k
+        fill = C["muted"] if c == "grey" else C[c]
+        s.rect(bx, top, bw, bot - top, fill=fill, stroke=fill, rx=2, opacity=0.85)
+        s.text(bx + bw / 2, top - 5, ("%d" % v) if kind == "tot" else ("%+d" % v).replace("-", "−"), size=10.5, bold=True,
+               color="fg" if kind == "tot" else c)
+        s.text(bx + bw / 2, base + 14, lab, size=9.5, color="muted")
+        if i < len(items) - 1:
+            s.line(bx + bw, base - level * k, bx + step, base - level * k, color="muted", sw=1, dash="2 2")
+    s.line(X - 6, base, X + 4 * step + bw + 6, base, color="muted")
+    s.text(500, 20, "Price, cost and margin a month (€)", size=11, bold=True)
+    K = 3.3
+    for i, (lab, p, c) in enumerate([("old\n€60", 60, 45), ("new\n€29", 29, 19)]):
+        y = 32 + i * 36
+        s.text(372, y + 13, lab, size=10.5, bold=True, anchor="start", valign="middle")
+        s.rect(414, y, c * K, 26, fill="light", stroke="line", rx=2)
+        s.text(414 + c * K / 2, y + 17, "cost %d" % c, size=10, bold=True)
+        s.rect(414 + c * K, y, (p - c) * K, 26, fill="green", stroke="green", rx=2, opacity=0.85)
+        s.text(414 + c * K + (p - c) * K / 2, y + 17, "%d" % (p - c), size=10, bold=True, color="white")
+    _calc(s, 372, 116, 258, [
+        ("New cost", "45 − 18 − 12 + 4 = **€19**"),
+        ("Margin", "15 / 60 = 25% before; 10 / 29 = **34%**"),
+        ("New demand", "at €29: people who never joined a gym"),
+    ], size=10.5, tone="green")
+    return s.render()
+
+
+def calc_road_maps():
+    s = Svg(640, 272, "Harvest or sell for a fictional maker of printed road maps: harvesting yields 4, 3, 2 and 1.5 million euros over four years, "
+                      "worth 8.6 million today at 10 percent, less than a 9 million offer.")
+    xs = [220 + t * 62 for t in range(4)]
+    s.text(20, 26, "Year", size=10.5, bold=True, color="muted", anchor="start")
+    for t, x in enumerate(xs):
+        s.text(x, 26, "%d" % (t + 1), size=10.5, bold=True, color="muted")
+    rows = [("Harvest cash (€m)", ["4.0", "3.0", "2.0", "1 + 0.5"], "fg", False),
+            ("Factor at 10%", ["%.3f" % (1 / 1.1 ** (t + 1)) for t in range(4)], "fg", False),
+            ("Value today (€m)", ["%.2f" % (c / 1.1 ** (t + 1)) for t, c in enumerate([4, 3, 2, 1.5])], "green", True)]
+    for i, (lab, vals, c, b) in enumerate(rows):
+        y = 52 + i * 26
+        s.line(14, y - 17, 440, y - 17, color="light", sw=1)
+        s.text(20, y, lab, size=10.5, bold=True, anchor="start")
+        for x, v in zip(xs, vals):
+            s.text(x, y, v, size=10.5, color=c, bold=b)
+    s.line(14, 117, 440, 117, color="light", sw=1)
+    _calc(s, 20, 134, 420, [
+        ("Diagnosis", "structural decline, unfavourable, no strengths: **quick divestment**"),
+        ("Discount the harvest", "3.64 + 2.48 + 1.50 + 1.02 = **€8.6m** (assets sold in year 4)"),
+        ("Compare", "€8.6m < €9.0m offer: **sell now**, while a consolidator still pays"),
+    ], size=10.5, tone="green")
+    s.text(552, 26, "€m today", size=10.5, bold=True, color="muted")
+    base, k = 232, 20
+    y = base
+    for t, v in enumerate([4 / 1.1, 3 / 1.1 ** 2, 2 / 1.1 ** 3, 1.5 / 1.1 ** 4]):
+        h = v * k
+        s.rect(482, y - h, 56, h, fill="green" if t % 2 == 0 else "green_s", stroke="green", rx=0, opacity=0.85 if t % 2 == 0 else None)
+        s.text(510, y - h / 2 + 4, "%.2f" % v, size=10, bold=True, color="white" if t % 2 == 0 else "green")
+        y -= h
+    s.text(510, y - 6, "8.6", size=11, bold=True, color="green")
+    s.rect(562, base - 9 * k, 56, 9 * k, fill="blue", stroke="blue", rx=0, opacity=0.85)
+    s.text(590, base - 9 * k - 6, "9.0", size=11, bold=True, color="blue")
+    s.line(472, base, 628, base, color="muted")
+    s.text(510, base + 14, "harvest", size=10, color="muted")
+    s.text(590, base + 14, "offer", size=10, color="muted")
+    return s.render()
+
+
 # ------------------------------------------------------------------ chapters
 CHAPTERS = [
     dict(
@@ -415,6 +701,15 @@ CHAPTERS = [
                "and <b>focus</b>, which applies either of the first two to a narrow segment. The course insists on choosing: a firm must define itself "
                "by cost or by differentiation.",
             fig=fig_generic(),
+            ft="Porter's generic strategies and the margin per cup",
+            side=["Left: two sources of advantage × two scopes. Right: the same idea in euros, margin = price − unit cost.",
+                  "The cost leader wins with the grey part of the bar (cost), the differentiator with its height (price).",
+                  "Stuck in the middle earns the least: no cost lead and no premium. On Bowman's clock it drifts to route 6 (6.4.1)."],
+            figs=[dict(t="The calculation: a 12% price cut hits three chains", fig=calc_price_war(),
+                       cap="The three chains of the main figure when a supermarket's coffee corners force a 12% price cut (worked example 1).",
+                       side=["Apply the same % cut to each price and recompute the margin: only the chain stuck in the middle falls below zero.",
+                             "The differentiator keeps its price only if buyers see no equivalent: test that with buyer power (3.3.1).",
+                             "Full working in the worked examples of this unit (6.7.1), case 1."])],
             cap="Left: the generic strategies with the course examples. Right: margin = price − unit cost; the cost leader wins on cost, the "
                 "differentiator on price, and the firm stuck in the middle on neither (illustrative figures per cup).",
             how=[
@@ -455,6 +750,20 @@ CHAPTERS = [
                "manages the whole chain for low cost (scale, the experience curve, cheap locations, simple designs); a differentiator spends where "
                "the customer notices it (better inputs, fewer defects, image, service) and controls cost everywhere else.",
             fig=fig_sources(),
+            ft="Cost and uniqueness drivers in each activity",
+            side=["Read each column down: how a cost leader runs the activity (blue), how a differentiator runs it (purple), what Starbucks does.",
+                  "The value chain itself, primary and support activities, is in 4.2.1.",
+                  "A differentiator still controls cost in the activities customers do not see."],
+            figs=[dict(t="The calculation: the 80% experience curve", fig=calc_experience(),
+                       cap="Our firm at 10,000 units and a rival at 40,000 on the same 80% curve (worked example 3): each doubling of output cuts unit cost by 20%.",
+                       side=["Each step to the right doubles cumulative output; each step down is −20% of unit cost on an 80% curve.",
+                             "Volume is the cost driver: the leader's advantage grows as long as it keeps the larger share.",
+                             "Same logic as the BCG matrix (4.5.1), where relative share stands in for relative cost."]),
+                  dict(t="The calculation: does the premium pay for itself?", fig=calc_premium(),
+                       cap="A café spends €0.60 more per cup on beans, baristas and store and charges €1.20 more (worked example 2).",
+                       side=["The premium must exceed the extra cost of uniqueness: here €1.20 against €0.60 a cup.",
+                             "The break-even volume is the cushion: profit holds even if 43% of the cups are lost (break-even, 5.2.1).",
+                             "Then check perception: if buyers see only a higher price, the café is on Bowman's route 6 (6.4.1)."])],
             cap="For each primary activity: how a cost leader lowers cost (blue, top), how a differentiator adds uniqueness (purple) and what "
                 "Starbucks does (orange). Support activities feed both strategies.",
             how=[
@@ -498,6 +807,20 @@ CHAPTERS = [
                "fewer real alternatives, higher entry barriers, room in the margin. Focus borrows either defence inside its niche. Each also has "
                "its own risks (desventajas).",
             fig=fig_risks(),
+            ft="Each generic strategy against the five forces",
+            side=["Read across a row: how each strategy defends against one force. The red row is how each strategy typically fails.",
+                  "The forces and what drives each one are in 3.3.1.",
+                  "In the exam: one sentence per force, then the main risk with a case fact."],
+            figs=[dict(t="The calculation: buyers squeeze the price of a cup", fig=calc_squeeze(),
+                       cap="Buyers push the price from €2.50 to €2.20: green is the margin left, red a loss. Cost figures are illustrative.",
+                       side=["Buyers can push the price only to what the most efficient rivals can bear; the cost leader stays above water.",
+                             "Stuck in the middle is the first to lose money when any force tightens.",
+                             "The differentiator's margin absorbs a supplier shock, or loyal buyers accept the pass-through."]),
+                  dict(t="Starbucks against the five forces", fig=fig_sbux_forces(),
+                       cap="The course case of module 4: the experience holds back entrants, suppliers and buyers; imitation and substitutes press on the premium.",
+                       side=["Green: forces the differentiation holds back. Orange: forces that put the premium under pressure.",
+                             "The weak spots, imitation and substitutes, are exactly the differentiation risks in the red row of the main grid.",
+                             "Same method as the five forces of the McDonald's case (3.3.1), applied to one firm's strategy."])],
             cap="How each generic strategy defends against each force (white cells) and how each typically fails (red row).",
             how=[
                 "Work force by force with numbers. Suppose strong buyers push the price of a cup from €2.50 to €2.20. The average firm (cost €2.10) "
@@ -533,6 +856,15 @@ CHAPTERS = [
                "the customer perceives. Routes 1 and 2 are price-based, route 3 (hybrid) gives more value for less, routes 4 and 5 are "
                "differentiation, and routes 6, 7 and 8, a higher price or a lower value with nothing in return, usually fail.",
             fig=fig_bowman(),
+            ft="Bowman's clock: eight routes from price and value",
+            side=["Arrows leave the centre, the market average: up means more perceived value, right means a higher price.",
+                  "Routes 1 to 5 can work; the shaded quarter (6, 7, 8) charges more or gives less with nothing in return.",
+                  "Porter's grid (6.1.1) starts from the firm's cost; the clock looks through the customer's eyes."],
+            figs=[dict(t="The calculation: value for money of four rivals", fig=calc_value_for_money(),
+                       cap="Four rivals placed with price and perceived-value indices, market = 100 (worked example 4); the ratio says who gains share.",
+                       side=["Divide the perceived value index by the price index: above 1 the customer gets more than they pay for.",
+                             "Points above the dashed diagonal gain share; points below it lose share.",
+                             "Full working in worked example 4 (6.7.1)."])],
             cap="The clock: price on the horizontal axis, perceived added value on the vertical one; the shaded quarter holds the routes that "
                 "usually fail. Right: each route with an example.",
             how=[
@@ -565,6 +897,15 @@ CHAPTERS = [
                "<b>strategy canvas</b> (lienzo estratégico: each player's value curve across the factors the industry competes on) and the "
                "<b>four actions</b>: eliminate, reduce, raise, create (ERRC).",
             fig=fig_blue(),
+            ft="Strategy canvas and ERRC: the Nintendo Wii",
+            side=["Two value curves: rivals (red, dashed) invest in the same factors; the Wii (blue) diverges.",
+                  "ERRC turns the canvas into actions: what is eliminated and reduced pays for what is raised and created.",
+                  "A new curve aimed at non-customers is also a new business model: map it on the canvas of 2.6.1."],
+            figs=[dict(t="The calculation: the gym's new value curve", fig=calc_gym_errc(),
+                       cap="A fictional gym redrawn with ERRC: cost per member falls from €45 to €19, so a €29 price earns a higher margin than €60 did.",
+                       side=["The eliminate and reduce bars pay for what is created, so cost falls while value for the target buyer rises.",
+                             "The margin % rises even at half the price: that is value innovation, not a discount.",
+                             "The hotel version of the same calculation is worked example 5 (6.7.1)."])],
             cap="The Wii's value curve diverges from its rivals': it falls where they invest (price, power, film playback) and rises where "
                 "nobody offered anything (ease of use, motion, family play). Scores are illustrative.",
             how=[
@@ -609,8 +950,20 @@ CHAPTERS = [
                "and <b>decline</b>. Generic strategies, the activities that create value and the objectives all change with the stage. In decline "
                "the choice depends on two things: how favourable the industry's decline is and whether the firm has the strengths to stay.",
             fig=fig_life(),
+            ft="Four stages of the industry life cycle",
+            side=["The curve is industry sales; dashed lines mark the stages. Under each: its features, the strategy and an example.",
+                  "In maturity growth only comes from rivals' share: cost, service or a profitable segment, or diversify (7.3.1).",
+                  "Netflix appears twice: streaming while it emerged, DVD by mail in decline."],
             cap="Industry sales over time, with the features and the strategy that fit each stage.",
             fig2=fig_decline(),
+            ft2="Strategies in decline, and harvesting against selling",
+            side2=["Left: industry structure × the firm's strengths to stay gives four decline strategies.",
+                   "Right: harvest or sell is an NPV comparison (5.4.1): the value today of the remaining cash against the offer."],
+            figs=[dict(t="The calculation: road maps, harvest or sell now?", fig=calc_road_maps(),
+                       cap="A fictional maker of printed road maps losing 25% of sales a year to navigation apps, with a €9m offer on the table (worked example 6).",
+                       side=["First place the firm in the matrix, then let the numbers confirm the cell.",
+                             "Discount each year's cash at 10%, add the asset sale in the last year, and compare with the offer.",
+                             "Full working in worked example 6 (6.7.1)."])],
             cap2="Left: the decline matrix. Right: harvesting is worth slightly more than a €14m offer if the decline is slow, and much less if it speeds up.",
             how=[
                 "Emerging industries live with uncertainty: high start-up costs, slow demand and high risk. Three decisions: shape the industry "

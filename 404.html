@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CODE</title>
+<!-- GitHub Pages serves this for any missing path. /code/<rest> opens /code/?v=<rest> and /code/es/<rest> opens /code/es/?v=<rest>:
+     the page shows the view named by <rest> (theory, framework, summary, practice, practice/final) or Theory if it is unknown. -->
+<script>(function(){var p=location.pathname,seg=p.split("/")[1]||"",base="/"+(seg?seg+"/":""),
+rest=p.slice(base.length).replace(/index\.html$/,"").replace(/^\/+|\/+$/g,""),s=location.search.replace(/^\?/,"");
+if(rest==="es"||rest.indexOf("es/")===0){base+="es/";rest=rest.slice(3);}
+var q=rest?"?v="+encodeURIComponent(rest)+(s?"&"+s:""):(s?"?"+s:"");
+if(base+q!==p+location.search)location.replace(base+q+location.hash);})()</script>
+</head><body></body></html>

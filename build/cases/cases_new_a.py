@@ -96,15 +96,15 @@ def fig_bcg():
     X = lambda r: X0 + (LMAX - math.log10(r)) / (LMAX - LMIN) * (X1 - X0)
     Y = lambda g: Y1 - (g + 5) / 35.0 * (Y1 - Y0)
     xm, ym = X(1), Y(10)
-    s.rect(X0, Y0, xm - X0, ym - Y0, fill="blue_s", stroke="none", rx=0)
-    s.rect(xm, Y0, X1 - xm, ym - Y0, fill="orange_s", stroke="none", rx=0)
-    s.rect(X0, ym, xm - X0, Y1 - ym, fill="green_s", stroke="none", rx=0)
-    s.rect(xm, ym, X1 - xm, Y1 - ym, fill="grey", stroke="none", rx=0)
+    # quadrant tints are background areas (drawn as paths), not boxes: the cash arrows cross them on purpose
+    for qx, qy, qw, qh, qc in [(X0, Y0, xm - X0, ym - Y0, "blue_s"), (xm, Y0, X1 - xm, ym - Y0, "orange_s"),
+                               (X0, ym, xm - X0, Y1 - ym, "green_s"), (xm, ym, X1 - xm, Y1 - ym, "grey")]:
+        s.path("M%.1f,%.1f h%.1f v%.1f h%.1f z" % (qx, qy, qw, qh, -qw), color="none", fill=qc, sw=0)
     s.line(xm, Y0, xm, Y1, color="muted", dash=True)
     s.line(X0, ym, X1, ym, color="muted", dash=True)
     s.rect(X0, Y0, X1 - X0, Y1 - Y0, fill="none", stroke="line", rx=0)
     s.text(X0 + 8, Y0 + 16, "Stars", size=11, color="blue", anchor="start", bold=True)
-    s.text(X1 - 8, Y0 + 16, "Question marks", size=11, color="orange", anchor="end", bold=True)
+    s.text(xm + 8, Y0 + 16, "Question marks", size=11, color="orange", anchor="start", bold=True)
     s.text(X0 + 8, Y1 - 8, "Cash cows", size=11, color="green", anchor="start", bold=True)
     s.text(X1 - 8, ym + 16, "Dogs", size=11, color="muted", anchor="end", bold=True)
     for r in (4, 2, 1, 0.5, 0.25):
@@ -125,17 +125,25 @@ def fig_bcg():
     cx, cy, r = pos["Brezo"]
     s.text(cx, cy - r - 6, "Brezo €85m", size=10.5, bold=True)
     cx, cy, r = pos["Cendal Re"]
-    s.text(cx - r - 5, cy + 4, "Cendal Re €12m", size=10.5, bold=True, anchor="end")
+    s.text(cx, cy - r - 7, "Cendal Re €12m", size=10.5, bold=True)
     cx, cy, r = pos["Lino Casa"]
     s.text(cx, cy - r - 6, "Lino Casa €45m", size=10.5, bold=True)
     cx, cy, r = pos["Kids"]
     s.text(cx - r - 5, cy + 4, "Kids €60m", size=10.5, bold=True, anchor="end")
     mx, my, mr = pos["Mujer"]
     bx, by, br = pos["Brezo"]
-    s.arrow(mx + 6, my - mr - 1, bx - 2, by + br + 2, color="green", sw=1.6)
+    def towards(cx0, cy0, rad, px, py):
+        """Point at distance rad from (cx0, cy0) in the direction of (px, py)."""
+        d = math.hypot(px - cx0, py - cy0)
+        return cx0 + (px - cx0) / d * rad, cy0 + (py - cy0) / d * rad
+    sx, sy = towards(mx, my, mr + 1, bx, by)
+    ex, ey = towards(bx, by, br + 1.5, sx, sy)
+    s.arrow(sx, sy, ex, ey, color="green", sw=1.6)
     rx_, ry_, rr = pos["Cendal Re"]
-    s.arrow(mx + mr - 4, my - 18, rx_ - rr - 3, ry_ + 4, color="green", sw=1.4, dash="5 3", curve=-40,
-            label="cash, in stages", lpos=0.62, lsize=10.5, lcolor="green", loff=(-6, -8))
+    sx2, sy2 = mx + mr * 0.71, my - mr * 0.71
+    ex2, ey2 = towards(rx_, ry_, rr + 1.5, sx2, sy2)
+    s.arrow(sx2, sy2, ex2, ey2, color="green", sw=1.4, dash="5 3")
+    s.text(430, 112, "cash, in stages", size=10.5, bold=True, color="green", anchor="end")
     return s.render()
 
 
@@ -188,7 +196,7 @@ BRUMA = dict(
     title="Bruma Café: squeezed in the middle",
     toc="Bruma Café",
     top=[6, 3],
-    meta="Competitive strategy · 10 points · about 90 minutes",
+    meta="Competitive strategy, 10 points, about 90 minutes",
     source=SRC,
     context=[
         P("<b>1. From one café to 120.</b> Bruma Café opened its first café in 2011 on a corner of Zaragoza's university district. Its founder, "
@@ -476,7 +484,7 @@ NORDVIA = dict(
     title="Nordvía Bikes: going abroad",
     toc="Nordvía Bikes",
     top=[9, 5],
-    meta="International strategy · 10 points · about 90 minutes",
+    meta="International strategy, 10 points, about 90 minutes",
     source=SRC,
     context=[
         P("<b>1. Basque e-bikes since 2013.</b> Nordvía Bikes was founded in Vitoria-Gasteiz in 2013 by Josu Arana, an electronics engineer who had "
@@ -741,7 +749,7 @@ CENDAL = dict(
     title="Grupo Cendal: what to keep, what to sell",
     toc="Grupo Cendal",
     top=[4, 7],
-    meta="Internal analysis and portfolio · 10 points · about 90 minutes",
+    meta="Internal analysis and portfolio, 10 points, about 90 minutes",
     source=SRC,
     context=[
         P("<b>1. A Sabadell textile family.</b> Grupo Cendal began in 1968 as a weaving mill in Sabadell, the textile town north of Barcelona. In the "
@@ -999,7 +1007,7 @@ OLLA = dict(
     title="Olla Viva: pivot or persevere",
     toc="Olla Viva",
     top=[2, 5],
-    meta="Lean Startup and unit economics · 10 points · about 90 minutes",
+    meta="Lean Startup and unit economics, 10 points, about 90 minutes",
     source=SRC,
     context=[
         P("<b>1. Two engineers and a borrowed kitchen.</b> Irene Salvat and Pablo Mena, two industrial engineers who had shared a flat in Madrid, "
@@ -1219,7 +1227,7 @@ BRIO = dict(
     title="Brío Fitness: the price war",
     toc="Brío Fitness",
     top=[5, 6],
-    meta="Profitability and cost strategy · 10 points · about 90 minutes",
+    meta="Profitability and cost strategy, 10 points, about 90 minutes",
     source=SRC,
     context=[
         P("<b>1. Gyms without frills.</b> Brío Fitness opened its first gym in Valencia in 2016. Its founders, Andrés Vidal and Sonia Llorca, two "

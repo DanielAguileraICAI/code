@@ -99,7 +99,7 @@ CASES = [dict(
     title="Nordvía Bikes: going abroad",      # fictional company: title + the theme
     toc="Nordvía Bikes",          # short name for the sidebar
     top=[9, 5],                   # units the case tests (ints), main one first
-    meta="International strategy · 10 points · about 90 minutes",
+    meta="International strategy, 10 points, about 90 minutes",
     source="New case written for this page in the style of the Termoibérica class case. Fictional company and data.",
     context=["<p>…</p>", ...],    # the narrative: 600–1,000 words, in sections with <p><b>1. Heading.</b> …</p>
     exhibits=[dict(title="Exhibit 1. Results by country, 2026 (€m)", html='<div class="tbl"><table>…</table></div>'), ...],

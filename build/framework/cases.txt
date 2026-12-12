@@ -1,182 +1,146 @@
-  Case types [L]
-    M&A @u12-ma
-      Synergies
-        Cost Saving
-          Labour
-          Technology
-          Buildings
-          Economy of scale
-        Growth
-          International expansion
-          Sell both products in both shops
-        Others
-          Reputation
-          Stability
-          Diversification
-      Standalone value
-        Market
-          Phase
-          Competitors
-            Market share (monopoly, oligopoly, perfect competition)
-          Substitutes or alternatives
-        Company
-          Market share
-          Performance in last years
-          Profitability
-            Revenues
-            Cost - structure
-      Risks
-        Financial
-          Funding
-          Other projects in mind?
-          Fair price?
-        Others
-          Consumer reaction
-          Competitive response
-          Legal implications
-          Brand image
-          Integration
-            Costs associated
-            Might not be successful
-    Market entry @u12-market-entry
-      Market
-        Industry
-          Size
-          Regulatory environment
-        Competitors + substitutes
-          Distribution and market share
-            Monopoly, oligopoly, perfect competition...
-          Strategy
-          Reaction
-        Benchmark
-      Risks
-        Situation of country
-        Barriers of entry
-          Economic
-          Legal
-        Regulation
-      Company
-        Resources (what do we have for succeding)
-          Distribution Channels
-          Product
-          Suppliers
-          Partners
-          Expertise
-          Patents
-        Economics of decision
-          Payback period
-          Initial Investment
-          Expected market share, growth or profits
-        Capability
-          Operational
-            Machinery
-            Qualified labour
-          Financial
-            Funding
-          Regulatory
-      GTM
-        Organic growth
-        Merge
-          Competitors
-          Other type of companies
-        Acquisition
-        Sell licence to 3rd party
-    Increase profitability @u12-profitability
-      Organic
-        Revenues
-          nº clients
-            Marketing
-            Increase product line
-            Increase targeted customers
-            Characteristics offered
-            Price
-            Customer experience
-            Distribution channels
-            Capacity
-              New locals
-              More clients per local
-          $ / client
-            Complementary services
-            Bundle consumption
-          Frequency
-            Loyalty
-            Seasonality
-            Schedule
-        Costs
-          Fixed
-            Rent
-            Insurance
-            Depreciation - Machinery & Buildings
-            Fixed OH
-          Variable
-            COGS
-            Packaging
-            Delivery
-            Commission
-            Fuel
-          Benchmark with competitors
-      Inorganic
-        Merger
-        Acquisition
-    Comparison of business models @u12-business-models
-      Profitability
-        Revenues
-          Clients
-            Retention of clients
-          $/client
-            Services
-          Frequency
-        Costs
-          Customer acquisition
-          Platform
-      Risks
-        Competitors
-          Model they use
-          Reaction
-        Platform
-    Supply chain and operations @u12-operations
-      Orders
-        nº clients
-        Volume of orders
-      Supply
-        Suppliers
-          How many
-        RM Purchased
-          Price
-            Negotiate with current suppliers
-            New suppliers
-          Quality
-          Availability
-      Production
-        Product
-          Capacity
-          Efficiency
-        Packaging
-      Distribution
-        Sell (transport)
-          Externalised
-          Internal
-        Store
-          Stock costs
-          Material damage
-    Win new clients or keep current ones?
-    Commodities: interchangeable, no brand
-    Always add a benchmark against competitors
-    Growth strategy @u12-growth
-      Where to grow: Ansoff
-      How: organic, alliance or acquisition
-      Does it pay: NPV, payback
-    Going abroad @u9-matrix
-      Why and where: motives, CAGE
-      Which strategy: internationalisation matrix
-      How: entry mode
-      Does it add value: ADDING
-    Launching a product or startup @u12-launch
-      Lean Canvas and MVP
-      Market sizing
-      Unit economics: CAC, LTV
-    A plan that is not delivering @u12-turnaround
-      Gap vs plan, unit by unit
-      7S: the weakest link
-      Fix incentives and control: Balanced Scorecard
-      Triggers to correct or exit
+  Case types | the usual exam questions, each as an answer plan [L]
+# One answer plan per kind of case question. Level 2 = the case type, its note = the question it asks.
+# Level 3 = the steps of the answer, in order: the goal, the analysis, the decision, then risks and next steps.
+# Tools are only named in notes: the main map holds each tool as its own node.
+    Rules for every case | the board's question names the case type
+      Which case type is it? | match the board's question to a type below
+      Draw the issue tree (árbol de problemas) | branches that do not overlap and together cover it (MECE)
+      Benchmark every number | against rivals, the industry average or the plan
+      Two or three branches, with data | case numbers beat six branches named without data
+      Conclusion first | then arguments (tool, data, implication), then what to do
+    Market entry | should we enter market Y, and how? @u12-market-entry
+      What must entering achieve? | target share and year, budget, time to profit
+      Is the market attractive? | size, growth, life cycle, PESTEL
+        How big is it, and is it growing? | top-down sizing: units × price; growth % a year
+        What does regulation allow? | licences, tariffs, product rules (PESTEL legal)
+      Who competes, and how will they react? | five forces, strategic groups
+        How concentrated is it? | monopoly, oligopoly or perfect competition; top-3 share
+        Rivals and substitutes | benchmark their strategy, channels and price vs ours
+        Their likely reaction | price war, locking up distributors, lobbying
+      Can we win there? | VRIO for what we bring, CAGE for how far away it is
+        What we bring | channels, product, suppliers, partners, know-how, patents
+        What we lack | machinery, qualified staff, funding, regulatory know-how
+      Does it pay? | break-even, NPV and payback @u12-market-entry-f4
+        Share we need vs share we can win | break-even share (cuota de equilibrio) = fixed / (margin × units) @u12-market-entry-f2
+        Investment and payback | initial investment, expected share, growth and profit
+      Which way in? | entry modes: control and commitment vs risk and speed @u12-market-entry-f3
+        Build it ourselves | organic: most control, slowest, highest fixed costs
+        Ally or merge | with a rival or with a firm from another sector
+        Buy a local player | fast: network and licences, but costly to integrate
+        License to a third party | little cost or risk, little control or margin
+      Decision: enter, and how? | the mode whose break-even share we can beat, with a KPI
+      What could stop the entry? | risks to watch, and a pilot before full entry
+        Is the country stable? | political and economic stability, currency
+        Barriers to entry | economic (scale, capital) and legal (permits, rules)
+        Half the planned share? | stress test: payback if we win only half
+    Going abroad | should we go international, where, and how?
+      Why go abroad? | motives: market, efficiency, resources, knowledge
+      Where to go? | CAGE distance per country, size and growth of each market
+      Which international strategy? | internationalisation matrix: cost vs local pressure
+      Do our strengths travel? | regional vs global; VRIO outside the home market
+      How to enter each country? | run the Market entry plan: share, mode, payback
+      Does it add value? | ADDING scorecard: margin, not just volume
+      Decision: which countries, which way? | regional before global, one KPI per country
+      What could go wrong abroad? | political, currency and cultural risk; one pilot country
+    M&A: buying a company | should we buy Y, and at what price? @u12-ma
+      Why buy, not build or ally? | the deal's goal: growth, capabilities, market power
+      What is Y worth on its own? | standalone value: EBITDA × sector multiple
+        Y's market | life-cycle phase, concentration, substitutes; five forces
+        Y's results | market share, last years' trend, revenue, cost structure
+      Which synergies (sinergias)? | value chain overlap; PV = yearly synergy after tax / rate
+        Cost synergies | staff, technology, buildings, economies of scale
+        Revenue synergies | both products in both networks, new countries
+        Other gains | reputation, stability, diversification
+      What is the most we can pay? | standalone + PV of synergies − integration costs @u12-ma-f2
+        Is the price fair? | the premium must stay below the net synergies @u12-ma-f3
+        Can we fund it? | cash or debt, and the other projects that need it
+      Decision: buy, and up to what price? | offer below the walk-away price, or walk away
+      What could break the deal? | then the integration plan: 7S, Lewin, who leads
+        Failed integration | one-off costs, culture clash; synergies never arrive
+        Customers and rivals | customer reaction, competitive response, brand image
+        Antitrust and legal | approval, contracts, hidden liabilities
+    Increase profitability | profits are falling: why, and how to fix it? @u12-profitability
+      What margin, by when? | the profit target and the gap to close
+      Is it us or the whole industry? | benchmark margins vs rivals; five forces, life cycle
+      Which revenue driver fell? | profit tree: customers × frequency × spend @u12-profitability-f2
+        Fewer customers? | win new ones or keep current ones: churn vs CAC
+          Win new ones | marketing, wider range, new segments, channels
+          Keep current ones | customer experience, features, fair price
+          Room to serve more? | capacity: new sites, more customers per site
+        Lower spend per customer? | add-on services, bundles, price
+        Less frequent purchases? | loyalty, seasonality, opening hours
+      Which cost driver rose? | each cost as % of sales; value chain, cost drivers
+        Variable costs | COGS, packaging, delivery, commissions, fuel
+        Fixed costs | rent, insurance, depreciation, overheads; DOL, break-even @u12-profitability-f4
+      Which levers fit our strategy? | generic strategies, Bowman's clock
+        If we differentiate | raise frequency and spend before cutting price
+        If we compete on cost | commodity (interchangeable, no brand): scale, purchasing
+        Is a price cut worth it? | volume needed = old / new contribution − 1 @u12-profitability-f3
+      Can we buy scale? | merger or acquisition: cost synergies vs the profit gap
+      Decision: two or three levers | on the node that moved, each with its € effect
+      What if rivals respond? | they match prices; quick wins first, track the margin
+    Growth strategy | how do we grow from €A to €B? @u12-growth
+      How big is the growth gap? | gap (brecha de crecimiento) = target − base × (1 + g)ⁿ @u12-growth-f2
+      Where can we grow? | Ansoff and market sizing: each option in € @u12-growth-f3
+        Same products, same customers | penetration: least risk
+        New products | product development for current customers
+        New markets or countries | market development: see Going abroad
+        New business | diversification: riskiest, needs a link to our capabilities
+      Which businesses get the money? | BCG, GE-McKinsey: invest, hold, harvest, divest
+      How do we grow? | organic, alliance or acquisition: control, speed, cost
+      Can we do it, and does it pay? | VRIO, funding, NPV and payback per option
+      Decision: which options close the gap? | add risk-weighted € (€ × probability) until it closes
+      What if the biggest option slips? | sequence the options; keep a plan B ready
+    Comparison of business models | model A or model B? @u12-business-models
+      What must the model deliver? | growth, margin or cash; sketch A and B on the BMC
+      How does each make money? | who pays, for what, how often; MIT digital models @u12-business-models-f3
+        Customers and retention | how many, and how long they stay (churn)
+        Spend per customer | price, add-on services, purchase frequency
+      What does each cost? | acquisition cost (CAC), platform; fixed vs variable
+      What is a customer worth? | LTV = yearly contribution / churn; LTV/CAC 3 or more @u12-business-models-f2
+      How big must it get? | break-even customers = fixed costs / contribution
+      Decision: which model? | the better LTV/CAC we can fund; payback in months
+      What if churn rises? | stress the LTV; cash needed while the base builds up
+        Rivals' model | which model they use and how they will react
+        Platform risk | dependence on the platform, cannibalising the old model
+    Supply chain and operations | how do we cut costs or serve better? @u12-operations
+      Cost, speed or quality? | which problem, how big, against which benchmark
+      How much demand do we serve? | customers, order volume, peaks vs average
+      Can we buy better? | five forces supplier power, make or buy
+        How many suppliers, where? | dependence on one, supplier power
+        Raw materials | price, quality, availability; share of COGS each
+        Pay suppliers less | renegotiate current contracts or find new suppliers
+      Where does production lose capacity? | OEE = availability × performance × quality @u12-operations-f2
+        Hidden capacity | raise efficiency before buying a new line @u12-operations-f3
+        Packaging cost | per unit, and damage in transit
+      How do goods reach customers? | value chain logistics; transaction costs
+        Transport: own or outsourced? | cost per delivery vs control lost
+        Storage costs | stock days, cost of holding stock, damaged material
+      Is service good enough? | lead time, defects, claims; BSC process KPIs
+      Decision: which levers first? | raise OEE before capex; each lever in €
+      What could the cuts break? | less stock can hurt service; pilot one site first
+    Launching a product or startup | should we launch X, and how? @u12-launch
+      What must the launch prove? | goal, budget, months of runway
+      Who has the problem? | Lean Canvas: the pain, today's fix, willingness to pay
+      Is the market big enough? | market sizing: TAM, SAM, SOM; plan on the SOM @u12-launch-f2
+      Why would customers pick us? | edge vs substitutes: ERRC, generic strategies
+      Do the unit economics work? | CAC, LTV, break-even customers, cash burn
+      How do we reach the first customers? | first segment, channel, partners; CAC per channel
+      How do we test it cheaply? | Lean Startup: MVP, build, measure, learn
+      Decision: launch, test or drop? | SOM vs break-even; go only past a set threshold @u12-launch-f3
+      What would make us stop? | riskiest assumption first; persevere, iterate or pivot
+    A plan that is not delivering | why is the plan failing, and what now? @u12-turnaround
+      What did the plan promise? | targets by unit, product or country, and by when
+      Where is the gap? | variance (desviación) = actual − plan, unit by unit @u12-turnaround-f3
+        Attainment by unit | actual / plan, margin, share of the total
+        Non-financial signals | lead time, claims, staff turnover
+      Wrong strategy or wrong execution? | formulation × implementation matrix @u12-turnaround-f2
+        Does the strategy fit the market? | five forces, internationalisation matrix
+        Where does execution break? | 7S: the weakest link; structure, leadership
+      What do we fix? | strategy, organisation, mode, or exit; Lewin for change
+        Fix the incentives | pay for margin, not for units sold
+        Each unit: fix, change mode or exit | cost of exit vs cost of staying
+      Decision: the CEO's proposal | strategy in one line, three decisions, new target
+      How will the board know it works? | Balanced Scorecard: 5 to 8 KPIs with targets
+        Leading KPIs | lead time, claims, staff trained: they move before margin
+        Triggers to correct or exit | a kill rule per unit, with a date

@@ -60,25 +60,25 @@ def fig_swot():
     r1, r2, RH = 100, 220, 112
     s.box(L, hy, LW, hh, "each cell uses its row (inside) to answer its column (outside)", tone="none", size=10.5,
           title="Cross-SWOT (DAFO cruzado)", title_size=12)
-    s.box(c1, hy, CW, hh, "online growth · resale and repair · rules that reward a traceable supply chain",
+    s.box(c1, hy, CW, hh, "online growth, resale and repair, rules that reward a traceable supply chain",
           tone="green", title="Opportunities (oportunidades)", size=10.5, title_size=11.5)
-    s.box(c2, hy, CW, hh, "ultra-fast online rivals (Shein) · EU rules on textile waste and design · freight and cotton costs",
+    s.box(c2, hy, CW, hh, "ultra-fast online rivals (Shein), EU rules on textile waste and design, freight and cotton costs",
           tone="red", title="Threats (amenazas)", size=10.5, title_size=11.5)
-    s.box(L, r1, LW, RH, "design-to-store in weeks · production close to Spain · prime stores plus online · net cash",
+    s.box(L, r1, LW, RH, "design-to-store in weeks, production close to Spain, prime stores plus online, net cash",
           tone="blue", title="Strengths (fortalezas)", size=10.5, title_size=11.5)
-    s.box(L, r2, LW, RH, "dependence on Zara · higher labour cost near Spain · fast-fashion image vs sustainability",
+    s.box(L, r2, LW, RH, "dependence on Zara, higher labour cost near Spain, fast-fashion image vs sustainability",
           tone="orange", title="Weaknesses (debilidades)", size=10.5, title_size=11.5)
     cells = [
-        (c1, r1, "SO · offensive (ofensiva)", "Use the fast, controlled chain to scale online and resale (Zara Pre-Owned) with little stock risk.", "green"),
-        (c2, r1, "ST · defensive (defensiva)", "Answer ultra-fast rivals with speed plus quality and a traceable chain they cannot show.", "blue"),
-        (c1, r2, "WO · reorientation (reorientación)", "Grow the other brands online and abroad so the group depends less on Zara.", "orange"),
-        (c2, r2, "WT · survival (supervivencia)", "Cut waste and raise recycled fibres before EU rules turn the image problem into a cost.", "red"),
+        (c1, r1, "SO: offensive (ofensiva)", "Use the fast, controlled chain to scale online and resale (Zara Pre-Owned) with little stock risk.", "green"),
+        (c2, r1, "ST: defensive (defensiva)", "Answer ultra-fast rivals with speed plus quality and a traceable chain they cannot show.", "blue"),
+        (c1, r2, "WO: reorientation (reorientación)", "Grow the other brands online and abroad so the group depends less on Zara.", "orange"),
+        (c2, r2, "WT: survival (supervivencia)", "Cut waste and raise recycled fibres before EU rules turn the image problem into a cost.", "red"),
     ]
     for x, y, t, b, c in cells:
         s.rect(x, y, CW, RH, fill="white", stroke=c, sw=1.4)
         s.rect(x, y, 6, RH, fill=c, stroke=c, rx=3)
         s.box(x + 6, y, CW - 6, RH, b, tone="none", title=t, size=10.5, title_size=11, color="fg")
-    s.text(320, 350, "Rows: what the company controls (inside) · Columns: what it does not control (outside)", size=10.5, color="muted", italic=True)
+    s.text(320, 350, "Rows: what the company controls (inside); Columns: what it does not control (outside)", size=10.5, color="muted", italic=True)
     return s.render()
 
 
@@ -135,7 +135,7 @@ def fig_value_chain():
         for ln in lines:
             s.text(tx, yy, ln, size=10.5, bold=True)
             yy += 13
-        s.text(tx, yy, "(%s)" % es, size=9.5, color="muted")
+        s.text(tx, yy, "(%s)" % es, size=9, color="muted")
         yy += 16
         for ln in wrap(note, w - 28, 9.5):
             s.text(tx, yy, ln, size=9.5)
@@ -159,10 +159,10 @@ def fig_value_chain():
 
 def mini_value_chain():
     s = Svg(200, 110, "Small value chain: a support band on top, five primary chevrons, one highlighted, and the margin tip.")
-    s.rect(6, 14, 150, 18, fill="blue_s", stroke="blue", rx=3)
-    s.text(81, 27, "support × 4", size=9.5, color="blue", bold=True)
+    s.rect(6, 14, 142, 18, fill="blue_s", stroke="blue", rx=3)
+    s.text(77, 27, "support × 4", size=9.5, color="blue", bold=True)
     labs = ["In", "Ops", "Out", "M&S", "Serv"]
-    w = 30
+    w = 28
     for i, t in enumerate(labs):
         x = 6 + i * w
         hl = i == 2
@@ -170,8 +170,8 @@ def mini_value_chain():
         pts = [(x, 38), (x + w - 3, 38), (x + w + 3, 56), (x + w - 3, 74), (x, 74), (x + (0 if i == 0 else 6), 56)]
         s.polygon(pts, fill=f, stroke=st, sw=1)
         s.text(x + w / 2 + 2, 60, t, size=9, color="white" if hl else "fg", bold=hl)
-    s.polygon([(160, 14), (174, 14), (196, 44), (174, 74), (160, 74)], fill="green_s", stroke="green", sw=1.2)
-    s.text(176, 48, "margin", size=9, color="green", bold=True)
+    s.polygon([(154, 14), (168, 14), (196, 44), (168, 74), (154, 74)], fill="green_s", stroke="green", sw=1.2)
+    s.text(171, 48, "margin", size=9, color="green", bold=True)
     s.text(100, 96, "cost vs value, activity by activity", size=9.5, color="fg")
     return s.render()
 
@@ -337,9 +337,10 @@ def fig_bcg():
     def by(g):
         return Y0 - g * 13
 
+    # quadrant tints are background zones, drawn as paths: the cash arrows are meant to cross them
     quads = [(X0, Y1, "blue_s"), (240, Y1, "orange_s"), (X0, 170, "green_s"), (240, 170, "red_s")]
     for x, y, f in quads:
-        s.rect(x, y, 160, 130, fill=f, stroke="white", rx=0, sw=2)
+        s.path("M%d,%d h160 v130 h-160 Z" % (x, y), color="white", fill=f, sw=2)
     s.text(86, 56, "Stars (estrellas)", size=10.5, bold=True, color="blue", anchor="start")
     s.text(394, 56, "Question marks (dilemas)", size=10.5, bold=True, color="orange", anchor="end")
     s.text(86, 293, "Cash cows (vacas lecheras)", size=10.5, bold=True, color="green", anchor="start")
@@ -362,7 +363,9 @@ def fig_bcg():
         tone = tones[name]
         s.raw('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="0.8" stroke="%s" stroke-width="1"/>' % (cx, cy, rad, C[tone], C[tone]))
         lab = "%s €%dm" % (name, sales)
-        if side == "r":
+        if name == "Coffee":  # two lines, so the label stays left of the share cut-off line
+            s.text(cx + rad + 5, cy - 2, "Coffee\n€120m", size=10, anchor="start", bold=True)
+        elif side == "r":
             s.text(cx + rad + 4, cy + 4, lab, size=10, anchor="start", bold=True)
         elif side == "l":
             s.text(cx - rad - 4, cy + 4, lab, size=10, anchor="end", bold=True)
@@ -397,7 +400,7 @@ def fig_bcg():
         s.text(556, y, "%d" % rival, size=10)
         s.text(592, y, rs, size=10, bold=True)
         s.text(624, y, "%d%%" % g, size=10)
-    s.text(RX, 222, "Rival = largest competitor; if we lead, the second.", size=9.5, color="muted", italic=True, anchor="start")
+    s.text(RX, 222, "If we lead, rival = the second largest.", size=9.5, color="muted", italic=True, anchor="start")
     s.box(RX, 236, 208, 74, "Coffee's cash funds plant drinks (star) and one question mark, energy drinks. Iced tea gets no new money; soups: harvest or sell.",
           tone="green", size=10.5)
     return s.render()
@@ -416,9 +419,9 @@ def mini_bcg():
 
 # ------------------------------------------------------------------ 4.6 McKinsey / GE
 GE = [  # name, competitive position score, attractiveness score, market size €m, our share
-    ("Coffee", 4.2, 2.9, 600, 0.20, "r"),
+    ("Coffee", 4.2, 2.9, 600, 0.20, "t"),
     ("Plant drinks", 3.9, 4.1, 300, 0.15, "r"),
-    ("Energy drinks", 1.95, 3.85, 400, 0.05, "l"),
+    ("Energy drinks", 1.95, 3.85, 400, 0.05, "tr"),
     ("Iced tea", 2.8, 2.2, 250, 0.12, "l"),
     ("Soups", 2.1, 1.7, 150, 0.10, "r"),
 ]
@@ -449,7 +452,11 @@ def fig_ge():
         s.circle(cx, cy, rad, fill="white", stroke=C["blue"], sw=1.4)
         s.path(wedge(cx, cy, rad, sh), color="blue", fill="blue", sw=1)
         lab = name
-        if side == "r":
+        if side == "t":  # above the circle, inside its own cell
+            s.text(cx, cy - rad - 8, lab, size=10, bold=True)
+        elif side == "tr":
+            s.text(X0 + 2 * CWD + 4, cy - rad - 8, lab, size=10, anchor="start", bold=True)
+        elif side == "r":
             s.text(cx + rad + 4, cy + 4, lab, size=10, anchor="start", bold=True)
         else:
             s.text(cx - rad - 4, cy + 4, lab, size=10, anchor="end", bold=True)
@@ -481,7 +488,7 @@ def fig_ge():
     s.line(RX, y - 9, 630, y - 9, color="line")
     s.text(RX, y + 4, "Total 1.95 → weak", size=10.5, bold=True, color="orange", anchor="start")
     s.box(RX, y + 16, 226, 44, "High × weak: invest selectively (a partner, a niche) or exit", tone="orange", size=10.5)
-    s.text(RX, y + 76, "circle = market size · dark slice = our share", size=9.5, color="muted", italic=True, anchor="start")
+    s.text(RX, y + 76, "circle = market size; dark slice = our share", size=9.5, color="muted", italic=True, anchor="start")
     return s.render()
 
 
@@ -545,9 +552,9 @@ def fig_adl():
         s.circle(cx, cy, rad, fill=C["blue"], stroke=C["blue"], sw=1)
         s.text(cx + rad + 3, cy + 4, name, size=10, anchor="start", bold=True)
     RX, RW = 480, 150
-    zones = [("Zone I · natural development", "invest to grow with the market or hold the lead and generate cash", "green"),
-             ("Zone II · selective development", "improve the position, find a niche or prove the business is viable", "orange"),
-             ("Zone III · withdrawal", "harvest the cash, sell or close", "red")]
+    zones = [("Zone I: natural development", "invest to grow with the market or hold the lead and generate cash", "green"),
+             ("Zone II: selective development", "improve the position, find a niche or prove the business is viable", "orange"),
+             ("Zone III: withdrawal", "harvest the cash, sell or close", "red")]
     for i, (t, b, c) in enumerate(zones):
         s.box(RX, 40 + i * 86, RW, 76, b, title=t, tone=c, size=10, title_size=10.5)
     s.text(RX + RW / 2, 306, "circle area = sales", size=9.5, color="muted", italic=True)
@@ -567,6 +574,227 @@ def mini_adl():
     return s.render()
 
 
+# ------------------------------------------------------------------ backup slides
+def fig_swot_termo():
+    """4.1.1 backup: Termoibérica's SWOT with a case number per item and two crossings."""
+    s = Svg(640, 348, "Termoibérica SWOT: strengths and weaknesses on the left, threats and opportunities on the right, each with a number "
+                      "from the case; in the middle the ST crossing (defend Iberia on service) and the WO crossing (fix service in Chile).")
+    s.text(105, 18, "Inside: what it controls", size=10.5, bold=True, color="muted")
+    s.text(320, 18, "Crossing = a strategy", size=10.5, bold=True, color="muted")
+    s.text(535, 18, "Outside: what it does not", size=10.5, bold=True, color="muted")
+    s.box(10, 30, 190, 120, "23% of the Iberian market\n1,400 certified installers\n9.8% operating margin, above the European average",
+          title="Strengths (fortalezas)", tone="blue", size=10, title_size=11)
+    s.box(10, 170, 190, 120, "9.9% of sales abroad (plan: 18%)\n12-week lead time to Chile\ndecisions centralised in Paterna",
+          title="Weaknesses (debilidades)", tone="orange", size=10, title_size=11)
+    s.box(440, 30, 190, 120, "Asian rivals 20% cheaper in Iberia\nand 35% cheaper in Mexico", title="Threats (amenazas)", tone="red",
+          size=10, title_size=11)
+    s.box(440, 170, 190, 120, "EU renovation subsidies\nenergy-efficiency rules in Chile", title="Opportunities (oportunidades)",
+          tone="green", size=10, title_size=11)
+    s.box(236, 50, 168, 80, "defend Iberia on service and certified installation, not on price", title="ST: defensive", tone="white",
+          size=10, title_size=11)
+    s.box(236, 190, 168, 80, "spare parts in Santiago and certified local installers turn Chile's rules into sales", title="WO: reorientation",
+          tone="white", size=10, title_size=11)
+    for y in (90, 230):
+        s.arrow(201, y, 235, y, color="muted", sw=1.4)
+        s.arrow(405, y, 439, y, color="muted", sw=1.4)
+    s.box(10, 300, 620, 42, "**The other two crossings.** SO: use the installer model to capture subsidised renovation demand. "
+                            "WT: in Mexico, where cost pressure is extreme and the product does not fit, refocus the range or exit.",
+          tone="grey", size=10.5)
+    return s.render()
+
+
+VC_COST = [("Inbound logistics", 40, 35), ("Operations", 150, 120), ("Outbound logistics", 60, 40), ("Marketing and sales", 50, 50),
+           ("Service", 10, 10), ("Support activities", 40, 45)]
+
+
+def fig_cost_gap():
+    """4.2.1 backup: cost per table by activity against the benchmark rival, at the same price."""
+    s = Svg(640, 332, "Cost per table by value-chain activity for Mesa Viva and its rival, both selling at 400 euros: Mesa Viva 350 against 300; "
+                      "the 50-euro gap is 30 in operations, 20 in outbound logistics, 5 in inbound and minus 5 in support.")
+    X, k, y0, rh = 140, 1.6, 40, 34
+    s.text(10, 18, "Cost per table (€); both sell at €400", size=11, bold=True, anchor="start")
+    s.legend(236, 18, [("orange", "Mesa Viva"), ("blue", "benchmark rival")], size=10)
+    s.text(466, 18, "Gap", size=10.5, bold=True, color="muted", anchor="end")
+    for i, (act, us, rv) in enumerate(VC_COST):
+        y = y0 + i * rh
+        s.text(X - 8, y + 15, act, size=10.5, bold=True, anchor="end")
+        for j, (v, c) in enumerate([(us, "orange"), (rv, "blue")]):
+            yy = y + 2 + j * 13
+            s.rect(X, yy, k * v, 11, fill=c, stroke=c, rx=2, opacity=0.85)
+            s.text(X + k * v + 5, yy + 9.5, "%d" % v, size=10, bold=True, anchor="start")
+        g = us - rv
+        s.text(466, y + 16, ("+€%d" % g) if g > 0 else ("−€%d" % -g if g < 0 else "0"), size=11, bold=True,
+               color="red" if g > 0 else ("green" if g < 0 else "muted"), anchor="end")
+    s.line(X, y0 - 4, X, y0 + 6 * rh - 6, color="muted", sw=1.2)
+    s.box(484, 34, 146, 202, "operations €30 (60%)\noutbound €20 (40%)\ninbound €5\nsupport −€5: the rival spends a little more here",
+          title="Where the €50 gap is", tone="orange", size=10.5, title_size=11)
+    s.box(10, 248, 620, 74, "Mesa Viva: 40 + 150 + 60 + 50 + 10 + 40 = €350 → margin 400 − 350 = **€50 (12.5%)**. Rival: 35 + 120 + 40 + 50 + 10 "
+                            "+ 45 = €300 → margin **€100 (25%)**. Fix operations (OEE, layout) and outbound (flat-pack, routes), not "
+                            "“costs everywhere”: closing both gaps doubles the margin.", tone="green", size=10.5)
+    return s.render()
+
+
+VRIO_TERMO = [
+    ("Paterna plant", "rivals have plants too", ["y", "n", "", ""], "Competitive parity", "grey"),
+    ("Heat-pump efficiency", "Japanese and Chinese groups can match it in a few product cycles", ["y", "y", "n", ""], "Temporary advantage", "orange"),
+    ("1,400 certified installers", "built since 1987: trust and a points programme", ["y", "y", "y", "y"], "Sustained advantage (in Iberia)", "green"),
+    ("Climas del Norte (€11m)", "a developer network, but the product and the decisions do not fit", ["y", "y", "y", "n"], "Unused advantage", "purple"),
+]
+
+
+def fig_vrio_termo():
+    """4.3.1 backup: the VRIO ladder run on four Termoibérica resources."""
+    s = Svg(640, 304, "VRIO table for four Termoibérica resources: the Paterna plant gives parity, product efficiency a temporary advantage, "
+                      "the 1,400 installers a sustained advantage in Iberia and the Mexican distributor an unused advantage.")
+    cols = [("V", 255), ("R", 305), ("I", 355), ("O", 405)]
+    s.text(10, 26, "Resource (Termoibérica)", size=10.5, bold=True, color="muted", anchor="start")
+    for t, x in cols:
+        s.text(x, 26, t, size=12, bold=True, color="blue")
+    s.text(535, 26, "Outcome", size=10.5, bold=True, color="muted")
+    for i, (r, d, marks, out, tone) in enumerate(VRIO_TERMO):
+        y = 38 + i * 60
+        s.box(10, y, 220, 52, d, title=r, tone="white", size=10, title_size=10.5, align="start")
+        for (t, x), m in zip(cols, marks):
+            if m == "y":
+                s.circle(x, y + 26, 11, tone="solid_green", text="✓", size=11, bold=True)
+            elif m == "n":
+                s.circle(x, y + 26, 11, tone="solid_red", text="✕", size=11, bold=True)
+            else:
+                s.text(x, y + 30, "–", size=12, color="line")
+        s.box(440, y + 6, 190, 40, out, tone=tone, size=10.5, bold=True)
+    s.text(320, 292, "Stop at the first ✕: it names the outcome. Abroad the network hardly exists (35, 22 and 0 installers).",
+           size=10.5, color="fg")
+    return s.render()
+
+
+def fig_fullprice_calc():
+    """4.4.1 backup: revenue from 600 of list value at 60%, 70% and 80% sold at full price."""
+    s = Svg(640, 340, "Stacked bars of revenue from 600 million euros of list value: 504 million at 60% full price, 528 at 70% and 552 at "
+                      "80%; the gap to the best is 48 million a year and the 70% target is worth 24 million.")
+    base, k, bw = 292, 0.45, 84
+    s.line(30, base - 600 * k, 400, base - 600 * k, color="muted", sw=1.2, dash="5 3")
+    s.text(400, base - 600 * k - 6, "list value €600m", size=10, color="muted", anchor="end", italic=True)
+    scen = [("today", "60% full price", 0.6, None), ("target", "70% full price", 0.7, "+24"), ("best in group", "80% full price", 0.8, "+48")]
+    for i, (t, sub, fp, gain) in enumerate(scen):
+        x = 50 + i * 120
+        full, mark = 600 * fp, 600 * (1 - fp) * 0.6
+        s.rect(x, base - full * k, bw, full * k, fill="blue", stroke="blue", rx=2, opacity=0.85)
+        s.rect(x, base - (full + mark) * k, bw, mark * k, fill="orange", stroke="orange", rx=2, opacity=0.85)
+        s.text(x + bw / 2, base - full * k / 2, "%.0f" % full, size=10.5, bold=True, color="#ffffff", valign="middle")
+        s.text(x + bw / 2, base - full * k - mark * k / 2, "%.0f" % mark, size=10.5, bold=True, color="#ffffff", valign="middle")
+        s.text(x + bw / 2, base - (full + mark) * k - 6, "€%.0fm" % (full + mark) + (" (%s)" % gain if gain else ""), size=10.5,
+               bold=True, color="green" if gain else "fg")
+        s.text(x + bw / 2, base + 14, t, size=10.5, bold=True)
+        s.text(x + bw / 2, base + 27, sub, size=10, color="muted")
+    s.line(30, base, 400, base, color="muted")
+    s.legend(30, 334, [("blue", "sold at full price"), ("orange", "sold at 40% off")], size=10)
+    s.box(424, 40, 206, 132, "600 × (0.6 + 0.4 × 0.6) = **504**\n600 × (0.7 + 0.3 × 0.6) = **528**\n600 × (0.8 + 0.2 × 0.6) = **552**",
+          title="Revenue = list value × (full-price share + rest × 0.6)", tone="white", size=10.5, title_size=10.5)
+    s.box(424, 184, 206, 116, "gap to the best: 552 − 504 = **€48m** a year. Target 70% by 2028: 528 − 504 = **€24m** = 600 × 0.10 × 0.40",
+          title="What the gap is worth", tone="orange", size=10.5, title_size=11)
+    return s.render()
+
+
+BCG_TOOLS = [("Power tools", 200, 4, "200 / 150 = 1.33", "Cash cow", "green"),
+             ("Garden robots", 30, 25, "30 / 20 = 1.5 (we lead)", "Star", "blue"),
+             ("Hand tools", 60, 1, "60 / 180 = 0.33", "Dog", "red"),
+             ("Smart sensors", 10, 30, "10 / 40 = 0.25", "Question mark", "orange")]
+
+
+def fig_bcg_tools():
+    """4.5.1 backup: relative share and box worked for each business of a tools group."""
+    s = Svg(640, 300, "Calculation table for a tools group: power tools relative share 1.33 and growth 4% (cash cow), garden robots 1.5 and 25% "
+                      "(star), hand tools 0.33 and 1% (dog), smart sensors 0.25 and 30% (question mark); a small BCG grid shows the result.")
+    hy = 24
+    for x, t, a in [(10, "Business", "start"), (150, "Sales €m", "middle"), (204, "Growth", "middle"), (250, "RS = sales / largest rival", "start"),
+                    (388, "Box", "start")]:
+        s.text(x, hy, t, size=10, bold=True, color="muted", anchor=a)
+    s.line(10, hy + 6, 478, hy + 6, color="line")
+    for i, (n, sales, g, rs, box, tone) in enumerate(BCG_TOOLS):
+        y = 56 + i * 40
+        s.text(10, y, n, size=10.5, bold=True, anchor="start")
+        s.text(150, y, "%d" % sales, size=10.5)
+        s.text(204, y, "%d%%" % g, size=10.5, bold=g > 10, color="fg")
+        s.text(250, y, rs, size=10.5, anchor="start")
+        s.pill(388, y - 13, box, tone=tone, size=10)
+    s.text(10, 210, "Cut-offs: growth above 10% is high; relative share above 1 means we lead.", size=10, color="muted", italic=True, anchor="start")
+    gx, gy, cw, ch = 500, 30, 64, 74
+    cells = [("Star", "garden robots", "blue"), ("Question mark", "smart sensors", "orange"), ("Cash cow", "power tools", "green"), ("Dog", "hand tools", "red")]
+    for j, (t, b, tone) in enumerate(cells):
+        s.box(gx + (j % 2) * (cw + 4), gy + (j // 2) * (ch + 4), cw, ch, b, title=t, tone=tone, size=9.5, title_size=10, pad=4)
+    s.vtext(gx - 10, gy + ch + 2, "market growth →", size=9.5, color="muted", bold=False)
+    s.text(gx + cw + 2, gy + 2 * ch + 20, "high ← relative share → low", size=9.5, color="muted")
+    s.box(10, 226, 620, 66, "Power tools are 200 / 300 = **67%** of sales: they fund the group. Cash goes first to garden robots, to keep the lead "
+                            "while the market grows 25%; then to smart sensors only with a credible path to leadership (a partner or an "
+                            "acquisition), otherwise exit. Hand tools: harvest or sell.", tone="green", size=10.5)
+    return s.render()
+
+
+GE_COFFEE = {"a": [("size", 0.20, 4), ("growth", 0.30, 2), ("margins", 0.20, 3), ("rivalry", 0.15, 3), ("barriers", 0.15, 3)],
+             "p": [("relative share", 0.30, 5), ("brand", 0.25, 4), ("distribution", 0.25, 4), ("cost", 0.20, 3.5)]}
+
+
+def fig_ge_coffee():
+    """4.6.1 backup: coffee's attractiveness and position built factor by factor."""
+    s = Svg(640, 300, "Two stacked bars on a 1 to 5 scale: coffee's industry attractiveness adds to 2.9 (medium) and its competitive position "
+                      "to 4.2 (strong); the GE verdict is to invest selectively to hold the lead.")
+    X, k = 150, 90
+    rows = [("a", "Attractiveness", 36, "blue", ["low", "medium", "high"]), ("p", "Position", 132, "orange", ["weak", "medium", "strong"])]
+    for key, name, y, tone, bands in rows:
+        for b, (lo, hi) in zip(bands, [(0, 7 / 3), (7 / 3, 11 / 3), (11 / 3, 5)]):
+            s.text(X + k * (lo + hi) / 2, y - 6, b, size=10, color="muted")
+        s.rect(X, y, k * 5, 26, fill="grey", stroke="light", rx=3)
+        for cut in (7 / 3, 11 / 3):
+            s.line(X + k * cut, y - 4, X + k * cut, y + 30, color="muted", sw=1.1, dash="3 3")
+        s.text(X - 10, y + 17, name, size=11, bold=True, color=tone, anchor="end")
+        x, tot = X, 0
+        for i, (f, w, sc) in enumerate(GE_COFFEE[key]):
+            v = w * sc
+            s.rect(x, y + 3, k * v, 20, fill=C[tone] if i % 2 == 0 else C[tone + "_s"], stroke=C[tone], rx=2, sw=1)
+            s.text(x + k * v / 2, y + 13, "%.2f" % v, size=9.5, bold=True, color="#ffffff" if i % 2 == 0 else C["fg"], valign="middle")
+            x += k * v
+            tot += v
+        s.text(x + 6, y + 17, "= %.1f" % tot, size=11, bold=True, color=tone, anchor="start")
+        s.text(10, y + 50, " + ".join("%s %.2f × %g" % (f, w, sc) for f, w, sc in GE_COFFEE[key]) + " = **%.1f**" % tot, size=10.5,
+               anchor="start")
+    s.box(10, 206, 306, 86, "medium attractiveness (2.9) × strong position (4.2): the green zone next to the top-left corner. Invest "
+                            "selectively to hold the lead and keep costs down.", title="GE verdict", tone="green", size=10.5, title_size=11)
+    s.box(326, 206, 304, 86, "relative share 2.0, market growth 4%. GE agrees coffee is strong, but medium attractiveness earns a "
+                             "maintenance budget, not a growth one; its cash goes to plant drinks.", title="BCG said: cash cow", tone="blue",
+          size=10.5, title_size=11)
+    return s.render()
+
+
+def _lc_y(x):
+    """Industry sales curve for the life-cycle backup slide (a bell peaking in maturity)."""
+    return 205 - 140 * math.exp(-((x - 380) / 150) ** 2)
+
+
+def fig_adl_lifecycle():
+    """4.7.1 backup: three businesses of an energy-equipment group on the life cycle, each with its ADL zone."""
+    s = Svg(640, 304, "Industry life-cycle curve in four stages with three businesses: hydrogen electrolysers in the embryonic stage with a weak "
+                      "position (zone II), heat pumps in growth with a favourable position (zone I), gas boilers in ageing with a strong "
+                      "position (zone II, edge of zone I).")
+    for x in (175, 320, 465):
+        s.line(x, 30, x, 212, color="line", dash="4 3")
+    for x, t in [(102, "Embryonic (nuevo)"), (247, "Growth (crecimiento)"), (392, "Maturity (madurez)"), (537, "Ageing (declive)")]:
+        s.text(x, 228, t, size=10.5, bold=True, color="muted")
+    s.path("M" + " L".join("%.1f,%.1f" % (x, _lc_y(x)) for x in range(30, 612, 6)), color="blue", sw=2.2)
+    s.text(392, 52, "industry sales", size=10, color="blue", italic=True)
+    # each label sits on the open side of the curve, clear of the stage dividers
+    dots = [(110, "1", "weak", 0, -36, "middle"), (262, "2", "favourable", -14, -19, "end"), (545, "3", "strong", 15, -23, "start")]
+    for x, n, pos, dx, dy, anc in dots:
+        y = _lc_y(x)
+        s.circle(x, y, 10, tone="solid_dark", text=n, size=10, bold=True)
+        s.text(x + dx, y + dy, "position:\n" + pos, size=10, bold=True, color="fg", anchor=anc)
+    cards = [("1. Hydrogen electrolysers", "embryonic × weak → **zone II**: prove it with a partner or a pilot and a deadline", "orange"),
+             ("2. Heat pumps", "growth × favourable → **zone I**: invest to grow with the market and reach strong", "green"),
+             ("3. Gas boilers", "ageing × strong → **zone II**, edge of I: cash, maintenance only, plan the exit", "orange")]
+    for i, (t, b, tone) in enumerate(cards):
+        s.box(10 + i * 210, 238, 200, 60, b, title=t, tone=tone, size=10, title_size=10.5)
+    return s.render()
+
+
 # ------------------------------------------------------------------ chapters
 CHAPTERS = [
     dict(
@@ -581,6 +809,15 @@ CHAPTERS = [
                "external <b>opportunities</b> (oportunidades) and <b>threats</b> (amenazas). On its own it is a diagnosis. The <b>cross-SWOT</b> "
                "(DAFO cruzado) crosses each inside box with each outside box and gives four kinds of strategy: offensive (SO), defensive (ST), "
                "reorientation (WO) and survival (WT).",
+            ft="Cross-SWOT for Inditex: four crossed strategies",
+            side=["Rows are inside (what the firm controls), columns outside; each cell uses its row to answer its column.",
+                  "O and T come from PESTEL (3.2.1) and the five forces (3.3.1); S and W from the value chain (4.2.1) and VRIO (4.3.1)."],
+            figs=[dict(t="Termoibérica's SWOT: one case number per item", fig=fig_swot_termo(),
+                       cap="Termoibérica, the class case: each SWOT item with its number from the exhibits, and two of the four crossings "
+                           "(worked example 4 below).",
+                       side=["Every item carries a number from the case; a SWOT line without one earns no points.",
+                             "The arrows show two crossings: a strength used against a threat (ST), a weakness fixed to seize an opportunity (WO).",
+                             "The weaknesses abroad (lead time, no installers) are what the 7S (10.2.1) and the BSC (10.7.1) later fix."])],
             fig=fig_swot(),
             cap="A cross-SWOT for Inditex built from public facts. Rows are inside (what the company controls), columns are outside (what it does "
                 "not); each cell is a strategy that uses its row to answer its column.",
@@ -627,6 +864,15 @@ CHAPTERS = [
                "logistics, marketing and sales, service) and <b>four support activities</b> (procurement, technology development, human resource "
                "management, firm infrastructure). Value is what buyers are willing to pay; the <b>margin</b> is that value minus the cost of all the "
                "activities. Advantage often lives in the <b>links</b> (interrelaciones) between activities, and with suppliers' and customers' chains.",
+            ft="Inditex's value chain: nine activities and the key link",
+            side=["Support activities span the whole chain on top; primary activities flow left to right towards the margin.",
+                  "The dashed arrow is the link from store sales back to production: advantage often sits in links, not boxes (6.2.1).",
+                  "Bottom: the same chain in four steps from your framework; OEE measures the production step (5.6.1)."],
+            figs=[dict(t="The calculation: Mesa Viva's cost gap by activity", fig=fig_cost_gap(),
+                       cap="Mesa Viva, a fictional furniture maker (worked example 5 below): cost per table by activity against its benchmark rival.",
+                       side=["Orange = Mesa Viva, blue = the rival, activity by activity; the right column is the gap in € per table.",
+                             "Same price, so the whole margin gap is cost: €50 a table, 60% of it in operations.",
+                             "Cost by activity is how a cost leader finds its sources (6.2.1); the rival's figures are a benchmark (4.4.1)."])],
             fig=fig_value_chain(),
             cap="Porter's value chain filled in for Inditex. The dashed arrow is the key link: store sales flow back to design and the chain makes and "
                 "ships what sells within weeks. Bottom: the same chain in your consulting framework.",
@@ -674,6 +920,19 @@ CHAPTERS = [
                "patents, systems), <b>intangible resources</b> (people's know-how, innovation, brand and reputation) and <b>capabilities</b> "
                "(capacidades organizativas): the skill of combining them. A resource gives a <b>sustained</b> advantage only if it is <b>valuable, rare, "
                "hard to imitate and not substitutable</b> (VRIN, in the slides) and the firm is <b>organised</b> to exploit it (the O of VRIO, in the study sheet).",
+            ft="The VRIO ladder: four questions, five outcomes",
+            side=["Go down the green spine while the answer is yes; the first red “no” names the outcome in the middle column.",
+                  "Only the bottom box reaches a sustained advantage: Inditex's quick-response system, a capability rather than one asset.",
+                  "The O (organised) is what the 7S checks: structure, systems and incentives (10.2.1)."],
+            ft2="From resources to capabilities, protected by inimitability",
+            side2=["Left: tangible and intangible resources; the blue box is the capability that combines them.",
+                   "Right: the four reasons rivals cannot copy it; any one of them makes the advantage last.",
+                   "Causal ambiguity is also why copying a benchmark's result rarely works (4.4.1)."],
+            figs=[dict(t="VRIO applied: four Termoibérica resources", fig=fig_vrio_termo(),
+                       cap="The VRIO test run on four Termoibérica resources from the class case (worked example 3 below).",
+                       side=["Read each row left to right and stop at the first ✕: it names the outcome in the last column.",
+                             "Only the installer network passes all four, and only in Iberia: 35, 22 and 0 installers abroad.",
+                             "An unused advantage is an implementation problem: structure and decisions, not resources (10.3.1)."])],
             fig=fig_vrio(),
             cap="The VRIO ladder: ask the questions in order and stop at the first “no”. Examples from fashion retail; the last row is Inditex's quick-response system.",
             fig2=fig2_vrio(),
@@ -718,6 +977,15 @@ CHAPTERS = [
             kp="<b>Benchmarking</b> compares a company's process or result with a reference point (the “bench mark”): the best rival, the best unit "
                "inside the group, or the best firm in another industry at the same function. The aim is to match or beat the competitors' strengths. "
                "It is <b>not imitation or plagiarism</b>: you learn how the result is achieved and adapt it to your own chain.",
+            ft="Benchmarking: five steps and a gap valued in euros",
+            side=["Left: the five steps, with step 3 (measure the gap) highlighted; the dashed arrow says the loop repeats.",
+                  "Right: four KPIs against the best of the strategic group (3.5.1); each gap becomes a target in the BSC (10.7.1)."],
+            figs=[dict(t="The calculation: what the full-price gap is worth", fig=fig_fullprice_calc(),
+                       cap="Moda Norte (fictional): revenue from €600m of list value at three full-price rates; the 70% target is the BSC "
+                           "goal in the text.",
+                       side=["Each bar is revenue from €600m of list value: blue sold at full price, orange at 40% off.",
+                             "Revenue = 600 × (full-price share + rest × 0.6): each 10 points of full-price sales is worth €24m.",
+                             "Lead time drives the gap: stock committed 20 weeks ahead misses demand more often (value chain links, 4.2.1)."])],
             fig=fig_benchmarking(),
             cap="Left: the five steps. Right: Moda Norte, a fictional mid-market fashion chain, against the best chain in its strategic group "
                 "(fictional data); the gap in full-price sales is worth €48m of revenue a year.",
@@ -754,6 +1022,15 @@ CHAPTERS = [
                "and <b>relative market share</b> (our sales divided by the largest rival's; cut-off 1, on a log scale). Four boxes: <b>stars</b> "
                "(estrellas), <b>question marks</b> (dilemas), <b>cash cows</b> (vacas lecheras) and <b>dogs</b> (perros or pesos muertos). Circle "
                "size shows each business's weight in group sales.",
+            ft="BCG matrix: Grupo Alba's five businesses and the cash",
+            side=["Circle area = sales; position = relative share (log scale, high on the left) and market growth. Dashed lines are the cut-offs 1 and 10%.",
+                  "Green arrows are cash: from the cow to the star and to one chosen question mark.",
+                  "A business moves through the boxes as its industry ages (6.6.1): question mark, star, cow, dog."],
+            figs=[dict(t="The calculation: placing a tools group on the BCG", fig=fig_bcg_tools(),
+                       cap="A fictional tools group (worked example 1 below): the calculation that places each business, and where the cash goes.",
+                       side=["Compute the relative share first (our sales / largest rival, or / the second if we lead), then read the box.",
+                             "Power tools are 67% of sales: the cow funds the group, so its health matters most.",
+                             "A question mark needs a path to lead: build it, ally or buy (7.4.1)."])],
             fig=fig_bcg(),
             cap="Grupo Alba, a fictional food and drinks group. Circle area is proportional to sales; the green arrows show the cash the cow "
                 "releases to the businesses that need it.",
@@ -799,6 +1076,15 @@ CHAPTERS = [
                "margins, rivalry, entry costs, risk) with <b>competitive position</b> (posición competitiva: relative share, brand, quality, costs, "
                "distribution). Each axis is a <b>weighted score</b> split into high, medium and low, giving nine cells in three zones: invest to grow, "
                "selective investment, harvest or divest. Circles show the size of each market and a slice shows our share of it.",
+            ft="McKinsey/GE matrix: Grupo Alba with weighted scores",
+            side=["Circle area = market size, dark slice = our share; green cells invest, amber select, red harvest or divest.",
+                  "Right: the weighted scores that put energy drinks in the high-attractiveness, weak-position cell.",
+                  "Attractiveness reuses the five-forces drivers (3.3.1) and the market's size and growth (3.6.1)."],
+            figs=[dict(t="The calculation: coffee's two weighted scores", fig=fig_ge_coffee(),
+                       cap="Grupo Alba's coffee business scored on both GE axes (worked example 2 below).",
+                       side=["Each bar adds weight × score, factor by factor, on a 1–5 scale; dashed lines are the cut-offs between bands.",
+                             "Coffee lands at medium attractiveness (2.9) and a strong position (4.2): invest selectively to hold.",
+                             "Compare with BCG (4.5.1): same strong share, but GE adds margins and rivalry to the market side."])],
             fig=fig_ge(),
             cap="Grupo Alba's businesses on the GE matrix: circle area = market size, dark slice = our share. Right: the scoring that places energy "
                 "drinks in the high-attractiveness, weak-position cell.",
@@ -843,6 +1129,15 @@ CHAPTERS = [
                "maturity, ageing) with the business's <b>competitive position</b> on five levels (dominant, strong, favourable, weak, marginal). "
                "Maturity is inversely related to <b>industry risk</b> (riesgo sectorial) and position to <b>competitive risk</b> (riesgo competitivo). "
                "The cells fall in three zones: natural development, selective development and withdrawal.",
+            ft="ADL matrix: industry maturity × competitive position",
+            side=["Columns = the industry's life-cycle stage, rows = position; the cell colour gives the zone and its strategy on the right.",
+                  "Industry risk is highest in embryonic industries; competitive risk is highest for marginal positions.",
+                  "The stages are those of the industry life cycle (6.6.1)."],
+            figs=[dict(t="ADL applied: three businesses on the life cycle", fig=fig_adl_lifecycle(),
+                       cap="An energy-equipment group (worked example 6 below): three businesses on the industry life cycle, each with its ADL zone.",
+                       side=["Each dot is a business at its industry's stage; its card gives the position, the zone and the strategy.",
+                             "One group can hold several zones: the boilers' cash funds the heat pumps and the electrolyser pilot.",
+                             "For a business in decline, the decline matrix (6.6.1) chooses between harvesting and a quick exit."])],
             fig=fig_adl(),
             cap="Grupo Alba's businesses on the ADL matrix (circle area = sales): coffee, plant drinks, energy drinks, iced tea and soups. Industry "
                 "risk falls as the industry matures; competitive risk falls as the position improves.",

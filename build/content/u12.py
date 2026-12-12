@@ -215,7 +215,7 @@ def fig_profit_numbers():
         s.line(jx, min(kids), jx, max(kids), color="muted")
         for ky in kids:
             s.line(jx, ky, (250 if a[0] == 226 else 122), ky, color="muted")
-    s.text(320, 290, "revenue = 100k × 9 × €19; variable = 900k visits × €11", size=10, color="muted")
+    s.text(8, 292, "revenue = 100k × 9 × €19; variable = 900k visits × €11", size=10, color="muted", anchor="start")
     # bridge
     s.text(522, 16, "Profit bridge, €m", size=11.5, bold=True)
     base, k = 220, 46.0
@@ -384,7 +384,7 @@ def fig_ops_numbers():
         w = W * v / 8000
         s.text(x0 - 8, y + 16, lab, size=10.5, anchor="end", bold=True)
         s.rect(x0, y, w, 30, fill="#2f5bd3" if i < 3 else "#1f7a4d", stroke="none", rx=3, opacity=0.88)
-        s.text(x0 + 8, y + 19, "{:,} h · {}".format(v, pct), size=10.5, color="white", anchor="start", bold=True)
+        s.text(x0 + 8, y + 19, "{:,} h; {}".format(v, pct), size=10.5, color="white", anchor="start", bold=True)
         if loss:
             lw = W * (prev - v) / 8000
             s.rect(x0 + w, y, lw, 30, fill="red_s", stroke="red", rx=2, dash="3 2")
@@ -405,7 +405,7 @@ def mini_ops():
             s.arrow(x - 6, 43, x - 1, 43, color="fg", sw=1.1)
     s.text(74, 74, "OEE 65%", size=10, color="orange", bold=True)
     s.text(74, 88, "A × P × Q", size=9, color="muted")
-    s.text(100, 16, "cost · time · quality per step", size=9, color="muted")
+    s.text(100, 16, "cost; time; quality per step", size=9, color="muted")
     return s.render()
 
 
@@ -512,6 +512,294 @@ def mini_turn():
     return s.render()
 
 
+# ------------------------------------------------------------------ backup slides (worked calculations)
+BLUE_C, GREEN_C, ORANGE_C, RED_C, GREY_C = "#2f5bd3", "#1f7a4d", "#b8460f", "#b03a3a", "#8a95a8"
+
+
+def fig_entry_modes():
+    s = Svg(640, 300, "Profit by year for each entry mode at shares of 2, 5 and 8 percent of a 360,000-unit market: the own subsidiary "
+                      "loses 4.32, 2.70 and 1.08 million euros, the distributor loses 0.78 and then earns 0.30 and 1.38.")
+    s.box(8, 8, 196, 40, "units = share × 360,000 a year", tone="grey", size=10.5)
+    s.box(222, 8, 196, 40, "**Own subsidiary**: units × €150 − €5.4m", tone="blue", size=10.5)
+    s.box(436, 8, 196, 40, "**Distributor**: units × €100 − €1.5m", tone="green", size=10.5)
+    s.legend(40, 76, [("solid_blue", "own subsidiary"), ("solid_green", "distributor")], size=10)
+    y0, k = 124, 22.0
+    data = [("year 1 (2%)", "7,200 units", -4.32, -0.78), ("year 2 (5%)", "18,000 units", -2.70, 0.30),
+            ("year 3 (8%)", "28,800 units", -1.08, 1.38)]
+    for i, (yr, un, a, b) in enumerate(data):
+        cx = 40 + 113 * i + 56
+        for j, (v, c) in enumerate([(a, BLUE_C), (b, GREEN_C)]):
+            x = cx - 37 + j * 40
+            h = abs(v) * k
+            top = y0 - h if v > 0 else y0
+            s.rect(x, top, 34, max(h, 1.5), fill=c, stroke=c, rx=2, opacity=0.88)
+            s.text(x + 17, (top - 5) if v > 0 else (y0 + h + 13), ("+%.2f" % v) if v > 0 else ("−%.2f" % -v), size=10, bold=True)
+        s.text(cx, 250, yr, size=10, bold=True)
+        s.text(cx, 263, un, size=10, color="muted")
+    s.line(36, y0, 384, y0, color="muted")
+    s.text(40, 288, "Break-even: own 36,000 units (10.0%), distributor 15,000 (4.2%)", size=10, color="muted", anchor="start")
+    s.box(400, 62, 232, 168, "Own: 7,200 × 150 − 5.4m = **−4.32**; then −2.70 and −1.08: **−8.1** in three years.\n\n"
+                             "Distributor: 7,200 × 100 − 1.5m = **−0.78**; then +0.30 and +1.38: **+0.9**.\n\n"
+                             "Own beats the distributor only above (5.4 − 1.5)m / (€150 − €100) = **78,000 units, 21.7% share**: "
+                             "control has a price.", title="Three years, €m", tone="white", size=10, align="start", valign="top")
+    return s.render()
+
+
+def fig_entry_shop():
+    s = Svg(640, 264, "Break-even of one bakery-café shop in Portugal: 6 euros times 60 percent is 3.60 of contribution per ticket; 300,000 "
+                      "of fixed costs over 3.60 is 83,333 tickets a year, 232 a day, which is 89 percent of the 260 a mature Spanish shop sells.")
+    steps = [("Contribution per ticket", "€6 × 60% = **€3.60**"), ("Tickets a year", "€300k / €3.60 = **83,333**"),
+             ("Tickets a day", "83,333 / 360 days = 231.5, so **232**"), ("Against Spain", "232 / 260 = **89%** of a mature shop")]
+    for i, (t, b) in enumerate(steps):
+        x = 8 + i * 162
+        s.box(x, 12, 138, 62, b, title=t, tone="orange" if i == 3 else "blue", size=10.5, title_size=10.5)
+        if i:
+            s.arrow(x - 23, 43, x - 1, 43, color="fg", sw=1.4)
+    X = lambda v: 40 + v * 560 / 300.0
+    s.rect(X(0), 112, X(232) - X(0), 28, fill="red_s", stroke="red", rx=0)
+    s.rect(X(232), 112, X(300) - X(232), 28, fill="green_s", stroke="green", rx=0)
+    s.text((X(0) + X(232)) / 2, 126, "below 232 tickets a day the shop loses money", size=10.5, color="red", bold=True, valign="middle")
+    s.text((X(260) + X(300)) / 2, 126, "profit", size=10.5, color="green", bold=True, valign="middle")
+    s.line(X(232), 98, X(232), 146, color="fg", sw=1.6)
+    s.line(X(260), 98, X(260), 146, color="green", sw=1.6, dash="4 2")
+    s.text(X(232) - 4, 106, "break-even 232", size=10.5, anchor="end", bold=True)
+    s.text(X(260) + 4, 106, "Spain, mature: 260", size=10.5, anchor="start", bold=True, color="green")
+    for v in (0, 100, 200, 300):
+        s.text(X(v), 158, "%d" % v, size=10, color="muted")
+    s.text(X(100) + 50, 158, "tickets a day per shop", size=10, color="muted", anchor="start")
+    s.text((X(232) + X(260)) / 2, 174, "28 tickets of headroom (11%)", size=10, color="orange", bold=True)
+    s.box(8, 192, 624, 64, "Thin: a brand nobody knows in Portugal must reach 89% of a mature Spanish shop from day one. Open 5 shops in "
+                           "Lisbon first, or franchise (the partner carries the €300k), and decide go or no-go on tickets a day after six months.",
+          title="What it means", tone="green", size=10.5)
+    return s.render()
+
+
+def fig_ma_premium():
+    s = Svg(640, 290, "Premium test: standalone value 20 times 8 is 160 million euros, so a 200 million price carries a 40 million premium; "
+                      "synergies of 5 million a year are worth 37.5 after tax, 31.5 net of integration; the premium exceeds them by 8.5.")
+    s.text(108, 16, "What the seller asks", size=11, bold=True, color="orange")
+    s.text(324, 16, "What the deal creates", size=11, bold=True, color="green")
+    s.box(8, 26, 200, 54, "EBITDA €20m × 8 = **€160m**", title="Standalone value", tone="grey", size=10.5)
+    s.box(8, 100, 200, 54, "€200m − €160m = **€40m** (25%)", title="Premium asked", tone="orange", size=10.5)
+    s.arrow(108, 81, 108, 99, color="fg", sw=1.4)
+    s.box(224, 26, 200, 54, "€5m × (1 − 25% tax) = **€3.75m** a year", title="Synergies after tax", tone="grey", size=10.5)
+    s.box(224, 100, 200, 54, "3.75 / 10% = €37.5m; − €6m integration = **€31.5m**", title="Present value, net", tone="green", size=10.5)
+    s.arrow(324, 81, 324, 99, color="fg", sw=1.4)
+    base, k = 154, 3.0
+    for x, v, c, lab in [(452, 40, RED_C, "premium"), (530, 31.5, GREEN_C, "net synergies")]:
+        s.rect(x, base - v * k, 52, v * k, fill=c, stroke=c, rx=2, opacity=0.88)
+        s.text(x + 26, base - v * k + 16, "€%gm" % v, size=10.5, color="white", bold=True)
+        s.text(x + 26, base + 14, lab, size=10, color="muted")
+    s.line(444, base, 596, base, color="muted")
+    s.line(505, base - 120, 614, base - 120, color="red", dash="3 2")
+    s.line(583, base - 94.5, 614, base - 94.5, color="red", dash="3 2")
+    s.arrow(608, base - 119, 608, base - 95.5, color="red", head="both", sw=1.3)
+    s.text(602, base - 103, "€8.5m", size=10.5, color="red", anchor="end", bold=True)
+    s.box(8, 180, 308, 102, "Premium €40m > net synergies €31.5m: at €200m the buyer hands the seller **€8.5m more** than the deal "
+                           "creates. The premium uses 40 / 31.5 = **127%** of the net synergies (above 100% destroys value).",
+          title="Verdict", tone="red", size=10.5)
+    s.box(324, 180, 308, 102, "Max price = 160 + 31.5 = **€191.5m**: negotiate below it or walk away. In the value bridge the premium "
+                             "used 30 / 48 = 62.5% of the net synergies and the buyer kept €18m.", title="Rule", tone="green", size=10.5)
+    return s.render()
+
+
+def fig_price_cut():
+    s = Svg(640, 290, "Price-cut check: at 20 euros a visit with 11 of variable cost the contribution is 9; after a 10 percent cut it is 7, so "
+                      "visits must rise 28.6 percent to keep the same contribution; with a 45 percent margin cuts of 5, 10, 20 and 30 percent "
+                      "need 12.5, 28.6, 80 and 200 percent more volume.")
+    s.box(8, 10, 290, 54, "variable €11 → contribution **€9** a visit (45%)", title="Before: €20 a visit", tone="blue", size=10.5)
+    s.box(8, 84, 290, 54, "variable €11 → contribution **€7** a visit", title="After a 10% cut: €18 a visit", tone="orange", size=10.5)
+    s.box(8, 158, 290, 62, "1.0m visits × €9 = €9.0m today; €9.0m / €7 = 1.29m visits: 9 / 7 − 1 = **+28.6%**",
+          title="Visits needed to stand still", tone="red", size=10.5)
+    s.arrow(153, 65, 153, 83, color="fg", sw=1.4)
+    s.arrow(153, 139, 153, 157, color="fg", sw=1.4)
+    s.text(320, 24, "Extra visits needed, by size of the cut (margin 45%)", size=10.5, bold=True, anchor="start")
+    s.hbars(320, 40, 312, [("5% cut", 12.5, "orange"), ("10% cut", 28.6, "red"), ("20% cut", 80, "red"), ("30% cut", 200, "red")],
+            bar_h=18, gap=9, label_w=70, vmax=200, fmt="+{:g}", unit="%", size=10.5)
+    s.text(320, 160, "volume needed = m / (m − cut) − 1, with m = 45%", size=10.5, color="blue", anchor="start", bold=True)
+    s.text(320, 178, "10% cut: 0.45 / 0.35 − 1 = 28.6%", size=10.5, color="muted", anchor="start")
+    s.box(8, 236, 624, 46, "Before recommending a price cut, ask whether visits can really rise 29%; if rivals match the cut, they will not, "
+                           "and the margin is simply gone.", tone="white", size=10.5)
+    return s.render()
+
+
+def fig_dol_check():
+    s = Svg(640, 252, "Exposure to a fall in sales: revenue 50 million euros splits into variable costs 30, fixed 15 and profit 5; a 10 percent "
+                      "fall in volume leaves 27, 15 and 3. DOL 4, break-even revenue 37.5 million, safety margin 25 percent.")
+    x0, k = 120, 7.0
+    rows = [("Today", 30, 15, 5, "revenue €50m"), ("Volume −10%", 27, 15, 3, "revenue €45m")]
+    for i, (lab, v, f, p, tot) in enumerate(rows):
+        y = 16 + i * 46
+        s.text(x0 - 8, y + 15, lab, size=10.5, anchor="end", bold=True, valign="middle")
+        s.rect(x0, y, v * k, 30, fill=ORANGE_C, stroke="white", rx=0, opacity=0.88)
+        s.rect(x0 + v * k, y, f * k, 30, fill=BLUE_C, stroke="white", rx=0, opacity=0.88)
+        s.rect(x0 + (v + f) * k, y, p * k, 30, fill=GREEN_C, stroke="white", rx=0, opacity=0.88)
+        s.text(x0 + v * k / 2, y + 15, "variable €%gm" % v, size=10.5, color="white", bold=True, valign="middle")
+        s.text(x0 + (v + f / 2) * k, y + 15, "fixed €15m", size=10.5, color="white", bold=True, valign="middle")
+        s.text(x0 + (v + f + p) * k + 6, y + 15, "profit €%gm; %s" % (p, tot), size=10.5, color="green", bold=True, anchor="start", valign="middle")
+    cards = [("DOL", "contribution / profit = 20 / 5 = **4**: volume −10% → profit **−40%** (€5m → €3m)", "blue"),
+             ("Break-even revenue", "fixed / contribution margin = 15 / 40% = **€37.5m**", "grey"),
+             ("Safety margin", "(50 − 37.5) / 50 = **25%**, which is 1 / DOL: a 25% fall wipes out the profit", "orange")]
+    for i, (t, b, tone) in enumerate(cards):
+        s.box(8 + i * 210, 118, 204, 78, b, title=t, tone=tone, size=10.5)
+    s.box(8, 206, 624, 38, "Lever before any price cut: turn fixed costs into variable ones (outsourcing, variable pay) to lower the DOL.",
+          tone="green", size=10.5)
+    return s.render()
+
+
+def fig_growth_ansoff():
+    s = Svg(640, 300, "Growth from 80 to 120 million euros in four years: momentum at 4 percent reaches 93.6, a gap of 26.4; penetration 8 "
+                      "at 90 percent, product development 10 at 70 percent and market development 20 at 60 percent add 26.2, 0.2 short.")
+    cells = [["new country: €20m × 60% = **€12.0m**", "not needed to close this gap; the riskiest box"],
+             ["more to current customers: €8m × 90% = **€7.2m**", "new product line: €10m × 70% = **€7.0m**"]]
+    titles = [["Market development", "Diversification"], ["Penetration", "Product development"]]
+    s.matrix(110, 10, 290, 186, 2, 2, cells, xticks=["current products", "new products"], yticks=["new\nmarkets", "current\nmarkets"],
+             tones=[["orange", "dashed"], ["blue", "blue"]], titles=titles, size=10.5)
+    x0, k = 110, 290 / 40.0
+    segs = [(80, 93.6, "#c3ccd9", "fg", "momentum +13.6"), (93.6, 100.8, BLUE_C, "white", "+7.2"),
+            (100.8, 107.8, BLUE_C, "white", "+7.0"), (107.8, 119.8, ORANGE_C, "white", "+12.0")]
+    for a, b, c, tc, lab in segs:
+        s.rect(x0 + (a - 80) * k, 244, (b - a) * k, 24, fill=c, stroke="white", rx=0, sw=1)
+        s.text(x0 + ((a + b) / 2 - 80) * k, 256, lab, size=10, color=tc, bold=True, valign="middle")
+    s.text(x0 - 6, 256, "€80m today", size=10.5, anchor="end", bold=True, valign="middle")
+    s.line(x0 + 290, 232, x0 + 290, 276, color="red", sw=1.6, dash="4 2")
+    s.text(x0 + 286, 240, "target €120m", size=10.5, anchor="end", bold=True, color="red")
+    s.text(x0 + 286, 290, "reach €119.8m: €0.2m short", size=10.5, anchor="end", bold=True, color="red")
+    s.box(430, 10, 202, 214, "Momentum: 80 × 1.04⁴ = **€93.6m**\n\nGap: 120 − 93.6 = **€26.4m**\n\nWeighted options: 7.2 + 12.0 + 7.0 "
+                             "= **€26.2m**\n\nShort by **€0.2m**: no margin for error\n\nThe new country is 12 / 26.2 = **46%** of the "
+                             "options: its entry mode and break-even share decide the plan", title="The arithmetic",
+          tone="white", size=10.5, align="start", valign="top")
+    return s.render()
+
+
+def fig_bm_gym():
+    s = Svg(640, 300, "Gym chain: a monthly membership gives 20 euros of contribution a month for 25 months, LTV 500 against a CAC of 120 "
+                      "(4.2); a 10-session pass gives 54 per pass times 2.5 passes, LTV 135 against a CAC of 30 (4.5); at 6 percent churn "
+                      "the membership LTV falls to 333 (2.8).")
+    cols = [("Monthly membership", "blue", ["€40 a month × 50% = **€20** contribution a month", "stays 1 / 4% churn = **25 months**",
+                                            "LTV = 25 × €20 = **€500**; CAC €120", "LTV/CAC = **4.2**; payback 120 / 20 = **6 months**"]),
+            ("10-session pass", "green", ["€90 × 60% = **€54** per pass", "1 pass + 1.5 more = **2.5 passes**",
+                                          "LTV = 2.5 × €54 = **€135**; CAC €30", "LTV/CAC = **4.5**; paid back **at once**"])]
+    for j, (t, tone, rows) in enumerate(cols):
+        x = 8 + j * 220
+        s.text(x + 104, 16, t, size=11, bold=True, color=tone)
+        for i, b in enumerate(rows):
+            s.box(x, 26 + i * 50, 208, 42, b, tone=tone if i == 3 else "white", size=10.5)
+    s.legend(470, 16, [("solid_blue", "LTV"), ("solid_orange", "CAC")], size=10)
+    base, k = 226, 0.3
+    groups = [("member", "churn 4%", 500, 120, "4.2×", "green"), ("member", "churn 6%", 333, 120, "2.8×", "red"),
+              ("pass", "", 135, 30, "4.5×", "green")]
+    for i, (a, b, ltv, cac, ratio, tone) in enumerate(groups):
+        cx = 488 + i * 58
+        for j, (v, c) in enumerate([(ltv, BLUE_C), (cac, ORANGE_C)]):
+            x = cx - 24 + j * 25
+            s.rect(x, base - v * k, 22, v * k, fill=c, stroke=c, rx=2, opacity=0.88)
+            s.text(x + 11, base - v * k - 4, "%d" % v, size=10, bold=True)
+        s.text(cx, base + 13, a, size=10, color="muted")
+        if b:
+            s.text(cx, base + 25, b, size=10, color="muted")
+        s.pill(cx, base + 32, ratio, tone=tone, size=10, anchor="middle")
+    s.line(458, base, 634, base, color="muted")
+    s.box(8, 232, 428, 60, "Similar ratios, but a member is worth 500 / 135 = **3.7×** a pass customer. Choose membership if the chain "
+                           "can fund 6 months of payback and keep churn low.", title="What it means", tone="orange", size=10.5)
+    return s.render()
+
+
+def fig_ops_line():
+    s = Svg(640, 290, "OEE before and after: availability 85, performance 85 and quality 96 percent give 69.4 percent; cutting stops to "
+                      "480 hours and scrap to 2 percent gives 92, 85 and 98 percent, 76.6 percent: 4,598 good hours against 4,578 "
+                      "needed for 10 percent more demand.")
+    rows = [("Today", [("Availability", "6,000 h − 900 h stops: **85%**", "white"), ("Performance", "**85%** of rated speed", "white"),
+                       ("Quality", "4% scrap: **96%**", "white"), ("OEE", "0.85 × 0.85 × 0.96 = **69.4%**", "orange")]),
+            ("After better maintenance and quality, same line", [("Availability", "stops cut to 480 h: **92%**", "green"),
+                                                                  ("Performance", "**85%**, unchanged", "white"),
+                                                                  ("Quality", "2% scrap: **98%**", "green"),
+                                                                  ("OEE", "0.92 × 0.85 × 0.98 = **76.6%**", "green")])]
+    xs = [(8, 150), (182, 120), (326, 120), (470, 162)]
+    for r, (lab, cells) in enumerate(rows):
+        y = 26 + r * 82
+        s.text(8, y - 8, lab, size=11, bold=True, anchor="start", color="green" if r else "fg")
+        for (x, w), (t, b, tone) in zip(xs, cells):
+            s.box(x, y, w, 54, b, title=t, tone=tone, size=10.5, title_size=10.5)
+        for xo, op in [(170, "×"), (314, "×"), (458, "=")]:
+            s.text(xo, y + 27, op, size=14, bold=True, color="muted", valign="middle")
+    s.text(8, 196, "Good hours a year (planned 6,000 h × OEE)", size=10.5, bold=True, anchor="start")
+    s.hbars(8, 206, 624, [("today", 4162, "orange"), ("needed for demand +10%", 4578, "grey"), ("after the fix", 4598, "green")],
+            bar_h=16, gap=7, label_w=170, vmax=4598, fmt="{:,.0f}", unit=" h", size=10.5)
+    s.text(8, 284, "4,598 / 4,162 = +10.5% good output covers +10% demand: fix maintenance and quality before buying a second line.",
+           size=10.5, color="green", bold=True, anchor="start")
+    return s.render()
+
+
+def fig_launch_be():
+    s = Svg(640, 290, "Break-even chart of the shop-software start-up: revenue 600 euros per shop, cost 2.4 million fixed plus 300 per shop; "
+                      "the lines cross at 8,000 shops and 4.8 million; the year-3 SOM of 9,600 shops earns 0.48 million.")
+    X = lambda n: 60 + n * 340 / 12000.0
+    Y = lambda v: 250 - v * 220 / 7.2
+    s.line(60, 250, 404, 250, color="muted")
+    s.line(60, 250, 60, 26, color="muted")
+    for v, t in [(0, "€0"), (2.4, "€2.4m"), (4.8, "€4.8m"), (7.2, "€7.2m")]:
+        s.text(54, Y(v) + 4, t, size=10, color="muted", anchor="end")
+    for n, t in [(0, "0"), (4000, "4,000"), (8000, "8,000"), (12000, "12,000")]:
+        s.text(X(n), 264, t, size=10, color="muted")
+    s.text(X(9600), 278, "SOM 9,600", size=10, color="green", bold=True)
+    s.text(60, 282, "shops paying →", size=10, color="muted", anchor="start")
+    s.line(X(0), Y(2.4), X(12000), Y(2.4), color="muted", dash="4 3")
+    s.line(X(0), Y(2.4), X(12000), Y(6.0), color="red", sw=2)
+    s.line(X(0), Y(0), X(12000), Y(7.2), color="blue", sw=2)
+    s.line(X(9600), 250, X(9600), Y(5.76), color="green", dash="3 2")
+    s.line(X(9600), Y(5.76), X(9600), Y(5.28), color="green", sw=4)
+    s.circle(X(8000), Y(4.8), 4, tone="solid_dark")
+    s.text(X(8000) - 8, Y(4.8) - 6, "break-even: 8,000 shops, €4.8m", size=10, bold=True, anchor="end")
+    for i, (c, dash, t) in enumerate([("blue", False, "revenue = €600 × shops"), ("red", False, "cost = €2.4m + €300 × shops"),
+                                      ("muted", "4 3", "fixed costs €2.4m")]):
+        y = 40 + i * 16
+        s.line(70, y - 4, 90, y - 4, color=c, sw=2 if not dash else 1.2, dash=dash)
+        s.text(96, y, t, size=10, anchor="start", color=c if c != "muted" else "muted")
+    s.box(424, 10, 208, 236, "Price €600 a year, contribution €300, so variable cost €300 a shop\n\nBreak-even = €2.4m / €300 = "
+                             "**8,000 shops** (€4.8m)\n\nSOM year 3 = 2% of 480k = **9,600**: 9,600 × €300 − €2.4m = **+€0.48m** "
+                             "(green bar)\n\nAt 1.5% of SAM = 7,200 shops: **−€0.24m**\n\nThe 2% share is the riskiest assumption: the "
+                             "MVP must test it", title="The calculation", tone="white", size=10.5, align="start", valign="top")
+    return s.render()
+
+
+def fig_turn_gap():
+    s = Svg(640, 300, "Termoibérica 2026, actual against plan: Mexico 12.4 of 24 (52 percent, margin minus 8.5), Chile 6.1 of 9 (68, minus "
+                      "3.2), Morocco 2.5 of 9 (28, minus 21); profit by unit: Iberia 19.4, abroad minus 1.78, group 17.6 on 213, 8.3 percent.")
+    s.legend(30, 22, [("dashed", "plan 2026"), ("solid_orange", "actual 2026")], size=10)
+    base, k = 168, 4.8
+    data = [("Mexico", 24, 12.4, "52%", "−8.5%"), ("Chile", 9, 6.1, "68%", "−3.2%"), ("Morocco", 9, 2.5, "28%", "−21%")]
+    for i, (c, plan, act, att, mg) in enumerate(data):
+        gx = 30 + i * 110
+        s.rect(gx + 14, base - plan * k, 38, plan * k, fill="white", stroke="muted", rx=2, dash="4 3")
+        s.text(gx + 33, base - plan * k - 5, "%g" % plan, size=10, color="muted", bold=True)
+        s.rect(gx + 56, base - act * k, 38, act * k, fill=ORANGE_C if i < 2 else RED_C, stroke="none", rx=2, opacity=0.9)
+        s.text(gx + 75, base - act * k - 5, "%g" % act, size=10, bold=True)
+        s.text(gx + 54, base + 14, c, size=10.5, bold=True)
+        s.text(gx + 54, base + 28, "%s of plan" % att, size=10, color="orange" if i < 2 else "red", bold=True)
+        s.text(gx + 54, base + 42, "margin %s" % mg, size=10, color="red")
+    s.line(26, base, 362, base, color="muted")
+    s.rect(380, 10, 252, 206, fill="white", stroke="line", rx=7)
+    s.text(392, 30, "Operating profit by unit, €m", size=10.5, bold=True, anchor="start")
+    lines = [("Iberia 192 × 10.1%", "+19.4", "green"), ("Mexico 12.4 × −8.5%", "−1.05", "red"), ("Chile 6.1 × −3.2%", "−0.20", "red"),
+             ("Morocco 2.5 × −21%", "−0.53", "red")]
+    for i, (a, b, c) in enumerate(lines):
+        y = 52 + i * 20
+        s.text(392, y, a, size=10.5, anchor="start")
+        s.text(620, y, b, size=10.5, anchor="end", bold=True, color=c)
+    s.line(392, 128, 620, 128, color="line")
+    s.text(392, 146, "Abroad: −1.78 on €21m", size=10.5, anchor="start")
+    s.text(620, 146, "−8.4%", size=10.5, anchor="end", bold=True, color="red")
+    s.text(392, 168, "Group: 17.6 on €213m", size=10.5, anchor="start")
+    s.text(620, 168, "8.3%", size=10.5, anchor="end", bold=True)
+    s.text(392, 190, "2023, before the plan: €184m", size=10.5, anchor="start", color="muted")
+    s.text(620, 190, "9.8%", size=10.5, anchor="end", bold=True, color="muted")
+    s.box(8, 226, 624, 66, "Abroad sells 21 / 42 = **50%** of plan and loses €1.8m; its share of sales is 21 / 213 = **9.9%** against 18% "
+                           "planned, while Iberia is on plan (101%). Every country is below plan and loss-making: Morocco has the worst ratio, "
+                           "Mexico the biggest loss in euros.", title="The gap, located", tone="orange", size=10.5)
+    return s.render()
+
+
 # ------------------------------------------------------------------ table helper
 def qtable(rows):
     body = "".join("<tr><td>%s</td><td>%s</td></tr>" % r for r in rows)
@@ -538,6 +826,34 @@ CHAPTERS = [
             fig2=fig_entry_numbers(),
             cap2="Worked example: size the market top-down, compute the break-even share for each entry mode and compare it with the share "
                  "the plan can win.",
+            ft='Market-entry issue tree: six branches, tools and numbers',
+            side=[
+                'Read each row left to right: the branch, the course tool that answers it (section) and the number to compute from the exhibits.',
+                'The economics branch is break-even (5.2.1) turned into a share: fixed costs / (unit margin × market units).',
+                'Fit uses VRIO (4.3.1) and CAGE distance (9.4.1); the mode branch uses the entry modes of 9.3.1.',
+            ],
+            ft2='Worked example: market size and break-even share by mode',
+            side2=[
+                'Top-down sizing as in 3.6.1: households × share in the climate × purchase rate × price = €360m a year.',
+                'Red line: the share an own subsidiary needs (10%); green: a distributor (4.2%). Bars: the share the plan can win.',
+                'Lower fixed costs lower the break-even share: the same logic as operating leverage (5.3.1).',
+            ],
+            figs=[
+                dict(t='Profit by year: own subsidiary vs distributor', fig=fig_entry_modes(),
+                     cap='The same market shares run through both entry modes year by year, with the share at which owning starts to pay.',
+                     side=[
+                         'Each bar is units × unit margin − fixed costs, at the shares of the previous slide (2%, 5%, 8%).',
+                         'Own control costs €8.1m in three years here; a distributor first, then an own subsidiary above 21.7%, is a common sequence (9.3.1).',
+                         'Termoibérica used three modes at once: an acquisition in Mexico, an own subsidiary in Chile, a 50/50 JV in Morocco (12.8.1).',
+                     ]),
+                dict(t='Break-even per shop: the Portugal test, 232 tickets a day', fig=fig_entry_shop(),
+                     cap='Worked example 1 of this unit: break-even tickets a day for one new shop, against what a mature home-market shop sells.',
+                     side=[
+                         'Same formula as 5.2.1, per shop and per day: fixed costs / contribution per ticket / trading days.',
+                         'Compare the break-even with a proven benchmark (the Spanish shops), not with hope: 89% leaves little room.',
+                         'Franchising moves the €300k of fixed costs to the partner: the entry-mode trade-off of 9.3.1 in one number.',
+                     ]),
+            ],
             how=[
                 "Draw the tree before reading the exhibits in detail and attach one course tool to each branch: PESTEL and market sizing for "
                 "the market; the five forces for the competition; VRIO and CAGE distance for the company's fit; break-even and NPV for the "
@@ -582,6 +898,27 @@ CHAPTERS = [
             cap="The M&amp;A tree with the course tool and the number for each branch; price and funding (highlighted) is where the numbers meet.",
             fig2=fig_ma_numbers(),
             cap2="Worked example: the value bridge from standalone value to maximum price, against the price paid.",
+            ft='M&A issue tree: rationale, value, synergies, price, risks',
+            side=[
+                'Price and funding (highlighted) is where the branches meet: standalone value plus net synergies sets the ceiling.',
+                'Rationale first: buying must beat building or allying (7.4.1); the synergy types are those of 7.5.1.',
+                'Integration risks are answered with the 7S (10.2.1) and Lewin (10.4.1): most deals fail there.',
+            ],
+            ft2='Worked example: value bridge from €100m to a €148m ceiling',
+            side2=[
+                'Read the bars left to right: standalone value, plus the PV of each synergy, minus one-off integration costs.',
+                'PV of a synergy = annual amount after tax / discount rate, a perpetuity as in the NPV of 5.4.1.',
+                "The gap between the max value (148) and the price (130) is what the buyer's shareholders keep: €18m.",
+            ],
+            figs=[
+                dict(t='Premium test: is €200m too much for the target?', fig=fig_ma_premium(),
+                     cap='Worked example 2 of this unit: the premium asked against the net synergies, and the maximum price that follows.',
+                     side=[
+                         "Standalone value comes from an EBITDA multiple, as in the tree's second branch; the premium is the price above it.",
+                         'If the premium uses more than 100% of the net synergies, the seller takes all the value and more.',
+                         'Same test as the synergy bridge of 7.5.1: the price must stay below standalone value plus net synergies.',
+                     ]),
+            ],
             how=[
                 "Start with why: is buying better than building or allying (7.4)? Buying is fast and gives control, but it is expensive and hard "
                 "to integrate. Then value the target alone: its market (five forces, growth), its position (share, BCG or GE) and its profits "
@@ -628,6 +965,34 @@ CHAPTERS = [
                 "where most exam cases hide the cause.",
             fig2=fig_profit_numbers(),
             cap2="Worked example: the profit tree with year 1 and year 2 values (left) and the profit bridge driver by driver (right).",
+            ft='Profitability issue tree: find the node that moved',
+            side=[
+                'First branch, us or the industry? Benchmarking (4.4.1) and the five forces (3.3.1) say whether rivals suffer too.',
+                'Revenue (highlighted) splits as in the profit tree of 5.1.1: customers × frequency × spend per purchase.',
+                'Levers come last and must fit the generic strategy (6.1.1): a differentiator rarely starts with a price cut.',
+            ],
+            ft2='Worked example: profit tree and bridge, €3.0m to €1.0m',
+            side2=[
+                'Red leaves moved: visits per customer and spend per visit. Grey ones stayed flat, so they are not the cause.',
+                'The bridge values each driver: −0.9 visits, −0.9 spend, −0.2 fixed. 1.8 of the 2.0 lost is commercial.',
+                "Same drill-down as Café Brisa's profit tree in 5.1.1.",
+            ],
+            figs=[
+                dict(t='Price-cut check: the volume needed to stand still', fig=fig_price_cut(),
+                     cap='A 10% cut on the worked example, then the extra volume any cut needs when the contribution margin is 45%.',
+                     side=[
+                         'The contribution lost per visit must be won back in volume: needed = m / (m − cut) − 1.',
+                         "Termoibérica's Mexican subsidiary bought volume with 30% discounts and ended at a −8.5% margin (12.8.1).",
+                         "Rivals' reaction decides it: with strong rivalry (3.3.1) a matched cut brings no extra volume at all.",
+                     ]),
+                dict(t='Exposure check: DOL of 4 and a 25% safety margin', fig=fig_dol_check(),
+                     cap='Worked example 3 of this unit: how a 10% fall in volume becomes a 40% fall in profit, and how far sales can fall before a loss.',
+                     side=[
+                         'DOL = contribution / profit (5.3.1): with these fixed costs every 1% of volume moves profit 4%.',
+                         'Safety margin = (sales − break-even sales) / sales = 1 / DOL; break-even sales as in 5.2.1.',
+                         'Industries with about 70% fixed costs live with a high DOL: airlines (11.1.1) and logistics (11.2.1).',
+                     ]),
+            ],
             how=[
                 "Step one, us or the industry: compare the company's margin with its rivals' (benchmarking, five forces, life cycle). If everyone "
                 "falls, the cause is external (new entrants, substitutes, a price war) and the answer is strategic; if only the company falls, "
@@ -672,6 +1037,27 @@ CHAPTERS = [
             cap="The growth tree with the course tool and the number for each branch; the growth gap (highlighted) frames everything else.",
             fig2=fig_growth_numbers(),
             cap2="Worked example: momentum and three Ansoff options fill a €68m gap to a €300m target.",
+            ft='Growth issue tree: the gap, where, which, how, risks',
+            side=[
+                'The growth gap (highlighted) frames the case: the target minus where momentum alone takes revenue.',
+                'Where to grow uses Ansoff (7.1.1); which businesses get the money, BCG (4.5.1) and McKinsey/GE (4.6.1).',
+                'How: organic, alliance or acquisition (7.4.1); for new countries, the entry modes of 9.3.1.',
+            ],
+            ft2='Worked example: closing a €68m gap to €300m',
+            side2=[
+                'Grey bars are momentum (3% a year for five years); coloured bars are Ansoff options, risk-weighted.',
+                'Market development counts €30m × 70% = €21m: weight each option by its probability before adding.',
+                '€2m short: add a small option or accept €298m. A target no set of options reaches is not SMART (2.2.1).',
+            ],
+            figs=[
+                dict(t='Ansoff options, sized and weighted: €80m to €120m', fig=fig_growth_ansoff(),
+                     cap='Worked example 4 of this unit: each option on the Ansoff matrix with its risk-weighted value, and the bar from today to the target.',
+                     side=[
+                         'Each cell: euros if it works × probability. Risk rises from penetration (bottom left) to diversification (7.1.1).',
+                         'Diversification stays empty: go there only with a capability link (7.3.1) when the safer boxes cannot fill the gap.',
+                         'The new country carries 46% of the options: run the market-entry template (12.1.1) on it.',
+                     ]),
+            ],
             how=[
                 "Gap first: with revenue of €200m, momentum of 3% a year and a target of €300m in five years, momentum gives 200 × 1.03⁵ = €232m "
                 "and the gap is €68m. Then list options on the Ansoff matrix (7.1), from least to most risky: penetration (more of the same to "
@@ -715,6 +1101,27 @@ CHAPTERS = [
             cap="The business-model tree with the course tool and the number for each branch; lifetime value (highlighted) usually settles it.",
             fig2=fig_bm_numbers(),
             cap2="Worked example: a one-off sale against a subscription, per customer, with a churn stress test.",
+            ft='Business-model tree: revenue, cost, LTV, scale, fit',
+            side=[
+                'Describe each model with the canvas (2.6.1) or the MIT CISR models (8.1.1) before putting numbers on it.',
+                'Lifetime value (highlighted) usually settles it: LTV = yearly contribution / churn, as in 5.5.1.',
+                'Scale and risk: break-even customers = fixed costs / contribution per customer (5.2.1).',
+            ],
+            ft2='Worked example: LTV vs CAC, one-off sale or subscription',
+            side2=[
+                'Blue bars: what a customer is worth over its life; orange: what it costs to win one. The ratio is in the pill.',
+                'The subscription at 40% churn: LTV drops from €576 to €360 and the ratio to 2.4. Churn is the assumption to stress.',
+                'Subscription and platform economics are in 8.2.1; Netflix and Adobe are the public references.',
+            ],
+            figs=[
+                dict(t='Membership or pass? A gym chain, per customer', fig=fig_bm_gym(),
+                     cap='Worked example 6 of this unit: both models worked out per customer, with a churn stress test for the membership.',
+                     side=[
+                         'Columns: the calculation step by step. Bars: LTV against CAC for each case, with the ratio below.',
+                         'A ratio near 4 is healthy for both (about 3 or more, 5.5.1); value per customer and cash timing then decide.',
+                         'At 6% monthly churn a member stays 16.7 months, not 25: retention is the KPI for the scorecard (10.7.1).',
+                     ]),
+            ],
             how=[
                 "Describe each model on the Business Model Canvas (2.6) or, if it is digital, with the MIT CISR models (8.1): who pays, for what, "
                 "how often and through which channel. Then put numbers on one customer of each model: revenue a year, contribution margin, "
@@ -758,6 +1165,27 @@ CHAPTERS = [
                 "holds the OEE.",
             fig2=fig_ops_numbers(),
             cap2="Worked example: how 8,000 planned hours shrink to 5,168 good hours, and what a better performance rate is worth.",
+            ft='Operations tree: demand, supply, production, distribution',
+            side=[
+                'Follow the physical flow, as in the value chain (4.2.1): for each stage ask cost per unit, time and quality.',
+                'Production (highlighted) holds the OEE; supply uses supplier power (3.3.1); make or buy, transaction costs (7.2.1).',
+                'Service level feeds the internal-process perspective of a Balanced Scorecard (10.7.1).',
+            ],
+            ft2='Worked example: OEE cascade to 5,168 good hours',
+            side2=[
+                'Each row removes one loss: stops (availability), slow cycles (performance), scrap (quality). Green: good hours.',
+                'OEE = 0.85 × 0.80 × 0.95 = 64.6%; around 85% is often quoted as world class, so capacity is hidden here.',
+                'OEE also appears with the shop-floor KPIs of 5.6.1.',
+            ],
+            figs=[
+                dict(t='Second line or better OEE? Before and after', fig=fig_ops_line(),
+                     cap='Worked example 5 of this unit: the OEE of one line before and after fixing stops and scrap, against 10% more demand.',
+                     side=[
+                         'Top row today, bottom row after the fix: only availability and quality change; the green cells are the levers.',
+                         'Good hours = planned hours × OEE: 4,162 today and 4,598 after, more than the 4,578 that +10% demand needs.',
+                         'Hidden capacity before capex: a second line goes to an NPV test (5.4.1) only if OEE cannot close the gap.',
+                     ]),
+            ],
             how=[
                 "Follow the flow, as in the value chain (4.2): orders (how many, how variable), supply (how many suppliers and where; price, "
                 "quality, availability; supplier power from the five forces), production (capacity, efficiency, packaging) and distribution "
@@ -802,6 +1230,27 @@ CHAPTERS = [
                 "Startup module adds.",
             fig2=fig_launch_numbers(),
             cap2="Worked example: size the opportunity in three layers against break-even (left) and test it with an MVP and fixed thresholds (right).",
+            ft='Launch issue tree: problem, size, edge, economics, test',
+            side=[
+                'Validation (highlighted) is the Lean Startup step (2.5.1): an MVP and a threshold fixed before the test.',
+                'Market size in three layers, TAM, SAM and SOM, with the sizing methods of 3.6.1.',
+                'Product edge against substitutes: the strategy canvas and ERRC of blue ocean (6.5.1).',
+            ],
+            ft2='Worked example: TAM, SAM, SOM and the MVP thresholds',
+            side2=[
+                'Nested boxes: the TAM, then the part the model can serve (SAM), then the share it can win by year 3 (SOM).',
+                'Break-even shops = fixed costs / contribution per shop (5.2.1): 8,000, below the 9,600 SOM.',
+                'Right: build, measure, learn with fixed thresholds: persevere at 8% or more, iterate at 4 to 8%, pivot below 4%.',
+            ],
+            figs=[
+                dict(t='Break-even chart: 8,000 shops against a 9,600 SOM', fig=fig_launch_be(),
+                     cap="The start-up's revenue and cost lines: where they cross, and what the year-3 SOM and a lower share earn.",
+                     side=[
+                         'Blue: revenue; red: total cost (€2.4m fixed plus €300 a shop). Right of 8,000 shops the gap between them is profit.',
+                         'Only 1,600 shops of headroom: at 1.5% of the SAM instead of 2% the start-up loses €0.24m a year.',
+                         'Same chart as 5.2.1; the share assumption is what the MVP and its thresholds (2.5.1) must prove.',
+                     ]),
+            ],
             how=[
                 "Begin with the customer's problem and the value proposition (Lean Canvas, 2.6): who has the pain, how they solve it today, what "
                 "they would pay. Size the market in three layers: TAM (everyone who could buy), SAM (those the model and channel can reach) and "
@@ -845,6 +1294,27 @@ CHAPTERS = [
                 "case puts most of its points.",
             fig2=fig_turn_numbers(),
             cap2="Termoibérica run through the template: four stages with the case numbers, and a decision for each country.",
+            ft='Turnaround issue tree: gap, strategy or execution, fix',
+            side=[
+                'Execution (highlighted) is where Termoibérica puts most points: the 7S (10.2.1) finds the weak links.',
+                'Strategy fit is tested with the five forces (3.3.1) and the internationalisation matrix (9.2.1).',
+                'Control closes the loop: control systems (10.6.1) and a Balanced Scorecard with a kill rule (10.7.1).',
+            ],
+            ft2='Termoibérica through the template: gap, 7S, fix, control',
+            side2=[
+                'Top: the four stages with the case numbers. Bottom: one decision per country, because each one failed differently.',
+                'The matrix of 10.1.1 places the case: a strategy that did not fit, executed badly.',
+                'Exit and change of mode come from 7.6.1 and 9.3.1; the change plan follows Lewin (10.4.1).',
+            ],
+            figs=[
+                dict(t="Termoibérica's gap, unit by unit: plan, actual, profit", fig=fig_turn_gap(),
+                     cap='The diagnose step with the case numbers: attainment and margin by country, and the profit each unit adds or takes away.',
+                     side=[
+                         'Dashed bars: plan; solid: actual. Attainment = actual / plan, the first calculation of 1.4.1.',
+                         "Profit by unit = sales × margin: the three countries take €1.8m away from Iberia's €19.4m.",
+                         'Abroad is 9.9% of sales against 18% planned and the 30% goal for 2027 (1.4.1, 10.7.1).',
+                     ]),
+            ],
             how=[
                 "Diagnose with three calculations (1.4): attainment = actual / plan by unit (Mexico 12.4 / 24 = 52%, Chile 68%, Morocco 28%, "
                 "Iberia 101%), margin by unit (−8.5%, −3.2%, −21%; −8.4% for the three together) and share of the total (abroad 21 / 213 = 9.9% "

@@ -1,6 +1,6 @@
 """Unit 10: making it happen, implementation and control (M10, Mapfre in Latin America).
 Running example: the Termoibérica class case (international plan 2022-2027)."""
-from svg import Svg
+from svg import Svg, TONES
 
 N = 10
 TITLE = "Making it happen: implementation and control"
@@ -59,11 +59,12 @@ def fig_matrix():
              xticks=["Appropriate", "Inappropriate"], yticks=["Excellent", "Poor"],
              xlabel="Strategy as formulated", ylabel="Strategy as implemented")
     # Termoibérica dots in the bottom row
-    s.circle(224, 252, 6, fill="white", stroke="orange", sw=1.8)
-    s.text(214, 256, "founder's view", size=10, color="orange", anchor="end")
-    s.arrow(232, 252, 266, 252, color="orange", dash="3 3", sw=1.3)
-    s.circle(274, 252, 6, fill="orange", stroke="orange")
-    s.text(284, 256, "Termoibérica 2026", size=10, color="orange", anchor="start", bold=True)
+    # the arrow stays in the Trouble cell and stops 1 px short of the dot just across the border
+    s.circle(214, 252, 6, fill="white", stroke="orange", sw=1.8)
+    s.text(204, 256, "founder's view", size=10, color="orange", anchor="end")
+    s.arrow(221, 252, 248, 252, color="orange", dash="3 3", sw=1.3)
+    s.circle(255, 252, 6, fill="orange", stroke="orange")
+    s.text(265, 256, "Termoibérica 2026", size=10, color="orange", anchor="start", bold=True)
     # right panel: the two fits
     s.text(523, 18, "Two fits (ajuste)", size=11.5, bold=True)
     s.box(425, 30, 196, 44, "market, rivals, regulation", title="External context", tone="grey", size=10.5)
@@ -416,9 +417,11 @@ def fig_bsc():
     bands = [("Financial\n(financiera)", "green"), ("Customer\n(clientes)", "orange"),
              ("Internal\nprocesses", "blue"), ("Learning\nand growth", "purple")]
     BY = [26, 112, 198, 284]
-    for (t, tone), y in zip(bands, BY):
-        s.rect(118, y, 514, 80, fill="grey", stroke="light", rx=6)
+    for k, ((t, tone), y) in enumerate(zip(bands, BY)):
+        # perspectives separated by rules, not filled bands, so the cause-and-effect arrows cross no box
         s.box(8, y, 104, 80, t, tone=tone, size=10.5, bold=True)
+        if k:
+            s.line(118, y - 3, 632, y - 3, color="line", sw=1, dash="4 3")
     SX = [126, 299, 472]
     W, H = 154, 50
 
@@ -449,7 +452,7 @@ def fig_bsc():
     up(203, 1, 203, 0)          # buy again -> price discipline
     up(268, 1, 340, 0)          # buy again -> growth
     up(549, 1, 549, 0)          # fewer failures -> growth
-    s.arrow(281, 66, 297, 66, color="fg", sw=1.4)   # price discipline -> growth
+    s.arrow(281, 66, 298, 66, color="fg", sw=1.4)   # price discipline -> growth
     s.text(320, 386, "Read bottom-up: if this improves, then that improves. Leading indicators below, financial results on top.",
            size=10.5, color="muted", italic=True)
     return s.render()
@@ -467,6 +470,297 @@ def mini_bsc():
     return s.render()
 
 
+# ------------------------------------------------------------------ backup slides (figs)
+def fig_by_unit():
+    """10.1: actual vs plan per unit (Exhibit 1), and the cell each unit falls in."""
+    s = Svg(640, 304, "Sales against plan in 2026 by unit with operating margin and the cell of the formulation by implementation matrix: "
+                      "Iberia 101% success, Mexico 52% failure, Chile 68% trouble, Morocco 28% failure, abroad 50% failure.")
+    s.text(18, 18, "Unit", size=10.5, anchor="start", bold=True, color="muted")
+    s.text(120, 18, "Sales against plan, 2026", size=10.5, anchor="start", bold=True, color="muted")
+    s.text(392, 18, "Margin", size=10.5, bold=True, color="muted")
+    s.text(432, 18, "Cell in the matrix", size=10.5, anchor="start", bold=True, color="muted")
+    rows = [("Iberia", "192.0 / 190.0", 101, "+10.1%", "Success", "green", "product, network and service fit"),
+            ("Mexico", "12.4 / 24.0", 52, "−8.5%", "Failure", "red", "wrong product, 30% discounts"),
+            ("Chile", "6.1 / 9.0", 68, "−3.2%", "Trouble", "orange", "product fits; 12-week deliveries"),
+            ("Morocco", "2.5 / 9.0", 28, "−21.0%", "Failure", "red", "brand clash; 0 installers"),
+            ("Abroad", "21.0 / 42.0", 50, "−8.4%", "Failure", "solid_red", "weak on both axes, not only people")]
+    bar = {"green": "#1f7a4d", "orange": "#b8460f", "red": "#b03a3a", "solid_red": "#b03a3a"}
+    for i, (u, sp, pct, m, cell, tone, ev) in enumerate(rows):
+        y = 28 + i * 48
+        s.rect(10, y, 620, 42, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
+        if i == 4:
+            s.line(10, y - 3, 630, y - 3, color="muted", sw=1)
+        s.text(18, y + 17, u, size=11, anchor="start", bold=True)
+        s.text(18, y + 32, sp, size=9.5, anchor="start", color="muted")
+        s.rect(120, y + 12, pct * 2, 18, fill=bar[tone], stroke=bar[tone], rx=3, opacity=0.85)
+        s.text(120 + pct * 2 + 6, y + 21, "%d%%" % pct, size=10.5, anchor="start", valign="middle", bold=True)
+        s.text(392, y + 21, m, size=10.5, valign="middle", bold=True, color="green" if m.startswith("+") else "red")
+        s.pill(432, y + 4, cell, tone=tone, size=10)
+        s.text(432, y + 35, ev, size=9.5, anchor="start", color="fg")
+    s.line(320, 24, 320, 270, color="muted", sw=1, dash="3 3")
+    s.text(320, 284, "100% of plan", size=9.5, color="muted")
+    s.text(18, 298, "Chile: fix execution. Mexico and Morocco: decide the strategy first, then execute.", size=10.5, anchor="start",
+           bold=True, color="orange")
+    return s.render()
+
+
+def fig_7s_priority():
+    """10.2: which S to change first."""
+    s = Svg(640, 332, "The seven S placed by time to change and weight in Termoibérica's gap: strategy, systems and structure are quick "
+                      "and decisive; skills are decisive but slow; style, staff and shared values follow. Right: the order of the plan.")
+    CX0, CX1, CY0, CY1 = 80, 420, 40, 270
+    s.text(CX0, 30, "quick and decisive: fix first", size=10, anchor="start", bold=True, color="green")
+    s.text(CX1, 30, "decisive but slow: start now", size=10, anchor="end", bold=True, color="orange")
+    s.line((CX0 + CX1) / 2, CY0, (CX0 + CX1) / 2, CY1, color="light", sw=1, dash="4 3")
+    s.line(CX0, (CY0 + CY1) / 2, CX1, (CY0 + CY1) / 2, color="light", sw=1, dash="4 3")
+    s.text(CX0 + 6, CY1 - 6, "quick, smaller weight", size=9.5, anchor="start", color="muted")
+    s.text(CX1 - 6, CY1 - 6, "slow, smaller weight: keep at it", size=9.5, anchor="end", color="muted")
+    s.arrow(66, CY1, 66, CY0, color="muted", sw=1.2)
+    s.vtext(52, (CY0 + CY1) / 2, "weight in the gap", size=10.5)
+    s.arrow(CX0, 282, CX1, 282, color="muted", sw=1.2)
+    s.text(CX0, 297, "months", size=10, anchor="start", color="muted")
+    s.text(CX1, 297, "years", size=10, anchor="end", color="muted")
+    s.text((CX0 + CX1) / 2, 297, "time to change", size=10.5, bold=True)
+
+    def P(x, y):
+        return CX0 + x * (CX1 - CX0), CY1 - y * (CY1 - CY0)
+    pts = [("Strategy", 0.08, 0.95, "#2f5bd3", "r"), ("Systems", 0.22, 0.86, "#b03a3a", "r"), ("Structure", 0.30, 0.72, "#2f5bd3", "r"),
+           ("Staff", 0.45, 0.58, "#6b3fb3", "l"), ("Skills", 0.80, 0.82, "#6b3fb3", "r"), ("Style", 0.70, 0.35, "#6b3fb3", "r"),
+           ("Shared values", 0.92, 0.45, "#6b3fb3", "l")]
+    for name, x, y, c, side in pts:
+        px, py = P(x, y)
+        s.circle(px, py, 7, fill=c, stroke="#ffffff", sw=1.5)
+        if side == "r":
+            s.text(px + 11, py + 4, name, size=10.5, anchor="start", bold=True)
+        else:
+            s.text(px - 11, py + 4, name, size=10.5, anchor="end", bold=True)
+    lx = CX0
+    for c, t in [("#2f5bd3", "hard S"), ("#6b3fb3", "soft S"), ("#b03a3a", "weakest link (systems)")]:
+        s.circle(lx + 6, 318, 6, fill=c, stroke=c)
+        s.text(lx + 17, 322, t, size=10, anchor="start", color="muted")
+        lx += 17 + len(t) * 5.6 + 18
+    s.text(535, 18, "Order of the plan", size=11, bold=True)
+    steps = [("1. Strategy", "Dec 2026: the board chooses transnational, what to standardise and what to adapt", "blue"),
+             ("2. Systems and structure", "H1 2027: profit centres, a bonus on margin and service, an international division", "blue"),
+             ("3. Staff", "2027: country heads chosen for the role and trained in Paterna", "purple"),
+             ("4. Skills, style, values", "2027–29: installer academies, answers in weeks, a quality floor", "purple")]
+    for k, (t, d, tone) in enumerate(steps):
+        s.box(440, 28 + k * 74, 190, 66, d, tone=tone, title=t, size=10, title_size=10.5, align="start", pad=10)
+    return s.render()
+
+
+def fig_intl_structures():
+    """10.3: the structure each international strategy calls for (axes of 9.2)."""
+    s = Svg(640, 346, "The four international strategies on cost pressure and local adaptation, each with the structure that fits: worldwide "
+                      "product divisions, a matrix, an international division and country subsidiaries; Termoibérica moves from the "
+                      "international division to a light matrix.")
+    X0, Y0, W, H, g = 100, 26, 528, 258, 4
+    qw, qh = (W - g) / 2, (H - g) / 2
+
+    def node(x, y, w, t, tone="white"):
+        s.box(x, y, w, 18, t, tone=tone, size=9, rx=4, pad=2)
+
+    def conn(px, py, kids_x, ky):
+        """Org-chart connector from a parent's bottom centre to children's top centres."""
+        mid = (py + ky) / 2
+        s.line(px, py, px, mid, color="muted", sw=1)
+        s.line(min(kids_x + [px]), mid, max(kids_x + [px]), mid, color="muted", sw=1)
+        for kx in kids_x:
+            s.line(kx, mid, kx, ky, color="muted", sw=1)
+
+    quads = [(0, 0, "grey", "line", "Global standardisation", "worldwide product divisions", "fg"),
+             (1, 0, "green_s", "green", "Transnational", "matrix: product × country", "green"),
+             (0, 1, "orange_s", "orange", "International", "international division", "orange"),
+             (1, 1, "grey", "line", "Multidomestic", "country subsidiaries", "fg")]
+    for c, r, f, st, t, sub, tc in quads:
+        qx, qy = X0 + c * (qw + g), Y0 + r * (qh + g)
+        s.rect(qx, qy, qw, qh, fill=f, stroke=st, rx=6, sw=1)
+        s.text(qx + 10, qy + 17, t, size=11, anchor="start", bold=True, color=tc)
+        s.text(qx + 10, qy + 31, sub, size=9.5, anchor="start", color="muted")
+        cx = qx + qw / 2
+        if t.startswith("Global"):
+            node(cx - 25, qy + 40, 50, "HQ", "blue")
+            xs = [qx + 24 + k * 75 for k in range(3)]
+            conn(cx, qy + 58, [x + 32 for x in xs], qy + 76)
+            for k, x in enumerate(xs):
+                node(x, qy + 76, 64, "Product " + "ABC"[k])
+            s.text(cx, qy + 112, "each product division serves every country", size=9, color="muted")
+        elif t == "Transnational":
+            node(cx - 25, qy + 40, 50, "HQ", "blue")
+            conn(cx, qy + 58, [qx + 66, qx + 196], qy + 70)
+            node(qx + 22, qy + 70, 88, "Product lines")
+            node(qx + 152, qy + 70, 88, "Countries")
+            s.line(qx + 66, qy + 88, qx + 66, qy + 100, color="muted", sw=1)
+            s.line(qx + 196, qy + 88, qx + 196, qy + 100, color="muted", sw=1)
+            s.line(qx + 66, qy + 100, qx + 196, qy + 100, color="muted", sw=1)
+            s.line(cx, qy + 100, cx, qy + 104, color="muted", sw=1)
+            node(cx - 70, qy + 104, 140, "managers with two bosses", "green")
+            s.pill(qx + qw - 8, qy + 7, "Termoibérica, step 2", tone="solid_green", size=9, anchor="end", pad=7)
+        elif t == "International":
+            node(cx - 25, qy + 40, 50, "HQ", "blue")
+            conn(cx, qy + 58, [qx + 70, qx + 190], qy + 70)
+            node(qx + 22, qy + 70, 96, "Domestic (Iberia)")
+            node(qx + 135, qy + 70, 110, "International division", "orange")
+            conn(qx + 190, qy + 88, [qx + 150, qx + 190, qx + 230], qy + 100)
+            for k, cc in enumerate(["MX", "CL", "MA"]):
+                node(qx + 135 + k * 40, qy + 100, 30, cc)
+            s.pill(qx + qw - 8, qy + 7, "Termoibérica, step 1", tone="solid_orange", size=9, anchor="end", pad=7)
+        else:
+            node(cx - 30, qy + 40, 60, "light HQ", "blue")
+            xs = [qx + 24 + k * 75 for k in range(3)]
+            conn(cx, qy + 58, [x + 32 for x in xs], qy + 76)
+            for k, x in enumerate(xs):
+                node(x, qy + 76, 64, "Country %d" % (k + 1))
+            s.text(cx, qy + 112, "each country: own range, price and plant", size=9, color="muted")
+    s.arrow(84, Y0 + H, 84, Y0, color="muted", sw=1.2)
+    s.vtext(70, Y0 + H / 2, "Pressure for cost reduction", size=10.5)
+    s.arrow(X0, Y0 + H + 14, X0 + W, Y0 + H + 14, color="muted", sw=1.2)
+    s.text(X0 + W / 2, Y0 + H + 30, "Pressure for local adaptation", size=10.5, bold=True)
+    s.text(X0 + W / 2, Y0 + H + 50, "Termoibérica: an international division in 2027, then a light matrix as volumes grow.",
+           size=10, color="orange", bold=True)
+    return s.render()
+
+
+def fig_calendar():
+    """10.4: Lewin's phases on a calendar, with the resisters."""
+    s = Svg(640, 292, "Termoibérica's change plan from the board meeting of 18 December 2026 to 2028: unfreeze, change and refreeze with "
+                      "a milestone per quarter, and four resisters with the date and tactic for each.")
+    X0, cw = 14, 102
+    cols = ["Dec 2026", "Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027", "2028"]
+    s.box(X0, 8, 136, 26, "1. Unfreeze", tone="blue", size=10.5, bold=True)
+    s.box(X0 + 138, 8, 372, 26, "2. Change (2027)", tone="blue", size=10.5, bold=True)
+    s.box(X0 + 512, 8, 100, 26, "3. Refreeze", tone="green", size=10.5, bold=True)
+    s.line(X0, 58, X0 + 6 * cw, 58, color="muted", sw=1.4)
+    for k, c in enumerate(cols):
+        x = X0 + k * cw
+        s.line(x, 54, x, 62, color="muted", sw=1.2)
+        s.text(x + cw / 2, 48, c, size=10, bold=True, color="muted")
+    s.line(X0 + 6 * cw, 54, X0 + 6 * cw, 62, color="muted", sw=1.2)
+    miles = [("18 December", "board approves the plan; answer the Moroccan partner by year-end"),
+             ("January", "gap shown in Paterna; a full-time international director"),
+             ("Second quarter", "profit centres and the new bonus; spares stock in Santiago"),
+             ("Third quarter", "cooling-only unit for Mexico on the platform"),
+             ("Fourth quarter", "first quarterly scorecard to the board; kill-rule review"),
+             ("2028", "bonus paid on margin and service; rotation through Paterna")]
+    for k, (t, d) in enumerate(miles):
+        x = X0 + k * cw
+        s.circle(x + cw / 2, 58, 3.5, fill="#2f5bd3", stroke="#2f5bd3")
+        s.line(x + cw / 2, 62, x + cw / 2, 70, color="muted", sw=1)
+        s.box(x + 3, 70, cw - 6, 90, d, tone="white" if k < 5 else "green", title=t, size=9.5, title_size=10, align="start", pad=6,
+              valign="top")
+    s.text(X0, 182, "Who resists, when, and the tactic that fits", size=10.5, anchor="start", bold=True, color="muted")
+    res = [("Moroccan partner, Dec 2026", "group with real power: own-brand budget unit made in the JV plant → negotiation"),
+           ("Engineering director, Q1", "individual: four engineers ring-fenced, paid by the international budget → incentives"),
+           ("Paterna committees, Q1–Q2", "group: the international director gets a seat on the product committee → participation"),
+           ("Quality culture, 2027–28", "organisational: keep the quality floor, add “good enough locally” → communication")]
+    for k, (t, d) in enumerate(res):
+        s.box(X0 + k * 154, 190, 148, 94, d, tone="red", title=t, size=9.5, title_size=10, align="start", pad=7, valign="top")
+    return s.render()
+
+
+def fig_rights():
+    """10.5: decision rights after 2027."""
+    s = Svg(640, 330, "Decision rights from 2027: head office decides platform, brand, quality floor and installer programme; each country "
+                      "head decides range, prices within a discount cap, channel and hiring; the international director sets targets; "
+                      "the board decides entry and exit.")
+    cols = [("B", "Board", "grey"), ("HO", "Head office (CEO, committees)", "blue"), ("ID", "International director", "green"),
+            ("CH", "Country head", "orange")]
+    CX = [334, 416, 498, 580]
+    s.text(18, 34, "Decision", size=10.5, anchor="start", bold=True, color="muted")
+    for (k, t, tone), cx in zip(cols, CX):
+        s.box(cx - 39, 8, 78, 42, t, tone=tone, size=9.5, bold=True, pad=3)
+    rows = [("Platform and components", {"HO": 2, "ID": 1}, "blue"),
+            ("Brand and quality floor", {"HO": 2, "ID": 1, "CH": 1}, "blue"),
+            ("Installer programme: design", {"HO": 2, "ID": 1}, "blue"),
+            ("Range on the platform (cooling unit)", {"CH": 2, "ID": 1, "HO": 1}, "orange"),
+            ("Prices, within a 10% discount cap", {"CH": 2, "ID": 1}, "orange"),
+            ("Channel and local hiring", {"CH": 2, "ID": 1}, "orange"),
+            ("Country targets and budget", {"ID": 2, "CH": 1, "HO": 1}, "green"),
+            ("Entry mode and exit (kill rule)", {"B": 2, "ID": 1, "HO": 1}, "grey")]
+    for i, (d, marks, tag) in enumerate(rows):
+        y = 58 + i * 30
+        s.rect(10, y, 620, 26, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=4)
+        f, st, _ = TONES[tag]
+        s.rect(10, y, 6, 26, fill=st, stroke=st, rx=2)
+        s.text(24, y + 13, d, size=10.5, anchor="start", valign="middle")
+        for (k, _, _), cx in zip(cols, CX):
+            v = marks.get(k)
+            if v == 2:
+                s.circle(cx, y + 13, 7, fill="#2f5bd3", stroke="#2f5bd3")
+            elif v == 1:
+                s.circle(cx, y + 13, 6, fill="#ffffff", stroke="#2f5bd3", sw=1.5)
+    s.circle(24, 312, 7, fill="#2f5bd3", stroke="#2f5bd3")
+    s.text(36, 316, "decides", size=10.5, anchor="start")
+    s.circle(104, 312, 6, fill="#ffffff", stroke="#2f5bd3", sw=1.5)
+    s.text(116, 316, "is consulted", size=10.5, anchor="start")
+    s.text(626, 316, "Head office decides what gives scale; countries decide what customers see.", size=10, anchor="end",
+           color="green", bold=True)
+    return s.render()
+
+
+def fig_bonus_calc():
+    """10.6: the unit bonus worked with the illustrative unit of the worked example."""
+    s = Svg(640, 320, "Two options for an illustrative Mexican subsidiary: 1,500 units at list price earn 150 thousand euros but miss the "
+                      "unit target; 2,000 units at a 30% discount lose 800 thousand euros and earn the full bonus.")
+    s.text(320, 18, "Illustrative unit: list price €2,000, variable cost €1,500, fixed costs €600k a year, target 2,000 units",
+           size=10, color="muted")
+    cols = [(14, "(a) 1,500 units at list price", "green",
+             ["Unit margin: 2,000 − 1,500 = **€500**", "Contribution: 1,500 × €500 = €750k", "Profit: 750 − 600 = **+€150k**"],
+             "unit target 75% met → bonus cut", "orange"),
+            (330, "(b) 2,000 units at a 30% discount", "red",
+             ["Price 2,000 × 0.7 = €1,400; unit margin **−€100**", "Contribution: 2,000 × −€100 = −€200k", "Profit: −200 − 600 = **−€800k**"],
+             "unit target 100% met → full bonus", "green")]
+    for x, head, tone, steps, bonus, btone in cols:
+        cx = x + 148
+        s.box(x, 30, 296, 32, head, tone="solid_" + tone, size=11, bold=True)
+        ys = [74, 118, 162]
+        s.arrow(cx, 62, cx, 73, color="muted", sw=1.3)
+        for k, (t, y) in enumerate(zip(steps, ys)):
+            s.box(x, y, 296, 32, t, tone="white", size=10.5)
+            s.arrow(cx, y + 32, cx, y + 43, color="muted", sw=1.3)
+        s.box(x, 206, 296, 36, "**Bonus**: " + bonus, tone=btone, size=10.5)
+    s.box(14, 256, 612, 56, "The bonus pays more for (b), which earns **€950k less** (+150 against −800). The country sets its prices, so it "
+                            "is a profit centre: measure it on margin and service, and cap discounts.", tone="red", size=10.5, align="start",
+          pad=14)
+    return s.render()
+
+
+def fig_baselines():
+    """10.7: the baseline and the gap of each scorecard indicator."""
+    s = Svg(640, 326, "Each scorecard indicator worked out: 2026 value from Exhibit 1, the 2027 target and the change it asks for, from "
+                      "sales abroad and weighted margin to claims, lead time, installers and staff turnover.")
+    s.text(22, 18, "Indicator", size=10.5, anchor="start", bold=True, color="muted")
+    s.text(226, 18, "2026 value, worked", size=10.5, anchor="start", bold=True, color="muted")
+    s.text(468, 18, "Target 2027", size=10.5, bold=True, color="muted")
+    s.text(526, 18, "Change needed", size=10.5, anchor="start", bold=True, color="muted")
+    rows = [("green", "Sales abroad", "12.4 + 6.1 + 2.5 = €21.0m", "€28m", "+33%"),
+            ("green", "Operating margin abroad", "−1.77 / 21.0 = −8.4% (losses / sales)", "≥ 0%", "+€1.77m a year"),
+            ("green", "Share of group revenue", "21.0 / 213.0 = 9.9%", "12.7%", "+2.8 points"),
+            ("green", "Average discount, Mexico", "30%", "≤ 10%", "−20 points"),
+            ("orange", "Claims per 100 units, Mexico", "4.8 (Iberia 1.1)", "2.0", "−58%"),
+            ("blue", "Lead time, Chile", "12 weeks (Iberia 2)", "4 weeks", "−67%"),
+            ("purple", "Certified installers abroad", "35 + 22 + 0 = 57", "300", "× 5.3"),
+            ("purple", "Staff turnover, Mexico", "31% (Iberia 4%)", "15%", "−16 points")]
+    for i, (tag, ind, base, tgt, chg) in enumerate(rows):
+        y = 28 + i * 32
+        s.rect(10, y, 620, 28, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=4)
+        f, st, _ = TONES[tag]
+        s.rect(10, y, 6, 28, fill=st, stroke=st, rx=2)
+        s.text(22, y + 14, ind, size=10.5, anchor="start", valign="middle", bold=True)
+        s.text(226, y + 14, base, size=10.5, anchor="start", valign="middle")
+        s.text(468, y + 14, tgt, size=10.5, valign="middle", bold=True, color="green")
+        s.text(526, y + 14, chg, size=10.5, anchor="start", valign="middle")
+    lx = 14
+    for tag, t in [("green", "financial"), ("orange", "customer"), ("blue", "processes"), ("purple", "learning and growth")]:
+        st = TONES[tag][1]
+        s.rect(lx, 291, 6, 12, fill=st, stroke=st, rx=2)
+        s.text(lx + 12, 301, t, size=10, anchor="start", color="muted")
+        lx += 12 + len(t) * 5.6 + 18
+    s.text(14, 320, "Margin is weighted by sales: a simple average of −8.5%, −3.2% and −21.0% would give −10.9%. Share: 28 / (192 + 28), Iberia flat.",
+           size=9.5, anchor="start", color="muted", italic=True)
+    return s.render()
+
+
 # ------------------------------------------------------------------ chapters
 CHAPTERS = [
     dict(
@@ -481,6 +775,19 @@ CHAPTERS = [
                "executed is <b>rescue or ruin</b>; both poor is <b>failure</b>. Success needs two fits: <b>strategic fit</b> (strategy ↔ "
                "environment) and <b>organisational fit</b> (strategy ↔ structure, systems and people).",
             fig=fig_matrix(),
+            ft="Formulation × implementation: four outcomes, two fits",
+            side=["Judge the columns (was the strategy right?) and the rows (was it executed?) with separate evidence.",
+                  "The dashed arrow is the founder's misreading: he sees trouble, the evidence says failure.",
+                  "Strategic fit is the work of Units 3 and 9; organisational fit is checked with the 7S (10.2.1)."],
+            figs=[dict(
+                t="Actual vs plan by unit: each country in its cell",
+                fig=fig_by_unit(),
+                cap="Sales against plan and operating margin in 2026 for each unit (Exhibit 1), and the cell of the matrix the evidence "
+                    "puts it in.",
+                side=["Bars are actual / plan for 2026 (Exhibit 1); the dashed line is 100% of plan.",
+                      "Each country gets its own cell: Chile is trouble (product fits, service fails), Mexico and Morocco are failure.",
+                      "This is the first step of the turnaround template (12.8.1): the gap by unit, before the causes."],
+            )],
             cap="Left: the four outcomes of formulation × implementation, with Termoibérica placed in it. Right: the two fits a strategy "
                 "needs, and where Termoibérica breaks them.",
             how=[
@@ -530,6 +837,19 @@ CHAPTERS = [
                "(strategy, structure, systems) and four <b>soft</b> ones (style, staff, skills and, at the centre, shared values). They are "
                "interconnected: a change in one forces changes in the others, and a strategy fails if any of them pulls the wrong way.",
             fig=fig_7s(),
+            ft="The 7S at Termoibérica: every S out of line",
+            side=["Hard S in blue (systems in red), soft S in purple around shared values; each callout is one line of the exam answer.",
+                  "Systems is red: an 80% bonus on units rewards discounts, the opposite of the strategy (10.6.1).",
+                  "Staff and skills are HR questions: hiring, training and retention are in the HR cycle (8.5.1)."],
+            figs=[dict(
+                t="Which S to fix first: time to change against weight",
+                fig=fig_7s_priority(),
+                cap="The seven S placed by how fast each can change and how much of Termoibérica's gap it explains (a judgement from the "
+                    "case), and the order of the plan that follows.",
+                side=["Each dot is one S, placed by speed of change and weight in the gap: a judgement you must argue with case evidence.",
+                      "Top left first: strategy, systems and structure change in months and explain most of the gap.",
+                      "Skills (installers) weigh a lot but take years: start them now, in Lewin's change phase (10.4.1)."],
+            )],
             cap="The 7S applied to Termoibérica's international project, 2024–2026: every S is out of line with what the three markets need; "
                 "systems (incentives and reporting) is marked as the weakest link.",
             how=[
@@ -580,6 +900,18 @@ CHAPTERS = [
                "diversifies or goes abroad, it needs a new structure: functional, divisional, holding, international or global. The change comes "
                "with a delay, and a new structure does not raise results on its own.",
             fig=fig_structure(),
+            ft="Structure follows strategy: one structure per growth path",
+            side=["Read each row left to right: the growth strategy, the structure it calls for, an example.",
+                  "The orange cell is Termoibérica today; the green bar is the recommendation for 2027.",
+                  "The growth paths are Unit 7's (7.2.1 integration, 7.3.1 diversification); the structure is how the parent runs them."],
+            figs=[dict(
+                t="Each international strategy and the structure it needs",
+                fig=fig_intl_structures(),
+                cap="The four international strategies of 9.2.1 with the organisation chart that fits each, and Termoibérica's two-step path.",
+                side=["Same axes as the internationalisation matrix (9.2.1); each quadrant shows the organisation chart that fits.",
+                      "Termoibérica moves in two steps: an international division in 2027, a light matrix as volumes grow.",
+                      "A matrix gives managers two bosses: use it only when product and country both matter."],
+            )],
             cap="Each growth strategy calls for its structure (after Chandler). Termoibérica is still a functional company with international "
                 "bolted onto Spanish sales.",
             how=[
@@ -629,6 +961,19 @@ CHAPTERS = [
                "(make the need for change felt), <b>change</b> (move to the new structure, systems and behaviour) and <b>refreeze</b> (lock the "
                "new way in). Resistance is inevitable, at individual, group or organisational level, and is managed with five tactics.",
             fig=fig_change(),
+            ft="Lewin's three phases, the resisters and the tactics",
+            side=["Top: the three phases with Termoibérica's actions. Middle: who pushes back. Bottom: the five tactics.",
+                  "Each resister needs its own tactic; one tactic for everybody is a weak exam answer.",
+                  "Resisters are stakeholders: rank them by power, legitimacy and urgency as in 2.3.1."],
+            figs=[dict(
+                t="The change plan on a calendar: December 2026 to 2028",
+                fig=fig_calendar(),
+                cap="Lewin's phases laid on a calendar from the board meeting of 18 December 2026, with one milestone per quarter and the "
+                    "date and tactic for each resister.",
+                side=["Read left to right from the board meeting of 18 December 2026; the bands on top are Lewin's three phases.",
+                      "The Moroccan partner's year-end deadline makes it the first resister to handle.",
+                      "Refreeze is where the new bonus and the quarterly scorecard (10.6.1, 10.7.1) lock the change in."],
+            )],
             cap="Lewin's three phases with Termoibérica's actions, the three kinds of resistance pushing back and the five tactics that reduce them.",
             how=[
                 "The process has a trigger and an agent. The symptoms that change is needed are worse results and unhappy stakeholders: at "
@@ -674,9 +1019,26 @@ CHAPTERS = [
                "leader's activities (set the direction, design the organisation, build a culture of excellence and ethics, manage political "
                "pressure), the style the strategy needs, the sources of power and a clear <b>governance</b> (gobierno).",
             fig=fig_leadership(),
+            ft="Governance: as run in 2024–26 and proposed for 2027",
+            side=["Compare the two charts: same CEO, but a full-time director, profit centres and a board that sees a scorecard.",
+                  "The two boxes at the bottom right are the decision rights: head office for scale, countries for the customer.",
+                  "The board's kill rule per country is the fix-or-exit choice of restructuring (7.6.1)."],
             cap="Termoibérica's international governance as it was run in 2024–2026 (left) and a proposal for 2027 (right): a full-time "
                 "international director, split decision rights and a quarterly Balanced Scorecard for the board.",
             fig2=fig_styles(),
+            ft2="Leadership style and the sources of power",
+            side2=["Left: match the strategic direction to the leader's profile. Right: where a leader's power comes from.",
+                   "Termoibérica abroad is in survival: a visionary profile with expert and legitimate power.",
+                   "Choosing and developing that leader is a staffing decision of the HR cycle (8.5.1)."],
+            figs=[dict(
+                t="Decision rights: who decides what, from 2027",
+                fig=fig_rights(),
+                cap="The governance proposal as a grid of decision rights: who decides and who is consulted on each decision, from the "
+                    "platform to the kill rule.",
+                side=["Each row is one decision; a filled dot decides, a hollow dot is consulted. The left tag groups the rows.",
+                      "Head office keeps what gives scale (platform, brand, quality floor); countries decide what customers see.",
+                      "It is the transnational split of 9.2.1 written as decision rights."],
+            )],
             cap2="Left: the leadership style each strategic direction calls for. Right: the sources of power a leader can use. Termoibérica's "
                  "international business needs a visionary profile with expert power.",
             how=[
@@ -727,8 +1089,25 @@ CHAPTERS = [
                "with the plan to correct deviations. Each unit is run as a <b>responsibility centre</b> that matches what its manager controls: "
                "cost, revenue, profit, investment or discretionary expense. A badly chosen KPI pushes people to act against the strategy.",
             fig=fig_control(),
+            ft="Five responsibility centres and where each unit belongs",
+            side=["Read across: the type of centre, what its manager controls (filled dot), what it is measured on, the case unit.",
+                  "Going down, the manager controls more, so the measure widens from cost to profit to ROI (5.6.1).",
+                  "The orange row is the trap: subsidiaries that set prices but were measured like revenue centres."],
             cap="Five responsibility centres, what each manager controls and is measured on, and where each Termoibérica unit belongs.",
             fig2=fig_incentive(),
+            ft2="The unit bonus: what you measure is what you get",
+            side2=["Follow the arrows: the KPI drives each country head's behaviour, and the behaviour drives the result.",
+                   "The three grey boxes are the course's target pitfalls; the green bar is the corrected design.",
+                   "Pay design is also in 8.6.1: reward what the strategy needs, not what is easy to count."],
+            figs=[dict(
+                t="The unit bonus, worked: list price or a 30% discount",
+                fig=fig_bonus_calc(),
+                cap="The same illustrative subsidiary as the unit's worked example: selling fewer units at list price makes money, hitting "
+                    "the unit target at a 30% discount loses it, and the bonus rewards the second.",
+                side=["Unit margin = price − variable cost (5.2.1); at a 30% discount it turns negative, so every extra unit loses €100.",
+                      "The bonus reads units, the P&amp;L reads margin: the gap between the two options is €950k.",
+                      "Fixed costs are the same in both options, so the difference comes only from the unit margin."],
+            )],
             cap2="How the unit-volume bonus worked against the strategy at Termoibérica, the three target pitfalls it shows and the corrected "
                  "design. The cost figures are illustrative.",
             how=[
@@ -781,6 +1160,18 @@ CHAPTERS = [
                "growth</b>. The <b>strategy map</b> (mapa estratégico) links the objectives with cause-and-effect arrows from people and systems "
                "at the bottom to financial results at the top.",
             fig=fig_bsc(),
+            ft="Strategy map: Termoibérica international, 2027",
+            side=["Read bottom-up: each arrow says “if this improves, then that improves”.",
+                  "Each box carries an indicator and a 2027 target, like a SMART objective (2.2.1).",
+                  "The leading indicators at the bottom are what the old two-page report missed (10.6.1)."],
+            figs=[dict(
+                t="Baselines and gaps: each indicator worked out",
+                fig=fig_baselines(),
+                cap="Every indicator of the strategy map with its 2026 value worked from Exhibit 1, the 2027 target and the change it asks for.",
+                side=["Each row works one indicator: its 2026 value from Exhibit 1, the target, and the change it asks for.",
+                      "The margin abroad is weighted by sales; a simple average of the three margins would overstate the loss.",
+                      "The share target (12.7%) replaces the 30% of the 2022 plan, which needed €82m abroad (9.1.1)."],
+            )],
             cap="A strategy map for Termoibérica's international business: each box is an objective with its indicator, today's value and the "
                 "2027 target; the arrows read “if this improves, then that improves”.",
             how=[

@@ -170,7 +170,7 @@ def fig_logistics():
           title="Asset-light: forwarders, brokers, 3PL", tone="purple", size=10, title_size=10.5)
     s.arrow(359, 259, 281, 259, color="purple", label="buys capacity", lsize=10)
     hseg(s, 20, 298, 260, 18, [("fixed 70%", 70, BLUE, "white"), ("var. 30%", 30, ORANGE, "white")], size=9.5)
-    s.pill(360, 297, "KPIs: utilisation · cost per drop · OTIF", tone="green", size=10)
+    s.pill(360, 297, "KPIs: utilisation; cost per drop; OTIF", tone="green", size=10)
     return s.render()
 
 
@@ -203,7 +203,7 @@ def fig_banking():
     s.text(320, 100, "net interest income (NII) = loans × 4.5% − deposits × 1%", size=10, color="muted")
 
     s.text(20, 124, "Per €100 of revenue (typical retail bank)", size=11, bold=True, anchor="start")
-    s.text(20, 140, "KPIs: NIM · cost-to-income · cost of risk · ROE · CET1", size=10, color="muted", anchor="start")
+    s.text(20, 140, "KPIs: NIM; cost-to-income; cost of risk; ROE; CET1", size=10, color="muted", anchor="start")
     base, k = 312, 1.5
     items = [("NII", 0, 70, BLUE, "70"), ("Fees", 70, 90, BLUE, "+20"), ("Insur.", 90, 95, BLUE, "+5"), ("Trading", 95, 100, BLUE, "+5"),
              ("Revenue", 0, 100, "#17202e", "100"), ("Costs", 50, 100, RED, "−50"), ("Credit\nlosses", 35, 50, RED, "−15"),
@@ -272,7 +272,7 @@ def fig_insurance():
     s.text(270, ax + 30, "long tail: liability, life, annuities (decades)", size=9.5, color="red")
     s.text(56, ax + 74, "short tail: car, home, paid within 1–2 years", size=10, color="red", anchor="start")
     s.text(56, ax + 90, "claims ≈ €67 of every €100, paid out over time", size=10, color="muted", anchor="start")
-    s.pill(20, 268, "KPIs: combined ratio · loss ratio · solvency ratio · retention", tone="green", size=10)
+    s.pill(20, 268, "KPIs: combined ratio; loss ratio; solvency ratio; retention", tone="green", size=10)
 
     s.text(436, 18, "Per €100 of premium, typical", size=11, bold=True, anchor="start")
     s.arrow(254, 42, 443, 42, color="muted", label="where each €100 goes", lsize=10)
@@ -408,7 +408,7 @@ def fig_automotive():
 
     hseg(s, 20, 304, 600, 20, [("Fixed 55%: plants, machinery, R&D, staff, marketing", 55, BLUE, "white"),
                                ("Variable 45%: parts, materials, labour", 45, ORANGE, "white")], size=9.5)
-    s.text(20, 340, "KPIs: plant utilisation (break-even ≈ 75–80%) · profit per vehicle · R&D % of sales · dealer stock days",
+    s.text(20, 340, "KPIs: plant utilisation (break-even ≈ 75–80%), profit per vehicle, R&D % of sales, dealer stock days",
            size=10, color="muted", anchor="start")
     return s.render()
 
@@ -462,11 +462,11 @@ def fig_pharma():
     s.text(614, 235, "generics take ≈ 80% of sales", size=10, color="red", anchor="end", bold=True)
 
     hseg(s, 20, 278, 600, 22, [("Fixed 75%", 75, BLUE, "white"), ("Variable 25%", 25, ORANGE, "white")], size=10.5)
-    s.text(24, 316, "R&D and clinical trials · regulatory · sales force and medical liaison", size=9.5, anchor="start")
-    s.text(24, 329, "GMP-certified plants and quality control · G&A", size=9.5, anchor="start")
+    s.text(24, 316, "R&D and clinical trials; regulatory; sales force and medical liaison", size=9.5, anchor="start")
+    s.text(24, 329, "GMP-certified plants and quality control; G&A", size=9.5, anchor="start")
     for j, t in enumerate(["APIs and excipients", "distribution, cold chain", "batch testing"]):
         s.text(474, 316 + j * 13, t, size=9.5, anchor="start")
-    s.text(24, 356, "KPIs: R&D ≈ 15–20% of sales · pipeline by phase · peak sales · years of exclusivity left",
+    s.text(24, 356, "KPIs: R&D ≈ 15–20% of sales, pipeline by phase, peak sales, years of exclusivity left",
            size=10, color="muted", anchor="start", bold=True)
     return s.render()
 
@@ -594,9 +594,9 @@ def fig_media():
     bars = [("cost base, %", [("35", 35, BLUE), ("30", 30, PURPLE), ("20", 20, ORANGE), ("15", 15, MUTED)]),
             ("% of revenue", [("55", 55, BLUE), ("10", 10, PURPLE), ("10", 10, ORANGE), ("5", 5, MUTED), ("20", 20, GREEN)]),
             ("% of the €10 it keeps", [("55", 55, BLUE), ("15", 15, PURPLE), ("20", 20, ORANGE), ("10", 10, GREEN)])]
-    legends = [("editorial 35 · print, paper 30", "distribution 20 · overheads 15"),
-               ("content 55 · tech 10 · marketing 10", "G&A 5 · operating margin 20"),
-               ("couriers 55 · payments, support 15", "promotions 20 · contribution 10")]
+    legends = [("editorial 35; print, paper 30", "distribution 20; overheads 15"),
+               ("content 55; tech 10; marketing 10", "G&A 5; operating margin 20"),
+               ("couriers 55; payments, support 15", "promotions 20; contribution 10")]
     kp = [("KPIs: circulation, digital subs,", "ad yield (CPM), unsold copies"),
           ("KPIs: subscribers, ARPU, churn,", "content spend / revenue"),
           ("KPIs: orders, take rate,", "contribution per order, CAC/LTV")]
@@ -658,9 +658,9 @@ def fig_industrial():
     hseg(s, 20, 310, 600, 24, [("components and materials 55%", 55, BLUE, "white"), ("labour 10", 10, PURPLE, "white"),
                                ("plant 8", 8, MUTED, "white"), ("5", 5, ORANGE, "white"), ("4", 4, "#8a5cc7", "white"),
                                ("sales 8", 8, "#c06a2b", "white"), ("margin 10", 10, GREEN, "white")], size=9.5)
-    s.text(20, 349, "plant = overheads, depreciation · 5 = logistics, warranty · 4 = R&D · sales = sales, marketing, installers",
+    s.text(20, 349, "plant = overheads, depreciation; 5 = logistics, warranty; 4 = R&D; sales = sales, marketing, installers",
            size=9.5, color="muted", anchor="start")
-    s.text(20, 365, "Case KPIs: lead time 2 vs 12 weeks · certified installers 1,400 vs 0–35 · claims per 100 units 1.1 vs 4.8",
+    s.text(20, 365, "Case KPIs: lead time 2 vs 12 weeks; certified installers 1,400 vs 0–35; claims per 100 units 1.1 vs 4.8",
            size=10, anchor="start")
     return s.render()
 
@@ -768,6 +768,1356 @@ SM_BIG = dict(
     ],
     rule="Revenue formula → cost structure → one KPI → strongest force → trend.",
 )
+
+
+# ------------------------------------------------------------------ backup slides, chapters 1-5
+# Each entry: step id -> ft (title of the main figure), side (notes beside it), figs (extra slides). Applied after CHAPTERS.
+# @@BACKUP-A-START
+from svg import wrap as _bka_wrap
+
+
+def bka_stack(s, x, y, w, items, size=10, gap=7, pad=9):
+    """Vertical stack of boxes [(title, text, tone)] as tall as their text: inputs, formula, result, meaning. Returns the bottom y."""
+    for t, b, tone in items:
+        nt = len(_bka_wrap(t, w - 2 * pad, size + 0.5, True)) if t else 0
+        lines = _bka_wrap(b, w - 2 * pad - 14, size)   # narrower than the box: bold runs and the real font are wider than the estimate
+        h = nt * (size + 0.5) * 1.25 + len(lines) * size * 1.25 + (3 if t else 0) + 2 * pad
+        s.box(x, y, w, h, "\n".join(lines), title=t, tone=tone, size=size, title_size=size + 0.5, align="start", pad=pad)
+        y += h + gap
+    if y - gap + 8 > s.h:          # grow the figure so the last box is never clipped
+        s.h = y - gap + 8
+    return y - gap
+
+
+def bka_swatch(s, x, y, c, text, size=10, bold=False, color="fg"):
+    """Small colour square and a label after it (y = text baseline)."""
+    s.rect(x, y - 9, 10, 10, fill=c, stroke=c, rx=2)
+    s.text(x + 15, y, text, size=size, anchor="start", bold=bold, color=color)
+
+
+# ---------------- 1 airlines
+def bka_air_rev():
+    s = Svg(640, 262, "One passenger flying 1,000 km pays 80 euros at a yield of 8.0 cents: ticket 66, ancillaries 10, cargo and loyalty 4 "
+                      "(illustrative split). 200 seats times an 86% load factor is 172 passengers, times 80 euros is 13,760 euros a flight, "
+                      "a RASK of 6.88 cents.")
+    s.text(20, 16, "One passenger flying 1,000 km pays €80 (yield 8.0 c × 1,000 km); illustrative split", size=10.5, bold=True,
+           anchor="start", color="muted")
+    hseg(s, 20, 24, 600, 30, [("Ticket fare €66 (82.5%)", 66, BLUE, "white"), ("€10", 10, PURPLE, "white"), ("€4", 4, GREEN, "white")],
+         size=11, total=80)
+    bka_swatch(s, 20, 76, BLUE, "**Ticket €66**: budget, premium economy, business; revenue management sells a seat cheap early, dear late")
+    bka_swatch(s, 20, 93, PURPLE, "**Ancillaries €10 (12.5%)**: bags, seat choice, food, wifi; low-cost carriers price the fare low and earn here")
+    bka_swatch(s, 20, 110, GREEN, "**Cargo, loyalty, commissions €4 (5%)**: belly cargo, miles sold to card issuers")
+
+    items = [("**200** seats", "grey"), ("**86%** load factor", "grey"), ("**172** passengers", "blue"), ("**€80** each", "blue"),
+             ("**€13,760** a flight", "solid_blue")]
+    ops = ["×", "=", "×", "="]
+    for i, (t, tone) in enumerate(items):
+        x = 20 + i * 125
+        s.box(x, 132, 100, 40, t, tone=tone, size=11)
+        if i < 4:
+            s.text(x + 112.5, 152, ops[i], size=15, bold=True, color="blue", valign="middle")
+    s.box(20, 188, 600, 40, "RASK = revenue / seat-km = 13,760 / (200 × 1,000) = **6.88 c**: the same number as yield × load factor "
+                            "(8.0 × 0.86) in the main figure", tone="white", size=10.5)
+    s.text(20, 250, "The yield already includes the extras: an airline that sells more ancillaries per passenger lifts its yield without "
+                    "touching the fare.", size=10, color="muted", anchor="start")
+    return s.render()
+
+
+def bka_air_cost():
+    s = Svg(640, 318, "Cost of one 1,000 km flight with 200 seats: 13,200 euros, fixed 9,240 (70%) and variable 3,960 (30%), of which fuel 3,300. "
+                      "Once scheduled, all of it is committed, so profit per flight is 80 euros times passengers minus 13,200: minus 1,200 with 150 "
+                      "passengers, zero with 165, plus 560 with 172 and plus 1,200 with 180.")
+    s.text(20, 16, "One 1,000 km flight, 200 seats: CASK 6.6 c × 200,000 seat-km = €13,200 (illustrative)", size=10.5, bold=True,
+           anchor="start", color="muted")
+    hseg(s, 20, 24, 600, 30, [("Fixed €9,240 (70%)", 70, BLUE, "white"), ("fuel €3,300", 25, ORANGE, "white"), ("", 5, "#c06a2b", "white")],
+         size=11)
+    for k, t in enumerate(["fleet: leases or depreciation", "pilots, cabin and ground crew", "IT, insurance, airport slots",
+                           "marketing and overheads"]):
+        s.text(24, 72 + k * 14, t, size=10, anchor="start", color="blue")
+    for k, (t, b) in enumerate([("fuel €3,300 (25% of CASK)", True), ("other €660: airport fees,", False),
+                                ("maintenance, catering, CO₂,", False), ("commissions", False)]):
+        s.text(446, 72 + k * 14, t, size=10, anchor="start", color="orange", bold=b)
+    s.text(446, 134, "= variable €3,960 (30%)", size=10, anchor="start", color="orange", bold=True)
+    s.line(20, 144, 620, 144, color="line")
+    s.text(20, 160, "Once the flight is scheduled all €13,200 is committed: profit = €80 × passengers − €13,200", size=10.5, bold=True,
+           anchor="start")
+    rows = [("150 passengers (75%)", -1200), ("164 passengers (82%)", -80), ("165 passengers (82.5%)", 0),
+            ("172 passengers (86%)", 560), ("180 passengers (90%)", 1200)]
+    ax, k = 330, 150 / 1200.0
+    for i, (lab, v) in enumerate(rows):
+        y = 172 + i * 24
+        s.text(20, y + 9, lab, size=10.5, anchor="start", valign="middle")
+        if v < 0:
+            s.rect(ax + v * k, y, -v * k, 18, fill=RED, stroke=RED, rx=2, opacity=0.85)
+            s.text(ax + 6, y + 9, "−€{:,}".format(-v), size=10.5, bold=True, color="red", anchor="start", valign="middle")
+        elif v > 0:
+            s.rect(ax, y, v * k, 18, fill=GREEN, stroke=GREEN, rx=2, opacity=0.85)
+            s.text(ax + v * k + 6, y + 9, "+€{:,}".format(v), size=10.5, bold=True, color="green", anchor="start", valign="middle")
+        else:
+            s.text(ax + 6, y + 9, "€0: break-even", size=10.5, bold=True, anchor="start", valign="middle")
+    s.line(ax, 168, ax, 292, color="fg", sw=1.2)
+    s.text(20, 310, "Each passenger is worth €80 of profit: the 7 passengers between 165 and 172 are the whole €560.", size=10.5,
+           anchor="start", color="muted")
+    return s.render()
+
+
+def bka_air_be():
+    s = Svg(640, 318, "Break-even load factor before and after a fuel shock, on a load-factor scale from 78 to 92 percent with the actual 86 percent "
+                      "marked: 82.5% before; 86.6% after fuel rises 20%, so the airline loses money; 82.5% again if the yield rises 5% to 8.40 cents.")
+    x0, x1 = 30, 350
+
+    def X(v):
+        return x0 + (v - 78) / 14.0 * (x1 - x0)
+    rows = [("Today: CASK 6.6 c, yield 8.0 c", 82.5, "margin +4.1%", "green"),
+            ("Fuel +20%: CASK 6.93 c, yield 8.0 c", 86.625, "margin −0.7%", "red"),
+            ("Fares +5%: CASK 6.93 c, yield 8.40 c", 82.5, "margin +4.1%", "green")]
+    for i, (lab, be, m, mc) in enumerate(rows):
+        y = 34 + i * 74
+        s.text(x0, y - 8, lab, size=10.5, bold=True, anchor="start")
+        s.rect(X(78), y, X(be) - X(78), 26, fill="red_s", stroke="red_s", rx=0)
+        s.rect(X(be), y, X(92) - X(be), 26, fill="green_s", stroke="green_s", rx=0)
+        s.line(X(be), y - 3, X(be), y + 29, color="fg", sw=1.6)
+        s.text(X(78) + 6, y + 13, "loss", size=10, color="red", anchor="start", valign="middle")
+        s.line(X(86), y - 2, X(86), y + 28, color="blue", sw=1.4, dash="4 3")
+        s.text(X(be) + 5, y + 13, "BE %s%%" % ("{:g}".format(round(be, 1))), size=10, bold=True, anchor="start", valign="middle")
+        s.text(x1, y + 44, m + " at 86%", size=10.5, bold=True, color=mc, anchor="end")
+    s.line(x0, 262, x1, 262, color="muted")
+    for v in range(78, 93, 2):
+        s.line(X(v), 259, X(v), 265, color="muted")
+        s.text(X(v), 277, "%d%%" % v, size=9.5, color="muted")
+    s.text(X(86), 296, "actual load factor 86%", size=10, bold=True, color="blue")
+    bka_stack(s, 384, 12, 236, [
+        ("Inputs", "CASK 6.6 c; yield 8.0 c; load factor 86%; fuel = 25% of CASK; fuel price +20% (worked example 1)", "grey"),
+        ("Formula", "break-even load factor = CASK / yield; margin = (yield × LF − CASK) / (yield × LF)", "blue"),
+        ("Result", "fuel 1.65 c + 0.33 c → CASK **6.93 c**; break-even 6.93 / 8.0 = **86.6%**, above the actual 86%: margin "
+                   "4.1% → **−0.7%**", "red"),
+        ("Meaning", "a 20% rise in one cost line wipes out the profit. Fix it with fares and extras +5% (8.40 c), fuel hedging or a "
+                    "90% load factor", "orange"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 2 logistics
+def bka_log_rev():
+    s = Svg(640, 300, "How the two logistics models make money. Left: an illustrative parcel carrier's revenue by service, B2C parcels 45%, "
+                      "B2B 25%, express and international 15%, returns, fulfilment and customs 15%. Right: a forwarder sells one container door "
+                      "to door for 3,000 euros, buys ocean freight 2,200, trucking 400 and customs 100, and keeps 300 (10%).")
+    s.text(20, 16, "Asset-heavy carrier: revenue by service", size=11, bold=True, anchor="start", color="blue")
+    s.text(20, 31, "(illustrative)", size=10, anchor="start", color="muted")
+    mids = vseg(s, 24, 42, 52, 200, [(45, BLUE), (25, "#5b7fdc"), (15, PURPLE), (15, MUTED)])
+    labs = [("B2C e-commerce parcels 45%", "lockers, home delivery"), ("B2B parcels 25%", "shops, offices, pallets"),
+            ("Express, international 15%", "next day, air"), ("Returns, fulfilment, customs 15%", "")]
+    for m, (a, b) in zip(mids, labs):
+        s.text(86, m - (2 if b else -4), a, size=10.5, bold=True, anchor="start")
+        if b:
+            s.text(86, m + 11, b, size=10, color="muted", anchor="start")
+    s.text(20, 264, "revenue = parcels × price per parcel", size=10.5, bold=True, anchor="start", color="blue")
+    s.text(20, 280, "profit = how full the vans, hubs and planes are", size=10.5, anchor="start", color="blue")
+
+    s.text(350, 16, "Asset-light forwarder: one container, door to door", size=11, bold=True, anchor="start", color="purple")
+    s.text(350, 31, "(illustrative, €)", size=10, anchor="start", color="muted")
+    base, k = 236, 0.058
+    steps = [("price to\nshipper", 0, 3000, BLUE, "€3,000"), ("ocean\nfreight", 800, 3000, ORANGE, "−€2,200"),
+             ("trucking,\nboth ends", 400, 800, ORANGE, "−€400"), ("customs,\npapers", 300, 400, ORANGE, "−€100"),
+             ("gross\nmargin", 0, 300, GREEN, "€300")]
+    for i, (lab, lo, hi, c, v) in enumerate(steps):
+        x = 356 + i * 54
+        s.rect(x, base - hi * k, 38, (hi - lo) * k, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 19, base - hi * k - 5, v, size=10, bold=True, color="green" if i == 4 else "fg")
+        s.text(x + 19, base + 14, lab, size=9.5, color="muted")
+        if i < 4:
+            lvl = [3000, 800, 400, 300][i]
+            s.line(x + 38, base - lvl * k, x + 54, base - lvl * k, color="line", dash="2 2")
+    s.line(350, base, 620, base, color="muted")
+    s.text(350, 280, "margin = price − capacity bought: 10%, few assets", size=10.5, bold=True, anchor="start", color="purple")
+    return s.render()
+
+
+def bka_log_cost():
+    s = Svg(640, 300, "One delivery van route, illustrative: 300 euros a day at full load, fixed 210 (70%) and variable 60 cents a parcel. "
+                      "Cost per parcel: 3.40 euros half full, 2.16 at 90%, 2.00 full: the fixed part per parcel falls from 2.80 to 1.40.")
+    s.text(20, 16, "One last-mile van, 150 parcels a day at full load: €300 a day (illustrative)", size=10.5, bold=True, anchor="start",
+           color="muted")
+    hseg(s, 20, 24, 600, 28, [("Fixed €210 a day (70%)", 70, BLUE, "white"), ("Variable €90 (30%)", 30, ORANGE, "white")], size=11)
+    for k, t in enumerate(["van lease or depreciation, driver's wage,", "depot and sorting share, tracking IT"]):
+        s.text(24, 70 + k * 14, t, size=10, anchor="start", color="blue")
+    for k, t in enumerate(["€0.60 a parcel: fuel or power per stop,", "tolls, labels and packaging"]):
+        s.text(446, 70 + k * 14, t, size=10, anchor="start", color="orange")
+    s.text(20, 116, "Cost per parcel = €210 / parcels + €0.60", size=10.5, bold=True, anchor="start")
+    base, k = 276, 36.0
+    cols = [("half full, 75", 2.80, "€3.40", "1.70 × full"), ("90% full, 135", 1.556, "€2.16", "1.08 × full"),
+            ("full, 150", 1.40, "€2.00", "1.00")]
+    for i, (lab, fx, tot, idx) in enumerate(cols):
+        x = 44 + i * 100
+        s.rect(x, base - (fx + 0.6) * k, 50, 0.6 * k, fill=ORANGE, stroke="white", rx=0, sw=1, opacity=0.9)
+        s.rect(x, base - fx * k, 50, fx * k, fill=BLUE, stroke="white", rx=0, sw=1, opacity=0.9)
+        s.text(x + 25, base - (fx + 0.6) * k - 6, tot, size=11, bold=True)
+        s.text(x + 25, base - fx * k / 2, "€%.2f" % fx, size=10, color="white", bold=True, valign="middle")
+        s.text(x + 25, base + 14, lab, size=9.5, color="muted")
+        s.text(x + 25, base - (fx + 0.6) * k - 20, idx, size=9.5, color="orange" if i == 0 else "muted", bold=i == 0)
+    s.line(30, base, 330, base, color="muted")
+    bka_swatch(s, 360, 140, BLUE, "fixed cost per parcel: falls as the van fills", size=10)
+    bka_swatch(s, 360, 158, ORANGE, "variable €0.60: the same for every parcel", size=10)
+    s.box(360, 176, 260, 92, "Half full costs **1.6 times** as much per parcel as 90% full (3.40 / 2.16). With 70% fixed costs the "
+                             "industry lives on route density, load planning and first-attempt delivery.", tone="orange", size=10.5,
+          align="start")
+    return s.render()
+
+
+def bka_log_be():
+    s = Svg(640, 300, "Break-even of the van route at 2.50 euros a parcel: 111 parcels (74% full). Today 135 parcels earn 46.50 euros a day. "
+                      "After a 10% price cut the same profit needs 156 parcels, more than the van holds; with a second van 283 parcels, 2.1 times today.")
+    s.text(20, 16, "Parcels a day needed to earn today's €46.50", size=10.5, bold=True, anchor="start")
+    x0, k = 150, 0.6
+    rows = [("Today, €2.50", "90% of one van", 135, BLUE), ("After −10%, one van", "more than it holds", 156, RED),
+            ("After −10%, two vans", "94% of two vans", 283, ORANGE)]
+    for i, (lab, sub, q, c) in enumerate(rows):
+        y = 34 + i * 40
+        s.text(x0 - 8, y + 7, lab, size=10.5, anchor="end", valign="middle", bold=True)
+        s.text(x0 - 8, y + 20, sub, size=9.5, anchor="end", valign="middle", color="muted")
+        s.rect(x0, y, q * k, 24, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x0 + 6, y + 12, "%d parcels" % q, size=10.5, color="white", bold=True, anchor="start", valign="middle")
+    for q, lab in [(150, "1 van full"), (300, "2 vans full")]:
+        s.line(x0 + q * k, 26, x0 + q * k, 150, color="fg", dash="4 3")
+        s.text(x0 + q * k, 164, lab, size=9.5, color="muted", anchor="middle")
+    s.line(x0, 176, x0 + 300 * k, 176, color="muted", sw=1)
+    s.line(x0 + 111 * k, 172, x0 + 111 * k, 180, color="green", sw=1.6)
+    s.text(x0 + 111 * k, 194, "break-even today: 111 parcels", size=10, color="green", bold=True, anchor="middle")
+    s.box(20, 210, 330, 78, "The trap: fixed costs jump in steps. A cut that needs more volume than the van can carry buys a "
+                            "second van and doubles the fixed cost before the first extra parcel.", tone="red", size=10.5, align="start", pad=10)
+    bka_stack(s, 372, 12, 248, [
+        ("Inputs", "price €2.50 a parcel; variable €0.60; fixed €210 a day; capacity 150; today 135 parcels", "grey"),
+        ("Formula", "break-even = fixed / (price − variable) = 210 / 1.90 = **111 parcels** (74% full)", "blue"),
+        ("Result", "today 135 × 1.90 − 210 = **€46.50 a day**. At €2.25 the margin is 1.65: 256.50 / 1.65 = **156 parcels** > 150", "red"),
+        ("Meaning", "with two vans (420 + 46.50) / 1.65 = 283 parcels: volume must more than double. Cut price only with more drops "
+                    "per route-hour", "orange"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 3 banking
+def bka_bank_rev():
+    s = Svg(640, 290, "How banks make money. Net interest income of worked example 3: 40 billion of loans at 4.5% minus 36 billion of deposits "
+                      "at 1% is 1,440 million. Retail bank revenue 2,000 million: NII 72%, fees 20%, insurance 4%, trading 4%. Universal bank "
+                      "(author's notes): NII 30%, wealth management 40%, trading 25%, investment-banking fees 5%. Neobanks and card networks live on fees.")
+    s.box(20, 8, 600, 44, "NII = loans × loan rate − deposits × deposit rate = 40,000 × 4.5% − 36,000 × 1.0% = 1,800 − 360 = **€1,440m**",
+          tone="white", size=10.5)
+    s.text(20, 74, "Retail bank (worked example 3): revenue €2,000m", size=10.5, bold=True, anchor="start", color="blue")
+    hseg(s, 20, 82, 600, 28, [("NII €1,440m (72%)", 1440, BLUE, "white"), ("fees €400m (20%)", 400, "#5b7fdc", "white"),
+                              ("4%", 80, PURPLE, "white"), ("4%", 80, MUTED, "white")], size=10.5, total=2000)
+    s.text(20, 126, "a spread business: grows with loan volume and the rate gap", size=10, color="muted", anchor="start")
+    s.text(620, 126, "insurance €80m, trading €80m", size=10, color="muted", anchor="end")
+    s.text(20, 152, "Universal bank (author's notes): % of revenue", size=10.5, bold=True, anchor="start", color="purple")
+    hseg(s, 20, 160, 600, 28, [("NII 30%", 30, BLUE, "white"), ("wealth management 40%", 40, PURPLE, "white"),
+                               ("trading 25%", 25, MUTED, "white"), ("5%", 5, ORANGE, "white")], size=10.5)
+    s.text(20, 204, "a fee and market business: less exposed to rates, more to markets", size=10, color="muted", anchor="start")
+    s.text(620, 204, "investment-banking fees 5%", size=10, color="muted", anchor="end")
+    s.box(20, 220, 290, 58, "no branches; earns interchange, FX and subscription fees", title="Neobank", tone="grey", size=10.5,
+          title_size=10.5)
+    s.box(330, 220, 290, 58, "lends nothing: earns payment volume × take rate", title="Card network", tone="orange",
+          size=10.5, title_size=10.5)
+    return s.render()
+
+
+def bka_bank_cost():
+    s = Svg(640, 296, "Worked example 3 as a cost base of 1,660 million euros: fixed 880 million (staff 450, branches 180, IT 170, compliance 80), "
+                      "variable 780 million (deposit interest 360, credit losses 300, processing and acquisition 120). Cost-to-income 50%, cost of "
+                      "risk 0.75%.")
+    s.text(20, 14, "Worked example 3 as a cost base: €1,660m a year (illustrative split of the €1,000m of operating costs)", size=10.5,
+           bold=True, anchor="start", color="muted")
+    k = 600 / 1660.0
+    xf = 20 + 880 * k
+    s.text((20 + xf) / 2, 34, "Fixed €880m (53%)", size=10.5, bold=True, color="blue")
+    s.text((xf + 620) / 2, 34, "Variable €780m (47%)", size=10.5, bold=True, color="orange")
+    for a, b, c in [(20, xf, BLUE), (xf, 620, ORANGE)]:
+        s.line(a + 2, 40, b - 2, 40, color=c, sw=1)
+        s.line(a + 2, 40, a + 2, 44, color=c, sw=1)
+        s.line(b - 2, 40, b - 2, 44, color=c, sw=1)
+    hseg(s, 20, 46, 600, 30, [("staff €450m", 450, BLUE, "white"), ("€180m", 180, "#4f74d9", "white"), ("€170m", 170, "#7593e3", "white"),
+                              ("", 80, "#9ab0ec", "white"), ("deposits €360m", 360, ORANGE, "white"), ("losses €300m", 300, RED, "white"),
+                              ("€120m", 120, "#c06a2b", "white")], size=10.5, total=1660)
+    for j, t in enumerate(["staff €450m", "branches and premises €180m", "IT €170m", "compliance, security €80m"]):
+        s.text(24, 96 + j * 14, t, size=10, anchor="start", color="blue")
+    for j, t in enumerate(["deposit interest €360m", "credit losses €300m (0.75% of loans)", "processing, acquisition, card benefits €120m"]):
+        s.text(344, 96 + j * 14, t, size=10, anchor="start", color="orange")
+    s.box(20, 160, 290, 58, "cost-to-income = operating costs / revenue = 1,000 / 2,000 = **50%** (lower is better)", title="Efficiency",
+          tone="blue", size=10.5, title_size=10.5)
+    s.box(330, 160, 290, 58, "cost of risk = credit losses / loans = 300 / 40,000 = **0.75%** a year", title="Risk", tone="red",
+          size=10.5, title_size=10.5)
+    s.box(20, 232, 600, 48, "The €880m of fixed costs stay when revenue falls: with the same costs, 10% less revenue (−€200m) cuts the €700m "
+                            "profit by **29%**.", tone="orange", size=10.5)
+    return s.render()
+
+
+def bka_bank_rate():
+    s = Svg(640, 304, "Profit bridge after a rate cut, worked example 3: profit 700 million; loan rates down 0.7 points on 40 billion, minus 280; "
+                      "deposit rates down 0.3 points on 36 billion, plus 108; profit after 528 million, minus 25%.")
+    base, k = 236, 0.25
+    bars = [("profit\ntoday", 0, 700, GREEN, "€700m"), ("loan rates\n−0.7 pt", 420, 700, RED, "−€280m"),
+            ("deposit rates\n−0.3 pt", 420, 528, BLUE, "+€108m"), ("profit\nafter", 0, 528, GREEN, "€528m")]
+    for i, (lab, lo, hi, c, v) in enumerate(bars):
+        x = 44 + i * 80
+        s.rect(x, base - hi * k, 48, (hi - lo) * k, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 24, base - hi * k - 6, v, size=10.5, bold=True, color="red" if i == 1 else "fg")
+        s.text(x + 24, base + 14, lab, size=9.5, color="muted")
+        if i < 3:
+            lvl = [700, 420, 528][i]
+            s.line(x + 48, base - lvl * k, x + 80, base - lvl * k, color="line", dash="2 2")
+    s.line(30, base, 350, base, color="muted")
+    s.text(30, 16, "Pre-tax profit, €m", size=10.5, bold=True, anchor="start")
+    s.text(30, 284, "NII €1,440m → €1,268m; NIM (NII / loans) 3.6% → 3.17%", size=10, color="muted", anchor="start")
+    bka_stack(s, 384, 10, 236, [
+        ("Inputs", "loans €40bn at 4.5%, deposits €36bn at 1.0%; after the cuts 3.8% and 0.7%; costs €1,000m, credit losses €300m", "grey"),
+        ("Formula", "change in NII = loans × change in loan rate − deposits × change in deposit rate", "blue"),
+        ("Result", "−280 + 108 = **−€172m** of NII: profit €700m → **€528m (−25%)**; cost-to-income 50% → 54.7%", "red"),
+        ("Meaning", "loan yields fall faster than deposit costs, which cannot go much below zero: grow fees, cut costs or merge (7.5.1)",
+         "orange"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 4 insurance
+def bka_ins_rev():
+    s = Svg(640, 286, "How an insurer makes money, worked example 2: revenue 836 million, premiums 800 (96%) and investment income 36 (4%); "
+                      "profit 76 million, underwriting 40 (53%) and investment 36 (47%). The float of 1.2 billion is 1.5 years of premiums.")
+    s.text(20, 14, "Revenue: €836m", size=10.5, bold=True, anchor="start")
+    hseg(s, 20, 22, 600, 28, [("premiums €800m (96%)", 800, BLUE, "white"), ("", 36, GREEN, "white")], size=10.5, total=836)
+    s.text(620, 66, "investment income €36m (4%)", size=10, color="green", bold=True, anchor="end")
+    s.text(20, 90, "Profit before tax: €76m", size=10.5, bold=True, anchor="start")
+    hseg(s, 20, 98, 600, 28, [("underwriting €40m (53%)", 40, "#5b7fdc", "white"), ("investment €36m (47%)", 36, GREEN, "white")],
+         size=10.5, total=76)
+    s.text(20, 146, "Investment income is 4% of revenue but 47% of profit: the insurer earns twice.", size=10.5, bold=True,
+           anchor="start", color="green")
+    s.box(20, 160, 290, 70, "premiums €800m − claims €536m − expenses €224m = **€40m**, a combined ratio of 95%", title="Underwriting",
+          tone="blue", size=10.5, title_size=10.5)
+    s.box(330, 160, 290, 70, "float €1.2bn × 3% = **€36m**; the float is 1.5 years of premiums held until claims are paid",
+          title="Investment", tone="green", size=10.5, title_size=10.5)
+    s.text(20, 254, "Float = premiums received and not yet paid out as claims. Short-tail lines (motor, home) leave a small float,",
+           size=10, color="muted", anchor="start")
+    s.text(20, 268, "long-tail lines (liability, life) a large one, so they can live with a thinner underwriting margin.", size=10,
+           color="muted", anchor="start")
+    return s.render()
+
+
+def bka_ins_cost():
+    s = Svg(640, 300, "Where 800 million of premiums go, worked example 2: claims 536 (67%), commissions and reinsurance 80 (10%), fixed running "
+                      "costs 144 (18%), underwriting margin 40 (5%). Running costs are 64% fixed; with claims included, costs are 19% fixed and 81% variable.")
+    s.text(20, 14, "Where €800m of premiums go (worked example 2)", size=10.5, bold=True, anchor="start")
+    hseg(s, 20, 22, 600, 30, [("claims €536m (67%)", 536, RED, "white"), ("€80m", 80, ORANGE, "white"), ("fixed €144m (18%)", 144, BLUE, "white"),
+                              ("", 40, GREEN, "white")], size=10.5, total=800)
+    bka_swatch(s, 20, 72, RED, "**claims**: variable, they move with the risks written")
+    bka_swatch(s, 20, 88, ORANGE, "**commissions, reinsurance €80m (10%)**: variable, they move with premiums")
+    bka_swatch(s, 20, 104, BLUE, "**staff, IT, adjusters, call centres €144m (18%)**: fixed")
+    bka_swatch(s, 20, 120, GREEN, "**underwriting margin €40m (5%)**")
+    rows = [("Running costs €224m", [("fixed €144m (64%)", 144, BLUE, "white"), ("variable €80m (36%)", 80, ORANGE, "white")], 224),
+            ("All costs, claims included, €760m", [("fixed 19%", 144, BLUE, "white"), ("variable €616m (81%)", 616, ORANGE, "white")], 760)]
+    for j, (lab, parts, tot) in enumerate(rows):
+        y = 144 + j * 44
+        s.text(20, y + 8, lab, size=10.5, bold=True, anchor="start")
+        hseg(s, 20, y + 14, 600, 22, parts, size=10.5, total=tot)
+    s.box(20, 236, 600, 50, "Scale lowers the expense ratio: with 10% more premiums (€880m) and the same fixed €144m, expenses fall from "
+                            "28% to **26.4%** of premiums and the combined ratio from 95% to **93.4%**.", tone="green", size=10.5)
+    return s.render()
+
+
+def bka_ins_cr():
+    s = Svg(640, 320, "A 5% price war, worked example 2: premiums fall from 800 to 760 million with the same claims of 536 and expenses of 224. "
+                      "The combined ratio rises from 95% to 100%, underwriting profit from 40 to zero and profit before tax from 76 to 36 million.")
+    base, k = 246, 0.25
+    cols = [("Today", 800, 40, "95%", "profit €76m"), ("Premiums −5%", 760, 0, "100%", "profit €36m (−53%)")]
+    for i, (lab, prem, mg, cr, pf) in enumerate(cols):
+        x = 70 + i * 150
+        y = base
+        for v, c, t in [(536, RED, "claims\n€536m"), (224, ORANGE, "expenses\n€224m"), (mg, GREEN, "")]:
+            if not v:
+                continue
+            s.rect(x, y - v * k, 80, v * k, fill=c, stroke="white", rx=0, sw=1, opacity=0.9)
+            if t:
+                s.text(x + 40, y - v * k / 2, t, size=10, color="white", bold=True, valign="middle")
+            y -= v * k
+        s.text(x + 40, base - prem * k - 22, "premiums €%dm" % prem, size=10.5, bold=True)
+        s.text(x + 40, base - prem * k - 8, "combined ratio " + cr, size=10, bold=True, color="red" if i else "fg")
+        s.text(x + 40, base + 16, lab, size=10.5, bold=True)
+        s.text(x + 40, base + 32, pf, size=10.5, bold=True, color="red" if i else "green")
+    s.line(50, base, 350, base, color="muted")
+    s.text(158, base - 800 * k + 6, "€40m", size=10, bold=True, color="green", anchor="start", valign="middle")
+    s.text(30, 296, "Investment income stays €36m in both:", size=10, color="muted", anchor="start")
+    s.text(30, 310, "only the underwriting result moves.", size=10, color="muted", anchor="start")
+    bka_stack(s, 384, 10, 236, [
+        ("Inputs", "premiums €800m; claims €536m; expenses €224m; float €1.2bn at 3%; a rival forces premiums 5% lower", "grey"),
+        ("Formula", "combined ratio = (claims + expenses) / premiums; profit = underwriting result + float × 3%", "blue"),
+        ("Result", "(536 + 224) / 760 = **100%**: underwriting €40m → €0, profit €76m → **€36m (−53%)**", "red"),
+        ("Meaning", "do not follow the price war across the book: price by risk segment, cut the expense ratio, put the combined ratio "
+                    "on the scorecard (10.7.1)", "orange"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 5 energy
+def bka_en_rev():
+    s = Svg(640, 330, "One barrel through the oil chain at an 80-dollar oil price, illustrative. Upstream sells at 80: lifting 25, investment "
+                      "recovered 25, profit 30. Midstream earns a 5-dollar tariff. Downstream sells products worth 105: crude delivered 85, other "
+                      "costs 15, margin 5. Of the 105 a customer pays, upstream keeps 30 of profit and the refiner 5.")
+    heads = [("Upstream: sells crude at $80", ORANGE), ("Midstream: tariff $5", BLUE), ("Downstream: products $105", GREEN)]
+    xs, k, base = [20, 225, 430], 1.35, 196
+    bars = [[(25, "#c06a2b", "lifting cost $25"), (25, PURPLE, "investment recovered $25"), (30, GREEN, "profit $30")],
+            [(5, BLUE, "tariff $5 a barrel moved")],
+            [(85, ORANGE, "crude delivered $85"), (15, MUTED, "energy, opex, retail $15"), (5, GREEN, "margin $5")]]
+    forms = ["$80 − $50 full-cycle cost = **$30** a barrel", "**$5** × barrels moved, at any oil price",
+             "$105 − $85 − $15 = **$5** a barrel"]
+    for i, x in enumerate(xs):
+        t, c = heads[i]
+        s.rect(x, 8, 190, 24, fill=c, stroke=c, rx=5)
+        s.text(x + 95, 20, t, size=10.5, color="white", bold=True, valign="middle")
+        y = base
+        for v, cc, lab in bars[i]:
+            h = v * k
+            s.rect(x + 6, y - h, 40, h, fill=cc, stroke="white", rx=0, sw=1, opacity=0.9)
+            ly = y - h / 2 if h >= 12 else y - h - 9    # a thin bar gets its label just above it
+            s.text(x + 52 if h >= 12 else x + 6, ly, lab, size=10, anchor="start", valign="middle", bold=cc == GREEN)
+            y -= h
+        s.line(x, base, x + 190, base, color="muted")
+        s.box(x, 206, 190, 40, forms[i], tone="white", size=10.5)
+    s.text(20, 272, "Who keeps each dollar of the $105 a customer pays for one barrel's products", size=10.5, bold=True, anchor="start")
+    hseg(s, 20, 280, 600, 26, [("upstream costs $50", 50, "#c06a2b", "white"), ("upstream profit $30", 30, GREEN, "white"),
+                               ("$5", 5, BLUE, "white"), ("refining $15", 15, MUTED, "white"), ("$5", 5, "#5fa77f", "white")],
+         size=10.5, total=105)
+    s.text(20, 322, "midstream tariff $5; refiner's margin $5. At $80 upstream earns six times the refiner per barrel.", size=10,
+           color="muted", anchor="start")
+    return s.render()
+
+
+def bka_en_cost():
+    s = Svg(640, 262, "Cost structure per barrel in each segment, illustrative. Upstream at 80 dollars: investment recovered 25 (sunk), "
+                      "lifting 25, profit 30. Midstream tariff 5: fixed 3, variable 0.5, margin 1.5. Downstream at 105: variable 91 "
+                      "(crude and energy), fixed 9, margin 5.")
+    s.legend(20, 16, [("purple", "investment (sunk)"), ("blue", "fixed cost"), ("orange", "variable or cash cost"), ("green", "profit")])
+    rows = [("Upstream, $80", [("investment $25", 25, PURPLE, "white"), ("lifting $25", 25, ORANGE, "white"),
+                               ("profit $30", 30, GREEN, "white")], 80, "fixed once the field is built: profit swings with the price"),
+            ("Midstream, $5", [("fixed $3", 3, BLUE, "white"), ("", 0.5, ORANGE, "white"), ("$1.5", 1.5, GREEN, "white")], 5,
+             "fixed costs and a fixed tariff: stable, like a utility"),
+            ("Downstream, $105", [("crude, energy $91", 91, ORANGE, "white"), ("$9", 9, BLUE, "white"), ("$5", 5, GREEN, "white")], 105,
+             "costs move with crude: profit = spread × throughput")]
+    for j, (lab, parts, tot, note) in enumerate(rows):
+        y = 40 + j * 52
+        s.text(20, y + 13, lab, size=10.5, bold=True, anchor="start", valign="middle")
+        hseg(s, 130, y, 300, 26, parts, size=10.5, total=tot)
+        s.text(130, y + 40, note, size=10, color="muted", anchor="start")
+    s.text(440, 53, "31% sunk, 31% cash, 38% profit", size=10, anchor="start")
+    s.text(440, 105, "60% fixed, 10% variable, 30% margin", size=10, anchor="start")
+    s.text(440, 157, "87% variable, 9% fixed, 5% margin", size=10, anchor="start")
+    s.box(20, 200, 600, 50, "Sensitivity: a $10 move in the oil price moves upstream profit by a third ($30 → $40 or $20); a $1 move in the "
+                            "refining spread moves the refiner's $5 margin by **20%**.", tone="orange", size=10.5)
+    return s.render()
+
+
+def bka_en_be():
+    s = Svg(640, 306, "Profit per barrel of an illustrative oil field against the oil price: cash margin is price minus a 25-dollar lifting cost, "
+                      "full-cycle profit is price minus 50. Break-evens at 25 and 50 dollars; at 80 dollars it earns 55 cash and 30 full-cycle.")
+    x0, x1, y0, y1 = 54, 350, 30, 236
+
+    def X(p):
+        return x0 + (p - 20) / 80.0 * (x1 - x0)
+
+    def Y(v):
+        return y1 - (v + 30) / 110.0 * (y1 - y0)
+    s.rect(X(20), y0, X(25) - X(20), y1 - y0, fill="red_s", stroke="red_s", rx=0)
+    s.rect(X(25), y0, X(50) - X(25), y1 - y0, fill="orange_s", stroke="orange_s", rx=0)
+    s.rect(X(50), y0, X(100) - X(50), y1 - y0, fill="green_s", stroke="green_s", rx=0)
+    s.line(x0, Y(0), x1, Y(0), color="fg", sw=1.2)
+    s.line(x0, y0, x0, y1, color="muted")
+    for v in (-25, 0, 25, 50, 75):
+        s.line(x0 - 4, Y(v), x0, Y(v), color="muted")
+        s.text(x0 - 6, Y(v) + 3.5, ("$%d" % v).replace("$-", "−$"), size=9.5, color="muted", anchor="end")
+    for p in (20, 40, 60, 80, 100):
+        s.text(X(p), y1 + 14, "$%d" % p, size=9.5, color="muted")
+    s.text((x0 + x1) / 2, y1 + 30, "oil price, $ a barrel", size=10.5, bold=True)
+    s.text(x0 + 4, y0 - 8, "profit per barrel", size=10, color="muted", anchor="start")
+    s.path("M%.1f,%.1f L%.1f,%.1f" % (X(20), Y(-5), X(100), Y(75)), color=GREEN, sw=2.2)
+    s.path("M%.1f,%.1f L%.1f,%.1f" % (X(20), Y(-30), X(100), Y(50)), color=BLUE, sw=2.2)
+    s.text(X(51) + 2, Y(70), "cash margin = price − $25", size=10, bold=True, color="green", anchor="start")
+    s.text(X(99), Y(6), "full-cycle = price − $50", size=10, bold=True, color="blue", anchor="end")
+    s.circle(X(25), Y(0), 4, tone="solid_dark")
+    s.circle(X(50), Y(0), 4, tone="solid_dark")
+    s.circle(X(80), Y(55), 4, tone="solid_green")
+    s.circle(X(80), Y(30), 4, tone="solid_blue")
+    s.text(X(80) + 7, Y(55) + 4, "+$55", size=10, bold=True, color="green", anchor="start")
+    s.text(X(80) + 7, Y(30) + 4, "+$30", size=10, bold=True, color="blue", anchor="start")
+    s.text(X(50) + 6, Y(0) + 14, "BE $50", size=10, bold=True, anchor="start")
+    s.text(X(25) + 6, Y(0) + 14, "BE $25", size=10, bold=True, anchor="start")
+    s.text((X(25) + X(50)) / 2, y1 - 22, "pump, but\nno new fields", size=9.5, color="orange", bold=True)
+    s.text((X(50) + X(100)) / 2, y1 - 10, "invest in new fields", size=9.5, color="green", bold=True)
+    s.text(X(20) + 2, y1 + 44, "below $25: shut in", size=9.5, color="red", bold=True, anchor="start")
+    bka_stack(s, 384, 10, 236, [
+        ("Inputs", "lifting cost $25 a barrel; full-cycle cost $50 (lifting + investment recovered); 50,000 barrels a day (illustrative)",
+         "grey"),
+        ("Formula", "cash break-even = lifting cost; full-cycle break-even = lifting + investment per barrel", "blue"),
+        ("Result", "at $80: $30 × 18.25m barrels = **$548m a year**; at $40: +$15 cash but **−$10** full-cycle a barrel", "green"),
+        ("Meaning", "between $25 and $50 keep pumping but approve no new field; judge new fields with NPV at several prices (5.4.1)",
+         "orange"),
+    ], size=10)
+    return s.render()
+
+
+BACKUP_A = {
+    "u11-airlines": dict(
+        ft="Airline economics: yield, CASK and break-even load factor",
+        side=["Read it as a ratio: revenue per passenger-km (yield) over cost per seat-km (CASK) gives the share of seats that must be sold.",
+              "The same logic as break-even (5.2.1): fixed costs over unit margin, counted here in seats instead of units.",
+              "70% fixed costs means high operating leverage (5.3.1): 4 points of load factor separate profit from loss."],
+        figs=[
+            dict(t="How a flight makes money: €80 a passenger, €13,760 a flight", fig=bka_air_rev(),
+                 cap="Revenue of one illustrative 1,000 km flight: the €80 a passenger pays, split into fare, extras and cargo, times 172 "
+                     "passengers. RASK ties it back to the main figure.",
+                 side=["The revenue formula of the profit tree (5.1.1): seats × load factor × yield × distance.",
+                       "Ancillaries are a way to raise yield without raising the fare people compare: cost leaders (6.1.1) live on them.",
+                       "The split is illustrative; the yield of 8.0 c and the 86% load factor are the chapter's."]),
+            dict(t="Cost structure: the flight's €13,200, 70% fixed", fig=bka_air_cost(),
+                 cap="The same flight's cost split into fixed and variable, and its profit for five passenger counts: once the flight is "
+                     "scheduled, every passenger adds €80 of profit.",
+                 side=["Bars read from the zero line: red is a loss, green a profit; 165 passengers (82.5%) is break-even.",
+                       "Operating leverage (5.3.1): profit moves €80 per passenger, so 1% fewer passengers cuts profit by about 25%.",
+                       "Fuel is the biggest variable line: 25% of CASK, the input of the shock on the next slide."]),
+            dict(t="The calculation: break-even load factor after a fuel shock", fig=bka_air_be(),
+                 cap="Worked example 1 step by step: the break-even load factor moves above the actual 86% when fuel rises 20%, and a 5% rise "
+                     "in yield brings it back.",
+                 side=["Each bar is the load-factor scale: red left of the break-even line, green right of it; the dashed line is the actual 86%.",
+                       "A PESTEL shock (3.2.1) read through the cost structure: one cost line, +5% CASK, the whole margin gone.",
+                       "In the answer give the number and the lever: fares, fuel hedging or load factor."]),
+        ],
+    ),
+    "u11-logistics": dict(
+        ft="A parcel's journey: where the delivery cost sits",
+        side=["Bar heights are each stage's share of the cost of one delivered parcel; they add to 100%. The last mile (45%) is the leg to attack.",
+              "A value-chain cut (4.2.1): find the activity with the most cost, then the driver behind it (stops per route-hour).",
+              "Asset-heavy carriers own the stages, forwarders buy them: a make-or-buy choice (7.2.1)."],
+        figs=[
+            dict(t="How the two models make money: price per parcel or a spread", fig=bka_log_rev(),
+                 cap="Left: an illustrative carrier's revenue by service; it earns price × volume and needs full assets. Right: a forwarder's "
+                     "container, where the margin is the spread between the price and the capacity it buys.",
+                 side=["The waterfall reads left to right: the shipper's price, minus each piece of capacity bought, leaves the forwarder's €300.",
+                       "Two positions in the value system: owning capacity (scale, utilisation) or organising it (know-how, customs, network).",
+                       "Insourcing by big shippers is the forwarder's threat of substitutes (five forces, 3.3.1)."]),
+            dict(t="Cost structure: one delivery van at 50%, 90% and 100% full", fig=bka_log_cost(),
+                 cap="An illustrative van route with 70% fixed costs: the variable €0.60 is the same for every parcel, the fixed part per "
+                     "parcel shrinks as the van fills.",
+                 side=["Blue is the fixed cost spread over the parcels, orange the variable cost; the label on top is the total per parcel.",
+                       "This is the chapter's 1.70 against 1.08 index, in euros: 0.7 / utilisation + 0.3.",
+                       "Same mechanism as economies of scale in cost leadership (6.2.1): fill the asset, not just buy a cheaper one."]),
+            dict(t="The calculation: van break-even and a 10% price cut", fig=bka_log_be(),
+                 cap="Break-even parcels for the van route, and the volume a 10% price cut needs to keep today's profit: more than one van "
+                     "can carry.",
+                 side=["The dashed lines are capacity: the second bar crosses the first van's limit, so the third needs two vans.",
+                       "Break-even (5.2.1) with a step in fixed costs: always check capacity before a volume-for-price trade.",
+                       "The same test appears in the profitability template (12.3.1): the volume needed to stand still after a price cut."]),
+        ],
+    ),
+    "u11-banking": dict(
+        ft="Bank economics: the spread, €100 of revenue and card fees",
+        side=["The waterfall reads left to right: revenue builds to 100, then costs (cost-to-income 50%) and credit losses (15) leave 35.",
+              "Payments are a fee business, not a spread: volume × take rate, the same formula as platforms (8.2.1).",
+              "Bank mergers are mostly cost synergies: close overlapping branches, merge IT (7.5.1, template 12.2.1)."],
+        figs=[
+            dict(t="How a bank makes money: NII and the revenue mix", fig=bka_bank_rev(),
+                 cap="Worked example 3's net interest income, the retail bank's revenue mix it gives, and the universal bank's mix from the "
+                     "author's notes. Neobanks and card networks earn fees, not a spread.",
+                 side=["Each bar is 100% of one bank's revenue: the bigger the blue NII block, the more profit depends on interest rates.",
+                       "The course places BBVA as omnichannel and PayPal as a modular producer (digital business models, 8.1.1).",
+                       "Fintechs unbundle one profitable piece (payments, FX): the new-entrant force in banking (3.3.1)."]),
+            dict(t="Cost structure: €1,660m, 53% fixed", fig=bka_bank_cost(),
+                 cap="Worked example 3 seen as the author's cost base: deposit interest and credit losses count as variable costs, branches, "
+                     "staff and IT as fixed. The illustrative split keeps the €1,000m of operating costs.",
+                 side=["Blue segments are fixed, orange and red variable; the brackets give each total, inside the author's 45–60% fixed.",
+                       "Cost-to-income and cost of risk are the two numbers to quote; ROE (5.6.1) puts the result against capital.",
+                       "High fixed costs explain branch closures and mergers: the cost lever when the spread shrinks."]),
+            dict(t="The calculation: a rate cut, NII and profit", fig=bka_bank_rate(),
+                 cap="Worked example 3 (b) as a bridge: cheaper loans cost €280m, cheaper deposits save €108m, and profit falls a quarter.",
+                 side=["Read the bridge left to right: red takes profit down, blue gives some back; the last bar is the new profit.",
+                       "The interest-rate cycle is the E of PESTEL (3.2.1): quantify it with this bridge, not with words.",
+                       "Responses map to the templates: fees (growth, 12.4.1), costs (profitability, 12.3.1), a merger (12.2.1)."]),
+        ],
+    ),
+    "u11-insurance": dict(
+        ft="Insurance economics: the float and the combined ratio",
+        side=["Left: premiums arrive first, claims leave later (short or long tail); the float is invested meanwhile. Right: where €100 goes.",
+              "Combined ratio = loss ratio + expense ratio = 67% + 28% = 95%: below 100% the insurer also earns on underwriting.",
+              "Insurance is multidomestic (9.2.1): local rules and distribution, as Mapfre's Latin America case shows."],
+        figs=[
+            dict(t="How an insurer makes money: underwriting plus the float", fig=bka_ins_rev(),
+                 cap="Worked example 2 split two ways: almost all revenue is premiums, but almost half the profit is investment income on "
+                     "the float.",
+                 side=["Compare the two bars: the green investment slice is thin in revenue and wide in profit.",
+                       "Two profit engines, like aftersales and finance in automotive (11.6.1): the small revenue line can carry the profit.",
+                       "Keep the two apart in the answer: the underwriting result is judged by the combined ratio alone."]),
+            dict(t="Cost structure: claims, fixed and variable running costs", fig=bka_ins_cost(),
+                 cap="Where €800m of premiums go, and the fixed share at two levels: 64% of running costs, but only 19% of all costs once "
+                     "claims are counted.",
+                 side=["The top bar is the premium; the two lower bars regroup the same costs into fixed and variable.",
+                       "Low fixed share with claims included: operating leverage (5.3.1) sits in running costs and in the price set up front.",
+                       "Scale economies (6.2.1): growth spreads the fixed €144m and lowers the expense ratio."]),
+            dict(t="The calculation: a 5% price war and the combined ratio", fig=bka_ins_cr(),
+                 cap="Worked example 2 (c): the same claims and costs on 5% less premium take the combined ratio to 100% and halve profit.",
+                 side=["Each column is the premium; when it shrinks with the same claims and costs, the green margin disappears.",
+                       "Rivalry in the five forces (3.3.1), quantified: motor and home renew yearly and compare on price.",
+                       "Put the combined ratio on the Balanced Scorecard (10.7.1) as the financial KPI of each country."]),
+        ],
+    ),
+    "u11-energy": dict(
+        ft="Oil and gas: three segments, three profit formulas",
+        side=["Each column is one business: its formula, how its profit moves through a price cycle, its KPIs. Name the segment first.",
+              "Refining is a margin business: crude is 85% of costs, so the gap between product and crude prices decides profit.",
+              "Portfolio view (BCG, 4.5.1): refining as a cash cow funding renewable question marks."],
+        figs=[
+            dict(t="How each segment makes money: one barrel at $80", fig=bka_en_rev(),
+                 cap="An illustrative barrel through the chain: what each segment sells it for, its costs and its profit, and who keeps each "
+                     "dollar the end customer pays.",
+                 side=["Bars share one scale: the midstream sliver is small per barrel, but it is earned on every barrel at any price.",
+                       "A profit pool along the value system (4.2.1): at $80 upstream keeps most of it.",
+                       "Numbers are illustrative; the $25 lifting and $50 full-cycle costs are the chapter's quick example."]),
+            dict(t="Cost structure: fixed upstream, variable downstream", fig=bka_en_cost(),
+                 cap="The same barrel's costs regrouped per segment: sunk investment upstream, fixed pipes and tariffs in midstream, crude-driven "
+                     "variable costs downstream.",
+                 side=["Each bar is 100% of the segment's revenue per barrel; the text on the right gives the shares.",
+                       "High fixed or sunk costs mean high operating leverage (5.3.1) on price, not on volume, for a price taker.",
+                       "Diversifying into renewables (7.3.1) adds regulated, tariff-like cash flows that look like midstream."]),
+            dict(t="The calculation: break-even oil price of a field", fig=bka_en_be(),
+                 cap="Profit per barrel of an illustrative field against the oil price: the cash break-even decides whether to pump, the "
+                     "full-cycle break-even whether to invest.",
+                 side=["Green line: cash margin; blue line: full-cycle profit. Where each crosses zero is a break-even price.",
+                       "Sunk costs do not decide whether to keep pumping, only whether to invest again: NPV with price scenarios (5.4.1).",
+                       "A PESTEL price shock (3.2.1) helps upstream, barely touches midstream and may squeeze refiners."]),
+        ],
+    ),
+}
+# @@BACKUP-A-END
+
+
+# ------------------------------------------------------------------ backup slides, chapters 6-11
+# @@BACKUP-B-START
+from svg import wrap as _bkb_wrap
+
+
+def bkb_stack(s, x, y, w, items, size=10, gap=7, pad=7):
+    """Vertical stack of boxes [(title or None, text, tone)], each as tall as its text. Returns the bottom y."""
+    for t, b, tone in items:
+        nt = len(_bkb_wrap(t, w - 2 * pad, size + 0.5, True)) if t else 0
+        nb = len(_bkb_wrap(b, w - 2 * pad, size))
+        h = nt * (size + 0.5) * 1.25 + nb * size * 1.25 + (3 if t else 0) + 2 * pad
+        s.box(x, y, w, h, b, title=t, tone=tone, size=size, title_size=size + 0.5, align="start", pad=pad)
+        y += h + gap
+    return y - gap
+
+
+def bkb_bracket(s, x1, x2, y, text, color="fg", size=10.5):
+    """Label over a span with a thin bracket under it."""
+    s.text((x1 + x2) / 2, y - 6, text, size=size, bold=True, color=color)
+    s.line(x1 + 1, y, x2 - 1, y, color=color, sw=1)
+    s.line(x1 + 1, y, x1 + 1, y + 4, color=color, sw=1)
+    s.line(x2 - 1, y, x2 - 1, y + 4, color=color, sw=1)
+
+
+# ---------------- 6 automotive
+def bkb_auto_life():
+    s = Svg(640, 296, "One car over its life, illustrative: the new car sold for 24,000 euros earns 960; aftersales over ten years bring 4,800 of revenue "
+                      "and 720 of profit; finance over four years 3,200 and 480. New cars are 75% of the revenue but 44% of the profit.")
+
+    def X(yr):
+        return 160 + yr * 28
+    s.text(20, 18, "Revenue stream", size=10.5, bold=True, anchor="start", color="muted")
+    s.text(300, 18, "when it is earned (years after the sale)", size=10.5, bold=True, color="muted")
+    s.text(525, 18, "revenue", size=10.5, bold=True, color="muted", anchor="end")
+    s.text(620, 18, "profit (margin)", size=10.5, bold=True, color="muted", anchor="end")
+    s.line(X(0), 42, X(10), 42, color="muted")
+    for yr in range(0, 11, 2):
+        s.line(X(yr), 39, X(yr), 45, color="muted")
+        s.text(X(yr), 35, str(yr), size=9.5, color="muted")
+    lanes = [("New car", BLUE, 0, 0.6, "", "€24,000", "€960 (4%)", "blue"),
+             ("Aftersales", GREEN, 1, 10, "parts, repairs, service: ≈ €480 a year", "€4,800", "€720 (15%)", "green"),
+             ("Finance (own bank)", PURPLE, 0, 4, "loan or lease", "€3,200", "€480 (15%)", "purple")]
+    for i, (lab, c, a, b, inside, rv, pf, tc) in enumerate(lanes):
+        y = 54 + i * 40
+        s.text(20, y + 14, lab, size=10.5, bold=True, anchor="start", valign="middle")
+        s.rect(X(a), y, X(b) - X(a), 28, fill=c, stroke=c, rx=3, opacity=0.85)
+        if inside:
+            s.text((X(a) + X(b)) / 2, y + 14, inside, size=10, color="white", bold=True, valign="middle")
+        s.text(525, y + 14, rv, size=11, bold=True, anchor="end", valign="middle")
+        s.text(620, y + 14, pf, size=11, bold=True, anchor="end", valign="middle", color=tc)
+    s.text(X(0.6) + 6, 68, "sold to the dealer in year 0", size=10, anchor="start", valign="middle")
+    s.line(20, 176, 620, 176, color="line")
+    s.text(20, 192, "Total over the car's life", size=10.5, bold=True, anchor="start")
+    s.text(525, 192, "€32,000", size=11, bold=True, anchor="end")
+    s.text(620, 192, "€2,160 (6.75%)", size=11, bold=True, anchor="end", color="green")
+    for j, (lab, parts) in enumerate([("Revenue", [("new car 75%", 75, BLUE, "white"), ("15%", 15, GREEN, "white"), ("10%", 10, PURPLE, "white")]),
+                                      ("Profit", [("new car 44%", 44.4, BLUE, "white"), ("aftersales 33%", 33.3, GREEN, "white"),
+                                                  ("finance 22%", 22.2, PURPLE, "white")])]):
+        y = 206 + j * 32
+        s.text(122, y + 12, lab, size=10.5, bold=True, anchor="end", valign="middle")
+        hseg(s, 130, y, 490, 24, parts, size=10, total=99.9 if j else 100.0)
+    s.text(20, 288, "New cars bring 75% of the revenue but 44% of the profit: the cars on the road earn the rest for ten years.",
+           size=10.5, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_auto_costs():
+    s = Svg(640, 300, "Costs of an illustrative car plant at 240,000 cars a year: fixed 3,240 million euros (58%) and variable 2,304 million (42%). "
+                      "Profit 216 million; with 5% fewer cars it falls to 43 million, minus 80%.")
+    s.text(20, 16, "Costs at 240,000 cars a year (80% of a 300,000-car plant), illustrative, €m", size=10.5, bold=True, anchor="start")
+    fx = 3240 / 5544 * 600
+    s.rect(20, 26, fx, 30, fill=BLUE, stroke="white", rx=0, sw=1)
+    s.rect(20 + fx, 26, 600 - fx, 30, fill=ORANGE, stroke="white", rx=0, sw=1)
+    s.text(20 + fx / 2, 41, "Fixed €3,240m (58%)", size=11, color="white", bold=True, valign="middle")
+    s.text(20 + fx + (600 - fx) / 2, 41, "Variable €2,304m (42%)", size=11, color="white", bold=True, valign="middle")
+    for k, t in enumerate(["plants and machinery €1,100m", "R&D and engineering €1,000m", "staff and overheads €700m",
+                           "marketing, insurance €440m"]):
+        s.text(24, 74 + k * 14, t, size=10, anchor="start", color="blue")
+    for k, t in enumerate(["parts and materials €7,400 a car", "direct labour €1,400 a car", "logistics, warranty €800 a car",
+                           "= €9,600 a car × 240,000"]):
+        s.text(20 + fx + 6, 74 + k * 14, t, size=10, anchor="start", color="orange", bold=k == 3)
+    s.box(20, 132, 600, 44, "Revenue 240,000 × €24,000 = €5,760m − variable €2,304m = contribution **€3,456m** − fixed €3,240m = "
+                            "profit **€216m (3.75%)**", tone="white", size=10.5)
+    s.text(20, 194, "Operating leverage: the same plant with 5% fewer cars", size=10.5, bold=True, anchor="start")
+    s.hbars(20, 204, 330, [("240,000 cars", 216, "green"), ("228,000 cars (−5%)", 43.2, "orange")], bar_h=22, gap=10,
+            label_w=130, vmax=216, fmt="€{:g}m", size=10.5)
+    s.box(372, 200, 248, 64, "DOL = contribution / profit = 3,456 / 216 = **16**: each 1% of volume moves profit 16%, "
+                             "so 5% fewer cars cut profit **80%**", tone="orange", size=10.5, align="start")
+    s.text(20, 290, "Fixed share of costs = 3,240 / 5,544 = 58%, inside the author's 50–60% range.", size=10.5, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_auto_be():
+    s = Svg(640, 304, "Cost per car against plant utilisation for an illustrative 300,000-car plant: price 24,000 euros, variable cost 9,600, "
+                      "fixed costs 3,240 million. Cost per car equals the price at 75%; at 60% each car loses 3,600, at 80% it earns 900.")
+
+    def X(u):
+        return 70 + (u - 0.5) / 0.5 * 280
+
+    def Y(v):
+        return 250 - (v - 18000) / 14000 * 200
+    s.line(70, 250, 354, 250, color="muted")
+    s.line(70, 250, 70, 46, color="muted")
+    for v in (20000, 24000, 28000, 32000):
+        s.line(66, Y(v), 70, Y(v), color="muted")
+        s.text(62, Y(v) + 3.5, "€%dk" % (v // 1000), size=9.5, color="muted", anchor="end")
+    for u in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+        s.line(X(u), 250, X(u), 254, color="muted")
+        s.text(X(u), 266, "%d%%" % round(u * 100), size=9.5, color="muted")
+    s.text(212, 284, "plant utilisation (300,000 cars = 100%)", size=10.5, bold=True)
+    s.text(74, 38, "€ per car", size=10, color="muted", anchor="start")
+    s.line(70, Y(24000), 350, Y(24000), color="fg", dash="5 3")
+    s.text(350, Y(24000) - 6, "price €24,000", size=10, bold=True, anchor="end")
+    pts = ["%.1f,%.1f" % (X(u), Y(9600 + 3240e6 / (u * 300000))) for u in [0.5 + i * 0.025 for i in range(21)]]
+    s.path("M" + " L".join(pts), color="blue", sw=2.2)
+    s.text(X(0.56), Y(31500), "cost per car = €9,600 + €3,240m / cars", size=10, color="blue", bold=True, anchor="start")
+    s.line(X(0.75), Y(24000), X(0.75), 250, color="fg", dash="3 2")
+    s.circle(X(0.75), Y(24000), 4, tone="solid_dark")
+    s.text(X(0.75) - 4, 242, "break-even 75%", size=10, bold=True, anchor="end")
+    s.circle(X(0.6), Y(27600), 4, tone="solid_red")
+    s.text(X(0.6) + 8, Y(27600) - 6, "60%: −€3,600 a car", size=10, bold=True, color="red", anchor="start")
+    s.circle(X(0.8), Y(23100), 4, tone="solid_green")
+    s.line(X(0.8) + 2, Y(23100) + 4, 266, 221, color="green", sw=0.8)
+    s.text(262, 232, "80%: +€900 a car", size=10, bold=True, color="green", anchor="start")
+    bkb_stack(s, 384, 14, 236, [
+        ("Inputs", "capacity 300,000 cars; price €24,000; variable €9,600 a car; fixed €3,240m a year", "grey"),
+        ("Formula", "break-even cars = fixed / (price − variable) = 3,240m / 14,400 = **225,000**", "blue"),
+        ("Result", "225,000 / 300,000 = **75% utilisation**; at 60% (180,000 cars): 45,000 short × €14,400 = **−€648m**", "red"),
+        ("Meaning", "fill the plant (a second model, exports, contract work) or cut a shift; the margin per car on paper hides it", "orange"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 7 pharma
+def bkb_pharma_rev():
+    s = Svg(640, 304, "Illustrative big pharma group with 20 billion euros of revenue: patented drugs 16 billion (5 with under 3 years of patent left, "
+                      "7 with 3 to 7, 4 with more), off-patent and OTC 2.5, licensing 1.5. When the first patents expire generics take 4 billion, "
+                      "a fifth of the group. Below: who pays for each stream.")
+    bkb_bracket(s, 20, 500, 22, "Patented prescription drugs €16bn (80%)", color="blue")
+    k = 30
+    parts = [("€5bn", 5, RED), ("€7bn", 7, ORANGE), ("€4bn", 4, GREEN), ("€2.5bn", 2.5, MUTED), ("1.5", 1.5, PURPLE)]
+    hseg(s, 20, 30, 600, 30, [(a, v, c, "white") for a, v, c in parts], size=10.5, total=20)
+    for cx, t in [(95, "< 3 years of patent left"), (275, "3–7 years left"), (440, "> 7 years left")]:
+        s.text(cx, 76, t, size=10, color="muted")
+    s.text(537, 76, "off-patent,", size=9.5, color="muted")
+    s.text(537, 88, "OTC", size=9.5, color="muted")
+    s.text(620, 76, "licences,", size=9.5, color="muted", anchor="end")
+    s.text(620, 88, "royalties", size=9.5, color="muted", anchor="end")
+    s.text(20, 114, "Three years later, if nothing new is launched: €16bn (−20%)", size=10.5, bold=True, anchor="start")
+    hseg(s, 20, 122, 600, 30, [("1", 1, RED, "white"), ("€7bn", 7, ORANGE, "white"), ("€4bn", 4, GREEN, "white"),
+                               ("€2.5bn", 2.5, MUTED, "white"), ("1.5", 1.5, PURPLE, "white")], size=10.5, total=20)
+    s.rect(500, 122, 120, 30, fill="white", stroke="red", rx=0, dash="4 3")
+    s.text(560, 137, "−€4bn", size=11, color="red", bold=True, valign="middle")
+    s.text(20, 170, "Generics take ≈ 80% of the expiring sales: €5bn × 80% = €4bn, a fifth of the group in three years.",
+           size=10, color="red", anchor="start")
+    s.text(20, 194, "Who pays", size=10.5, bold=True, anchor="start")
+    pay = [("Health systems, insurers", "prescription drugs, at negotiated prices", "blue"), ("Patients", "co-payments and OTC medicines", "grey"),
+           ("States and NGOs", "vaccines, bought in bulk", "grey"), ("Other companies", "licences, royalties, contract manufacturing", "purple")]
+    for i, (t, b, tone) in enumerate(pay):
+        s.box(20 + i * 152, 202, 144, 60, b, title=t, tone=tone, size=10, title_size=10.5)
+    s.text(20, 288, "To close the gap: launch from the pipeline, license in (7.4.1) or buy a biotech (7.5.1).", size=10.5, bold=True,
+           anchor="start", color="green")
+    return s.render()
+
+
+def bkb_pharma_cost():
+    s = Svg(640, 272, "Illustrative pharma costs per 100 euros of sales: fixed 57 (R&D 18, sales force 20, plants 11, G&A 8), variable 19 (ingredients 12, "
+                      "distribution 5, testing 2), operating profit 24. Contribution margin 81%, operating leverage 3.4: a 20% fall in sales cuts profit to 7.8.")
+    bkb_bracket(s, 20, 362, 22, "Fixed 57 (75% of costs)", color="blue")
+    bkb_bracket(s, 362, 476, 22, "Variable 19 (25%)", color="orange")
+    bkb_bracket(s, 476, 620, 22, "Operating profit 24", color="green")
+    hseg(s, 20, 30, 600, 32, [("R&D 18", 18, BLUE, "white"), ("sales 20", 20, BLUE, "white"), ("plants 11", 11, BLUE, "white"),
+                              ("G&A 8", 8, BLUE, "white"), ("APIs 12", 12, ORANGE, "white"), ("5", 5, ORANGE, "white"), ("2", 2, ORANGE, "white"),
+                              ("profit 24", 24, GREEN, "white")], size=10)
+    for k, t in enumerate(["R&D and clinical trials 18 (typical 15–20% of sales)", "sales force, market access, medical 20",
+                           "GMP plants and quality control 11", "G&A and regulatory affairs 8"]):
+        s.text(20, 82 + k * 14, t, size=10, anchor="start", color="blue")
+    for k, t in enumerate(["active ingredients (APIs), excipients 12", "distribution and cold chain 5", "batch testing 2"]):
+        s.text(330, 82 + k * 14, t, size=10, anchor="start", color="orange")
+    s.text(20, 154, "What the split means (per €100 of sales)", size=10.5, bold=True, anchor="start")
+    for i, (t, b, tone) in enumerate([("Contribution margin", "100 − 19 variable = **81**: each extra euro of sales is almost all profit", "grey"),
+                                      ("Operating leverage", "DOL = 81 / 24 = **3.4**: profit moves 3.4 times as much as sales (5.3.1)", "blue"),
+                                      ("A cliff of −20% of sales", "contribution 81 → 64.8; profit 24 → **7.8 (−67.5%)** with the same fixed costs", "red")]):
+        s.box(20 + i * 205, 164, 190, 78, b, title=t, tone=tone, size=10, title_size=10.5, align="start")
+    s.text(20, 260, "A launch is almost pure profit and an expiry almost pure loss: pharma is a scale business on fixed costs.",
+           size=10.5, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_pharma_ev():
+    s = Svg(640, 300, "Decision tree for a Phase II drug that still needs 300 million euros: 15% chance of approval worth 2,500 million, 85% chance of "
+                      "nothing. Expected value plus 75 million; break-even probability 12%; at 10% it is minus 50 million.")
+    s.box(20, 103, 120, 74, "needs €300m more (Phase II and III)", title="Phase II drug", tone="blue", size=10, title_size=10.5)
+    s.arrow(141, 140, 211, 140, color="fg", sw=1.4, label="invest €300m", lsize=10)
+    s.circle(230, 140, 18, tone="white", sw=1.4)
+    s.text(230, 140, "odds", size=9.5, color="muted", valign="middle")
+    s.box(285, 46, 130, 64, "worth €2,500m (NPV of the sales)", title="Approved: 15%", tone="green", size=10, title_size=10.5)
+    s.box(285, 170, 130, 64, "worth €0", title="Fails: 85%", tone="red", size=10, title_size=10.5)
+    s.path("M230,122 L230,78 L284,78", color="green", sw=1.4, head="end")
+    s.path("M230,158 L230,202 L284,202", color="red", sw=1.4, head="end")
+    s.box(20, 246, 400, 46, "EV = 0.15 × 2,500 + 0.85 × 0 − 300 = **+€75m**: worth continuing", tone="solid_green", size=11)
+    bkb_stack(s, 436, 12, 184, [
+        ("Break-even probability", "300 / 2,500 = **12%**: above it, continue", "blue"),
+        ("If the odds were 10%", "0.10 × 2,500 − 300 = **−€50m**: stop, or license it out", "red"),
+        ("Share it with a partner", "half the cost, half the value: 0.15 × 1,250 − 150 = **+€37.5m**; worst case −€150m, not −€300m", "orange"),
+        ("Meaning", "value a pipeline drug by its odds, never as if it were approved", "grey"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 8 retail
+def bkb_retail_sales():
+    s = Svg(640, 284, "One store: 1,000 visitors a day times 20% conversion is 200 buyers, times a 30 euro ticket is 6,000 euros a day, 2.19 million a year. "
+                      "Footfall plus 5%, conversion plus one point or ticket plus 5% each add 300 euros a day.")
+    row = [(20, 112, "Footfall", "1,000 visitors a day", "blue"), (158, 96, "Conversion", "20% buy", "blue"),
+           (280, 90, "Buyers", "200 a day", "grey"), (396, 96, "Ticket", "€30 average", "blue"), (518, 102, "Sales", "€6,000 a day", "solid_blue")]
+    for x, w, t, b, tone in row:
+        s.box(x, 26, w, 62, b, title=t, tone=tone, size=10.5, title_size=11)
+    for x, op in [(145, "×"), (267, "="), (383, "×"), (505, "=")]:
+        s.text(x, 57, op, size=15, bold=True, color="blue", valign="middle")
+    s.text(620, 106, "× 365 days = €2.19m a year", size=10.5, anchor="end", color="muted")
+    s.text(20, 130, "Three ways to add €300 a day (+5%)", size=11, bold=True, anchor="start")
+    rows = [("Footfall +5%", "1,050 × 20% × €30 = **€6,300**", "location, brand, opening hours"),
+            ("Conversion +1 point", "1,000 × 21% × €30 = **€6,300**", "staff, stock on shelf, queues"),
+            ("Ticket +5%", "1,000 × 20% × €31.50 = **€6,300**", "upselling, bundles, menu design")]
+    for i, (a, b, c) in enumerate(rows):
+        y = 140 + i * 40
+        s.box(20, y, 150, 30, a, tone="orange", size=10.5, bold=True)
+        s.text(186, y + 15, b, size=10.5, anchor="start", valign="middle")
+        s.text(404, y + 15, "lever: " + c, size=10, anchor="start", valign="middle", color="muted")
+    s.text(20, 274, "+€300 a day ≈ €110k a year each: one point of conversion is worth 50 more visitors, and is often cheaper to win.",
+           size=10.5, anchor="start")
+    return s.render()
+
+
+def bkb_retail_cost():
+    s = Svg(640, 282, "Where 10 euros of restaurant sales go, split into variable costs of 4.00 (food 3.00, royalties and delivery apps 0.80, card fees 0.20) "
+                      "and fixed costs of 5.00 (staff 3.00, rent 0.90, energy and marketing 0.80, insurance and IT 0.30), margin 1.00. For a 2 million "
+                      "euro restaurant the margin is 200 thousand; with sales 10% lower it is 80 thousand.")
+    bkb_bracket(s, 20, 260, 22, "Variable €4.00 (40%)", color="orange")
+    bkb_bracket(s, 260, 560, 22, "Fixed €5.00 (50%)", color="blue")
+    bkb_bracket(s, 560, 620, 22, "Margin", color="green")
+    hseg(s, 20, 30, 600, 30, [("food 3.00", 30, ORANGE, "white"), ("0.80", 8, ORANGE, "white"), ("", 2, ORANGE, "white"),
+                              ("staff 3.00", 30, BLUE, "white"), ("rent 0.90", 9, BLUE, "white"), ("0.80", 8, BLUE, "white"), ("", 3, BLUE, "white"),
+                              ("1.00", 10, GREEN, "white")], size=10)
+    for k, t in enumerate(["food and packaging €3.00", "royalties, delivery-app fees €0.80", "card fees €0.20"]):
+        s.text(20, 80 + k * 14, t, size=10, anchor="start", color="orange")
+    for k, t in enumerate(["staff €3.00", "rent €0.90", "energy, marketing €0.80", "insurance, IT, upkeep €0.30"]):
+        s.text(264, 80 + k * 14, t, size=10, anchor="start", color="blue")
+    s.text(620, 80, "prime cost = food 30%", size=10, anchor="end", color="red", bold=True)
+    s.text(620, 94, "+ staff 30% = 60% of sales:", size=10, anchor="end", color="red", bold=True)
+    s.text(620, 108, "keep it under 60–65%", size=10, anchor="end", color="red", bold=True)
+    s.text(20, 150, "A restaurant selling €2.0m a year (illustrative), in €k", size=10.5, bold=True, anchor="start")
+    for k, (t, b) in enumerate([("sales", "2,000"), ("− variable 40%", "800"), ("= contribution 60%", "1,200"), ("− fixed", "1,000"),
+                                ("= margin 10%", "200")]):
+        y = 168 + k * 16
+        s.text(24, y, t, size=10.5, anchor="start", bold=k in (2, 4), color="green" if k == 4 else "fg")
+        s.text(220, y, b, size=10.5, anchor="end", bold=k in (2, 4), color="green" if k == 4 else "fg")
+    s.hbars(250, 166, 370, [("sales €2.0m", 200, "green"), ("sales €1.8m (−10%)", 80, "orange")], bar_h=20, gap=10, label_w=130,
+            vmax=200, fmt="€{:g}k", size=10.5)
+    s.text(250, 238, "DOL = 1,200 / 200 = 6: sales −10% → margin −60% (5.3.1)", size=10.5, anchor="start", bold=True, color="orange")
+    s.text(20, 268, "Half the costs are fixed: a quiet month hits the margin six times harder than it hits sales.", size=10.5,
+           anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_retail_be():
+    s = Svg(640, 300, "Break-even chart of the 2 million euro restaurant: total cost is 1.0 million plus 40% of sales and meets the sales line at 1.67 "
+                      "million; at 2.0 million the margin is 200 thousand. If delivery apps take another 6% of sales, break-even rises to 1.85 million.")
+
+    def X(v):
+        return 70 + v / 2.4 * 260
+
+    def Y(v):
+        return 250 - v / 2.4 * 210
+    s.line(70, 250, 336, 250, color="muted")
+    s.line(70, 250, 70, 34, color="muted")
+    for v in (0.6, 1.2, 1.8, 2.4):
+        s.line(66, Y(v), 70, Y(v), color="muted")
+        s.text(62, Y(v) + 3.5, "%.1f" % v, size=9.5, color="muted", anchor="end")
+        s.line(X(v), 250, X(v), 254, color="muted")
+        s.text(X(v), 266, "%.1f" % v, size=9.5, color="muted")
+    s.text(200, 284, "sales a year (€m)", size=10.5, bold=True)
+    s.text(74, 28, "€m", size=10, color="muted", anchor="start")
+    s.line(70, Y(1.0), 330, Y(1.0), color="blue", dash="4 3")
+    s.text(76, Y(1.0) + 16, "fixed €1.0m", size=10, color="blue", anchor="start")
+    s.line(70, Y(0), 330, Y(2.4), color="green", sw=2)
+    s.line(70, Y(1.0), 330, Y(1.96), color="orange", sw=2)
+    s.text(334, Y(2.4) + 4, "sales", size=10, color="green", bold=True, anchor="start")
+    s.text(334, Y(1.96) + 4, "total cost", size=10, color="orange", bold=True, anchor="start")
+    be = 1.0 / 0.6
+    s.line(X(be), Y(be), X(be), 250, color="fg", dash="3 2")
+    s.circle(X(be), Y(be), 4, tone="solid_dark")
+    s.text(X(be) + 8, Y(be) + 30, "break-even €1.67m", size=10, bold=True, anchor="start")
+    s.line(X(2.0), Y(2.0) + 1, X(2.0), Y(1.8) - 1, color="green", sw=3)
+    s.text(X(2.0) + 6, Y(1.8) + 16, "€2.0m: +€200k", size=10, bold=True, color="green", anchor="start")
+    bkb_stack(s, 400, 12, 220, [
+        ("Contribution margin", "1 − 40% variable = **60%** of each euro of sales", "grey"),
+        ("Break-even sales", "fixed €1.0m / 0.60 = **€1.67m** a year, about 460 tickets a day at €10", "blue"),
+        ("Margin of safety", "(2.0 − 1.67) / 2.0 = **17%**: sales can fall 17% before a loss", "green"),
+        ("If 20% of sales move to apps at 30%", "variable 46%: break-even 1.0 / 0.54 = **€1.85m**, safety only 7%", "red"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 9 media
+def bkb_media_rev():
+    s = Svg(640, 282, "Where revenue comes from in each model. Press, illustrative: advertising 60%, copies and subscriptions 35%, other 5%. Streaming, "
+                      "illustrative: subscriptions 90%, advertising tier 7%, licensing 3%. Delivery platform per order: commission 7.50 euros (75%) "
+                      "and delivery fee 2.50 (25%).")
+    rows = [("Press: advertisers pay most (illustrative mix)", "other 5%",
+             [("advertising 60%", 60, BLUE), ("copies and subscriptions 35%", 35, PURPLE), ("", 5, MUTED)],
+             "Readers pay less than a copy costs to print and deliver; advertisers pay for the audience."),
+            ("Streaming: subscribers pay (illustrative mix)", "licensing 3%",
+             [("subscriptions 90%", 90, BLUE), ("ads 7%", 7, ORANGE), ("", 3, MUTED)],
+             "Subscribers × ARPU: 20m × €10 a month × 12 = €2.4bn a year; churn is the leak (5.5.1)."),
+            ("Delivery platform: both sides pay (per order, as in the main figure)", "",
+             [("restaurant's commission €7.50 (75%)", 75, ORANGE), ("customer €2.50 (25%)", 25, GREEN)],
+             "30% of the €25 basket plus a €2.50 delivery fee: the €10 the platform keeps on each order.")]
+    for i, (t, extra, parts, note) in enumerate(rows):
+        y = 8 + i * 92
+        s.text(20, y + 12, t, size=11, bold=True, anchor="start")
+        if extra:
+            s.text(620, y + 12, extra, size=10, color="muted", anchor="end")
+        hseg(s, 20, y + 20, 600, 28, [(a, v, c, "white") for a, v, c in parts], size=10.5)
+        s.text(20, y + 66, note, size=10.5, anchor="start")
+    return s.render()
+
+
+def bkb_media_cost():
+    s = Svg(640, 270, "Fixed against variable costs in the three models. Press: half fixed, half variable. Streaming with 20 million subscribers: 87.5% "
+                      "fixed, break-even 15.6 million subscribers. Delivery platform with 30 million orders: 10% fixed, 90% variable.")
+    rows = [("Press, % of the cost base", [("fixed 50%", 50, BLUE), ("variable 50%", 50, ORANGE)],
+             ["fixed: editorial 35, overheads 15", "variable: paper and printing 30, distribution 20"],
+             "Each extra printed copy loses money: its cover price is below its variable cost, so the ads must pay.", "red"),
+            ("Streaming, 20m subscribers (illustrative)", [("fixed 87.5%", 87.5, BLUE), ("12.5%", 12.5, ORANGE)],
+             ["fixed: content 1.32, marketing 0.24, G&A 0.12 (€bn)", "variable: tech and payments, €1 a subscriber a month"],
+             "Break-even = €1.68bn / (€9 × 12) = **15.6m subscribers**; beyond it, scale makes the profit.", "blue"),
+            ("Delivery platform, 30m orders a year", [("10%", 10, BLUE), ("variable 90%", 90, ORANGE)],
+             ["fixed: tech and head office €30m", "variable: €9 an order × 30m = €270m"],
+             "Profit = orders × €1.00 − €30m: break-even at 30m orders; the margin per order decides.", "orange")]
+    for i, (t, parts, det, imp, tone) in enumerate(rows):
+        y = 8 + i * 88
+        s.text(20, y + 12, t, size=10.5, bold=True, anchor="start")
+        hseg(s, 20, y + 20, 340, 26, [(a, v, c, "white") for a, v, c in parts], size=10.5)
+        for k, d in enumerate(det):
+            s.text(20, y + 62 + k * 13, d, size=9.5, color="muted", anchor="start")
+        s.box(384, y + 6, 236, 70, imp, tone=tone, size=10, align="start")
+    return s.render()
+
+
+def bkb_media_unit():
+    s = Svg(640, 290, "Waterfall of one delivery order: the platform keeps 10 euros, pays 5.50 to the courier, 1.50 in payments and support and 2.00 "
+                      "in promotions, leaving 1 euro of contribution. Break-even 30 million orders; a 20% rise in courier cost makes it minus 0.10; "
+                      "batching 1.25 orders a trip makes it 1.22.")
+    s.text(20, 18, "Per order: 30% × €25 basket + €2.50 fee = €10.00 kept", size=10.5, bold=True, anchor="start")
+    base, k = 236, 16
+    bars = [("kept", 0, 10, BLUE, "€10.00"), ("courier", 4.5, 10, RED, "−5.50"), ("payments,\nsupport", 3.0, 4.5, RED, "−1.50"),
+            ("promotions", 1.0, 3.0, RED, "−2.00"), ("contribution", 0, 1.0, GREEN, "€1.00")]
+    lv = [10, 4.5, 3.0, 1.0]
+    for i, (lab, lo, hi, c, v) in enumerate(bars):
+        x = 34 + i * 66
+        s.rect(x, base - hi * k, 46, (hi - lo) * k, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 23, base - hi * k - 5, v, size=10.5, bold=True, color="green" if i == 4 else "fg")
+        s.text(x + 23, base + 14, lab, size=10, color="muted")
+        if i < 4:
+            s.line(x + 46, base - lv[i] * k, x + 66, base - lv[i] * k, color="line", dash="2 2")
+    s.line(24, base, 360, base, color="muted")
+    bkb_stack(s, 390, 14, 230, [
+        ("Break-even volume", "fixed €30m / €1.00 = **30m orders a year**, about 82,000 a day", "blue"),
+        ("Rider law: courier +20%", "€5.50 × 1.2 = €6.60: contribution **−€0.10**, no volume breaks even", "red"),
+        ("Batching 1.25 orders a trip", "€6.60 / 1.25 = €5.28: contribution **+€1.22**", "green"),
+        ("Meaning", "compare the costs with the €10 kept, never with the €27.50 the customer pays", "grey"),
+    ], size=10)
+    return s.render()
+
+
+# ---------------- 10 industrial
+def bkb_ind_rev():
+    s = Svg(640, 280, "Termoibérica's sales and operating profit by country in 2026: Spain and Portugal 192.0 million euros at 10.1%, Mexico 12.4 at minus 8.5%, "
+                      "Chile 6.1 at minus 3.2%, Morocco 2.5 at minus 21%. Total 213.0, of which 21.0 abroad; profit 17.6, 110% of it from Iberia. "
+                      "92% of sales go through installers and distributors.")
+    s.text(140, 16, "Sales 2026 (€m)", size=10.5, bold=True, anchor="start", color="muted")
+    s.text(400, 16, "Operating profit 2026, €m (margin)", size=10.5, bold=True, anchor="start", color="muted")
+    rows = [("Spain and Portugal", 192.0, 19.39, "+19.4 (10.1%)"), ("Mexico", 12.4, -1.054, "−1.05 (−8.5%)"),
+            ("Chile", 6.1, -0.195, "−0.20 (−3.2%)"), ("Morocco (JV, 50%)", 2.5, -0.525, "−0.53 (−21%)")]
+    z = 480
+    s.line(z, 24, z, 146, color="fg", sw=1)
+    for i, (lab, sv, pv, pl) in enumerate(rows):
+        y = 28 + i * 30
+        s.text(130, y + 10, lab, size=10.5, anchor="end", valign="middle", bold=i == 0)
+        s.rect(140, y, sv * 1.1, 20, fill=BLUE if i == 0 else ORANGE, stroke="none", rx=2, opacity=0.85)
+        s.text(140 + sv * 1.1 + 5, y + 10, "%.1f" % sv, size=10.5, anchor="start", valign="middle", bold=True)
+        if pv > 0:
+            s.rect(z, y, pv * 6, 20, fill=GREEN, stroke="none", rx=2, opacity=0.85)
+            s.text(z + pv * 3, y + 10, pl, size=10, color="white", bold=True, valign="middle")
+        else:
+            s.rect(z + pv * 6, y, -pv * 6, 20, fill=RED, stroke="none", rx=1, opacity=0.85)
+            s.text(z + pv * 6 - 5, y + 10, pl, size=10, color="red", bold=True, valign="middle", anchor="end")
+    s.line(20, 152, 620, 152, color="line")
+    s.text(20, 170, "Total 213.0: abroad 21.0 = 9.9% (target 30% by 2027)", size=10.5, bold=True, anchor="start")
+    s.text(400, 170, "17.6 (8.3%): Iberia earns 110% of it", size=10.5, bold=True, anchor="start", color="orange")
+    s.text(20, 198, "Sales by channel", size=10.5, bold=True, anchor="start")
+    hseg(s, 20, 206, 600, 26, [("installers and professional distributors 92%", 92, ORANGE, "white"), ("8%", 8, MUTED, "white")], size=10.5)
+    s.text(20, 252, "The installers choose the brand (B2B2C): they are the customer to analyse in the five forces and the BSC.",
+           size=10, anchor="start")
+    s.text(20, 270, "After-sales (spare parts, warranty service, installer training) adds revenue and keeps the channel loyal.",
+           size=10, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_ind_cost():
+    s = Svg(640, 296, "Heat-pump maker per 100 euros of sales: variable 70 (components 55, labour 10, logistics and warranty 5), fixed 20 (plant 8, "
+                      "R&D 4, sales 8), margin 10. On 160 million euros of sales: contribution 48 million, fixed 32, profit 16; break-even 26,667 units, "
+                      "margin of safety 33%, operating leverage 3.")
+    bkb_bracket(s, 20, 440, 22, "Variable 70", color="orange")
+    bkb_bracket(s, 440, 560, 22, "Fixed 20", color="blue")
+    bkb_bracket(s, 560, 620, 22, "Margin 10", color="green")
+    hseg(s, 20, 30, 600, 30, [("components and materials 55", 55, ORANGE, "white"), ("labour 10", 10, ORANGE, "white"), ("5", 5, ORANGE, "white"),
+                              ("plant 8", 8, BLUE, "white"), ("4", 4, BLUE, "white"), ("sales 8", 8, BLUE, "white"), ("10", 10, GREEN, "white")],
+         size=10)
+    s.text(20, 78, "5 = logistics and warranty; plant = overheads, depreciation; 4 = R&D; sales = sales, marketing, installer programme",
+           size=9.5, color="muted", anchor="start")
+    s.text(20, 104, "On €160m of sales: 40,000 units × €4,000 (the assumption of worked example 5)", size=10.5, bold=True, anchor="start")
+    s.flow([("Sales", "€160m"), ("− variable 70%", "€112m (€2,800 a unit)"), ("= contribution", "€48m (€1,200 a unit)"),
+            ("− fixed", "€32m: profit €16m (10%)")], 20, 112, 600, 58, gap=22, tones=["grey", "orange", "blue", "green"], size=10)
+    for i, (t, b, tone) in enumerate([("Break-even", "€32m / €1,200 = **26,667 units**, two thirds of today's volume", "blue"),
+                                      ("Margin of safety", "(40,000 − 26,667) / 40,000 = **33%**", "green"),
+                                      ("Operating leverage", "DOL = 48 / 16 = **3**: volume −10% → profit −30% (5.3.1)", "orange")]):
+        s.box(20 + i * 205, 184, 190, 72, b, title=t, tone=tone, size=10, title_size=10.5, align="start")
+    s.text(20, 280, "Only 22% of the costs are fixed (an airline: 70%, 11.1.1): price and purchasing, not volume, decide this margin.",
+           size=10.5, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_ind_price():
+    s = Svg(640, 300, "Matching a 20% price cut: the price falls from 4,000 to 3,200 euros with the same variable cost of 2,800, so the contribution per "
+                      "unit falls from 1,200 to 400. Units needed: 40,000 today, 80,000 to break even at the new price, 120,000 to keep the 48 million "
+                      "contribution.")
+    base, k = 236, 0.048
+    for i, (x, price, lab) in enumerate([(50, 4000, "today €4,000"), (160, 3200, "price −20%")]):
+        cm = price - 2800
+        s.rect(x, base - 2800 * k, 64, 2800 * k, fill=ORANGE, stroke="white", rx=0, sw=1)
+        s.rect(x, base - price * k, 64, cm * k, fill=GREEN, stroke="white", rx=0, sw=1)
+        s.text(x + 32, base - 1400 * k, "€2,800", size=10.5, color="white", bold=True, valign="middle")
+        s.text(x + 32, base - 2800 * k - cm * k / 2, "€%s" % format(cm, ","), size=10.5, color="white", bold=True, valign="middle")
+        s.text(x + 32, base - price * k - 6, "€%s" % format(price, ","), size=10.5, bold=True)
+        s.text(x + 32, base + 15, lab, size=10, color="muted")
+    s.line(114, base - 2800 * k, 160, base - 2800 * k, color="muted", dash="3 2")
+    s.line(40, base, 234, base, color="muted")
+    s.text(20, 272, "orange = variable cost (70% of today's price)", size=10, color="orange", anchor="start")
+    s.text(20, 286, "green = contribution per unit: −67%", size=10, color="green", anchor="start", bold=True)
+    s.text(270, 18, "Units needed a year", size=10.5, bold=True, anchor="start")
+    s.hbars(270, 26, 330, [("today", 40, "blue"), ("break-even at €3,200", 80, "orange"), ("same €48m contribution", 120, "red")],
+            bar_h=20, gap=8, label_w=150, vmax=120, fmt="{:g},000", size=10.5)
+    bkb_stack(s, 270, 114, 350, [
+        (None, "**Today**: €1,200 × 40,000 − €32m fixed = **profit €16m**", "grey"),
+        (None, "**Same volume at €3,200**: €400 × 40,000 − €32m = **loss €16m**", "red"),
+        (None, "**To keep €48m**: 48m / 400 = **120,000 units**, three times today", "orange"),
+        (None, "**Meaning**: do not match the price; defend the €1,200 with installers, service and lead time (VRIO 4.3.1)", "green"),
+    ], size=10, gap=6)
+    return s.render()
+
+
+# ---------------- 11 construction and public
+def bkb_con_rev():
+    s = Svg(640, 312, "Who earns what on an illustrative 30 million euro housing project of 100 homes: the developer's price splits into land 9.0, construction "
+                      "13.5, soft costs 2.4, finance and sales 1.5 and margin 3.6; the contractor's 13.5 splits into subcontractors 6.75, materials 4.05, "
+                      "site 1.49, head office 0.68 and margin 0.54.")
+    s.text(30, 16, "Developer: 100 homes × €300,000 = €30m", size=10.5, bold=True, anchor="start", color="blue")
+    s.text(290, 16, "General contractor: its €13.5m contract", size=10.5, bold=True, anchor="start", color="orange")
+    k1, top = 8.0, 30
+    dev = [(9.0, ORANGE, "Land €9.0m (30%)"), (13.5, BLUE, "Construction €13.5m (45%)"), (2.4, PURPLE, "Soft costs €2.4m (8%)"),
+           (1.5, MUTED, "Finance, sales €1.5m (5%)"), (3.6, GREEN, "Margin €3.6m (12%)")]
+    mids = vseg(s, 30, top, 50, 240, [(v, c) for v, c, _ in dev], total=30.0)
+    ly = mids
+    for (v, c, t), m, yy in zip(dev, mids, ly):
+        s.text(88, yy + 3.5, t, size=10, anchor="start", bold=v in (13.5, 3.6), color="green" if v == 3.6 else "fg")
+    y1, y2 = top + 9.0 * k1, top + 22.5 * k1
+    s.line(81, y1, 244, y1, color="muted", dash="3 2", sw=1)
+    s.line(81, y2, 244, y2, color="muted", dash="3 2", sw=1)
+    s.line(244, y1, 289, top, color="muted", dash="3 2", sw=1)
+    s.line(244, y2, 289, top + 240, color="muted", dash="3 2", sw=1)
+    gc = [(6.75, ORANGE, "Subcontractors €6.75m (50%)"), (4.05, "#c06a2b", "Materials €4.05m (30%)"), (1.485, PURPLE, "Site staff, machinery €1.49m (11%)"),
+          (0.675, MUTED, "Head office €0.68m (5%)"), (0.54, GREEN, "Margin €0.54m (4%)")]
+    mids2 = vseg(s, 290, top, 50, 240, [(v, c) for v, c, _ in gc], total=13.5)
+    ly2 = [mids2[0], mids2[1], 233, 249, 266]
+    for (v, c, t), m, yy in zip(gc, mids2, ly2):
+        s.text(348, yy + 3.5, t, size=10, anchor="start", bold=v in (0.54,), color="green" if v == 0.54 else "fg")
+        if abs(yy - m) > 3:
+            s.line(341, m, 345, yy, color="muted", sw=0.8)
+    s.text(20, 288, "The developer keeps €3.6m (12% of the price); the contractor €0.54m (4% of its price) and carries the execution risk.",
+           size=10, anchor="start", color="muted")
+    s.text(20, 302, "Architects' fees (about 5% of construction, €0.68m) sit inside the soft costs.", size=10, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_con_risk():
+    s = Svg(640, 270, "Who carries the cost risk. Developer: costs of 26.4 million are locked before selling; if prices fall 10% the margin drops from 3.6 to "
+                      "0.6 million. Contractor: a fixed price of 13.5 million; if materials rise 10% its margin drops from 0.54 to 0.135 million.")
+    s.text(20, 16, "Developer: costs locked, price is not", size=11, bold=True, anchor="start", color="blue")
+    s.text(340, 16, "Contractor: price locked, costs are not", size=11, bold=True, anchor="start", color="orange")
+    s.text(20, 32, "land, works, soft costs: 83% of the price, committed", size=9.5, anchor="start", color="muted")
+    s.text(340, 32, "91% of its price is project cost (trades, materials)", size=9.5, anchor="start", color="muted")
+    k1, k2 = 260 / 30.0, 280 / 13.5
+    for j, (lab, cost, mar, ml) in enumerate([("Plan: sells for €30m", 26.4, 3.6, "€3.6m"), ("Prices −10%: sells for €27m", 26.4, 0.6, "€0.6m")]):
+        y = 50 + j * 50
+        s.text(20, y + 4, lab, size=10.5, anchor="start")
+        s.rect(20, y + 10, cost * k1, 24, fill=BLUE, stroke="white", rx=0, sw=1)
+        s.text(20 + cost * k1 / 2, y + 22, "costs €26.4m", size=10.5, color="white", bold=True, valign="middle")
+        s.rect(20 + cost * k1, y + 10, mar * k1, 24, fill=GREEN, stroke="white", rx=0, sw=1)
+        s.text(20 + (cost + mar) * k1 + 4, y + 22, ml, size=10.5, color="green", bold=True, anchor="start", valign="middle")
+    for j, (lab, cost, mar, ml) in enumerate([("Plan: fixed price €13.5m", 12.96, 0.54, "margin €0.54m"),
+                                              ("Materials +10%: costs +€0.405m", 13.365, 0.135, "margin €0.135m")]):
+        y = 50 + j * 50
+        s.text(340, y + 4, lab, size=10.5, anchor="start")
+        s.text(620, y + 4, ml, size=10.5, anchor="end", color="green", bold=True)
+        s.rect(340, y + 10, cost * k2, 24, fill=ORANGE, stroke="white", rx=0, sw=1)
+        s.text(340 + cost * k2 / 2, y + 22, "costs €%sm" % ("%g" % cost), size=10.5, color="white", bold=True, valign="middle")
+        s.rect(340 + cost * k2, y + 10, mar * k2, 24, fill=GREEN, stroke="white", rx=0, sw=1)
+    s.text(20, 166, "Margin €3.6m → €0.6m (−83%): 12% of the price → 2.2%", size=10.5, bold=True, anchor="start", color="red")
+    s.text(340, 166, "Margin €0.54m → €0.135m (−75%): 4% → 1%", size=10.5, bold=True, anchor="start", color="red")
+    s.box(20, 184, 600, 50, "Both live on a thin slice of a large value: the developer bets on the sale price, the contractor on its cost estimate. "
+                            "Each pushes the risk down the chain, and the subcontractors, paid last, absorb the delays.", tone="grey", size=10.5)
+    s.text(20, 258, "Locked costs behave like fixed costs (5.3.1): a small move in price or cost wipes out most of a thin margin.",
+           size=10, anchor="start", color="muted")
+    return s.render()
+
+
+def bkb_con_public():
+    s = Svg(640, 296, "Clearing 5,000 waiting operations with a 9 million euro budget: 3,000 in the service's own theatres at 1,500 euros (4.5 million), "
+                      "then 2,000 in private clinics at 2,000 (4.0 million). Total 8.5 million; the 0.5 million left pays for 250 more.")
+
+    def X(n):
+        return 76 + n * 330 / 5250
+
+    def Y(c):
+        return 230 - c * 170 / 2500
+    s.rect(X(0), Y(1500), X(3000) - X(0), Y(0) - Y(1500), fill="blue_s", stroke="blue", rx=0)
+    s.rect(X(3000), Y(2000), X(5000) - X(3000), Y(0) - Y(2000), fill="orange_s", stroke="orange", rx=0)
+    s.rect(X(5000), Y(2000), X(5250) - X(5000), Y(0) - Y(2000), fill="white", stroke="green", rx=0, dash="3 2")
+    s.text((X(0) + X(3000)) / 2, 168, "Own theatres, afternoon shifts", size=10, bold=True, color="blue")
+    s.text((X(0) + X(3000)) / 2, 186, "3,000 × €1,500 = €4.5m", size=10.5, bold=True)
+    s.text((X(3000) + X(5000)) / 2, 148, "Private clinics", size=10, bold=True, color="orange")
+    s.text((X(3000) + X(5000)) / 2, 166, "2,000 × €2,000", size=10.5, bold=True)
+    s.text((X(3000) + X(5000)) / 2, 182, "= €4.0m", size=10.5, bold=True)
+    s.text(X(5250), Y(2000) - 9, "€0.5m left = 250 more", size=10, bold=True, color="green", anchor="end")
+    s.line(X(0), 230, X(5250) + 4, 230, color="muted")
+    s.line(X(0), 230, X(0), 40, color="muted")
+    for c in (500, 1000, 1500, 2000, 2500):
+        s.line(X(0) - 4, Y(c), X(0), Y(c), color="muted")
+        s.text(X(0) - 7, Y(c) + 3.5, "€%s" % format(c, ","), size=9.5, color="muted", anchor="end")
+    for n in range(0, 6000, 1000):
+        s.line(X(n), 230, X(n), 234, color="muted")
+        s.text(X(n), 246, format(n, ","), size=9.5, color="muted")
+    s.vtext(16, 135, "cost per operation", size=10, color="muted")
+    s.text(X(2625), 264, "operations, cheapest capacity first", size=10.5, bold=True)
+    s.text(X(2625), 286, "Total = 4.5 + 4.0 = €8.5m, within the €9m budget", size=10.5, bold=True, color="green")
+    bkb_stack(s, 440, 14, 180, [
+        ("Objective", "operate the 5,000 patients this year, waiting under 90 days", "blue"),
+        ("Funding constraint", "a €9m budget for the year", "orange"),
+        ("Delivery", "own theatres first (cheaper), then a tender with outcome-based pay", "grey"),
+        ("Outcome per euro", "€8.5m / 5,000 = **€1,700** an operation; €0.5m left", "green"),
+    ], size=10)
+    return s.render()
+
+
+BACKUP_B = {
+    "u11-automotive": dict(
+        ft="The car hourglass and the profit pool per €100 of revenue",
+        side=["Read the right chart as areas: width = share of revenue, height = margin. New cars 3.0 + aftersales 2.25 + finance 1.5 = 6.75.",
+              "Many suppliers, a few OEMs, many dealers: the waist has power over both sides (five forces, 3.3.1).",
+              "The profit pool is the value system's profit by step: same reading as the value chain (4.2.1), one level up."],
+        figs=[
+            dict(t="How a car makes money over its life", fig=bkb_auto_life(),
+                 cap="One car seen from the carmaker, illustrative but on the main figure's 75/15/10 revenue split and 4/15/15% margins: the sale is "
+                     "one moment, finance and aftersales earn for years.",
+                 side=["The two bars at the bottom are the whole point: 75% of the revenue, 44% of the profit.",
+                       "An EV needs less maintenance, which shrinks the green lane: the trap of this chapter.",
+                       "Same idea as customer lifetime value in unit economics (5.5.1): earn over the life, not at the sale."]),
+            dict(t="Cost structure of a car plant: 58% fixed", fig=bkb_auto_costs(),
+                 cap="An illustrative plant at 80% utilisation: what is fixed (plants, R&amp;D, staff) and what moves with each car (parts, labour, "
+                     "logistics), and how a 5% fall in volume cuts profit by 80%.",
+                 side=["Fixed costs are paid whatever the volume; variable costs come with each car built.",
+                       "DOL = contribution / profit = 16: the operating leverage of 5.3.1 at its most extreme.",
+                       "Profit tree view (5.1.1): volume × (price − variable) − fixed."]),
+            dict(t="The calculation: plant break-even utilisation", fig=bkb_auto_be(),
+                 cap="Cost per car falls as the plant fills, because the fixed €3,240m is spread over more cars; it meets the €24,000 price at "
+                     "75% utilisation (illustrative numbers, on the chapter's 300,000-car plant).",
+                 side=["Read the curve against the price line: left of 75% every car loses money, right of it every car earns.",
+                       "Break-even (5.2.1) = fixed / unit contribution = 3,240m / 14,400 = 225,000 cars.",
+                       "An under-used plant is a restructuring question (7.6.1): a second model, contract work or a closed shift."]),
+        ],
+    ),
+    "u11-pharma": dict(
+        ft="A drug's life: timeline, attrition and annual cash flow",
+        side=["Read the bars as one drug's cash: about 13 years of losses, a decade of peak sales, then the cliff when the patent expires.",
+              "Each drug has a clear life cycle, which is why the ADL matrix fits a pharma portfolio (4.7.1).",
+              "Value the whole curve with NPV (5.4.1), weighted by the odds of passing each phase."],
+        figs=[
+            dict(t="How a pharma group makes money, and its patent cliff", fig=bkb_pharma_rev(),
+                 cap="An illustrative €20bn group: most revenue comes from patented drugs, and a quarter of it has less than three years of "
+                     "exclusivity left. Below, who pays for each stream.",
+                 side=["Sort the revenue by years of patent left: that is the group's real risk profile.",
+                       "A €4bn gap in three years is the classic trigger for buying a biotech (7.5.1) or licensing in (7.4.1).",
+                       "In Europe the main payer is a single buyer that sets prices: strong buyers' power (3.3.1)."]),
+            dict(t="Cost structure per €100 of sales: 75% fixed", fig=bkb_pharma_cost(),
+                 cap="Illustrative costs of a research-based pharma group per €100 of sales, on the author's 75/25 split: R&amp;D, sales force and "
+                     "plants are fixed; ingredients, distribution and testing move with volume.",
+                 side=["Variable costs are only 19 of 100: once a drug is approved, almost every extra euro of sales is profit.",
+                       "DOL = 81 / 24 = 3.4 (5.3.1): the cliff of the previous slide cuts profit by two thirds.",
+                       "Same reading as the airline (11.1.1): high fixed costs make volume, here patent years, decide the year."]),
+            dict(t="The calculation: risk-adjusted value of a Phase II drug", fig=bkb_pharma_ev(),
+                 cap="The chapter's example as a decision tree: pay €300m to finish the trials for a 15% chance of a drug worth €2.5bn. Expected "
+                     "value +€75m; the decision flips below 12%.",
+                 side=["Multiply the value by the odds of approval, then subtract the money still to spend: that is the expected value.",
+                       "The €2,500m is itself an NPV (5.4.1) of the sales under patent; the tree adds the risk.",
+                       "Licensing halves both cost and value: a way to share risk through an alliance (7.4.1)."]),
+        ],
+    ),
+    "u11-retail": dict(
+        ft="Store sales tree and where €10 of restaurant sales go",
+        side=["Read the tree left to right: footfall × conversion × ticket; each branch is a lever, as in the profit tree (5.1.1).",
+              "Prime cost (food + staff) takes 60%: the first line to check in any restaurant P&amp;L, then rent.",
+              "Own stores, franchise or haute cuisine decide who keeps the €1 margin and who carries the risk (entry modes, 9.3.1)."],
+        figs=[
+            dict(t="How one store makes its sales: the tree with numbers", fig=bkb_retail_sales(),
+                 cap="The chapter's store: 1,000 visitors, 20% conversion and a €30 ticket give €6,000 a day. Each of the three levers, moved 5%, "
+                     "adds the same €300.",
+                 side=["Every lever moves sales by the same 5%: pick the one that is cheapest to move, not the most visible.",
+                       "Footfall is driven by location and brand; conversion and ticket by what happens inside the store (value chain, 4.2.1).",
+                       "Same multiplication as market sizing bottom-up (3.6.1): units × rate × price."]),
+            dict(t="Restaurant cost structure: 40% variable, 50% fixed", fig=bkb_retail_cost(),
+                 cap="The main figure's €10 split into what moves with sales and what does not, then applied to an illustrative restaurant "
+                     "selling €2.0m a year.",
+                 side=["Variable costs follow each ticket (food, royalties, app fees); fixed costs arrive every month (staff, rent).",
+                       "DOL = 6 (5.3.1): a 10% fall in sales cuts the margin by 60%.",
+                       "The franchisee pays the royalty as a variable cost; the franchisor books it as revenue (the trap of this chapter)."]),
+            dict(t="The calculation: restaurant break-even and margin of safety", fig=bkb_retail_be(),
+                 cap="Total cost is €1.0m of fixed costs plus 40% of sales; it meets the sales line at €1.67m. The restaurant sells €2.0m, so it "
+                     "has a 17% margin of safety; more delivery-app sales push break-even up.",
+                 side=["Break-even (5.2.1) = fixed costs / contribution margin = 1.0 / 0.60 = €1.67m.",
+                       "The gap between the two lines at €2.0m is the €200k margin; left of the crossing each euro of sales loses money.",
+                       "Delivery apps add volume but raise the variable share: check break-even before signing (platforms, 8.2.1)."]),
+        ],
+    ),
+    "u11-media": dict(
+        ft="Who pays in press, streaming and delivery platforms",
+        side=["Follow the money arrows: advertisers, subscribers or both sides of the order pay; the bars show what each model must cover.",
+              "Streaming and platforms are the subscription and platform models of 8.2.1; Netflix is the course's ecosystem driver (8.1.1).",
+              "Platform figures are per order: compare its costs with the €10 it keeps, never with the €27.50 the customer pays."],
+        figs=[
+            dict(t="How each model makes money: the revenue mix", fig=bkb_media_rev(),
+                 cap="Revenue split of the three models: advertising-led press and subscription-led streaming (illustrative mixes) and the "
+                     "platform's €10 per order from the main figure.",
+                 side=["Press is two-sided: readers are subsidised so that advertisers pay for the audience.",
+                       "Streaming revenue = subscribers × ARPU; churn is the leak that unit economics measures (5.5.1).",
+                       "A platform charges both sides: three quarters from the restaurant, one quarter from the customer."]),
+            dict(t="Cost structure: fixed against variable in each model", fig=bkb_media_cost(),
+                 cap="The same three models cut by cost behaviour: streaming is almost all fixed, the delivery platform almost all variable and the "
+                     "press half and half. Streaming and platform numbers are illustrative, on the main figure's shares.",
+                 side=["High fixed share = a scale game (streaming); high variable share = a margin-per-unit game (platform).",
+                       "Streaming break-even (5.2.1) = €1.68bn / €108 a year per subscriber = 15.6m subscribers.",
+                       "A declining press business has costs it cannot cut as fast as its readers leave (life cycle, 6.6.1)."]),
+            dict(t="The calculation: contribution per order and break-even", fig=bkb_media_unit(),
+                 cap="Worked example 4 as a waterfall: the platform keeps €10 per order and is left with €1 after the courier, payments and "
+                     "promotions. A 20% rise in courier cost turns it negative; batching restores it.",
+                 side=["Read the waterfall from the €10 kept down to the €1 left: each red bar is a variable cost per order.",
+                       "Unit economics (5.5.1): if the contribution per order is negative, more volume only loses more money.",
+                       "Spain's Rider Law makes this a talent question too (HR cycle, 8.5.1)."]),
+        ],
+    ),
+    "u11-industrial": dict(
+        ft="Termoibérica's value system and its cost per €100",
+        side=["Follow the arrows: units go down to the installer, money comes back; the dashed loop is warranty and spare parts.",
+              "The installer network is the case's VRIO resource (4.3.1): valuable, rare, costly to imitate and organised.",
+              "Value system = the firms around the company; inside the plant, use the value chain (4.2.1)."],
+        figs=[
+            dict(t="How Termoibérica makes money: countries and channel", fig=bkb_ind_rev(),
+                 cap="Exhibit 1 of the class case drawn as sales and operating profit by country in 2026, plus the split by channel. Iberia earns more "
+                     "than the whole group; the three new countries lose €1.8m.",
+                 side=["Profit by country is a profit pool: Iberia makes 110% of the group's profit and pays for the expansion.",
+                       "Only 9.9% of sales come from abroad against a 30% target: the gap the case asks you to explain (10.1.1).",
+                       "92% through installers and distributors: analyse them as the buyers in the five forces (3.3.1)."]),
+            dict(t="Cost structure: 70% variable, 20% fixed, 10% margin", fig=bkb_ind_cost(),
+                 cap="The main figure's cost per €100 regrouped by behaviour, then applied to €160m of sales (worked example 5's 40,000 units at "
+                     "€4,000): €48m of contribution covers €32m of fixed costs.",
+                 side=["Components, labour and logistics move with each unit: 70 of every 100 euros are variable.",
+                       "Break-even (5.2.1) = 32m / 1,200 = 26,667 units; DOL = 3 (5.3.1), far below an airline's.",
+                       "With most costs variable, purchasing of compressors is the biggest cost lever (value chain support activity, 4.2.1)."]),
+            dict(t="The calculation: matching a 20% price cut", fig=bkb_ind_price(),
+                 cap="Worked example 5 step by step: a 20% lower price with the same €2,800 variable cost leaves €400 of contribution per unit, so "
+                     "the volume must double to break even and triple to earn the same.",
+                 side=["The price cut falls entirely on the green slice: −20% of price is −67% of contribution per unit.",
+                       "This is why the case answer is differentiation, not cost leadership (generic strategies, 6.1.1).",
+                       "Use the same three lines in any price-war question: contribution today, after the cut, units needed."]),
+        ],
+    ),
+    "u11-construction": dict(
+        ft="Project contracts, a new home's price and the public frame",
+        side=["Arrows show who pays whom: money flows down from the developer, and the subcontractors, paid last, carry the end of the risk.",
+              "Developer margin 12% of the price against 3–5% for the contractor: the profit sits with land and funding.",
+              "Public cases swap profit for outcome per euro: set SMART objectives (2.2.1) and map the stakeholders (2.3.1)."],
+        figs=[
+            dict(t="How each player makes money on a housing project", fig=bkb_con_rev(),
+                 cap="An illustrative project of 100 homes at €300,000 on the main figure's price split, with the construction slice opened up "
+                     "into the general contractor's own cost and margin.",
+                 side=["Read left to right: the developer's €13.5m construction cost is the contractor's whole revenue.",
+                       "Same €30m project, very different slices: €3.6m for the developer, €0.54m for the contractor.",
+                       "Buyers' down payments and a development loan fund the works: check the IRR and loan-to-cost (5.4.1)."]),
+            dict(t="Cost structure: who carries the cost risk", fig=bkb_con_risk(),
+                 cap="The developer's costs are committed before it sells, so a 10% fall in prices takes most of its margin; the contractor's "
+                     "price is fixed, so a 10% rise in materials does the same to it.",
+                 side=["Locked costs act like fixed costs: the developer's margin swings with the sale price (5.3.1).",
+                       "The contractor's thin 4% cannot absorb a materials spike: price-review clauses and hedging matter.",
+                       "Interest rates and material prices are the PESTEL factors to watch (3.2.1)."]),
+            dict(t="The calculation: clearing a waiting list on a budget", fig=bkb_con_public(),
+                 cap="Worked example 6: buy the cheapest capacity first. Own theatres do 3,000 operations for €4.5m, private clinics the other "
+                     "2,000 for €4.0m; the list is cleared for €8.5m within the €9m budget.",
+                 side=["Read the area of each block as its cost: width = operations, height = cost per operation.",
+                       "The four boxes on the right are the public-case frame: objective, funding constraint, delivery, outcome per euro.",
+                       "Control it with waiting days, cost per operation and readmissions, as in a public scorecard (10.7.1)."]),
+        ],
+    ),
+}
+# @@BACKUP-B-END
 
 
 # ------------------------------------------------------------------ chapters
@@ -1383,3 +2733,8 @@ EXS = [
      "shift, and complications and readmissions (the outcome-based contract protects quality). The frame: objective → funding constraint → "
      "delivery (own capacity plus a tender) → outcome per euro.</p>"),
 ]
+
+for _ch in CHAPTERS:
+    for _st in _ch["steps"]:
+        _st.update(BACKUP_A.get(_st["id"], {}))
+        _st.update(BACKUP_B.get(_st["id"], {}))

@@ -1,6 +1,5 @@
 """Unit 2: purpose and starting point: mission, stakeholders and lean startup (module 1, El Bulli)."""
-import math
-from svg import Svg, C
+from svg import Svg, C, TONES
 
 N = 2
 TITLE = "Purpose and starting point: mission, stakeholders and lean startup"
@@ -143,14 +142,17 @@ def fig_objectives():
 
 
 def mini_objectives():
-    s = Svg(200, 110, "A target with an arrow in the centre and the five SMART letters listed beside it.")
-    for r, tone in [(40, "white"), (28, "blue"), (15, "white"), (6, "solid_blue")]:
-        s.circle(48, 56, r, tone=tone)
-    s.arrow(110, 12, 54, 52, color="red", sw=1.6)
-    for i, (l, w) in enumerate([("S", "specific"), ("M", "measurable"), ("A", "achievable"), ("R", "relevant"), ("T", "time-bound")]):
-        y = 16 + i * 20
-        s.text(124, y + 4, l, size=10.5, bold=True, color="blue", anchor="start")
-        s.text(136, y + 4, w, size=9.5, anchor="start")
+    s = Svg(200, 110, "The five SMART letters checked one by one, with the A failing; below, an OKR key result bar scored 0.7.")
+    for i, l in enumerate("SMART"):
+        x = 8 + i * 38
+        bad = l == "A"
+        s.box(x, 6, 32, 30, l, tone="solid_red" if bad else "solid_blue", size=13, bold=True, rx=6, pad=2)
+        s.text(x + 16, 54, "✗" if bad else "✓", size=13, bold=True, color="red" if bad else "green")
+    s.text(8, 80, "OKR", size=9.5, bold=True, color="blue", anchor="start")
+    s.rect(36, 71, 120, 11, fill="grey", stroke="light", rx=3)
+    s.rect(36, 71, 84, 11, fill=C["green"], stroke=C["green"], rx=3, opacity=0.85)
+    s.text(162, 80, "0.7", size=10, bold=True, color="green", anchor="start")
+    s.text(100, 102, "check each letter, score each result", size=9, color="muted")
     return s.render()
 
 
@@ -221,8 +223,11 @@ def fig_power_interest():
     def pos(pw, it):
         return x0 + (it - 0.5) / 5 * w, y0 + h - (pw - 0.5) / 5 * h
     dx, dy = pos(1.8, 4.6)
-    tx, ty = pos(3.9, 4.6)
-    s.arrow(dx, dy - 11, tx, ty + 12, color="red", dash="4 3", sw=1.4)
+    # where D would land if it organises: just inside "Manage closely"; the arrow stops 1 px short of that quadrant
+    gy = y0 + hh - 2 - 15
+    s.raw('<circle cx="%s" cy="%s" r="10" fill="#ffffff" stroke="%s" stroke-width="1.4" stroke-dasharray="3 2"/>' % (dx, gy, C["red"]))
+    s.text(dx, gy + 4, "D", size=10.5, bold=True, color="red")
+    s.arrow(dx, dy - 11, dx, y0 + hh - 0.5, color="red", dash="4 3", sw=1.4)
     s.text(dx - 8, dy - 22, "if it organises", size=10, color="red", anchor="end")
     for k, name, pw, it in pts:
         x, y = pos(pw, it)
@@ -345,16 +350,26 @@ def mini_value():
 def fig_lean():
     s = Svg(640, 330, "Left: the build-measure-learn loop through ideas, MVP and data. Right: a split test with 2.9 and 4.1 percent "
                       "conversion against a 5 percent threshold, leading to a pivot.")
-    cx, cy, R = 165, 170, 108
-    s.raw('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="%s" stroke-width="2"/>' % (cx, cy, R, C["blue"]))
-    for a in (-60, 0, 60, 120, 180, 240):
-        a1, a2 = math.radians(a - 5), math.radians(a + 5)
-        s.arrow(cx + R * math.cos(a1), cy + R * math.sin(a1), cx + R * math.cos(a2), cy + R * math.sin(a2), color="blue", sw=2)
-    nodes = [(-90, "Ideas", "hypothesis", "white"), (-30, "Build", "the MVP", "solid_blue"), (30, "Product", "MVP: landing page", "white"),
-             (90, "Measure", "split test", "solid_blue"), (150, "Data", "conversion %", "white"), (210, "Learn", "pivot or persevere", "solid_blue")]
-    for a, t, sub, tone in nodes:
-        x, y = cx + R * math.cos(math.radians(a)), cy + R * math.sin(math.radians(a))
-        s.box(x - 50, y - 19, 100, 38, sub, title=t, tone=tone, size=9.5, title_size=11, pad=4)
+    # six stations on a rectangle; each arrow leaves one box and enters the next, 1 px short of its border
+    cx, cy = 165, 170
+    L_, R_, T_, B_ = 72, 258, 62, 278          # centre lines of the left/right columns and top/bottom rows
+    bw, bh = 104, 38
+    nodes = [(cx, T_, "Ideas", "hypothesis", "white"), (R_, 116, "Build", "the MVP", "solid_blue"),
+             (R_, 224, "Product", "MVP: landing page", "white"), (cx, B_, "Measure", "split test", "solid_blue"),
+             (L_, 224, "Data", "conversion %", "white"), (L_, 116, "Learn", "pivot or persevere", "solid_blue")]
+    for x, y, t, sub, tone in nodes:
+        s.box(x - bw / 2, y - bh / 2, bw, bh, sub, title=t, tone=tone, size=9.5, title_size=11, pad=4)
+    h2, w2 = bh / 2, bw / 2
+    legs = [
+        "M%s,%s L%s,%s Q%s,%s %s,%s L%s,%s" % (cx + w2 + 1, T_, R_ - 8, T_, R_, T_, R_, T_ + 8, R_, 116 - h2 - 1),
+        "M%s,%s L%s,%s" % (R_, 116 + h2 + 1, R_, 224 - h2 - 1),
+        "M%s,%s L%s,%s Q%s,%s %s,%s L%s,%s" % (R_, 224 + h2 + 1, R_, B_ - 8, R_, B_, R_ - 8, B_, cx + w2 + 1, B_),
+        "M%s,%s L%s,%s Q%s,%s %s,%s L%s,%s" % (cx - w2 - 1, B_, L_ + 8, B_, L_, B_, L_, B_ - 8, L_, 224 + h2 + 1),
+        "M%s,%s L%s,%s" % (L_, 224 - h2 - 1, L_, 116 + h2 + 1),
+        "M%s,%s L%s,%s Q%s,%s %s,%s L%s,%s" % (L_, 116 - h2 - 1, L_, T_ + 8, L_, T_, L_ + 8, T_, cx - w2 - 1, T_),
+    ]
+    for d in legs:
+        s.path(d, color="blue", sw=2, head="end")
     s.text(cx, cy - 6, "Goal: minimise the", size=10.5, color="muted", italic=True)
     s.text(cx, cy + 9, "time round the loop", size=10.5, color="muted", italic=True)
 
@@ -502,6 +517,321 @@ def mini_bmc():
     return s.render()
 
 
+# ------------------------------------------------------------------ backup slides
+def _step(s, x, y, w, h, n, text, tone="white", ntone="solid_blue", size=10.5):
+    """A numbered calculation step: a box with a number disc on the left and wrapped text."""
+    f, st, _ = TONES[tone]
+    s.rect(x, y, w, h, fill=f, stroke=st, rx=7)
+    s.circle(x + 17, y + h / 2, 10, tone=ntone, text=n, size=10.5, bold=True)
+    s.box(x + 30, y, w - 32, h, text, tone="none", size=size, align="start", pad=4)
+
+
+def _chips(s, x, y, attrs, r=8, gap=24, size=10):
+    """P, L, U discs: filled when the group holds the attribute, pale when it does not."""
+    for j, (l, on) in enumerate(zip("PLU", attrs)):
+        s.circle(x + j * gap, y, r, tone=("solid_blue", "solid_green", "solid_orange")[j] if on else "dashed", text=l, size=size, bold=True)
+
+
+def fig_mission_elbulli():
+    s = Svg(640, 284, "El Bulli's mission built from its three elements (what it does, for whom, on what advantage), joined into one draft "
+                      "statement; below, the value creativity first and the decision it explains.")
+    cols = [("What it does", "a creative kitchen that invents techniques and serves them as a tasting menu"),
+            ("For whom", "gastronomes who travel for a unique experience"),
+            ("On what advantage", "constant innovation (foams, spherification) and the chef's reputation")]
+    for i, (t, b) in enumerate(cols):
+        x = 20 + i * 207
+        s.box(x, 12, 186, 70, b, title=t, tone="blue", size=10.5, title_size=11.5)
+        s.arrow(x + 93, 83, x + 93, 105, color="blue", sw=1.4)
+    s.box(20, 106, 600, 52, "Draft mission, written from the case: “We invent new cooking techniques and serve them as a tasting menu to "
+                            "gastronomes who travel for a unique experience, on constant innovation and our chef's reputation.”",
+          tone="solid_blue", size=11)
+    s.text(20, 184, "Values make the mission repeatable", size=11, bold=True, color="purple", anchor="start")
+    s.box(20, 194, 170, 54, "creativity comes before customers", title="Value", tone="purple", size=10.5, title_size=11)
+    s.arrow(191, 221, 219, 221, color="muted", sw=1.3)
+    s.box(220, 194, 220, 54, "open about six months a year; the rest of the year is spent creating", title="Decision it explains", tone="grey",
+          size=10.5, title_size=11)
+    s.arrow(441, 221, 469, 221, color="muted", sw=1.3)
+    s.box(470, 194, 150, 54, "the calendar serves the mission's advantage", title="✓ Coherent", tone="green", size=10.5, title_size=11)
+    s.text(320, 272, "The slides' question, “creativity or customers first?”, is answered by the values, not by the mission.",
+           size=10.5, color="muted", italic=True)
+    return s.render()
+
+
+def fig_mission_assess():
+    s = Svg(640, 322, "Assessing a fictional food group's mission in three moves: it fails what, for whom and advantage, fails the coherence "
+                      "check against the case facts, and is rewritten with one SMART objective attached.")
+    s.box(20, 10, 600, 36, "“Our mission is to be the best food company in the world through excellence and innovation.”", tone="orange",
+          size=11.5, bold=True)
+    s.text(20, 64, "Case facts: chilled ready meals sold in Spanish supermarkets, 70% of them under the retailers' own labels",
+           size=10.5, color="muted", anchor="start")
+    for y, h, a, b in [(76, 64, "Move 1", "three elements"), (150, 44, "Move 2", "coherence"), (204, 110, "Move 3", "rewrite")]:
+        s.text(20, y + h / 2 - 2, a, size=11, bold=True, anchor="start")
+        s.text(20, y + h / 2 + 12, b, size=10, color="muted", anchor="start")
+    cells = [("What? ✗", "“food” is not what it does: chilled ready meals"),
+             ("For whom? ✗", "no customer named; it serves two: retailers and households"),
+             ("Advantage? ✗", "“excellence and innovation” could be anyone's")]
+    for i, (t, b) in enumerate(cells):
+        s.box(110 + i * 173, 76, 164, 64, b, title=t, tone="red", size=10, title_size=11)
+    s.box(110, 150, 510, 44, "“The best in the world” for a firm that sells 70% under other people's labels is a vision, and not a credible one",
+          title="Coherence with the case ✗", tone="red", size=10.5, title_size=11)
+    s.box(110, 204, 510, 70, "“We make fresh, healthy ready meals for Spanish households with little time, and we are the most reliable partner "
+                             "for the retailers that sell them, with recipes changed every season and delivery within 24 hours.”",
+          title="Rewritten mission: what, for whom, advantage", tone="green", size=10.5, title_size=11)
+    s.box(110, 282, 510, 32, "Then one SMART objective that measures it: on-time delivery ≥ 98.5% in 2027", tone="blue", size=10.5)
+    return s.render()
+
+
+def fig_target_calc():
+    s = Svg(640, 314, "Step-by-step check of the target of 30 percent of revenue abroad by 2027: it needs 83.9 million euros abroad, four times "
+                      "today's 21.0; the rewrite of 15 percent by 2028 needs 35.3 million, about 30 percent growth a year.")
+    s.box(20, 8, 370, 46, "Inputs: Iberia sells €192m and grows 2% a year; abroad sells €21.0m today; target: 30% of revenue outside "
+                          "Iberia by 2027", tone="grey", size=10.5)
+    steps = [("1", "Iberia in 2027 = 192 × 1.02 = **€195.8m**", "white", "solid_blue"),
+             ("2", "Iberia must be 70% of the total: 195.8 / 0.7 = **€279.8m**", "white", "solid_blue"),
+             ("3", "Abroad = 279.8 − 195.8 = **€83.9m**, that is 83.9 / 21.0 = **×4.0** in one year", "red", "solid_red"),
+             ("4", "Rewrite, 15% by 2028: Iberia = 192 × 1.02² = €199.8m; abroad = 199.8 × 0.15 / 0.85 = **€35.3m**", "green", "solid_green"),
+             ("5", "Growth needed: (35.3 / 21.0)^½ − 1 = **+30% a year**: stretching but possible", "green", "solid_green")]
+    for i, (n, t, tone, nt) in enumerate(steps):
+        _step(s, 20, 62 + i * 50, 370, 44, n, t, tone=tone, ntone=nt)
+    s.text(515, 22, "Sales abroad needed (€m)", size=11.5, bold=True)
+    s.vbars(410, 34, 210, 250, [("today", 21.0, "grey"), ("2028 at 15%", 35.3, "green"), ("2027 at 30%", 83.9, "red")],
+            fmt="{:.1f}", size=10.5)
+    s.text(515, 304, "×4.0 in one year fails the A", size=10.5, bold=True, color="red")
+    return s.render()
+
+
+def fig_okr_cascade():
+    s = Svg(640, 322, "Four levels from strategic objective to task with Termoibérica examples: a SMART objective, an OKR objective, its key "
+                      "results and an initiative, with how each level is checked; KPIs and the Balanced Scorecard below.")
+    s.text(105, 16, "Level and horizon", size=11, color="muted", bold=True)
+    s.text(336, 16, "Termoibérica example", size=11, color="orange", bold=True)
+    s.text(551, 16, "How it is checked", size=11, color="muted", bold=True)
+    rows = [("Strategic objective", "SMART, several years", "15% of revenue abroad by end-2028", "SMART check; reviewed every year", "solid_blue"),
+            ("OKR objective", "qualitative, one quarter", "Win the trust of Mexican installers", "not scored: it gives the direction", "blue"),
+            ("Key results", "2 to 5 measurable outcomes", "200 certified installers; claims 4.8 → 2.0 per 100 units; lead time 6 → 2 weeks",
+             "scored 0 to 1: (reached − start) / (target − start)", "green"),
+            ("Initiatives", "tasks, a few weeks", "Run a certification course in Monterrey", "done or not done: an activity, not a result", "grey")]
+    for i, (lvl, hz, ex, chk, tone) in enumerate(rows):
+        y = 26 + i * 64
+        s.box(20, y, 170, 50, hz, title=lvl, tone=tone, size=10, title_size=11.5)
+        s.box(206, y, 260, 50, ex, tone="orange", size=10.5)
+        s.box(482, y, 138, 50, chk, tone="white", size=10)
+        s.arrow(191, y + 25, 205, y + 25, color="muted", sw=1.2)
+        s.arrow(467, y + 25, 481, y + 25, color="muted", sw=1.2)
+        if i < 3:
+            s.arrow(105, y + 51, 105, y + 63, color="fg", sw=1.3)
+    s.box(20, 282, 600, 34, "A **KPI** (claims per 100 units, every month) is watched all the time, with or without a target; "
+                            "the Balanced Scorecard collects the KPIs (10.7.1)", tone="blue", size=10.5)
+    return s.render()
+
+
+def fig_closure():
+    s = Svg(640, 324, "A fictional plant closure: six stakeholder groups with their power, legitimacy and urgency, the class that follows "
+                      "and one action for each: two definitive groups, three expectant and one latent.")
+    s.text(20, 16, "Fictional textile plant closing: 300 jobs in a town of 12,000", size=11.5, bold=True, anchor="start")
+    s.text(28, 36, "Group", size=10.5, bold=True, color="muted", anchor="start")
+    s.text(220, 36, "Attributes", size=10.5, bold=True, color="muted")
+    s.text(310, 36, "Class", size=10.5, bold=True, color="muted")
+    s.text(372, 36, "One action", size=10.5, bold=True, color="muted", anchor="start")
+    rows = [("Workers and unions", (1, 1, 1), "Definitive", "green", "negotiate early: severance, relocation, a retraining plan"),
+            ("Controlling shareholders", (1, 1, 1), "Definitive", "green", "present the closure with its cost and the reputational risk"),
+            ("Regional government", (1, 1, 0), "Dominant", "orange", "offer a plan to reindustrialise the site"),
+            ("Town and local shops", (0, 1, 1), "Dependent", "orange", "keep them informed; fund a local employment office"),
+            ("Activists at the gates", (1, 0, 1), "Dangerous", "orange", "security, plus dialogue through the unions"),
+            ("Customers", (0, 1, 0), "Discretionary", "grey", "secure supply from the other plant")]
+    for i, (g, attrs, cls, tone, act) in enumerate(rows):
+        y = 44 + i * 44
+        s.rect(20, y, 600, 38, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
+        s.text(28, y + 23, g, size=10.5, bold=True, anchor="start")
+        _chips(s, 196, y + 19, attrs)
+        s.box(264, y + 7, 92, 24, cls, tone=tone, size=10.5, bold=True, rx=12, pad=2)
+        s.box(364, y, 252, 38, act, tone="none", size=10.5, align="start", pad=6)
+    s.text(20, 316, "P power, L legitimacy, U urgency. Green: definitive (all three); orange: expectant (two); grey: latent (one).",
+           size=10, color="muted", anchor="start")
+    return s.render()
+
+
+def fig_salience_moves():
+    s = Svg(640, 282, "Three stages of a plant closure for the same group of workers: discretionary while the plant runs, dependent when "
+                      "the closure is announced, definitive when they strike; the action changes at each stage.")
+    s.text(20, 30, "Mitchell's model is dynamic:", size=11.5, bold=True, anchor="start")
+    s.text(20, 46, "a group gains or loses attributes,", size=10.5, color="muted", anchor="start")
+    s.text(20, 61, "and its class changes with them", size=10.5, color="muted", anchor="start")
+    stages = [("1. Plant running", (0, 1, 0), "Discretionary (latent)", "grey", "keep them informed"),
+              ("2. Closure announced", (0, 1, 1), "Dependent (expectant)", "orange", "talk early: timetable and a plan for each worker"),
+              ("3. Strike, plant occupied", (1, 1, 1), "Definitive (crucial)", "green", "negotiate: severance, relocation, retraining")]
+    w, h = 180, 116
+    for i, (t, attrs, cls, tone, act) in enumerate(stages):
+        x, y = 20 + i * 210, 140 - i * 50
+        f, st, _ = TONES[tone]
+        s.rect(x, y, w, h, fill=f, stroke=st, rx=7)
+        s.text(x + 10, y + 20, t, size=11, bold=True, anchor="start", color=st if tone != "grey" else "fg")
+        _chips(s, x + 20, y + 40, attrs)
+        s.text(x + 10, y + 70, cls, size=10.5, bold=True, anchor="start")
+        s.box(x, y + 76, w, 38, act, tone="none", size=10.5, align="start", pad=10, valign="top", color=C["muted"])
+        if i:
+            s.arrow(x - 29, y + 83, x - 1, y + 83, color="fg", sw=1.4)
+    s.text(320, 276, "Redraw the map at each stage of a closure, a merger or a strike: the same group can change class in weeks.",
+           size=10.5, color="muted", italic=True)
+    return s.render()
+
+
+def fig_divisions():
+    s = Svg(640, 304, "Two fictional divisions against an 8 percent cost of capital: A earns 15 percent on 40 million and creates 2.8 "
+                      "million of economic profit; B earns 7.5 percent on 120 million and destroys 0.6 million despite a larger profit.")
+    cols = [("Division A", [("Inputs", "profit after tax €6m; capital €40m"), ("Return on capital", "6 / 40 = **15%**, above 8%"),
+                            ("Capital charge", "8% × 40 = €3.2m"), ("Economic profit", "6 − 3.2 = **+€2.8m**: creates value")], "green"),
+            ("Division B", [("Inputs", "profit after tax €9m; capital €120m"), ("Return on capital", "9 / 120 = **7.5%**, below 8%"),
+                            ("Capital charge", "8% × 120 = €9.6m"), ("Economic profit", "9 − 9.6 = **−€0.6m**: destroys value")], "red")]
+    for i, (name, rows, tone) in enumerate(cols):
+        x = 20 + i * 196
+        s.box(x, 8, 180, 28, name, tone="solid_dark", size=11.5, bold=True)
+        for j, (t, b) in enumerate(rows):
+            s.box(x, 44 + j * 52, 180, 46, b, title=t, tone=tone if j == 3 else "white", size=10.5, title_size=10.5)
+    s.text(520, 22, "Profit against economic profit (€m)", size=11, bold=True)
+    z, k = 196, 13
+    bars = [(434, 6.0, C["blue"], "6.0"), (474, 2.8, C["green"], "+2.8"), (534, 9.0, C["blue"], "9.0"), (574, -0.6, C["red"], "−0.6")]
+    for x, v, c, lab in bars:
+        top = z - v * k if v > 0 else z
+        s.rect(x, top, 34, abs(v) * k, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 17, top - 5 if v > 0 else z + abs(v) * k + 13, lab, size=10.5, bold=True)
+    s.line(420, z, 620, z, color="muted")
+    s.text(471, 232, "A", size=11.5, bold=True)
+    s.text(571, 232, "B", size=11.5, bold=True)
+    s.legend(424, 252, [("solid_blue", "profit"), ("solid_green", "economic profit")], size=10)
+    s.box(20, 264, 600, 34, "B makes more profit but destroys value; the next €20m goes to A if it can earn above 8%, and B needs a plan "
+                            "to lift its return first", tone="orange", size=10.5)
+    return s.render()
+
+
+def fig_value_split():
+    s = Svg(640, 318, "Four value sticks for an illustrative coffee: base case; strong buyers push the price down; strong suppliers push the "
+                      "cost up; differentiation raises willingness to pay. The firm keeps 1.2, 0.8, 0.8 and 1.6 euros.")
+    cases = [("Base case", "", 4.0, 3.0, 1.8), ("Strong buyers", "price 3.0 → 2.6", 4.0, 2.6, 1.8),
+             ("Strong suppliers", "cost 1.8 → 2.2", 4.0, 3.0, 2.2), ("Differentiation", "WTP 4.0 → 4.8, price 3.4", 4.8, 3.4, 1.8)]
+    floor = 1.2
+
+    def y(v):
+        return 252 - 50 * (v - 1.0)
+    for i, (t, sub, wtp, p, c) in enumerate(cases):
+        cx, bw = 90 + i * 150, 56
+        bx = cx - bw / 2
+        s.text(cx, 16, t, size=11.5, bold=True)
+        if sub:
+            s.text(cx, 32, sub, size=10, color="muted")
+        for top, bot, col in [(wtp, p, "blue"), (p, c, "green"), (c, floor, "orange")]:
+            s.rect(bx, y(top), bw, y(bot) - y(top), fill=col + "_s", stroke=col, rx=0)
+            s.text(cx, (y(top) + y(bot)) / 2 + 4, "%.1f" % (top - bot), size=10.5, bold=True, color=col)
+        s.rect(bx, y(floor), bw, y(1.0) - y(floor), fill="grey", stroke="line", rx=0)
+        s.text(cx, 272, "firm keeps €%.1f" % (p - c), size=10.5, bold=True, color="green")
+        s.text(cx, 287, "value created €%.1f" % (wtp - floor), size=10, color="muted")
+    s.legend(20, 310, [("blue", "customer keeps (WTP − price)"), ("green", "firm keeps (price − cost)"),
+                       ("orange", "supplier gets (cost − its floor)")], size=10)
+    return s.render()
+
+
+def fig_padel():
+    s = Svg(640, 300, "A fictional padel app runs two MVPs: players convert 3.0 percent against a 4 percent threshold (75 percent of it), clubs "
+                      "30 percent against 20 percent (150 percent of it); the segment pivots to clubs, worth 70.6 thousand euros a year.")
+    s.box(20, 8, 290, 60, "1,500 visitors → 45 sign-ups; threshold set before the test: 4%", title="MVP 1. Players: a landing page",
+          tone="white", size=10.5, title_size=11)
+    s.box(330, 8, 290, 60, "30 clubs contacted → 9 sign a letter of intent at €49 a month; threshold: 20%",
+          title="MVP 2. Clubs: letters of intent", tone="white", size=10.5, title_size=11)
+    s.text(20, 94, "Result as a share of its threshold", size=11, bold=True, anchor="start")
+    x0, k = 200, 160
+    t100 = x0 + k
+    for i, (lab, calc, v, c) in enumerate([("Players", "3.0% of 4%", 0.75, C["red"]), ("Clubs", "30% of 20%", 1.5, C["green"])]):
+        yy = 106 + i * 34
+        s.text(x0 - 8, yy + 14, "%s: %s" % (lab, calc), size=10.5, bold=True, anchor="end")
+        s.rect(x0, yy, v * k, 20, fill=c, stroke=c, rx=3, opacity=0.85)
+        s.text(x0 + v * k - 6, yy + 14, "%d%%" % round(v * 100), size=10.5, bold=True, anchor="end", color="#ffffff")
+    s.line(t100, 100, t100, 168, color="fg", dash="4 3", sw=1.4)
+    s.text(t100, 184, "threshold = 100%", size=10, color="fg")
+    s.box(20, 198, 380, 94, "keep the vision (fill padel courts with less friction), sell to clubs as a booking tool and let players arrive "
+                            "through their clubs; then run the loop again", title="Pivot the customer segment", tone="orange", size=10.5,
+          title_size=11)
+    s.box(416, 198, 204, 94, "400 clubs × 30% × €49 × 12 = **€70.6k a year** if the 30% holds", title="Size of the prize", tone="green",
+          size=10.5, title_size=11)
+    return s.render()
+
+
+def fig_funding():
+    s = Svg(640, 266, "Three startup stages from the course: who usually funds each one and what the startup must prove to move to the "
+                      "next; uncertainty falls and the amounts raised rise from left to right.")
+    stages = [("Idea and first tests", "founders, friends and family; crowdfunding", "the problem is real: customer interviews and a first MVP"),
+              ("Pre-seed, seed, early stage", "business angels, accelerators and incubators, public aid, banks",
+               "customers pay: the MVP beats the threshold set before the test"),
+              ("Growth, scale and exit", "venture capital, commercial banks, then a sale or a listing",
+               "the model repeats and scales, with unit economics that hold")]
+    w = 180
+    for i, (t, who, proof) in enumerate(stages):
+        x = 20 + i * 210
+        s.box(x, 12, w, 36, t, tone="solid_blue", size=11, bold=True)
+        s.box(x, 58, w, 72, who, title="Who funds it", tone="white", size=10.5, title_size=10.5)
+        s.box(x, 140, w, 78, proof, title="What it must prove", tone="green", size=10.5, title_size=10.5)
+        if i:
+            s.arrow(x - 29, 30, x - 1, 30, color="fg", sw=1.4)
+    s.arrow(20, 236, 620, 236, color="muted", sw=1.3, label="uncertainty falls; the amount raised rises", loff=(0, 20), lsize=10.5)
+    return s.render()
+
+
+def fig_bowl_calc():
+    s = Svg(640, 304, "Waterfall of one 12.5 euro order of a fictional bowl startup: food 4.00, packaging 0.75 and delivery 3.125 leave a "
+                      "contribution of 4.625; the customer acquisition cost pays back in 1.6 months and the kitchen breaks even at 1,298 orders a month.")
+    s.text(185, 16, "One order, €12.5 ticket (fictional)", size=11.5, bold=True)
+    base, k = 250, 15
+
+    def y(v):
+        return base - k * v
+    steps = [("ticket", "100%", 12.5, 0.0, C["blue"], "12.50"), ("food", "32%", 12.5, 8.5, C["orange"], "−4.00"),
+             ("packaging", "6%", 8.5, 7.75, C["orange"], "−0.75"), ("delivery", "25%", 7.75, 4.625, C["orange"], "−3.125"),
+             ("contribution", "37%", 4.625, 0.0, C["green"], "4.625")]
+    for i, (lab, pct, hi, lo, c, val) in enumerate(steps):
+        x = 30 + i * 66
+        s.rect(x, y(hi), 46, y(lo) - y(hi), fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 23, y(hi) - 5, val, size=10.5, bold=True)
+        s.text(x + 23, base + 15, lab, size=10, color="muted")
+        s.text(x + 23, base + 28, pct, size=10, color="muted")
+        if i < 4:
+            nxt = steps[i + 1][2]
+            s.line(x + 46, y(nxt), x + 66, y(nxt), color="muted", dash="3 3")
+    s.line(24, base, 356, base, color="muted")
+    s.box(380, 10, 240, 62, "12.5 × (1 − 0.32 − 0.06 − 0.25) = 12.5 × 0.37 = **€4.625**, about €4.6", title="Contribution per order",
+          tone="blue", size=10.5, title_size=11)
+    s.box(380, 80, 240, 62, "CAC €15 / (2 orders a month × €4.625) = 15 / 9.25 = **1.6 months**", title="Payback of winning a customer",
+          tone="white", size=10.5, title_size=11)
+    s.box(380, 150, 240, 78, "€6,000 rent / €4.625 = **1,298 orders a month**, about 650 customers ordering twice",
+          title="Break-even of the kitchen", tone="white", size=10.5, title_size=11)
+    s.box(380, 236, 240, 60, "Watch the repeat rate first: the payback only holds if customers keep ordering", tone="orange", size=10.5)
+    return s.render()
+
+
+def fig_elbulli_canvas():
+    s = Svg(640, 300, "El Bulli's business model canvas before and after 2011: value proposition, segments, revenue, activities and costs "
+                      "change when the restaurant becomes a foundation; key resources and the value of creativity stay.")
+    s.text(80, 16, "Block", size=11, bold=True, color="muted")
+    s.text(263, 16, "Restaurant, to 2011", size=11, bold=True, color="muted")
+    s.text(511, 16, "Foundation, from 2011", size=11, bold=True, color="orange")
+    rows = [("Value proposition", "a unique tasting menu, about six months a year", "creative knowledge: research, archives, ideas shared"),
+            ("Customer segments", "gastronomes who travel for one meal", "chefs, researchers, companies and the public"),
+            ("Revenue streams", "menus that did not cover costs, plus books, talks and consulting",
+             "sponsorship, partnerships, books and exhibitions"),
+            ("Key activities", "creating and cooking a season's menu", "researching, cataloguing and sharing creativity"),
+            ("Cost structure", "restaurant service costs", "research and content costs"),
+            ("Key resources", "unchanged: the creative team and the reputation", None),
+            ("Values", "unchanged: creativity first", None)]
+    for i, (b, before, after) in enumerate(rows):
+        y = 26 + i * 38
+        s.box(20, y, 120, 34, b, tone="solid_orange" if after else "grey", size=10.5, bold=True, pad=4)
+        if after:
+            s.box(148, y, 230, 34, before, tone="white", size=10)
+            s.arrow(379, y + 17, 401, y + 17, color="orange", sw=1.4)
+            s.box(402, y, 218, 34, after, tone="orange", size=10)
+        else:
+            s.box(148, y, 472, 34, before, tone="grey", size=10.5)
+    return s.render()
+
+
 # ------------------------------------------------------------------ chapters
 CHAPTERS = [
     dict(
@@ -517,8 +847,26 @@ CHAPTERS = [
                "objectives</b> (objetivos estratégicos) say what it will measure and by when. <b>Purpose</b> (propósito) is why it matters beyond "
                "profit; many companies fold it into the vision.",
             fig=fig_mvv(),
+            ft="Hierarchy of goals: IKEA's statements, level by level",
+            side=["Read top to bottom: each level makes the one above concrete, from purpose down to numbers with a date.",
+                  "The bottom row is where this unit meets the SMART check (2.2.1) and, later, the Balanced Scorecard (10.7.1).",
+                  "Values are checked again in the 7S as shared values (10.2.1): a value that no decision reflects is decoration."],
             cap="From top to bottom the statements become more specific, more measurable and shorter term. Middle: IKEA's public statements; "
                 "right: the test each level must pass in an exam answer.",
+            figs=[
+                dict(t="El Bulli's mission, built from its three elements", fig=fig_mission_elbulli(),
+                     cap="What it does, for whom and on what advantage, joined into one draft statement; the value “creativity first” explains "
+                         "why the restaurant opened only half the year.",
+                     side=["Three boxes in, one sentence out: if any box is empty, the mission fails the test.",
+                           "The advantage box holds the VRIO resources of Unit 4 (4.3.1): the creative team and the chef's reputation.",
+                           "Creativity first is also what El Bulli kept in its 2011 re-fit (2.4.1)."]),
+                dict(t="Assessing a weak mission in three moves", fig=fig_mission_assess(),
+                     cap="A fictional food group's statement fails all three elements and the coherence check; the rewrite names what, for "
+                         "whom and the advantage, and adds one SMART objective.",
+                     side=["Move 1 checks the words, move 2 checks them against the case facts, move 3 rewrites: the order of a scoring answer (1.5.1).",
+                           "“Best in the world” is a vision, not a mission; the 70% private-label fact is what makes it not credible.",
+                           "End with a measurable objective, so the mission links to the SMART check (2.2.1)."]),
+            ],
             how=[
                 "Read the statements as a chain. The vision says where the company wants to be (IKEA: a better everyday life for the many people); "
                 "the mission says how it gets there in its business (a wide range of functional, well-designed furnishings at prices most people can "
@@ -563,8 +911,26 @@ CHAPTERS = [
                "and time-bound. <b>OKRs</b> (objectives and key results) pair one qualitative objective with two to five measurable key results, "
                "scored at the end of each period.",
             fig=fig_objectives(),
+            ft="SMART check of a case target, and an OKR scored",
+            side=["Left: run the letters top to bottom and do the arithmetic for the A; the red row is the one that fails.",
+                  "Right: each bar is (reached − start) / (target − start); the average of 0.73 is a good stretch.",
+                  "Key results are outcomes, like the BSC indicators of 10.7.1; tasks do not belong here."],
             cap="Left: Termoibérica's 2027 target fails the A of SMART once you do the arithmetic, so it is rewritten. Right: an OKR for Mexico; "
                 "each key result is scored as progress over the planned distance.",
+            figs=[
+                dict(t="The calculation: is 30% abroad by 2027 achievable?", fig=fig_target_calc(),
+                     cap="Inputs, three steps and the rewrite: the 2027 target needs four times today's sales abroad in one year; 15% by "
+                         "2028 needs about +30% a year.",
+                     side=["Steps 1 to 3 are the share arithmetic of the exhibits (1.4.1): Iberia's share fixes the total.",
+                           "Red bar: the target as written; green: the rewrite. Achievable means stretching but possible, not easy.",
+                           "Tie the rewrite to Mexico reaching break-even first: the margins by country are in 1.4.1."]),
+                dict(t="From strategic objective to task: four levels", fig=fig_okr_cascade(),
+                     cap="A multi-year SMART objective, a quarterly OKR, its key results and the initiatives that move them, with how each "
+                         "level is checked.",
+                     side=["Read down: each level makes the one above concrete, like the hierarchy of goals in 2.1.1.",
+                           "Only key results are scored from 0 to 1; initiatives are simply done or not done.",
+                           "KPIs are watched all the time; the Balanced Scorecard (10.7.1) links them in a strategy map."]),
+            ],
             how=[
                 "Run the five letters on any target the case gives you, and do the arithmetic for the A. Termoibérica wants 30% of revenue outside "
                 "Iberia by 2027. With Iberia at €192m growing 2%, the total must be 195.8 / 0.7 = €280m, so €84m abroad against €21m today: four "
@@ -606,11 +972,33 @@ CHAPTERS = [
                "by three attributes: <b>power</b> (poder) to impose their will, <b>legitimacy</b> (legitimidad) of their claim and <b>urgency</b> "
                "(urgencia) of their demand. With all three a group is <b>definitive</b> (crucial); with two it is <b>expectant</b>; with one, <b>latent</b>.",
             fig=fig_stakeholders(),
+            ft="Power, legitimacy and urgency: seven classes at El Bulli",
+            side=["Each circle is one attribute and each number a class; the more circles a group sits in, the more attention it gets.",
+                  "7, in the centre, is definitive: at El Bulli, the partner-chefs. Classes 1 to 3 hold one attribute and can usually wait.",
+                  "Classes change when urgency or power appears: see the closure example two slides on."],
             cap="The seven classes that come out of the three attributes, with an El Bulli example for each: 1–3 latent, 4–6 expectant, 7 "
                 "definitive; outside the circles there is no stakeholder.",
             fig2=fig_power_interest(),
+            ft2="Power–interest grid: El Bulli's groups and actions",
+            side2=["Read the quadrant, then the action: high power and high interest means manage closely.",
+                   "The dashed D is a group on the move: a kitchen team that organises gains power and needs closer management.",
+                   "Same logic as buyer and supplier power in the five forces (3.3.1): power decides who gets their way."],
             cap2="The power–interest grid turns the map into actions; scores from 1 to 5 place each group. Groups move: a kitchen team that "
                  "organises gains power.",
+            figs=[
+                dict(t="A plant closure: six groups classified, one action each", fig=fig_closure(),
+                     cap="Fictional textile plant with 300 jobs in a town of 12,000: each group's attributes, its class and one concrete "
+                         "action, as the exam answer expects.",
+                     side=["Count the filled letters: three = definitive (green), two = expectant (orange), one = latent (grey).",
+                           "Two groups are definitive at once; the answer still gives each one its own action.",
+                           "Workers hold power only when they can strike or occupy the plant: the class depends on the moment."]),
+                dict(t="Salience moves: the workers during a closure", fig=fig_salience_moves(),
+                     cap="The same group climbs from discretionary to dependent to definitive as urgency and then power appear; the "
+                         "action changes at each step.",
+                     side=["Read left to right: each step adds one attribute and lifts the group one class.",
+                           "This is resistance to change (10.4.1): talk early, before urgency turns into power.",
+                           "Redraw the map at each stage; the power–interest action changes with the class."]),
+            ],
             how=[
                 "The course method has three steps: (1) identify the groups and what each wants; (2) value each group's importance with power, "
                 "legitimacy and urgency; (3) draw the implications for management and governance. Interests collide (shareholders want dividends, "
@@ -657,11 +1045,32 @@ CHAPTERS = [
                "price) and then split between customer, firm and suppliers. And <b>accounting profit is not economic profit</b>: economic profit "
                "deducts the cost of the capital used. The strategy works when the firm fits its industry: the <b>firm–industry fit</b> (encaje estratégico).",
             fig=fig_value(),
+            ft="Value stick and economic profit: who keeps what",
+            side=["Left: the stick runs from willingness to pay down to the supplier's floor; price and cost cut it into three slices.",
+                  "Right: profit creates value only if it beats the capital charge, cost of capital × capital.",
+                  "ROI and ROE (5.6.1) use the same profit; economic profit also charges for the capital behind it."],
             cap="Left: the value stick of a premium coffee; of the €2.8 created, the customer keeps €1.0, the firm €1.2 and the supplier €0.6. "
                 "Right: a company with €12m of profit that still destroys value.",
             fig2=fig_fit(),
+            ft2="Firm–industry fit: El Bulli before 2011",
+            side2=["Industry on the left, firm on the right; each arrow is a fit test. Green fits, red is the misfit.",
+                   "The industry side is the five forces (3.3.1); the firm side is resources and capabilities (4.3.1).",
+                   "The misfit was economic: the restaurant lived off books, talks and consulting."],
             cap2="El Bulli's fit: the firm matched what its customers wanted far beyond its capacity, but the restaurant's economics did not close, "
                  "which led to the 2011 change.",
+            figs=[
+                dict(t="The calculation: which division creates value?", fig=fig_divisions(),
+                     cap="Two fictional divisions against an 8% cost of capital: B makes more profit but earns less than its capital costs.",
+                     side=["Return on capital against the cost of capital gives the sign; the capital charge gives the size.",
+                           "For portfolio questions: the BCG matrix (4.5.1) shows cash needs, economic profit shows value.",
+                           "Same test as NPV (5.4.1): an investment creates value only if it returns more than the cost of capital."]),
+                dict(t="Forces and strategy move the value stick", fig=fig_value_split(),
+                     cap="Illustrative coffee: strong buyers or suppliers change the split without changing the value created; "
+                         "differentiation makes the stick taller.",
+                     side=["Compare the green slices: it is what the firm keeps on each coffee.",
+                           "Buyer and supplier power (3.3.1) take value from the firm; they do not destroy it.",
+                           "Differentiation raises willingness to pay, cost leadership lowers cost (6.1.1): both widen the green slice."]),
+            ],
             how=[
                 "The value stick (illustrative numbers): a customer would pay up to €4.0 for the coffee, the price is €3.0, the cost €1.8 and the "
                 "supplier would sell its inputs for as little as €1.2. Value created = 4.0 − 1.2 = €2.8; the customer captures 4.0 − 3.0 = €1.0, the "
@@ -705,11 +1114,32 @@ CHAPTERS = [
                "<b>build–measure–learn</b> loop (crear-medir-aprender) with a <b>minimum viable product</b> (MVP, producto mínimo viable): the least "
                "effort that yields the most validated learning. The data then decide whether to <b>persevere</b> or <b>pivot</b> (pivotar).",
             fig=fig_lean(),
+            ft="Build–measure–learn loop and a split test",
+            side=["Left: go round the loop clockwise; blue boxes are actions, white boxes are what each action produces.",
+                  "Right: the threshold is set before the test; both versions miss 5%, so the answer is pivot.",
+                  "A pivot changes one block of the canvas (2.6.1), not the vision."],
             cap="Left: the loop, from idea to MVP to data to learning. Right: a split test (A/B) on a landing page checks the riskiest hypothesis; "
                 "the result against a threshold set beforehand decides pivot or persevere.",
             fig2=fig_innovation(),
+            ft2="Types of innovation: what changes, and by how much",
+            side2=["Rows say what changes, columns how much; each cell holds one known example.",
+                   "Along the industry life cycle (6.6.1) product innovation comes first and process innovation later.",
+                   "Process innovation is a cost driver (6.2.1): it is how cost leaders keep their lead."],
             cap2="Types of innovation by what changes (product, process, management) and by how much (incremental or radical). Along the industry "
                  "life cycle the emphasis moves from product to process innovation.",
+            figs=[
+                dict(t="The calculation: two MVPs, one pivot", fig=fig_padel(),
+                     cap="A fictional padel-booking app tests players and clubs against thresholds set beforehand; only clubs pass, so the "
+                         "customer segment pivots.",
+                     side=["Each bar is the result divided by its own threshold: past the dashed line the hypothesis holds.",
+                           "The pivot keeps the vision and changes one block, the customer segment of the canvas (2.6.1).",
+                           "The next loop tests churn: do clubs keep paying after three months? (5.5.1)"]),
+                dict(t="Funding a startup: who pays at each stage", fig=fig_funding(),
+                     cap="The course's three stages: who usually funds each one and what the startup must prove to move to the next.",
+                     side=["Read left to right: uncertainty falls and the amounts grow; each stage needs proof from the one before.",
+                           "“Repeats and scales” is Blank's definition: the startup has found its business model.",
+                           "For investors the proof is unit economics: CAC, LTV and churn (5.5.1)."]),
+            ],
             how=[
                 "Start from the riskiest hypothesis, not from the product: “at least 5% of office workers who visit our page will pre-order a €12.5 "
                 "bowl plan”. Build the cheapest MVP that tests it (a landing page with a pre-order button), measure with actionable metrics "
@@ -759,11 +1189,32 @@ CHAPTERS = [
                "partners and cost structure (the efficiency side). The <b>Lean Canvas</b> (Maurya) keeps five blocks and, for a startup, swaps in "
                "<b>problem</b>, <b>solution</b>, <b>key metrics</b> and <b>unfair advantage</b>.",
             fig=fig_bmc(),
+            ft="McDonald's on the Business Model Canvas",
+            side=["Right half: who pays and why. Left half: what it takes and what it costs. The value proposition sits in the middle.",
+                  "The green dashed line: franchisees are a key partner and also pay rent and royalties.",
+                  "The value chain (4.2.1) details the activities block; the profit tree (5.1.1) details revenue and costs."],
             cap="McDonald's business model from public information. The right half explains why customers come and who pays; the left half how "
                 "the system runs and what it costs. Franchising links the two: franchisees pay rent and royalties.",
             fig2=fig_lean_canvas(),
+            ft2="Lean Canvas of a bowl-delivery startup",
+            side2=["Orange blocks are the four that replace BMC blocks; each holds a hypothesis with a number.",
+                   "The key metric, repeat rate in month 2, is what the MVP loop measures first (2.5.1)."],
             cap2="Lean Canvas of a fictional startup. The four orange blocks replace key partners, activities, resources and relationships; every "
                  "number is a hypothesis to test with the MVP (2.5.1).",
+            figs=[
+                dict(t="The calculation: contribution, payback and break-even", fig=fig_bowl_calc(),
+                     cap="Fictional bowl startup: what is left of a €12.5 order, how fast it pays back the cost of winning a customer, and "
+                         "how many orders cover the kitchen rent.",
+                     side=["Waterfall: start from the ticket and take off each variable cost; what is left is the contribution.",
+                           "Break-even = fixed costs / unit contribution, the formula of 5.2.1.",
+                           "The CAC payback is unit economics (5.5.1): it only holds if customers keep ordering."]),
+                dict(t="El Bulli's canvas before and after 2011", fig=fig_elbulli_canvas(),
+                     cap="Five blocks change when the restaurant becomes a creativity foundation; the key resources and the value of "
+                         "creativity first stay.",
+                     side=["Orange blocks change, grey ones stay: in a comparison, write only the blocks that differ.",
+                           "The change is a re-fit between goals and structure (2.4.1): the menus never covered costs.",
+                           "What stays is the VRIO core (4.3.1): the creative team and the reputation."]),
+            ],
             how=[
                 "Fill the canvas from right to left: who the customer is, what job the offer does for them, how it reaches them and who pays how much; "
                 "then what it takes to deliver (activities, resources, partners) and what that costs. McDonald's shows why the canvas beats a list of "
@@ -813,7 +1264,7 @@ EXS = [
      "lot in Portugal”. Turn it into a SMART objective for 2028 and an OKR for the next quarter.",
      "<p>Market 2026 = 4 / 0.02 = €200m; 2028 = 200 × 1.1² = €242m. Just keeping a 2% share gives 242 × 0.02 = €4.8m; a 3% share gives "
      "<b>€7.3m</b>.</p><p><b>SMART:</b> “Reach €7.3m of sales in Portugal (3% share) by December 2028, with an operating margin of at least 8%.” "
-     "Specific (Portugal, sales), measurable (€, share), achievable (+22% a year in a market growing 10%), relevant (growth abroad), time-bound (2028).</p>"
+     "Specific (Portugal, sales), measurable (€, share), achievable (sales +35% a year: 10% from the market and about 22% a year from share), relevant (growth abroad), time-bound (2028).</p>"
      "<p><b>OKR:</b> Objective “Become the installer Lisbon households recommend”. KR1: from 40 to 70 installations a month; KR2: from 2 to 4 "
      "partner electricians; KR3: customer rating from 4.1 to 4.6. If at quarter end it reaches 61, 3 and 4.4: scores 21/30 = 0.7, 1/2 = 0.5, "
      "0.3/0.5 = 0.6, average <b>0.6</b>.</p>"),

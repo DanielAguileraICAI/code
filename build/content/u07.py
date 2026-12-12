@@ -88,11 +88,11 @@ def mini_ansoff():
 # ------------------------------------------------------------------ 7.2 vertical integration
 def fig_integration():
     s = Svg(640, 322, "Left: what transaction costs and administration costs include. Right: cost of one part when bought or made in two scenarios; a standard part is cheaper to buy, a specific part is cheaper to make.")
-    s.box(20, 26, 196, 104, "search · negotiation · contracting · monitoring · enforcement · investments specific to one partner (risk of hold-up)",
+    s.box(20, 26, 196, 104, "search, negotiation, contracting, monitoring, enforcement, investments specific to one partner (risk of hold-up)",
           title="Transaction costs (Ct)", tone="orange", size=10.5, title_size=11.5)
-    s.box(20, 140, 196, 84, "coordination and overheads · weaker incentives of an in-house unit · capital tied up",
+    s.box(20, 140, 196, 84, "coordination and overheads, weaker incentives of an in-house unit, capital tied up",
           title="Administration costs (Cadm)", tone="purple", size=10.5, title_size=11.5)
-    s.box(20, 234, 196, 72, "asset specificity · uncertainty · frequency of the transaction",
+    s.box(20, 234, 196, 72, "asset specificity, uncertainty, frequency of the transaction",
           title="Ct rises with", tone="grey", size=10.5, title_size=11.5)
     s.text(438, 16, "Cost of one part (€): buy on the market or make in-house", size=11.5, bold=True)
     base, k = 262, 1.6
@@ -139,22 +139,12 @@ def mini_integration():
 def fig_divers():
     s = Svg(640, 346, "Left: related diversification at Disney, one pool of characters feeding films, parks, consumer products, streaming and TV through horizontal links. Right: unrelated diversification, a corporate office above unrelated businesses adding value through parenting, restructuring and portfolio management. Bottom: the 1 + 1 > 2 test with numbers.")
     s.text(165, 16, "Related: horizontal links (Disney)", size=11.5, bold=True, color="blue")
-    cx, cy = 165, 128
-    s.box(cx - 62, cy - 28, 124, 56, "Disney, Pixar, Marvel, Star Wars", title="Characters and stories", tone="solid_blue", size=9.5, title_size=10.5)
-    spokes = [(165, 44, "Films"), (266, 92, "Parks and cruises"), (266, 170, "Consumer products"),
-              (64, 170, "Streaming and TV"), (64, 92, "Games and licensing")]
-    for x, y, t in spokes:
-        s.box(x - 48, y - 15, 96, 30, t, tone="blue", size=10)
-        # two-way link
-        dx, dy = cx - x, cy - y
-        sx = x + dx * 0.36
-        sy = y + dy * 0.36
-        ex = x + dx * 0.62
-        ey = y + dy * 0.62
-        if y == 44:
-            sy, ey = y + 16, cy - 30
-            sx = ex = x
-        s.arrow(sx, sy, ex, ey, color="blue", sw=1.2, head="both")
+    # one shared pool on the left, five businesses on the right, a two-way link to each
+    s.box(14, 30, 112, 160, "Disney, Pixar, Marvel, Star Wars", title="Characters and stories", tone="solid_blue", size=10, title_size=11)
+    for i, t in enumerate(["Films", "Parks and cruises", "Consumer products", "Streaming and TV", "Games and licensing"]):
+        y = 30 + i * 34
+        s.box(176, y, 140, 24, t, tone="blue", size=10)
+        s.arrow(127, y + 12, 175, y + 12, color="blue", sw=1.2, head="both")
     s.box(14, 204, 148, 64, "shared competences and activities: brand, characters, marketing", title="Economies of scope", tone="green", size=10, title_size=10.5)
     s.box(168, 204, 148, 64, "joint bargaining power; vertical integration", title="Market power", tone="green", size=10, title_size=10.5)
     # unrelated
@@ -163,8 +153,7 @@ def fig_divers():
     for i, t in enumerate(["Electronics", "Financial services", "Music"]):
         x = 340 + i * 97
         s.box(x, 100, 89, 34, t, tone="grey", size=10)
-        s.arrow(480, 61, x + 44, 98, color="purple", sw=1.2)
-    s.text(470, 86, "", size=1)
+        s.arrow(440 + i * 40, 61, x + 44.5, 99, color="purple", sw=1.2)
     roles = [("Parenting", "competent central functions, management know-how"),
              ("Restructuring", "of assets, capital and management"),
              ("Portfolio", "BCG matrix: cash from cows to stars and question marks")]
@@ -342,7 +331,7 @@ def mini_ma():
 def fig_restr():
     s = Svg(640, 334, "Triggers and causes on the left; first fix the business inside by restructuring assets, capital or management; if that fails, compare the three exits: sale 40, harvest present value 34.4, liquidation 25; sell. Bottom: Chevrolet's clearance discounts and IBM's sale to Lenovo.")
     s.box(20, 26, 160, 56, "losses; no synergies with the rest of the group", title="Triggers", tone="red", size=10, title_size=11)
-    s.box(20, 90, 160, 154, "inefficient management · growth beyond capacity · wrong competitive strategy · high costs · new rivals · "
+    s.box(20, 90, 160, 154, "inefficient management, growth beyond capacity, wrong competitive strategy, high costs, new rivals, "
           "a structural fall in demand", title="Causes", tone="grey", size=10, title_size=11)
     s.arrow(182, 120, 206, 120, color="muted", sw=1.3)
     s.text(300, 18, "1. Fix it inside", size=11.5, bold=True, color="blue")
@@ -373,10 +362,410 @@ def fig_restr():
 def mini_restr():
     s = Svg(200, 110, "A loss-making business forks into two options: fix it (assets, capital, management) or exit it (sale, harvest, liquidation).")
     s.box(4, 38, 62, 34, "loss-making\nunit", tone="grey", size=9.5, rx=5, pad=2)
-    s.box(96, 6, 100, 44, "assets · capital · management", title="Fix", tone="blue", size=9, title_size=10, rx=5, pad=3)
-    s.box(96, 60, 100, 44, "sale · harvest · liquidation", title="Exit", tone="red", size=9, title_size=10, rx=5, pad=3)
+    s.box(96, 6, 100, 44, "assets; capital; management", title="Fix", tone="blue", size=9, title_size=10, rx=5, pad=3)
+    s.box(96, 60, 100, 44, "sale; harvest; liquidation", title="Exit", tone="red", size=9, title_size=10, rx=5, pad=3)
     s.arrow(67, 50, 94, 30, color="blue", sw=1.3)
     s.arrow(67, 62, 94, 80, color="red", sw=1.3)
+    return s.render()
+
+
+# ------------------------------------------------------------------ backup slides
+def fig_ansoff_calc():
+    s = Svg(640, 300, "ParqueSol growth gap: 80 today plus 10 from penetration, 8 from product development and 12 from market development "
+                      "reach 110 against a target of 120, a gap of 10. Buying bowling alleys would add 15 of revenue but only 3 of profit for "
+                      "a price of 90, a 3.3% return.")
+    s.text(20, 18, "ParqueSol (fictional): €80m today, €120m wanted in four years (€m)", size=11.5, bold=True, anchor="start")
+    base, k, slot, bw = 236, 1.45, 62, 38
+    data = [("Today", "", 0, 80, "grey"), ("(a)", "penetration", 80, 10, "green"), ("(b)", "product dev.", 90, 8, "blue"),
+            ("(c)", "market dev.", 98, 12, "blue"), ("Gap", "", 110, 10, "red"), ("Target", "", 0, 120, "dark")]
+    for i, (lab, cell, start, v, tone) in enumerate(data):
+        x = 24 + i * slot + (slot - bw) / 2
+        c = {"grey": C["line"], "green": C["green"], "blue": C["blue"], "red": C["red"], "dark": C["fg"]}[tone]
+        top = base - (start + v) * k
+        s.rect(x, top, bw, v * k, fill=c, stroke=c, rx=2, opacity=0.55 if tone == "red" else 0.85, dash="3 2" if tone == "red" else False)
+        s.text(x + bw / 2, top - 5, ("+%d" % v) if lab.startswith("(") else "%d" % v, size=10.5, bold=True,
+               color="red" if tone == "red" else "fg")
+        s.text(x + bw / 2, base + 14, lab, size=10, bold=True, color="red" if tone == "red" else "fg")
+        if cell:
+            s.text(x + bw / 2, base + 27, cell, size=9.5, color=tone)
+        if i < len(data) - 1:
+            s.line(x + bw, top, x + slot, top, color="muted", dash="2 2")
+    s.line(24, base, 24 + 6 * slot, base, color="muted")
+    s.text(20, 288, "80 + 10 + 8 + 12 = €110m: €10m short of the target", size=10.5, bold=True, color="red", anchor="start")
+    rx, rw = 410, 218
+    s.box(rx, 34, rw, 76, "It closes the gap (110 + 15 = 125), but 15 × 20% margin = **€3m** of profit a year, for a €90m price",
+          title="Option (d): buy bowling alleys, +€15m", tone="orange", size=10, title_size=10.5, align="start")
+    s.box(rx, 118, rw, 58, "3 / 90 = **3.3%** a year, in the riskiest cell (diversification, unrelated)", title="Return on the price",
+          tone="red", size=10, title_size=10.5, align="start")
+    s.box(rx, 184, rw, 92, "Do (a), (b) and (c) in that order. Then lower the target to about €110m, or look for a related move that uses "
+          "the characters (licensing) instead of the bowling alleys.", title="Recommendation", tone="green", size=10, title_size=10.5,
+          align="start")
+    return s.render()
+
+
+def fig_ansoff_levers():
+    s = Svg(640, 300, "The levers inside each Ansoff cell: penetration, product development, market development and diversification, "
+                      "with Disney's moves, and risk rising from left to right.")
+    cols = [("1. Market penetration", "same product, same market", "green",
+             ["win people who never bought the category", "take customers from rivals", "more visits and spending per visitor (Disney's parks)",
+              "buy a rival to take over its customers"]),
+            ("2. Product development", "new product, same market", "blue",
+             ["improve the traditional product", "widen the range", "new products for the same families: Disney+ (2019)"]),
+            ("3. Market development", "same product, new market", "blue",
+             ["new segments: customer type, income", "new channels and new uses", "new regions: Tokyo, Paris, Hong Kong, Shanghai"]),
+            ("4. Diversification", "new product, new market", "orange",
+             ["related: shares a resource (7.3.1)", "unrelated: only the parent links it", "usually by acquisition or alliance (7.4.1)",
+              "Disney Cruise Line (1998)"])]
+    for i, (t, sub, tone, levers) in enumerate(cols):
+        x = 20 + i * 152
+        s.box(x, 14, 144, 46, sub, title=t, tone="solid_" + tone if tone != "blue" else "solid_blue", size=9.5, title_size=10.5)
+        for j, lv in enumerate(levers):
+            s.box(x, 68 + j * 46, 144, 40, lv, tone=tone, size=10)
+    s.arrow(20, 274, 620, 274, color="orange", sw=1.4, label="risk and the need for new capabilities rise from cell 1 to cell 4",
+            lsize=10.5, lcolor="orange", loff=(0, -7))
+    s.text(320, 294, "Ansoff says where to grow; the method (build, ally or buy) is a separate choice", size=9.5, color="muted", italic=True)
+    return s.render()
+
+
+def fig_integration_calc():
+    s = Svg(640, 322, "Make or buy 50,000 hinges: buying costs 100 plus 30 of transaction costs plus 20 of late deliveries, 150 in total; "
+                      "making costs 60 of machines, 55 of materials and labour and 15 of coordination, 130. Right: cost lines by volume cross "
+                      "at about 27,800 hinges.")
+    s.text(160, 18, "50,000 hinges a year (€k)", size=11.5, bold=True)
+    base, k = 262, 1.2
+    stacks = [(30, "Buy", [("price 2.00 × 50k = 100", 100, C["line"], "fg"), ("search, monitoring 30", 30, C["orange"], "#ffffff"),
+                           ("late deliveries 20", 20, C["orange"], "#ffffff")], "150: €3.00 each"),
+              (170, "Make", [("machines 60", 60, C["light"], "fg"), ("materials, labour 55", 55, C["line"], "fg"),
+                             ("coordination 15", 15, C["purple"], "#ffffff")], "130: €2.60 each")]
+    for x, lab, segs, tot in stacks:
+        y = base
+        for t, v, c, tc in segs:
+            s.rect(x, y - v * k, 118, v * k, fill=c, stroke="#ffffff", rx=2, sw=1.5, opacity=0.9 if tc == "#ffffff" else None)
+            s.text(x + 59, y - v * k / 2 + 3.5, t, size=9.5, color=tc, bold=tc == "#ffffff")
+            y -= v * k
+        s.text(x + 59, y - 6, tot, size=10.5, bold=True)
+        s.text(x + 59, base + 15, lab, size=11, bold=True)
+    s.line(24, base, 294, base, color="muted")
+    s.box(30, 286, 264, 28, "Make: saves 150 − 130 = **€20k** (13%)", tone="green", size=10.5)
+    # break-even chart
+    X0, X1, Y0 = 356, 608, 262
+    s.text(482, 18, "Cost by volume: where the lines cross", size=11.5, bold=True)
+
+    def px(q):
+        return X0 + (X1 - X0) * q / 60
+
+    def py(v):
+        return Y0 - v * 1.1
+    s.line(X0, Y0, X1, Y0, color="muted")
+    s.line(X0, Y0, X0, py(180), color="muted")
+    for q in (0, 20, 40, 60):
+        s.text(px(q), Y0 + 14, "%dk" % q, size=9.5, color="muted")
+    for v in (50, 100, 150):
+        s.text(X0 - 5, py(v) + 3, str(v), size=9.5, color="muted", anchor="end")
+        s.line(X0, py(v), X1, py(v), color="light", sw=0.8)
+    s.text(482, Y0 + 30, "hinges a year", size=10, color="muted")
+    s.line(px(0), py(50), px(60), py(170), color="orange", sw=2)
+    s.line(px(0), py(75), px(60), py(141), color="purple", sw=2)
+    s.text(px(60) - 4, py(170) - 8, "Buy = 50 + 2.00 × q", size=10, color="orange", bold=True, anchor="end")
+    s.text(px(60) - 4, 158, "Make = 75 + 1.10 × q", size=10, color="purple", bold=True, anchor="end")
+    qx = 25 / 0.9
+    s.line(px(qx), py(50 + 2 * qx), px(qx), Y0, color="muted", dash="3 2")
+    s.circle(px(qx), py(50 + 2 * qx), 4, tone="solid_dark")
+    s.text(px(qx) - 8, py(50 + 2 * qx) - 10, "27,800", size=10, bold=True, anchor="end")
+    s.text(px(13), Y0 - 10, "buy is cheaper", size=9.5, color="orange", italic=True)
+    s.text(px(46), Y0 - 10, "make is cheaper", size=9.5, color="purple", italic=True)
+    s.circle(px(50), py(150), 3.5, tone="solid_orange")
+    s.circle(px(50), py(130), 3.5, tone="purple", fill=C["purple"])
+    s.text(482, 306, "At 30,000: buy 110, make 108, almost equal", size=10, color="fg")
+    return s.render()
+
+
+def fig_integration_boundaries():
+    s = Svg(640, 296, "Where three course companies draw their boundaries: Inditex keeps design, much of production, logistics and its "
+                      "stores in-house; McDonald's buys its beef and franchises most restaurants; Disney moved from licensing films to "
+                      "Netflix to its own Disney+.")
+    W, G, X = 112, 20, 112
+
+    def row(y, items, h=44):
+        xs = []
+        for i, (t, tone) in enumerate(items):
+            x = X + i * (W + G)
+            s.box(x, y, W, h, t, tone=tone, size=10)
+            xs.append(x)
+            if i:
+                s.arrow(x - G + 1, y + h / 2, x - 1, y + h / 2, color="muted", sw=1.3)
+        return xs
+    s.text(14, 50, "Inditex", size=11.5, bold=True, anchor="start")
+    row(28, [("Design", "solid_blue"), ("Much of production", "solid_blue"), ("Logistics", "solid_blue"), ("Own stores", "solid_blue")])
+    s.text(X, 88, "why: speed from design to store (quick response, 4.2.1)", size=10, color="blue", italic=True, anchor="start")
+    s.text(14, 130, "McDonald's", size=11.5, bold=True, anchor="start")
+    row(108, [("Beef: bought from many suppliers", "dashed"), ("Restaurants: about 95% franchised", "purple"), ("Brand, format and menu", "solid_blue")])
+    s.text(X, 168, "why: beef is a standard input (Ct low); franchisees bring capital", size=10, color="blue", italic=True, anchor="start")
+    s.text(14, 214, "Disney", size=11.5, bold=True, anchor="start")
+    s.box(X, 188, W, 66, "Studios: films and series", tone="solid_blue", size=10)
+    x2 = X + W + G
+    s.box(x2, 188, W, 30, "to 2017: licensed to Netflix", tone="dashed", size=9.5)
+    s.box(x2, 224, W, 30, "2019: Disney+", tone="solid_blue", size=10)
+    s.arrow(X + W + 1, 203, x2 - 1, 203, color="muted", sw=1.3, dash=True)
+    s.arrow(X + W + 1, 239, x2 - 1, 239, color="blue", sw=1.3)
+    s.box(x2 + W + G, 188, 2 * W + G, 66, "**Forward integration**: Disney now owns the relationship with the viewer and its data", tone="green", size=10)
+    s.legend(X, 282, [("solid_blue", "in-house"), ("purple", "contract (franchise)"), ("dashed", "bought on the market")], size=10)
+    return s.render()
+
+
+def fig_divers_tests():
+    s = Svg(640, 274, "Three tests on entering a new business worth 40 on its own: the industry earns 12% against a 9% cost of capital; "
+                      "the price of 48 carries a premium of 8; shared activities add synergies worth 10. Value created 40 + 10 − 48 = +2.")
+    s.text(320, 18, "A group looks at buying a business worth €40m on its own (fictional, €m)", size=11.5, bold=True)
+    tests = [("1. Attractiveness", "Is the industry worth being in? Return on capital 12% against a 9% cost of capital (five forces, 3.3.1)",
+              "pass", "green"),
+             ("2. Cost of entry", "Does entry cost less than it creates? Price €48m for €40m of standalone value: a premium of 8 (20%)",
+              "watch: −8", "orange"),
+             ("3. Better-off", "Is it worth more inside the group? A shared channel saves €0.6m and adds €0.4m a year: 1.0 / 0.10 = €10m",
+              "pass: +10", "green")]
+    for i, (t, d, verdict, tone) in enumerate(tests):
+        x = 20 + i * 206
+        s.box(x, 32, 188, 108, d, title=t, tone="blue", size=10, title_size=11, align="start", valign="top")
+        s.pill(x + 94, 112, verdict, tone=tone, size=10, anchor="middle")
+        s.arrow(x + 94, 141, x + 94, 169, color="muted", sw=1.3)
+    s.box(20, 170, 600, 50, "Value created = standalone 40 + synergies 10 − price 48 = **+€2m**. It passes, narrowly: any price above €50m "
+          "destroys value.", tone="green", size=10.5)
+    s.text(20, 244, "Tests 2 and 3 together are the M&A bridge (7.5.1): premium against net synergies.", size=10, color="muted", anchor="start")
+    s.text(20, 262, "Diversifying because the group has spare cash, or for prestige, fails test 3.", size=10, color="muted", anchor="start")
+    return s.render()
+
+
+def fig_divers_bcg():
+    s = Svg(640, 300, "Portfolio management by an unrelated parent on a BCG matrix: the cash cow A generates 30, the parent gives 10 to the "
+                      "star B and 12 to the question mark C and keeps 8; the dog D is sold.")
+    X0, Y0, W, H = 78, 28, 300, 224
+    mx, my = X0 + W / 2, Y0 + H / 2
+    s.line(X0, Y0, X0 + W, Y0, color="line")
+    s.line(X0, Y0 + H, X0 + W, Y0 + H, color="line")
+    s.line(X0, Y0, X0, Y0 + H, color="line")
+    s.line(X0 + W, Y0, X0 + W, Y0 + H, color="line")
+    s.line(mx, Y0, mx, Y0 + H, color="line", dash="4 3")
+    s.line(X0, my, X0 + W, my, color="line", dash="4 3")
+    s.text(X0 + 8, Y0 + 16, "Stars", size=10.5, bold=True, color="muted", anchor="start")
+    s.text(X0 + W - 8, Y0 + 16, "Question marks", size=10.5, bold=True, color="muted", anchor="end")
+    s.text(X0 + 8, Y0 + H - 8, "Cash cows", size=10.5, bold=True, color="muted", anchor="start")
+    s.text(X0 + W - 8, Y0 + H - 8, "Dogs", size=10.5, bold=True, color="muted", anchor="end")
+    s.text(X0 + W / 4, Y0 + H + 15, "high", size=10, color="muted")
+    s.text(X0 + 3 * W / 4, Y0 + H + 15, "low", size=10, color="muted")
+    s.text(mx, Y0 + H + 32, "Relative market share", size=11, bold=True)
+    s.vtext(X0 - 16, Y0 + H / 4, "high", size=10, color="muted", bold=False)
+    s.vtext(X0 - 16, Y0 + 3 * H / 4, "low", size=10, color="muted", bold=False)
+    s.vtext(X0 - 34, my, "Market growth", size=11)
+    A, B, Cq, D = (150, 196, 30), (150, 82, 22), (300, 84, 17), (306, 196, 15)
+    s.circle(A[0], A[1], A[2], tone="solid_green", text="A", size=12, bold=True)
+    s.circle(B[0], B[1], B[2], tone="solid_blue", text="B", size=12, bold=True)
+    s.circle(Cq[0], Cq[1], Cq[2], tone="orange", text="C", size=12, bold=True)
+    s.circle(D[0], D[1], D[2], tone="grey", text="D", size=11, bold=True)
+    s.arrow(A[0], A[1] - A[2] - 1, B[0], B[1] + B[2] + 1, color="green", sw=1.8)
+    s.text(A[0] - 8, 137, "€10m", size=10.5, bold=True, color="green", anchor="end")
+    dx, dy = Cq[0] - A[0], Cq[1] - A[1]
+    L = (dx * dx + dy * dy) ** 0.5
+    ux, uy = dx / L, dy / L
+    s.arrow(A[0] + ux * (A[2] + 1), A[1] + uy * (A[2] + 1), Cq[0] - ux * (Cq[2] + 1), Cq[1] - uy * (Cq[2] + 1), color="green", sw=1.8)
+    s.text(248, 150, "€12m", size=10.5, bold=True, color="green", anchor="start")
+    s.arrow(D[0] + D[2] + 1, D[1], 372, D[1], color="red", sw=1.4, dash=True)
+    s.text(344, 184, "sell", size=10, bold=True, color="red")
+    rx, rw = 404, 224
+    s.text(rx, 30, "The parent's cash budget (€m, fictional)", size=11, bold=True, anchor="start")
+    items = [("A, cash cow", "generates **+30**: mature market, high share", "green"),
+             ("B, star", "gets **10** to keep its share while the market grows", "blue"),
+             ("C, question mark", "gets **12** to build share, or it will become a dog", "orange"),
+             ("D, dog", "sold or harvested (7.6.1); the centre keeps **8**", "grey")]
+    for i, (t, d, tone) in enumerate(items):
+        s.box(rx, 42 + i * 56, rw, 50, d, title=t, tone=tone, size=10, title_size=10.5, align="start")
+    return s.render()
+
+
+def fig_modes_calc():
+    s = Svg(640, 320, "PagoYa entering Mexico: build costs 25 for 8 a year from year 4, NPV 35.1; a 50/50 joint venture costs 10 for 6 a "
+                      "year from year 2, NPV 44.5; buying costs 70 for 10 a year from year 1, NPV 30.0. Discount rate 10%.")
+    s.text(20, 18, "PagoYa (fictional fintech) enters Mexico: €m, 10% discount rate, profits as perpetuities", size=11.5, bold=True, anchor="start")
+    heads = [("Build", "blue"), ("Joint venture 50/50", "purple"), ("Buy a local fintech", "orange")]
+    xs = [150, 310, 470]
+    for (t, tone), x in zip(heads, xs):
+        s.box(x, 30, 154, 28, t, tone="solid_" + tone if tone != "purple" else "purple", size=11, bold=True)
+    rows = [("Pay today", ["€25m", "€10m", "€70m"]),
+            ("Profit to PagoYa", ["€8m a year from year 4", "half of €12m = €6m a year from year 2", "€10m a year from year 1"]),
+            ("Value when profits start", ["8 / 0.10 = 80 at year 3", "6 / 0.10 = 60 at year 1", "10 / 0.10 = 100 today"]),
+            ("Discounted to today", ["80 / 1.1³ = 60.1", "60 / 1.1 = 54.5", "100"])]
+    for i, (lab, cells) in enumerate(rows):
+        y = 64 + i * 41
+        s.box(20, y, 124, 36, lab, tone="grey", size=10, bold=True)
+        for x, t in zip(xs, cells):
+            s.box(x, y, 154, 36, t, tone="white", size=10)
+    y = 64 + 4 * 41
+    s.box(20, y, 124, 36, "NPV", tone="grey", size=11, bold=True)
+    for x, t, tone in zip(xs, ["60.1 − 25 = **€35.1m**", "54.5 − 10 = **€44.5m**", "100 − 70 = **€30.0m**"], ["grey", "green", "grey"]):
+        s.box(x, y, 154, 36, t, tone=tone, size=10.5)
+    s.box(20, 272, 604, 42, "**Joint venture**: the most value, fast and reversible, and the bank brings licences and customers. Agree an "
+          "option to buy the partner's half later.", tone="green", size=10, align="start")
+    return s.render()
+
+
+def fig_modes_disney():
+    s = Svg(640, 270, "Timeline of Disney's parks and how each was entered: the US parks built in-house; Tokyo 1983 by licence; Paris "
+                      "1992 with outside shareholders, wholly owned from 2017; Hong Kong 2005 and Shanghai 2016 as joint ventures.")
+    Y = 136
+
+    def px(yr):
+        return 40 + (yr - 1950) * 8.1
+    s.line(px(1950), Y, px(2020), Y, color="muted", sw=1.4)
+    for yr in (1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020):
+        s.line(px(yr), Y - 3, px(yr), Y + 3, color="muted")
+        s.text(px(yr), Y + 15, str(yr), size=9.5, color="muted")
+    ev = [(1955, 96, "up", "US parks (1955, 1971)", "built in-house", "solid_blue"),
+          (1983, 296, "down", "Tokyo 1983", "licence: a Japanese firm owns it and pays royalties", "purple"),
+          (1992, 360, "up", "Paris 1992", "opened with outside shareholders", "grey"),
+          (2005, 440, "down", "Hong Kong 2005", "joint venture with the Hong Kong government", "purple"),
+          (2016, 556, "up", "Shanghai 2016", "joint venture with a Shanghai state group", "purple"),
+          (2017, 572, "down", "Paris 2017", "Disney buys out the others: wholly owned", "orange")]
+    dot = {"solid_blue": C["blue"], "purple": C["purple"], "grey": C["muted"], "orange": C["orange"]}
+    for yr, cx, side, t, d, tone in ev:
+        x, w, bh = px(yr), 122, 62
+        bx = min(max(cx - w / 2, 8), 632 - w)
+        by = 30 if side == "up" else 176
+        y_axis, y_box = (Y - 5, by + bh + 1) if side == "up" else (Y + 5, by - 1)
+        if bx + 6 < x < bx + w - 6:     # straight leader
+            s.line(x, y_axis, x, y_box, color="muted", dash="2 2")
+        else:                            # elbow leader to the box centre
+            y_mid = (y_axis + y_box) / 2
+            s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (x, y_axis, x, y_mid, bx + w / 2, y_mid, bx + w / 2, y_box),
+                   color="muted", dash="2 2")
+        s.circle(x, Y, 4, tone="grey", fill=dot[tone], stroke=dot[tone])
+        s.box(bx, by, w, bh, d, title=t, tone=tone, size=9.5, title_size=10.5)
+    s.legend(14, 262, [("solid_blue", "build"), ("purple", "ally (licence, JV)"), ("orange", "buy"), ("grey", "listed company")], size=10)
+    return s.render()
+
+
+def fig_ma_calc():
+    s = Svg(640, 314, "BuyCo's offer for TargetCo: standalone value 1,000, premium 300, net synergies 130, so the deal destroys 170. "
+                      "The maximum price is 22.60 a share against an offer of 26.")
+    s.text(20, 18, "BuyCo offers €26 a share for TargetCo: €20 a share, 50m shares (fictional)", size=11.5, bold=True, anchor="start")
+    steps = [("1. Standalone value", "€20 × 50m shares = **€1,000m**", "grey"),
+             ("2. Premium offered", "(26 − 20) / 20 = 30% of 1,000 = **€300m**", "orange"),
+             ("3. Net synergies", "12 / 0.10 + 4 / 0.10 − 30 = 120 + 40 − 30 = **€130m**", "green"),
+             ("4. Result for BuyCo", "130 − 300 = **−€170m**: the deal destroys value", "red")]
+    for i, (t, d, tone) in enumerate(steps):
+        s.box(20, 32 + i * 62, 318, 54, d, title=t, tone=tone, size=10.5, title_size=11, align="start")
+    # price ladder
+    def py(p):
+        return 244 - (p - 19.8) * 28
+    bx = 452
+    s.text(540, 34, "Price per share", size=11, bold=True)
+    s.rect(bx, py(22.6), 34, py(20) - py(22.6), fill=C["green"], stroke=C["green"], rx=2, opacity=0.8)
+    s.rect(bx, py(26), 34, py(22.6) - py(26), fill=C["red"], stroke=C["red"], rx=2, opacity=0.75)
+    for p, lab, c in [(20, "€20.00 market price", "fg"), (22.6, "€22.60 walk-away price", "green"), (26, "€26.00 offer", "red")]:
+        s.line(bx - 26, py(p), bx, py(p), color="muted")
+        s.text(bx - 30, py(p) + 4, lab.split(" ", 1)[0], size=10.5, bold=True, color=c, anchor="end")
+        s.text(bx - 30, py(p) + 17, lab.split(" ", 1)[1], size=9.5, color="muted", anchor="end")
+    s.text(bx + 42, (py(20) + py(22.6)) / 2 - 2, "+13% = 130 / 1,000:", size=10, color="green", bold=True, anchor="start")
+    s.text(bx + 42, (py(20) + py(22.6)) / 2 + 11, "the most synergies justify", size=10, color="green", anchor="start")
+    s.text(bx + 42, (py(22.6) + py(26)) / 2 - 2, "€3.40 × 50m shares", size=10, color="red", bold=True, anchor="start")
+    s.text(bx + 42, (py(22.6) + py(26)) / 2 + 11, "= €170m overpaid", size=10, color="red", anchor="start")
+    s.box(360, 268, 268, 40, "With 60% of the shares BuyCo has **majority control** (50 to 80%), not absolute.", tone="blue", size=10, align="start")
+    return s.render()
+
+
+def fig_ma_types():
+    s = Svg(640, 300, "Three types of merger: natural, where A and B form a new company C; by absorption, where A absorbs B; by spin-off, "
+                      "where A splits off a unit that merges into B. Bottom: how deals are paid and the instruments for listed companies.")
+    panels = [("Natural merger (fusión pura)", "A and B disappear into a new company C"),
+              ("By absorption (por absorción)", "B is absorbed and disappears; A survives"),
+              ("By spin-off (por escisión)", "A splits off unit a, which merges into B")]
+    for i, (t, d) in enumerate(panels):
+        x0 = 14 + i * 208
+        s.text(x0 + 100, 18, t, size=11, bold=True)
+        s.box(x0 + 8, 30, 70, 32, "A", tone="blue", size=12, bold=True)
+        s.box(x0 + 122, 30, 70, 32, "B", tone="orange", size=12, bold=True)
+        if i == 0:
+            s.box(x0 + 50, 112, 100, 36, "C (new)", tone="solid_green", size=11.5, bold=True)
+            s.arrow(x0 + 43, 63, x0 + 80, 111, color="muted", sw=1.3)
+            s.arrow(x0 + 157, 63, x0 + 120, 111, color="muted", sw=1.3)
+        elif i == 1:
+            s.box(x0 + 50, 112, 100, 36, "A (bigger)", tone="solid_blue", size=11.5, bold=True)
+            s.arrow(x0 + 43, 63, x0 + 80, 111, color="muted", sw=1.3)
+            s.arrow(x0 + 157, 63, x0 + 120, 111, color="muted", sw=1.3)
+        else:
+            s.box(x0 + 8, 112, 70, 36, "A (smaller)", tone="blue", size=10.5, bold=True)
+            s.box(x0 + 122, 112, 70, 36, "B + unit a", tone="solid_orange", size=10.5, bold=True)
+            s.arrow(x0 + 43, 63, x0 + 43, 111, color="muted", sw=1.3)
+            s.arrow(x0 + 157, 63, x0 + 157, 111, color="muted", sw=1.3)
+            s.arrow(x0 + 79, 56, x0 + 121, 118, color="orange", sw=1.3, dash=True)
+            s.text(x0 + 100, 76, "unit a", size=9.5, color="orange", bold=True, anchor="start")
+        s.text(x0 + 100, 168, d, size=9.5, color="muted")
+    s.line(14, 184, 626, 184, color="light")
+    s.text(20, 204, "How an acquisition is paid and launched", size=11, bold=True, anchor="start")
+    s.box(20, 214, 196, 72, "cash, debt (borrowing against the target) or the buyer's own shares", title="Payment", tone="grey", size=10, title_size=10.5)
+    s.box(222, 214, 196, 72, "a takeover bid (OPA) to all shareholders of a listed target: Orange's bid for Jazztel", title="Listed target", tone="grey",
+          size=10, title_size=10.5)
+    s.box(424, 214, 202, 72, "below 50% minority, 50 to 80% majority, above 80% absolute; selling shares to the public is an OPV",
+          title="Control by stake", tone="grey", size=10, title_size=10.5)
+    return s.render()
+
+
+def fig_restr_calc():
+    s = Svg(640, 300, "A division with no profit: harvesting yields 8, 6 and 4 plus 2 from the assets over three years, a present value of "
+                      "16.7 at 10%; a rival offers 18; liquidating today brings 12. Sell.")
+    s.text(170, 18, "Harvest: cash by year and its present value (€m)", size=11.5, bold=True)
+    base, k = 150, 11
+    cols = [("Year 1", 8, 0, "÷ 1.1", "7.27"), ("Year 2", 6, 0, "÷ 1.1²", "4.96"), ("Year 3", 4, 2, "÷ 1.1³", "4.51")]
+    for i, (yr, cash, assets, f, pv) in enumerate(cols):
+        x = 50 + i * 96
+        s.rect(x, base - cash * k, 56, cash * k, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.85)
+        if assets:
+            s.rect(x, base - (cash + assets) * k, 56, assets * k, fill=C["line"], stroke=C["line"], rx=2)
+            s.text(x + 28, base - (cash + assets / 2) * k + 4, "assets 2", size=9.5, color="fg")
+        s.text(x + 28, base - (cash + assets) * k - 6, ("%d + %d" % (cash, assets)) if assets else str(cash), size=11, bold=True)
+        s.text(x + 28, base + 15, yr, size=10.5, color="muted")
+        s.text(x + 28, base + 34, f, size=10.5, color="fg")
+        s.box(x - 4, base + 42, 64, 26, pv, tone="orange", size=11, bold=True)
+    s.line(36, base, 306, base, color="muted")
+    s.box(36, 232, 270, 50, "PV = 7.27 + 4.96 + 4.51 = **€16.7m**", tone="orange", size=11)
+    s.text(36, 296, "harvest = stop investing, price to sell, take the cash, close", size=9.5, color="muted", anchor="start")
+    # comparison
+    rx = 340
+    s.text(rx + 144, 18, "Compare the options (€m)", size=11.5, bold=True)
+    s.hbars(rx, 34, 288, [("Sale to a rival", 18.0, "green"), ("Harvest", 16.7, "orange"), ("Liquidation", 12.0, "grey")],
+            bar_h=22, gap=10, label_w=104, fmt="{:.1f}", size=10.5)
+    s.box(rx, 136, 288, 56, "**Sell**: 18 > 16.7 > 12, but only €1.3m ahead of harvesting: a small error in the estimates changes the answer.",
+          tone="green", size=10, align="start")
+    s.box(rx, 200, 288, 56, "Keeping it is no option: it needs **€5m a year** of investment and earns no operating profit.",
+          tone="red", size=10, align="start")
+    s.text(rx, 280, "Check the cause first: if it is bad management, a fix inside", size=9.5, color="muted", anchor="start")
+    s.text(rx, 293, "may be worth more than any exit.", size=9.5, color="muted", anchor="start")
+    return s.render()
+
+
+def fig_restr_causes():
+    s = Svg(640, 300, "Six causes of a loss-making business mapped to remedies: inefficient management, growth beyond capacity, wrong "
+                      "strategy and high costs can usually be fixed inside; new rivals and a structural fall in demand usually lead to an exit.")
+    s.text(20, 18, "Cause of the losses", size=11, bold=True, anchor="start")
+    s.text(268, 18, "Remedy", size=11, bold=True, anchor="start")
+    rows = [("Inefficient management", "Management: new team, structure and reporting lines", "blue"),
+            ("Growth beyond capacity", "Capital: new debt or equity to fund it; sell non-core assets", "blue"),
+            ("Wrong competitive strategy", "Management, with a new generic strategy (6.1.1)", "blue"),
+            ("High costs", "Assets: sell unproductive ones and cut the cost base", "blue"),
+            ("New rivals took the advantage", "Exit by sale while buyers still pay", "red"),
+            ("Structural fall in demand", "Harvest or sell: the decline stage (6.6.1)", "red")]
+    for i, (cause, remedy, tone) in enumerate(rows):
+        y = 28 + i * 40 + (14 if i >= 4 else 0)
+        s.box(20, y, 210, 32, cause, tone="grey", size=10.5)
+        s.arrow(231, y + 16, 267, y + 16, color=tone, sw=1.4)
+        s.box(268, y, 230, 32, remedy, tone=tone, size=10)
+    s.line(510, 28, 510, 180, color="blue", sw=2)
+    s.text(522, 92, "Fix inside", size=11, bold=True, color="blue", anchor="start")
+    s.text(522, 108, "assets, capital,", size=10, color="blue", anchor="start")
+    s.text(522, 121, "management", size=10, color="blue", anchor="start")
+    s.line(510, 202, 510, 274, color="red", sw=2)
+    s.text(522, 228, "Exit", size=11, bold=True, color="red", anchor="start")
+    s.text(522, 244, "sale, harvest,", size=10, color="red", anchor="start")
+    s.text(522, 257, "liquidation", size=10, color="red", anchor="start")
+    s.text(20, 294, "The course: the first four can usually be fixed inside; the last two often cannot.", size=10, color="muted", anchor="start")
     return s.render()
 
 
@@ -395,6 +784,17 @@ CHAPTERS = [
                "<b>diversification</b> (diversificación), means new products for new markets. Risk and the need for new capabilities rise as you "
                "move away from cell 1.",
             fig=fig_ansoff(),
+            ft="Ansoff's four growth directions and the growth gap",
+            side=["Read the matrix from cell 1 to cell 4: each step away from today's product and market needs more new capabilities and carries more risk.",
+                  "The waterfall sizes each cell; what the three expansion cells leave uncovered is the gap for diversification or M&amp;A (7.3.1, 7.5.1)."],
+            figs=[dict(t="The calculation: closing ParqueSol's growth gap", fig=fig_ansoff_calc(),
+                       cap="Worked example 1 of this unit: classify each option, add what it brings, and judge the gap-filler on its return, not its revenue.",
+                       side=["Same bridge as the main slide: today plus each Ansoff cell gives where you land; the rest is the gap.",
+                             "Judge the option that fills the gap on profit per euro paid: 3 / 90 = 3.3% is far below any cost of capital (NPV, 5.4.1)."]),
+                  dict(t="Inside each Ansoff cell: the levers of growth", fig=fig_ansoff_levers(),
+                       cap="The course's levers for each direction, with Disney's moves where it has one.",
+                       side=["Each column is one cell; the boxes are the levers that deliver it. Use them to name the option the case describes.",
+                             "Buying a rival for its customers is still penetration: the method (7.4.1) does not change the cell."])],
             cap="Left: the four directions with Disney's moves. Right: the growth gap; what the three expansion cells bring falls €8m short of the target.",
             how=[
                 "<b>Penetration</b> sells more of the same in the same market: win people who never bought the category, take customers from rivals, "
@@ -436,6 +836,17 @@ CHAPTERS = [
                "contracting, monitoring, enforcement, and investments specific to the deal); doing it inside has <b>administration costs</b>. "
                "If Ct &lt; Cadm, buy from the market; if Ct &gt; Cadm, integrate.",
             fig=fig_integration(),
+            ft="Make or buy: transaction against administration costs",
+            side=["Each scenario stacks the market price plus Ct (Buy) against own cost plus Cadm (Make); the lower bar wins.",
+                  "Ct rises with asset specificity, uncertainty and frequency: the specific part of scenario B lifts Ct from 4 to 18."],
+            figs=[dict(t="The calculation: make or buy 50,000 hinges", fig=fig_integration_calc(),
+                       cap="Worked example of this unit: the full cost of each option at 50,000 hinges, and the volume at which the answer flips.",
+                       side=["Ct − Cadm = 50 − 15 = €35k, more than the €15k by which own production (115) exceeds the market price (100): make.",
+                             "Make carries the fixed cost of the machines, so it needs volume: break-even logic (5.2.1), here at about 27,800 hinges."]),
+                  dict(t="Where Inditex, McDonald's and Disney draw the boundary", fig=fig_integration_boundaries(),
+                       cap="Three course companies, three answers to make or buy: integrate for speed, buy standard inputs, integrate forward for the customer.",
+                       side=["Blue is done in-house, grey is bought on the market, purple is a contract in between (a franchise).",
+                             "Disney+ is forward integration: Disney stopped selling films to Netflix and took the viewer relationship itself."])],
             cap="Left: what each kind of cost includes. Right: a standard part is cheaper to buy (100 against 110); a specific part with high "
                 "transaction costs is cheaper to make (110 against 114).",
             how=[
@@ -482,6 +893,17 @@ CHAPTERS = [
                "<b>unrelated diversification</b> (conglomerates) it comes from vertical links with the corporate office: <b>parenting</b>, "
                "<b>restructuring</b> and <b>portfolio management</b>. Performance tends to peak with related diversification.",
             fig=fig_divers(),
+            ft="Where synergy comes from: related or unrelated",
+            side=["Left, the links run sideways between businesses that share one resource; right, they only run down from the corporate office.",
+                  "The bottom box is the test for both: together they must be worth more than apart, with a number (1 + 1 &gt; 2)."],
+            figs=[dict(t="The calculation: three tests before entering a business", fig=fig_divers_tests(),
+                       cap="The three checks of the text, applied with numbers to a fictional acquisition.",
+                       side=["Attractive industry, entry cheaper than the value created, and a unit better off inside the group: all three must pass.",
+                             "The industry test is the five forces (3.3.1); the better-off test is the synergy you can put a number on."]),
+                  dict(t="Portfolio management: the parent moves the cash", fig=fig_divers_bcg(),
+                       cap="An unrelated parent at work on a BCG matrix: cash from the cow funds the star and the question mark; the dog goes.",
+                       side=["Same matrix as 4.5.1: circle size is the unit's revenue, arrows are the cash the parent moves.",
+                             "This is the portfolio role of an unrelated parent: it adds value only if it allocates cash better than the capital market."])],
             cap="Left: Disney's businesses share one pool of characters and stories. Right: a conglomerate whose only links run through the "
                 "corporate office. Bottom: the numbers that prove synergy.",
             how=[
@@ -525,8 +947,22 @@ CHAPTERS = [
                "mergers and acquisitions, or cooperation). Alliances are the middle way: firms pool resources and capabilities but keep their legal "
                "and economic identity. The choice depends on speed, control, cost, integration risk and how easy it is to undo.",
             fig=fig_modes(),
+            ft="Build, ally or buy: five criteria compared",
+            side=["Read across a row to compare the methods on one criterion: green is a strength, red a weakness.",
+                  "Speed against control and reversibility is the usual trade-off; the last row shows Disney used all three."],
             cap="The three methods compared on five criteria (green = strength, red = weakness), with Disney's examples.",
             fig2=fig_alliances(),
+            ft2="Seven types of alliance, from loose to tight",
+            side2=["The number ranks the tie from the loosest (a contract on one activity) to the tightest (a jointly owned company).",
+                   "Licence and joint venture are also ways to enter a country (9.3.1): the same trade-off of control against commitment."],
+            figs=[dict(t="The calculation: build, ally or buy for PagoYa", fig=fig_modes_calc(),
+                       cap="Worked example of this unit: the three methods valued with NPV, profits as perpetuities at 10%.",
+                       side=["A perpetuity is worth profit / rate one year before the first payment; then discount it to today (NPV, 5.4.1).",
+                             "Value is one criterion: add speed, control and reversibility from the first slide before you recommend."]),
+                  dict(t="Disney's parks: one formula, four entry methods", fig=fig_modes_disney(),
+                       cap="The same market development (7.1.1) done in four ways over sixty years.",
+                       side=["Same Ansoff cell each time; what changes is who invests, who controls and who takes the profit.",
+                             "The licence (Tokyo) needed no Disney capital; the joint ventures shared the investment with a local partner."])],
             cap2="The seven types of cooperation in the course, from the loosest (a contract on one activity) to the tightest (a jointly owned company).",
             how=[
                 "Internal development avoids sharing profits with partners, combining value chains and merging cultures, but it takes a long time "
@@ -564,8 +1000,22 @@ CHAPTERS = [
                "another and both may survive. Buyers usually pay a <b>premium</b> above market value, often more than 30%, and the course cites that "
                "70–90% of acquisitions destroy value for the buyer's shareholders. A deal only works if the <b>net synergies</b> exceed the premium.",
             fig=fig_ma(),
+            ft="The synergy bridge: value to the buyer against the price",
+            side=["The bars add up from the target's standalone value; the last bar is the price. If it is taller, the deal destroys value.",
+                  "Synergies are valued as perpetuities: €5m a year at 10% = €50m, the NPV logic of 5.4.1."],
             cap="The synergy bridge of a fictional deal: the target is worth €255m to this buyer, who pays €270m. Bottom: what each stake gives in control.",
             fig2=fig_ma_tree(),
+            ft2="The M&amp;A checklist: synergies and risks",
+            side2=["Left adds value, right takes it away; both sit on the standalone value at the bottom.",
+                   "This is the M&amp;A case template of 12.2.1: value the target alone, add synergies, discount the risks, then set the price."],
+            figs=[dict(t="The calculation: BuyCo's offer for TargetCo", fig=fig_ma_calc(),
+                       cap="Worked example of this unit: compare the premium with the net synergies, then find the walk-away price per share.",
+                       side=["Premium and net synergies in the same unit (€m): 300 against 130. Walk-away price = 20 × (1 + 130 / 1,000) = €22.60.",
+                             "60% of the shares gives majority control, as on the strip of the first slide."]),
+                  dict(t="Types of merger, and how a deal is paid", fig=fig_ma_types(),
+                       cap="The three types of merger in the course, and the instruments used to pay for and launch an acquisition.",
+                       side=["In a merger one legal entity is left; in an acquisition both can survive, one owning the other's shares.",
+                             "Spin-off appears twice in the course: here as a merger type, and in 7.4.1 as an alliance (employees set up a supplier)."])],
             cap2="Your M&A framework: synergies and risks added to the standalone value. Use it as the checklist of an M&A question.",
             how=[
                 "Read the bridge. The target is worth €200m on its own. Cost synergies of €5m a year are worth €50m (a perpetuity at 10%: 5 / 0.10), "
@@ -610,6 +1060,17 @@ CHAPTERS = [
                "<b>assets</b>, <b>capital</b> or <b>management</b>; if that is not enough, it exits (abandono) by <b>sale</b>, <b>harvest</b> "
                "or <b>liquidation</b>.",
             fig=fig_restr(),
+            ft="Fix it inside or exit: restructuring options",
+            side=["Read left to right: diagnose the cause, try the three internal fixes, and only then compare the exits by value.",
+                  "Harvest is a present value: 15, 12, 9 and 6 discounted at 10% give 34.4, as in NPV (5.4.1)."],
+            figs=[dict(t="The calculation: sell, harvest or liquidate a division", fig=fig_restr_calc(),
+                       cap="Worked example of this unit: discount the harvest cash year by year and compare it with the offer and the asset value.",
+                       side=["Each year's cash is divided by 1.1 to the power of its year: 8 / 1.1 + 6 / 1.1² + 6 / 1.1³ = 16.7.",
+                             "When two exits are this close, test the estimates: a buyer's offer is certain, harvest cash is not."]),
+                  dict(t="From the cause of the losses to the remedy", fig=fig_restr_causes(),
+                       cap="Each cause the course lists, matched with the type of restructuring that fits it.",
+                       side=["Blue rows can usually be fixed inside the firm; red rows usually end in an exit.",
+                             "A structural fall in demand is the decline stage of the life cycle: harvest or sell early (6.6.1)."])],
             cap="From the diagnosis to the decision: fix what can be fixed; otherwise compare the three exits and take the highest value.",
             how=[
                 "Start from the diagnosis: why does the business lose money? The course lists inefficient management, growth beyond capacity, the "

@@ -1,623 +1,602 @@
-  Industries
-    Airlines @u11-airlines
-      Industry context
-        High competition -> low margins: PM 3-5%
-        High seasonality -> sensitive to GDP growth
-        Sensitive to oil pricing, and geopolitics
-        Consolidations trends: Global alliances
-        Highly digitalised: dynamic pricing, ancillary fees
-      Revenue streams
-        Ticket sales
-          Budget
-          Premium Economy
-          Luxury
-        Ancillary fees
-          Bags
-          Seat Selection
-          Wifi + Entertainment
-          Food
-        Cargo
-        Loyalty Programs
-        Commissions
-      Cost structure
-        Fixed Costs (70%)
-          Aircraft purchase/lease
-          Salaries: ground staff, pilots, cabin crew, tech
-          Insurance
-          Airport slots
-          IT systems: portals, scheduling
-          Marketing
-        Variable Costs (30%)
-          Landing fees
-          Sales commission
-          Maintainance
-          Fuel
-          Catering + onboard services
-          Emission fees
-      Regulatory concerns
-        Safety compliance
-        Environmental regulations
-        Foreign ownership cap (strategic co.)
-        Consumer protection (refunds)
-      Barriers to entry
-        Capital intensity: +1B fleet cost
-        High regulatory approvals
-        Slots: access to airports and ground services
-        Brand trust + reputation
-        Very high operational leverage
-      Key players
-        Global full services carriers
-        Low cost mid-distance
-    Logistics @u11-logistics
-      Industry context
-        Cost driven., low margins
-        Two models: asset heavy (carriers) vs light (DSV)
-        Very important: utilization rates
-        High optimization: routes, warehouses, load
-      Revenue streams
-        Transport: air, ocean, rail
-        Warehouse and storage
-        Labels, return, packaging
-        Brokerage & forwarding
-        Integrated logistics
-        E-commerce fulfillment
-        Cross-border services: customs
-      Costs structure
-        Fixed Costs (70% - HIGH DOL)
-          Fleet (Maint., depre., replace.)
-          Sorting hubs and warehouses
-          IT: Tracking systems, security, RFID
-          Labour
-        Variable Costs (30%)
-          Fuel
-          Electricity
-          Tolls, airport fees
-          Packaging & labels
-      Value chain
-        First-mile pickup
-        Line haul-long distance
-        Sorting hubs
-        Customs Clearance
-        Warehouse + Distribution
-        Last-mile
-        Cold-chain
-      Key players
-        Parcel integrator: DHL, FedEx (Door to door)
-        Last mile delivery (Correos)
-        Freight Forwarding (DSV): Broker imports
-        Warehouse + 3PL (3rd party logistics)
-        Ocean shipping
-        Ports & terminal operators
-    Insurance @u11-insurance
-      Course case: Mapfre in Latin America
-      Industry context
-        Pooling pricing (combining different indiv risks into single group) -> find prob of group failure
-        By law min. capital to cover future claims
-        Customer adq. and switching costs
-        Big sales teams regulate distribution
-      Revenue streams
-        Premiums
-          Calculated w/ risk tables and loss ratios (single or monthly payments)
-        Investment income
-          Bonds, RE, Morgaged-backed securities
-        Fee income
-          Reinsurance, policy fees, co-pay, commissions
-      Cost structure
-        Fixed costs (55-70%)
-          Staff: Mng, Admin, Peritos, Agents
-          IT: Call centers, Data centers, Claim processing
-        Variable costs (30-45%)
-          Claims
-            Short tail: one time payment
-            Long tail: 30yr recurring for ex.
-          Customer adquisition costs
-            Broker commission
-            Initial underwritting costs
-          Reinsurance premiums
-          Policy holder benefits: Club Mutua
-      Key Players
-        Life Insurance
-        Property & Casualty
-        Health Insurance
-        Bancassurance
-        Insurtech
-        Reinsurance
-    Banking and finance @u11-banking
-      Key players and business models
-        Retail & Commercial Banks (BBVA, Santander)
-          Model
-            Receives low cost funding from deposits
-            Lends out mortgages and consumer loans
-          Revenues
-            Net Interest Income (NII) (70%)
-              Mortgages
-              Coorporate lease
-              Personal loans
-                Microcredit
-            Fees & Commissions (20%)
-              Cards overdraft, merchant fee, account maintenance, ATM, checks, epayments
-            Insurance (5%)
-            Trading income (5%)
-          Costs
-            Fixed (45-60%)
-              Branch Network (rent/adquisition)
-              Staff: back-office, compliance, sales, investment, management
-              Cash handling
-              Security
-              IT platforms
-              Depreciation
-            Variable (55-40%)
-              Deposit funding
-              Transaction processing
-              Credit losses
-              Staff overtime
-              Customer adquisition costs
-              Cashback
-              Card program benefits
-        Universal Banks (JPM, Goldman, UBS)
-          Model
-            Top talent, global volume, diversified channels
-          Revenues
-            Net Interest Income (NII) (30%<retail)
-            Wealth mngt fees, large transactions (40%)
-              Private bank & weath division
-            Market Securities & Trading (25-30%)
-              IB division
-            IB Fees: underwriting, DDs, advisory (5%)
-          Costs
-            Fixed (40-50%)
-              HQs + Premium office space
-              Base comp salaries
-              Trading platforms and risk systems
-              Global ops
-              IT platforms
-              Depreciation
-              Customer adquisition costs
-            Variable (60-50%)
-              Trading losses/gains
-              Compensation tied to revenue
-              Funding costs
-        Neobanks (Revolut)
-          Model
-            No branch global digital service bank (usually offern lower costs for FOREX and other trading services)
-          Revenues
-            Net Interest Income (NII) (only if credit programs)
-            Interchange + Card Fees
-            FX + cross border fees
-            Data monetization
-          Costs
-            Fixed (30%)
-              HQs + office space
-              Base salaries
-              Software + IT
-            Variable (60-50%)
-              Fraud losses
-              Cost of capital
-              Interchange services
-        Payment processors (VISA, Mastercard)
-          Model
-            Take 2% fees by processing the transaction and taking the upfront risk of the transaction guarantee. Usually assumed by merchants
-        Non-bank lenders (ECI, BMW, Carrefour)
-          Model
-            High customer volume or avg expenditure prompts cross-selling of financial prod.
-      Bank M&A Synergies
-        Balance sheet synergies
-          Risk diversification
-          Deposit base expansion
-          Improved loan diversification
-          Better liquidity coverage
-        Cost synergies
-          Bank network and backoffice consolidation
-          IT + Core bank systems consolidation
-          Reduced cost of capital (intra bank loans)
-        Revenue synergies
-          Cross-selling
-          More AUM, more volume, more pricing and negotiating power
-          Expanded sectors, dealflow, client bases
-    Oil & gas, energy @u11-energy
-      Key players and models
-        Upstream (Exploration & Extraction)
-          Model
-            Find and extract oil and gas / High risk, capital-intensive, price-exposed
-          Revenues
-            Sale of crude oil
-            Sale of natural gas /
-            Natural gas liquids (NGLs)
-          Costs
-            Seismic surveys
-            Geological studies
-            Dry wells
-            Drilling costs
-            Well completion
-            Platform/sub-sea infrastructure
-            Lifting costs
-            Labor
-            Maintenance
-            Energy
-            Well-plugging
-            Platform removal
-        Midstream (Transportation & Storage)
-          Model
-            Move and store hydrocarbons / Infrastructure-heavy, volume-driven, stable cash flows
-          Revenues
-            Transportation tariffs (pipelines)
-            Storage fees
-            Processing fees
-          Costs
-            Pipeline construction & maintenance
-            Compressor stations
-            Storage facilities
-            Energy and labor
-        Downstream (Refining & Marketing)
-          Model
-            Convert crude into products and sell  / Margin-based, demand-driven
-          Revenues
-            Sale of refined products
-              Gasoline
-              Diesel
-              Kerosene
-              Biofuels
-              SAS
-              Petrochemical feedstocks
-            Retail & arbitrage fuel sales
-          Costs
-            Refining costs
-              Crude feedstock
-              Energy
-              Chemicals
-              Maintenance
-            Marketing & distribution
-              Logistics
-              Retail operations
-                In some cases owned as franchise
-              Branding
-    Automotive @u11-automotive
-      Industry context
-        Capital intensity: Billions -> global player for global volume
-        R&D centres + proprietary tech
-        Brand trust
-        Distribution network: Dealers & services centers
-        Regulatory compliance: crash test + emissions
-      Key Players
-        OEMs: Ford, Tesla, Audi
-        Tier 1 Supplier: ex Brembo (complete systems)
-        Tier 2 Supplier: BASF, USS (components)
-        Dealerships
-          Franchise or OEM owned
-          Purchase at wholesale upfront and assume sale risk, OEMs get sale commission
-      Revenue streams
-        Vehicle sales
-          Base model + option model
-          Many segments (city, sport, suv, sedan, industrial)
-        After sale services
-          Spare parts
-          Repairs/Maintenance
-        Financial services/vehicle leasing
-      Costs
-        Fixed (50-60%)
-          Staff
-          Insurance
-          R&D
-          Plant + Machinery
-            Significant investment (only for 1 vehicle model)
-            Depreciation
-            Maintenance
-          Marketing
-        Variable (50-40%)
-          Raw materials
-          Tier 1, Tier 2 Parts
-          Direct labour
-          Logistics
-          Sales commission
+# Industries branch: the consulting-interview industry sheet plus the course industries (unit 11).
+# Every industry has the same five headings so they compare side by side:
+# How it makes money, Cost structure, Key KPIs, Trends and threats, What a case asks.
+# Two spaces per level. " | note" adds a smaller second line. " @step-id" shows that step's diagram.
+  Industries | how each sector makes money, spends it and is measured
+    Airlines | 70% fixed costs, 3–5% margins: load factor decides @u11-airlines
+      How it makes money | tickets first, then ancillaries, cargo and loyalty @u11-airlines-f2
+        Full-service vs low-cost | global network carriers vs low-cost mid-distance
+        Tickets | budget, premium economy and luxury fare classes
+        Ancillary fees | bags, seat choice, wifi and entertainment, food
+        Cargo, loyalty miles, commissions | belly cargo; miles sold to card issuers
+      Cost structure | ~70% fixed, ~30% variable: very high operating leverage @u11-airlines-f3
+        Fixed before take-off: ~70% | committed before the first ticket is sold
+          Aircraft purchase or lease | leases or depreciation of the fleet
+          Crews and staff | pilots, cabin crew, ground staff, technicians
+          Airport slots | scarce at hubs: a cost and a barrier to entry
+          IT systems | booking portals, crew and flight scheduling
+          Insurance and marketing | overheads paid whatever the load
+        Variable per flight: ~30% | moves with every flight flown
+          Fuel | ~25% of CASK in the worked example: oil-price risk
+          Airport and landing fees | charged per flight
+          Maintenance | grows with flight hours
+          Catering and onboard services | per flight and passenger
+          CO₂ emission allowances | EU emissions trading
+          Sales commissions | to agents and booking sites
+      Key KPIs | load factor against the break-even load factor (CASK / yield)
+        Load factor | share of seats sold: 86% in the example
+        Yield | revenue per passenger-km: 8.0 c in the example
+        CASK and RASK | cost and revenue per seat-km; CASK ex-fuel too
+        Break-even load factor | CASK / yield = 6.6 / 8.0 = 82.5%
+        Net margin only 3–5% | 4 points less load factor turns it into a loss
+        Utilisation and punctuality | block hours per day, on-time performance
+        Ancillary revenue per passenger
+      Trends and threats | fuel and GDP shocks, consolidation, decarbonisation
+        Intense rivalry | excess capacity, identical seats, price comparison
+        Seasonal, tied to GDP | demand swings with seasons and the economy
+        Oil price and geopolitics | a fuel shock hits CASK at once
+        Consolidation | mergers; alliances: Star Alliance, oneworld, SkyTeam
+        Dynamic pricing, unbundled fares | highly digital: every seat and extra priced
+        Late aircraft deliveries | cap capacity growth
+        Decarbonisation | EU allowances and the ReFuelEU SAF mandate raise cost
+        Regulation | safety, passenger rights, ownership caps
+          Safety compliance | certification of fleet and crews
+          Consumer protection | refunds
+          Foreign ownership cap | airlines treated as strategic companies
+        New entrants: medium threat | leasing lowered the capital barrier
+          Fleets above €1bn | capital intensity
+          Regulatory approvals | licences before the first flight
+          Brand trust and reputation
+          Very high operating leverage | an entrant's early losses mount fast
+        High-speed rail | substitute on short haul; low threat on long haul
+      What a case asks | attractiveness, low-cost model, merger, fuel shock
+        Is the industry attractive? | five forces (5 fuerzas): suppliers, rivalry take margin
+        How a low-cost carrier wins | cost leadership (liderazgo en costes), Bowman's clock
+          One aircraft type, high utilisation | secondary airports, direct sales
+        Merge with a rival? | synergies (sinergias): network, slots, fleet buying
+          Competition authority | must clear the merger
+        Fuel +20% | CASK 6.6 → 6.93 c: break-even 86.6%, above the actual 86% @u11-airlines-f4
+          Fares +5% to recover | or hedging, ancillaries, a higher load factor
+        Trap: a full plane can lose money | compare load factor with break-even
+    Logistics | ~70% fixed assets, low margins: utilisation decides @u11-logistics
+      How it makes money | sells capacity per parcel, pallet, container or contract @u11-logistics-f2
+        Asset-heavy carriers | own fleet and hubs: profit = utilisation
+          Integrators: DHL, FedEx | door-to-door parcel networks
+          Last mile and postal: Correos | parcel and letter delivery
+          Ocean shipping lines | container capacity
+          Ports and terminal operators | handle ships and containers
+        Asset-light forwarders: DSV | buy capacity, earn a spread for organising
+          Freight forwarding, brokerage | organise imports and exports
+          Customs clearance | cross-border services and know-how
+        Transport: road, rail, air, ocean | the core revenue stream
+        Warehousing and 3PL | storage and contract logistics for shippers
+        E-commerce fulfilment | picking, packing, labels and returns
+      Cost structure | ~70% fixed (high DOL), ~30% variable; last mile ≈ 45% @u11-logistics-f3
+        Fixed network: ~70% | high operating leverage (DOL)
+          Fleet | maintenance, depreciation, replacement
+          Sorting hubs and warehouses | the network's fixed nodes
+          Tracking IT | tracking systems, security, RFID
+          Labour | drivers, sorters, warehouse staff
+        Variable per km and parcel: ~30% | moves with kilometres driven and parcels handled
+          Fuel and electricity
+          Tolls and airport fees
+          Packaging and labels
+        Cost along a parcel's journey | typical share of the delivery cost
+          First-mile pickup ≈ 10%
+          Line haul, long distance ≈ 20%
+          Sorting hub ≈ 15% | scan, cross-dock
+          Customs and warehouse ≈ 10% | storage and distribution
+          Last mile ≈ 45% | one stop per parcel, failed attempts, returns
+          Cold chain | temperature control for food and pharma
+      Key KPIs | utilisation first, then cost per drop and delivery success
+        Utilisation | truck load, hub and warehouse capacity
+        Truck 50% vs 90% full | 1.70 vs 1.08 cost per parcel (full truck = 1)
+        Cost per parcel and per drop | plus drops per route-hour
+        First-attempt delivery rate
+        On time in full (OTIF)
+        Dwell time, inventory accuracy | in hubs and warehouses
+      Trends and threats | e-commerce, lockers, electric vans, robotics, shocks
+        Cost-driven, low margins | services seen as commodities, price tenders
+        Optimisation is the game | routes, warehouse layout, load planning
+        E-commerce and free returns | more volume, more last-mile stops
+        Lockers and pick-up points | many doors become one stop
+        Electric vans | for low-emission zones
+        Warehouse robotics
+        Nearshoring | shorter routes
+        Ocean route shocks | container rates jumped in 2024 (Red Sea)
+        Large shippers | tender contracts and can insource
+        Driver shortages | give labour real bargaining power
+      What a case asks | make or buy, network design, does a price cut pay
+        Make or buy logistics | vertical integration (integración vertical)
+          Keep it in-house | when specific and critical to the promise
+          Outsource to a 3PL | when the activity is a commodity
+        Where to put a warehouse | operations template, network design
+        Price cut to fill capacity | break-even (punto muerto) with step fixed costs @u11-logistics-f4
+        Inditex hubs | central hubs supply every store twice a week
+        Amazon's own delivery network | emerging markets: cash on delivery, couriers
+        Trap: cheaper parcel, new hub | extra volume can make fixed costs jump
+    Banking, finance and payments | lend deposits at a spread: NII − costs − credit losses @u11-banking
+      How it makes money | spread on loans (NII ≈ 70% in retail) plus fees @u11-banking-f2
+        Retail banks: BBVA, Santander | cheap deposits fund mortgages and consumer loans
+          Net interest income ≈ 70% | mortgages, corporate leases, personal loans, microcredit
+          Fees and commissions ≈ 20% | cards, overdrafts, merchant fees, accounts, ATMs
+          Insurance ≈ 5%, trading ≈ 5% | bancassurance and market income
+        Universal banks: JPM, Goldman, UBS | top talent, global volume, diversified channels
+          NII ≈ 30% | less than a retail bank
+          Wealth management ≈ 40% | private bank, large transactions
+          Markets and trading 25–30% | investment-bank division
+          IB fees ≈ 5% | underwriting, due diligence, advisory
+        Neobanks: Revolut | no branches, global digital bank, cheap FX and trading
+          Interchange, card and FX fees | NII only with credit products; data monetisation
+        Card networks: Visa, Mastercard | lend nothing: ~2% fee per payment, paid by merchant
+          Fee split | issuer interchange, network scheme fee, acquirer margin
+          EU interchange cap | 0.2% debit, 0.3% credit on consumer cards
+        Non-bank lenders: ECI, BMW, Carrefour | lend to sell more of their main product
+      Cost structure | retail 45–60% fixed, universal 40–50%, neobank ~30% @u11-banking-f3
+        Retail bank: 45–60% fixed | the rest variable
+          Branch network | rent or purchase of branches
+          Staff | back office, compliance, sales, investment, management
+          Cash handling, security, IT | plus depreciation
+          Variable: deposit interest | transaction processing, credit losses, overtime
+          Customer costs | acquisition, cashback, card programme benefits
+        Universal bank: 40–50% fixed | 50–60% variable, tied to markets
+          Premium HQs, base salaries | trading and risk systems, global ops, IT, acquisition
+          Variable: bonuses on revenue | trading gains or losses, funding costs
+        Neobank: ~30% fixed | HQ, base salaries, software
+          Variable: fraud, cost of capital | plus interchange services
+      Key KPIs | NIM, cost-to-income, cost of risk, ROE, CET1
+        Net interest margin (NIM) | loans ≈ 4.5%, deposits ≈ 1%: 3.5-point spread
+        Cost-to-income | ≈ 50% in a typical retail bank; lower is better
+        Cost of risk, bad loans | credit losses ≈ 15 per 100 of revenue
+        ROE vs cost of equity
+        CET1 capital ratio | the capital regulators require
+        Loan-to-deposit ratio | loans beyond deposits need dearer wholesale funds
+        Payments: volume × take rate
+      Trends and threats | rate cycle, branch closures, fintechs, consolidation
+        Interest-rate cycle | NII boomed with the 2022–2023 hikes; cuts squeeze it
+        Branch closures, mobile first
+        Instant payments, Bizum
+        Fintechs and big-tech wallets | unbundle payments, FX, consumer credit
+        BNPL and private credit funds | rising substitutes for bank loans
+        AI in credit scoring and service
+        Domestic consolidation | CaixaBank and Bankia merged in 2021
+      What a case asks | merger synergies, digital threat, entry abroad
+        Bank merger | synergies (sinergias) and the M&A template
+          Cost synergies
+            Branch and back-office consolidation
+            One IT and core banking system
+            Lower cost of capital | intra-bank loans
+          Revenue synergies
+            Cross-selling
+            More AUM and volume | more pricing and negotiating power
+            New sectors, deal flow, client bases
+          Balance-sheet synergies
+            Risk diversification
+            Larger deposit base
+            More diversified loan book
+            Better liquidity coverage
+        Digital threat | DBM (modelos de negocio digitales): BBVA omnichannel, PayPal modular
+        Entry into a new country | entry modes (modo de entrada)
+        Rate cuts stress test | NII −€172m: about a quarter of profit @u11-banking-f4
+        Trap: deposits are raw material | cheapest funding, not a cost of goods
+    Insurance | paid first, pays claims later: combined ratio decides @u11-insurance
+      How it makes money | earns twice: underwriting profit and the invested float @u11-insurance-f2
+        Pooling | many individual risks make group losses predictable
+        Premiums | priced with risk tables and loss ratios; single or monthly
+        Investment income on the float | bonds, real estate, mortgage-backed securities
+        Fee income | reinsurance commissions, policy fees, co-payments
+        Segments | each behaves differently
+          Life insurance
+          Property and casualty (P&C)
+          Health insurance
+          Bancassurance | sold through bank branches
+          Insurtech | enters niches, often backed by a carrier
+          Reinsurance | insures the insurers
+      Cost structure | claims ≈ 67 per €100 of premium; running costs 55–70% fixed @u11-insurance-f3
+        Claims ≈ 67 per €100 | the loss ratio, paid out over time
+          Short tail | car, home: paid within 1–2 years, one payment
+          Long tail | liability, life, annuities: e.g. 30 years recurring
+        Fixed running costs, 55–70% | ≈ 18 per €100 of premium
+          Staff and claims adjusters | managers, admin, peritos, agents
+          IT and call centres | data centres, claims processing
+        Variable running costs, 30–45% | ≈ 10 per €100 of premium
+          Customer acquisition | broker commissions, initial underwriting
+          Reinsurance premiums | paid to pass on part of the risk
+          Policyholder benefits | e.g. Club Mutua
+      Key KPIs | combined ratio below 100% = underwriting profit
+        Combined ratio | (claims + expenses) / premiums: 67 + 28 = 95%
+        Loss ratio, expense ratio | claims / premiums and costs / premiums
+        Investment yield | ≈ 4 per €100: pre-tax result ≈ 9
+        Solvency ratio | minimum capital by law (Solvency II) for future claims
+        Retention (lapse) rate | customers switch on price at renewal
+        New-business margin | in life insurance
+      Trends and threats | rates lift float income; climate raises claims
+        Higher rates since 2022 | lift investment income
+        Climate change | more catastrophe claims, dearer reinsurance
+        Repair-cost inflation | pushes motor loss ratios up
+        Telematics | usage-based pricing
+        Embedded insurance | sold with another product
+        IFRS 17 | new accounting rules
+        Distribution holds the customer | agents, brokers, banks: big sales teams
+        Price comparison sites | high rivalry in motor and home
+      What a case asks | Mapfre: multidomestic, adapt locally, control with KPIs
+        Mapfre in Latin America | course case: implement strategy across countries
+        Multidomestic (multidoméstica) | local rules, capital, distribution, products
+        Entry mode (modo de entrada) | buy a local insurer or a JV with a bank
+        Implementation | 7S and structure across countries
+        Control | combined ratio as BSC (cuadro de mando integral) KPI
+        Price war: premiums −5% | combined ratio 95% → 100%: no underwriting profit @u11-insurance-f4
+        Trap: keep float income apart | never inside the underwriting result
+    Oil, gas and energy | three formulas: oil price, tariff, refining margin @u11-energy
+      How it makes money | upstream bets on price, midstream on volume, downstream on margin @u11-energy-f2
+        Upstream: explore and extract | (oil price − lifting cost) × barrels: price taker
+          Crude, natural gas, NGLs | sold at world prices
+        Midstream: transport and store | tariff × volume: stable cash flows
+          Pipeline, storage, processing fees | often take-or-pay contracts
+        Downstream: refine and market | refining margin × throughput: demand-driven
+          Refined products | gasoline, diesel, kerosene, biofuels, SAF, petrochemicals
+          Fuel stations and trading | retail and arbitrage fuel sales
+        Power chain | generation, grids, retail supply
+          Generation | sells MWh at market price
+          Grids | transmission, distribution: regulated return on assets
+          Retail supply | thin margin, customer churn
+      Cost structure | capex-heavy upstream; crude ≈ 85% of a refinery's costs @u11-energy-f3
+        Upstream: capital-intensive, risky | most cost is spent before the first barrel
+          Exploration | seismic surveys, geological studies, dry wells
+          Development | drilling, well completion, platforms, subsea
+          Production | lifting costs, labour, maintenance, energy
+          Decommissioning | plugging wells, removing platforms
+        Midstream: infrastructure-heavy | volume-driven, stable
+          Pipelines and compressor stations | construction and maintenance
+          Storage facilities | plus energy and labour
+        Downstream: crude ≈ 85% of costs | energy 6%, other opex 5%, logistics and retail 4%
+          Refining | crude feedstock, energy, chemicals, maintenance
+          Marketing and distribution | logistics, stations (some franchised), branding
+      Key KPIs | break-even oil price, throughput, refining margin
+        Upstream: break-even oil price | lifting cost per barrel, reserve replacement, boe/day @u11-energy-f4
+        Midstream: throughput | utilisation, share of capacity under contract
+        Downstream: margin per barrel | utilisation, retail volumes
+        Utilities: regulated asset base | allowed return, capacity factor, churn
+      Trends and threats | energy transition, carbon prices, volatility since 2022
+        Energy transition | cheap solar and wind; heat pumps and EVs cut oil demand
+        Biofuels, SAF, hydrogen | refineries adapt their output
+        EU carbon prices | emissions trading system
+        Volatility since the 2022 gas crisis | LNG grows
+        Host governments own the resource | national oil companies: strong suppliers
+      What a case asks | renewables, portfolio, regulation, ESG, NPV by scenario
+        Diversify into renewables? | Ansoff, related diversification (diversificación)
+        Portfolio | BCG (matriz BCG): refining as a cash cow funds renewables
+        Regulation and carbon | PESTEL
+        ESG and decarbonisation | materiality, circular economy
+        Invest in a field? | NPV with oil-price scenarios
+          $80 oil, lifting $25, full cycle $50 | earns $30 a barrel; a pipeline earns the same tariff
+        Trap: name the segment first | dearer oil helps upstream, can hurt refiners
+    Automotive | billions per model: volume pays plants, aftersales earns margin @u11-automotive
+      How it makes money | new cars bring revenue; aftersales and finance bring margin @u11-automotive-f2
+        Value system: an hourglass | many suppliers → few OEMs → dealers → drivers
+          Tier 2: BASF, USS | materials and components
+          Tier 1: e.g. Brembo | complete systems: brakes, seats, electronics
+          OEMs: Ford, Tesla, Audi | design, assemble, brand
+          Dealers | franchised or OEM-owned
+            Wholesale model | dealer buys upfront and carries the stock risk
+            Agency model | OEM sells, dealer earns a commission
+        Vehicle sales | base model + options; city, sport, SUV, sedan, industrial
+        Aftersales | spare parts, repairs, maintenance
+        Financial services | loans and leasing through the carmaker's bank
+        Profit pool | new cars 75% of revenue but under half of profit
+          New cars: 75% × 4% = 3.0 | per €100 of revenue (illustrative)
+          Aftersales: 15% × 15% = 2.25
+          Finance: 10% × 15% = 1.5
+      Cost structure | 50–60% fixed (plants, R&D); 40–50% variable parts @u11-automotive-f3
+        Fixed 50–60% | committed per model before the first sale
+          Plant and machinery | often for one model: depreciation, maintenance
+          R&D centres | proprietary tech
+          Staff, insurance, marketing
+        Variable 40–50% | paid per car built
+          Raw materials, Tier 1 and 2 parts
+          Direct labour and logistics
+          Dealer sales commissions
           Warranty claims and recalls
-    Pharma @u11-pharma
-      Industry context
-        Capital intensity: Billions -> global player for global volume
-        years of R&D, trials
-        Brand trust
-        OTC vs. Prescription
-        Patents
-        Generics vs Big Pharma
-      Value chain and GTM timeline
-        1. Drug discovery (3-6yrs)
-        2. Preclinical development (1-2yrs)
-        3. Clinical trials (6-8yrs)
-          Phase I: Safety + Dosage
-          Phase II: Efficacy + Side Effects
-          Phase III: Large scale effects
-        4. Regulatory Approval (FDA, EMA)
-        5. Commercial Manufacturing
-        6. Distribution (cold chains, channels)
-      Revenue streams
-        Prescription drugs
-          Insurance
-          Co-pay
-          State subsidized
-        Over the counter (OTC)
-          Lower margins/higher volume
-        Licensing & royalties
-        Co-development/commercialization
-          Shared cost/shared profits collab
-        Vaccines
-          State orgs
-          NGOs
-        Contract Manufacturing (ROVI)
-      Cost structure
-        Fixed (70-80%)
-          Massive R&D costs
-          Clinical trials
+      Key KPIs | plant utilisation, profit per vehicle, R&D share, fleet CO₂
+        Plant utilisation | break-even ≈ 75–80% of capacity
+        Units sold, market share
+        Profit per vehicle, operating margin
+        R&D as % of sales
+        Warranty cost, dealer stock days
+        Fleet CO₂ vs the EU limit
+      Trends and threats | EVs, Chinese entrants, software cars, chip supply
+        Electrification | batteries are a large share of EV cost: JVs into cells
+        Chinese EV makers | lower costs; EU countervailing duties since 2024
+        Software-defined cars
+        EVs need less maintenance | shrinks the aftersales pool
+        Chip shortage 2021–2022 | stopped plants: supplier power
+        Crash tests and emission approvals | regulatory compliance
+        Entry barriers, now falling | EVs need fewer parts: Tesla, Chinese brands
+          Capital: billions per model | needs global volume
+          Dealer and service network
+          Brand trust
+        Spain's car cluster | major European producer, supplier parks
+      What a case asks | make or buy batteries, defend vs China, idle plant
+        Make or buy batteries, software | vertical integration, transaction costs
+        Alliances and JVs (alianzas) | e.g. battery cells
+        Defend a premium brand | generic strategies vs cheaper Chinese entrants
+        Why a region competes | Porter's Diamond (diamante de Porter)
+        Under-used plant | break-even, DOL, restructuring (reestructuración) @u11-automotive-f4
+          300,000-car plant at 60% | 45,000 cars short of its 75% break-even
+        Trap: count the profit after the sale | cars on the road feed parts and service 10+ years
+    Pharma | 70–80% fixed R&D bets: a few patented winners pay for all @u11-pharma
+      How it makes money | ~12 years to launch, then ≈ 10 years of patent sales @u11-pharma-f2
+        Life of a drug | ≈ 10,000 molecules for 1 approved drug
+          1. Discovery | 3–6 years
+          2. Preclinical development | 1–2 years
+          3. Clinical trials | 6–8 years
+            Phase I | safety and dosage
+            Phase II | efficacy and side effects
+            Phase III | large-scale effects
+          4. Regulatory approval | FDA, EMA
+          5. Commercial manufacturing
+          6. Distribution | cold chains, channels
+        Prescription drugs | paid by insurers, patients' co-pay or the State
+        Over the counter (OTC) | lower margins, higher volumes
+        Licensing and royalties
+        Co-development | shared costs, shared profits
+        Vaccines | bought by states and NGOs
+        Contract manufacturing | for other companies, e.g. ROVI
+        Big pharma vs generics | patented brands vs copies on price (grupos estratégicos)
+      Cost structure | 70–80% fixed (R&D, trials, sales force); low COGS @u11-pharma-f3
+        Fixed 70–80% | each approved drug pays for the failures
+          R&D and clinical trials | the massive cost
           Regulatory compliance
-          Salesforce
-            GTM/Market Access
-            Medical Liason
-          Manufacturing
-            Quality control/GMPs devices
-            Machinery
-          G&A
-        Variable (30-20%)
-          COGS (Relatively low generally)
-          Raw materials (APIs, excipients)
-          Distribution fees
-          Tranports cost (Cold chain, imports)
+          Sales force | market access, medical liaison
+          GMP manufacturing | quality control, machinery
+          G&A overheads
+        Variable 20–30% | high gross margin once approved
+          COGS | relatively low: APIs, excipients
+          Distribution | fees, cold chain, imports
           Batch testing
-    Newspaper & printing @u11-media
-      Model
-        Volume circulation is crucial: drives space value and reduces high FC through Eco of Scales
-        It is a perishable, day after zero value, overproduction: perishables, underproduction: loss of sales
-        Usually to get volume, cover price is even kept under variable costs, and most of the revenue comes from ads
-      Revenue streams
-        Readers
-          Subscription
-          Single pay (cover price)
-        Advertisers
-          Payed ads
-          Payed columns/covers
-      Costs structure
-        Fixed
-          Editorial staff
-          Printing presses: maintainance, depre, replace
-          Overheads: marketing, admin, insurance
-        Variable
-          Electricity
-          Ink
-          Paper
-          Transport
-          Sales commision
-          Perishable unsold copies
-    Construction & real estate @u11-construction
-      Key players in value chain
-        Developers
-          Model
-            They fund the project: buy land, hire GC, develop project and sell/lease assets
-          Revenue
-            Asset sale
-              This process can take many years (8yrs for the Cuatro Torres to be 100% be sold)
-            Asset leasing
-            Development management fees
-            Upfront entry fees
-              Tipical with residential RE, helps to pay for upfront costs
-          Costs
-            Adquiring land
-            Paying GC construction
-            Finance/debt costs
-            Sales/mrkt
-            Salaries
-            Permits
-            Insurance (Civil resp insurance)
-        General contractors (GC)
-          Model
-            Manage project execution, hire SC
-            They assume that the project is done on time
-            Get payed predefined amount to do it (they take the execution risk)
-          Revenue
-            Fixed upfront price
-            Revenue from investments
-          Costs
-            Talent
-            Insurance
-            Raw materials
-            Machine leasing
-            Subcontractors
-        Subcontractors (SC)
-          Model
-            Hired by GC, get payed only at the end, usually specialized in a trade.
-            They can also have on-going maintenance roles (Cobra, Acciona)
-        Architecture/Engineering services
-          Model
-            Hired by developer or GC (depends)
-            Rev % of project costs (2-10%), depends on size
-            High labour intensive business model, with insurances and software taking also a high cost
-            Phases
-              Concept Development
-              Design
-              Execution
-        Material Suppliers
-          Model
-            Typically vertically integrated raw material pipelines with local monopolies
-            Very high capital intensive: cement, brick
-        Machinery rental
-          Model
-            Sale/rental of construction machinery
-            High capital intensity
-            High depreciation
-        Local governments/permitters
-          Play a very important role in permitting and commissioning
-      Types of Real Estate
-        Residential
-        Commercial
-        Mixed-use
-        Industrial
-      Impact of macro conditions
-        Market Boom
-          All players win
-        Recession
-          Developers buy land
-        Infrastructure Cycle
-          GCs & A/E studios consolidation/partnerships, Mega Scale projects (every 30 yrs or in growing GDP countries)
-        Commodity Spike
-          Cement vs steel structures
-        Big players -> huge financial leverage due to very large working capital financed by developers
-    Restaurants @u11-retail
-      Course cases: McDonald's (franchise + real estate), Starbucks, elBulli
-      Revenue streams
-        Dine-in
-        Take-out
-          Online internal
-          In-person order
-          Online 3rd Party App
-        Franchises
-          Royalty (% of sales)
-          Fixed monthly licensing coupon
-          Lease
-        In-restaurant store
-      Cost structure
-        Fixed
-          Salaries
-          Marketing
-          Rent/Leasing
-          Insurance
-          Utilities: electricity
-          IT
-          Finance costs (interest)
-        Variable
-          Gas
-          Ingredients
-          Packaging
-          Utensils
-            Napkins
-            Forks, knife etc
-          Royalties
-          Sales commissions (Uber Eats, Deliverdoo)
-          Payment processing
-    Public
-      Core Idea
-        Public-sector cases are about allocating scarce public resources to achieve policy outcomes under constraints
-      Public Funding: must include constraint always
-        Donations
-        Taxes
-        Fines
-        User fees / co-payments
-        Transfers / grants (EU, federal, IFIs)
-        Public debt
-      Key public sectors
-        Healthcare
-          Policy objectives
-            Reduce waiting times
-            Improve health outcomes
-            Ensure universal access
-            Control cost growth
-          Funding model
-            Social Insurance
-            Limited co-payments
-            Fixed annual budget
-          Commissioning & delivery
-            Private providers
-              Public licitations
-                Fixed budget
-                Outcome-based payments
-              Public Private Partnership (PPPs)
-        Transport
-          Policy objectives
-            Reduce waiting times
-            Reduced congestion
-            Improved connectivity
-            Decarbonize transport
-            Reduced transport costs
-          Funding model
-            Public budget
-            User fees (Tools, fares)
-            EU, federal grants
-          Commissioning & delivery
-            Private providers
-              Public licitations
-                Fixed budget
-                Outcome-based payments
-              Public Private Partnership (PPPs)
-        Education
-          Policy objectives
-            Increase scholarisation
-            Improved exam results
-            Grow trade schools
-            Increased specialization
-          Incentives model
-            Stipends (ayudas)
-          Commissioning & delivery
-            Public Schools
-            Private Schools
-            Education Material Providers
-              Books, writting materials
-              Internet, AI
-              Software + Hardware
-            Studying Spaces
-              Light
-              Desks
-              Quiet
-        Housing
-          Policy objectives
-            Reduce housing costs
-            Improved access
-          Framework
-            Market
-              Demand
-                Local
-                Immigration
-              Providers
-                Developers
-                Land owners
-                GCs
-            Infrastructure
-              Housing capacities
-              Service capacities
-                Transportation
-                Hospitals
-                Supermarkets
-            Incentives & actions
-              Increase land availability
-                Zoning laws
-                Public land at social price
-              Make building easy
-                Faster permitting
-                Reduced taxing
-              Make renting/buying cheap
-                Stipends for rent for target groups (youth, underserved, elderly)
-            Funding
-      Base framework for public sector questions
-        Market
-          Target Citizens
-          Providers
-          Benchmark with other markets
-        Capabilities
-          Infrastructure
-            Access
-            Peak Cap
-            Utilization
-          Personel
-        Incentives & actions
-        Public Funding
-    Retail and fashion @u11-retail
-      Revenue = footfall × conversion × average ticket
-      Key metrics
+      Key KPIs | pipeline by phase, peak sales, years of exclusivity left
+        R&D ≈ 15–20% of sales | in big pharma
+        Pipeline by phase | risk-adjusted value
+        Phase II ≈ 15% chance | of reaching the market (typical)
+        Peak sales, gross margin
+        Years of exclusivity left | a patent runs ≈ 20 years from filing
+        Time to market
+      Trends and threats | patent cliffs, GLP-1, biosimilars, price controls
+        Patent cliff | generics take ≈ 80% of sales
+        Expiry wave, late 2020s | many blockbusters lose their patents at once
+        GLP-1 obesity drugs | the new blockbusters
+        Biologics and biosimilars
+        AI in drug discovery
+        Price controls | EU systems are single buyers; the US negotiates some drugs
+        Reshoring of APIs | less dependence on Asia
+        High entry barriers | billions, approvals, sales forces, brand trust, patents
+          Biotech start-ups | enter through science, then partner or sell
+      What a case asks | develop, license or sell a drug; refill the pipeline
+        Develop, license or sell? | NPV with probabilities, alliances
+          Phase II drug | 0.15 × €2.5bn − €300m = €75m expected value @u11-pharma-f4
+        Empty pipeline | buy a biotech (M&A) before the patent cliff
+        Drug portfolio | BCG and ADL: each drug has a clear life cycle
+        Stakeholders (grupos de interés) | patients, payers, regulators
+        Trap: value at the phase's odds | never as if already approved
+    Retail, fashion and restaurants | footfall × conversion × ticket; a restaurant keeps ≈ 10% @u11-retail
+      How it makes money | sales per store = footfall × conversion × average ticket @u11-retail-f2
+        Footfall | location, brand, opening hours
+        Conversion | staff, stock on shelf, queue time
+        Average ticket | basket, upselling, menu bundles
+        × stores, + online and delivery | the chain's total sales
+        Restaurant channels | dine-in, take-out, in-restaurant shop
+          Take-out | own app, counter order, third-party apps
+        Franchise income | the franchisor's revenue, not system sales
+          Royalty | % of the restaurant's sales
+          Fixed monthly licence fee
+          Rent on the premises | paid by the franchisee to the franchisor
+        Retail formats | how a chain positions
+          Fast fashion | short lead times, proximity sourcing
+          Discount vs premium | win on price and volume, or on margin
+          Marketplace and e-commerce | fees from other sellers plus logistics
+      Cost structure | food + staff ≈ 60% of sales (prime cost), rent ≈ 9% @u11-retail-f3
+        €10 of restaurant sales | store level, before head office
+          Food and packaging €3.00 | 30%
+          Staff €3.00 | 30%: prime cost = 60% of sales
+          Rent €0.90 | 9%
+          Other costs €2.10 | 21%: energy, marketing, the rest
+          Store margin €1.00 | 10%
+        Fixed: salaries, rent | marketing, insurance, utilities, IT, interest
+        Variable: ingredients, packaging | gas, napkins and cutlery, royalties
+          Delivery-app commissions | Uber Eats, Deliveroo
+          Payment processing | card fees
+        Fashion retail | rent and store staff fixed; COGS, logistics, returns variable
+      Key KPIs | like-for-like sales, sales per m², prime cost
+        Like-for-like growth | same-store sales
         Sales per m²
-        Like-for-like growth
-        Stock rotation and markdowns
-      Models
-        Fast fashion: short lead times, proximity sourcing
-        Discount
-        Premium
-        Marketplace and e-commerce
-      Costs
-        Fixed: rent, store staff
-        Variable: COGS, logistics, returns
-      Course cases: Inditex, Ikea, Amazon
-    Media and platforms @u11-media
-      Streaming: subscribers × ARPU, churn, content costs
-      Delivery platforms: orders × take rate − rider cost
-      Network effects and two-sided markets
-      Course cases: Netflix, Disney, Glovo
-    Industrial B2B manufacturing @u11-industrial
-      Revenue: order book, contracts, after-sales service
-      Key metrics
+        Stock rotation, markdowns (rebajas) | inventory turnover
+        Gross margin, rent-to-sales
+        Restaurant: prime cost < 60–65% | sales per seat, table turnover, delivery share
+      Trends and threats | omnichannel, delivery apps, ultra-cheap Asian fashion
+        Omnichannel | click and collect, ship from store, RFID
+        Delivery apps | bring volume, charge high commissions
+        Self-order kiosks
+        Shein, Temu | ultra-cheap online fashion from Asia
+        Second-hand and repair | buy-back schemes, EU textile collection rules
+        Loyalty apps | turn customers into data
+        Very high rivalry | fragmented, low switching costs, constant promotions
+      What a case asks | the most frequent course cases live here @u11-retail-f4
+        McDonald's | franchise + real estate; PESTEL and five forces
+        Starbucks | differentiation (diferenciación): the third place
+        elBulli | purpose and innovation: a creative lab, income from outside
+        Inditex | value chain and VRIO: speed and proximity
+        Ikea | circular economy (economía circular): buy-back; flat-pack cuts cost
+        Amazon | internationalisation matrix and entry into emerging markets
+        Franchise (franquicia) | as an entry mode abroad
+        Conversion example | 1,000 visitors × 20% × €30 = €6,000 a day
+          +1 point of conversion | +€300 a day, as much as 50 more visitors
+    Media, press and platforms | fixed content costs: scale and who pays decide @u11-media
+      How it makes money | advertisers, subscribers or a take rate on each order @u11-media-f2
+        Press: readers and advertisers | most revenue comes from ads
+          Readers | subscription or cover price
+          Advertisers | paid ads, paid columns and covers
+          Circulation is crucial | sets ad rates, spreads fixed costs (scale economies)
+          Cover price below variable cost | sacrificed to gain volume
+        Streaming: subscribers × ARPU | Netflix, Disney+: monthly fee, churn is the leak
+        Delivery platform: orders × take rate | Glovo: €25 basket, 30% + €2.50 fee = €10
+        Two-sided markets | network effects link users and sellers
+      Cost structure | high fixed cost, near-zero cost per extra reader or viewer @u11-media-f3
+        Press: % of the cost base | editorial 35, print and paper 30, distribution 20, overheads 15
+          Fixed: editorial staff, presses | press maintenance, depreciation; overheads
+          Variable: paper, ink, electricity | transport, sales commissions
+          Perishable product | unsold copies are worth zero the next day
+            Overproduction | wasted copies
+            Underproduction | lost sales
+        Streaming: content ≈ 55% of revenue | fixed: falls per subscriber as the base grows
+        Platform: of the €10 kept | courier 5.50, payments 1.50, promotions 2: €1 left
+      Key KPIs | circulation, subscribers, ARPU, churn, take rate
+        Press: circulation, ad yield | digital subs, CPM, unsold copies
+        Streaming: ARPU and churn | subscribers, engagement, content spend / revenue
+        Platform: contribution per order | orders, GMV, take rate, CAC vs LTV @u11-media-f4
+      Trends and threats | ads moved online, AI summaries, rider law
+        Advertising moved online | to search and social platforms
+        Paywalls and bundles
+        Ad tiers, end of password sharing | in streaming
+        Live sport | to keep subscribers
+        AI summaries | bypass news sites
+        Rider Law (2021) | riders presumed employees; Glovo announced contracts in 2024
+      What a case asks | Netflix, Disney, Glovo; press in decline
+        Netflix | DBM: ecosystem driver (impulsor de ecosistema), subscription
+        Disney | related diversification: same characters in films, parks, streaming
+        Glovo | talent: the rider model, and its unit economics
+          Rider cost +20% | contribution +€1.00 → −€0.10: batch, raise fees, cut promos
+        Press in decline | life cycle (ciclo de vida); go digital with Lean Startup
+        Trap: GMV is not revenue | the platform keeps only its take rate
+    Industrial B2B manufacturing | components ≈ 55% of sales, margin ≈ 10%: the channel is the moat @u11-industrial
+      How it makes money | sells via distributors and installers (B2B2C) @u11-industrial-f2
+        Installers choose the brand | the homeowner buys comfort and a low bill
+        Channels | distributors, installers, key accounts: 92% of sales
+        Order book and contracts | secured future revenue
+        After-sales service | spare parts, warranty, training
+      Cost structure | components ≈ 55%, labour 10%, plant 8%, sales 8% @u11-industrial-f3
+        Components and materials ≈ 55% | compressors, exchangers from Asia and Europe
+        Direct labour ≈ 10%
+        Plant overheads, depreciation ≈ 8%
+        Logistics and warranty ≈ 5%
+        R&D ≈ 4%
+        Sales, marketing, installers ≈ 8% | includes the installer points programme
+        Operating margin ≈ 10% | 9.8% at Termoibérica in 2023
+      Key KPIs | OEE, lead time, warranty claims, certified installers
         OEE and capacity use
-        Raw materials as a share of cost
-      Channels: distributors, installers, key accounts
-      Course case: Termoibérica (heat pumps, certified installers)
+        Lead time | 2 weeks in Iberia vs 12 in Chile
+        Certified installers | 1,400 in Iberia vs 0–35 abroad
+        Warranty claims per 100 units | 1.1 vs 4.8 in Mexico
+        Service share, order backlog | revenue from service and spare parts
+      Trends and threats | Asian rivals ≈ 20% cheaper, F-gas rules, subsidies
+        Asian groups | prices ≈ 20% lower, entering with scale
+        EU renovation subsidies | pull heat-pump demand
+        F-gas regulation | new refrigerant rules force redesigns
+        Servitisation | connected units, maintenance contracts
+        Nearshoring of supply chains
+        Few compressor makers | strong supplier power
+      What a case asks | five forces, VRIO of the network, never match price
+        Termoibérica (class case) | heat pumps from Paterna; Iberian leader with 23%
+        Source of advantage | VRIO: the installer network is hard to imitate
+        Cheaper rivals | differentiate, do not match the price
+          Price −20% | contribution €1,200 → €400: needs 3× the volume @u11-industrial-f4
+        Going abroad | internationalisation matrix, entry modes
+        Implementation and control | 7S, control systems (sistemas de control), BSC
+        Trap: who is the customer | five forces and BSC: measure installers, not homes
+    Construction and real estate | cyclical, leveraged chain of contracts: risk flows down @u11-construction
+      How it makes money | developer sells or leases the asset; GC earns a fixed price @u11-construction-f2
+        Developers (promotor) | buy land, fund, hire the GC, sell or lease
+          Asset sale | can take years: Cuatro Torres took 8 to sell fully
+          Asset leasing | recurring rent
+          Development management fees
+          Upfront entry fees | housing buyers' down payments fund the works
+        General contractor (constructora) | fixed price agreed up front
+          On-time delivery is its risk | late or over budget, the loss is the GC's
+          Investment income | the GC's second revenue line
+        Subcontractors | specialised trades hired by the GC, paid at the end
+          Ongoing maintenance roles | e.g. Cobra, Acciona
+        Architects and engineers | 2–10% of project cost by size; labour-intensive
+          Phases | concept, design, execution
+          Heavy fixed costs | staff, insurance, software
+        Material suppliers | cement, brick: capital-intensive local monopolies
+        Machinery rental | capital-intensive, high depreciation
+        Town halls | grant permits and commissioning
+        Types of real estate | residential, commercial, mixed-use, industrial
+      Cost structure | new home: land ≈ 30%, construction ≈ 45%, margin ≈ 12% @u11-construction-f3
+        Where a new home's price goes | typical, approximate
+          Land ≈ 30%
+          Construction ≈ 45% | the contractor keeps only 3–5%
+          Soft costs ≈ 8% | design, permits, fees
+          Finance and sales ≈ 5%
+          Developer margin ≈ 12%
+        Developer costs | land, GC, finance, permits, sales, salaries
+          Civil liability insurance
+        Contractor costs | talent, insurance, materials, machine leases, subcontractors
+      Key KPIs | developer IRR and pre-sales; contractor backlog and margin
+        Developer: IRR, margin on cost | pre-sales, cost per m², time to permit
+          Loan-to-cost
+        Contractor: backlog (cartera) | margin, cash conversion, claims, overruns
+      Trends and threats | the macro cycle drives everything
+        Market boom | all players win
+        Recession | developers with cash buy land cheaply
+        Infrastructure cycle | mega projects: GCs and studios merge or partner
+          Every ~30 years | or in fast-growing GDP countries
+        Commodity spike | concrete vs steel structures
+        Heavy financial leverage | big working capital financed by developers
+        Industrialised, modular building
+        Skilled labour shortage
+        Energy-efficiency rules | for buildings
+        Build-to-rent
+      What a case asks | who carries the risk; NPV, PESTEL, alliances
+        Who carries the risk? | follow it down the contract chain, contract by contract
+        Private project | NPV and IRR
+        Rates and housing policy | PESTEL
+        Mega projects | alliances and JVs
+    Public sector | fixed budget, policy goals: maximise outcome per euro
+      How it makes money | it does not: taxes, fees, grants and debt fund it
+        Taxes
+        User fees and co-payments | tolls, fares, health co-pays
+        Transfers and grants | EU, federal, international financial institutions
+        Public debt
+        Fines and donations
+      Cost structure | staff and infrastructure within a fixed annual budget
+        Fixed annual budget | every proposal says where its money comes from
+        Infrastructure | access, peak capacity, utilisation
+        Personnel | the staff who deliver the service
+        Delivery model | direct, tender or public-private partnership
+          Own capacity | direct delivery by public staff
+          Public tenders (licitaciones) | private providers: fixed budget or pay per outcome
+          PPP | colaboración público-privada: risk shared with a private partner
+      Key KPIs | outcome per euro, never profit or revenue
+        Waiting days | e.g. target under 90
+        Cost per patient or per user
+        Capacity utilisation | e.g. operating theatres in the afternoon shift
+        Coverage and access
+        Quality | complications, readmissions
+      Trends and threats | housing shortage, EU funds
+        Housing shortage | affordability in Spanish cities
+        EU recovery funds | extra grants for public and building projects
+      What a case asks | allocate scarce money to a policy outcome
+        Base frame | market, capabilities, incentives and actions, funding
+          Market | target citizens, providers, benchmark with other markets
+          Incentives and actions | levers that change behaviour
+        SMART objectives (objetivos SMART) | plus the stakeholder map
+        Healthcare | cut waiting times, better outcomes, universal access
+          Control cost growth
+          Healthcare funding | social insurance, limited co-payments
+        Transport | less congestion and waiting, connectivity, lower costs
+          Decarbonise transport
+          Transport funding | public budget, tolls and fares, EU and federal grants
+        Education | more enrolment, better results, trade schools, specialisation
+          Stipends (ayudas) | the incentive model
+          Public and private schools
+          Materials | books, internet, AI, software and hardware
+          Study spaces | light, desks, quiet
+        Housing | lower costs, better access
+          Demand | locals and immigration
+          Providers | developers, land owners, GCs
+          Service capacity | housing, transport, hospitals, supermarkets
+          More land | zoning laws, public land at social price
+          Easier building | faster permits, lower taxes
+          Cheaper renting and buying | rent stipends: youth, underserved, elderly
+        €9m to clear 5,000 operations | 3,000 own at €1,500 + 2,000 private at €2,000 @u11-construction-f4
+          €0.5m to spare | own capacity first: it is cheaper per operation

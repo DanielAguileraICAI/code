@@ -45,7 +45,7 @@ N06 = dict(
     title="Banco Valdemora: a regional bank goes digital",
     toc="Banco Valdemora",
     top=[8, 10],
-    meta="Digital strategy and implementation · 10 points · about 90 minutes",
+    meta="Digital strategy and implementation, 10 points, about 90 minutes",
     source=SOURCE,
     context=[
         sec(1, "A savings bank that became a regional bank",
@@ -293,7 +293,7 @@ N07 = dict(
     title="Ondaval Packaging: plastic under ESG pressure",
     toc="Ondaval Packaging",
     top=[8, 3],
-    meta="Sustainability and the environment · 10 points · about 90 minutes",
+    meta="Sustainability and the environment, 10 points, about 90 minutes",
     source=SOURCE,
     context=[
         sec(1, "A family packaging maker",
@@ -541,7 +541,7 @@ N08 = dict(
     title="Recadia: a delivery platform and its riders",
     toc="Recadia",
     top=[8, 2],
-    meta="Talent, stakeholders and regulation · 10 points · about 90 minutes",
+    meta="Talent, stakeholders and regulation, 10 points, about 90 minutes",
     source=SOURCE,
     context=[
         sec(1, "From an app to 3,900 riders",
@@ -780,7 +780,7 @@ N09 = dict(
     title="Orvalia Hotels: buying into the city?",
     toc="Orvalia Hotels",
     top=[7, 5],
-    meta="M&A and corporate growth · 10 points · about 90 minutes",
+    meta="M&A and corporate growth, 10 points, about 90 minutes",
     source=SOURCE,
     context=[
         sec(1, "A resort family",
@@ -1017,7 +1017,7 @@ N10 = dict(
     title="Aceites Valcorza: integrate, grow or diversify?",
     toc="Aceites Valcorza",
     top=[7, 6],
-    meta="Corporate strategy and industry life cycle · 10 points · about 90 minutes",
+    meta="Corporate strategy and industry life cycle, 10 points, about 90 minutes",
     source=SOURCE,
     context=[
         sec(1, "A bottler in Jaén",
@@ -1238,7 +1238,7 @@ N11 = dict(
     title="Alcotán Seguros: a Latin American plan that is not delivering",
     toc="Alcotán Seguros",
     top=[10, 9],
-    meta="Implementation and control · 10 points · about 90 minutes",
+    meta="Implementation and control, 10 points, about 90 minutes",
     source=SOURCE,
     context=[
         sec(1, "A mutual that crossed the Atlantic",

@@ -1,5 +1,5 @@
 """Unit 9: going abroad, international strategy (module 9: Amazon in emerging markets; class case Termoibérica)."""
-from svg import Svg, TONES
+from svg import Svg, TONES, text_width
 
 N = 9
 TITLE = "Going abroad: international strategy"
@@ -110,8 +110,6 @@ def fig_offshore():
         for j, ln in enumerate(lab.split("\n")):
             s.text(x + bw / 2, base + 15 + j * 12, ln, size=9.5, color="muted")
     s.line(x0 - 6, base, x0 + 7 * slot + bw + 6, base, color="muted")
-    s.line(x0 + bw, y(100), x0 + 7 * slot + bw, y(100), color="fg", dash="5 3")
-    s.text(x0 + 7 * slot + bw / 2, y(100) - 6, "home €100", size=9.5, color="fg")
     s.text(232, 22, "Visible saving: 100 → 70 = 30%.", size=11, color="blue", bold=True, anchor="start")
     s.text(232, 38, "Real saving after hidden costs: 100 → 95 = 5%.", size=11, color="orange", bold=True, anchor="start")
     return s.render()
@@ -127,10 +125,10 @@ def mini_motives():
     s.path("M148,54 Q170,70 192,54 Z", color="red", fill="red_s", sw=1.4)
     s.text(30, 100, "motives", size=10, color="green", bold=True)
     s.text(170, 84, "risks", size=10, color="red", bold=True)
-    s.text(30, 22, "scale, cost,", size=9, color="green")
-    s.text(30, 33, "risk spreading", size=9, color="green")
-    s.text(170, 14, "political, currency,", size=9, color="red")
-    s.text(170, 25, "cultural", size=9, color="red")
+    s.text(6, 22, "scale, cost,", size=9, color="green", anchor="start")
+    s.text(6, 33, "risk spreading", size=9, color="green", anchor="start")
+    s.text(196, 12, "political,", size=9, color="red", anchor="end")
+    s.text(196, 23, "currency, culture", size=9, color="red", anchor="end")
     return s.render()
 
 
@@ -140,13 +138,19 @@ def fig_matrix():
                       "standardisation, transnational, international and multidomestic quadrants. Mexico and Morocco sit high on both "
                       "pressures, Chile in the middle; Termoibérica's de facto international strategy moves to transnational in 2027.")
     X0, Y0, W, H = 92, 24, 316, 300
-    q = [(0, 0, "grey", "line"), (1, 0, "green_s", "green"), (0, 1, "orange_s", "orange"), (1, 1, "grey", "line")]
-    for c, r, f, st in q:
+    # neutral quadrants are drawn as a frame of lines; only the two quadrants the move connects are filled
+    s.line(X0, Y0, X0 + W, Y0, color="line", sw=1)
+    s.line(X0 + W, Y0, X0 + W, Y0 + H, color="line", sw=1)
+    s.line(X0, Y0 + H, X0 + W, Y0 + H, color="line", sw=1)
+    s.line(X0, Y0, X0, Y0 + H, color="line", sw=1)
+    s.line(X0 + W / 2, Y0, X0 + W / 2, Y0 + H, color="line", sw=1)
+    s.line(X0, Y0 + H / 2, X0 + W, Y0 + H / 2, color="line", sw=1)
+    for c, r, f, st in [(1, 0, "green_s", "green"), (0, 1, "orange_s", "orange")]:
         s.rect(X0 + c * W / 2, Y0 + r * H / 2, W / 2, H / 2, fill=f, stroke=st, rx=0, sw=1)
     s.text(X0 + 8, Y0 + 18, "Global standardisation", size=11, anchor="start", bold=True)
     s.text(X0 + 8, Y0 + 32, "pharma, chips, Lenovo", size=9.5, anchor="start", color="muted")
-    s.text(X0 + W - 8, Y0 + H / 2 - 22, "Transnational", size=11, anchor="end", bold=True, color="green")
-    s.text(X0 + W - 8, Y0 + H / 2 - 8, "ABB, P&G, Bertelsmann", size=9.5, anchor="end", color="muted")
+    s.text(X0 + W / 2 + 8, Y0 + 18, "Transnational", size=11, anchor="start", bold=True, color="green")
+    s.text(X0 + W / 2 + 8, Y0 + 32, "ABB, P&G", size=9.5, anchor="start", color="muted")
     s.text(X0 + 8, Y0 + H - 22, "International", size=11, anchor="start", bold=True, color="orange")
     s.text(X0 + 8, Y0 + H - 8, "Ikea, Rolex, Starbucks", size=9.5, anchor="start", color="muted")
     s.text(X0 + W - 8, Y0 + H - 22, "Multidomestic", size=11, anchor="end", bold=True)
@@ -161,10 +165,11 @@ def fig_matrix():
             s.text(x + 10, y - 8, name, size=10.5, anchor="start", bold=True)
         else:
             s.text(x + 10, y + 4, name, size=10.5, anchor="start", bold=True)
-    w1 = s.pill(171, 237, "Termoibérica 2024–26", tone="orange", size=10, anchor="middle")
-    w2 = s.pill(318, 119, "2027: transnational", tone="solid_green", size=10, anchor="middle")
-    s.path("M171,236 L171,128.5 L%s,128.5" % (318 - w2 / 2 - 1), color="green", sw=1.8, head="end")
-    s.text(178, 214, "replicated Spain", size=9.5, anchor="start", color="orange", italic=True)
+    s.pill(171, 237, "Termoibérica 2024–26", tone="orange", size=10, anchor="middle")
+    s.pill(X0 + W / 2 + 4, 119, "2027: transnational", tone="solid_green", size=10)
+    # the move ends 1 px short of the transnational quadrant; the pill sits just inside it
+    s.path("M171,236 L171,128.5 L%s,128.5" % (X0 + W / 2 - 1), color="green", sw=1.8, head="end")
+    s.text(178, 204, "replicated\nSpain", size=9.5, anchor="start", color="orange", italic=True)
     # axes
     s.arrow(40, Y0 + H, 40, Y0, color="muted", sw=1.2)
     s.vtext(26, Y0 + H / 2, "Pressure for cost reduction", size=11)
@@ -193,13 +198,14 @@ def fig_industries():
                       "are global; law firms, tax advice, restaurants and packaged food are multidomestic; heat pumps sit in between.")
     X0, Y0, W, H = 70, 18, 360, 222
     s.rect(X0, Y0, W, H, fill="white", stroke="line", rx=4)
-    s.polygon([(X0, Y0 + H), (X0, Y0 + H * 0.3), (X0 + W * 0.62, Y0 + H)], fill="orange_s", stroke="none", sw=0)
-    s.polygon([(X0 + W, Y0), (X0 + W * 0.38, Y0), (X0 + W, Y0 + H * 0.7)], fill="blue_s", stroke="none", sw=0)
+    # the two zones are unstroked triangles: drawn as paths so the label check uses the real diagonal, not a bounding box
+    s.path("M%s,%s L%s,%s L%s,%s Z" % (X0, Y0 + H, X0, Y0 + H * 0.3, X0 + W * 0.62, Y0 + H), color="none", fill="orange_s", sw=0)
+    s.path("M%s,%s L%s,%s L%s,%s Z" % (X0 + W, Y0, X0 + W * 0.38, Y0, X0 + W, Y0 + H * 0.7), color="none", fill="blue_s", sw=0)
 
     def pt(a, b):
         return X0 + a / 5 * W, Y0 + H - b / 5 * H
     pts = [("Aircraft", 4.6, 4.7, "end"), ("Shipbuilding", 4.0, 4.2, "end"), ("Cars", 3.6, 3.7, "end"),
-           ("Heat pumps (the case)", 2.6, 3.0, "start"), ("Law firms", 0.8, 2.0, "start"), ("Packaged food", 1.6, 1.4, "start"),
+           ("Heat pumps (the case)", 2.6, 3.0, "end"), ("Law firms", 0.8, 2.0, "start"), ("Packaged food", 1.6, 1.4, "start"),
            ("Tax advice", 0.5, 1.0, "start"), ("Restaurants", 1.1, 0.6, "start")]
     for name, a, b, side in pts:
         x, y = pt(a, b)
@@ -255,8 +261,8 @@ def fig_entry():
     s.box(430, 176, 200, 52, "Partner brings plant, permits and network; shared control broke over brand and quality.", tone="white", size=9.5, align="start")
     s.arrow(470, 175, 470, 153, color="orange", sw=1.4)
     s.box(430, 246, 200, 50, "Speed: acquisition fastest, greenfield slowest; partners sit in between.", tone="grey", size=9.5, align="start")
-    s.arrow(16, 340, 16, 20, color="muted", sw=1.2)
-    s.vtext(26, 180, "Investment and risk", size=11)
+    s.arrow(10, 340, 10, 20, color="muted", sw=1.2)
+    s.vtext(27, 180, "Investment and risk", size=11)
     s.arrow(34, 350, 630, 350, color="muted", sw=1.2)
     s.text(332, 366, "Ownership and control →", size=11, bold=True)
     return s.render()
@@ -355,7 +361,7 @@ def fig_adding():
     x = 92
     for t, c in terms:
         if c:
-            w = s.pill(x, 14, t, tone="white", size=12, h=26)
+            w = text_width(t, 12, True) + 18
             s.rect(x, 14, w, 26, fill=c, stroke=c, rx=13)
             s.text(x + w / 2, 31.5, t, size=12, color="#ffffff", bold=True)
         else:
@@ -438,26 +444,26 @@ def fig_rats():
 
 
 def fig_regional():
-    s = Svg(640, 300, "Termoibérica's markets as rings of distance around Iberia: Morocco and France near, the rest of the EU in the same "
+    s = Svg(640, 300, "Termoibérica's markets in three bands of distance from Iberia: Morocco and France near, Italy and Germany in the same "
                       "bloc, Mexico and Chile in another region; right, trade blocs and the case for building one region at a time.")
-    cx, cy = 176, 150
-    for r, lab, c in [(138, "other region: shared language, far away", "orange"), (96, "same bloc: EU single market", "blue"),
-                      (56, "near: two to three hours", "green")]:
-        s.circle(cx, cy, r, fill="white" if r != 56 else "green_s", stroke=c, sw=1.3)
-    s.circle(cx, cy, 24, tone="solid_blue", text="Iberia", size=10, bold=True)
-    s.text(cx, cy - 138 + 14, "other region: shared language, far", size=9.5, color="orange", bold=True)
-    s.text(cx, cy - 96 + 14, "same bloc: EU single market", size=9.5, color="blue", bold=True)
-    s.text(cx, cy - 56 + 14, "near", size=9.5, color="green", bold=True)
-    for name, ang, rr, tone in [("Morocco", 25, 40, "solid_orange"), ("France", 155, 40, "white"), ("Italy, Germany", 205, 76, "white"),
-                                ("Mexico", 150, 118, "solid_orange"), ("Chile", 220, 118, "solid_orange")]:
-        import math
-        x = cx + rr * math.cos(math.radians(ang))
-        y = cy + rr * math.sin(math.radians(ang))
-        s.circle(x, y, 5, tone=tone)
-        s.text(x, y + 16, name, size=9.5, bold=tone != "white")
+    bands = [(14, 92, "green", "Near", "2 to 3 hours away"), (112, 92, "blue", "Same bloc", "EU single market"),
+             (210, 108, "orange", "Other region", "shared language, far")]
+    for x, w, tone, t, sub in bands:
+        f, st = _tone(tone)
+        s.rect(x, 14, w, 212, fill=f, stroke=st, rx=6, sw=1)
+        s.text(x + w / 2, 32, t, size=11, bold=True, color=tone)
+        s.text(x + w / 2, 46, sub, size=9, color="muted")
+    s.box(20, 58, 80, 70, "JV; €2.5m in 2026", tone="solid_orange", title="Morocco", size=9.5, title_size=10.5)
+    s.box(20, 138, 80, 48, "not entered", tone="white", title="France", size=9.5, title_size=10.5)
+    s.box(118, 58, 80, 70, "not entered; no tariffs, same rules", tone="white", title="Italy, Germany", size=9.5, title_size=10.5)
+    s.box(216, 58, 96, 70, "acquisition; over 9,000 km; €12.4m", tone="solid_orange", title="Mexico", size=9.5, title_size=10.5)
+    s.box(216, 138, 96, 70, "subsidiary; over 10,000 km; €6.1m", tone="solid_orange", title="Chile", size=9.5, title_size=10.5)
+    s.arrow(14, 246, 318, 246, color="muted", sw=1.4)
+    s.text(166, 264, "more distance: higher cost to serve and manage", size=9.5, color="muted", italic=True)
+    s.text(14, 284, "filled = markets entered from Iberia", size=9.5, color="muted", anchor="start")
     rx = 336
     s.box(rx, 14, 294, 82, "Trade blocs cut tariffs and align rules inside a region: the EU single market, USMCA (Mexico, US, Canada), "
-          "Mercosur, the Pacific Alliance (Chile, Colombia, Mexico, Peru), ASEAN.", tone="blue", title="Distance still matters", size=10, align="start")
+          "Mercosur, ASEAN and the Pacific Alliance (Chile, Colombia, Mexico, Peru).", tone="blue", title="Distance still matters", size=10, align="start")
     s.box(rx, 104, 294, 66, "Three distant markets at once in 2024, run part-time from Paterna: management stretched, no regional scale.",
           tone="orange", title="Termoibérica", size=10, align="start")
     s.box(rx, 178, 294, 108, "One region at a time: fix Morocco as near-shore assembly for Iberia and North Africa; make Mexico the hub for "
@@ -468,15 +474,228 @@ def fig_regional():
 
 def mini_regional():
     s = Svg(200, 110, "Three regions as circles; most dots, the firm's sales, sit in the home region.")
-    s.circle(56, 48, 32, fill="blue_s", stroke="blue")
-    s.circle(140, 36, 24, fill="white", stroke="line")
-    s.circle(150, 80, 20, fill="white", stroke="line")
-    for x, y in [(44, 38), (58, 30), (68, 46), (50, 56), (62, 62), (40, 50), (72, 36)]:
+    s.circle(60, 48, 34, fill="blue_s", stroke="blue")
+    s.circle(150, 32, 23, fill="white", stroke="line")
+    s.circle(152, 84, 18, fill="white", stroke="line")
+    for x, y in [(46, 36), (62, 28), (74, 44), (52, 56), (66, 64), (40, 50), (78, 30)]:
         s.circle(x, y, 3, tone="solid_blue")
-    s.circle(140, 34, 3, tone="solid_blue")
-    s.text(56, 94, "home region", size=9, color="blue", bold=True)
-    s.text(140, 14, "Americas", size=9, color="muted")
-    s.text(150, 106, "Asia", size=9, color="muted")
+    s.circle(150, 44, 3, tone="solid_blue")
+    s.text(60, 100, "home region", size=9.5, color="blue", bold=True)
+    s.text(150, 32, "Americas", size=8.5, color="muted")
+    s.text(152, 87, "Asia", size=8.5, color="muted")
+    return s.render()
+
+
+# ------------------------------------------------------------------ backup slides (figs)
+def fig_target30():
+    """9.1: how far the 2022 target was, worked from Exhibit 1."""
+    s = Svg(640, 304, "The 30% target worked out: with Iberia at 192 million euros, 30% abroad needs 82.3 million euros of foreign sales, "
+                      "3.9 times the 21 million sold in 2026; stacked bars compare 2026 actual, 2026 plan and the 30% target.")
+    s.box(14, 12, 190, 92, "Iberia **€192m**; abroad **€21.0m** (Mexico 12.4, Chile 6.1, Morocco 2.5); share abroad 21 / 213 = **9.9%**",
+          tone="grey", title="Inputs (Exhibit 1, 2026)", size=10, align="start", pad=12)
+    s.arrow(204, 58, 227, 58, color="muted", sw=1.4)
+    s.box(228, 12, 190, 92, "share abroad = X / (Iberia + X) = 30%, so X = 0.30 × 192 / 0.70",
+          tone="blue", title="Formula (Iberia held flat)", size=10, align="start", pad=12)
+    s.arrow(418, 58, 441, 58, color="muted", sw=1.4)
+    s.box(442, 12, 184, 92, "X = **€82.3m** abroad in 2027: 3.9 × the €21m of 2026, or +€61m in one year",
+          tone="orange", title="Result", size=10, align="start", pad=12)
+    s.text(14, 128, "Group revenue split (€m)", size=10.5, anchor="start", bold=True, color="muted")
+    sc, x0 = 1.5, 124
+    bars = [("2026 actual", 192, 21.0, "21", "abroad 9.9%", "blue"),
+            ("2026 plan", 190, 42.0, "42", "abroad 18.1%", "blue"),
+            ("2027 at 30%", 192, 82.3, "82.3", "abroad 30%", "orange")]
+    for i, (lab, ib, ab, abt, share, c) in enumerate(bars):
+        y = 138 + i * 32
+        s.text(x0 - 8, y + 11, lab, size=10.5, anchor="end", valign="middle")
+        s.rect(x0, y, ib * sc, 22, fill="#576274", stroke="#576274", rx=2, opacity=0.8)
+        s.text(x0 + ib * sc / 2, y + 11, "Iberia %g" % ib, size=10, color="#ffffff", bold=True, valign="middle")
+        col = "#2f5bd3" if c == "blue" else "#b8460f"
+        s.rect(x0 + ib * sc, y, ab * sc, 22, fill=col, stroke=col, rx=2, opacity=0.9)
+        s.text(x0 + ib * sc + ab * sc / 2, y + 11, abt, size=10, color="#ffffff", bold=True, valign="middle")
+        s.text(x0 + (ib + ab) * sc + 8, y + 11, share, size=10.5, anchor="start", valign="middle", bold=True,
+               color="orange" if c == "orange" else "fg")
+    s.box(14, 244, 612, 52, "**What it means**: the motive was sound (90% of sales in one region), but the target asked for\n"
+                            "almost four times the sales abroad in one year. A credible target comes from what execution can\n"
+                            "deliver: €28m in 2027, 28 / (192 + 28) = 12.7% of the group.", tone="green", size=10, align="start", pad=16)
+    return s.render()
+
+
+def fig_split():
+    """9.2: the transnational split, activity by activity."""
+    s = Svg(640, 334, "Transnational strategy for Termoibérica, value-chain activity by activity: platform, brand, quality floor and installer "
+                      "programme are standardised at head office; sourcing sits in between; assembly, range, price, channel and service are "
+                      "adapted in each country.")
+    TX0, TX1 = 204, 412
+    s.text(14, 20, "Activity (value chain)", size=10.5, anchor="start", bold=True, color="muted")
+    s.text(TX0, 20, "Standardise at HQ", size=10.5, anchor="start", bold=True, color="blue")
+    s.text(TX1, 20, "Adapt locally", size=10.5, anchor="end", bold=True, color="orange")
+    s.text(428, 20, "Termoibérica from 2027", size=10.5, anchor="start", bold=True, color="muted")
+    rows = [("Platform (technology)", 0.06, "one platform: compressor, exchanger, controls"),
+            ("Brand, quality floor", 0.12, "one brand and one minimum standard everywhere"),
+            ("Installer programme", 0.24, "one design; certified locally (57 today)"),
+            ("Component sourcing", 0.5, "shared parts bought centrally; regional suppliers for Mexico"),
+            ("Assembly", 0.74, "Paterna, plus local assembly in Morocco behind tariffs"),
+            ("Service and spares", 0.82, "spares in Santiago: lead time 12 → 4 wk"),
+            ("Product range", 0.88, "cooling-only unit for Mexico; budget range in Morocco"),
+            ("Price and channel", 0.94, "developers in Mexico, installers in Chile, households in Morocco")]
+    for i, (act, p, ev) in enumerate(rows):
+        y = 30 + i * 34
+        s.rect(10, y, 620, 30, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
+        s.text(18, y + 15, act, size=10.5, anchor="start", bold=True, valign="middle")
+        s.line(TX0, y + 15, TX1, y + 15, color="line", sw=1.4)
+        s.line(TX0, y + 10, TX0, y + 20, color="line", sw=1.2)
+        s.line(TX1, y + 10, TX1, y + 20, color="line", sw=1.2)
+        s.line((TX0 + TX1) / 2, y + 12, (TX0 + TX1) / 2, y + 18, color="line", sw=1)
+        cx = TX0 + p * (TX1 - TX0)
+        fill = "#2f5bd3" if p < 0.4 else ("#b8460f" if p > 0.6 else "#6b3fb3")
+        s.circle(cx, y + 15, 6.5, fill=fill, stroke="#ffffff", sw=1.5)
+        txt = ev if text_width(ev, 9.5) < 194 else _wrap2(ev, 194, 9.5)
+        s.text(428, y + 15, txt, size=9.5, anchor="start", valign="middle", color="fg", lh=1.15)
+    s.text(320, 322, "Transnational is not the middle on every row: it is both ends at once, chosen activity by activity.",
+           size=10.5, color="green", bold=True)
+    return s.render()
+
+
+def _wrap2(t, width, size):
+    """Split a short note into at most two lines that fit width."""
+    words, a = t.split(" "), ""
+    for k, w in enumerate(words):
+        cand = (a + " " + w).strip()
+        if text_width(cand, size) > width:
+            return a + "\n" + " ".join(words[k:])
+        a = cand
+    return a
+
+
+def fig_payback():
+    """9.3: Mexico's acquisition, payback worked."""
+    s = Svg(640, 272, "Cumulative profit from Mexico after paying 11 million euros: on the plan (24 million euros of sales at 8%) it pays back "
+                      "in 5.7 years; at the 2026 margin of minus 8.5% on 12.4 million it never pays back.")
+    X0, X1, Y0, Y1 = 62, 392, 14, 240
+    per = (X1 - X0) / 8
+
+    def Y(v):
+        return 60 - v * 9
+    s.line(X0, Y1, X1, Y1, color="light", sw=1)
+    s.line(X0, Y0, X0, Y1, color="muted", sw=1.2)
+    s.line(X0, Y(0), X1, Y(0), color="muted", sw=1.2)
+    for v, t in [(5, "+€5m"), (0, "0"), (-11, "−€11m"), (-20, "−€20m")]:
+        s.line(X0 - 4, Y(v), X0, Y(v), color="muted", sw=1)
+        s.text(X0 - 7, Y(v), t, size=10, anchor="end", valign="middle", color="muted")
+    for k in range(9):
+        s.text(X0 + k * per, 253, str(k), size=10, color="muted")
+    s.text((X0 + X1) / 2, 268, "years after the purchase", size=10, color="muted")
+    s.line(X0, Y(-11), X1, Y(-11 + 1.92 * 8), color="green", sw=2.2)
+    s.line(X0, Y(-11), X1, Y(-11 - 1.054 * 8), color="red", sw=2.2)
+    pb = 11 / 1.92
+    px = X0 + pb * per
+    s.line(px, Y(0), px, Y1, color="green", sw=1, dash="3 3")
+    s.circle(px, Y(0), 4.5, fill="#1f7a4d", stroke="#ffffff", sw=1.2)
+    s.text(px - 8, Y(0) - 9, "payback 5.7 years", size=10.5, anchor="end", bold=True, color="green")
+    s.circle(X0, Y(-11), 4.5, fill="#17202e", stroke="#ffffff", sw=1.2)
+    s.text(70, 28, "plan: €24m at 8%", size=10, anchor="start", color="green", bold=True)
+    s.text(70, 41, "= +€1.92m a year", size=10, anchor="start", color="green")
+    s.text(70, 212, "2026: €12.4m at −8.5%", size=10, anchor="start", color="red", bold=True)
+    s.text(70, 225, "= −€1.05m a year: never", size=10, anchor="start", color="red")
+    s.box(410, 12, 220, 76, "= investment / yearly profit\n= 11 / (24 × 8%) = 11 / 1.92\n= **5.7 years**",
+          tone="blue", title="Payback (5.4.1)", size=10, align="start", pad=12)
+    s.box(410, 96, 220, 66, "11 / 5 = €2.2m a year: €27.5m of sales at 8%, or a 9.2% margin on €24m",
+          tone="grey", title="To pay back in 5 years", size=10, align="start", pad=12)
+    s.box(410, 170, 220, 90, "the €11m (39% of the €28m budget) is repaid only by margin: a cooling range that fits and a cap on "
+                             "discounts, not more volume", tone="orange", title="What it means", size=10, align="start", pad=12)
+    return s.render()
+
+
+def fig_transit():
+    """9.4: geographic distance turned into working capital."""
+    s = Svg(640, 282, "Stock tied up by long lead times: weekly sales times extra weeks against Iberia's two weeks gives 0.95 million euros "
+                      "in Mexico, 1.17 million in Chile and 0.14 million in Morocco, 2.27 million in all; a Santiago stock frees 0.94 million.")
+    s.text(320, 18, "Stock in transit = weekly sales × extra weeks of lead time (Iberia: 2 weeks)", size=11, bold=True)
+    cols = [(22, "Country", "start"), (150, "Sales €m", "middle"), (232, "Weekly (÷ 52)", "middle"),
+            (312, "Lead time", "middle"), (382, "Extra weeks", "middle"), (428, "Tied up (€m)", "start")]
+    for x, t, a in cols:
+        s.text(x, 44, t, size=10, bold=True, color="muted", anchor=a)
+    rows = [("Mexico", 12.4, 6, "orange"), ("Chile", 6.1, 12, "red"), ("Morocco", 2.5, 5, "orange")]
+    for i, (c, sales, lt, tone) in enumerate(rows):
+        y = 54 + i * 40
+        s.rect(10, y, 620, 34, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
+        cy = y + 17
+        s.text(22, cy, c, size=11, anchor="start", bold=True, valign="middle")
+        s.text(150, cy, "%.1f" % sales, size=10.5, valign="middle")
+        s.text(232, cy, "%.2f" % (sales / 52), size=10.5, valign="middle")
+        s.text(312, cy, "%d weeks" % lt, size=10.5, valign="middle")
+        s.text(382, cy, "%d − 2 = %d" % (lt, lt - 2), size=10.5, valign="middle")
+        v = sales / 52 * (lt - 2)
+        f, st = _tone(tone)
+        s.rect(428, y + 8, v * 110, 18, fill=st, stroke=st, rx=3, opacity=0.85)
+        s.text(428 + v * 110 + 6, cy, "€%.2fm" % v, size=10.5, anchor="start", valign="middle", bold=True)
+    s.text(22, 186, "Total abroad: €2.27m tied up, about 11% of the €21m sold abroad, before the sales lost for lack of spare parts.",
+           size=10.5, anchor="start", bold=True)
+    s.box(10, 200, 620, 72, "Spare parts and finished units stocked in Santiago cut Chile's lead time from 12 to 4 weeks (the\n"
+                            "scorecard target): 2 extra weeks instead of 10, so 6.1 / 52 × 2 = **€0.23m** tied up. The local\n"
+                            "stock frees **€0.94m** and wins back orders refused for late delivery.", tone="green", title="The fix, worked: Chile", size=10, align="start", pad=12)
+    return s.render()
+
+
+def fig_volume_value():
+    """9.5: A for volume against value, from Exhibit 1."""
+    s = Svg(640, 292, "Operating profit abroad in 2026: Mexico minus 1.05, Chile minus 0.20, Morocco minus 0.53 million euros, minus 1.77 in "
+                      "all, against plus 2.12 million if the same 21 million euros earned Iberia's 10.1% margin.")
+    s.text(320, 18, "Value = volume × (WTP − cost): the margin term decides the sign", size=11.5, bold=True)
+    ZX, sc = 388, 70
+    rows = [("Mexico", "12.4 × −8.5%", -1.054, "red", False),
+            ("Chile", "6.1 × −3.2%", -0.195, "red", False),
+            ("Morocco", "2.5 × −21.0%", -0.525, "red", False),
+            ("Abroad, 2026", "21.0 × −8.4%", -1.774, "solid_red", True),
+            ("Same €21m at Iberia's margin", "21.0 × 10.1%", 2.121, "green", True)]
+    s.line(ZX, 32, ZX, 206, color="muted", sw=1.2)
+    s.text(ZX, 216, "0", size=10, color="muted")
+    for i, (lab, form, v, tone, b) in enumerate(rows):
+        y = 34 + i * 34
+        if i == 4:
+            s.line(14, y - 5, 626, y - 5, color="light")
+        s.text(14, y + 10, lab, size=10.5, anchor="start", bold=True, valign="middle")
+        s.text(14 + text_width(lab, 10.5, True) + 8, y + 10, form, size=10, anchor="start", valign="middle", color="muted")
+        f, st, _ = TONES[tone]
+        w = abs(v) * sc
+        s.rect(ZX - w if v < 0 else ZX, y, w, 20, fill=st, stroke=st, rx=3, opacity=0.85)
+        lab_v = ("−€%.2fm" % abs(v)) if v < 0 else ("+€%.2fm" % v)
+        if v < 0:
+            s.text(ZX - w - 6, y + 10, lab_v, size=10.5, anchor="end", valign="middle", bold=True, color="red")
+        else:
+            s.text(ZX + w + 6, y + 10, lab_v, size=10.5, anchor="start", valign="middle", bold=True, color="green")
+    s.box(14, 226, 300, 58, "+€21m of sales = +11% on Iberia's €192m: the letter A scores on volume.",
+          tone="blue", title="A: volume", size=10, align="start", pad=12)
+    s.box(326, 226, 300, 58, "−€1.77m a year instead of +€2.12m: a value gap of €3.9m a year. Fix the margin before adding volume.",
+          tone="red", title="Value: margin", size=10, align="start", pad=12)
+    return s.render()
+
+
+def fig_installers():
+    """9.6: rebuilding a capability that fails 'transferable'."""
+    s = Svg(640, 304, "Installers needed abroad for the 2026 plan if an installer abroad sells half as much as in Iberia: Mexico 350 against 35 "
+                      "today, Chile 131 against 22, Morocco 131 against 0; 612 against 57 in all.")
+    s.box(14, 12, 190, 70, "€192m with 1,400 installers = **€137k** of sales per installer", tone="grey", title="Iberia today", size=10, align="start", pad=12)
+    s.arrow(204, 47, 227, 47, color="muted", sw=1.4)
+    s.box(228, 12, 190, 70, "abroad an installer sells half as much: **€69k** (illustrative)", tone="orange", title="Assumption", size=10, align="start", pad=12)
+    s.arrow(418, 47, 441, 47, color="muted", sw=1.4)
+    s.box(442, 12, 184, 70, "= sales planned for 2026 / €69k per installer", tone="blue", title="Installers needed", size=10, align="start", pad=12)
+    sc, x0 = 0.86, 150
+    rows = [("Mexico", "plan €24m", 350, 35), ("Chile", "plan €9m", 131, 22), ("Morocco", "plan €9m", 131, 0)]
+    for i, (c, pl, need, now) in enumerate(rows):
+        y = 100 + i * 46
+        s.text(14, y + 13, c, size=11, anchor="start", bold=True, valign="middle")
+        s.text(14, y + 28, pl, size=10, anchor="start", valign="middle", color="muted")
+        s.rect(x0, y + 2, need * sc, 15, fill="blue_s", stroke="blue", rx=3)
+        s.text(x0 + need * sc + 6, y + 9.5, "%d needed" % need, size=10.5, anchor="start", valign="middle", bold=True, color="blue")
+        if now:
+            s.rect(x0, y + 21, now * sc, 15, fill="#b8460f", stroke="#b8460f", rx=3, opacity=0.9)
+        else:
+            s.line(x0, y + 21, x0, y + 36, color="orange", sw=2)
+        s.text(x0 + max(now * sc, 1) + 6, y + 28.5, "%d certified today" % now, size=10.5, anchor="start", valign="middle", color="orange")
+    s.text(14, 248, "Total: 612 needed for the €42m plan against 57 today, about 11 times more.", size=10.5, anchor="start", bold=True)
+    s.box(14, 258, 612, 40, "Fails “transferable” → rebuild it: an installer academy per country, budgeted in time and money; the scorecard "
+                            "asks for 300 by 2027.", tone="green", size=10, align="start", pad=12)
     return s.render()
 
 
@@ -496,7 +715,11 @@ CHAPTERS = [
                "counterfeits), <b>currency</b> and <b>management</b> (culture, language, income, distribution). Offshoring saves on wages but "
                "carries hidden costs.",
             fig=fig_motives(),
+            ft="Motives and risks of going abroad, with a currency shock",
             cap="Termoibérica's motives (left) and the four families of risk with their fix (right), both feeding the 2022 plan; below, a currency shock in Mexico worked out.",
+            side=["Read across: each motive carries a case number, each risk its fix; the 2022 plan in the centre is what both feed.",
+                  "The currency box is the exam pattern: local sales ÷ exchange rate, before and after the shock, then the hedge.",
+                  "Concentration (90% of sales in Iberia) is the same idea as the N of ADDING, normalising risk (9.5.1)."],
             how=[
                 "<b>Motives with numbers.</b> Termoibérica had 23% of the Iberian market, Japanese and Chinese groups were entering 20% cheaper and "
                 "90% of its 2026 sales still came from Spain and Portugal (192 / 213): growth, scale and risk spreading all pointed abroad. The "
@@ -519,6 +742,19 @@ CHAPTERS = [
             ],
             fig2=fig_offshore(),
             cap2="Offshoring an illustrative part: the visible saving of 30% shrinks to 5% once the hidden costs are added.",
+            ft2="Offshoring: a 30% saving that shrinks to 5%",
+            side2=["Read left to right: the quote abroad, then each hidden cost stacked on top of it, ending at the true cost.",
+                   "Same discipline as the profit tree (5.1.1): net every cost line before you claim the saving.",
+                   "Offshoring moves the activity to another country; outsourcing hands it to another firm (make or buy, 7.2.1)."],
+            figs=[dict(
+                t="The 30% target, worked: €82m abroad, not €21m",
+                fig=fig_target30(),
+                cap="How far the 2022 target was: with Iberia flat at €192m, 30% of revenue abroad means €82.3m of foreign sales, almost four "
+                    "times the €21m sold in 2026.",
+                side=["Solve for X: the sales abroad that make X / (192 + X) equal 30%. Iberia is held flat at its 2026 level.",
+                      "The motive was right, the pace was not: a target needs a credible path, as SMART objectives ask (2.2.1).",
+                      "The replacement target sits in the scorecard (10.7.1): €28m abroad in 2027."],
+            )],
             trap="Outsourcing and offshoring are different decisions: outsourcing hands the activity to another firm (it may stay in the same "
                  "country); offshoring moves it to another country (it may stay in-house). And “to grow” is not a motive a board accepts on its "
                  "own: say what going abroad does to cost, risk or learning.",
@@ -552,7 +788,11 @@ CHAPTERS = [
                "adaptation low), <b>multidomestic</b> (adaptation high, cost low) and <b>transnational</b> (both high: some activities centralised, "
                "others local, with learning flowing both ways).",
             fig=fig_matrix(),
+            ft="The internationalisation matrix: four strategies",
             cap="The matrix with the three Termoibérica markets placed from the case (Mexico and Morocco high on both pressures, Chile medium on both), its de facto strategy in 2024–26 and the move proposed for 2027.",
+            side=["Each dot is a country placed with case evidence; the panel on the right gives that evidence country by country.",
+                  "The axes are market pressures; the quadrant you choose is the strategy. The green arrow is the move proposed for 2027.",
+                  "Each quadrant has a structure that fits it (10.3.1): transnational needs a matrix with clear decision rights."],
             how=[
                 "<b>The four strategies.</b> <b>Global standardisation</b>: standard product, decisions at the centre, scale and the cheapest "
                 "locations (pharmaceuticals, semiconductors, aircraft, Caterpillar); strong on cost and uniform quality, weak at adapting, dependent "
@@ -580,6 +820,19 @@ CHAPTERS = [
             ],
             fig2=fig_industries(),
             cap2="Global or multidomestic industry? The supply structure and the accessibility of markets decide; heat pumps sit in between.",
+            ft2="Global or multidomestic industry: where heat pumps sit",
+            side2=["Two questions place an industry: how concentrated is world supply (A), and how open and alike are the markets (B)?",
+                   "Global industries start near the top of the matrix (cost pressure); multidomestic ones near local adaptation.",
+                   "Supply structure is a five forces reading (3.3.1): few large rivals and concentrated supply."],
+            figs=[dict(
+                t="Transnational in practice: standardise or adapt, by activity",
+                fig=fig_split(),
+                cap="The transnational recommendation for Termoibérica broken down by value-chain activity: what head office standardises, "
+                    "what each country adapts, and the case evidence for each choice.",
+                side=["Each row is a value-chain activity (4.2.1); the dot shows where the decision sits: head office (left) or each country (right).",
+                      "This split is what the exam question scores: naming the quadrant without it earns little.",
+                      "The same split becomes decision rights in 10.5.1: head office for platform and brand, countries for range and price."],
+            )],
             trap="A standard product does not make a strategy global: global standardisation needs scale and location economies (cheapest plant, "
                  "global sourcing). Exporting the home model unchanged, decided at headquarters, is international. And the axes are pressures "
                  "from the market, not choices: the strategy is the choice.",
@@ -608,7 +861,11 @@ CHAPTERS = [
                "<b>wholly owned subsidiaries</b> (filial 100%), built from scratch (greenfield) or bought. Firms often climb the ladder country by "
                "country as they learn.",
             fig=fig_entry(),
+            ft="Entry modes: a staircase of control, cost and risk",
             cap="Entry modes as a staircase of ownership and control against investment and risk, with the three Termoibérica entries highlighted.",
+            side=["Read up the stairs: each step adds ownership and control, and with them investment and risk.",
+                  "The orange boxes are the case: Mexico bought, Chile built, Morocco shared. The white notes say what each mode gave.",
+                  "It is the build, ally or buy choice of Unit 7 (7.4.1) applied to one country."],
             how=[
                 "<b>Pros and cons.</b> <b>Export</b> keeps location and experience economies at home but pays transport and trade barriers and "
                 "depends on local agents (Bodegas Martín Códax). <b>Licences and franchises</b> cost little and risk little, but give up global "
@@ -633,6 +890,19 @@ CHAPTERS = [
             ],
             fig2=fig_entry_compare(),
             cap2="Termoibérica's three entries compared on the criteria the case asks for (control, commitment, speed, risk) plus local know-how, with a verdict for each.",
+            ft2="Termoibérica's three entries, rated and judged",
+            side2=["Rate each entry on the criteria the question names, then give one verdict per country, not one for all three.",
+                   "A dark cell means high. Control, commitment and risk rise together; speed and know-how separate the modes.",
+                   "Morocco's verdict (license a budget brand or buy out the partner) is a restructuring choice, as in 7.6.1."],
+            figs=[dict(
+                t="Mexico's €11m acquisition: payback worked",
+                fig=fig_payback(),
+                cap="Cumulative profit from the Mexican acquisition: on the plan it pays back in 5.7 years; at the 2026 margin it never does. "
+                    "Yearly profit is held flat for simplicity.",
+                side=["Payback = investment / yearly profit (5.4.1). The green line is the plan, the red line 2026 as it is.",
+                      "The price paid is sunk; the decision now turns on the margin that would repay it: €2.2m a year for a 5-year payback.",
+                      "Margin depends on the product and on discounts: hence a cooling range and a discount cap (10.6.1)."],
+            )],
             trap="A company going abroad for the first time normally starts with exporting, which is cheap and keeps control, not with a subsidiary "
                  "or a joint venture (a classic test question). And in a joint venture standards cannot be imposed unilaterally: control is shared "
                  "by contract, which is exactly what broke in Morocco.",
@@ -662,7 +932,20 @@ CHAPTERS = [
                "(income, the cost and quality of resources, infrastructure). A large market that is far on the dimension that matters for your "
                "industry can be worth less than a small, close one.",
             fig=fig_cage(),
+            ft="CAGE: Spain's distance to Mexico, Chile and Morocco",
             cap="Spain's distance to Termoibérica's three markets on each CAGE dimension, with case evidence; the right column shows which industries each distance hurts most.",
+            side=["Read across: each cell is one distance for one pair of countries, low, medium or high, with case evidence.",
+                  "The right column says which industries each distance hurts; heat pumps suffer most on A and G.",
+                  "Distance feeds the entry mode (9.3.1): far on culture or rules calls for a local partner."],
+            figs=[dict(
+                t="Geographic distance in euros: stock tied up in transit",
+                fig=fig_transit(),
+                cap="Lead times from Exhibit 1 turned into working capital: €2.27m tied up abroad, €1.17m of it in Chile, and what a "
+                    "local stock in Santiago frees.",
+                side=["Extra weeks are measured against Iberia's 2-week lead time (Exhibit 1); weekly sales = yearly sales / 52.",
+                      "Stock tied up is working capital: cash the company cannot use elsewhere, a cost of distance.",
+                      "The fix uses the scorecard's lead-time target of 4 weeks for Chile (10.7.1)."],
+            )],
             how=[
                 "<b>Which distance matters.</b> Cultural distance hurts products with high language content or national identity (TV, food, wine); "
                 "administrative distance hurts what governments see as strategic (electricity, aerospace, telecoms); geographic distance hurts goods "
@@ -708,7 +991,20 @@ CHAPTERS = [
                "overheads), <b>D</b>ifferentiating (a higher willingness to pay), <b>I</b>mproving industry attractiveness (more bargaining power, "
                "less rivalry), <b>N</b>ormalising risk (spreading it across markets) and <b>G</b>enerating knowledge (learning that flows back).",
             fig=fig_adding(),
+            ft="The ADDING scorecard: Ikea against Termoibérica",
             cap="Each ADDING lever moves one term of the value equation. Scorecard from 1 to 5: Ikea (the course's example) against Termoibérica in 2026.",
+            side=["Each row is one letter: the term of the value equation it moves, then a score from 1 to 5 with its evidence.",
+                  "Compare the columns: Ikea is strong on A and on both D's; Termoibérica scores only on G.",
+                  "The key letter points to a quadrant of 9.2.1: D on cost leans global, D on WTP leans local."],
+            figs=[dict(
+                t="Adding volume is not adding value: the 2026 arithmetic",
+                fig=fig_volume_value(),
+                cap="Sales times operating margin for each country in 2026: €21m of extra volume produced a €1.77m loss, against €2.12m of "
+                    "profit at Iberia's margin.",
+                side=["Each bar is sales × operating margin from Exhibit 1; bars to the left of zero lose money.",
+                      "The green bar is the same €21m at Iberia's 10.1% margin: what the volume would be worth with a sound margin.",
+                      "The margin term works like the unit margin of break-even (5.2.1): more volume at a negative margin only adds loss."],
+            )],
             how=[
                 "<b>The logic.</b> Value created = volume × (willingness to pay − cost), adjusted for risk and for what the firm learns. Each letter "
                 "moves one term: A the volume, the first D the cost, the second D the willingness to pay, I the margin through the structure of the "
@@ -747,7 +1043,11 @@ CHAPTERS = [
                "are they <b>Relevant, Appropriable and Transferable</b> (RATs) in the new market? And what you obtain abroad through a partner or an "
                "acquisition: is it <b>Complementary, Appropriable and Transferable</b> (CATs)?",
             fig=fig_rats(),
+            ft="RATs and CATs: which capabilities travel",
             cap="RATs test for what Termoibérica takes abroad and CATs test for what it got through its Mexican acquisition and its Moroccan partner, with the action each result calls for.",
+            side=["Top: what Termoibérica takes abroad (RATs). Bottom: what it obtained abroad (CATs). Each pill is one test.",
+                  "A “no” does not kill the capability: the right column says what to do about it.",
+                  "RATs is VRIO (4.3.1) asked again for a new country: is the resource still valuable there, and can it travel?"],
             how=[
                 "<b>Regional before global.</b> Shared language, culture, legal systems and infrastructure, and free-trade areas, make the next "
                 "country in the region cheaper to serve than a distant one. Truly global firms, with balanced sales in Europe, the Americas and Asia, "
@@ -768,6 +1068,19 @@ CHAPTERS = [
             ],
             fig2=fig_regional(),
             cap2="Termoibérica's markets by distance from Iberia, the trade blocs around them and the case for building one region at a time.",
+            ft2="Regional first: Termoibérica's markets by distance",
+            side2=["The three bands are distance from Iberia; filled boxes are the markets entered.",
+                   "Termoibérica skipped the near bands and went far first, the opposite of the regional pattern.",
+                   "Distance here is mostly geographic and administrative, the two CAGE dimensions that matter for heat pumps (9.4.1)."],
+            figs=[dict(
+                t="Rebuilding the installer network: how many are needed",
+                fig=fig_installers(),
+                cap="The capability that fails “transferable”, in numbers: installers needed for the 2026 plan if an installer abroad "
+                    "sells half as much as in Iberia (an illustrative assumption), against those certified today.",
+                side=["Productivity in Iberia (€192m / 1,400 installers) is the benchmark; abroad it is assumed at half.",
+                      "Mexico also sells to developers, so its 350 is an upper bound; Morocco starts from zero.",
+                      "The scorecard (10.7.1) turns this into a leading indicator: 300 certified installers by 2027."],
+            )],
             trap="Do not run the tests on every capability: pick the ones behind the home advantage. A capability that fails “transferable” is not "
                  "useless abroad; it has to be rebuilt locally, and the plan must budget the time and money for it.",
             sm=["Regional first: distance and trade blocs make the home region cheaper to serve; truly global firms are rare.",

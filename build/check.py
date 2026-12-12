@@ -59,6 +59,23 @@ def check_unit(m, ids):
             ids.add(st["id"])
             for k in ("fig", "fig2", "sm_fig"):
                 if st.get(k): check_svg(ws + " " + k, st[k], 640)
+            if not st.get("ft"): W("%s: the main figure has no title (ft)" % ws)
+            elif len(strip_tags(st["ft"])) > 70: W("%s: figure title long (%d chars)" % (ws, len(strip_tags(st["ft"]))))
+            if st.get("fig2") and not st.get("ft2"): W("%s: fig2 has no title (ft2)" % ws)
+            xs = st.get("figs", [])
+            for fi, f in enumerate(xs, 1):
+                f = f if isinstance(f, dict) else {"t": f[0], "fig": f[1], "cap": f[2] if len(f) > 2 else ""}
+                if not f.get("t"): E("%s: figs[%d] has no title" % (ws, fi))
+                if not f.get("fig"): E("%s: figs[%d] has no svg" % (ws, fi))
+                else: check_svg("%s figs[%d]" % (ws, fi), f["fig"], 640)
+                if f.get("cap"): check_html("%s figs[%d] cap" % (ws, fi), f["cap"])
+            if not st.get("fig2") and not xs: W("%s: only one figure (add a backup slide in figs)" % ws)
+            for nm, sd in [("side", st.get("side"))] + [("figs[%d] side" % (fi + 1), (f.get("side") if isinstance(f, dict) else None)) for fi, f in enumerate(xs)]:
+                if sd is None: continue
+                if not isinstance(sd, (list, tuple)) or not 1 <= len(sd) <= 4: E("%s: %s must be a list of 1 to 4 short notes" % (ws, nm)); continue
+                for x in sd:
+                    check_html("%s %s" % (ws, nm), x)
+                    if len(strip_tags(x)) > 170: W("%s: %s note long (%d chars)" % (ws, nm, len(strip_tags(x))))
             for k in ("kp", "trap", "more", "cap"):
                 if st.get(k): check_html(ws + " " + k, st[k])
             for p in st.get("how", []): check_html(ws + " how", p)
@@ -96,18 +113,23 @@ def check_cases(name, m, ids):
 
 
 def main():
-    names = sys.argv[1:]
+    args = sys.argv[1:]
+    lang = "en"
+    if "--lang" in args:
+        i = args.index("--lang"); lang = args[i + 1]; del args[i:i + 2]
+    cdir, kdir = ("content", "cases") if lang == "en" else ("content_" + lang, "cases_" + lang)
+    names = args
     if not names:
-        names = [os.path.basename(f)[:-3] for f in sorted(glob.glob(os.path.join(HERE, "content", "u[0-9][0-9].py")))]
-        names += [os.path.basename(f)[:-3] for f in sorted(glob.glob(os.path.join(HERE, "cases", "*.py"))) if not os.path.basename(f).startswith("_")]
+        names = [os.path.basename(f)[:-3] for f in sorted(glob.glob(os.path.join(HERE, cdir, "u[0-9][0-9].py")))]
+        names += [os.path.basename(f)[:-3] for f in sorted(glob.glob(os.path.join(HERE, kdir, "*.py"))) if not os.path.basename(f).startswith("_")]
     ids, cids = set(), set()
     for nm in names:
         if re.match(r"u\d\d$", nm):
-            m = load(os.path.join(HERE, "content", nm + ".py"))
+            m = load(os.path.join(HERE, cdir, nm + ".py"))
             check_unit(m, ids)
             print("%s: %d chapters, %d steps, %d worked examples" % (nm, len(m.CHAPTERS), sum(len(c["steps"]) for c in m.CHAPTERS), len(getattr(m, "EXS", []))))
         else:
-            m = load(os.path.join(HERE, "cases", nm + ".py"))
+            m = load(os.path.join(HERE, kdir, nm + ".py"))
             print("%s: %d cases" % (nm, len(m.CASES)))
             check_cases(nm, m, cids)
     for w in warns: print("WARN", w)

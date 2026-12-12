@@ -1,9 +1,716 @@
-/* Contents links to a case open that case in the practice view. */
+/* CODE page scripts on top of the Deep Learning page's (app.js):
+   1. the practice bank, like the SPF and DL banks: every run starts blank, answers live in memory only, the key explains
+      each verdict, help jumps to the theory and back, results and a progress panel;
+   2. the final simulation: a short theory test, then one full case against the clock, marked out of 10;
+   3. real URLs for the views (/theory/, /framework/, /summary/, /practice/, /practice/final/) with Back and Forward.
+   localStorage keeps only scores: the run history, per question {tries, right, last} (written on submit) and the simulations. */
 (function () {
-  document.querySelectorAll('a.qz-case-link').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var s = document.getElementById('qz-test'); if (!s) return;
-      e.preventDefault(); s.value = a.dataset.case; s.dispatchEvent(new Event('change'));
-    });
+  var sec = document.getElementById('cheat-quiz'); if (!sec) return;
+  var ES = /^es/.test(document.documentElement.lang || '');
+  function pl(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  var T = ES ? {
+    one: 'Elige una:', many: 'Elige una o varias:', check: 'Comprobar', model: 'Ver respuesta modelo', mark: 'Puntúate:', full: 'Todo', half: 'La mitad', none: 'Nada',
+    ph: 'Escribe tu respuesta: la conclusión, tus argumentos con los números del caso y una recomendación…', yours: 'Tu respuesta',
+    help: '💡 ¿Dónde está esto en la teoría?',
+    helpBox: function (a) { return '📖 Se explica en ' + a + ' (vista Teoría). Tu tanda sigue abierta: vuelve con el botón azul.'; },
+    pt: function (p) { return p + (p === '1' ? ' punto' : ' puntos'); }, markOf: function (p) { return 'puntúate, sobre ' + p; },
+    right: function (p) { return '✓ Correcta: +' + p + (p === '1' ? ' punto.' : ' puntos.'); },
+    wrong: function (c, a) { return '✗ Incorrecta: 0 puntos. Elegiste ' + c + '; la respuesta es ' + a + '.'; },
+    blank: function (a) { return 'En blanco: 0 puntos. La respuesta es ' + a + '.'; },
+    mFull: '✓ Todo correcto', mPart: '◐ Correcta en parte', mZero: '✗ Sin puntos', of: ' de ',
+    nothing: function (a) { return 'No marcaste nada; las opciones correctas son ' + a + '.'; },
+    goodT: 'marcas correctas ', badT: function (x) { return 'marcas incorrectas ' + x + ' (cada una anula una correcta)'; }, missT: 'te faltó ',
+    openTodo: 'Compara tu respuesta con la respuesta modelo de abajo y puntúate: todos, la mitad o ninguno de los puntos.',
+    openMarked: function (v, p) { return 'Te has puntuado ' + v + ' de ' + p + (p === '1' ? ' punto.' : ' puntos.'); },
+    openBlank: 'En blanco: 0 puntos. Lee la respuesta modelo de abajo.',
+    from: 'De: ', theory: '📖 Teoría: ',
+    prev: '← Anterior', next: 'Siguiente →', submitQ: 'Entregar ✓', toResults: 'Volver a los resultados', seeScore: 'Ver mi nota ✓', seeMark: 'Ver mi nota del simulacro ✓',
+    exit: 'Salir', submit: 'Entregar', qpos: function (k, n) { return 'Pregunta ' + k + ' de ' + n; }, answered: 'respondidas', marked: 'puntuadas',
+    study: 'Estudio', exam: function (m) { return 'Examen' + (m ? ', ' + m + ' min' : ''); }, keyTag: 'Clave', markTag: 'Corrección',
+    blankQ: function (n) { return (n === 1 ? '1 pregunta sigue en blanco' : n + ' preguntas siguen en blanco') + '. ¿Entregar igualmente?'; },
+    exitQ: '¿Salir de esta tanda? Tus respuestas no se guardan y no cuenta en tu progreso.',
+    simExitQ: '¿Salir del simulacro final? Se cancela y no se guarda nada de él.',
+    unmarkedQ: function (n) { return (n === 1 ? '1 respuesta sin puntuar cuenta' : n + ' respuestas sin puntuar cuentan') + ' como 0. ¿Ver la nota igualmente?'; },
+    markLabel: function (l) { return 'Puntúa tus respuestas: ' + l; }, reviewing: function (l) { return 'Revisando: ' + l; },
+    backTo: function (k, n) { return '← Volver a tu tanda, pregunta ' + k + ' de ' + n; },
+    srcN: { course: 'Curso', 'new': 'Nuevos', sheet: 'Ficha' }, srcL: { course: 'Material del curso', 'new': 'Casos nuevos', sheet: 'Ficha de estudio' },
+    everything: 'todo', unit1: 'Unidad ', unitN: 'Unidades ', onlyW: ' (mis fallos)', onlyF: ' (sin intentar)', caseL: function (n) { return 'Caso: ' + n; },
+    retryL: function (l) { return 'Repetir: ' + l; }, missL: 'Las preguntas que más fallo', other: 'Otras',
+    resH: 'Tanda entregada: ', ptsOf: function (a, b) { return a + ' de ' + b + ' puntos'; },
+    resMeta: function (r, t, h) { return r.f + ' bien, ' + r.p + ' bien en parte, ' + r.z + ' mal o en blanco. Tiempo ' + t + '. 💡 Ayuda usada en ' + pl(h, 'pregunta', 'preguntas') + '.'; },
+    bReview: '📖 Revisar respuestas y clave', bMissed: 'Repetir las que fallé', bAgain: 'Las mismas preguntas otra vez', bNew: 'Nueva tanda',
+    setH: 'Empieza una tanda de práctica',
+    how: ['<b>Elige</b> las preguntas y el modo.', 'Pulsa <b>▶ Empezar</b>. Cada tanda empieza en blanco: las respuestas anteriores no vuelven.',
+          'Responde y pulsa <b>Entregar</b> para ver tu nota y la clave. Solo se guardan las notas, en este navegador.'],
+    s1: '1: Qué preguntas', s2: '2: Cómo', lSrc: 'Fuente', lUnit: 'Unidad', lOnly: 'Solo', lCase: 'Caso', lMode: 'Modo', lSize: 'Tamaño', lOrder: 'Orden', lTimer: 'Tiempo',
+    all: 'Todas', noneU: 'Ninguna', oAll: 'Cualquiera', oWrong: 'Mis fallos', oFresh: 'Sin intentar',
+    mix: 'Mezclar preguntas de lo elegido arriba', wholeNote: function (n) { return 'Caso completo: sus ' + n + ' preguntas en orden, como en el examen. El tamaño, el orden y los filtros de arriba no se aplican.'; },
+    mStudy: 'Estudio: corrige cada respuesta', mExam: 'Examen: la clave solo al entregar', qn: function (n) { return n + ' preguntas'; },
+    shuffled: 'Mezcladas', inOrder: 'En orden', noTimer: 'Sin tiempo',
+    startB: function (n) { return '▶ Empezar (' + pl(n, 'pregunta', 'preguntas') + ')'; },
+    noMatch: 'Ninguna pregunta cumple estas opciones.', noWrong: ' No te quedan fallos aquí: elige “Cualquiera”.',
+    finBox: '<b>Simulacro final</b>: un test de teoría de 15 minutos y después un caso completo en 90 minutos, con nota sobre 10.', finGo: '🎓 Abrir el simulacro final →',
+    progH: 'Tu progreso', tiles: ['Tandas', 'Media', 'Mejor', 'Bien la última vez', 'Por repetir'],
+    missH: 'Las preguntas que más fallas', missN: function (a, b) { return 'falladas ' + a + ' de ' + b; }, retryN: function (n) { return 'Repetir estas ' + n; },
+    runsH: function (n) { return 'Tandas anteriores (' + n + ')'; }, th: ['Cuándo', 'Preguntas', 'Modo', 'Nota', 'Bien', 'Tiempo'], best: 'mejor ',
+    clear: 'Borrar notas y fallos', clearQ: '¿Borrar todas las notas guardadas y la lista de fallos?',
+    empty: 'Entrega una tanda para ver tus notas aquí. Solo se guardan las notas, nunca tus respuestas.',
+    toBank: '← Banco de práctica', fsH: 'Simulacro final',
+    fsLede: 'El examen de CODE de una sentada: un test corto de teoría y después un caso completo con tiempo, seguidos. Cada intento empieza en blanco; solo se guardan las notas, en este navegador.',
+    p1t: 'Parte 1, 15 minutos', p1h: 'Test de teoría',
+    p1: ['10 preguntas tipo test: la ficha de estudio (qué herramienta responde a cada pregunta, definiciones, fases) y las preguntas teóricas de los casos.', 'Acierto = puntos completos, fallo o en blanco = 0.', 'Sin ayudas ni clave hasta entregar.'],
+    p2t: 'Parte 2, 90 minutos', p2h: 'El caso',
+    p2: ['Un caso completo que no te tocó en el último simulacro: enunciado, anexos y de 6 a 9 preguntas que suman 10 puntos.', 'Escribe cada respuesta; al entregar (o al acabarse el tiempo) puntúa cada una frente a la respuesta modelo: todos, la mitad o ninguno de sus puntos.'],
+    fsStart: '▶ Empezar el simulacro final (105 minutos)',
+    fsNote: 'La nota sobre 10 da 2 puntos a la Parte 1 y 8 a la Parte 2. La Parte 2 empieza en cuanto entregas la Parte 1 (o se acaba su tiempo). Salir de cualquiera de las dos partes cancela el simulacro.',
+    cancelled: 'Simulacro cancelado: no se ha guardado nada de él.',
+    simP1: 'Simulacro final, Parte 1 de 2: test de teoría', simP2: function (n) { return 'Simulacro final, Parte 2 de 2: ' + n; },
+    fsDone: function (n) { return 'Simulacro terminado: ' + n; },
+    fsMeta: function (a, b) { return 'Parte 1, test de teoría: ' + a.f + ' de ' + a.n + ' bien, ' + a.g + ' / 2 (' + a.pct + '%), tiempo ' + a.t + '. Parte 2, el caso: ' + b.sc + ' de ' + b.mx + ' puntos, ' + b.g + ' / 8 (' + b.pct + '%), tiempo ' + b.t + '.'; },
+    fsR2: '📖 Revisar el caso y las respuestas modelo', fsR1: 'Revisar el test de teoría', fsNew: 'Nuevo simulacro',
+    fsHist: 'Simulacros anteriores', fsTh: ['Cuándo', 'Nota', 'Teoría', 'Caso', 'Tiempo']
+  } : {
+    one: 'Select one:', many: 'Select one or more:', check: 'Check answer', model: 'Show model answer', mark: 'Mark yourself:', full: 'Full', half: 'Half', none: 'None',
+    ph: 'Write your answer: the conclusion, your arguments with the case numbers and a recommendation…', yours: 'Your answer',
+    help: '💡 Where is this in the theory?',
+    helpBox: function (a) { return '📖 This is covered in ' + a + ' (Theory view). Your run stays open: come back with the blue button.'; },
+    pt: function (p) { return p + (p === '1' ? ' pt' : ' pts'); }, markOf: function (p) { return 'mark yourself, out of ' + p; },
+    right: function (p) { return '✓ Right: +' + p + (p === '1' ? ' point.' : ' points.'); },
+    wrong: function (c, a) { return '✗ Wrong: 0 points. You chose ' + c + '; the answer is ' + a + '.'; },
+    blank: function (a) { return 'Left blank: 0 points. The answer is ' + a + '.'; },
+    mFull: '✓ All right', mPart: '◐ Partly right', mZero: '✗ No points', of: ' of ',
+    nothing: function (a) { return 'Nothing ticked; the right options are ' + a + '.'; },
+    goodT: 'right ticks ', badT: function (x) { return 'wrong ticks ' + x + ' (each one cancels a right tick)'; }, missT: 'missed ',
+    openTodo: 'Compare your answer with the model answer below, then mark yourself: full, half or none of the points.',
+    openMarked: function (v, p) { return 'You marked yourself ' + v + ' of ' + p + (p === '1' ? ' point.' : ' points.'); },
+    openBlank: 'Left blank: 0 points. Read the model answer below.',
+    from: 'From: ', theory: '📖 Theory: ',
+    prev: '← Previous', next: 'Next →', submitQ: 'Submit run ✓', toResults: 'Back to results', seeScore: 'See my score ✓', seeMark: 'See my simulation mark ✓',
+    exit: 'Exit run', submit: 'Submit run', qpos: function (k, n) { return 'Question ' + k + ' of ' + n; }, answered: 'answered', marked: 'marked',
+    study: 'Study', exam: function (m) { return 'Exam' + (m ? ', ' + m + ' min' : ''); }, keyTag: 'Answer key', markTag: 'Marking',
+    blankQ: function (n) { return (n === 1 ? '1 question is' : n + ' questions are') + ' still blank. Submit the run anyway?'; },
+    exitQ: 'Leave this run? Your answers are not saved and it does not count in your progress.',
+    simExitQ: 'Leave the final simulation? It is cancelled and nothing from it is saved.',
+    unmarkedQ: function (n) { return (n === 1 ? '1 answer is' : n + ' answers are') + ' not marked: unmarked answers count as 0. See the score anyway?'; },
+    markLabel: function (l) { return 'Mark your answers: ' + l; }, reviewing: function (l) { return 'Reviewing: ' + l; },
+    backTo: function (k, n) { return '← Back to your run, question ' + k + ' of ' + n; },
+    srcN: { course: 'Course', 'new': 'New', sheet: 'Sheet' }, srcL: { course: 'Course material', 'new': 'New cases', sheet: 'Study sheet' },
+    everything: 'everything', unit1: 'Unit ', unitN: 'Units ', onlyW: ' (my mistakes)', onlyF: ' (not tried yet)', caseL: function (n) { return 'Case: ' + n; },
+    retryL: function (l) { return 'Retry: ' + l; }, missL: 'The questions I miss most', other: 'Other',
+    resH: 'Run submitted: ', ptsOf: function (a, b) { return a + ' of ' + b + ' points'; },
+    resMeta: function (r, t, h) { return r.f + ' right, ' + r.p + ' partly right, ' + r.z + ' wrong or blank. Time ' + t + '. 💡 Help used on ' + pl(h, 'question', 'questions') + '.'; },
+    bReview: '📖 Review answers and the key', bMissed: 'Retry the ones I missed', bAgain: 'Same questions again', bNew: 'New run',
+    setH: 'Start a practice run',
+    how: ['<b>Choose</b> the questions and the mode.', 'Press <b>▶ Start run</b>. Every run starts blank: earlier answers never come back.',
+          'Answer, then <b>Submit run</b> to get your score and the answer key. Only scores are kept, in this browser.'],
+    s1: '1: Which questions', s2: '2: How', lSrc: 'Source', lUnit: 'Unit', lOnly: 'Only', lCase: 'Case', lMode: 'Mode', lSize: 'Size', lOrder: 'Order', lTimer: 'Timer',
+    all: 'All', noneU: 'None', oAll: 'Any question', oWrong: 'My mistakes', oFresh: 'Not tried yet',
+    mix: 'Mix questions from the choices above', wholeNote: function (n) { return 'Whole case: all ' + n + ' questions in order, as in the exam. Size, order and the filters above do not apply.'; },
+    mStudy: 'Study: check each answer as you go', mExam: 'Exam: answer key only after you submit', qn: function (n) { return n + ' questions'; },
+    shuffled: 'Shuffled', inOrder: 'In order', noTimer: 'No timer',
+    startB: function (n) { return '▶ Start run (' + pl(n, 'question', 'questions') + ')'; },
+    noMatch: 'No question matches these choices.', noWrong: ' You have no mistakes left here: pick “Any question”.',
+    finBox: '<b>Final simulation</b>: a 15-minute theory test, then one full case in 90 minutes, marked out of 10.', finGo: '🎓 Open the final simulation →',
+    progH: 'Your progress', tiles: ['Runs', 'Average', 'Best', 'Right last time', 'To retry'],
+    missH: 'Questions you miss most', missN: function (a, b) { return 'missed ' + a + ' of ' + b; }, retryN: function (n) { return 'Retry these ' + n; },
+    runsH: function (n) { return 'Previous runs (' + n + ')'; }, th: ['When', 'Questions', 'Mode', 'Score', 'Right', 'Time'], best: 'best ',
+    clear: 'Clear scores and mistakes', clearQ: 'Clear all saved scores and the mistakes list?',
+    empty: 'Submit a run to see your scores here. Only scores are kept, never your answers.',
+    toBank: '← Practice bank', fsH: 'Final simulation',
+    fsLede: 'The CODE exam in one sitting: a short theory test, then one full business case against the clock, back to back. Every attempt starts blank; only the marks are kept, in this browser.',
+    p1t: 'Part 1, 15 minutes', p1h: 'Theory test',
+    p1: ['10 choice questions: the study sheet (which tool answers which question, definitions, phases) and the theory questions of the cases.', 'Right = full points, wrong or blank = 0.', 'No hints and no answer key until you submit.'],
+    p2t: 'Part 2, 90 minutes', p2h: 'The case',
+    p2: ['One full case you did not get in your last simulation: the narrative, the exhibits and 6 to 9 questions worth 10 points.', 'Write each answer; when you submit (or time runs out), mark each one against the model answer: full, half or none of its points.'],
+    fsStart: '▶ Start the final simulation (105 minutes)',
+    fsNote: 'The mark out of 10 gives Part 1 two points and Part 2 eight. Part 2 starts as soon as you submit Part 1 (or its time runs out). Leaving either part cancels the simulation.',
+    cancelled: 'Simulation cancelled: nothing from it was saved.',
+    simP1: 'Final simulation, Part 1 of 2: theory test', simP2: function (n) { return 'Final simulation, Part 2 of 2: ' + n; },
+    fsDone: function (n) { return 'Simulation finished: ' + n; },
+    fsMeta: function (a, b) { return 'Part 1, theory test: ' + a.f + ' of ' + a.n + ' right, ' + a.g + ' / 2 (' + a.pct + '%), time ' + a.t + '. Part 2, the case: ' + b.sc + ' of ' + b.mx + ' points, ' + b.g + ' / 8 (' + b.pct + '%), time ' + b.t + '.'; },
+    fsR2: '📖 Review the case and the model answers', fsR1: 'Review the theory test', fsNew: 'New simulation',
+    fsHist: 'Previous simulations', fsTh: ['When', 'Mark', 'Theory', 'Case', 'Time']
+  };
+
+  // ---------- storage: scores only ----------
+  // both editions (English at /code/, Spanish at /code/es/) share one history: the case and question ids are the same
+  var P = 'codeq', OLD = P + '-state-v1';
+  // the old bank saved the answers and they came back on every re-run: drop them for good (the run history is kept)
+  try { ['codeq-state-v1', 'codeq-es-state-v1'].forEach(function (o) { ['', '-mode', '-test', '-mins', '-res', '-pick'].forEach(function (x) { localStorage.removeItem(o + x); }); }); } catch (e) {}
+  var KCFG = P + '-v2-cfg', KHIST = P + '-v2-hist', KRUNS = OLD + '-runs', KSIM = P + '-final-runs', KSIML = P + '-final-last';
+  var cfg = { src: ['course', 'new', 'sheet'], units: null, only: 'all', mode: 'study', n: '10', order: 'shuffle', mins: 30, cs: '' };
+  var hist = {}, runs = [], sims = [];
+  try { var c0 = JSON.parse(localStorage.getItem(KCFG) || 'null'); if (c0) for (var k0 in c0) cfg[k0] = c0[k0];
+        hist = JSON.parse(localStorage.getItem(KHIST) || '{}') || {}; runs = JSON.parse(localStorage.getItem(KRUNS) || '[]') || []; sims = JSON.parse(localStorage.getItem(KSIM) || '[]') || []; } catch (e) {}
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function saveCfg() { put(KCFG, cfg); }
+  function saveHist() { put(KHIST, hist); put(KRUNS, runs.slice(-300)); }
+
+  var st = {};      // answers of the run in progress (and of the run just submitted, for its review): memory only
+  var run = null;   // { list, mode, mins, label, t0, hints, review, marking, sim, cb, noHeads, cs, locked }
+  var last = null;  // the run just submitted
+  var F = null, lastSim = null, simMsg = '';   // final simulation in progress / just finished
+
+  // ---------- the questions ----------
+  var Q = [], HEAD = {}, curT = null;
+  [].forEach.call(sec.children, function (el) {
+    if (el.classList.contains('test-head')) { curT = el.id; HEAD[curT] = el; }
+    if (el.tagName === 'ARTICLE' && el.classList.contains('q')) { el.dataset.test = curT; Q.push(el); }
   });
+  var TOPN = {}; try { TOPN = JSON.parse(sec.dataset.topn || '{}'); } catch (e) {}
+  var ALLU = Object.keys(TOPN).filter(function (u) { return Q.some(function (q) { return q.dataset.unit === u; }); }).sort(function (a, b) { return a - b; });
+  if (!Array.isArray(cfg.units)) cfg.units = ALLU.slice();
+  cfg.units = cfg.units.filter(function (u) { return ALLU.indexOf(u) >= 0; });
+  if (!Array.isArray(cfg.src)) cfg.src = ['course', 'new', 'sheet'];
+  if (!HEAD[cfg.cs]) cfg.cs = '';
+  function $(id) { return document.getElementById(id); }
+  function jumpTo(y) { y = Math.max(0, y); try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(x) { return (Math.round(x * 100) / 100).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1'); }
+  function mmss(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function shuffle(x) { x = x.slice(); for (var i = x.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
+  function S(q) { var i = q.dataset.i; return st[i] || (st[i] = {}); }
+  function num(q) { return q.querySelector('.q-num').textContent.trim(); }
+  function ptsOf(q) { return parseFloat(q.dataset.pts) || 1; }
+  function kindOf(t) { var h = HEAD[t]; return h ? h.dataset.kind : 'new'; }
+  function nameOf(t) { var h = HEAD[t], b = h && h.querySelector('h2'); return b ? b.textContent.trim() : (t || ''); }
+  function caseList(t) { return Q.filter(function (q) { return q.dataset.test === t; }); }
+  function answered(q) { var s = st[q.dataset.i] || {}; return !!((s.sel && s.sel.length) || (s.text && s.text.trim()) || s.self != null); }
+  function grade3(q, v) { var p = ptsOf(q); return v >= p - 1e-9 ? 'full' : v > 0 ? 'part' : 'zero'; }
+  function refLink(q) { return '<a href="#' + q.dataset.ref + '" class="qref">' + esc(q.dataset.refn + ' ' + q.dataset.reft) + '</a>'; }
+  function uname(u) { return TOPN[u] || T.other; }
+
+  // ---------- wire every question once ----------
+  Q.forEach(function (q, i) {
+    q.dataset.i = i;
+    var lis = [].slice.call(q.querySelectorAll('ol.opts li'));
+    var kind = lis.length ? (q.dataset.type === 'multiple' ? 'multiple' : 'single') : 'open';
+    q.dataset.kind = kind;
+    q._o = lis.map(function (li, k) { return { k: k, L: li.querySelector('.L').textContent.trim(), ok: li.classList.contains('ok') }; });
+    var top = q.querySelector('.q-top'), chip = document.createElement('span'); chip.className = 'chip'; top.appendChild(chip);
+    var act = document.createElement('div'); act.className = 'qact';
+    if (kind !== 'open') {
+      var hint = document.createElement('p'); hint.className = 'qhint'; hint.textContent = kind === 'single' ? T.one : T.many;
+      q.querySelector('ol.opts').before(hint);
+      lis.forEach(function (li, k) {
+        li.tabIndex = 0; li.setAttribute('role', kind === 'single' ? 'radio' : 'checkbox');
+        function pick() {
+          if (!run || run.review || q.classList.contains('revealed')) return;
+          var s = S(q), sel = s.sel || [];
+          if (kind === 'single') sel = sel[0] === k ? [] : [k];
+          else sel = sel.indexOf(k) >= 0 ? sel.filter(function (x) { return x !== k; }) : sel.concat([k]);
+          s.sel = sel; paint(q); stats();
+        }
+        li.addEventListener('click', pick);
+        li.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(); } });
+      });
+      act.innerHTML = '<button type="button" class="qbtn chk">' + T.check + '</button>';
+    } else {
+      var ta = document.createElement('textarea'); ta.className = 'qtext'; ta.placeholder = T.ph; ta.setAttribute('aria-label', T.yours);
+      ta.addEventListener('input', function () { if (!run || run.review || S(q).done) return; S(q).text = ta.value; stats(); });
+      act.appendChild(ta);
+      act.insertAdjacentHTML('beforeend', '<button type="button" class="qbtn chk">' + T.model + '</button>');
+    }
+    if (q.dataset.ref) act.insertAdjacentHTML('beforeend', '<button type="button" class="qbtn ghost qhelp">' + T.help + '</button><span class="qhelp-box" hidden>' + T.helpBox(refLink(q)) + '</span>');
+    var ans = q.querySelector('.ans'); if (ans) ans.before(act); else q.appendChild(act);
+    var key = document.createElement('div'); key.className = 'qkey'; act.after(key);
+    if (kind === 'open') {
+      var mk = document.createElement('div'); mk.className = 'qmark';
+      mk.innerHTML = '<span class="rubric">' + T.mark + ' <button type="button" class="qbtn ghost" data-r="1">' + T.full + '</button><button type="button" class="qbtn ghost" data-r="0.5">' + T.half + '</button><button type="button" class="qbtn ghost" data-r="0">' + T.none + '</button></span>';
+      q.appendChild(mk);
+      mk.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () {
+        if (!run || run.locked || !S(q).done) return;
+        var s = S(q); s.self = parseFloat(b.dataset.r); s.auto = false; paint(q); stats();
+        if (run.review && !run.marking && last) rescore(q); }); });
+    }
+    var src = document.createElement('p'); src.className = 'qk-src';
+    src.innerHTML = T.from + esc(q.dataset.src || (nameOf(q.dataset.test) + ' ' + num(q))) + (q.dataset.ref ? ', ' + T.theory + refLink(q) : '');
+    q.appendChild(src);
+    act.querySelector('.chk').addEventListener('click', function () { if (!run || run.review || run.mode === 'exam') return; S(q).done = true; paint(q); stats(); });
+    var hb = act.querySelector('.qhelp');
+    if (hb) hb.addEventListener('click', function () { if (run && !run.sim) { run.hints[i] = 1; paint(q); } });
+    paint(q);
+  });
+
+  // ---------- scoring and the answer key (same rule as before: no penalty for a wrong single answer) ----------
+  function score(q, s) {
+    s = s || st[q.dataset.i] || {}; var pts = ptsOf(q), kind = q.dataset.kind;
+    if (kind === 'open') return s.self == null ? null : s.self * pts;
+    var sel = s.sel || [], o = q._o;
+    if (kind === 'single') return sel.length && o[sel[0]].ok ? pts : 0;
+    var nOk = o.filter(function (x) { return x.ok; }).length, v = 0;
+    sel.forEach(function (k) { v += o[k].ok ? pts / nOk : -pts / nOk; });
+    return Math.max(0, v);
+  }
+  function verdict(q, s, v) {
+    var pts = ptsOf(q), P = fmt(pts), kind = q.dataset.kind, sel = s.sel || [], o = q._o, cls, head;
+    var right = o.filter(function (x) { return x.ok; }).map(function (x) { return x.L; }).join(', ');
+    if (kind === 'open') {
+      if (s.self == null) { cls = 'todo'; head = T.openTodo; }
+      else if (s.auto) { cls = 'zero'; head = T.openBlank; }
+      else { cls = grade3(q, v); head = T.openMarked(fmt(v), P); }
+    } else if (kind === 'single') {
+      if (!sel.length) { cls = 'zero'; head = T.blank(right); }
+      else if (o[sel[0]].ok) { cls = 'full'; head = T.right(P); }
+      else { cls = 'zero'; head = T.wrong(o[sel[0]].L, right); }
+    } else {
+      var good = sel.filter(function (k) { return o[k].ok; }).map(function (k) { return o[k].L; });
+      var bad = sel.filter(function (k) { return !o[k].ok; }).map(function (k) { return o[k].L; });
+      var miss = o.filter(function (x) { return x.ok && sel.indexOf(x.k) < 0; }).map(function (x) { return x.L; });
+      cls = grade3(q, v);
+      head = (cls === 'full' ? T.mFull : cls === 'part' ? T.mPart : T.mZero) + ': ' + fmt(v) + T.of + P + '. ';
+      if (!sel.length) head += T.nothing(right);
+      else { var p = []; if (good.length) p.push(T.goodT + good.join(', ')); if (bad.length) p.push(T.badT(bad.join(', '))); if (miss.length) p.push(T.missT + miss.join(', '));
+        head += p.join('; ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.'; }
+    }
+    return '<p class="qk-v qk-' + cls + '">' + head + '</p>';
+  }
+  function paint(q) {
+    var i = q.dataset.i, s = st[i] || {}, pts = ptsOf(q), chip = q.querySelector('.q-top .chip');
+    q.querySelectorAll('ol.opts li').forEach(function (li, k) { var on = (s.sel || []).indexOf(k) >= 0; li.classList.toggle('sel', on); li.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    q.classList.toggle('revealed', !!s.done);
+    q.classList.remove('full', 'partial', 'zero', 'todo');
+    var v = s.done ? score(q) : null;
+    if (s.done && v == null) { q.classList.add('todo'); chip.textContent = T.markOf(fmt(pts)); }
+    else if (s.done) { var g = grade3(q, v); q.classList.add(g === 'part' ? 'partial' : g); chip.textContent = fmt(v) + ' / ' + fmt(pts); }
+    else chip.textContent = T.pt(fmt(pts));
+    q.querySelectorAll('.rubric button').forEach(function (b) { b.setAttribute('aria-pressed', s.self != null && !s.auto && parseFloat(b.dataset.r) === s.self ? 'true' : 'false'); b.disabled = !!(run && run.locked); });
+    var ta = q.querySelector('textarea.qtext'); if (ta) { if (ta.value !== (s.text || '')) ta.value = s.text || ''; ta.readOnly = !run || !!run.review || !!s.done; }
+    var hb = q.querySelector('.qhelp-box'); if (hb) hb.hidden = !(run && run.hints[i]);
+    var kd = q.querySelector('.qkey'); if (kd) kd.innerHTML = s.done ? verdict(q, s, v) : '';
+  }
+  function clearAll() { st = {}; Q.forEach(paint); }
+
+  // ---------- paging through the run ----------
+  var page = 0;
+  function pages() { return run ? run.list : []; }
+  function stats() {
+    var ps = pages(), mk = run && run.marking;
+    var an = ps.filter(function (q) { return mk ? (q.dataset.kind !== 'open' || S(q).self != null) : answered(q); }).length;
+    $('qz-ans').textContent = an; $('qz-ansl').textContent = mk ? T.marked : T.answered;
+    $('qz-n').textContent = ps.length; $('qz-k').textContent = ps.length ? page + 1 : 0;
+    $('qz-prog').style.width = ps.length ? Math.round(100 * (page + 1) / ps.length) + '%' : '0';
+    grid(); updateBack();
+  }
+  function belowBar(el) { var bar = sec.querySelector('.run-bar'), off = 52 + (bar ? bar.offsetHeight : 0) + 12; jumpTo(el.getBoundingClientRect().top + window.scrollY - off); }
+  function show(n, scroll, toQ) {
+    var ps = pages(); if (!ps.length) return; var was = ps[page]; page = Math.max(0, Math.min(ps.length - 1, n));
+    var cq = ps[page];
+    Q.forEach(function (q) { q.classList.toggle('offpage', q !== cq); });
+    Object.keys(HEAD).forEach(function (t) { HEAD[t].classList.toggle('offpage', t !== cq.dataset.test || !!run.noHeads); });
+    var pg = $('qz-pager');
+    if (!pg) { pg = document.createElement('div'); pg.id = 'qz-pager'; pg.className = 'qpager';
+      pg.innerHTML = '<button type="button" class="qbtn ghost" id="qz-prev"></button><span id="qz-pos"></span><button type="button" class="qbtn" id="qz-next"></button>';
+      pg.querySelector('#qz-prev').onclick = function () { show(page - 1, true); };
+      pg.querySelector('#qz-next').onclick = function () { if (!run) return; if (page < pages().length - 1) show(page + 1, true); else if (run.marking) endMarking(); else if (run.review) exitRun(); else finish(false); }; }
+    cq.after(pg);
+    $('qz-prev').textContent = T.prev; $('qz-pos').textContent = T.qpos(page + 1, ps.length);
+    $('qz-prev').disabled = page === 0;
+    $('qz-next').textContent = page < ps.length - 1 ? T.next : run.marking ? (run.sim ? T.seeMark : T.seeScore) : run.review ? T.toResults : T.submitQ;
+    stats();
+    if (scroll) belowBar(toQ || (was && was !== cq && was.dataset.test === cq.dataset.test) ? cq : $('qz-grid'));
+  }
+  function grid() {
+    var g = $('qz-grid'); if (!g) return; var ps = pages();
+    if (g.children.length !== ps.length || g.dataset.rid !== String(run && run.t0)) { g.innerHTML = ''; g.dataset.rid = String(run && run.t0);
+      ps.forEach(function (q, k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = k + 1; b.onclick = function () { show(k, true, true); }; g.appendChild(b); }); }
+    ps.forEach(function (q, k) { var b = g.children[k];
+      b.className = (k === page ? 'on ' : '') + (q.classList.contains('full') ? 'g-full' : q.classList.contains('partial') ? 'g-part' : q.classList.contains('zero') ? 'g-zero' : answered(q) ? 'g-ans' : '');
+      b.title = num(q) + ': ' + ((q.querySelector('.q-topic') || {}).textContent || ''); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!run || !document.body.classList.contains('view-quiz') || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') show(page + 1, true); else if (e.key === 'ArrowLeft') show(page - 1, true);
+  });
+  function modeTag() {
+    var mt = $('qz-modetag');
+    mt.textContent = run.marking ? T.markTag : run.review ? T.keyTag : run.mode === 'exam' ? T.exam(run.mins) : T.study;
+    mt.className = 'rb-mode ' + (run.review ? 'review' : run.mode);
+    $('qz-exit').textContent = run.review && !run.marking ? T.toResults : T.exit;
+    $('qz-submit').textContent = run.marking ? (run.sim ? T.seeMark : T.seeScore) : T.submit;
+  }
+
+  // ---------- timer ----------
+  var tick = null;
+  function stopTimer() { clearInterval(tick); tick = null; }
+  function startTimer() {
+    var el = $('qz-timer'); stopTimer(); el.hidden = !(run && run.mode === 'exam' && run.mins && !run.review);
+    if (el.hidden) return;
+    var end = run.t0 + run.mins * 60 * 1000, me = run;
+    function paintT() { if (run !== me || run.review) { stopTimer(); return; }
+      var r = Math.max(0, end - Date.now()), m = Math.floor(r / 60000), sx = Math.floor(r / 1000) % 60;
+      el.textContent = (m < 10 ? '0' : '') + m + ':' + (sx < 10 ? '0' : '') + sx; el.classList.toggle('low', r < Math.min(5 * 60 * 1000, run.mins * 60 * 1000 / 4));
+      if (r <= 0) { stopTimer(); finish(true); } }
+    paintT(); tick = setInterval(paintT, 500);
+  }
+
+  // ---------- the question pool ----------
+  function pool(c) { c = c || cfg; return Q.filter(function (q) {
+    if (c.src.indexOf(kindOf(q.dataset.test)) < 0) return false;
+    if (c.units.indexOf(q.dataset.unit) < 0) return false;
+    var h = hist[q.dataset.key];
+    if (c.only === 'wrong') return !!(h && h.last && h.last !== 'full');
+    if (c.only === 'fresh') return !h;
+    return true; }); }
+  function with_(o) { var c = JSON.parse(JSON.stringify(cfg)); for (var k in o) c[k] = o[k]; return c; }
+  function runSize(p) { return cfg.n === 'all' ? p.length : Math.min(p.length, parseInt(cfg.n, 10)); }
+  var SRC = ['course', 'new', 'sheet'];
+  function label(c) { c = c || cfg;
+    var src = SRC.filter(function (x) { return c.src.indexOf(x) >= 0; }).map(function (x) { return T.srcN[x]; }).join(' + ');
+    var us = ALLU.filter(function (u) { return c.units.indexOf(u) >= 0; });
+    var top = us.length === ALLU.length ? T.everything : (us.length === 1 ? T.unit1 : T.unitN) + us.join(', ');
+    return src + ': ' + top + (c.only === 'wrong' ? T.onlyW : c.only === 'fresh' ? T.onlyF : ''); }
+
+  // ---------- runs ----------
+  function startRun(list, lab, opt) {
+    if (!list.length) return false;
+    opt = opt || {}; var md = opt.mode || cfg.mode;
+    stopTimer();
+    run = { list: list, mode: md, mins: opt.mins != null ? opt.mins : (md === 'exam' ? cfg.mins : 0), label: lab, t0: Date.now(), hints: {}, review: false, marking: false,
+            sim: opt.sim || 0, cb: opt.cb || null, noHeads: !!opt.noHeads, cs: opt.cs || '', locked: false };
+    last = null; clearAll();
+    Q.forEach(function (q) { q.classList.toggle('hide', list.indexOf(q) < 0); });
+    var tests = {}; list.forEach(function (q) { tests[q.dataset.test] = 1; });
+    Object.keys(HEAD).forEach(function (t) { HEAD[t].classList.toggle('hide', !tests[t] || run.noHeads); });
+    sec.classList.remove('home-on', 'reviewing', 'marking'); sec.classList.toggle('exam', md === 'exam'); sec.classList.toggle('sim', !!run.sim);
+    $('qz-label').textContent = lab; modeTag();
+    page = 0; show(0, false); startTimer(); belowBar($('qz-grid'));
+    return true;
+  }
+  function startFromSetup() {
+    if (cfg.cs && HEAD[cfg.cs]) return startRun(caseList(cfg.cs), T.caseL(nameOf(cfg.cs)), { cs: cfg.cs });
+    var p = pool(); if (!p.length) return false;
+    if (cfg.order === 'shuffle') p = shuffle(p);
+    return startRun(p.slice(0, runSize(p)), label());
+  }
+  function tally(list, snap) {
+    var r = { sc: 0, mx: 0, f: 0, p: 0, z: 0, td: 0, n: list.length, by: {} };
+    list.forEach(function (q) { var pts = ptsOf(q), v = score(q, snap ? snap[q.dataset.i] || {} : null), u = q.dataset.unit || '', b = r.by[u] || (r.by[u] = { sc: 0, mx: 0 });
+      r.mx += pts; b.mx += pts; if (v == null) { r.td++; return; } r.sc += v; b.sc += v; var g = grade3(q, v); if (g === 'full') r.f++; else if (g === 'part') r.p++; else r.z++; });
+    r.pct = r.mx ? Math.max(0, Math.round(100 * r.sc / r.mx)) : 0; return r;
+  }
+  function finish(forced) {
+    if (!run || run.review) return;
+    var blank = run.list.filter(function (q) { return !answered(q); }).length;
+    if (!forced && blank && !confirm(T.blankQ(blank))) return;
+    stopTimer(); run.dur = Math.round((Date.now() - run.t0) / 1000);
+    run.list.forEach(function (q) { var s = S(q); s.done = true;
+      if (q.dataset.kind === 'open' && s.self == null && !(s.text && s.text.trim())) { s.self = 0; s.auto = true; } });
+    run.review = true; $('qz-timer').hidden = true;
+    var todo = run.list.filter(function (q) { return q.dataset.kind === 'open' && S(q).self == null; });
+    run.list.forEach(paint);
+    if (todo.length) {   // written answers to mark against the model answer before the score exists
+      run.marking = true; sec.classList.add('marking'); sec.classList.remove('exam');
+      $('qz-label').textContent = T.markLabel(run.label); modeTag();
+      show(run.list.indexOf(todo[0]), false); belowBar($('qz-grid')); return;
+    }
+    done();
+  }
+  function endMarking() {
+    if (!run || !run.marking) return;
+    var todo = run.list.filter(function (q) { return q.dataset.kind === 'open' && S(q).self == null; });
+    if (todo.length && !confirm(T.unmarkedQ(todo.length))) { show(run.list.indexOf(todo[0]), true, true); return; }
+    todo.forEach(function (q) { S(q).self = 0; });
+    run.marking = false; sec.classList.remove('marking'); done();
+  }
+  function snapOf(list) { var o = {}; list.forEach(function (q) { var i = q.dataset.i; if (st[i]) o[i] = JSON.parse(JSON.stringify(st[i])); }); return o; }
+  function commit(list, snap) {   // per-question history: only when a run (or a whole simulation) is submitted
+    var res = {};
+    list.forEach(function (q) { var v = score(q, snap ? snap[q.dataset.i] || {} : null); if (v == null) return;
+      var k = q.dataset.key, h = hist[k] || (hist[k] = { tries: 0, right: 0 }), g = grade3(q, v);
+      h.tries++; if (g === 'full') h.right++; h.last = g; h.at = Date.now(); res[q.dataset.i] = g; });
+    return res;
+  }
+  function done() {
+    run.list.forEach(paint);
+    var r = tally(run.list), dur = run.dur || Math.round((Date.now() - run.t0) / 1000);
+    if (run.sim) { var cb = run.cb, out = { r: r, list: run.list, snap: snapOf(run.list), dur: dur }; run = null; sec.classList.remove('sim', 'marking', 'reviewing'); if (cb) cb(out); return; }
+    var res = commit(run.list);
+    runs.push({ t: run.label, pct: r.pct, sc: Math.round(Math.max(0, r.sc) * 100) / 100, mx: r.mx, n: run.list.length, f: r.f, mode: run.mode, mins: run.mins, dur: dur, at: Date.now() });
+    saveHist();
+    last = { r: r, label: run.label, list: run.list, dur: dur, hints: Object.keys(run.hints).length, mode: run.mode, mins: run.mins, idx: runs.length - 1, res: res, cs: run.cs };
+    run = null; goHome();
+  }
+  function rescore(q) {   // a mark changed while reviewing the run just submitted
+    var r = tally(last.list); last.r = r; var e = runs[last.idx];
+    if (e) { e.pct = r.pct; e.sc = Math.round(Math.max(0, r.sc) * 100) / 100; e.f = r.f; }
+    var h = hist[q.dataset.key], od = last.res[q.dataset.i], nw = grade3(q, score(q));
+    if (h && od && od !== nw) { if (od === 'full') h.right--; if (nw === 'full') h.right++; h.last = nw; last.res[q.dataset.i] = nw; }
+    saveHist();
+  }
+  function reviewList(list, lab, opt) {
+    opt = opt || {};
+    if (opt.snap) st = JSON.parse(JSON.stringify(opt.snap));
+    run = { list: list, mode: 'study', mins: 0, label: lab, t0: Date.now(), hints: {}, review: true, marking: false, sim: 0, cb: null, noHeads: !!opt.noHeads, cs: '', locked: !!opt.locked };
+    Q.forEach(function (q) { q.classList.toggle('hide', list.indexOf(q) < 0); });
+    Object.keys(HEAD).forEach(function (t) { HEAD[t].classList.toggle('hide', !list.some(function (q) { return q.dataset.test === t; }) || run.noHeads); });
+    sec.classList.remove('home-on', 'exam', 'marking', 'sim'); sec.classList.add('reviewing');
+    $('qz-label').textContent = T.reviewing(lab); modeTag(); list.forEach(paint);
+    page = 0; show(0, false); startTimer(); belowBar($('qz-grid'));
+  }
+  function review() { if (last) reviewList(last.list, last.label); }
+  function exitRun() {
+    if (!run || run.marking) return;
+    if (run.sim) { if (!confirm(T.simExitQ)) return; abortSim(); return; }
+    if (!run.review && pages().some(answered) && !confirm(T.exitQ)) return;
+    var wasReview = run.review; stopTimer(); run = null; if (!wasReview) { last = null; clearAll(); } goHome();
+  }
+
+  // ---------- setup screen, results and progress ----------
+  function chip(g, v, lab, on, n) { return '<button type="button" class="qs-chip' + (on ? ' on' : '') + '" data-g="' + g + '" data-v="' + v + '" aria-pressed="' + on + '">' + lab + (n != null ? ' <small>' + n + '</small>' : '') + '</button>'; }
+  function cls(p) { return p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad'; }
+  function bars(by) { return '<div class="qh-bd">' + Object.keys(by).sort(function (a, b) { return a - b; }).map(function (u) { var b = by[u], p = b.mx ? Math.max(0, Math.round(100 * b.sc / b.mx)) : 0;
+    return '<div><span>' + esc(uname(u)) + '</span><b>' + p + '%</b><i><b style="width:' + p + '%"></b></i></div>'; }).join('') + '</div>'; }
+  function renderHome() {
+    var h = '';
+    if (last) { var r = last.r;
+      h += '<div class="qh-result" id="qz-result"><h3>' + T.resH + esc(last.label) + '</h3><span class="big">' + r.pct + '%</span>' + T.ptsOf(fmt(Math.max(0, r.sc)), fmt(r.mx)) +
+        '<div class="meta">' + T.resMeta(r, mmss(last.dur), last.hints) + '</div>' + bars(r.by) +
+        '<div class="row"><button type="button" class="qbtn" data-act="review">' + T.bReview + '</button>' + (r.f < last.list.length ? '<button type="button" class="qbtn ghost" data-act="missed">' + T.bMissed + '</button>' : '') +
+        '<button type="button" class="qbtn ghost" data-act="again">' + T.bAgain + '</button><button type="button" class="qbtn ghost" data-act="new">' + T.bNew + '</button></div></div>'; }
+    var whole = cfg.cs && HEAD[cfg.cs], p = pool(), n = whole ? caseList(cfg.cs).length : runSize(p);
+    var nWrong = pool(with_({ only: 'wrong' })).length, nFresh = pool(with_({ only: 'fresh' })).length;
+    var cases = Object.keys(HEAD).filter(function (t) { return kindOf(t) !== 'sheet'; });
+    h += '<div class="qs-panel' + (whole ? ' qs-whole' : '') + '"><h3 class="qs-title">' + T.setH + '</h3><ol class="qs-how">' + T.how.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      '<p class="qh-sub">' + T.s1 + '</p>' +
+      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lSrc + '</span>' + SRC.map(function (x) { return chip('src', x, T.srcL[x], cfg.src.indexOf(x) >= 0, pool(with_({ src: [x], units: ALLU, only: 'all' })).length); }).join('') + '</div>' +
+      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lUnit + '</span>' + ALLU.map(function (u) { var k = pool(with_({ units: [u], only: 'all' })).length; return k ? chip('units', u, esc(TOPN[u]), cfg.units.indexOf(u) >= 0, k) : ''; }).join('') +
+        '<button type="button" class="qs-link" data-all="1">' + T.all + '</button><button type="button" class="qs-link" data-all="0">' + T.noneU + '</button></div>' +
+      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lOnly + '</span>' + chip('only', 'all', T.oAll, cfg.only === 'all', pool(with_({ only: 'all' })).length) + chip('only', 'wrong', T.oWrong, cfg.only === 'wrong', nWrong) + chip('only', 'fresh', T.oFresh, cfg.only === 'fresh', nFresh) + '</div>' +
+      '<div class="qs-row"><span class="qs-lab">' + T.lCase + '</span><select id="qs-case" class="qs-sel"><option value="">' + T.mix + '</option>' +
+        cases.map(function (t) { return '<option value="' + t + '"' + (cfg.cs === t ? ' selected' : '') + '>' + esc(nameOf(t)) + ' (' + caseList(t).length + ')</option>'; }).join('') + '</select></div>' +
+      (whole ? '<p class="qs-note">' + T.wholeNote(n) + '</p>' : '') +
+      '<p class="qh-sub">' + T.s2 + '</p><div class="qs-row"><span class="qs-lab">' + T.lMode + '</span>' + chip('mode', 'study', T.mStudy, cfg.mode === 'study') + chip('mode', 'exam', T.mExam, cfg.mode === 'exam') + '</div>' +
+      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lSize + '</span>' + ['10', '20', '30', 'all'].map(function (v) { return chip('n', v, v === 'all' ? T.all : T.qn(v), cfg.n === v); }).join('') + '</div>' +
+      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lOrder + '</span>' + chip('order', 'shuffle', T.shuffled, cfg.order === 'shuffle') + chip('order', 'set', T.inOrder, cfg.order === 'set') + '</div>' +
+      (cfg.mode === 'exam' ? '<div class="qs-row"><span class="qs-lab">' + T.lTimer + '</span>' + [10, 15, 30, 45, 60, 90, 0].map(function (m) { return chip('mins', m, m ? m + ' min' : T.noTimer, cfg.mins === m); }).join('') + '</div>' : '') +
+      '<button type="button" class="qbtn qs-start"' + (n ? '' : ' disabled') + '>' + T.startB(n) + '</button> <span class="qs-sum">' + esc(whole ? T.caseL(nameOf(cfg.cs)) : label()) + '</span>' +
+      (n ? '' : '<p class="qs-note">' + T.noMatch + (cfg.only === 'wrong' ? T.noWrong : '') + '</p>') + '</div>' +
+      '<div class="qs-fin"><span>' + T.finBox + '</span><button type="button" class="qbtn qs-final" data-act="final">' + T.finGo + '</button></div>';
+    h += dash();
+    var home = $('qz-home'); home.innerHTML = h;
+    home.querySelectorAll('.qs-chip').forEach(function (b) { b.onclick = function () { var g = b.dataset.g, v = b.dataset.v;
+      if (g === 'src' || g === 'units') { var arr = cfg[g], i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+      else if (g === 'mins') cfg.mins = parseInt(v, 10); else cfg[g] = v;
+      if (g !== 'mode' && g !== 'mins') cfg.cs = '';
+      saveCfg(); renderHome(); }; });
+    home.querySelectorAll('.qs-link').forEach(function (b) { b.onclick = function () { cfg.units = b.dataset.all === '1' ? ALLU.slice() : []; cfg.cs = ''; saveCfg(); renderHome(); }; });
+    $('qs-case').onchange = function () { cfg.cs = this.value; saveCfg(); renderHome(); };
+    home.querySelector('.qs-start').onclick = startFromSetup;
+    var clr = home.querySelector('#qd-clear'); if (clr) clr.onclick = function () { if (confirm(T.clearQ)) { runs = []; hist = {}; saveHist(); renderHome(); } };
+    home.querySelectorAll('[data-retry]').forEach(function (b) { b.onclick = function () { var ks = b.dataset.retry.split('\n'); startRun(Q.filter(function (q) { return ks.indexOf(q.dataset.key) >= 0; }), T.missL); }; });
+    home.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { var a = b.dataset.act;
+      if (a === 'final') { openFinal(); return; }
+      if (!last) return;
+      if (a === 'review') review();
+      else if (a === 'missed') { var L = last.list.filter(function (q) { var v = score(q); return v == null || v < ptsOf(q) - 1e-9; }); startRun(L, T.retryL(last.label), { mode: last.mode, mins: last.mins }); }
+      else if (a === 'again') startRun(last.list.slice(), last.label, { mode: last.mode, mins: last.mins, cs: last.cs });
+      else { last = null; run = null; clearAll(); renderHome(); jumpTo(sec.getBoundingClientRect().top + window.scrollY - 64); } }; });
+  }
+  function dash() {
+    var ks = Object.keys(hist), mast = ks.filter(function (k) { return hist[k].last === 'full'; }).length, wrong = ks.length - mast;
+    var avg = runs.length ? Math.round(runs.reduce(function (a, r) { return a + r.pct; }, 0) / runs.length) : 0;
+    var best = runs.length ? Math.max.apply(null, runs.map(function (r) { return r.pct; })) : 0;
+    var vals = [runs.length, runs.length ? avg + '%' : '–', runs.length ? best + '%' : '–', mast + ' / ' + Q.length, wrong];
+    var h = '<p class="qh-sub" id="qz-progress">' + T.progH + '</p><div class="qd-tiles">' + T.tiles.map(function (t, i) { return '<div class="qd-tile"><span>' + t + '</span><b>' + vals[i] + '</b></div>'; }).join('') + '</div>';
+    var worst = Q.filter(function (q) { var x = hist[q.dataset.key]; return x && x.tries > x.right; }).sort(function (a, b) { var A = hist[a.dataset.key], B = hist[b.dataset.key]; return (B.tries - B.right) - (A.tries - A.right) || (B.at || 0) - (A.at || 0); }).slice(0, 8);
+    if (worst.length) h += '<p class="qh-sub">' + T.missH + '</p><ul class="qm-list">' + worst.map(function (q) { var x = hist[q.dataset.key]; return '<li><b>' + esc(num(q)) + '</b> ' + esc((q.querySelector('.q-topic') || {}).textContent || '') + ' <i>' + esc(nameOf(q.dataset.test)) + '</i><span>' + T.missN(x.tries - x.right, x.tries) + '</span></li>'; }).join('') +
+      '</ul><button type="button" class="qbtn ghost qm-retry" data-retry="' + esc(worst.map(function (q) { return q.dataset.key; }).join('\n')) + '">' + T.retryN(worst.length) + '</button>';
+    var by = {}; runs.forEach(function (r) { (by[r.t] = by[r.t] || []).push(r); });
+    var keys = Object.keys(by);
+    if (keys.length) {
+      h += '<div class="qd-bars">' + keys.slice(-12).map(function (k) { var rs = by[k], lt = rs[rs.length - 1].pct, bst = Math.max.apply(null, rs.map(function (r) { return r.pct; }));
+        return '<div class="qd-row"><span class="qd-name">' + esc(k) + '</span><span class="qd-bar"><i class="qd-best" style="width:' + bst + '%"></i><i class="qd-last ' + cls(lt) + '" style="width:' + lt + '%"></i></span><span class="qd-num">' + lt + '% <small>' + T.best + bst + '%</small></span><span class="qd-dots">' +
+          rs.slice(-8).map(function (r) { return '<i class="' + cls(r.pct) + '" title="' + new Date(r.at).toLocaleString() + ': ' + r.pct + '%"></i>'; }).join('') + '</span></div>'; }).join('') + '</div>';
+      h += '<details class="qd-runs"><summary>' + T.runsH(runs.length) + '</summary><table><thead><tr>' + T.th.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        runs.slice().reverse().slice(0, 50).map(function (r) { var d = new Date(r.at);
+          return '<tr><td>' + d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</td><td>' + esc(r.t) + '</td><td>' + (r.mode === 'exam' ? T.exam(r.mins) : T.study) + '</td><td class="' + cls(r.pct) + '"><b>' + r.pct + '%</b> (' + fmt(r.sc) + ' / ' + fmt(r.mx) + ')</td><td>' + r.f + ' / ' + r.n + '</td><td>' + mmss(r.dur || 0) + '</td></tr>'; }).join('') +
+        '</tbody></table><button type="button" class="qbtn ghost" id="qd-clear">' + T.clear + '</button></details>';
+    } else h += '<p class="qd-empty">' + T.empty + '</p>';
+    return h;
+  }
+  function goHome(noScroll) {
+    stopTimer(); run = null; $('qz-timer').hidden = true;
+    sec.classList.add('home-on'); sec.classList.remove('exam', 'reviewing', 'marking', 'sim');
+    renderHome(); renderFinal(); updateBack();
+    if (!noScroll) jumpTo(sec.getBoundingClientRect().top + window.scrollY - 64);
+  }
+
+  // ---------- help: jump to the theory and back ----------
+  var back = document.createElement('button'); back.type = 'button'; back.id = 'qz-back'; back.hidden = true; document.body.appendChild(back);
+  function updateBack() { back.hidden = !run || !!run.sim; if (run) back.textContent = T.backTo(page + 1, pages().length); }
+  back.onclick = function () { var b = document.querySelector('#view-switch button[data-view="quiz"]'); if (b) b.click(); setTimeout(function () { if (run) show(page, true, true); }, 80); };
+  function goTheory(ref) {
+    var b = document.querySelector('#view-switch button[data-view="key"]'); if (b) b.click();
+    // html has scroll-behavior: smooth, and a smooth scroll is cancelled by the next scroll call: jump instantly, twice (late layout)
+    function go() { var el = document.getElementById(ref); if (!el) return; var d = el.closest('details'); if (d) d.open = true;
+      // a chapter's first step: show the chapter title too, unless the chapter's intro would push the step down the screen
+      var h = el.previousElementSibling, y = el.getBoundingClientRect().top;
+      if (h && h.classList.contains('chapter-h') && y - h.getBoundingClientRect().top < window.innerHeight * 0.3) y = h.getBoundingClientRect().top;
+      jumpTo(y + window.scrollY - 70); }
+    setTimeout(go, 120); setTimeout(go, 400);
+  }
+  sec.addEventListener('click', function (e) { var a = e.target.closest('a.qref'); if (!a) return; e.preventDefault(); e.stopPropagation(); goTheory(a.getAttribute('href').slice(1)); });
+
+  // ---------- final simulation ----------
+  function finalOn() { return document.body.classList.contains('pq-final'); }
+  function simCases() { return Object.keys(HEAD).filter(function (t) { return kindOf(t) !== 'sheet' && HEAD[t].querySelector('details.case-st') && caseList(t).length >= 6; }); }
+  function pickCase() {
+    var all = simCases(), lastCs = sims.length ? sims[sims.length - 1].cs : null, started = null, used = {};
+    try { started = localStorage.getItem(KSIML); } catch (e) {}
+    sims.forEach(function (r) { used[r.cs] = (used[r.cs] || 0) + 1; });
+    var c = all.filter(function (t) { return t !== lastCs && t !== started; }); if (!c.length) c = all.filter(function (t) { return t !== lastCs; }); if (!c.length) c = all;
+    var lo = Math.min.apply(null, c.map(function (t) { return used[t] || 0; })); c = c.filter(function (t) { return (used[t] || 0) === lo; });
+    return c[Math.floor(Math.random() * c.length)];
+  }
+  function pickPart1(cs, n) {   // up to 3 theory questions of the cases (different units), the rest from the study sheet (one per tool, spread over the phases)
+    var mc = Q.filter(function (q) { return q.dataset.kind !== 'open' && q.dataset.test !== cs; });
+    var out = [], us = {}, tools = {}, ph = {};
+    shuffle(mc.filter(function (q) { return kindOf(q.dataset.test) !== 'sheet'; })).forEach(function (q) { if (out.length < Math.min(3, n) && !us[q.dataset.unit]) { us[q.dataset.unit] = 1; out.push(q); } });
+    var cap = Math.ceil((n - out.length) / 4) + 1;
+    shuffle(mc.filter(function (q) { return kindOf(q.dataset.test) === 'sheet'; })).forEach(function (q) { var t = q.dataset.tool, p = q.dataset.phase;
+      if (out.length >= n || tools[t] || (ph[p] || 0) >= cap) return; tools[t] = 1; ph[p] = (ph[p] || 0) + 1; out.push(q); });
+    shuffle(mc).forEach(function (q) { if (out.length < n && out.indexOf(q) < 0) out.push(q); });
+    return shuffle(out);
+  }
+  function startFinal(o) {
+    o = o || {};
+    if (F || (run && !run.review)) return false;
+    var cs = o.cs && HEAD[o.cs] ? o.cs : pickCase(); if (!cs) return false;
+    F = { t0: Date.now(), cs: cs, m1: o.mins1 != null ? o.mins1 : 15, m2: o.mins2 != null ? o.mins2 : 90, p1: null, p2: null };
+    try { localStorage.setItem(KSIML, cs); } catch (e) {}
+    simMsg = ''; lastSim = null;
+    showQuiz(); document.body.classList.add('pq-final');
+    return startRun(pickPart1(cs, o.n1 || 10), T.simP1, { mode: 'exam', mins: F.m1, sim: 1, noHeads: true, cb: part1Done });
+  }
+  function part1Done(r) { if (!F) return; F.p1 = r; startRun(caseList(F.cs), T.simP2(nameOf(F.cs)), { mode: 'exam', mins: F.m2, sim: 2, cs: F.cs, cb: part2Done }); }
+  function part2Done(r) {
+    if (!F) return; F.p2 = r;
+    var a = F.p1.r, b = r.r, g1 = a.mx ? 2 * Math.max(0, a.sc) / a.mx : 0, g2 = b.mx ? 8 * Math.max(0, b.sc) / b.mx : 0;
+    F.g = Math.round(10 * (g1 + g2)) / 10; F.g1 = g1; F.g2 = g2; F.dur = Math.round((Date.now() - F.t0) / 1000);
+    commit(F.p1.list, F.p1.snap); commit(r.list, r.snap); saveHist();
+    sims.push({ at: Date.now(), g: F.g, p1: a.pct, p2: b.pct, cs: F.cs, name: nameOf(F.cs), dur: F.dur }); put(KSIM, sims.slice(-50));
+    lastSim = F; F = null; clearAll(); goHome();
+  }
+  function abortSim(quiet) { F = null; stopTimer(); run = null; clearAll(); simMsg = T.cancelled; goHome(!!quiet); }
+  function merge(a, b) { var o = {}; [a, b].forEach(function (x) { Object.keys(x).forEach(function (u) { var t = o[u] || (o[u] = { sc: 0, mx: 0 }); t.sc += x[u].sc; t.mx += x[u].mx; }); }); return o; }
+  function renderFinal() {
+    var box = $('fs-home'); if (!box) return;
+    var h = '<p class="fs-back"><button type="button" class="qs-link" data-f="bank">' + T.toBank + '</button></p><h1>' + T.fsH + '</h1><p class="lede">' + T.fsLede + '</p>';
+    if (simMsg) h += '<p class="fs-msg">' + simMsg + '</p>';
+    if (lastSim) { var a = lastSim.p1, b = lastSim.p2;
+      h += '<div class="qh-result" id="fs-result"><h3>' + esc(T.fsDone(nameOf(lastSim.cs))) + '</h3><span class="fs-grade">' + lastSim.g.toFixed(1) + ' / 10</span>' +
+        '<div class="meta">' + T.fsMeta({ f: a.r.f, n: a.r.n, g: fmt(lastSim.g1), pct: a.r.pct, t: mmss(a.dur) }, { sc: fmt(Math.max(0, b.r.sc)), mx: fmt(b.r.mx), g: fmt(lastSim.g2), pct: b.r.pct, t: mmss(b.dur) }) + '</div>' +
+        bars(merge(a.r.by, b.r.by)) +
+        '<div class="row"><button type="button" class="qbtn" data-f="r2">' + T.fsR2 + '</button><button type="button" class="qbtn ghost" data-f="r1">' + T.fsR1 + '</button><button type="button" class="qbtn ghost" data-f="start">' + T.fsNew + '</button></div></div>'; }
+    h += '<div class="fs-parts"><div class="fs-part"><span class="t">' + T.p1t + '</span><h3>' + T.p1h + '</h3><ul>' + T.p1.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="fs-part"><span class="t">' + T.p2t + '</span><h3>' + T.p2h + '</h3><ul>' + T.p2.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+      '<button type="button" class="qbtn fs-start" data-f="start">' + T.fsStart + '</button><p class="fs-note">' + T.fsNote + '</p>';
+    if (sims.length) h += '<p class="qh-sub">' + T.fsHist + '</p><table class="fs-table"><thead><tr>' + T.fsTh.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      sims.slice().reverse().slice(0, 30).map(function (r) { var d = new Date(r.at);
+        return '<tr><td>' + d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</td><td class="' + cls(r.g * 10) + '"><b>' + r.g.toFixed(1) + '</b></td><td>' + r.p1 + '%</td><td>' + esc(HEAD[r.cs] ? nameOf(r.cs) : (r.name || r.cs)) + ': ' + r.p2 + '%</td><td>' + mmss(r.dur) + '</td></tr>'; }).join('') + '</tbody></table>';
+    box.innerHTML = h;
+    box.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { var f = b.dataset.f;
+      if (f === 'bank') closeFinal();
+      else if (f === 'start') startFinal();
+      else if (f === 'r1' && lastSim) reviewList(lastSim.p1.list, T.simP1, { snap: lastSim.p1.snap, locked: true, noHeads: true });
+      else if (f === 'r2' && lastSim) reviewList(lastSim.p2.list, T.simP2(nameOf(lastSim.cs)), { snap: lastSim.p2.snap, locked: true }); }; });
+  }
+  // the final simulation as a page of its own (route /practice/final/); returns false when the user chooses to stay
+  function setFinal(on) {
+    on = !!on;
+    if (on === finalOn()) { if (!run) renderFinal(); return true; }
+    if (F && !on) { if (!confirm(T.simExitQ)) return false; F = null; stopTimer(); run = null; clearAll(); simMsg = T.cancelled; }
+    if (on && run && !run.review) { if (pages().some(answered) && !confirm(T.exitQ)) return false; last = null; clearAll(); }
+    run = null; if (!on) simMsg = '';
+    document.body.classList.toggle('pq-final', on); goHome(true);
+    return true;
+  }
+  function showQuiz() { var qb = document.querySelector('#view-switch button[data-view="quiz"]'); if (qb && !document.body.classList.contains('view-quiz')) qb.click(); }
+  function openFinal() { if (F) { showQuiz(); return; } if (setFinal(true)) { showQuiz(); jumpTo(0); } }
+  function closeFinal() { if (setFinal(false)) jumpTo(0); }
+  window.__codeFinal = setFinal;
+  window.__codeGuard = function (r) { if (!F || r === 'practice/final') return true; if (!confirm(T.simExitQ)) return false; abortSim(true); return true; };
+  // switching view in the middle of a simulation cancels it (after asking)
+  var vs = $('view-switch');
+  if (vs) vs.addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (!b || !F || b.dataset.view === 'quiz') return;
+    if (!confirm(T.simExitQ)) { e.stopImmediatePropagation(); e.preventDefault(); return; } abortSim(true); }, true);
+  // leaving Practice also leaves the simulation page (nothing runs there by then): the Practice button always opens the bank
+  new MutationObserver(function () { var c = document.body.classList; if (c.contains('pq-final') && !c.contains('view-quiz') && !F) c.remove('pq-final'); })
+    .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // the landing card's "go to the final simulation" link sits inside the Practice card: catch it before the card's own link
+  document.addEventListener('click', function (e) { var f = e.target.closest && e.target.closest('.lc-fin'); if (!f) return; e.preventDefault(); e.stopPropagation(); openFinal(); }, true);
+
+  // ---------- sidebar and run bar ----------
+  $('qz-exit').addEventListener('click', exitRun);
+  $('qz-submit').addEventListener('click', function () { if (run && run.marking) endMarking(); else finish(false); });
+  ['qz-toc-home', 'qz-toc-dash'].forEach(function (id) { var a = $(id); if (a) a.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); showQuiz();
+    if (run && !run.review) { show(page, true, true); return; }
+    if (finalOn()) { if (!setFinal(false)) return; } else if (run) goHome(true);
+    var d = id === 'qz-toc-dash' ? $('qz-progress') : sec; jumpTo(d.getBoundingClientRect().top + window.scrollY - (id === 'qz-toc-dash' ? 90 : 64)); }); });
+  var tf = $('qz-toc-final'); if (tf) tf.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (run && run.sim) { showQuiz(); show(page, true, true); return; } openFinal(); });
+  document.querySelectorAll('a.qz-case-link').forEach(function (a) { a.addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation(); var t = a.dataset.case; if (!HEAD[t]) return;
+    if (F) { if (!confirm(T.simExitQ)) return; F = null; simMsg = ''; }
+    else if (run && !run.review && pages().some(answered) && !confirm(T.exitQ)) return;
+    document.body.classList.remove('pq-final'); showQuiz();
+    startRun(caseList(t), T.caseL(nameOf(t)), { cs: t }); }); });
+
+  // hooks for build/test_page.py
+  window.__bank = { state: function () { return { run: run && { n: run.list.length, page: page, mode: run.mode, review: run.review, marking: run.marking, sim: run.sim, hints: Object.keys(run.hints).length, mins: run.mins,
+                      keys: run.list.map(function (q) { return q.dataset.key; }) }, last: last && { pct: last.r.pct, n: last.list.length, hints: last.hints, label: last.label }, answers: Object.keys(st).length }; },
+                    start: startFromSetup, cfg: function (o) { for (var k in o) cfg[k] = o[k]; saveCfg(); renderHome(); }, finish: finish, endMarking: endMarking, show: show };
+  window.__final = { start: startFinal, state: function () { return { on: finalOn(), running: !!F, cs: F && F.cs, last: lastSim && { g: lastSim.g, cs: lastSim.cs }, sims: sims.length, msg: simMsg }; }, cases: simCases, pickCase: pickCase };
+  if (window.__codeRoute === 'practice/final') document.body.classList.add('pq-final');
+  goHome(true);
+})();
+
+/* Real URLs for the views. app.js reads ?v= (written by the folder pages and 404.html) or a known path suffix into __codeRoute;
+   here the page shows that view, rewrites the address to base + route + '/', pushes a new entry when the view changes and
+   switches views on Back and Forward. History is only touched on http(s), never on file://.
+   The Spanish edition (es/index.html, served at base + 'es/') works the same way under its own base. */
+(function () {
+  var sw = document.getElementById('view-switch'); if (!sw) return;
+  function clk(v) { var b = sw.querySelector('button[data-view="' + v + '"]'); if (b && !document.body.classList.contains('view-' + v)) b.click(); }
+  function fin(on) { if (window.__codeFinal) return window.__codeFinal(on) !== false; document.body.classList.toggle('pq-final', on); return true; }
+  var GO = {
+    'theory': function () { clk('key'); },
+    'framework': function () { clk('frame'); },
+    'summary': function () { clk('summary'); },
+    'practice': function () { clk('quiz'); fin(false); },
+    'practice/final': function () { clk('quiz'); fin(true); }
+  };
+  function now() { var c = document.body.classList;
+    if (c.contains('view-quiz')) return c.contains('pq-final') ? 'practice/final' : 'practice';
+    if (c.contains('view-summary')) return 'summary'; if (c.contains('view-frame')) return 'framework'; return 'theory'; }
+  function routeOf(el) { var c = el.closest('.cheat'); if (!c) return 'theory';
+    return { 'cheat-quiz': el.closest('#fs-home') ? 'practice/final' : 'practice', 'cheat-summary': 'summary', 'cheat-frame': 'framework' }[c.id] || 'theory'; }
+  function hashEl() { var h = location.hash; if (h.length < 2) return null; try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } }
+  var http = /^https?:$/.test(location.protocol), last = null;
+  function base() { return window.__codeBase || '/'; }
+  function url(r) { return base() + r + '/'; }
+  function fromPath() { var p = location.pathname.replace(/[^\/]*\.html?$/, ''), b = base(); var r = p.indexOf(b) === 0 ? p.slice(b.length).replace(/\/+$/, '') : ''; return GO[r] ? r : 'theory'; }
+  // the EN/ES pill: open the other edition on the same view and hash (English at base, Spanish at base + 'es/'), without the welcome
+  function langHref() {
+    var es = /^es/.test(document.documentElement.lang || ''), r = now(), h = location.hash;
+    if (http) { var b = base(), ob = es ? b.replace(/es\/$/, '') : b + 'es/'; return ob + r + '/?nointro' + h; }
+    return (es ? '../index.html' : 'es/index.html') + '?v=' + r + '&nointro' + h;
+  }
+  var lk = sw.querySelector('a.vs-lang');
+  if (lk) ['mousedown', 'touchstart', 'focus', 'click'].forEach(function (ev) { lk.addEventListener(ev, function () { lk.href = langHref(); }, { passive: true }); });
+  function apply(r, keepScroll) { (GO[r] || GO.theory)(); if (!keepScroll) { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } } }
+  function init() {
+    var r = window.__codeRoute, t = hashEl();
+    if (!r && t) r = routeOf(t);
+    if (r && r !== now()) apply(r, !!t);
+    last = now(); if (http) history.replaceState({ r: last }, '', url(last) + location.hash);
+    new MutationObserver(function () { var n = now(); if (n === last) return; last = n;
+      if (http) { var h = hashEl(); history.pushState({ r: n }, '', url(n) + (h && routeOf(h) === n ? location.hash : '')); } })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('popstate', function () { var r = fromPath(); if (r === now()) { last = r; return; }
+      if (window.__codeGuard && !window.__codeGuard(r)) { if (http) history.pushState({ r: now() }, '', url(now())); last = now(); return; }
+      apply(r, false); last = now(); });
+    window.__codeRouter = { now: now, url: url, fromPath: fromPath, langHref: langHref };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
 })();

@@ -1,5 +1,5 @@
 """Unit 1: the exam case, map and method. (Exemplar unit: the other units follow this layout.)"""
-from svg import Svg
+from svg import Svg, C, TONES
 
 N = 1
 TITLE = "The exam case: map and method"
@@ -42,7 +42,7 @@ SM_BIG = dict(
 # ------------------------------------------------------------------ figures
 def fig_process():
     s = Svg(640, 342, "Strategy process: mission and objectives on top; analysis, formulation and implementation with their tools; control loops back to analysis.")
-    s.box(20, 12, 600, 34, "**Mission · vision · values · objectives**  (Unit 2): they set the direction for everything below", tone="blue", size=12)
+    s.box(20, 12, 600, 34, "**Mission; vision; values; objectives**  (Unit 2): they set the direction for everything below", tone="blue", size=12)
     cols = [
         (20, "1. Analysis", "Where are we?", "solid_blue",
          [("External", "PESTEL, five forces, Diamond, strategic groups"), ("Internal", "value chain, VRIO, BCG, GE and ADL portfolios"), ("Synthesis", "SWOT (DAFO)")], "Units 3, 4 and 5"),
@@ -136,7 +136,7 @@ def fig_tree():
 
 def mini_tree():
     s = Svg(200, 110, "Four grey branches on the left joined by arrows to four blue tools on the right.")
-    pairs = [("Market", "PESTEL"), ("Competition", "Five forces"), ("Company", "VRIO"), ("Execution", "7S · BSC")]
+    pairs = [("Market", "PESTEL"), ("Competition", "Five forces"), ("Company", "VRIO"), ("Execution", "7S, BSC")]
     for i, (a, b) in enumerate(pairs):
         y = 6 + i * 26
         s.box(4, y, 78, 20, a, tone="grey", size=9.5, rx=5)
@@ -237,7 +237,207 @@ def mini_answer():
         s.box(x, 42, 52, 22, "Argument", tone="blue", size=9, rx=5)
         s.box(x + 4, 74, 44, 18, "data", tone="grey", size=9, rx=4)
         s.line(x + 26, 64, x + 26, 74, color="muted")
-    s.text(100, 105, "what · how · when · KPI", size=9, color="green", bold=True)
+    s.text(100, 105, "what; how; when; KPI", size=9, color="green", bold=True)
+    return s.render()
+
+
+# ------------------------------------------------------------------ backup slides
+def _step(s, x, y, w, h, n, text, tone="white", ntone="solid_blue", size=10.5):
+    """A numbered calculation step: a box with a number disc on the left and wrapped text."""
+    f, st, _ = TONES[tone]
+    s.rect(x, y, w, h, fill=f, stroke=st, rx=7)
+    s.circle(x + 17, y + h / 2, 10, tone=ntone, text=n, size=10.5, bold=True)
+    s.box(x + 30, y, w - 32, h, text, tone="none", size=size, align="start", pad=4)
+
+
+def fig_termo_process():
+    s = Svg(640, 232, "Termoibérica's plan through the four phases: a sound 2022 analysis, a target of 30 percent of revenue abroad by 2027, "
+                      "an implementation copied from Spain, and 2026 control showing 9.9 percent abroad against 18 percent planned, which "
+                      "sends the company back to analysis.")
+    ph = [("1. Analysis, 2022", "23% share of the Iberian market; Asian rivals 20% cheaper", "blue", "✓ sound diagnosis", "green"),
+          ("2. Formulation", "go abroad to Mexico, Chile and Morocco: 30% of revenue outside Iberia by 2027", "orange", "! target too high", "orange"),
+          ("3. Implementation", "structure, systems and incentives copied from Spain; decisions taken in Paterna", "red", "✗ where it broke", "red"),
+          ("4. Control, 2026", "abroad is 9.9% of sales against 18% planned; all three subsidiaries lose money", "grey", "→ back to analysis", "blue")]
+    w, gap = 132, 24
+    for i, (t, b, tone, verdict, vt) in enumerate(ph):
+        x = 20 + i * (w + gap)
+        s.pill(x + w / 2, 10, verdict, tone=vt, size=10.5, anchor="middle")
+        s.box(x, 40, w, 110, b, title=t, tone=tone, size=10.5, title_size=11, valign="top")
+        if i:
+            s.arrow(x - gap + 1, 95, x - 1, 95, color="fg", sw=1.4)
+    xa, xc = 20 + w / 2, 20 + 3 * (w + gap) + w / 2
+    s.path("M%s,151 L%s,180 L%s,180 L%s,151" % (xc, xc, xa, xa), color="red", sw=1.5, dash="5 3", head="end")
+    s.text(320, 200, "control: 9.9% against 18% → diagnose why with the 7S (10.2.1) and correct", size=10.5, color="red")
+    s.text(320, 222, "The diagnosis was right; the plan failed in implementation (10.1.1).", size=10.5, color="muted", italic=True)
+    return s.render()
+
+
+def fig_inditex_levels():
+    s = Svg(640, 280, "Inditex at three levels: the group decides which brands and countries; Zara competes on differentiation and Lefties "
+                      "on low prices; each brand's functions are tuned to its way of competing.")
+    for t, tone, y, h in [("Corporate", "solid_blue", 14, 50), ("Competitive", "solid_orange", 96, 74), ("Functional", "solid_green", 204, 62)]:
+        s.box(20, y, 110, h, t, tone=tone, size=12, bold=True)
+    s.box(150, 14, 470, 50, "Inditex group: which brands and formats, in which countries, and what they share", tone="blue", size=11.5)
+    biz = [(150, "Zara", "Differentiation: the latest fashion in stores within weeks, through a quick-response chain",
+            "design, sourcing and logistics tuned to speed (4.2.1)"),
+           (395, "Lefties", "Cost leadership: low prices for price-sensitive shoppers",
+            "sourcing, stores and marketing tuned to low cost")]
+    s.line(385, 64, 385, 80, color="muted", sw=1.3)
+    s.line(262.5, 80, 507.5, 80, color="muted", sw=1.3)
+    for x, n, comp, fn in biz:
+        s.line(x + 112.5, 80, x + 112.5, 96, color="muted", sw=1.3)
+        s.box(x, 96, 225, 74, comp, title=n, tone="orange", size=10.5, title_size=11.5)
+        s.line(x + 112.5, 170, x + 112.5, 204, color="muted", sw=1.3)
+        s.box(x, 204, 225, 62, fn, title=n + ": functions", tone="green", size=10.5, title_size=11)
+    return s.render()
+
+
+def fig_question_triage():
+    s = Svg(640, 292, "Five Termoibérica case questions sorted by level: buying the distributor and closing Morocco are corporate; competing "
+                      "against Asian manufacturers and in Chile are competitive; the country managers' bonus is functional.")
+    qs = ["Should Termoibérica buy its distributor?", "Should it close Morocco?",
+          "How does it compete against Asian manufacturers?", "How should it compete in Chile against well-known brands?",
+          "Which indicators should drive the country managers' bonus?"]
+    lv = [(14, 90, "Corporate", "which businesses and countries: Ansoff, integration and exit (Unit 7), entry mode (Unit 9)", "solid_blue", "blue"),
+          (114, 90, "Competitive", "how this business wins: cost, differentiation, Bowman, blue ocean (Unit 6)", "solid_orange", "orange"),
+          (214, 48, "Functional", "how each area supports it: incentives, control, BSC (Unit 10)", "solid_green", "green")]
+    for y, h, t, b, tone, _ in lv:
+        s.box(410, y, 210, h, b, title=t, tone=tone, size=10.5, title_size=11.5)
+    for i, q in enumerate(qs):
+        y = 14 + i * 50
+        s.box(20, y, 300, 40, q, tone="white", size=10.5)
+        c = lv[0 if i < 2 else (1 if i < 4 else 2)][5]
+        s.arrow(321, y + 20, 409, y + 20, color=c, sw=1.4)
+    s.text(320, 284, "Find the level first: it tells you which unit and which tool to open.", size=10.5, color="muted", italic=True)
+    return s.render()
+
+
+def fig_mexico_tree():
+    s = Svg(640, 294, "Termoibérica's Mexico question through six branches of the case framework: market, competition, customers, company, "
+                      "profitability and execution, each with its case evidence and the course tool that turns it into an argument.")
+    rows = [("Market", "127 V grid, NOM certification, demand for cooling", "PESTEL\n3.2.1"),
+            ("Competition", "Asian rivals 20% cheaper; Mexico calls for lower costs", "Five forces\n3.3.1"),
+            ("Customers", "one European catalogue: expensive and oversized for Mexico", "Intl. matrix\n9.2.1"),
+            ("Company", "35 certified installers against 1,400 in Iberia", "VRIO\n4.3.1"),
+            ("Profitability", "€12.4m sold, 52% of plan; margin −8.5% = −€1.05m", "Profit tree\n5.1.1"),
+            ("Execution", "staff turnover 31%; 4.8 claims per 100 units", "7S\n10.2.1")]
+    top, rh, gap = 14, 38, 8
+    mids = [top + i * (rh + gap) + rh / 2 for i in range(len(rows))]
+    mid = (mids[0] + mids[-1]) / 2
+    s.box(20, mid - 32, 116, 64, "Mexico: fix it or leave?", tone="solid_orange", size=12, bold=True)
+    s.line(136, mid, 151, mid, color="muted", sw=1.3)
+    s.line(151, mids[0], 151, mids[-1], color="muted", sw=1.3)
+    for i, (b, ev, tool) in enumerate(rows):
+        y = top + i * (rh + gap)
+        s.line(151, mids[i], 166, mids[i], color="muted", sw=1.3)
+        s.box(166, y, 120, rh, b, tone="grey", size=11, bold=True)
+        s.box(300, y, 190, rh, ev, tone="orange", size=10)
+        s.arrow(491, mids[i], 505, mids[i], color="blue", sw=1.3)
+        s.box(506, y, 114, rh, tool, tone="blue", size=10.5, bold=True)
+    return s.render()
+
+
+def fig_share_calc():
+    s = Svg(640, 300, "Five steps from the exhibit: sales abroad are 21.0 million, 9.9 percent of 213; a 30 percent share with Iberia at 192 "
+                      "million needs 82.3 million abroad, 3.9 times today's; stacked bars compare 2026 with the target.")
+    steps = [("1", "Abroad 2026 = 12.4 + 6.1 + 2.5 = **€21.0m**", "white", "solid_blue"),
+             ("2", "Share abroad = 21.0 / 213.0 = **9.9%**, against 18% in the plan", "white", "solid_blue"),
+             ("3", "At 30% abroad, Iberia is 70%: total = 192 / 0.7 = **€274.3m**", "white", "solid_blue"),
+             ("4", "Abroad needed = 274.3 − 192 = **€82.3m**", "white", "solid_blue"),
+             ("5", "82.3 / 21.0 = **×3.9** today's sales abroad: not reachable by 2027", "red", "solid_red")]
+    for i, (n, t, tone, nt) in enumerate(steps):
+        _step(s, 20, 14 + i * 52, 370, 44, n, t, tone=tone, ntone=nt)
+    s.text(515, 18, "Sales, €m", size=11.5, bold=True)
+    base, k = 268, 0.72
+    for x, ab, lab, share, c in [(440, 21.0, "2026 actual", "9.9%", C["orange"]), (540, 82.3, "30% target", "30%", C["red"])]:
+        hi = 192 * k
+        s.rect(x, base - hi, 60, hi, fill=C["blue"], stroke=C["blue"], rx=0, opacity=0.85)
+        s.text(x + 30, base - hi / 2 - 4, "Iberia", size=10.5, bold=True, color="#ffffff")
+        s.text(x + 30, base - hi / 2 + 11, "192", size=10.5, bold=True, color="#ffffff")
+        ha = ab * k
+        s.rect(x, base - hi - ha, 60, ha, fill=c, stroke=c, rx=0, opacity=0.85)
+        s.text(x + 30, base - hi - ha - 20, "abroad %.1f" % ab, size=10.5, bold=True, color=c)
+        s.text(x + 30, base - hi - ha - 6, share, size=10.5, color=c)
+        s.text(x + 30, base + 16, lab, size=10.5, color="muted")
+    s.line(430, base, 610, base, color="muted")
+    return s.render()
+
+
+def fig_profit_country():
+    s = Svg(640, 290, "Operating profit by country in 2026: Iberia 192 million at 10.1 percent earns 19.4 million; Mexico, Chile and Morocco "
+                      "lose 1.05, 0.20 and 0.53 million; the group earns 17.6 million, 8.3 percent of sales.")
+    s.text(28, 18, "Country", size=10.5, bold=True, color="muted", anchor="start")
+    s.text(180, 18, "Sales €m", size=10.5, bold=True, color="muted", anchor="end")
+    s.text(330, 18, "Operating margin", size=10.5, bold=True, color="muted")
+    s.text(462, 18, "Sales × margin", size=10.5, bold=True, color="muted", anchor="start")
+    s.text(612, 18, "Profit €m", size=10.5, bold=True, color="muted", anchor="end")
+    rows = [("Spain and Portugal", 192.0, 10.1, "+19.4"), ("Mexico", 12.4, -8.5, "−1.05"), ("Chile", 6.1, -3.2, "−0.20"),
+            ("Morocco", 2.5, -21.0, "−0.53")]
+    z, k = 355, 4.5
+    for i, (c, sales, m, p) in enumerate(rows):
+        y = 28 + i * 42
+        s.rect(20, y, 600, 36, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
+        s.text(28, y + 23, c, size=10.5, bold=True, anchor="start")
+        s.text(180, y + 23, "%g" % sales, size=10.5, anchor="end")
+        col = C["green"] if m > 0 else C["red"]
+        bx = z if m > 0 else z + m * k
+        s.rect(bx, y + 10, abs(m) * k, 16, fill=col, stroke=col, rx=2, opacity=0.85)
+        lab = ("%+.1f%%" % m).replace("-", "−")
+        if m > 0:
+            s.text(z + m * k + 5, y + 23, lab, size=10.5, bold=True, anchor="start", color=col)
+        else:
+            s.text(z + m * k - 5, y + 23, lab, size=10.5, bold=True, anchor="end", color=col)
+        s.text(462, y + 23, ("%g × %g%%" % (sales, m)).replace("-", "−"), size=10.5, anchor="start", color="muted")
+        s.text(612, y + 23, p, size=11, bold=True, anchor="end", color=col)
+    s.line(z, 26, z, 194, color="fg", dash="3 3")
+    s.box(20, 204, 600, 34, "Abroad: −1.05 − 0.20 − 0.53 = **−€1.78m** on €21.0m of sales: every subsidiary loses money", tone="red", size=10.5)
+    s.box(20, 246, 600, 38, "Group: 19.4 − 1.8 = **€17.6m** on €213m = **8.3%**, against 10.1% for Iberia alone: going abroad costs 1.8 "
+                            "points of margin", tone="blue", size=10.5)
+    return s.render()
+
+
+def fig_answer_built():
+    s = Svg(640, 312, "A full answer to the Termoibérica question: a one-sentence conclusion, three arguments from the internationalisation "
+                      "matrix with their evidence and implication, and a recommendation with what, how, when and a KPI.")
+    s.box(100, 8, 440, 50, "Conclusion: Termoibérica has followed an international strategy, the Paterna model copied into markets that "
+                           "needed adaptation and lower costs", tone="solid_blue", size=11)
+    args = [("Adaptation pressure is high", "127 V grid, NOM certification, demand for cooling",
+             "so one European catalogue sells 52% of plan in Mexico"),
+            ("Cost pressure is high", "Mexico and Morocco need lower costs; everything is still made in Paterna",
+             "so it is not a global strategy either"),
+            ("Decisions sit in Paterna", "a cooling-only unit took seven months and was turned down",
+             "so the subsidiaries cannot adapt")]
+    for i, (t, ev, so) in enumerate(args):
+        x = 20 + i * 205
+        s.line(320, 58, x + 95, 82, color="blue", sw=1.2)
+        s.box(x, 82, 190, 76, ev, title=t, tone="blue", size=10.5, title_size=11)
+        s.arrow(x + 95, 159, x + 95, 171, color="fg", sw=1.3)
+        s.box(x, 172, 190, 44, so, tone="orange", size=10.5)
+    s.box(20, 232, 600, 72, "**Recommendation:** move to a transnational strategy: a common component platform in Paterna, a cooling-only "
+                            "range for Mexico in 2027 and spare-parts stock in Santiago within six months. KPI: Chilean lead time under 4 "
+                            "weeks by the end of 2027.", tone="green", size=10.5, pad=16)
+    return s.render()
+
+
+def fig_answer_rewrite():
+    s = Svg(640, 322, "The same claim written twice and checked against five criteria: the weak sentence misses conclusion, tool, evidence, "
+                      "number and implication; the strong answer has all five.")
+    s.box(140, 8, 170, 66, "“Termoibérica's strategy is international because it exports.”", title="Weak", tone="red", size=10.5,
+          title_size=11)
+    s.box(320, 8, 300, 66, "“In practice Termoibérica has followed an international strategy: it replicated the Paterna model…”",
+          title="Strong", tone="green", size=10.5, title_size=11)
+    crit = [("Conclusion", "a label, not a position", "a position the marker can check"),
+            ("Tool", "none named", "internationalisation matrix (9.2.1)"),
+            ("Evidence", "“it exports”", "same catalogue, manual and points programme; decisions in Paterna"),
+            ("Number", "none", "Mexico sells 52% of plan, Morocco 28%"),
+            ("Implication", "none", "saves adaptation costs, but the product does not fit and costs stay high")]
+    for i, (c, weak, strong) in enumerate(crit):
+        y = 84 + i * 46
+        s.box(20, y, 110, 40, c, tone="solid_dark", size=11, bold=True)
+        for x, w, ok, t in [(140, 170, False, weak), (320, 300, True, strong)]:
+            s.rect(x, y, w, 40, fill="white", stroke="line", rx=6)
+            s.text(x + 14, y + 25, "✓" if ok else "✗", size=14, bold=True, color="green" if ok else "red")
+            s.box(x + 26, y, w - 30, 40, t, tone="none", size=10.5, align="start", pad=6)
     return s.render()
 
 
@@ -255,6 +455,18 @@ CHAPTERS = [
                "<b>implementation</b> (how do we make it real and keep it on track?). Mission, vision and objectives sit above; control sits below and "
                "feeds information back to the start.",
             fig=fig_process(),
+            ft="The strategy process: three phases and their tools",
+            side=["Read left to right: analysis, formulation, implementation; mission and objectives sit on top (Unit 2, 2.1.1).",
+                  "The SWOT (4.1.1) closes the analysis and opens the options for formulation.",
+                  "The red loop is control: the Balanced Scorecard (10.7.1) tells you whether to go back to analysis."],
+            figs=[
+                dict(t="Termoibérica through the process: where it broke", fig=fig_termo_process(),
+                     cap="The class case phase by phase: a sound diagnosis, a target that was too high and an implementation copied from "
+                         "Spain; control sends it back to analysis.",
+                     side=["Read the pills on top: the red phase is where the case says the plan failed.",
+                           "Good formulation with poor implementation is one quadrant of the formulation × implementation matrix (10.1.1).",
+                           "The target fails the A of SMART once you do the arithmetic (2.2.1)."]),
+            ],
             cap="The three phases with the course tools in each. Control closes the loop: if the indicators fail, you go back to analysis.",
             how=[
                 "In the exam every question lives in one phase. “Which trends affect the company?” is external analysis; “which strategy should it follow?” "
@@ -293,6 +505,22 @@ CHAPTERS = [
             kp="<b>Corporate</b> strategy decides which businesses and markets the company is in; <b>competitive</b> (business) strategy decides how it "
                "wins in each one; <b>functional</b> strategy decides how each area (operations, marketing, HR, finance) supports that way of competing.",
             fig=fig_levels(),
+            ft="Three levels of strategy: Termoibérica at each one",
+            side=["Each band answers its own question; the arrows show that each level frames the one below.",
+                  "Corporate tools: Ansoff and M&amp;A (7.1.1, 7.5.1). Competitive: generic strategies (6.1.1). Functional: control (10.6.1)."],
+            figs=[
+                dict(t="One group, two competitive strategies: Inditex", fig=fig_inditex_levels(),
+                     cap="One corporate level and one competitive strategy per business: Zara competes on fashion and speed, Lefties on "
+                         "low prices; the functions of each follow its way of competing.",
+                     side=["Read top-down: the group decides the portfolio; each brand decides how it wins.",
+                           "Choosing and funding the brands is a portfolio question: BCG and GE matrices (4.5.1, 4.6.1).",
+                           "Zara's quick-response chain is analysed with the value chain in 4.2.1."]),
+                dict(t="Sorting case questions by level", fig=fig_question_triage(),
+                     cap="Five Termoibérica questions placed in their level; the level tells you which unit and tool to open.",
+                     side=["Look at the verb: buy, close, enter → corporate; compete, win → competitive; bonus, indicators → functional.",
+                           "A corporate answer names the country, the entry mode and the fit with the group (9.3.1, 7.4.1).",
+                           "Functional questions are usually about implementation: 7S and control (10.2.1, 10.6.1)."]),
+            ],
             cap="The three levels with their question and the Termoibérica example. Each level frames the one below; if the level below does not follow, the one above fails.",
             how=[
                 "The same company decides at all three levels at once. Disney decides to enter streaming (corporate), how to compete there with its own "
@@ -322,6 +550,16 @@ CHAPTERS = [
             kp="A consulting case opens with a factor tree: market, competition, customers, company, product, profitability, go-to-market and risks. "
                "CODE asks for the same thing with an author's name attached: each branch has its course tool, and naming it properly is part of the grade.",
             fig=fig_tree(),
+            ft="Consulting framework branches and their CODE tools",
+            side=["Each row is one branch of your framework; the blue box is the course tool the marker wants named.",
+                  "The right column says where to study the tool; Unit 12 (12.1.1 to 12.8.1) has one template per type of case."],
+            figs=[
+                dict(t="The framework applied: Termoibérica in Mexico", fig=fig_mexico_tree(),
+                     cap="One question, six branches: the case evidence for each branch and the course tool that turns it into an argument.",
+                     side=["Read each row left to right: branch, case evidence, tool. The evidence is what makes the argument score.",
+                           "Profitability: 12.4 × (−8.5%) = −€1.05m, the same calculation as the exhibits in 1.4.1.",
+                           "Company and execution both point to implementation: the 7S (10.2.1) is the natural next step."]),
+            ],
             cap="Left: the branches of your case framework. Right: the CODE tool that answers the same question and the unit that explains it.",
             how=[
                 "Your framework splits the problem into branches that do not overlap (MECE). In CODE the branches are the same, but the marker expects the "
@@ -366,6 +604,23 @@ CHAPTERS = [
             kp="Before writing, calculate three things from the exhibits: the <b>variance</b> against plan, the <b>share</b> of each part in the total "
                "and the <b>non-financial signals</b> (lead time, turnover, claims) that explain the variance.",
             fig=fig_exhibits(),
+            ft="Termoibérica 2026: plan attainment and warning signals",
+            side=["Left: actual / plan by country, with the dashed line at 100%. Right: the signals in red explain the gaps.",
+                  "Use the signals as evidence in the 7S (10.2.1) and as indicators in the Balanced Scorecard (10.7.1)."],
+            figs=[
+                dict(t="The calculation: share abroad and the 2027 gap", fig=fig_share_calc(),
+                     cap="From the exhibit to the diagnosis in five steps: sales abroad are 9.9% of the total, and 30% would need €82.3m "
+                         "abroad, almost four times today's.",
+                     side=["Step 3 uses Iberia's share: if abroad must be 30%, Iberia is 70%, so the total is Iberia / 0.7.",
+                           "With Iberia growing 2% the need is €83.9m (2.2.1); either way it is about four times today's sales abroad.",
+                           "In the bars, the slice on top must almost quadruple while Iberia stays the same."]),
+                dict(t="Operating profit by country, 2026", fig=fig_profit_country(),
+                     cap="Sales × operating margin by country: Iberia earns €19.4m, the three subsidiaries lose €1.8m together and the "
+                         "group margin falls to 8.3%.",
+                     side=["Bars show the margin; the columns on the right turn it into euros with sales × margin.",
+                           "Going abroad costs 1.8 points of group margin while bringing in 9.9% of sales.",
+                           "Same drill-down as the profit tree (5.1.1): find the branch that loses the money."]),
+            ],
             cap="Exhibit 1 of the Termoibérica case turned into a diagnosis: plan attainment by country (left) and the signals that explain it (right).",
             how=[
                 "Attainment = actual / plan: Mexico 12.4 / 24 = 52%, Chile 6.1 / 9 = 68%, Morocco 2.5 / 9 = 28%; Spain and Portugal 192 / 190 = 101%. "
@@ -394,6 +649,24 @@ CHAPTERS = [
             kp="A good case answer starts with the conclusion, supports it with two or three arguments that do not overlap and backs each argument with "
                "a tool and a number from the case. It ends with a concrete recommendation: what, how, when and with which indicator.",
             fig=fig_answer(),
+            ft="The answer pyramid, and each argument in three beats",
+            side=["Left: write top-down, conclusion first; arguments do not overlap and each rests on case data.",
+                  "Right: every argument has three beats: the tool, a case number and the “so…” for the decision.",
+                  "The recommendation needs a KPI with a target: borrow it from the Balanced Scorecard (10.7.1)."],
+            figs=[
+                dict(t="A full answer, built: Termoibérica's international strategy", fig=fig_answer_built(),
+                     cap="The pyramid filled in: one conclusion, three arguments from the internationalisation matrix, each with its "
+                         "evidence and its “so…”, and a dated recommendation.",
+                     side=["Each column is one argument: blue holds the claim and its evidence, orange what it means for the decision.",
+                           "The tool is the internationalisation matrix (9.2.1): pressure for low cost against pressure for local adaptation.",
+                           "The KPI, Chilean lead time under 4 weeks, is the kind of indicator the BSC tracks (10.7.1)."]),
+                dict(t="From a weak sentence to a scoring answer", fig=fig_answer_rewrite(),
+                     cap="The same claim written twice and checked against five criteria: the strong version adds the tool, the evidence, a "
+                         "number and the implication.",
+                     side=["Read row by row: each criterion the weak answer misses costs marks.",
+                           "The full strong answer is worked example 5 of this unit (1.6.1).",
+                           "“Exports” describes an activity; “international strategy” is a quadrant of the matrix (9.2.1) and needs evidence."]),
+            ],
             cap="Left: the pyramid (conclusion on top, non-overlapping arguments, data at the bottom, recommendation at the end). Right: each argument is written in three beats.",
             how=[
                 "The answer in one sentence goes first: “In practice Termoibérica has followed an international strategy: it replicated the Spanish model from Paterna (same catalogue, "

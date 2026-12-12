@@ -20,7 +20,10 @@ def figures(mod):
             for si, st in enumerate(ch["steps"], 1):
                 for k in ("fig", "fig2", "sm_fig"):
                     if st.get(k):
-                        out.append(("%d.%d.%d %s: %s" % (mod.N, ci, si, k, st["title"]), st[k], 640))
+                        out.append(("%d.%d.%d %s: %s" % (mod.N, ci, si, k, st.get({"fig": "ft", "fig2": "ft2"}.get(k, ""), st["title"])), st[k], 640))
+                for fi, f in enumerate(st.get("figs", []), 1):
+                    f = f if isinstance(f, dict) else {"t": f[0], "fig": f[1]}
+                    out.append(("%d.%d.%d slide %d: %s" % (mod.N, ci, si, fi + 1, f.get("t", "")), f["fig"], 640))
         big = getattr(mod, "SM_BIG", None)
         if big and big.get("fig"):
             out.append(("SM_BIG", big["fig"], 640))
@@ -33,8 +36,17 @@ def figures(mod):
 
 
 def main():
-    name = sys.argv[1]
+    args = sys.argv[1:]
+    lang = "en"
+    if "--lang" in args:
+        i = args.index("--lang"); lang = args[i + 1]; del args[i:i + 2]
+    name = args[0]
     sub = "content" if re.match(r"u\d\d$", name) else "cases"
+    if lang != "en":
+        sub += "_" + lang
+        name_out = name + "_" + lang
+    else:
+        name_out = name
     mod = load(os.path.join(HERE, sub, name + ".py"))
     figs = figures(mod)
     cards = "".join('<div class="c" style="width:%dpx"><p>%s</p>%s</div>' % (w * (2 if w == 200 else 1), t, sv) for t, sv, w in figs)
@@ -42,7 +54,7 @@ def main():
             '<style>body{font:13px Inter,sans-serif;margin:16px;background:#eef1f5;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}'
             '.c{background:#fff;border:1px solid #c3ccd9;padding:8px}.c p{margin:0 0 6px;color:#576274}.c svg{width:100%;height:auto;display:block}</style>' + cards)
     os.makedirs(os.path.join(HERE, "previews"), exist_ok=True)
-    hp = os.path.join(HERE, "previews", name + ".html")
+    hp = os.path.join(HERE, "previews", name_out + ".html")
     open(hp, "w", encoding="utf-8").write(html)
     png = hp[:-5] + ".png"
     # height estimate: generous; Chrome crops nothing below the window, so size it big

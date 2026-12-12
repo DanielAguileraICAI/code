@@ -1,6 +1,6 @@
 """Unit 3: the environment: PESTEL, five forces and the Diamond (module 2, McDonald's)."""
 import math
-from svg import Svg, C
+from svg import Svg, C, text_width
 
 N = 3
 TITLE = "The environment: PESTEL, five forces and the Diamond"
@@ -50,31 +50,40 @@ def _ellipse(s, cx, cy, rx, ry, fill, stroke, sw=1.5, dash=None):
         cx, cy, rx, ry, fill, stroke, sw, ' stroke-dasharray="%s"' % dash if dash else ""))
 
 
+def _ell_hit(x1, y1, cx, cy, rx, ry, gap=1.5):
+    """Where the line from (x1, y1) towards an ellipse's centre meets its outline, pulled back by gap px (arrow tips)."""
+    dx, dy = cx - x1, cy - y1
+    u = 1 / math.sqrt((dx / rx) ** 2 + (dy / ry) ** 2)
+    t = 1 - u - gap / math.hypot(dx, dy)
+    return x1 + t * dx, y1 + t * dy
+
+
 # ------------------------------------------------------------------ 3.1 environments
 def fig_environments():
-    s = Svg(640, 350, "Left: the firm inside the specific environment (entrants, suppliers, customers, substitutes, rivals) inside the general "
+    s = Svg(640, 362, "Left: the firm inside the specific environment (entrants, suppliers, customers, substitutes, rivals) inside the general "
                       "environment (political, economic, socio-cultural, technological, ecological, legal). Right: scanning, monitoring and "
                       "competitive intelligence feed the forecasts.")
     cx, cy = 195, 190
     _ellipse(s, cx, cy, 190, 150, C["blue_s"], C["blue"])
-    _ellipse(s, cx, cy, 112, 92, C["orange_s"], C["orange"])
+    _ellipse(s, cx, cy, 116, 92, C["orange_s"], C["orange"])
     s.text(cx, 16, "General environment → PESTEL", size=11.5, bold=True, color="blue")
     s.text(cx, 31, "(also demographic and global factors)", size=10, color="muted", italic=True)
     for i, lab in enumerate(["Political", "Economic", "Socio-cultural", "Technological", "Ecological", "Legal"]):
         a = math.radians(-90 + 60 * i)
         s.text(cx + 151 * math.cos(a), cy + 121 * math.sin(a) + 4, lab, size=10.5, color="blue", bold=True)
-    s.text(cx, cy - 70, "Specific environment", size=10.5, bold=True, color="orange")
-    s.text(cx, cy - 57, "→ five forces", size=10.5, bold=True, color="orange")
-    s.box(cx - 46, cy - 16, 92, 32, "Firm and rivals", tone="solid_dark", size=10.5, bold=True, pad=4)
-    s.text(cx, cy - 30, "Entrants", size=10, color="fg")
-    s.text(cx, cy + 40, "Substitutes", size=10, color="fg")
-    s.text(cx - 82, cy + 4, "Suppliers", size=10, color="fg")
-    s.text(cx + 82, cy + 4, "Customers", size=10, color="fg")
-    s.arrow(cx, cy - 26, cx, cy - 18, color="orange", sw=1.2)
-    s.arrow(cx, cy + 29, cx, cy + 18, color="orange", sw=1.2)
-    s.arrow(cx - 56, cy, cx - 48, cy, color="orange", sw=1.2)
-    s.arrow(cx + 56, cy, cx + 48, cy, color="orange", sw=1.2)
-    s.text(8, 345, "outside: the non-relevant environment", size=10, color="muted", italic=True, anchor="start")
+    s.text(cx, cy - 66, "Specific environment", size=10.5, bold=True, color="orange")
+    s.text(cx, cy - 53, "→ five forces", size=10.5, bold=True, color="orange")
+    s.box(cx - 33, cy - 18, 66, 36, "Firm and rivals", tone="solid_dark", size=10.5, bold=True, pad=4)
+    # each label sits >= 4 px from its arrow; each arrow stops 1 px short of the firm box
+    s.text(cx, cy - 34, "Entrants", size=10, color="fg")
+    s.text(cx, cy + 44, "Substitutes", size=10, color="fg")
+    s.text(cx - 53, cy + 4, "Suppliers", size=10, color="fg", anchor="end")
+    s.text(cx + 53, cy + 4, "Customers", size=10, color="fg", anchor="start")
+    s.arrow(cx, cy - 29, cx, cy - 19, color="orange", sw=1.2)
+    s.arrow(cx, cy + 30, cx, cy + 19, color="orange", sw=1.2)
+    s.arrow(cx - 49, cy, cx - 34, cy, color="orange", sw=1.2)
+    s.arrow(cx + 49, cy, cx + 34, cy, color="orange", sw=1.2)
+    s.text(8, 356, "outside: the non-relevant environment", size=10, color="muted", italic=True, anchor="start")
 
     rx = 410
     s.text(rx + 105, 16, "The environment-aware company", size=11.5, bold=True)
@@ -130,7 +139,8 @@ def fig_pestel():
     for x, (f, op) in zip(xs, tints):
         s.rect(x - 22, y0 - 8, 44, n * rh + 10, fill=f, stroke="white", rx=4, opacity=op)
     s.text(20, 16, "Factor: burger fast food in Europe", size=11, bold=True, anchor="start", color="muted")
-    s.text(448, 16, "← threat          opportunity →", size=10.5, color="muted", bold=True)
+    s.text(376, 16, "← threat", size=10.5, color="red", bold=True)
+    s.text(520, 16, "opportunity →", size=10.5, color="green", bold=True)
     for x, lab in zip(xs, ["MN", "N", "I", "P", "MP"]):
         s.text(x, 34, lab, size=11, bold=True)
     s.text(596, 34, "score", size=10.5, color="muted", bold=True)
@@ -185,7 +195,7 @@ def fig_five_forces():
     for k, ((x, y, w, h), name, sc, txt) in forces.items():
         tone = _force_tone(sc)
         lvl = {2: "low", 3: "medium", 4: "high", 5: "very high", 1: "very low"}[sc]
-        s.box(x, y, w, h, txt, title="%s · %d/5 %s" % (name, sc, lvl), tone=tone, size=10, title_size=11)
+        s.box(x, y, w, h, txt, title="%s: %d/5 %s" % (name, sc, lvl), tone=tone, size=10, title_size=11)
     s.arrow(320, 95, 320, 128, color="fg", sw=1.5, label="new capacity", lsize=10, loff=(6, 4), lanchor="start")
     s.arrow(320, 267, 320, 232, color="fg", sw=1.5, label="price ceiling", lsize=10, loff=(6, 4), lanchor="start")
     s.arrow(176, 180, 223, 180, color="fg", sw=1.5, label="costs ↑", lsize=10, loff=(0, -6))
@@ -237,8 +247,8 @@ def fig_diamond():
     s.box(6, 280, 120, 76, "construction booms and busts; energy-price shocks", title="Chance", tone="dashed", size=9.5, title_size=10.5)
     s.arrow(127, 50, 138, 50, color="muted", sw=1.3, dash="3 3")
     s.arrow(127, 318, 138, 318, color="muted", sw=1.3, dash="3 3")
-    s.text(375, 40, "↔ the four reinforce", size=10, color="blue", italic=True, anchor="start")
-    s.text(375, 54, "each other: a system", size=10, color="blue", italic=True, anchor="start")
+    s.text(320, 40, "↔ the four reinforce", size=10, color="blue", italic=True, anchor="start")
+    s.text(320, 54, "each other: a system", size=10, color="blue", italic=True, anchor="start")
 
     rx = 468
     s.text(rx + 80, 16, "Why a cluster pays", size=11.5, bold=True)
@@ -248,7 +258,6 @@ def fig_diamond():
     for i, (t, d) in enumerate(gains):
         y = 28 + i * 74
         s.box(rx, y, 162, 64, d, title=t, tone="green", size=10, title_size=11)
-    s.arrow(cx + 50, cy, rx - 4, 140, color="green", sw=1.4, curve=-10)
     s.box(rx, 254, 162, 102, "Elche and Alicante footwear (Shoes of Spain); the Galician automotive cluster around Vigo (CEAGA)",
           title="Course examples", tone="grey", size=10, title_size=10.5)
     return s.render()
@@ -262,8 +271,8 @@ def mini_diamond():
         s.circle(x, y, 5, tone="solid_blue")
     s.text(100, 13, "rivalry", size=9.5, bold=True)
     s.text(100, 106, "related industries", size=9.5, bold=True)
-    s.text(42, 61, "factors", size=9.5, bold=True, anchor="end")
-    s.text(158, 61, "demand", size=9.5, bold=True, anchor="start")
+    s.text(39, 61, "factors", size=9.5, bold=True, anchor="end")
+    s.text(161, 61, "demand", size=9.5, bold=True, anchor="start")
     s.text(100, 61, "place", size=9.5, color="blue", italic=True)
     return s.render()
 
@@ -283,7 +292,7 @@ def fig_groups():
     for t, fy in (("global", 0.15), ("national", 0.5), ("local", 0.87)):
         s.text(x0 - 16, y0 + fy * h + 4, t, size=10, color="muted", anchor="end")
     groups = [
-        (150, 60, 66, 30, "blue", "Global fast food", "McDonald's, Burger King, KFC"),
+        (172, 60, 86, 31, "blue", "Global fast food", "McDonald's, Burger King, KFC"),
         (205, 134, 72, 26, "purple", "Pizza delivery chains", "Domino's, Telepizza"),
         (378, 118, 72, 30, "orange", "Better-burger chains", "Five Guys, Goiko"),
         (170, 232, 70, 26, "green", "Delivery-only brands", "virtual kitchens"),
@@ -293,14 +302,17 @@ def fig_groups():
         _ellipse(s, gx, gy, rx_, ry_, C[c + "_s"], C[c])
         s.text(gx, gy - 2, t, size=10.5, bold=True, color=c)
         s.text(gx, gy + 12, ex, size=10, color="fg")
+    # mobility barriers: each arrow leaves its group's outline and stops 1.5 px before the target group's outline
     s.line(292, 168, 456, 168, color="fg", sw=2, dash="6 4")
-    s.arrow(360, 219, 372, 150, color="red", sw=1.5)
-    s.text(386, 186, "capital, systems,", size=9.5, color="red", anchor="start", bold=True)
-    s.text(386, 198, "brand", size=9.5, color="red", anchor="start", bold=True)
-    s.line(262, 30, 262, 100, color="fg", sw=2, dash="6 4")
-    s.arrow(218, 70, 306, 104, color="blue", sw=1.5)
-    s.text(270, 42, "fresh supply chain,", size=9.5, color="blue", anchor="start", bold=True)
-    s.text(270, 54, "premium image", size=9.5, color="blue", anchor="start", bold=True)
+    tx, ty = _ell_hit(366, 219, 378, 118, 72, 30)
+    s.arrow(366, 219, tx, ty, color="red", sw=1.5)
+    s.text(361, 186, "capital, systems,", size=9.5, color="red", anchor="end", bold=True)
+    s.text(361, 198, "brand", size=9.5, color="red", anchor="end", bold=True)
+    s.line(266, 30, 266, 100, color="fg", sw=2, dash="6 4")
+    tx, ty = _ell_hit(259, 66, 378, 118, 72, 30)
+    s.arrow(259, 66, tx, ty, color="blue", sw=1.5)
+    s.text(273, 42, "fresh supply chain,", size=9.5, color="blue", anchor="start", bold=True)
+    s.text(273, 54, "premium image", size=9.5, color="blue", anchor="start", bold=True)
     s.text(x0 + 4, y0 + h - 6, "dashed lines = mobility barriers", size=9.5, color="muted", italic=True, anchor="start")
 
     rx = 482
@@ -313,17 +325,17 @@ def fig_groups():
 
 
 def fig_ci():
-    s = Svg(640, 318, "Competitor analysis: future goals, current strategy, assumptions and capabilities lead to the rival's response profile; "
+    s = Svg(640, 326, "Competitor analysis: future goals, current strategy, assumptions and capabilities lead to the rival's response profile; "
                       "right: public signals and what they suggest; bottom: the ethical limit.")
     comps = [("Future goals", "what drives it? growth, margin, share"), ("Current strategy", "how does it compete today?"),
              ("Assumptions", "what does it believe about itself and the market?"), ("Capabilities", "strengths and weaknesses")]
     for i, (t, d) in enumerate(comps):
         y = 14 + i * 58
         s.box(14, y, 190, 50, d, title=t, tone="white", size=10, title_size=10.5)
-        s.arrow(205, y + 25, 236, 132, color="blue", sw=1.3)
-    s.box(238, 70, 150, 124, "Is it satisfied? What will it do next? Where is it weak? What provokes it most?", title="Response profile",
+        s.arrow(205, y + 25, 237, y + 25, color="blue", sw=1.3)
+    s.box(238, 14, 150, 224, "Is it satisfied?\nWhat will it do next?\nWhere is it weak?\nWhat provokes it most?", title="Response profile",
           tone="solid_blue", size=10.5, title_size=11.5)
-    s.arrow(389, 132, 410, 132, color="blue", sw=1.4)
+    s.arrow(411, 126, 389, 126, color="blue", sw=1.4)
     rx = 414
     s.text(rx + 106, 12, "Public signal → what it suggests", size=10.5, bold=True)
     sig = [("12 job ads for app engineers in 3 months", "an app relaunch within a year"),
@@ -334,9 +346,9 @@ def fig_ci():
         y = 20 + i * 56
         s.box(rx, y, 212, 26, a, tone="grey", size=10, pad=4)
         s.text(rx + 8, y + 42, "→ " + b, size=10, bold=True, color="orange", anchor="start")
-    s.box(14, 254, 612, 54, "Competitive intelligence (inteligencia competitiva): collect public data → interpret → anticipate → act. "
-                            "The ethical line: annual reports, job ads, permits, prices and social media yes; misrepresenting yourself or "
-                            "taking confidential data, never.", tone="orange", size=10.5)
+    s.box(14, 252, 612, 66, "collect public data → interpret → anticipate → act. The ethical line: annual reports, job ads, permits, prices "
+                            "and social media yes; misrepresenting yourself or taking confidential data, never.",
+          title="Competitive intelligence (inteligencia competitiva)", tone="orange", size=10.5, title_size=11, pad=26)
     return s.render()
 
 
@@ -372,10 +384,10 @@ def fig_sizing():
             y = 28 + i * 58
             s.box(cx - w / 2, y, w, 32, t, tone=tone, size=11, bold=True)
             if i < 3:
-                s.arrow(cx, y + 33, cx, y + 56, color=col, sw=1.5)
+                s.arrow(cx, y + 33, cx, y + 57, color=col, sw=1.5)
                 s.text(cx + 8, y + 49, labs[i], size=10, color=col, anchor="start", bold=True)
-    s.arrow(237, 220, 300, 262, color="blue", sw=1.4)
-    s.arrow(403, 220, 340, 262, color="orange", sw=1.4)
+    s.arrow(237, 220, 300, 263, color="blue", sw=1.4)
+    s.arrow(403, 220, 340, 263, color="orange", sw=1.4)
     s.box(170, 264, 300, 40, "Triangulate: 60 vs 63, a 5% gap → market ≈ **€60m**", tone="green", size=11.5)
     s.text(320, 320, "From the market to what you can win", size=11, bold=True)
     bars = [("TAM €60m: the whole city", 600, "blue"), ("SAM €18m: 3 districts we can serve (30%)", 330, "orange"),
@@ -384,7 +396,9 @@ def fig_sizing():
         y = 328 + i * 23
         f = {"blue": C["blue_s"], "orange": C["orange_s"], "green": C["green_s"]}[tone]
         s.rect(20, y, w, 20, fill=f, stroke=TONE_COL[tone], rx=4)
-        s.text(28, y + 14, t, size=10.5, bold=True, anchor="start", color=TONE_COL[tone])
+        # a label that does not fit its bar goes just right of it
+        inside = text_width(t, 10.5, True) * 1.08 + 16 < w
+        s.text(28 if inside else 20 + w + 8, y + 14, t, size=10.5, bold=True, anchor="start", color=TONE_COL[tone])
     return s.render()
 
 
@@ -396,6 +410,207 @@ def mini_sizing():
     s.arrow(70, 104, 70, 70, color="orange", sw=2)
     s.text(80, 92, "bottom-up €63m", size=9.5, color="orange", bold=True, anchor="start")
     s.text(124, 58, "5% gap ✓", size=9.5, color="green", bold=True, anchor="start")
+    return s.render()
+
+
+# ------------------------------------------------------------------ backup slides
+def fig_env_chain():
+    """3.1.1 backup: a hard trend worked to a number, a soft trend turned into a scenario."""
+    s = Svg(640, 300, "Two impact chains for a burger chain: a hard trend (ageing) goes from the general environment through the industry "
+                      "to the company and gives minus 4.5% of visits; a soft trend (a possible food tax) ends in a scenario, not a forecast.")
+    xs, bw = [104, 241, 378, 515], 114
+    for x, h in zip(xs, ["General environment", "Industry (specific)", "The company (case)", "Effect on results"]):
+        s.text(x + bw / 2, 22, h, size=10.5, bold=True, color="muted")
+    rows = [
+        (34, ("Hard trend", "a measurable fact"),
+         [("blue", "Ageing", "under-30 population −10% in ten years"),
+          ("orange", "Fewer young diners", "the core segment of burger fast food shrinks"),
+          ("white", "Evidence", "the case says under-30s make 45% of visits"),
+          ("red", "−4.5% of visits", "45% × −10%, if nothing changes")]),
+        (136, ("Soft trend", "a probable event"),
+         [("blue", "Food tax", "a tax on ultra-processed food may come"),
+          ("orange", "Prices up", "demand drifts to lighter meals"),
+          ("white", "Exposure", "the core menus would carry the tax"),
+          ("purple", "A scenario", "not a forecast: lighter recipes ready to launch")]),
+    ]
+    for y, (lt, lb), cells in rows:
+        s.box(10, y, 84, 86, lb, title=lt, tone="grey", size=10, title_size=10.5)
+        for i, (x, (tone, t, b)) in enumerate(zip(xs, cells)):
+            s.box(x, y, bw, 86, b, title=t, tone=tone, size=10, title_size=10.5)
+            if i:
+                s.arrow(x - 22, y + 43, x - 1, y + 43, color="muted", sw=1.4)
+    s.box(10, 238, 620, 52, "**So what**: write the chain trend → industry → company → number. Here: grow breakfast and coffee to win back the "
+                            "4.5% of visits, and keep the food tax as a scenario with a ready response.", tone="green", size=10.5)
+    return s.render()
+
+
+PESTEL_DIMS = [("Political", [-1]), ("Economic", [1, -1]), ("Socio-cultural", [-2, 1]), ("Technological", [2]),
+               ("Ecological", [-1]), ("Legal", [0])]
+
+
+def fig_pestel_sum():
+    """3.2.1 backup: the eight scores of the main slide added up by dimension."""
+    s = Svg(640, 306, "The eight PESTEL scores grouped by dimension as a diverging bar chart: political minus 1, economic 0, socio-cultural "
+                      "minus 1, technological plus 2, ecological minus 1, legal 0; opportunities add to plus 4, threats to minus 5, net minus 1.")
+    ax, k, y0, rh = 300, 50, 40, 36
+    s.text(104, 24, "Dimension", size=10.5, bold=True, color="muted", anchor="end")
+    s.text(112, 24, "Scores", size=10.5, bold=True, color="muted", anchor="start")
+    s.text(ax - k * 1.2, 24, "← threat", size=10.5, bold=True, color="red")
+    s.text(ax, 24, "net", size=10.5, bold=True, color="muted")
+    s.text(ax + k * 1.3, 24, "opportunity →", size=10.5, bold=True, color="green")
+    for v in (-2, -1, 1, 2):
+        s.line(ax + k * v, y0 - 4, ax + k * v, y0 + 6 * rh - 4, color="light", sw=1, dash="3 3")
+    s.line(ax, y0 - 4, ax, y0 + 6 * rh - 4, color="muted", sw=1.4)
+    for v in (-2, -1, 0, 1, 2):
+        s.text(ax + k * v, y0 + 6 * rh + 12, "%+d" % v if v else "0", size=10, color="muted")
+    for i, (dim, scs) in enumerate(PESTEL_DIMS):
+        y = y0 + i * rh
+        net = sum(scs)
+        s.text(104, y + 14, dim, size=10.5, bold=True, anchor="end")
+        s.text(112, y + 14, " ".join("%+d" % v if v else "0" for v in scs).replace("-", "−"), size=10.5, color="muted", anchor="start")
+        if net:
+            tone = "green" if net > 0 else "red"
+            x = ax if net > 0 else ax + k * net
+            s.rect(x, y + 1, abs(k * net), 18, fill=tone, stroke=tone, rx=3, opacity=0.85)
+            s.text(ax + k * net + (6 if net > 0 else -6), y + 14, ("%+d" % net).replace("-", "−"), size=11, bold=True,
+                   color=tone, anchor="start" if net > 0 else "end")
+        else:
+            s.text(ax + 6, y + 14, "0", size=11, bold=True, color="muted", anchor="start")
+    s.box(430, 36, 200, 70, "+1 value menus, +1 eating out, +2 digital = **+4**", title="Opportunities", tone="green", size=10.5, title_size=11)
+    s.box(430, 114, 200, 70, "−1 ads, −1 wages, −2 health, −1 packaging = **−5**", title="Threats", tone="red", size=10.5, title_size=11)
+    s.box(430, 192, 200, 70, "+4 − 5 = **−1**: a mixed environment; read the shape, not only the sum", title="Net profile", tone="blue",
+          size=10.5, title_size=11)
+    s.text(320, 294, "Strongest opportunity: technological (+2). Strongest threat: health awareness (−2). Both go first in the SWOT.",
+           size=10.5, color="fg")
+    return s.render()
+
+
+def fig_concentration():
+    """3.3.1 backup: CR4 and HHI worked from market shares, before and after a merger."""
+    s = Svg(640, 304, "Market shares as stacked bars: A 30%, B 25%, C 20%, D 10% and 15 small firms with 1% each give CR4 85% and HHI 2,040; "
+                      "if D buys C the new firm has 30% and the HHI rises 400 points to 2,440.")
+    k = 6
+
+    def bar(y, segs):
+        x = 20
+        for lab, v, fill, tc in segs:
+            s.rect(x, y, k * v, 30, fill=fill, stroke="white", rx=3, sw=1.5)
+            s.text(x + k * v / 2, y + 15, lab, size=10.5, bold=True, color=tc, valign="middle")
+            x += k * v
+
+    s.text(20, 18, "Today: market shares (an illustrative industry)", size=11, bold=True, anchor="start")
+    bar(26, [("A 30%", 30, C["blue"], "#ffffff"), ("B 25%", 25, C["blue_s"], C["fg"]), ("C 20%", 20, C["purple_s"], C["fg"]),
+             ("D 10%", 10, C["orange_s"], C["fg"]), ("15 firms × 1%", 15, C["grey"], C["muted"])])
+    s.text(20, 78, "CR4 = 30 + 25 + 20 + 10 = **85%**", size=11, anchor="start")
+    s.text(20, 98, "HHI = 30² + 25² + 20² + 10² + 15 × 1² = 900 + 625 + 400 + 100 + 15 = **2,040**", size=11, anchor="start")
+    s.text(20, 132, "If D buys C", size=11, bold=True, anchor="start")
+    bar(140, [("A 30%", 30, C["blue"], "#ffffff"), ("B 25%", 25, C["blue_s"], C["fg"]), ("C + D 30%", 30, C["orange_s"], C["fg"]),
+              ("15 firms × 1%", 15, C["grey"], C["muted"])])
+    s.text(20, 192, "HHI = 900 + 625 + 30² + 15 = 900 + 625 + 900 + 15 = **2,440**: up **400** points (2 × 20 × 10)", size=11, anchor="start")
+    s.box(20, 210, 296, 84, "CR4 of 85%: a few large players watch each other; rivalry tends to move to brand and service, but a price war "
+                            "would hurt all four.", title="Read today's market", tone="blue", size=10.5, title_size=11)
+    s.box(326, 210, 294, 84, "two leaders of 30% instead of one: rivalry falls, and a 400-point jump is the kind of deal a competition "
+                             "authority examines closely.", title="Read the deal", tone="orange", size=10.5, title_size=11)
+    return s.render()
+
+
+def fig_diamond_score():
+    """3.4.1 backup: the four vertices scored for a candidate location, and the fix for the weakest one."""
+    s = Svg(640, 292, "A radar in the shape of a diamond: rivalry 4, demand 4, related industries 5 and factor conditions 2 give an average "
+                      "of 3.75; a training programme lifts factor conditions to 4 and the average to 4.25.")
+    cx, cy, u = 200, 152, 20.8
+    axes = {"riv": (0, -1), "dem": (1, 0), "rel": (0, 1), "fac": (-1, 0)}
+    for lvl in range(1, 6):
+        s.polygon([(cx + dx * u * lvl, cy + dy * u * lvl) for dx, dy in axes.values()], fill="white", stroke=C["light"], sw=1)
+    for dx, dy in axes.values():
+        s.line(cx, cy, cx + dx * u * 5, cy + dy * u * 5, color="light", sw=1)
+    now = {"riv": 4, "dem": 4, "rel": 5, "fac": 2}
+    fix = dict(now, fac=4)
+    s.polygon([(cx + dx * u * fix[a], cy + dy * u * fix[a]) for a, (dx, dy) in axes.items()], fill="none", stroke=C["green"], sw=1.6)
+    s.raw('<polygon points="%s" fill="%s" fill-opacity="0.75" stroke="%s" stroke-width="1.8"/>' % (
+        " ".join("%.1f,%.1f" % (cx + dx * u * now[a], cy + dy * u * now[a]) for a, (dx, dy) in axes.items()), C["blue_s"], C["blue"]))
+    for a, (dx, dy) in axes.items():
+        s.circle(cx + dx * u * now[a], cy + dy * u * now[a], 4, tone="solid_blue")
+    s.circle(cx - u * 4, cy, 4, tone="solid_green")
+    s.arrow(cx - u * 2 - 6, cy - 8, cx - u * 4 + 6, cy - 8, color="green", sw=1.4)
+    s.text(cx, 36, "Strategy, structure, rivalry: 4", size=10.5, bold=True)
+    s.text(cx, 274, "Related and supporting industries: 5", size=10.5, bold=True)
+    s.text(cx + u * 5 + 8, cy - 3, "Demand", size=10.5, bold=True, anchor="start")
+    s.text(cx + u * 5 + 8, cy + 11, "conditions: 4", size=10.5, bold=True, anchor="start")
+    s.text(cx - u * 5 - 8, cy - 3, "Factor", size=10.5, bold=True, anchor="end")
+    s.text(cx - u * 5 - 8, cy + 11, "conditions: 2", size=10.5, bold=True, anchor="end", color="red")
+    s.text(cx - u * 5 - 8, cy + 27, "→ 4 with training", size=10, bold=True, anchor="end", color="green")
+    s.text(12, 18, "A candidate location,", size=10, color="muted", italic=True, anchor="start")
+    s.text(12, 31, "illustrative scores", size=10, color="muted", italic=True, anchor="start")
+    s.box(420, 24, 210, 72, "each with case evidence; here rivalry 4, demand 4, related industries 5, factors 2",
+          title="Score each vertex 1 to 5", tone="blue", size=10.5, title_size=11)
+    s.box(420, 106, 210, 56, "(2 + 4 + 4 + 5) / 4 = **3.75**: strong, with one weak vertex", title="Average today", tone="white",
+          size=10.5, title_size=11)
+    s.box(420, 172, 210, 96, "no specialised workforce: a training programme with the local university lifts factors to 4: "
+                             "(4 + 4 + 4 + 5) / 4 = **4.25**", title="Fix the weak vertex", tone="green", size=10.5, title_size=11)
+    return s.render()
+
+
+GROUP_DOTS = [  # colour, price, quality, scope (0-1)
+    ("blue", 0.14, 0.18, 0.86), ("blue", 0.24, 0.26, 0.80),
+    ("purple", 0.32, 0.36, 0.52), ("purple", 0.40, 0.42, 0.58),
+    ("orange", 0.80, 0.80, 0.56), ("orange", 0.88, 0.86, 0.48),
+    ("green", 0.20, 0.30, 0.16), ("red", 0.74, 0.70, 0.14), ("red", 0.84, 0.78, 0.22),
+]
+
+def fig_group_axes():
+    """3.5.1 backup: the same nine firms on a bad pair of axes and on a good one."""
+    s = Svg(640, 308, "The same nine burger and fast-food firms on two maps: on price against quality they all fall on one diagonal and no "
+                      "groups appear; on price against geographic scope they split into five groups.")
+    plots = [(60, "Price × quality: axes that move together", "red", "quality", 2),
+             (380, "Price × scope: axes that separate", "green", "geographic scope", 3)]
+    py0, ph, pw = 40, 186, 230
+    for x0, title, col_, ylab, yi in plots:
+        s.text(x0 + pw / 2, 22, title, size=11, bold=True, color=col_)
+        s.rect(x0, py0, pw, ph, fill="grey", stroke="light", rx=4)
+        s.arrow(x0, py0 + ph + 8, x0 + pw, py0 + ph + 8, color="muted", sw=1.2)
+        s.text(x0 + pw / 2, py0 + ph + 24, "price per ticket", size=10, color="muted")
+        s.arrow(x0 - 8, py0 + ph, x0 - 8, py0, color="muted", sw=1.2)
+        s.vtext(x0 - 18, py0 + ph / 2, ylab, size=10, color="muted", bold=False)
+        if yi == 2:
+            s.line(x0 + 10, py0 + ph - 10, x0 + pw - 10, py0 + 10, color="red", sw=1.2, dash="4 3")
+        else:
+            for (ex, ey, erx, ery, tone) in [(0.19, 0.83, 0.12, 0.10, "blue"), (0.36, 0.55, 0.10, 0.09, "purple"), (0.84, 0.52, 0.10, 0.09, "orange"),
+                                             (0.20, 0.16, 0.07, 0.08, "green"), (0.79, 0.18, 0.11, 0.09, "red")]:
+                _ellipse(s, x0 + ex * pw, py0 + (1 - ey) * ph, erx * pw, ery * ph, C[tone + "_s"], C[tone], sw=1.2)
+        for d in GROUP_DOTS:
+            s.circle(x0 + d[1] * pw, py0 + (1 - d[yi]) * ph, 5.5, fill=C[d[0]], stroke=C[d[0]])
+    s.text(70, 62, "every firm on one diagonal:", size=10, color="red", bold=True, anchor="start")
+    s.text(70, 75, "no groups appear", size=10, color="red", bold=True, anchor="start")
+    lx = 60
+    for c, t in [("blue", "global fast food"), ("purple", "pizza delivery"), ("orange", "better-burger"), ("green", "delivery-only"),
+                 ("red", "independent bars")]:
+        s.circle(lx + 5, 270, 5, fill=C[c], stroke=C[c])
+        s.text(lx + 14, 274, t, size=10, color="muted", anchor="start")
+        lx += 24 + text_width(t, 10) + 12
+    s.text(320, 298, "Quantify the split: a better-burger ticket of €16 against €8 in global fast food is a 2× price gap.", size=10.5)
+    return s.render()
+
+
+def fig_som_calc():
+    """3.6.1 backup: TAM, SAM and SOM to scale, and the TAM grown for three years."""
+    s = Svg(640, 304, "Bars to scale: TAM 60 million euros, SAM 18 million (30%), SOM 0.9 million (5% of the SAM, 1.5% of the TAM); "
+                      "growing 12% a year, the TAM reaches 84 million in three years.")
+    k = 9
+    s.text(630, 18, "bars to scale", size=10, color="muted", italic=True, anchor="end")
+    rows = [(18, "**TAM** = the whole city's healthy-bowl delivery spend = **€60m** a year", 60, "blue", "€60m"),
+            (72, "**SAM** = TAM × 30% (the 3 districts we can serve) = 60 × 0.30 = **€18m**", 18, "orange", "€18m"),
+            (126, "**SOM** = SAM × 5% (a realistic share by year 3) = 18 × 0.05 = **€0.9m**", 0.9, "green", "€0.9m = 1.5% of the TAM")]
+    for y, t, v, tone, lab in rows:
+        s.text(20, y, t, size=11, anchor="start")
+        s.rect(20, y + 8, max(k * v, 2), 20, fill=tone + "_s", stroke=tone, rx=3)
+        s.text(20 + max(k * v, 2) + 8, y + 22, lab, size=10.5, bold=True, color=tone, anchor="start")
+    s.box(20, 196, 300, 92, "if the segment grows 12% a year: TAM in 3 years = 60 × 1.12³ = 60 × 1.405 = **€84m**. With the SAM still "
+                             "30% of it and the same 5% share, the SOM reaches about **€1.3m**.", title="Add growth", tone="blue",
+          size=10.5, title_size=11)
+    s.text(490, 196, "TAM by year (€m), +12% a year", size=10.5, bold=True)
+    s.vbars(360, 204, 260, 92, [("today", 60, "blue"), ("year 1", 67.2, "blue"), ("year 2", 75.3, "blue"), ("year 3", 84.3, "green")],
+            fmt="{:.0f}")
     return s.render()
 
 
@@ -415,6 +630,14 @@ CHAPTERS = [
                "potential entrants and substitutes. Beyond both lies the non-relevant environment. An environment-aware company feeds its "
                "forecasts with <b>scanning</b> (observación del entorno), <b>monitoring</b> (control del entorno) and <b>competitive "
                "intelligence</b> (inteligencia competitiva).",
+            ft="Two layers of environment and the company that watches them",
+            side=["Read from the centre out: the firm, its industry (five forces, 3.3.1), then the macro layer (PESTEL, 3.2.1).",
+                  "Right column: three ways of watching that end in forecasts; the forecasts become the O and T of the SWOT (4.1.1)."],
+            figs=[dict(t="The impact chain: from a trend to a number", fig=fig_env_chain(),
+                       cap="Illustrative numbers. Top row: a hard trend worked through to a number. Bottom row: a soft trend turned into a scenario.",
+                       side=["Read each row left to right: a trend only counts once it reaches the company's own numbers.",
+                             "Hard trends get a calculation (45% × −10% = −4.5%); soft trends get a scenario, as monitoring does (left slide).",
+                             "The −4.5% is the evidence that turns ageing into a scored threat in the strategic profile (3.2.1)."])],
             fig=fig_environments(),
             cap="Left: the two layers around the firm, each with its tool. Right: the three inputs that turn signals into forecasts for the strategy.",
             how=[
@@ -456,6 +679,14 @@ CHAPTERS = [
                "legal. The course turns it into the <b>strategic profile of the environment</b> (perfil estratégico del entorno): fix the geographic "
                "scope, choose the key variables in each dimension and score each one on five levels, from very negative (MN) through indifferent "
                "(I) to very positive (MP). Joining the scores draws the profile.",
+            ft="Strategic profile: eight PESTEL factors scored from −2 to +2",
+            side=["Each dot is one factor: left of the centre a threat, right an opportunity. Read the extremes first: health −2, digital +2.",
+                  "The scored factors are the O and T of the SWOT (4.1.1); the two extremes give its first crossings."],
+            figs=[dict(t="The calculation: the profile added up by dimension", fig=fig_pestel_sum(),
+                       cap="The eight scores of the main slide grouped by dimension. The net −1 hides +4 of opportunities and −5 of threats.",
+                       side=["Bars show each dimension's net score; the grey column lists the factor scores behind it.",
+                             "Quote both totals, +4 and −5, not only the net −1: a sum near zero can hide strong forces both ways.",
+                             "Same caution as the five-forces average (3.3.1): the extremes drive the strategy, not the mean."])],
             fig=fig_pestel(),
             cap="Strategic profile of the European burger fast-food environment as McDonald's faces it. The trends are public; the scores are an "
                 "analyst's judgement. Points to the left are threats, to the right opportunities.",
@@ -501,6 +732,15 @@ CHAPTERS = [
                "entrantes), the <b>bargaining power of suppliers</b> (poder de negociación de los proveedores) and of <b>buyers</b> (de los clientes), "
                "the <b>threat of substitutes</b> (productos sustitutivos) and the <b>rivalry among existing competitors</b> (rivalidad). The stronger "
                "the forces, the less profit is left for the firms in the industry.",
+            ft="Five forces of burger fast food, each scored 1 to 5",
+            side=["Colour = strength: red forces take profit from the firms, green ones leave it. Arrows show what each force does to price or cost.",
+                  "The average 3.2 rates the industry; the key success factors (bottom right) are what a firm must master to win in it.",
+                  "Each generic strategy defends against these forces in its own way: see 6.3.1."],
+            figs=[dict(t="The calculation: concentration with CR4 and HHI", fig=fig_concentration(),
+                       cap="Concentration from market shares (worked example 3 below): CR4 and HHI today, and the HHI if D buys C.",
+                       side=["Bar length = market share. CR4 adds the four largest shares; the HHI squares every share, so big firms weigh more.",
+                             "Use it in the rivalry force: a CR4 of 85% means a few large players who watch each other.",
+                             "A merger adds 2 × s1 × s2 to the HHI (here 400): the jump competition authorities look at in M&amp;A (7.5.1)."])],
             fig=fig_five_forces(),
             cap="The five forces of burger fast food in Spain, each with its drivers and a score from 1 (weak, good for profits) to 5 (strong). "
                 "Red = strong, orange = medium, green = weak. The average of 3.2 points to medium-low attractiveness.",
@@ -554,6 +794,15 @@ CHAPTERS = [
                "and supporting industries</b> (competitive suppliers and complementary sectors nearby) and <b>firm strategy, structure and "
                "rivalry</b> (strong domestic rivalry). Government and chance act on all four. A <b>cluster</b> (distrito industrial) is where they "
                "concentrate: firms and institutions around one activity in one place.",
+            ft="Porter's Diamond: the Castellón tile cluster",
+            side=["The four blue vertices feed each other (double arrows); government and chance act on them from outside (dashed).",
+                  "Right column: what a firm gains by being inside the cluster. Choosing where to go abroad weighs the same clusters (9.1.1).",
+                  "Diamond = why a place breeds winners; five forces (3.3.1) = why an industry earns money."],
+            figs=[dict(t="Scoring a location on the Diamond", fig=fig_diamond_score(),
+                       cap="The Diamond scored for a candidate location (illustrative): the weakest vertex is where the firm or the government acts first.",
+                       side=["Each axis is one vertex scored 1 to 5: the blue shape is today, the green outline after the fix.",
+                             "The weakest vertex limits the system, so the fix goes there: training lifts factor conditions from 2 to 4.",
+                             "Government acts on the vertices (dashed boxes of the main slide): a programme with the local university is the typical lever."])],
             fig=fig_diamond(),
             cap="The four determinants for the ceramic tile cluster of Castellón, home to over 90% of Spain's tile production; government and "
                 "chance act from outside. Right: why belonging to a cluster pays.",
@@ -602,6 +851,19 @@ CHAPTERS = [
                "(price, scope, channel, service). The <b>strategic group map</b> places them on two of those dimensions. Groups are separated by "
                "<b>mobility barriers</b> (barreras de movilidad), which protect the profits of a group the way entry barriers protect an industry. "
                "<b>Competitive intelligence</b> then studies the closest rivals to anticipate their moves.",
+            ft="Strategic groups of burger and fast food in Spain",
+            side=["Each ellipse is a group with a similar price and scope; dashed lines are mobility barriers, arrows the moves that must cross them.",
+                  "Rivalry is fiercest inside an ellipse; the five forces (3.3.1) treat the whole map as one industry.",
+                  "Changing group needs new resources: test them with VRIO (4.3.1) before moving."],
+            ft2="Competitor analysis: from public signals to a response",
+            side2=["Left: the four components Porter uses to read a rival; together they predict its response.",
+                   "Right: public signals read over time; each one hints at a move before it happens.",
+                   "A rival's likely move is a soft trend for monitoring (3.1.1) and a threat for the SWOT (4.1.1)."],
+            figs=[dict(t="Choosing the axes: why price and quality fail", fig=fig_group_axes(),
+                       cap="The same nine firms on two maps (positions are qualitative). Only axes that do not move together reveal the groups.",
+                       side=["Left: price and quality rise together, so every firm lands on one diagonal and no group stands out.",
+                             "Right: price and scope are independent, so the same firms split into five groups with gaps between them.",
+                             "Good axes come from strategic choices: cost or differentiation, broad or narrow scope (6.1.1)."])],
             fig=fig_groups(),
             cap="Strategic groups of the burger and fast-food market in Spain (positions are qualitative). The arrows that cross the dashed lines "
                 "show the mobility barriers a firm must overcome to change group.",
@@ -652,6 +914,14 @@ CHAPTERS = [
                "purchase. <b>Bottom-up</b> starts from the supply side: outlets × volume per outlet × price. When both estimates are close, the "
                "number is credible. Then split it into <b>TAM</b> (total market), <b>SAM</b> (the part you can serve) and <b>SOM</b> (the part you "
                "can realistically win).",
+            ft="Market sizing two ways: healthy-bowl delivery",
+            side=["Two independent chains, demand on the left and supply on the right, meet in the green box; a gap under 20–30% makes the number credible.",
+                  "The bottom bars narrow the market to what the firm can win; only the SOM goes into a launch plan (12.7.1)."],
+            figs=[dict(t="The calculation: TAM, SAM, SOM and three years of growth", fig=fig_som_calc(),
+                       cap="From the €60m market of the main slide to the revenue the startup can plan on, with the bars drawn to scale.",
+                       side=["Bars to scale: the SOM is a sliver, 1.5% of the TAM. That is the revenue the plan should assume.",
+                             "Growth compounds: 12% a year adds 40% in three years (1.12³ = 1.405).",
+                             "Feed the SOM into break-even (5.2.1) and NPV (5.4.1) to see whether entering pays."])],
             fig=fig_sizing(),
             cap="Healthy-bowl delivery in a city of about 2 million adults (fictional assumptions). Top-down gives €60m, bottom-up €63m; the 5% gap "
                 "makes €60m credible. Bottom: from TAM to SAM to SOM (bars not to scale).",

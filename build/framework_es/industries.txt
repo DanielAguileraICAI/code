@@ -1,0 +1,602 @@
+# Rama de sectores: la ficha de sectores de las entrevistas de consultoría más los sectores del curso (unidad 11).
+# Cada sector tiene los mismos cinco apartados para compararlos lado a lado:
+# Cómo gana dinero, Estructura de costes, KPI clave, Tendencias y amenazas, Qué pregunta un caso.
+# Dos espacios por nivel. " | nota" añade una segunda línea más pequeña. " @step-id" muestra el diagrama de ese paso.
+  Sectores | cómo gana dinero cada sector, en qué lo gasta y cómo se mide
+    Aerolíneas | 70% de costes fijos, márgenes del 3–5%: decide el factor de ocupación @u11-airlines
+      Cómo gana dinero | primero billetes, luego ingresos complementarios, carga y fidelización @u11-airlines-f2
+        Tradicional frente a bajo coste | aerolíneas de red global frente a bajo coste de media distancia
+        Billetes | clases de tarifa básica, turista prémium y de lujo
+        Ingresos complementarios | maletas, elección de asiento, wifi y entretenimiento, comida
+        Carga, millas de fidelización, comisiones | carga en bodega; millas vendidas a emisores de tarjetas
+      Estructura de costes | ~70% fijos, ~30% variables: apalancamiento operativo muy alto @u11-airlines-f3
+        Fijos antes de despegar: ~70% | comprometidos antes de vender el primer billete
+          Compra o arrendamiento de aviones | arrendamientos o amortización de la flota
+          Tripulaciones y personal | pilotos, tripulantes de cabina, personal de tierra, técnicos
+          Franjas horarias (slots) | escasas en los hubs: un coste y una barrera de entrada
+          Sistemas informáticos | portales de reserva, programación de tripulaciones y vuelos
+          Seguros y marketing | gastos generales que se pagan sea cual sea la ocupación
+        Variables por vuelo: ~30% | se mueven con cada vuelo realizado
+          Combustible | ~25% del CASK en el ejemplo resuelto: riesgo del precio del petróleo
+          Tasas aeroportuarias y de aterrizaje | se cobran por vuelo
+          Mantenimiento | crece con las horas de vuelo
+          Catering y servicios a bordo | por vuelo y pasajero
+          Derechos de emisión de CO₂ | comercio de emisiones de la UE
+          Comisiones de venta | a agencias y webs de reservas
+      KPI clave | factor de ocupación frente al factor de ocupación de equilibrio (CASK / yield)
+        Factor de ocupación | porcentaje de asientos vendidos: 86% en el ejemplo
+        Ingreso por pasajero-km (yield) | 8,0 céntimos en el ejemplo
+        CASK y RASK | coste e ingreso por asiento-km; también CASK sin combustible
+        Factor de ocupación de equilibrio | CASK / yield = 6,6 / 8,0 = 82,5%
+        Margen neto de solo el 3–5% | 4 puntos menos de ocupación lo convierten en pérdida
+        Utilización y puntualidad | horas bloque al día, vuelos puntuales
+        Ingresos complementarios por pasajero
+      Tendencias y amenazas | shocks de combustible y PIB, consolidación, descarbonización
+        Rivalidad intensa | exceso de capacidad, asientos idénticos, comparadores de precios
+        Estacional y ligada al PIB | la demanda oscila con la temporada y la economía
+        Petróleo y geopolítica | un shock de combustible golpea el CASK de inmediato
+        Consolidación | fusiones; alianzas: Star Alliance, oneworld, SkyTeam
+        Precios dinámicos, tarifas desagregadas | muy digital: cada asiento y cada extra tiene precio
+        Retrasos en la entrega de aviones | limitan el crecimiento de la capacidad
+        Descarbonización | los derechos de la UE y la obligación de SAF de ReFuelEU suben el coste
+        Regulación | seguridad, derechos del pasajero, límites a la propiedad
+          Cumplimiento en seguridad | certificación de flota y tripulaciones
+          Protección del consumidor | reembolsos
+          Límite a la propiedad extranjera | aerolíneas tratadas como empresas estratégicas
+        Nuevos entrantes: amenaza media | el arrendamiento rebajó la barrera de capital
+          Flotas de más de 1.000 M€ | intensidad de capital
+          Autorizaciones regulatorias | licencias antes del primer vuelo
+          Confianza en la marca y reputación
+          Apalancamiento operativo muy alto | las pérdidas iniciales de un entrante crecen rápido
+        Alta velocidad ferroviaria | sustitutivo en corta distancia; amenaza baja en larga
+      Qué pregunta un caso | atractivo, modelo de bajo coste, fusión, shock de combustible
+        ¿Es atractivo el sector? | cinco fuerzas: proveedores y rivalidad se llevan el margen
+        Cómo gana el bajo coste | liderazgo en costes, reloj de Bowman
+          Flota única, alta utilización | aeropuertos secundarios, venta directa
+        ¿Fusionarse con un rival? | sinergias: red, slots, compra de flota
+          Autoridad de competencia | debe autorizar la fusión
+        Combustible +20% | CASK 6,6 → 6,93 cént.: equilibrio 86,6%, por encima del 86% real @u11-airlines-f4
+          Tarifas +5% para recuperarse | o coberturas, ingresos complementarios, más ocupación
+        Trampa: un avión lleno puede perder | comparar la ocupación con la de equilibrio
+    Logística | ~70% de activos fijos, márgenes bajos: decide la utilización @u11-logistics
+      Cómo gana dinero | vende capacidad por paquete, palé, contenedor o contrato @u11-logistics-f2
+        Transportistas con muchos activos | flota y hubs propios: beneficio = utilización
+          Integradores: DHL, FedEx | redes de paquetería puerta a puerta
+          Última milla y postal: Correos | reparto de paquetes y cartas
+          Líneas navieras | capacidad en contenedores
+          Puertos y operadores de terminales | manipulan buques y contenedores
+        Transitarios con pocos activos: DSV | compran capacidad, ganan un margen por organizar
+          Transitario e intermediación | organizan importaciones y exportaciones
+          Despacho de aduanas | servicios transfronterizos y saber hacer
+        Transporte: carretera, tren, avión, barco | la fuente principal de ingresos
+        Almacenaje y 3PL | almacenamiento y logística por contrato para cargadores
+        Logística de comercio electrónico | preparación, embalaje, etiquetas y devoluciones
+      Estructura de costes | ~70% fijos (GAO alto), ~30% variables; última milla ≈ 45% @u11-logistics-f3
+        Red fija: ~70% | apalancamiento operativo alto (GAO)
+          Flota | mantenimiento, amortización, renovación
+          Centros de clasificación y almacenes | los nodos fijos de la red
+          Informática de seguimiento | sistemas de seguimiento, seguridad, RFID
+          Mano de obra | conductores, clasificadores, personal de almacén
+        Variables por km y paquete: ~30% | varían con los kilómetros recorridos y los paquetes movidos
+          Combustible y electricidad
+          Peajes y tasas aeroportuarias
+          Embalaje y etiquetas
+        Coste a lo largo del recorrido | peso típico en el coste de entrega
+          Recogida en primera milla ≈ 10%
+          Troncal, larga distancia ≈ 20%
+          Centro de clasificación ≈ 15% | escaneo, cross-docking
+          Aduanas y almacén ≈ 10% | almacenamiento y distribución
+          Última milla ≈ 45% | una parada por paquete, intentos fallidos, devoluciones
+          Cadena de frío | control de temperatura para alimentación y farmacia
+      KPI clave | primero la utilización, luego coste por entrega y entregas logradas
+        Utilización | carga del camión, capacidad de hubs y almacenes
+        Camión al 50% o al 90% | coste por paquete 1,70 frente a 1,08 (camión lleno = 1)
+        Coste por paquete y por entrega | más entregas por hora de ruta
+        Tasa de entrega al primer intento
+        A tiempo y completo (OTIF)
+        Tiempo de permanencia, exactitud de inventario | en hubs y almacenes
+      Tendencias y amenazas | comercio electrónico, taquillas, furgonetas eléctricas, robótica, shocks
+        Guiado por el coste, márgenes bajos | servicios vistos como genéricos, concursos por precio
+        Todo es optimizar | rutas, distribución del almacén, planificación de cargas
+        Comercio electrónico y devoluciones gratis | más volumen, más paradas de última milla
+        Taquillas y puntos de recogida | muchas puertas se convierten en una parada
+        Furgonetas eléctricas | para zonas de bajas emisiones
+        Robótica de almacén
+        Relocalización cercana (nearshoring) | rutas más cortas
+        Shocks en rutas marítimas | los fletes de contenedores se dispararon en 2024 (mar Rojo)
+        Grandes cargadores | licitan contratos y pueden internalizar
+        Escasez de conductores | da poder de negociación real a la plantilla
+      Qué pregunta un caso | hacer o comprar, diseño de red, si compensa bajar precios
+        Hacer o comprar la logística | integración vertical
+          Mantenerla en casa | si es específica y crítica para la promesa
+          Externalizar a un 3PL | si la actividad es genérica
+        Dónde poner un almacén | plantilla de operaciones, diseño de red
+        Bajar precios para llenar capacidad | punto muerto con costes fijos escalonados @u11-logistics-f4
+        Centros logísticos de Inditex | hubs centrales que surten cada tienda dos veces por semana
+        Red de reparto propia de Amazon | mercados emergentes: pago contra reembolso, mensajeros
+        Trampa: paquete más barato, nuevo hub | el volumen extra puede disparar los costes fijos
+    Banca, finanzas y pagos | prestar depósitos con diferencial: margen de intereses − costes − pérdidas @u11-banking
+      Cómo gana dinero | diferencial de los préstamos (margen de intereses o NII ≈ 70% en minorista) más comisiones @u11-banking-f2
+        Banca minorista: BBVA, Santander | depósitos baratos financian hipotecas y crédito al consumo
+          Margen de intereses ≈ 70% | hipotecas, arrendamientos a empresas, préstamos personales, microcréditos
+          Comisiones ≈ 20% | tarjetas, descubiertos, comercios, cuentas, cajeros
+          Seguros ≈ 5%, mercados ≈ 5% | bancaseguros e ingresos de mercado
+        Banca universal: JPM, Goldman, UBS | mejor talento, volumen global, canales diversificados
+          NII ≈ 30% | menos que un banco minorista
+          Gestión de patrimonios ≈ 40% | banca privada, grandes operaciones
+          Mercados y trading 25–30% | división de banca de inversión
+          Banca de inversión ≈ 5% | aseguramiento de emisiones, due diligence, asesoramiento
+        Neobancos: Revolut | sin oficinas, banco digital global, divisas y trading baratos
+          Comisiones de intercambio, tarjeta y divisas | NII solo con productos de crédito; monetización de datos
+        Redes de tarjetas: Visa, Mastercard | no prestan: ~2% de comisión por pago, la paga el comercio
+          Reparto de la comisión | intercambio del emisor, tasa de la red, margen del adquirente
+          Tope de intercambio en la UE | 0,2% débito, 0,3% crédito en tarjetas de consumo
+        Financieras no bancarias: ECI, BMW, Carrefour | prestan para vender más de su producto principal
+      Estructura de costes | minorista 45–60% fijos, universal 40–50%, neobanco ~30% @u11-banking-f3
+        Banco minorista: 45–60% fijos | el resto variables
+          Red de oficinas | alquiler o compra de oficinas
+          Personal | back office, cumplimiento normativo, ventas, inversión, dirección
+          Efectivo, seguridad, informática | más amortizaciones
+          Variables: intereses de depósitos | procesamiento de operaciones, pérdidas crediticias, horas extra
+          Costes de clientes | captación, devolución de dinero (cashback), ventajas de tarjetas
+        Banco universal: 40–50% fijos | 50–60% variables, ligados a los mercados
+          Sedes de lujo, salarios base | sistemas de trading y riesgos, operaciones globales, informática, captación
+          Variables: bonus sobre ingresos | ganancias o pérdidas de trading, costes de financiación
+        Neobanco: ~30% fijos | sede, salarios base, software
+          Variables: fraude, coste del capital | más servicios de intercambio
+      KPI clave | NIM, ratio de eficiencia, coste del riesgo, ROE, CET1
+        Margen de interés neto (NIM) | préstamos ≈ 4,5%, depósitos ≈ 1%: diferencial de 3,5 puntos
+        Ratio de eficiencia | ≈ 50% en un banco minorista típico; cuanto menor, mejor
+        Coste del riesgo, morosidad | pérdidas crediticias ≈ 15 por cada 100 de ingresos
+        ROE y coste de fondos propios
+        Ratio de capital CET1 | el capital que exigen los reguladores
+        Ratio préstamos / depósitos | prestar más que los depósitos exige financiación mayorista más cara
+        Pagos: volumen × comisión (take rate)
+      Tendencias y amenazas | ciclo de tipos, cierre de oficinas, fintech, consolidación
+        Ciclo de tipos de interés | el NII se disparó con las subidas de 2022–2023; las bajadas lo estrechan
+        Cierre de oficinas, primero el móvil
+        Pagos instantáneos, Bizum
+        Fintech y monederos de big tech | desagregan pagos, divisas, crédito al consumo
+        BNPL y fondos de crédito privado | sustitutivos crecientes del préstamo bancario
+        IA en scoring y atención
+        Consolidación nacional | CaixaBank y Bankia se fusionaron en 2021
+      Qué pregunta un caso | sinergias de fusión, amenaza digital, entrada en otro país
+        Fusión bancaria | sinergias y la plantilla de fusiones y adquisiciones
+          Sinergias de costes
+            Unificar oficinas y back office
+            Un solo core bancario e informático
+            Menor coste del capital | préstamos intragrupo
+          Sinergias de ingresos
+            Venta cruzada
+            Más activos gestionados y volumen | más poder de precio y de negociación
+            Nuevos sectores, operaciones, carteras de clientes
+          Sinergias de balance
+            Diversificación del riesgo
+            Mayor base de depósitos
+            Cartera de préstamos más diversificada
+            Mejor cobertura de liquidez
+        Amenaza digital | modelos de negocio digitales: BBVA omnicanal, PayPal productor modular
+        Entrada en un nuevo país | modos de entrada
+        Prueba de estrés: bajada de tipos | NII −172 M€: cerca de una cuarta parte del beneficio @u11-banking-f4
+        Trampa: los depósitos son materia prima | la financiación más barata, no un coste de ventas
+    Seguros | cobra primero, paga los siniestros después: decide el ratio combinado @u11-insurance
+      Cómo gana dinero | gana dos veces: beneficio técnico y float invertido @u11-insurance-f2
+        Mutualización | muchos riesgos individuales hacen previsibles las pérdidas del conjunto
+        Primas | tarificadas con tablas de riesgo y siniestralidad; única o mensual
+        Rendimiento del float | primas invertidas hasta pagar los siniestros: bonos, inmuebles, titulizaciones
+        Ingresos por comisiones | comisiones de reaseguro, gastos de póliza, copagos
+        Segmentos | cada uno se comporta de forma distinta
+          Seguros de vida
+          No vida: daños y responsabilidad (P&C)
+          Seguros de salud
+          Bancaseguros | vendidos en las oficinas bancarias
+          Insurtech | entra en nichos, a menudo con el respaldo de una aseguradora
+          Reaseguro | asegura a las aseguradoras
+      Estructura de costes | siniestros ≈ 67 por cada 100 € de prima; gastos de gestión 55–70% fijos @u11-insurance-f3
+        Siniestros ≈ 67 por 100 € | la siniestralidad, pagada a lo largo del tiempo
+          Cola corta | auto, hogar: se pagan en 1–2 años, de una vez
+          Cola larga | responsabilidad civil, vida, rentas: p. ej. 30 años de pagos
+        Gastos de gestión fijos, 55–70% | ≈ 18 por cada 100 € de prima
+          Personal y peritos | directivos, administración, peritos, agentes
+          Informática y centros de llamadas | centros de datos, tramitación de siniestros
+        Gastos de gestión variables, 30–45% | ≈ 10 por cada 100 € de prima
+          Captación de clientes | comisiones de corredores, suscripción inicial
+          Primas de reaseguro | se pagan para ceder parte del riesgo
+          Ventajas para asegurados | p. ej. Club Mutua
+      KPI clave | ratio combinado por debajo del 100% = beneficio técnico
+        Ratio combinado | (siniestros + gastos) / primas: 67 + 28 = 95%
+        Siniestralidad, ratio de gastos | siniestros / primas y gastos / primas
+        Rendimiento financiero | ≈ 4 por cada 100 €: resultado antes de impuestos ≈ 9
+        Ratio de solvencia | capital mínimo legal (Solvencia II) para siniestros futuros
+        Tasa de retención (anulaciones) | los clientes cambian por precio al renovar
+        Margen de nueva producción | en seguros de vida
+      Tendencias y amenazas | los tipos suben el rendimiento del float; el clima sube los siniestros
+        Tipos más altos desde 2022 | elevan los ingresos financieros
+        Cambio climático | más siniestros catastróficos, reaseguro más caro
+        Inflación de los costes de reparación | sube la siniestralidad de autos
+        Telemática | precio según el uso
+        Seguro integrado (embedded) | vendido junto con otro producto
+        NIIF 17 (IFRS 17) | nuevas normas contables
+        La distribución tiene al cliente | agentes, corredores, bancos: grandes redes de venta
+        Comparadores de precios | rivalidad alta en autos y hogar
+      Qué pregunta un caso | Mapfre: multidoméstica, adaptar en local, controlar con KPI
+        Mapfre en Latinoamérica | caso del curso: implantar la estrategia en varios países
+        Multidoméstica | normas, capital, distribución y productos locales
+        Modo de entrada | comprar una aseguradora local o una empresa mixta con un banco
+        Implantación | 7S y estructura en varios países
+        Control | ratio combinado como KPI del cuadro de mando integral
+        Guerra de precios: primas −5% | ratio combinado 95% → 100%: sin beneficio técnico @u11-insurance-f4
+        Trampa: separar el rendimiento del float | nunca dentro del resultado técnico
+    Petróleo, gas y energía | tres fórmulas: precio del crudo, tarifa, margen de refino @u11-energy
+      Cómo gana dinero | upstream apuesta por el precio, midstream por el volumen, downstream por el margen @u11-energy-f2
+        Upstream (exploración y producción) | (precio del crudo − coste de extracción) × barriles: no fija el precio
+          Crudo, gas natural, líquidos del gas | se venden a precios mundiales
+        Midstream (transporte y almacenamiento) | tarifa × volumen: flujos de caja estables
+          Tarifas de oleoducto, almacenaje y procesado | a menudo contratos take-or-pay
+        Downstream (refino y venta) | margen de refino × volumen procesado: depende de la demanda
+          Productos refinados | gasolina, gasóleo, queroseno, biocombustibles, SAF, petroquímica
+          Gasolineras y trading | venta minorista y arbitraje de combustibles
+        Cadena eléctrica | generación, redes, comercialización
+          Generación | vende MWh a precio de mercado
+          Redes | transporte, distribución: rentabilidad regulada sobre activos
+          Comercialización | margen estrecho, abandono de clientes
+      Estructura de costes | upstream intensivo en inversión; crudo ≈ 85% de los costes de una refinería @u11-energy-f3
+        Upstream: intensivo en capital, arriesgado | casi todo el coste se gasta antes del primer barril
+          Exploración | sísmica, estudios geológicos, pozos secos
+          Desarrollo | perforación, terminación de pozos, plataformas, equipos submarinos
+          Producción | costes de extracción, mano de obra, mantenimiento, energía
+          Desmantelamiento | sellado de pozos, retirada de plataformas
+        Midstream: intensivo en infraestructura | depende del volumen, estable
+          Oleoductos y estaciones de compresión | construcción y mantenimiento
+          Instalaciones de almacenamiento | más energía y mano de obra
+        Downstream: crudo ≈ 85% del coste | energía 6%, otros gastos operativos 5%, logística y venta 4%
+          Refino | crudo, energía, productos químicos, mantenimiento
+          Comercialización y distribución | logística, estaciones (algunas franquiciadas), marca
+      KPI clave | precio del crudo de equilibrio, volumen procesado, margen de refino
+        Upstream: precio de equilibrio del crudo | coste de extracción por barril, reposición de reservas, bep/día @u11-energy-f4
+        Midstream: volumen transportado | utilización, parte de la capacidad contratada
+        Downstream: margen por barril | utilización, volúmenes minoristas
+        Eléctricas: base de activos regulada | rentabilidad reconocida, factor de capacidad, abandono
+      Tendencias y amenazas | transición energética, precio del carbono, volatilidad desde 2022
+        Transición energética | solar y eólica baratas; bombas de calor y coches eléctricos reducen la demanda de petróleo
+        Biocombustibles, SAF, hidrógeno | las refinerías adaptan su producción
+        Precio del carbono en la UE | régimen de comercio de emisiones
+        Volatilidad tras la crisis de 2022 | crisis del gas; crece el GNL
+        El país anfitrión posee el recurso | petroleras nacionales: proveedores fuertes
+      Qué pregunta un caso | renovables, cartera, regulación, ASG, VAN por escenarios
+        ¿Diversificar hacia renovables? | Ansoff, diversificación relacionada
+        Cartera | matriz BCG: el refino, como vaca lechera, financia las renovables
+        Regulación y carbono | PESTEL
+        ASG y descarbonización | materialidad, economía circular
+        ¿Invertir en un yacimiento? | VAN con escenarios de precio del crudo
+          Crudo 80 $, extracción 25 $, ciclo completo 50 $ | gana 30 $ por barril; un oleoducto cobra la misma tarifa
+        Trampa: nombrar primero el segmento | el crudo caro ayuda al upstream y puede dañar al refino
+    Automoción | miles de millones por modelo: el volumen paga las plantas, la posventa da margen @u11-automotive
+      Cómo gana dinero | los coches nuevos traen ingresos; la posventa y la financiación, margen @u11-automotive-f2
+        Sistema de valor: reloj de arena | muchos proveedores → pocos fabricantes → concesionarios → conductores
+          Nivel 2 (Tier 2): BASF, USS | materiales y componentes
+          Nivel 1: p. ej. Brembo | sistemas completos: frenos, asientos, electrónica
+          Fabricantes (OEM): Ford, Tesla, Audi | diseñan, montan, ponen la marca
+          Concesionarios | franquiciados o propiedad del fabricante
+            Modelo mayorista | el concesionario compra antes y asume el riesgo del stock
+            Modelo de agencia | vende el fabricante, el concesionario cobra una comisión
+        Venta de vehículos | modelo base + opciones; urbano, deportivo, SUV, berlina, industrial
+        Posventa | recambios, reparaciones, mantenimiento
+        Servicios financieros | préstamos y leasing a través de la financiera de la marca
+        Reparto del beneficio (profit pool) | coches nuevos: 75% de los ingresos, pero menos de la mitad del beneficio
+          Coches nuevos: 75% × 4% = 3,0 | por cada 100 € de ingresos (ilustrativo)
+          Posventa: 15% × 15% = 2,25
+          Financiación: 10% × 15% = 1,5
+      Estructura de costes | 50–60% fijos (plantas, I+D); 40–50% piezas variables @u11-automotive-f3
+        Fijos 50–60% | comprometidos por modelo antes de la primera venta
+          Planta y maquinaria | a menudo para un solo modelo: amortización, mantenimiento
+          Centros de I+D | tecnología propia
+          Personal, seguros, marketing
+        Variables 40–50% | se pagan por coche fabricado
+          Materias primas, piezas de nivel 1 y 2
+          Mano de obra directa y logística
+          Comisiones de venta de concesionarios
+          Garantías y llamadas a revisión
+      KPI clave | utilización de planta, beneficio por vehículo, peso de la I+D, CO₂ de la flota
+        Utilización de planta | punto muerto ≈ 75–80% de la capacidad
+        Unidades vendidas, cuota de mercado
+        Beneficio por vehículo, margen operativo
+        I+D en % de las ventas
+        Coste de garantías, stock en concesionarios
+        CO₂ medio de la flota (límite UE)
+      Tendencias y amenazas | eléctricos, entrantes chinos, coche definido por software, chips
+        Electrificación | la batería pesa mucho en el coste del eléctrico: empresas mixtas en celdas
+        Fabricantes chinos de eléctricos | costes menores; derechos compensatorios de la UE desde 2024
+        Coches definidos por software
+        Los eléctricos necesitan menos mantenimiento | reduce el beneficio de la posventa
+        Escasez de chips 2021–2022 | paró plantas: poder del proveedor
+        Pruebas de choque, homologación de emisiones | cumplimiento regulatorio
+        Barreras de entrada, ahora en descenso | los eléctricos necesitan menos piezas: Tesla, marcas chinas
+          Capital: miles de millones por modelo | exige volumen global
+          Red de concesionarios y talleres
+          Confianza en la marca
+        El clúster del automóvil en España | gran productor europeo, parques de proveedores
+      Qué pregunta un caso | hacer o comprar baterías, defenderse de China, planta ociosa
+        Hacer o comprar baterías y software | integración vertical, costes de transacción
+        Alianzas y empresas mixtas | p. ej. celdas de batería
+        Defender una marca prémium | estrategias genéricas frente a entrantes chinos más baratos
+        Por qué compite una región | diamante de Porter
+        Planta infrautilizada | punto muerto, GAO, reestructuración @u11-automotive-f4
+          Planta de 300.000 coches al 60% | 45.000 coches por debajo de su punto muerto del 75%
+        Trampa: contar el beneficio posterior | los coches en circulación generan recambios y taller 10 años o más
+    Farmacéutica | 70–80% de costes fijos en I+D: unos pocos éxitos patentados lo pagan todo @u11-pharma
+      Cómo gana dinero | ~12 años hasta el lanzamiento, luego ≈ 10 años de ventas con patente @u11-pharma-f2
+        Vida de un fármaco | ≈ 10.000 moléculas por cada fármaco aprobado
+          1. Descubrimiento | 3–6 años
+          2. Desarrollo preclínico | 1–2 años
+          3. Ensayos clínicos | 6–8 años
+            Fase I | seguridad y dosis
+            Fase II | eficacia y efectos secundarios
+            Fase III | efectos a gran escala
+          4. Aprobación regulatoria | FDA, EMA
+          5. Fabricación comercial
+          6. Distribución | cadenas de frío, canales
+        Medicamentos con receta | los pagan las aseguradoras, el copago del paciente o el Estado
+        Sin receta (OTC) | márgenes menores, volúmenes mayores
+        Licencias y cánones
+        Codesarrollo | costes y beneficios compartidos
+        Vacunas | las compran Estados y ONG
+        Fabricación por contrato | para otras empresas, p. ej. ROVI
+        Grandes farmacéuticas frente a genéricos | grupos estratégicos: marcas patentadas frente a copias baratas
+      Estructura de costes | 70–80% fijos (I+D, ensayos, red comercial); coste de ventas bajo @u11-pharma-f3
+        Fijos 70–80% | cada fármaco aprobado paga los fracasos
+          I+D y ensayos clínicos | el coste enorme
+          Cumplimiento regulatorio
+          Red comercial | acceso al mercado, enlace médico
+          Fabricación con NCF (GMP) | control de calidad, maquinaria
+          Gastos generales y de administración
+        Variables 20–30% | margen bruto alto una vez aprobado
+          Coste de ventas | relativamente bajo: principios activos, excipientes
+          Distribución | comisiones, cadena de frío, importaciones
+          Análisis de lotes
+      KPI clave | cartera de desarrollo (pipeline) por fase, ventas máximas, años de exclusividad
+        I+D ≈ 15–20% de las ventas | en las grandes farmacéuticas
+        Cartera de desarrollo por fase | valor ajustado por riesgo
+        Fase II ≈ 15% de probabilidad | de llegar al mercado (típico)
+        Ventas máximas, margen bruto
+        Años de exclusividad restantes | una patente dura ≈ 20 años desde la solicitud
+        Plazo de llegada al mercado
+      Tendencias y amenazas | caídas de patente, GLP-1, biosimilares, control de precios
+        Caída de patente (patent cliff) | los genéricos se llevan ≈ 80% de las ventas
+        Ola de vencimientos de patentes | a finales de los años 2020, muchos superventas a la vez
+        Fármacos GLP-1 contra la obesidad | los nuevos superventas
+        Biológicos y biosimilares
+        IA en el descubrimiento de fármacos
+        Control de precios | en la UE el sistema público es comprador único; EE. UU. negocia algunos fármacos
+        Relocalización de principios activos | menos dependencia de Asia
+        Barreras de entrada altas | miles de millones, aprobaciones, redes comerciales, confianza, patentes
+          Startups biotecnológicas | entran por la ciencia, luego se alían o se venden
+      Qué pregunta un caso | desarrollar, licenciar o vender un fármaco; rellenar la cartera
+        ¿Desarrollar, licenciar o vender? | VAN con probabilidades, alianzas
+          Fármaco en fase II | valor esperado 0,15 × 2.500 M€ − 300 M€ = 75 M€ @u11-pharma-f4
+        Cartera de desarrollo vacía | comprar una biotecnológica antes de la caída de patente
+        Cartera de fármacos | BCG y ADL: cada fármaco tiene un ciclo de vida claro
+        Grupos de interés | pacientes, pagadores, reguladores
+        Trampa: valorar según la fase | con su probabilidad, nunca como si ya estuviera aprobado
+    Distribución, moda y restauración | afluencia × conversión × ticket; un restaurante se queda ≈ 10% @u11-retail
+      Cómo gana dinero | ventas por tienda = afluencia × conversión × ticket medio @u11-retail-f2
+        Afluencia | ubicación, marca, horario
+        Conversión | personal, stock en el lineal, tiempo de cola
+        Ticket medio | cesta, venta adicional, menús combinados
+        × tiendas, + online y reparto | las ventas totales de la cadena
+        Canales del restaurante | en sala, para llevar, tienda en el local
+          Para llevar | app propia, pedido en mostrador, apps de terceros
+        Ingresos de franquicia | ingresos del franquiciador, no ventas de toda la red
+          Canon | % de las ventas del restaurante
+          Cuota fija mensual de licencia
+          Alquiler del local | lo paga el franquiciado al franquiciador
+        Formatos comerciales | cómo se posiciona una cadena
+          Moda rápida (fast fashion) | plazos cortos, aprovisionamiento de proximidad
+          Descuento frente a prémium | ganar por precio y volumen, o por margen
+          Marketplace y comercio electrónico | comisiones de otros vendedores más logística
+      Estructura de costes | comida + personal ≈ 60% de las ventas (coste primo), alquiler ≈ 9% @u11-retail-f3
+        10 € de ventas de restaurante | a nivel de local, antes de la central
+          Comida y envases 3,00 € | 30%
+          Personal 3,00 € | 30%: coste primo = 60% de las ventas
+          Alquiler 0,90 € | 9%
+          Otros costes 2,10 € | 21%: energía, marketing, el resto
+          Margen del local 1,00 € | 10%
+        Fijos: salarios, alquiler | marketing, seguros, suministros, informática, intereses
+        Variables: ingredientes, envases | gas, servilletas y cubiertos, cánones
+          Comisiones de apps de reparto | Uber Eats, Deliveroo
+          Procesamiento de pagos | comisiones de tarjeta
+        Comercio de moda | alquiler y personal de tienda fijos; coste de ventas, logística y devoluciones variables
+      KPI clave | ventas comparables, ventas por m², coste primo
+        Crecimiento de ventas comparables (like-for-like) | mismas tiendas
+        Ventas por m²
+        Rotación de stock, rebajas | rotación de inventario
+        Margen bruto, alquiler sobre ventas
+        Restaurante: coste primo < 60–65% | ventas por asiento, rotación de mesas, peso del reparto
+      Tendencias y amenazas | omnicanalidad, apps de reparto, moda asiática ultrabarata
+        Omnicanalidad | compra online y recogida en tienda, envío desde tienda, RFID
+        Apps de reparto | aportan volumen, cobran comisiones altas
+        Quioscos de autopedido
+        Shein, Temu | moda online ultrabarata desde Asia
+        Segunda mano y reparación | programas de recompra, normas de la UE de recogida textil
+        Apps de fidelización | convierten a los clientes en datos
+        Rivalidad muy alta | fragmentado, costes de cambio bajos, promociones constantes
+      Qué pregunta un caso | aquí están los casos más frecuentes del curso @u11-retail-f4
+        McDonald's | franquicia + inmuebles; PESTEL y cinco fuerzas
+        Starbucks | diferenciación: el tercer lugar
+        elBulli | propósito e innovación: un laboratorio creativo, ingresos de fuera
+        Inditex | cadena de valor y VRIO: rapidez y proximidad
+        Ikea | economía circular: recompra; el mueble plano reduce costes
+        Amazon | matriz de internacionalización y entrada en mercados emergentes
+        Franquicia | como modo de entrada en el exterior
+        Ejemplo de conversión | 1.000 visitas × 20% × 30 € = 6.000 € al día
+          +1 punto de conversión | +300 € al día, lo mismo que 50 visitas más
+    Medios, prensa y plataformas | costes fijos de contenido: deciden la escala y quién paga @u11-media
+      Cómo gana dinero | anunciantes, suscriptores o una comisión (take rate) por pedido @u11-media-f2
+        Prensa: lectores y anunciantes | la mayor parte de los ingresos viene de la publicidad
+          Lectores | suscripción o precio de portada
+          Anunciantes | anuncios, columnas y portadas pagadas
+          La difusión es clave | fija las tarifas publicitarias, reparte los fijos (economías de escala)
+          Precio de portada < coste variable | se sacrifica para ganar volumen
+        Streaming: suscriptores × ARPU | Netflix, Disney+: cuota mensual; el churn es la fuga
+        Plataforma de reparto: pedidos × comisión | Glovo: cesta de 25 €, 30% + 2,50 € de tarifa = 10 €
+        Mercados de dos lados | los efectos de red unen usuarios y vendedores
+      Estructura de costes | coste fijo alto, casi cero por lector o espectador adicional @u11-media-f3
+        Prensa: % de los costes | redacción 35, impresión y papel 30, distribución 20, generales 15
+          Fijos: redacción, rotativas | mantenimiento de rotativas, amortización; gastos generales
+          Variables: papel, tinta, electricidad | transporte, comisiones de venta
+          Producto perecedero | los ejemplares no vendidos valen cero al día siguiente
+            Sobreproducción | ejemplares desperdiciados
+            Infraproducción | ventas perdidas
+        Streaming: contenido ≈ 55% de ingresos | fijo: baja por suscriptor al crecer la base
+        Plataforma: de los 10 € retenidos | repartidor 5,50, pagos 1,50, promociones 2: queda 1 €
+      KPI clave | difusión, suscriptores, ARPU, churn, comisión
+        Prensa: difusión, ingreso publicitario | suscripciones digitales, CPM, ejemplares devueltos
+        Streaming: ARPU y churn | suscriptores, uso, gasto en contenido / ingresos
+        Plataforma: contribución por pedido | pedidos, GMV, comisión, CAC frente a LTV @u11-media-f4
+      Tendencias y amenazas | publicidad online, resúmenes con IA, ley rider
+        La publicidad se fue a internet | a buscadores y redes sociales
+        Muros de pago y paquetes
+        Planes con anuncios, sin compartir cuentas | en streaming
+        Deporte en directo | para retener suscriptores
+        Resúmenes con IA | se saltan las webs de noticias
+        Ley Rider (2021) | repartidores presuntos asalariados; Glovo anunció contratos en 2024
+      Qué pregunta un caso | Netflix, Disney, Glovo; prensa en declive
+        Netflix | modelos de negocio digitales: impulsor de ecosistema, suscripción
+        Disney | diversificación relacionada: los mismos personajes en cine, parques y streaming
+        Glovo | talento: el modelo de repartidores y su economía unitaria
+          Coste del repartidor +20% | contribución +1,00 € → −0,10 €: agrupar pedidos, subir tarifas, menos promociones
+        Prensa en declive | ciclo de vida; pasar a digital con Lean Startup
+        Trampa: el GMV no son ingresos | la plataforma solo se queda su comisión
+    Fabricación industrial B2B | componentes ≈ 55% de las ventas, margen ≈ 10%: el canal es la barrera @u11-industrial
+      Cómo gana dinero | vende a través de distribuidores e instaladores (B2B2C) @u11-industrial-f2
+        El instalador elige la marca | el propietario compra confort y una factura baja
+        Canales | distribuidores, instaladores, grandes cuentas: 92% de las ventas
+        Cartera de pedidos y contratos | ingresos futuros asegurados
+        Servicio posventa | repuestos, garantía, formación
+      Estructura de costes | componentes ≈ 55%, mano de obra 10%, planta 8%, ventas 8% @u11-industrial-f3
+        Componentes y materiales ≈ 55% | compresores, intercambiadores de Asia y Europa
+        Mano de obra directa ≈ 10%
+        Gastos de planta, amortización ≈ 8%
+        Logística y garantía ≈ 5%
+        I+D ≈ 4%
+        Ventas, marketing, instaladores ≈ 8% | incluye el programa de puntos para instaladores
+        Margen operativo ≈ 10% | 9,8% en Termoibérica en 2023
+      KPI clave | OEE, plazo de entrega, reclamaciones de garantía, instaladores certificados
+        OEE y uso de la capacidad
+        Plazo de entrega | 2 semanas en Iberia frente a 12 en Chile
+        Instaladores certificados | 1.400 en Iberia frente a 0–35 fuera
+        Reclamaciones por 100 equipos | 1,1 frente a 4,8 en México
+        Peso del servicio, cartera de pedidos | ingresos por servicio y repuestos
+      Tendencias y amenazas | rivales asiáticos ≈ 20% más baratos, normas de gases fluorados, ayudas
+        Grupos asiáticos | precios ≈ 20% más bajos, entran con escala
+        Ayudas europeas a la rehabilitación | tiran de la demanda de bombas de calor
+        Normativa de gases fluorados | las nuevas normas de refrigerantes obligan a rediseñar
+        Servitización | equipos conectados, contratos de mantenimiento
+        Relocalización cercana del suministro
+        Pocos fabricantes de compresores | gran poder del proveedor
+      Qué pregunta un caso | cinco fuerzas, VRIO de la red, nunca igualar el precio
+        Termoibérica (caso de clase) | bombas de calor desde Paterna; líder ibérico con el 23%
+        Fuente de la ventaja | VRIO: la red de instaladores es difícil de imitar
+        Rivales más baratos | diferenciarse, no igualar el precio
+          Precio −20% | contribución 1.200 € → 400 €: necesita 3× el volumen @u11-industrial-f4
+        Salir al exterior | matriz de internacionalización, modos de entrada
+        Implantación y control | 7S, sistemas de control, cuadro de mando integral
+        Trampa: quién es el cliente | cinco fuerzas y cuadro de mando: medir instaladores, no hogares
+    Construcción e inmobiliario | cadena de contratos cíclica y apalancada: el riesgo baja por ella @u11-construction
+      Cómo gana dinero | la promotora vende o alquila el activo; la constructora cobra un precio cerrado @u11-construction-f2
+        Promotoras | compran suelo, financian, contratan la constructora, venden o alquilan
+          Venta del activo | puede llevar años: Cuatro Torres tardó 8 en venderse del todo
+          Alquiler del activo | renta recurrente
+          Honorarios de gestión de promociones
+          Entregas a cuenta | los anticipos de los compradores financian la obra
+        Constructora (contratista principal) | precio cerrado acordado de antemano
+          Entregar a tiempo es su riesgo | si se retrasa o se desvía del presupuesto, la pérdida es suya
+          Ingresos financieros | la segunda línea de ingresos de la constructora
+        Subcontratistas | oficios especializados que contrata la constructora, cobran al final
+          Contratos de mantenimiento continuo | p. ej. Cobra, Acciona
+        Arquitectos e ingenieros | 2–10% del coste del proyecto según tamaño; intensivos en mano de obra
+          Fases | concepto, diseño, ejecución
+          Costes fijos altos | personal, seguros, software
+        Proveedores de materiales | cemento, ladrillo: monopolios locales intensivos en capital
+        Alquiler de maquinaria | intensivo en capital, amortización alta
+        Ayuntamientos | conceden licencias y encargan obras
+        Tipos de inmuebles | residencial, comercial, uso mixto, industrial
+      Estructura de costes | vivienda nueva: suelo ≈ 30%, construcción ≈ 45%, margen ≈ 12% @u11-construction-f3
+        Reparto del precio de una vivienda | típico, aproximado
+          Suelo ≈ 30%
+          Construcción ≈ 45% | la constructora solo se queda el 3–5%
+          Costes blandos ≈ 8% | proyecto, licencias, honorarios
+          Financiación y ventas ≈ 5%
+          Margen de la promotora ≈ 12%
+        Costes de la promotora | suelo, constructora, financiación, licencias, ventas, salarios
+          Seguro de responsabilidad civil
+        Costes de la constructora | talento, seguros, materiales, alquiler de máquinas, subcontratas
+      KPI clave | TIR y preventas de la promotora; cartera y margen de la constructora
+        Promotora: TIR, margen sobre coste | preventas, coste por m², plazo de licencia
+          Préstamo sobre coste (loan-to-cost)
+        Constructora: cartera de pedidos | margen, conversión en caja, reclamaciones, sobrecostes
+      Tendencias y amenazas | el ciclo macroeconómico lo mueve todo
+        Auge del mercado | ganan todos
+        Recesión | las promotoras con caja compran suelo barato
+        Ciclo de infraestructuras | megaproyectos: constructoras y estudios se fusionan o se alían
+          Cada ~30 años | o en países con un PIB en rápido crecimiento
+        Subida de materias primas | estructuras de hormigón frente a acero
+        Fuerte apalancamiento financiero | gran capital circulante financiado por las promotoras
+        Construcción industrializada y modular
+        Escasez de mano de obra cualificada
+        Normas de eficiencia energética | para edificios
+        Construir para alquilar (build-to-rent)
+      Qué pregunta un caso | quién asume el riesgo; VAN, PESTEL, alianzas
+        ¿Quién asume el riesgo? | seguirlo por la cadena, contrato a contrato
+        Proyecto privado | VAN y TIR
+        Tipos y política de vivienda | PESTEL
+        Megaproyectos | alianzas y empresas mixtas
+    Sector público | presupuesto fijo, objetivos políticos: máximo resultado por euro
+      Cómo gana dinero | no gana: lo financian impuestos, tasas, subvenciones y deuda
+        Impuestos
+        Tasas y copagos | peajes, billetes, copagos sanitarios
+        Transferencias y subvenciones | UE, Estado, instituciones financieras internacionales
+        Deuda pública
+        Multas y donaciones
+      Estructura de costes | personal e infraestructuras dentro de un presupuesto anual fijo
+        Presupuesto anual fijo | cada propuesta dice de dónde sale su dinero
+        Infraestructuras | acceso, capacidad punta, utilización
+        Personal | quienes prestan el servicio
+        Modelo de prestación | directa, licitación o colaboración público-privada
+          Capacidad propia | prestación directa por personal público
+          Licitaciones públicas | proveedores privados: presupuesto fijo o pago por resultados
+          Colaboración público-privada | riesgo compartido con un socio privado
+      KPI clave | resultado por euro, nunca beneficio ni ingresos
+        Días en lista de espera | p. ej. meta inferior a 90
+        Coste por paciente o por usuario
+        Utilización de la capacidad | p. ej. quirófanos en turno de tarde
+        Cobertura y acceso
+        Calidad | complicaciones, reingresos
+      Tendencias y amenazas | escasez de vivienda, fondos europeos
+        Escasez de vivienda | asequibilidad en las ciudades españolas
+        Fondos europeos de recuperación | subvenciones extra para proyectos públicos y de edificación
+      Qué pregunta un caso | asignar dinero escaso a un resultado de política pública
+        Marco base | mercado, capacidades, incentivos y acciones, financiación
+          Mercado | ciudadanos objetivo, proveedores, comparación con otros mercados
+          Incentivos y acciones | palancas que cambian el comportamiento
+        Objetivos SMART | más el mapa de grupos de interés
+        Sanidad | reducir esperas, mejores resultados, acceso universal
+          Contener el crecimiento del gasto
+          Financiación sanitaria | seguridad social, copagos limitados
+        Transporte | menos atascos y esperas, conectividad, costes menores
+          Descarbonizar el transporte
+          Financiación del transporte | presupuesto público, peajes y billetes, subvenciones europeas y estatales
+        Educación | más matrícula, mejores resultados, FP, especialización
+          Becas y ayudas | el modelo de incentivos
+          Centros públicos y privados
+          Materiales | libros, internet, IA, software y hardware
+          Espacios de estudio | luz, mesas, silencio
+        Vivienda | costes menores, mejor acceso
+          Demanda | población local e inmigración
+          Oferta | promotoras, propietarios de suelo, constructoras
+          Capacidad de servicios | vivienda, transporte, hospitales, supermercados
+          Más suelo | planeamiento urbanístico, suelo público a precio social
+          Construir más fácil | licencias más rápidas, menos impuestos
+          Alquiler y compra más baratos | ayudas al alquiler: jóvenes, colectivos vulnerables, mayores
+        9 M€ para 5.000 operaciones | 3.000 propias a 1.500 € + 2.000 privadas a 2.000 € @u11-construction-f4
+          Sobran 0,5 M€ | primero la capacidad propia: es más barata por operación

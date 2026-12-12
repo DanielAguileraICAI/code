@@ -11,7 +11,7 @@ TERMO = dict(
     title="Termoibérica: from Paterna to the world",
     toc="Termoibérica (class case)",
     top=[9, 10],
-    meta="International strategy and implementation · 10 points",
+    meta="International strategy and implementation, 10 points",
     source="The teacher's class case for 2026–27, in exam format (fictional company). Summarised and translated for this page; the exhibits keep the "
            "original figures. The PDF numbers the questions 1–7 and 9: there is no question 8, and the integrating question has no points printed "
            "(the other seven add up to 9, so it is taken as 1 point).",
@@ -242,7 +242,7 @@ MCD = dict(
     title="McDonald's: the external environment and its international strategy",
     toc="McDonald's (class case)",
     top=[3, 9, 6],
-    meta="External analysis, competitive position, international strategy · 10 points",
+    meta="External analysis, competitive position, international strategy, 10 points",
     source="The class case of module 2. The three discussion questions are the course's; the case text itself is a copyrighted business-school case and is "
            "not reproduced. The context below uses only widely known public facts; points were added here for practice.",
     context=[
@@ -311,7 +311,7 @@ BULLI = dict(
     title="elBulli: purpose, strategy levels and stakeholders",
     toc="elBulli (class case)",
     top=[2, 1],
-    meta="Strategy basics, mission and stakeholders · 10 points",
+    meta="Strategy basics, mission and stakeholders, 10 points",
     source="The class case of module 1: the questions are the ones the intro deck asks about elBulli; points were added here for practice. The context uses "
            "widely reported public facts.",
     context=[
@@ -377,7 +377,7 @@ SLIDES = dict(
     title="Questions from the slides",
     toc="Slide questions",
     top=[3, 4],
-    meta="The quiz and discussion questions that appear in the decks · 4 points",
+    meta="The quiz and discussion questions that appear in the decks, 4 points",
     source="Questions that appear on the course slides (units 2 and 3 of the course), translated. Answers written for this page.",
     questions=[
         dict(pts=1, topic="Value chain: primary activities",
@@ -410,7 +410,7 @@ THEORY = dict(
     title="Theory quick check: definitions and distinctions",
     toc="Theory quick check",
     top=[2, 3, 4, 6, 7, 9, 10],
-    meta="Short theory questions like the ones the exam adds to the case · 10 points",
+    meta="Short theory questions like the ones the exam adds to the case, 10 points",
     source="New questions written for this page, built on the definitions the course expects (mission, vision, five forces, VRIO, generic strategies, "
            "Ansoff, the four international strategies, 7S, BSC).",
     questions=[
