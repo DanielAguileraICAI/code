@@ -3,13 +3,13 @@
 # How it makes money, Cost structure, Key KPIs, Trends and threats, What a case asks.
 # Two spaces per level. " | note" adds a smaller second line. " @step-id" shows that step's diagram.
   Industries | how each sector makes money, spends it and is measured
-    Airlines | 70% fixed costs, 3–5% margins: load factor decides @u11-airlines
-      How it makes money | tickets first, then ancillaries, cargo and loyalty @u11-airlines-f2
+    Airlines | 70% fixed costs, 3–5% margins: load factor decides @u11-airlines @u11-airlines-f2 @u11-airlines-f3
+      How it makes money | tickets first, then ancillaries, cargo and loyalty
         Full-service vs low-cost | global network carriers vs low-cost mid-distance
         Tickets | budget, premium economy and luxury fare classes
         Ancillary fees | bags, seat choice, wifi and entertainment, food
         Cargo, loyalty miles, commissions | belly cargo; miles sold to card issuers
-      Cost structure | ~70% fixed, ~30% variable: very high operating leverage @u11-airlines-f3
+      Cost structure | ~70% fixed, ~30% variable: very high operating leverage
         Fixed before take-off: ~70% | committed before the first ticket is sold
           Aircraft purchase or lease | leases or depreciation of the fleet
           Crews and staff | pilots, cabin crew, ground staff, technicians
@@ -58,8 +58,8 @@
         Fuel +20% | CASK 6.6 → 6.93 c: break-even 86.6%, above the actual 86% @u11-airlines-f4
           Fares +5% to recover | or hedging, ancillaries, a higher load factor
         Trap: a full plane can lose money | compare load factor with break-even
-    Logistics | ~70% fixed assets, low margins: utilisation decides @u11-logistics
-      How it makes money | sells capacity per parcel, pallet, container or contract @u11-logistics-f2
+    Logistics | ~70% fixed assets, low margins: utilisation decides @u11-logistics @u11-logistics-f2 @u11-logistics-f3
+      How it makes money | sells capacity per parcel, pallet, container or contract
         Asset-heavy carriers | own fleet and hubs: profit = utilisation
           Integrators: DHL, FedEx | door-to-door parcel networks
           Last mile and postal: Correos | parcel and letter delivery
@@ -71,7 +71,7 @@
         Transport: road, rail, air, ocean | the core revenue stream
         Warehousing and 3PL | storage and contract logistics for shippers
         E-commerce fulfilment | picking, packing, labels and returns
-      Cost structure | ~70% fixed (high DOL), ~30% variable; last mile ≈ 45% @u11-logistics-f3
+      Cost structure | ~70% fixed (high DOL), ~30% variable; last mile ≈ 45%
         Fixed network: ~70% | high operating leverage (DOL)
           Fleet | maintenance, depreciation, replacement
           Sorting hubs and warehouses | the network's fixed nodes
@@ -115,8 +115,8 @@
         Inditex hubs | central hubs supply every store twice a week
         Amazon's own delivery network | emerging markets: cash on delivery, couriers
         Trap: cheaper parcel, new hub | extra volume can make fixed costs jump
-    Banking, finance and payments | lend deposits at a spread: NII − costs − credit losses @u11-banking
-      How it makes money | spread on loans (NII ≈ 70% in retail) plus fees @u11-banking-f2
+    Banking, finance and payments | lend deposits at a spread: NII − costs − credit losses @u11-banking @u11-banking-f2 @u11-banking-f3
+      How it makes money | spread on loans (NII ≈ 70% in retail) plus fees
         Retail banks: BBVA, Santander | cheap deposits fund mortgages and consumer loans
           Net interest income ≈ 70% | mortgages, corporate leases, personal loans, microcredit
           Fees and commissions ≈ 20% | cards, overdrafts, merchant fees, accounts, ATMs
@@ -132,7 +132,7 @@
           Fee split | issuer interchange, network scheme fee, acquirer margin
           EU interchange cap | 0.2% debit, 0.3% credit on consumer cards
         Non-bank lenders: ECI, BMW, Carrefour | lend to sell more of their main product
-      Cost structure | retail 45–60% fixed, universal 40–50%, neobank ~30% @u11-banking-f3
+      Cost structure | retail 45–60% fixed, universal 40–50%, neobank ~30%
         Retail bank: 45–60% fixed | the rest variable
           Branch network | rent or purchase of branches
           Staff | back office, compliance, sales, investment, management
@@ -179,8 +179,8 @@
         Entry into a new country | entry modes (modo de entrada)
         Rate cuts stress test | NII −€172m: about a quarter of profit @u11-banking-f4
         Trap: deposits are raw material | cheapest funding, not a cost of goods
-    Insurance | paid first, pays claims later: combined ratio decides @u11-insurance
-      How it makes money | earns twice: underwriting profit and the invested float @u11-insurance-f2
+    Insurance | paid first, pays claims later: combined ratio decides @u11-insurance @u11-insurance-f2 @u11-insurance-f3
+      How it makes money | earns twice: underwriting profit and the invested float
         Pooling | many individual risks make group losses predictable
         Premiums | priced with risk tables and loss ratios; single or monthly
         Investment income on the float | bonds, real estate, mortgage-backed securities
@@ -192,7 +192,7 @@
           Bancassurance | sold through bank branches
           Insurtech | enters niches, often backed by a carrier
           Reinsurance | insures the insurers
-      Cost structure | claims ≈ 67 per €100 of premium; running costs 55–70% fixed @u11-insurance-f3
+      Cost structure | claims ≈ 67 per €100 of premium; running costs 55–70% fixed
         Claims ≈ 67 per €100 | the loss ratio, paid out over time
           Short tail | car, home: paid within 1–2 years, one payment
           Long tail | liability, life, annuities: e.g. 30 years recurring
@@ -227,8 +227,8 @@
         Control | combined ratio as BSC (cuadro de mando integral) KPI
         Price war: premiums −5% | combined ratio 95% → 100%: no underwriting profit @u11-insurance-f4
         Trap: keep float income apart | never inside the underwriting result
-    Oil, gas and energy | three formulas: oil price, tariff, refining margin @u11-energy
-      How it makes money | upstream bets on price, midstream on volume, downstream on margin @u11-energy-f2
+    Oil, gas and energy | three formulas: oil price, tariff, refining margin @u11-energy @u11-energy-f2 @u11-energy-f3
+      How it makes money | upstream bets on price, midstream on volume, downstream on margin
         Upstream: explore and extract | (oil price − lifting cost) × barrels: price taker
           Crude, natural gas, NGLs | sold at world prices
         Midstream: transport and store | tariff × volume: stable cash flows
@@ -240,7 +240,7 @@
           Generation | sells MWh at market price
           Grids | transmission, distribution: regulated return on assets
           Retail supply | thin margin, customer churn
-      Cost structure | capex-heavy upstream; crude ≈ 85% of a refinery's costs @u11-energy-f3
+      Cost structure | capex-heavy upstream; crude ≈ 85% of a refinery's costs
         Upstream: capital-intensive, risky | most cost is spent before the first barrel
           Exploration | seismic surveys, geological studies, dry wells
           Development | drilling, well completion, platforms, subsea
@@ -271,8 +271,8 @@
         Invest in a field? | NPV with oil-price scenarios
           $80 oil, lifting $25, full cycle $50 | earns $30 a barrel; a pipeline earns the same tariff
         Trap: name the segment first | dearer oil helps upstream, can hurt refiners
-    Automotive | billions per model: volume pays plants, aftersales earns margin @u11-automotive
-      How it makes money | new cars bring revenue; aftersales and finance bring margin @u11-automotive-f2
+    Automotive | billions per model: volume pays plants, aftersales earns margin @u11-automotive @u11-automotive-f2 @u11-automotive-f3
+      How it makes money | new cars bring revenue; aftersales and finance bring margin
         Value system: an hourglass | many suppliers → few OEMs → dealers → drivers
           Tier 2: BASF, USS | materials and components
           Tier 1: e.g. Brembo | complete systems: brakes, seats, electronics
@@ -287,7 +287,7 @@
           New cars: 75% × 4% = 3.0 | per €100 of revenue (illustrative)
           Aftersales: 15% × 15% = 2.25
           Finance: 10% × 15% = 1.5
-      Cost structure | 50–60% fixed (plants, R&D); 40–50% variable parts @u11-automotive-f3
+      Cost structure | 50–60% fixed (plants, R&D); 40–50% variable parts
         Fixed 50–60% | committed per model before the first sale
           Plant and machinery | often for one model: depreciation, maintenance
           R&D centres | proprietary tech
@@ -324,8 +324,8 @@
         Under-used plant | break-even, DOL, restructuring (reestructuración) @u11-automotive-f4
           300,000-car plant at 60% | 45,000 cars short of its 75% break-even
         Trap: count the profit after the sale | cars on the road feed parts and service 10+ years
-    Pharma | 70–80% fixed R&D bets: a few patented winners pay for all @u11-pharma
-      How it makes money | ~12 years to launch, then ≈ 10 years of patent sales @u11-pharma-f2
+    Pharma | 70–80% fixed R&D bets: a few patented winners pay for all @u11-pharma @u11-pharma-f2 @u11-pharma-f3
+      How it makes money | ~12 years to launch, then ≈ 10 years of patent sales
         Life of a drug | ≈ 10,000 molecules for 1 approved drug
           1. Discovery | 3–6 years
           2. Preclinical development | 1–2 years
@@ -343,7 +343,7 @@
         Vaccines | bought by states and NGOs
         Contract manufacturing | for other companies, e.g. ROVI
         Big pharma vs generics | patented brands vs copies on price (grupos estratégicos)
-      Cost structure | 70–80% fixed (R&D, trials, sales force); low COGS @u11-pharma-f3
+      Cost structure | 70–80% fixed (R&D, trials, sales force); low COGS
         Fixed 70–80% | each approved drug pays for the failures
           R&D and clinical trials | the massive cost
           Regulatory compliance
@@ -378,8 +378,8 @@
         Drug portfolio | BCG and ADL: each drug has a clear life cycle
         Stakeholders (grupos de interés) | patients, payers, regulators
         Trap: value at the phase's odds | never as if already approved
-    Retail, fashion and restaurants | footfall × conversion × ticket; a restaurant keeps ≈ 10% @u11-retail
-      How it makes money | sales per store = footfall × conversion × average ticket @u11-retail-f2
+    Retail, fashion and restaurants | footfall × conversion × ticket; a restaurant keeps ≈ 10% @u11-retail @u11-retail-f2 @u11-retail-f3 @u11-retail-f4
+      How it makes money | sales per store = footfall × conversion × average ticket
         Footfall | location, brand, opening hours
         Conversion | staff, stock on shelf, queue time
         Average ticket | basket, upselling, menu bundles
@@ -394,7 +394,7 @@
           Fast fashion | short lead times, proximity sourcing
           Discount vs premium | win on price and volume, or on margin
           Marketplace and e-commerce | fees from other sellers plus logistics
-      Cost structure | food + staff ≈ 60% of sales (prime cost), rent ≈ 9% @u11-retail-f3
+      Cost structure | food + staff ≈ 60% of sales (prime cost), rent ≈ 9%
         €10 of restaurant sales | store level, before head office
           Food and packaging €3.00 | 30%
           Staff €3.00 | 30%: prime cost = 60% of sales
@@ -420,7 +420,7 @@
         Second-hand and repair | buy-back schemes, EU textile collection rules
         Loyalty apps | turn customers into data
         Very high rivalry | fragmented, low switching costs, constant promotions
-      What a case asks | the most frequent course cases live here @u11-retail-f4
+      What a case asks | the most frequent course cases live here
         McDonald's | franchise + real estate; PESTEL and five forces
         Starbucks | differentiation (diferenciación): the third place
         elBulli | purpose and innovation: a creative lab, income from outside
@@ -430,8 +430,8 @@
         Franchise (franquicia) | as an entry mode abroad
         Conversion example | 1,000 visitors × 20% × €30 = €6,000 a day
           +1 point of conversion | +€300 a day, as much as 50 more visitors
-    Media, press and platforms | fixed content costs: scale and who pays decide @u11-media
-      How it makes money | advertisers, subscribers or a take rate on each order @u11-media-f2
+    Media, press and platforms | fixed content costs: scale and who pays decide @u11-media @u11-media-f2 @u11-media-f3
+      How it makes money | advertisers, subscribers or a take rate on each order
         Press: readers and advertisers | most revenue comes from ads
           Readers | subscription or cover price
           Advertisers | paid ads, paid columns and covers
@@ -440,7 +440,7 @@
         Streaming: subscribers × ARPU | Netflix, Disney+: monthly fee, churn is the leak
         Delivery platform: orders × take rate | Glovo: €25 basket, 30% + €2.50 fee = €10
         Two-sided markets | network effects link users and sellers
-      Cost structure | high fixed cost, near-zero cost per extra reader or viewer @u11-media-f3
+      Cost structure | high fixed cost, near-zero cost per extra reader or viewer
         Press: % of the cost base | editorial 35, print and paper 30, distribution 20, overheads 15
           Fixed: editorial staff, presses | press maintenance, depreciation; overheads
           Variable: paper, ink, electricity | transport, sales commissions
@@ -467,13 +467,13 @@
           Rider cost +20% | contribution +€1.00 → −€0.10: batch, raise fees, cut promos
         Press in decline | life cycle (ciclo de vida); go digital with Lean Startup
         Trap: GMV is not revenue | the platform keeps only its take rate
-    Industrial B2B manufacturing | components ≈ 55% of sales, margin ≈ 10%: the channel is the moat @u11-industrial
-      How it makes money | sells via distributors and installers (B2B2C) @u11-industrial-f2
+    Industrial B2B manufacturing | components ≈ 55% of sales, margin ≈ 10%: the channel is the moat @u11-industrial @u11-industrial-f2 @u11-industrial-f3
+      How it makes money | sells via distributors and installers (B2B2C)
         Installers choose the brand | the homeowner buys comfort and a low bill
         Channels | distributors, installers, key accounts: 92% of sales
         Order book and contracts | secured future revenue
         After-sales service | spare parts, warranty, training
-      Cost structure | components ≈ 55%, labour 10%, plant 8%, sales 8% @u11-industrial-f3
+      Cost structure | components ≈ 55%, labour 10%, plant 8%, sales 8%
         Components and materials ≈ 55% | compressors, exchangers from Asia and Europe
         Direct labour ≈ 10%
         Plant overheads, depreciation ≈ 8%
@@ -502,8 +502,8 @@
         Going abroad | internationalisation matrix, entry modes
         Implementation and control | 7S, control systems (sistemas de control), BSC
         Trap: who is the customer | five forces and BSC: measure installers, not homes
-    Construction and real estate | cyclical, leveraged chain of contracts: risk flows down @u11-construction
-      How it makes money | developer sells or leases the asset; GC earns a fixed price @u11-construction-f2
+    Construction and real estate | cyclical, leveraged chain of contracts: risk flows down @u11-construction @u11-construction-f2 @u11-construction-f3
+      How it makes money | developer sells or leases the asset; GC earns a fixed price
         Developers (promotor) | buy land, fund, hire the GC, sell or lease
           Asset sale | can take years: Cuatro Torres took 8 to sell fully
           Asset leasing | recurring rent
@@ -521,7 +521,7 @@
         Machinery rental | capital-intensive, high depreciation
         Town halls | grant permits and commissioning
         Types of real estate | residential, commercial, mixed-use, industrial
-      Cost structure | new home: land ≈ 30%, construction ≈ 45%, margin ≈ 12% @u11-construction-f3
+      Cost structure | new home: land ≈ 30%, construction ≈ 45%, margin ≈ 12%
         Where a new home's price goes | typical, approximate
           Land ≈ 30%
           Construction ≈ 45% | the contractor keeps only 3–5%

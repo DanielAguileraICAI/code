@@ -3,13 +3,13 @@
 # Cómo gana dinero, Estructura de costes, KPI clave, Tendencias y amenazas, Qué pregunta un caso.
 # Dos espacios por nivel. " | nota" añade una segunda línea más pequeña. " @step-id" muestra el diagrama de ese paso.
   Sectores | cómo gana dinero cada sector, en qué lo gasta y cómo se mide
-    Aerolíneas | 70% de costes fijos, márgenes del 3–5%: decide el factor de ocupación @u11-airlines
-      Cómo gana dinero | primero billetes, luego ingresos complementarios, carga y fidelización @u11-airlines-f2
+    Aerolíneas | 70% de costes fijos, márgenes del 3–5%: decide el factor de ocupación @u11-airlines @u11-airlines-f2 @u11-airlines-f3
+      Cómo gana dinero | primero billetes, luego ingresos complementarios, carga y fidelización
         Tradicional frente a bajo coste | aerolíneas de red global frente a bajo coste de media distancia
         Billetes | clases de tarifa básica, turista prémium y de lujo
         Ingresos complementarios | maletas, elección de asiento, wifi y entretenimiento, comida
         Carga, millas de fidelización, comisiones | carga en bodega; millas vendidas a emisores de tarjetas
-      Estructura de costes | ~70% fijos, ~30% variables: apalancamiento operativo muy alto @u11-airlines-f3
+      Estructura de costes | ~70% fijos, ~30% variables: apalancamiento operativo muy alto
         Fijos antes de despegar: ~70% | comprometidos antes de vender el primer billete
           Compra o arrendamiento de aviones | arrendamientos o amortización de la flota
           Tripulaciones y personal | pilotos, tripulantes de cabina, personal de tierra, técnicos
@@ -58,8 +58,8 @@
         Combustible +20% | CASK 6,6 → 6,93 cént.: equilibrio 86,6%, por encima del 86% real @u11-airlines-f4
           Tarifas +5% para recuperarse | o coberturas, ingresos complementarios, más ocupación
         Trampa: un avión lleno puede perder | comparar la ocupación con la de equilibrio
-    Logística | ~70% de activos fijos, márgenes bajos: decide la utilización @u11-logistics
-      Cómo gana dinero | vende capacidad por paquete, palé, contenedor o contrato @u11-logistics-f2
+    Logística | ~70% de activos fijos, márgenes bajos: decide la utilización @u11-logistics @u11-logistics-f2 @u11-logistics-f3
+      Cómo gana dinero | vende capacidad por paquete, palé, contenedor o contrato
         Transportistas con muchos activos | flota y hubs propios: beneficio = utilización
           Integradores: DHL, FedEx | redes de paquetería puerta a puerta
           Última milla y postal: Correos | reparto de paquetes y cartas
@@ -71,7 +71,7 @@
         Transporte: carretera, tren, avión, barco | la fuente principal de ingresos
         Almacenaje y 3PL | almacenamiento y logística por contrato para cargadores
         Logística de comercio electrónico | preparación, embalaje, etiquetas y devoluciones
-      Estructura de costes | ~70% fijos (GAO alto), ~30% variables; última milla ≈ 45% @u11-logistics-f3
+      Estructura de costes | ~70% fijos (GAO alto), ~30% variables; última milla ≈ 45%
         Red fija: ~70% | apalancamiento operativo alto (GAO)
           Flota | mantenimiento, amortización, renovación
           Centros de clasificación y almacenes | los nodos fijos de la red
@@ -115,8 +115,8 @@
         Centros logísticos de Inditex | hubs centrales que surten cada tienda dos veces por semana
         Red de reparto propia de Amazon | mercados emergentes: pago contra reembolso, mensajeros
         Trampa: paquete más barato, nuevo hub | el volumen extra puede disparar los costes fijos
-    Banca, finanzas y pagos | prestar depósitos con diferencial: margen de intereses − costes − pérdidas @u11-banking
-      Cómo gana dinero | diferencial de los préstamos (margen de intereses o NII ≈ 70% en minorista) más comisiones @u11-banking-f2
+    Banca, finanzas y pagos | prestar depósitos con diferencial: margen de intereses − costes − pérdidas @u11-banking @u11-banking-f2 @u11-banking-f3
+      Cómo gana dinero | diferencial de los préstamos (margen de intereses o NII ≈ 70% en minorista) más comisiones
         Banca minorista: BBVA, Santander | depósitos baratos financian hipotecas y crédito al consumo
           Margen de intereses ≈ 70% | hipotecas, arrendamientos a empresas, préstamos personales, microcréditos
           Comisiones ≈ 20% | tarjetas, descubiertos, comercios, cuentas, cajeros
@@ -132,7 +132,7 @@
           Reparto de la comisión | intercambio del emisor, tasa de la red, margen del adquirente
           Tope de intercambio en la UE | 0,2% débito, 0,3% crédito en tarjetas de consumo
         Financieras no bancarias: ECI, BMW, Carrefour | prestan para vender más de su producto principal
-      Estructura de costes | minorista 45–60% fijos, universal 40–50%, neobanco ~30% @u11-banking-f3
+      Estructura de costes | minorista 45–60% fijos, universal 40–50%, neobanco ~30%
         Banco minorista: 45–60% fijos | el resto variables
           Red de oficinas | alquiler o compra de oficinas
           Personal | back office, cumplimiento normativo, ventas, inversión, dirección
@@ -179,8 +179,8 @@
         Entrada en un nuevo país | modos de entrada
         Prueba de estrés: bajada de tipos | NII −172 M€: cerca de una cuarta parte del beneficio @u11-banking-f4
         Trampa: los depósitos son materia prima | la financiación más barata, no un coste de ventas
-    Seguros | cobra primero, paga los siniestros después: decide el ratio combinado @u11-insurance
-      Cómo gana dinero | gana dos veces: beneficio técnico y float invertido @u11-insurance-f2
+    Seguros | cobra primero, paga los siniestros después: decide el ratio combinado @u11-insurance @u11-insurance-f2 @u11-insurance-f3
+      Cómo gana dinero | gana dos veces: beneficio técnico y float invertido
         Mutualización | muchos riesgos individuales hacen previsibles las pérdidas del conjunto
         Primas | tarificadas con tablas de riesgo y siniestralidad; única o mensual
         Rendimiento del float | primas invertidas hasta pagar los siniestros: bonos, inmuebles, titulizaciones
@@ -192,7 +192,7 @@
           Bancaseguros | vendidos en las oficinas bancarias
           Insurtech | entra en nichos, a menudo con el respaldo de una aseguradora
           Reaseguro | asegura a las aseguradoras
-      Estructura de costes | siniestros ≈ 67 por cada 100 € de prima; gastos de gestión 55–70% fijos @u11-insurance-f3
+      Estructura de costes | siniestros ≈ 67 por cada 100 € de prima; gastos de gestión 55–70% fijos
         Siniestros ≈ 67 por 100 € | la siniestralidad, pagada a lo largo del tiempo
           Cola corta | auto, hogar: se pagan en 1–2 años, de una vez
           Cola larga | responsabilidad civil, vida, rentas: p. ej. 30 años de pagos
@@ -227,8 +227,8 @@
         Control | ratio combinado como KPI del cuadro de mando integral
         Guerra de precios: primas −5% | ratio combinado 95% → 100%: sin beneficio técnico @u11-insurance-f4
         Trampa: separar el rendimiento del float | nunca dentro del resultado técnico
-    Petróleo, gas y energía | tres fórmulas: precio del crudo, tarifa, margen de refino @u11-energy
-      Cómo gana dinero | upstream apuesta por el precio, midstream por el volumen, downstream por el margen @u11-energy-f2
+    Petróleo, gas y energía | tres fórmulas: precio del crudo, tarifa, margen de refino @u11-energy @u11-energy-f2 @u11-energy-f3
+      Cómo gana dinero | upstream apuesta por el precio, midstream por el volumen, downstream por el margen
         Upstream (exploración y producción) | (precio del crudo − coste de extracción) × barriles: no fija el precio
           Crudo, gas natural, líquidos del gas | se venden a precios mundiales
         Midstream (transporte y almacenamiento) | tarifa × volumen: flujos de caja estables
@@ -240,7 +240,7 @@
           Generación | vende MWh a precio de mercado
           Redes | transporte, distribución: rentabilidad regulada sobre activos
           Comercialización | margen estrecho, abandono de clientes
-      Estructura de costes | upstream intensivo en inversión; crudo ≈ 85% de los costes de una refinería @u11-energy-f3
+      Estructura de costes | upstream intensivo en inversión; crudo ≈ 85% de los costes de una refinería
         Upstream: intensivo en capital, arriesgado | casi todo el coste se gasta antes del primer barril
           Exploración | sísmica, estudios geológicos, pozos secos
           Desarrollo | perforación, terminación de pozos, plataformas, equipos submarinos
@@ -271,8 +271,8 @@
         ¿Invertir en un yacimiento? | VAN con escenarios de precio del crudo
           Crudo 80 $, extracción 25 $, ciclo completo 50 $ | gana 30 $ por barril; un oleoducto cobra la misma tarifa
         Trampa: nombrar primero el segmento | el crudo caro ayuda al upstream y puede dañar al refino
-    Automoción | miles de millones por modelo: el volumen paga las plantas, la posventa da margen @u11-automotive
-      Cómo gana dinero | los coches nuevos traen ingresos; la posventa y la financiación, margen @u11-automotive-f2
+    Automoción | miles de millones por modelo: el volumen paga las plantas, la posventa da margen @u11-automotive @u11-automotive-f2 @u11-automotive-f3
+      Cómo gana dinero | los coches nuevos traen ingresos; la posventa y la financiación, margen
         Sistema de valor: reloj de arena | muchos proveedores → pocos fabricantes → concesionarios → conductores
           Nivel 2 (Tier 2): BASF, USS | materiales y componentes
           Nivel 1: p. ej. Brembo | sistemas completos: frenos, asientos, electrónica
@@ -287,7 +287,7 @@
           Coches nuevos: 75% × 4% = 3,0 | por cada 100 € de ingresos (ilustrativo)
           Posventa: 15% × 15% = 2,25
           Financiación: 10% × 15% = 1,5
-      Estructura de costes | 50–60% fijos (plantas, I+D); 40–50% piezas variables @u11-automotive-f3
+      Estructura de costes | 50–60% fijos (plantas, I+D); 40–50% piezas variables
         Fijos 50–60% | comprometidos por modelo antes de la primera venta
           Planta y maquinaria | a menudo para un solo modelo: amortización, mantenimiento
           Centros de I+D | tecnología propia
@@ -324,8 +324,8 @@
         Planta infrautilizada | punto muerto, GAO, reestructuración @u11-automotive-f4
           Planta de 300.000 coches al 60% | 45.000 coches por debajo de su punto muerto del 75%
         Trampa: contar el beneficio posterior | los coches en circulación generan recambios y taller 10 años o más
-    Farmacéutica | 70–80% de costes fijos en I+D: unos pocos éxitos patentados lo pagan todo @u11-pharma
-      Cómo gana dinero | ~12 años hasta el lanzamiento, luego ≈ 10 años de ventas con patente @u11-pharma-f2
+    Farmacéutica | 70–80% de costes fijos en I+D: unos pocos éxitos patentados lo pagan todo @u11-pharma @u11-pharma-f2 @u11-pharma-f3
+      Cómo gana dinero | ~12 años hasta el lanzamiento, luego ≈ 10 años de ventas con patente
         Vida de un fármaco | ≈ 10.000 moléculas por cada fármaco aprobado
           1. Descubrimiento | 3–6 años
           2. Desarrollo preclínico | 1–2 años
@@ -343,7 +343,7 @@
         Vacunas | las compran Estados y ONG
         Fabricación por contrato | para otras empresas, p. ej. ROVI
         Grandes farmacéuticas frente a genéricos | grupos estratégicos: marcas patentadas frente a copias baratas
-      Estructura de costes | 70–80% fijos (I+D, ensayos, red comercial); coste de ventas bajo @u11-pharma-f3
+      Estructura de costes | 70–80% fijos (I+D, ensayos, red comercial); coste de ventas bajo
         Fijos 70–80% | cada fármaco aprobado paga los fracasos
           I+D y ensayos clínicos | el coste enorme
           Cumplimiento regulatorio
@@ -378,8 +378,8 @@
         Cartera de fármacos | BCG y ADL: cada fármaco tiene un ciclo de vida claro
         Grupos de interés | pacientes, pagadores, reguladores
         Trampa: valorar según la fase | con su probabilidad, nunca como si ya estuviera aprobado
-    Distribución, moda y restauración | afluencia × conversión × ticket; un restaurante se queda ≈ 10% @u11-retail
-      Cómo gana dinero | ventas por tienda = afluencia × conversión × ticket medio @u11-retail-f2
+    Distribución, moda y restauración | afluencia × conversión × ticket; un restaurante se queda ≈ 10% @u11-retail @u11-retail-f2 @u11-retail-f3 @u11-retail-f4
+      Cómo gana dinero | ventas por tienda = afluencia × conversión × ticket medio
         Afluencia | ubicación, marca, horario
         Conversión | personal, stock en el lineal, tiempo de cola
         Ticket medio | cesta, venta adicional, menús combinados
@@ -394,7 +394,7 @@
           Moda rápida (fast fashion) | plazos cortos, aprovisionamiento de proximidad
           Descuento frente a prémium | ganar por precio y volumen, o por margen
           Marketplace y comercio electrónico | comisiones de otros vendedores más logística
-      Estructura de costes | comida + personal ≈ 60% de las ventas (coste primo), alquiler ≈ 9% @u11-retail-f3
+      Estructura de costes | comida + personal ≈ 60% de las ventas (coste primo), alquiler ≈ 9%
         10 € de ventas de restaurante | a nivel de local, antes de la central
           Comida y envases 3,00 € | 30%
           Personal 3,00 € | 30%: coste primo = 60% de las ventas
@@ -420,7 +420,7 @@
         Segunda mano y reparación | programas de recompra, normas de la UE de recogida textil
         Apps de fidelización | convierten a los clientes en datos
         Rivalidad muy alta | fragmentado, costes de cambio bajos, promociones constantes
-      Qué pregunta un caso | aquí están los casos más frecuentes del curso @u11-retail-f4
+      Qué pregunta un caso | aquí están los casos más frecuentes del curso
         McDonald's | franquicia + inmuebles; PESTEL y cinco fuerzas
         Starbucks | diferenciación: el tercer lugar
         elBulli | propósito e innovación: un laboratorio creativo, ingresos de fuera
@@ -430,8 +430,8 @@
         Franquicia | como modo de entrada en el exterior
         Ejemplo de conversión | 1.000 visitas × 20% × 30 € = 6.000 € al día
           +1 punto de conversión | +300 € al día, lo mismo que 50 visitas más
-    Medios, prensa y plataformas | costes fijos de contenido: deciden la escala y quién paga @u11-media
-      Cómo gana dinero | anunciantes, suscriptores o una comisión (take rate) por pedido @u11-media-f2
+    Medios, prensa y plataformas | costes fijos de contenido: deciden la escala y quién paga @u11-media @u11-media-f2 @u11-media-f3
+      Cómo gana dinero | anunciantes, suscriptores o una comisión (take rate) por pedido
         Prensa: lectores y anunciantes | la mayor parte de los ingresos viene de la publicidad
           Lectores | suscripción o precio de portada
           Anunciantes | anuncios, columnas y portadas pagadas
@@ -440,7 +440,7 @@
         Streaming: suscriptores × ARPU | Netflix, Disney+: cuota mensual; el churn es la fuga
         Plataforma de reparto: pedidos × comisión | Glovo: cesta de 25 €, 30% + 2,50 € de tarifa = 10 €
         Mercados de dos lados | los efectos de red unen usuarios y vendedores
-      Estructura de costes | coste fijo alto, casi cero por lector o espectador adicional @u11-media-f3
+      Estructura de costes | coste fijo alto, casi cero por lector o espectador adicional
         Prensa: % de los costes | redacción 35, impresión y papel 30, distribución 20, generales 15
           Fijos: redacción, rotativas | mantenimiento de rotativas, amortización; gastos generales
           Variables: papel, tinta, electricidad | transporte, comisiones de venta
@@ -467,13 +467,13 @@
           Coste del repartidor +20% | contribución +1,00 € → −0,10 €: agrupar pedidos, subir tarifas, menos promociones
         Prensa en declive | ciclo de vida; pasar a digital con Lean Startup
         Trampa: el GMV no son ingresos | la plataforma solo se queda su comisión
-    Fabricación industrial B2B | componentes ≈ 55% de las ventas, margen ≈ 10%: el canal es la barrera @u11-industrial
-      Cómo gana dinero | vende a través de distribuidores e instaladores (B2B2C) @u11-industrial-f2
+    Fabricación industrial B2B | componentes ≈ 55% de las ventas, margen ≈ 10%: el canal es la barrera @u11-industrial @u11-industrial-f2 @u11-industrial-f3
+      Cómo gana dinero | vende a través de distribuidores e instaladores (B2B2C)
         El instalador elige la marca | el propietario compra confort y una factura baja
         Canales | distribuidores, instaladores, grandes cuentas: 92% de las ventas
         Cartera de pedidos y contratos | ingresos futuros asegurados
         Servicio posventa | repuestos, garantía, formación
-      Estructura de costes | componentes ≈ 55%, mano de obra 10%, planta 8%, ventas 8% @u11-industrial-f3
+      Estructura de costes | componentes ≈ 55%, mano de obra 10%, planta 8%, ventas 8%
         Componentes y materiales ≈ 55% | compresores, intercambiadores de Asia y Europa
         Mano de obra directa ≈ 10%
         Gastos de planta, amortización ≈ 8%
@@ -502,8 +502,8 @@
         Salir al exterior | matriz de internacionalización, modos de entrada
         Implantación y control | 7S, sistemas de control, cuadro de mando integral
         Trampa: quién es el cliente | cinco fuerzas y cuadro de mando: medir instaladores, no hogares
-    Construcción e inmobiliario | cadena de contratos cíclica y apalancada: el riesgo baja por ella @u11-construction
-      Cómo gana dinero | la promotora vende o alquila el activo; la constructora cobra un precio cerrado @u11-construction-f2
+    Construcción e inmobiliario | cadena de contratos cíclica y apalancada: el riesgo baja por ella @u11-construction @u11-construction-f2 @u11-construction-f3
+      Cómo gana dinero | la promotora vende o alquila el activo; la constructora cobra un precio cerrado
         Promotoras | compran suelo, financian, contratan la constructora, venden o alquilan
           Venta del activo | puede llevar años: Cuatro Torres tardó 8 en venderse del todo
           Alquiler del activo | renta recurrente
@@ -521,7 +521,7 @@
         Alquiler de maquinaria | intensivo en capital, amortización alta
         Ayuntamientos | conceden licencias y encargan obras
         Tipos de inmuebles | residencial, comercial, uso mixto, industrial
-      Estructura de costes | vivienda nueva: suelo ≈ 30%, construcción ≈ 45%, margen ≈ 12% @u11-construction-f3
+      Estructura de costes | vivienda nueva: suelo ≈ 30%, construcción ≈ 45%, margen ≈ 12%
         Reparto del precio de una vivienda | típico, aproximado
           Suelo ≈ 30%
           Construcción ≈ 45% | la constructora solo se queda el 3–5%

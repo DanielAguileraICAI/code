@@ -10,48 +10,49 @@ var he=null; if(location.hash.length>1){ try{ he=document.getElementById(decodeU
 if(he && !r){ var hc=he.closest('.cheat'); r={'cheat-quiz':he.closest('#fs-home')?'practice/final':'practice','cheat-summary':'summary','cheat-frame':'framework'}[hc&&hc.id]||'theory'; }
 window.__codeRoute=r; window.__codeBase=base; window.__codeDeep=!!he;})();
 (function(){
+// The intro: the course's full name rises letter by letter, then in one continuous move the initials glide onto the page title
+// (CODE) while every other letter fades. Only transform and opacity animate, so nothing reflows while it plays.
 var w=document.getElementById('welcome'); if(!w) return;
 if(/[?&]nointro\b/.test(location.search) || window.__codeDeep || (window.__codeRoute && window.__codeRoute!=='theory')){ w.remove(); return; }
 document.body.classList.add('wl-on');
 try{ if(window.innerWidth<=900 || localStorage.getItem('codeTocHidden')==='1') document.body.classList.add('toc-hidden'); }catch(e){}
-var h=w.querySelector('h1'), base=null, landed=false, moved=false, ready=false, done=false, mt=null;
+var h=w.querySelector('h1'), landed=false, ready=false, done=false, timer=null;
 var deepId=location.hash.length>1 ? decodeURIComponent(location.hash.slice(1)) : null;
+var still=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function M(n){ try{ performance.mark('wl-'+n); }catch(e){} }
 function bye(){ M('gone'); document.body.classList.remove('wl-on'); if(w.parentNode) w.remove(); }
-function target(){
-  var t=document.getElementById('dl-title');
-  if(ready && t && t.offsetParent){ var r=t.getBoundingClientRect(); return {x:r.left, y:r.top, fs:parseFloat(getComputedStyle(t).fontSize)}; }
-  var m=document.querySelector('main'); if(!m) return null;
-  var mr=m.getBoundingClientRect(), cs=getComputedStyle(m);
-  return {x:mr.left+parseFloat(cs.paddingLeft), y:mr.top+parseFloat(cs.paddingTop)+8, fs:Math.min(92, Math.max(48, 0.07*window.innerWidth))};
+function fade(){ w.classList.add('morph','reveal'); h.style.transition='opacity .3s'; h.style.opacity='0'; setTimeout(bye, 450); }
+// the box of one character, measured the same way in the intro and in the page title, so the letters land exactly
+function glyph(node, i){ var r=document.createRange(); r.setStart(node, i); r.setEnd(node, i+1); return r.getBoundingClientRect(); }
+function fold(){
+  if(done) return; done=true; M('fold');
+  var t=document.getElementById('dl-title'), tn=t && t.firstChild, keep=[].slice.call(h.querySelectorAll('.wl-k'));
+  if(still || !tn || tn.nodeType!==3 || tn.length<keep.length || !t.getClientRects().length){ fade(); return; }
+  w.classList.add('morph');
+  var moves=keep.map(function(m, i){
+    var src=glyph(m.firstChild.firstChild, 0), dst=glyph(tn, i), e=m.getBoundingClientRect(), s=dst.height/src.height;
+    return 'translate('+(dst.left-e.left-s*(src.left-e.left))+'px,'+(dst.top-e.top-s*(src.top-e.top))+'px) scale('+s+')';
+  });
+  h.classList.add('fold');
+  keep.forEach(function(m, i){ m.style.transitionDelay=(90+40*i)+'ms'; m.style.transform=moves[i]; });
+  var end=90+40*(keep.length-1)+1000;
+  setTimeout(function(){ M('reveal'); w.classList.add('reveal'); }, end-520);
+  setTimeout(bye, end+60);
 }
-function fly(){
-  var t=target(); if(!t) return false;
-  if(!base) base={r:h.getBoundingClientRect(), fs:parseFloat(getComputedStyle(h).fontSize)};
-  var v='translate('+(t.x-base.r.left)+'px,'+(t.y-base.r.top)+'px) scale('+(t.fs/base.fs)+')';
-  if(h.style.transform===v) return false;
-  h.classList.add('fly'); h.style.transform=v; M('fly'); return true;
-}
-function waitMove(){ moved=false; clearTimeout(mt);
-  var fin=function(){ if(moved) return; moved=true; tryReveal(); };
-  h.addEventListener('transitionend', fin, {once:true}); mt=setTimeout(fin, 820); }
-function tryReveal(){ if(done || !moved || !ready) return; done=true; M('reveal'); w.classList.add('reveal'); setTimeout(bye, 470); }
-function land(){ if(landed) return; landed=true; clearTimeout(timer); M('land');
-  if(deepId){ moved=true; tryDeep(); return; }
-  window.scrollTo(0, 0); w.classList.add('morph');
-  var go=function(){ requestAnimationFrame(function(){ if(fly()) waitMove(); else { moved=true; tryReveal(); } }); };
-  if(h.classList.contains('wl-full')){ h.classList.add('shrink'); setTimeout(go, 900); } else go(); }
-function tryDeep(){ if(!ready || !landed || done) return; done=true;
-  var el=document.getElementById(deepId); w.classList.add('morph','reveal'); h.style.transition='opacity .3s'; h.style.opacity='0';
-  if(el) el.scrollIntoView({block:'start'}); setTimeout(bye, 450); }
-function onReady(){ ready=true; M('ready');
-  if(deepId){ tryDeep(); return; }
-  var tb=document.querySelector('#view-switch button[data-f="theory"]'); if(tb) tb.click();
+function go(){
+  if(!landed || !ready || done) return;
+  if(deepId){ done=true; var el=document.getElementById(deepId); if(el) el.scrollIntoView({block:'start'}); fade(); return; }
   window.scrollTo(0, 0);
-  if(landed && base){ if(fly()) waitMove(); else tryReveal(); } }
+  var once=false, f=function(){ if(once) return; once=true; requestAnimationFrame(function(){ requestAnimationFrame(fold); }); };
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(f); setTimeout(f, 700); } else f();
+}
+function land(){ if(landed) return; landed=true; clearTimeout(timer); M('land'); go(); }
+function onReady(){ ready=true; M('ready');
+  if(!deepId){ var tb=document.querySelector('#view-switch button[data-f="theory"]'); if(tb) tb.click(); window.scrollTo(0, 0); }
+  go(); }
 var cs=w.querySelectorAll('.wl-c'), last=cs[cs.length-1];
-var timer=setTimeout(land, Math.max(900, cs.length*16+700));
-if(last) last.addEventListener('animationend', function(){ clearTimeout(timer); timer=setTimeout(land, 40); }, {once:true});
+timer=setTimeout(land, Math.max(900, cs.length*16+700));
+if(last) last.addEventListener('animationend', function(){ clearTimeout(timer); timer=setTimeout(land, 160); }, {once:true});
 w.addEventListener('click', land);
 document.addEventListener('keydown', function k(){ document.removeEventListener('keydown',k); land(); });
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', onReady); else onReady();
