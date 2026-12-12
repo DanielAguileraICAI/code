@@ -3,7 +3,7 @@
 Study page for the CODE course (Creación, Organización y Dirección de Empresas): the strategy tools taught diagram-first,
 a one-page-per-unit summary for the exam, and a bank of exam-style business cases with model answers.
 
-Live page: https://danielaguileraicai.github.io/code-estrategia/
+Live page: https://danielaguileraicai.github.io/code/
 
 - **Theory**: 12 units, from the exam map and the strategy process to industries and case templates. Each step has a
   purpose-made diagram, the key point, how to use it in a case answer and an exam trap.

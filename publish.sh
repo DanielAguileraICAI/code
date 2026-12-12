@@ -11,4 +11,4 @@ git commit -m "Update page $(date +%Y-%m-%d)"
 gh auth switch -h github.com -u DanielAguileraICAI
 trap 'gh auth switch -h github.com -u DforDaniel' EXIT
 git push
-echo "Live in about a minute: https://danielaguileraicai.github.io/code-estrategia/"
+echo "Live in about a minute: https://danielaguileraicai.github.io/code/"

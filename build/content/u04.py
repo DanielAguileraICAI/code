@@ -90,7 +90,7 @@ def mini_swot():
     s.box(4, 70, 54, 36, "W", tone="orange", size=10, bold=True, rx=5, pad=2)
     for (x, y, t) in [(66, 30, "attack"), (134, 30, "defend"), (66, 70, "reorient"), (134, 70, "survive")]:
         s.box(x, y, 62, 36, t, tone="white", size=9.5, rx=5, pad=2)
-    s.arrow(58, 48, 64, 48, color="fg", sw=1.1)
+    s.arrow(59, 48, 65, 48, color="fg", sw=1.1)
     s.arrow(97, 24, 97, 29, color="fg", sw=1.1)
     return s.render()
 
@@ -143,11 +143,17 @@ def fig_value_chain():
     s.polygon([(546, 26), (590, 26), (632, 170), (590, py + ph), (546, py + ph)], fill="green_s", stroke="green", sw=1.4)
     s.text(584, 164, "Margin", size=12, bold=True, color="green")
     s.text(584, 180, "(margen)", size=10, color="green")
-    s.arrow(370, py + ph + 4, 160, py + ph + 4, color="blue", curve=-20, dash="5 3", sw=1.5)
-    s.text(265, py + ph + 36, "link: what sells in stores is designed, made nearby and shipped in weeks", size=10.5, color="blue", bold=True)
+    mx = X0 + 3 * w + w / 2 + 2
+    ox = X0 + 1 * w + w / 2 + 2
+    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (mx, py + ph + 1, mx, py + ph + 16, ox, py + ph + 16, ox, py + ph + 1),
+           color="blue", sw=1.5, dash="5 3", head="end")
+    s.text((mx + ox) / 2, py + ph + 34, "link: what sells in stores is designed, made nearby and shipped in weeks", size=10.5, color="blue", bold=True)
     s.text(X0, 384, "Your framework's chain:", size=10.5, color="muted", anchor="start", bold=True)
-    s.flow(["Demand", "Procurement", "Production (OEE)", "Distribution"], 150, 370, 480, 28, gap=18, size=10.5,
-           tones=["grey", "grey", "grey", "grey"])
+    for i, t in enumerate(["Demand", "Procurement", "Production (OEE)", "Distribution"]):
+        bx = 150 + i * 122
+        s.box(bx, 370, 104, 28, t, tone="grey", size=10.5)
+        if i:
+            s.arrow(bx - 17, 384, bx - 1, 384, color="muted", sw=1.3)
     return s.render()
 
 
@@ -204,7 +210,7 @@ def fig_vrio():
         if i:
             s.text(QX + QW / 2 - 6, y - 6, "yes", size=10, color="green", bold=True, anchor="end")
         s.box(QX, y, QW, 50, qs[i][1], title=qs[i][0], tone="blue", size=10, title_size=11)
-        s.arrow(QX + QW + 2, y + 25, OX - 2, y + 25, color="red", sw=1.4)
+        s.arrow(QX + QW + 1, y + 25, OX - 1, y + 25, color="red", sw=1.4)
         s.text((QX + QW + OX) / 2, y + 19, "no", size=10, color="red", bold=True)
         s.box(OX, y, OW, 50, outs[i][1], title=outs[i][0], tone=outs[i][2], size=10, title_size=11)
         s.line(OX + OW + 1, y + 25, EX - 1, y + 25, color="line", sw=1.1)
@@ -225,8 +231,8 @@ def fig2_vrio():
           title="Intangible resources (intangibles)", tone="grey", size=10.5, title_size=11)
     s.box(250, 70, 150, 126, "the skill of combining resources: e.g. putting a new design in every store within weeks",
           title="Capabilities (capacidades)", tone="solid_blue", size=10.5, title_size=11.5)
-    s.arrow(201, 73, 248, 104, color="blue", sw=1.4)
-    s.arrow(201, 193, 248, 162, color="blue", sw=1.4)
+    s.arrow(201, 98, 249, 98, color="blue", sw=1.4)
+    s.arrow(201, 170, 249, 170, color="blue", sw=1.4)
     s.text(225, 137, "combine", size=10, color="blue", bold=True)
     s.text(529, 16, "Sources of inimitability (fuentes)", size=11, bold=True, color="green")
     srcs = [
@@ -238,7 +244,7 @@ def fig2_vrio():
     for i, (t, b) in enumerate(srcs):
         y = 26 + i * 58
         s.box(428, y, 202, 52, b, title=t, tone="green", size=10, title_size=10.5)
-        s.arrow(401, 133, 426, y + 26, color="green", sw=1.2)
+        s.path("M401,133 L414,133 L414,%d L427,%d" % (y + 26, y + 26), color="green", sw=1.2, head="end")
     return s.render()
 
 
@@ -251,7 +257,7 @@ def mini_vrio():
         s.text(x, 68, d, size=9, color="muted")
         if i:
             s.arrow(x - 25, 40, x - 15, 40, color="fg", sw=1.1)
-    s.arrow(155, 40, 165, 40, color="fg", sw=1.1)
+    s.arrow(153, 40, 166, 40, color="fg", sw=1.1)
     s.circle(182, 40, 15, tone="solid_green", text="✓", size=12, bold=True)
     s.text(100, 98, "first “no” names the outcome", size=9.5, color="red", bold=True)
     return s.render()
@@ -268,8 +274,8 @@ def fig_benchmarking():
         s.box(10, y, 190, 44, t, tone="blue" if i != 2 else "solid_blue", size=10.5)
         if i < 4:
             s.arrow(105, y + 45, 105, y + 57, color="fg", sw=1.3)
-    s.arrow(203, 292, 203, 50, color="muted", curve=-24, dash="4 3", sw=1.2)
-    s.text(229, 175, "repeat", size=10, color="muted", italic=True)
+    s.path("M201,290 L216,290 L216,50 L201,50", color="muted", sw=1.2, dash="4 3", head="end")
+    s.vtext(226, 170, "repeat", size=10, color="muted", bold=False)
     X = 246
     s.text(X, 18, "Moda Norte vs the best chain in its group (fictional data)", size=11, bold=True, anchor="start")
     kpis = [
@@ -399,12 +405,12 @@ def fig_bcg():
 
 def mini_bcg():
     s = Svg(200, 110, "Small BCG grid: star, question mark, cash cow and dog, with an arrow of cash from the cow to the question mark.")
-    q = [(34, 6, "★ Star", "blue"), (116, 6, "? Question", "orange"), (34, 50, "€ Cow", "green"), (116, 50, "✕ Dog", "red")]
+    q = [(34, 4, "★ Star", "blue"), (118, 4, "? Question", "orange"), (34, 54, "€ Cow", "green"), (118, 54, "✕ Dog", "red")]
     for x, y, t, c in q:
-        s.box(x, y, 78, 40, t, tone=c, size=10, bold=True, rx=5, pad=2)
-    s.arrow(84, 72, 140, 34, color="green", sw=1.4, dash="4 3", curve=14)
+        s.box(x, y, 74, 38, t, tone=c, size=10, bold=True, rx=5, pad=2)
+    s.path("M98,53 L98,48 L150,48 L150,43", color="green", sw=1.4, dash="3 2", head="end")
     s.vtext(16, 48, "growth", size=9.5, color="muted")
-    s.text(113, 104, "← relative share", size=9.5, color="muted")
+    s.text(113, 106, "← relative share", size=9.5, color="muted")
     return s.render()
 
 

@@ -54,7 +54,7 @@ def fig_profit_tree():
     s.text(559, 16, "Levers (your framework)", size=11, color="muted", bold=True)
     # nodes
     s.box(10, 147, 116, 60, "€3.6m → €2.0m\n= revenue − costs", title="Profit", tone="orange", size=10.5, title_size=12)
-    s.box(148, 75, 140, 58, "€29.3m → €27.0m\n= customers × visits × ticket", title="Revenue", tone="orange", size=10, title_size=11.5)
+    s.box(148, 71, 140, 66, "€29.3m → €27.0m\n= customers × visits × ticket", title="Revenue", tone="orange", size=10, title_size=11.5)
     s.box(148, 221, 140, 58, "€25.7m → €25.0m\n= variable + fixed", title="Costs", tone="grey", size=10, title_size=11.5)
     leaves = [
         (54, "Customers", "250k → 250k", "white", "new segments, channels, more stores, conversion rate"),
@@ -93,14 +93,14 @@ def mini_profit_tree():
     s.line(100, 24, 158, 36, color="muted")
     s.box(10, 36, 96, 20, "Revenue", tone="blue", size=10, bold=True, rx=5, pad=2)
     s.box(124, 36, 70, 20, "Costs", tone="grey", size=10, bold=True, rx=5, pad=2)
-    for x, t in [(4, "cust."), (42, "visits"), (80, "ticket")]:
-        s.box(x, 66, 32, 20, t, tone="white", size=9, rx=4, pad=1)
-    s.text(39, 80, "×", size=10, bold=True)
+    for x, t in [(2, "cust."), (42, "visits"), (82, "ticket")]:
+        s.box(x, 66, 30, 20, t, tone="white", size=9, rx=4, pad=1)
+    s.text(37, 80, "×", size=10, bold=True)
     s.text(77, 80, "×", size=10, bold=True)
     s.box(122, 66, 32, 20, "fixed", tone="white", size=9, rx=4, pad=1)
     s.text(159, 80, "+", size=10, bold=True)
     s.box(164, 66, 32, 20, "var.", tone="white", size=9, rx=4, pad=1)
-    s.line(58, 56, 58, 66, color="muted")
+    s.line(57, 56, 57, 65, color="muted")
     s.line(159, 56, 159, 62, color="muted")
     s.text(100, 104, "follow the branch that moved", size=9.5, color="orange", bold=True)
     return s.render()
@@ -135,8 +135,8 @@ def fig_breakeven():
     s.line(qx(0), vy(tc(0)), qx(600), vy(tc(600)), color="red", sw=2)
     s.line(qx(0), vy(0), qx(600), vy(rev(600)), color="green", sw=2)
     s.text(qx(445), vy(rev(445)) - 14, "Revenue: €4.50 a visit", size=10.5, color="green", bold=True, anchor="end")
-    s.text(X1 - 4, vy(tc(600)) + 24, "Total cost = €420k + €1.35 a visit", size=10.5, color="red", bold=True, anchor="end")
-    s.text(X1 - 4, vy(420) - 6, "Fixed costs €420k", size=10.5, color="blue", bold=True, anchor="end")
+    s.text(X1 - 4, vy(tc(600)) + 28, "Total cost", size=10.5, color="red", bold=True, anchor="end")
+    s.text(X1 - 4, vy(420) + 16, "Fixed €420k", size=10.5, color="blue", bold=True, anchor="end")
     s.text(qx(70), vy(300) + 4, "loss", size=10.5, color="red", bold=True)
     # break-even point
     bx, by_ = qx(be), vy(rev(be))
@@ -190,10 +190,13 @@ def fig_dol():
         s.text(x + 35, base + 16, name, size=10.5, color="muted")
         s.text(x + 35, base + 32, dol, size=10.5, bold=True)
     # chart
-    X0, X1, Y0, Y1 = 320, 620, 270, 50
+    X0, X1, Y0, Y1 = 320, 620, 270, 56
     sx = lambda p: X0 + (p + 20) / 40 * (X1 - X0)
     ey = lambda e: Y0 - (e + 6) / 32 * (Y0 - Y1)
     s.text((X0 + X1) / 2, 18, "DOL = contribution / EBIT = %ΔEBIT / %Δsales", size=11.5, bold=True)
+    for x, c, t in [(X0 + 40, "blue", "A: DOL 7"), (X0 + 170, "orange", "B: DOL 3")]:
+        s.line(x, 37, x + 22, 37, color=c, sw=2.4)
+        s.text(x + 28, 41, t, size=10.5, color=c, bold=True, anchor="start")
     for e in (0, 10, 20):
         s.line(X0, ey(e), X1, ey(e), color="light" if e else "muted", sw=1, dash=False if e else "4 3")
         s.text(X0 - 6, ey(e) + 4, "%d" % e, size=10, color="muted", anchor="end")
@@ -202,7 +205,7 @@ def fig_dol():
     for p in (-20, -10, 0, 10, 20):
         s.text(sx(p), Y0 + 14, ("%+d%%" % p) if p else "0", size=10, color="muted")
     s.text((X0 + X1) / 2, Y0 + 32, "Change in sales", size=10.5, bold=True)
-    s.vtext(292, 160, "EBIT (€m)", size=10.5)
+    s.vtext(292, 163, "EBIT (€m)", size=10.5)
     ea = lambda p: 10 + 70 * p / 100
     eb = lambda p: 10 + 30 * p / 100
     s.line(sx(-20), ey(ea(-20)), sx(20), ey(ea(20)), color="blue", sw=2.2)
@@ -210,13 +213,12 @@ def fig_dol():
     for p in (-10, 10):
         s.circle(sx(p), ey(ea(p)), 3.5, tone="solid_blue")
         s.circle(sx(p), ey(eb(p)), 3.5, tone="solid_orange")
-    s.text(X1 - 4, ey(24) + 2, "A (DOL 7)", size=10.5, color="blue", bold=True, anchor="end")
-    s.text(X1 - 4, ey(eb(20)) + 18, "B (DOL 3)", size=10.5, color="orange", bold=True, anchor="end")
-    s.text(X0 + 8, 72, "+10% sales: A 10 → 17 (+70%), B 10 → 13 (+30%)", size=10, anchor="start")
-    s.text(X0 + 8, 88, "−10% sales: A 10 → 3 (−70%), B 10 → 7 (−30%)", size=10, anchor="start")
+    s.text(478, 200, "+10% sales: A +70%, B +30%", size=10, anchor="start", bold=True)
+    s.text(478, 215, "−10% sales: A −70%, B −30%", size=10, anchor="start", bold=True)
     zx = sx(-100 / 7)
     s.circle(zx, ey(0), 4, tone="solid_red")
-    s.text(zx + 8, ey(0) + 18, "A's EBIT hits 0 if sales fall 14%; B's only after 33%", size=10, color="red", bold=True, anchor="start")
+    s.text(zx + 9, ey(0) + 16, "A's EBIT hits 0 after a 14% fall;", size=10, color="red", bold=True, anchor="start")
+    s.text(zx + 9, ey(0) + 29, "B's only after a 33% fall", size=10, color="red", bold=True, anchor="start")
     return s.render()
 
 
@@ -231,8 +233,9 @@ def mini_dol():
     s.text(8, 44, "sales −1%", size=9.5, color="orange", bold=True, anchor="start")
     s.arrow(180, 30, 180, 4, color="red", sw=2.4)
     s.text(172, 22, "EBIT ±7%", size=9.5, color="red", bold=True, anchor="end")
-    s.text(fx, fy + 30, "fixed costs", size=9, color="blue", bold=True)
-    s.text(128, 100, "longer lever = higher DOL", size=9.5, color="fg")
+    s.text(fx, fy + 28, "fixed costs", size=9, color="blue", bold=True)
+    s.text(140, 92, "long lever =", size=9.5, color="fg")
+    s.text(140, 105, "high DOL", size=9.5, color="fg", bold=True)
     return s.render()
 
 
@@ -258,27 +261,29 @@ def fig_npv():
         s.text(46, cy(v) + 4, "%d" % v, size=10, color="muted", anchor="end")
     s.text(46, Z + 4, "0", size=10, color="muted", anchor="end")
     s.vtext(16, 170, "€m", size=10.5)
+    s.text(46, 317, "today:", size=9.5, color="blue", anchor="end")
     for i, c in enumerate(CF):
         pv = c / 1.1 ** i
         x = xs[i]
         if i == 0:
             s.rect(x - 12, Z, 24, -c * K, fill="red", stroke="red", rx=2, opacity=0.85)
-            s.text(x, cy(c) + 14, "−10", size=10, bold=True, color="red")
+            s.text(x, Z + 16, "−10", size=10, bold=True, color="white")
         else:
             s.rect(x - 19, cy(c), 18, c * K, fill="blue", stroke="blue", rx=2, opacity=0.85)
             s.rect(x + 1, cy(pv), 18, pv * K, fill="blue_s", stroke="blue", rx=2, dash="3 2")
-            s.text(x - 10, cy(c) - 4, ("%.1f" % c), size=9.5, bold=True)
-            s.text(x + 10, cy(pv) - 4, "%.2f" % pv, size=8.5, color="muted")
-        s.text(x, 306, "year %d" % i, size=10, color="muted")
+            s.text(x - 10, cy(c) + 12, ("%.1f" % c), size=9, bold=True, color="white")
+        s.text(x, 302, "year %d" % i, size=10, color="muted")
+        s.text(x, 317, "−10" if i == 0 else "%.2f" % pv, size=9.5, color="blue")
     cum, pts = 0, []
     for i, c in enumerate(CF):
         cum += c
-        pts.append((xs[i], cy(cum)))
+        pts.append((xs[i] + 25, cy(cum)))
+    s.path("M" + " L".join("%.1f,%.1f" % p for p in pts), color="white", sw=6)
     s.path("M" + " L".join("%.1f,%.1f" % p for p in pts), color="orange", sw=2)
     for x, y in pts:
         s.circle(x, y, 3.2, tone="solid_orange")
-    s.text(xs[5] - 6, pts[5][1] - 8, "cumulative +8.5", size=10, color="orange", bold=True, anchor="end")
-    pbx = xs[2] + 0.875 * 50
+    s.text(pts[5][0] - 8, pts[5][1] - 4, "cumulative +8.5", size=10, color="orange", bold=True, anchor="end")
+    pbx = xs[2] + 25 + 0.875 * 50
     s.circle(pbx, Z, 4.5, tone="solid_dark")
     s.arrow(pbx + 40, Z + 46, pbx + 5, Z + 5, color="fg", sw=1.2)
     s.text(pbx + 42, Z + 60, "payback 2.9 years", size=10.5, bold=True, anchor="start")
@@ -410,12 +415,12 @@ def fig_kpis():
     s.text(215, 336, "each subtotal / revenue", size=9.5, color="muted", italic=True)
     # DuPont
     s.box(470, 28, 120, 46, "30 / 200 of equity", title="ROE 15%", tone="solid_blue", size=10, title_size=12)
-    subs = [(430, "Net margin", "6%\n30 / 500"), (499, "Asset turnover", "1.25×\n500 / 400"), (568, "Leverage", "2.0×\n400 / 200")]
+    subs = [(430, "Net margin", "6%\n30 / 500"), (501, "Asset turnover", "1.25×\n500 / 400"), (572, "Leverage", "2.0×\n400 / 200")]
     for x, t, b in subs:
-        s.line(530, 74, x + 31, 108, color="muted")
-        s.box(x, 108, 62, 74, b, title=t, tone="blue", size=10, title_size=10, pad=4)
-    s.text(495, 150, "×", size=13, bold=True)
-    s.text(564, 150, "×", size=13, bold=True)
+        s.line(530, 74, x + 29, 108, color="muted")
+        s.box(x, 108, 58, 74, b, title=t, tone="blue", size=10, title_size=10, pad=3)
+    s.text(494.5, 150, "×", size=13, bold=True)
+    s.text(565.5, 150, "×", size=13, bold=True)
     s.box(430, 194, 200, 36, "ROA (rentabilidad económica) = 30 / 400 = **7.5%**", tone="grey", size=10)
     s.box(430, 238, 200, 44, "ROI of a project = (gain − cost) / cost: (€13m − €10m) / €10m = **30%**", tone="grey", size=10)
     s.box(430, 290, 200, 40, "Valued at 8 × EBITDA = 8 × 75 = **€600m**", tone="grey", size=10)
@@ -442,7 +447,7 @@ def fig2_kpis():
         s.rect(BX, y, BW * keep, 28, fill=c, stroke=c, rx=3, opacity=0.85)
         s.rect(BX + BW * keep, y, BW * loss, 28, fill="red_s", stroke="red", rx=0, dash="3 2")
         s.text(BX + 10, y + 18, inside, size=10.5, bold=True, color="white", anchor="start")
-        s.text(BX + BW + 10, y + 12, "−%.1f pts" % (loss * 100) if loss < 0.05 else "−%d pts" % round(loss * 100), size=10, bold=True, color="red", anchor="start")
+        s.text(BX + BW + 10, y + 12, "−%s pts" % ("%.1f" % (loss * 100)).replace(".0", ""), size=10, bold=True, color="red", anchor="start")
         s.text(BX + BW + 10, y + 25, why, size=10, color="muted", anchor="start")
     s.text(320, 206, "OEE = 0.90 × 0.85 × 0.96 = 73.4%: a line rated at 1.0m units a year makes 734,000 good units.", size=10.5)
     s.text(320, 224, "At 80% OEE it would make 800,000 (+66,000, +9%) with no new capex.", size=10.5, bold=True, color="green")
@@ -453,7 +458,7 @@ def mini_kpis():
     s = Svg(200, 110, "DuPont as three circles: margin times asset turnover times leverage equals ROE.")
     items = [(26, "margin", "6%"), (82, "asset\nturns", "1.25×"), (138, "lever-\nage", "2.0×")]
     for x, t, v in items:
-        s.circle(x, 44, 23, tone="blue", text=t, size=9, bold=True)
+        s.circle(x, 44, 21, tone="blue", text=t, size=9, bold=True)
         s.text(x, 84, v, size=10, bold=True, color="blue")
     s.text(54, 48, "×", size=12, bold=True)
     s.text(110, 48, "×", size=12, bold=True)

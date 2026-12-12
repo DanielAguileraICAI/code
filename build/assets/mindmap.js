@@ -5,7 +5,9 @@
   var DATA = JSON.parse(document.getElementById('fw-data').textContent);
   var svg = document.getElementById('fw-svg'), vp = document.getElementById('fw-vp'), stage = document.getElementById('fw-stage');
   var panel = document.getElementById('fw-panel'), q = document.getElementById('fw-q'), qn = document.getElementById('fw-n');
-  var PAL = ['#2f5bd3', '#1f7a4d', '#b8460f', '#6b3fb3', '#b03a3a', '#0f7c8c', '#a66a00', '#b13a7a', '#3d5a80', '#5f7d1e'];
+  // pastel fill per branch + a slightly stronger shade of the same hue for its links and knobs
+  var PAL = [['#b7d0f6', '#7ea6e3'], ['#b4e2c9', '#6dbb93'], ['#f9cfaa', '#e39d64'], ['#d6c5f1', '#a68ad9'], ['#f5b9b7', '#dc807d'],
+    ['#ade0dd', '#5db8b3'], ['#f4e2a2', '#d2b14e'], ['#f4c3dc', '#d989b2'], ['#c5cdf2', '#8a98dc'], ['#d0e2b0', '#97b962']];
   var FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
   var ST = [ // per depth: size, weight, max width, padX, padY, rx
     [22, 700, 360, 20, 13, 16], [15, 700, 240, 15, 9, 11], [13, 600, 250, 11, 7, 8], [12.5, 400, 280, 9, 5, 6]];
@@ -22,10 +24,10 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   (function prep(n, d, p, col, side) {
-    n.i = N.length; N.push(n); n.d = d; n.p = p; n.col = col; n.side = side;
+    n.i = N.length; N.push(n); n.d = d; n.p = p; n.col = col[1]; n.pc = col[0]; n.side = side;
     n.cl = d >= 1 && !!(n.k && n.k.length);
     (n.k || []).forEach(function (c, j) { prep(c, d + 1, n, d === 0 ? PAL[j % PAL.length] : col, d === 0 ? (c.s === 'L' ? 'L' : 'R') : side); });
-  })(DATA, 0, null, '#17202e', 'R');
+  })(DATA, 0, null, ['#2b3445', '#2b3445'], 'R');
   function defaults() { N.forEach(function (n) { n.cl = n.d >= 1 && !!(n.k && n.k.length); }); }
 
   // ---- figures borrowed from the theory steps, with their ids renamed so the page keeps unique ids
@@ -106,12 +108,12 @@
         var p = n.p, L = n.side === 'L', x1 = L ? p.x : p.x + p.w, y1 = p.cy, x2 = L ? n.x + n.w : n.x, y2 = n.cy, xm = (x1 + x2) / 2;
         if (p.d === 0) { x1 = L ? p.x + 8 : p.x + p.w - 8; }
         P.push('<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'C' + xm.toFixed(1) + ' ' + y1.toFixed(1) + ' ' + xm.toFixed(1) + ' ' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) +
-          '" fill="none" stroke="' + n.col + '" stroke-width="' + [0, 3, 2, 1.4, 1.2][dd] + '" stroke-opacity="' + (n.d > 2 ? 0.7 : 0.9) + '"/>');
+          '" fill="none" stroke="' + n.col + '" stroke-width="' + [0, 3, 2, 1.5, 1.3][dd] + '" stroke-opacity="' + (n.d > 2 ? 0.75 : 0.9) + '"/>');
       }
-      var fill = n.d === 0 ? '#17202e' : n.d === 1 ? n.col : tint(n.col, n.d === 2 ? 0.2 : 0.1);
-      var tc = n.d <= 1 ? '#ffffff' : '#17202e';
+      var fill = n.d === 0 ? '#2b3445' : n.d === 1 ? n.pc : tint(n.pc, n.d === 2 ? 0.5 : 0.26);
+      var tc = n.d === 0 ? '#ffffff' : '#17202e';
       var o = '<g class="fn d' + dd + (n.g ? ' has-fig' : '') + '" data-i="' + n.i + '" transform="translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')">';
-      o += '<rect class="bx" width="' + n.w + '" height="' + n.h + '" rx="' + s[5] + '" fill="' + fill + '"' + (n.d === 2 ? ' stroke="' + tint(n.col, 0.45) + '"' : '') + '/>';
+      o += '<rect class="bx" width="' + n.w + '" height="' + n.h + '" rx="' + s[5] + '" fill="' + fill + '"' + (n.d === 2 ? ' stroke="' + n.pc + '"' : '') + '/>';
       n.ls.forEach(function (l, j) {
         o += '<text x="' + s[3] + '" y="' + (s[4] + s[0] * 0.98 + j * n.lh).toFixed(1) + '" font-size="' + s[0] + '" font-weight="' + s[1] + '" fill="' + tc + '">' + esc(l) + '</text>';
       });
@@ -123,7 +125,7 @@
       if (n.k && n.k.length && n.d > 0) {
         var kx = n.side === 'L' ? -9 : n.w + 9;
         o += '<g class="kn" data-i="' + n.i + '" transform="translate(' + kx + ',' + (n.h / 2).toFixed(1) + ')"><circle r="' + (n.cl ? 9 : 7) + '" fill="#fff" stroke="' + n.col + '" stroke-width="1.5"/>' +
-          '<text text-anchor="middle" y="' + (n.cl ? 3.6 : 3.8) + '" font-size="' + (n.cl ? 10 : 11) + '" font-weight="700" fill="' + n.col + '">' + (n.cl ? n.k.length : '−') + '</text></g>';
+          '<text text-anchor="middle" y="' + (n.cl ? 3.6 : 3.8) + '" font-size="' + (n.cl ? 10 : 11) + '" font-weight="700" fill="#3a4556">' + (n.cl ? n.k.length : '−') + '</text></g>';
       }
       G.push(o + '</g>');
     });
