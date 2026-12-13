@@ -4,7 +4,7 @@
 # Tools are only named in notes: the main map holds each tool as its own node.
     Rules for every case | the board's question names the case type
       Which case type is it? | match the board's question to a type below
-      Draw the issue tree (árbol de problemas) | branches that do not overlap and together cover it (MECE)
+      Draw the issue tree | branches that do not overlap and together cover it (MECE)
       Benchmark every number | against rivals, the industry average or the plan
       Two or three branches, with data | case numbers beat six branches named without data
       Conclusion first | then arguments (tool, data, implication), then what to do

@@ -434,7 +434,7 @@ BRUMA = dict(
         dict(pts=2.0, topic="Océano azul: lienzo estratégico y ERRC",
              stem="Dibuja el lienzo estratégico con las curvas de valor del Anexo 2 y construye la matriz ERRC (eliminar, reducir, incrementar, "
                   "crear) de Bruma Desk. ¿Es un océano azul o solo otro segmento? Usa los datos del piloto del Anexo 3 para estimar la contribución "
-                  "anual adicional por cafetería y el plazo de recuperación (payback) de la reforma.",
+                  "anual adicional por cafetería y el plazo de recuperación de la reforma.",
              answer=H("Estructura") + P("Dibujar el lienzo (factores en el eje horizontal, nivel de oferta en el vertical), leer las curvas, construir "
                                         "la matriz ERRC, comprobar los rasgos de una buena estrategia de océano azul y terminar con la economía "
                                         "del piloto.") +
@@ -508,7 +508,7 @@ BRUMA = dict(
              ]) +
              T([
                  ["Socios de Desk por cafetería (40 cafeterías)", "160 en el piloto", "≥ 120 de media"],
-                 ["Tasa de abandono (churn) mensual de los socios de Desk", "sin medir", "≤ 5%"],
+                 ["Tasa de abandono mensual de los socios de Desk", "sin medir", "≤ 5%"],
                  ["Tickets por cafetería y día, las otras 80 cafeterías", "350", "≥ 370"],
                  ["Espera en horas punta", "7 minutos", "≤ 4 minutos"],
                  ["Net Promoter Score", "+21", "≥ +35"],
@@ -743,7 +743,7 @@ NORDVIA = dict(
                   "30% × 14 M€ = 4,2 M€, con el propietario dos años más, baterías Nordvía en las bicicletas Hainbach y una opción de compra del 70% "
                   "restante en 2029. México: sin licencia; volver a estudiarlo después de Europa, y nunca con acceso al software de baterías.")),
         dict(pts=1.5, topic="VAN y plazo de recuperación: Francia",
-             stem="Calcula el valor actual neto (VAN) al 10% y el plazo de recuperación (payback) de las dos formas de entrar en Francia (Anexo 2). "
+             stem="Calcula el valor actual neto (VAN) al 10% y el plazo de recuperación de las dos formas de entrar en Francia (Anexo 2). "
                   "¿Cuál es mejor en cada medida, y qué dejan fuera los números? ¿Qué pasaría si los flujos de caja del año 5 se repitieran en los "
                   "años 6 y 7 (factores de descuento 0,564 y 0,513)?",
              answer=H("Estructura") + P("Descontar cada flujo de caja, sumar, calcular el plazo de recuperación con la caja acumulada y, después, la "
@@ -774,7 +774,7 @@ NORDVIA = dict(
              stem="Una empresa que quiere el máximo control sobre su tecnología y la capacidad de coordinar su estrategia entre países, y que "
                   "acepta el mayor coste y riesgo, debería entrar en un mercado extranjero mediante:",
              opts=[("La exportación a través de un distribuidor independiente", False), ("Una licencia o una franquicia", False),
-                   ("Una empresa mixta (joint venture) al 50% con un socio local", False), ("Una filial propia al 100%", True)],
+                   ("Una empresa mixta al 50% con un socio local", False), ("Una filial propia al 100%", True)],
              why="Una <b>filial propia al 100%</b> protege la tecnología, permite la coordinación global y aprovecha las economías de localización "
                  "y de experiencia, con el mayor coste y riesgo. La exportación es barata pero sufre costes de transporte, barreras comerciales y "
                  "dependencia de agentes locales; las licencias y franquicias cuestan poco pero dan poco control sobre la tecnología y la calidad; "
@@ -1104,7 +1104,7 @@ OLLA = dict(
           "para quien no tiene tiempo de cocinar»."),
         P("<b>2. Crecer en Instagram.</b> Durante 2025 alquilaron una cocina central en Getafe, contrataron a un jefe de cocina y a seis cocineros, "
           "firmaron un contrato de dos años con una cooperativa agraria de la vega del Tajo que les suministra el 60% de las verduras con volúmenes "
-          "mínimos, y subcontrataron el reparto a domicilio a una cooperativa de nueve repartidores (riders). Captaron 300.000 € de familiares y "
+          "mínimos, y subcontrataron el reparto a domicilio a una cooperativa de nueve repartidores. Captaron 300.000 € de familiares y "
           "amigos y 900.000 € de business angels. El crecimiento llegó por Instagram y por influencers gastronómicos: los seguidores pasaron de 3.000 "
           "a 48.000, la prensa habló de los tarros de cristal y los fundadores celebraban cada hito de comidas servidas."),
         P("Detrás de las celebraciones, la suscripción dejó de crecer. Desde finales de 2025 los suscriptores activos se mantuvieron en torno a 1.000, "
@@ -1133,7 +1133,7 @@ OLLA = dict(
                  ["Marketing de pago (miles de €)", "13,0", "31,2", "45,6", "57,6", "66,0", "77,0", "84,0"],
                  ["Nuevos suscriptores", "260", "520", "570", "640", "660", "700", "700"],
                  ["Suscriptores activos al cierre del trimestre", "240", "620", "870", "1.010", "1.030", "1.020", "970"],
-                 ["Abandono mensual (churn: porcentaje de suscriptores que cancelan cada mes)", "9%", "12%", "15%", "18%", "21%", "23%", "25%"],
+                 ["Abandono mensual (porcentaje de suscriptores que cancelan cada mes)", "9%", "12%", "15%", "18%", "21%", "23%", "25%"],
              ], ["", "T1 25", "T2 25", "T3 25", "T4 25", "T1 26", "T2 26", "T3 26"], num=(1, 2, 3, 4, 5, 6, 7))),
         dict(title="Anexo 2. Economía unitaria: suscripción a domicilio frente al piloto en oficinas (abril–septiembre de 2026)",
              html=T([
@@ -1170,7 +1170,7 @@ OLLA = dict(
                                         "empresa debería haber hecho de otra manera.") +
              H("Análisis") + UL([
                  "<b>El MVP fue bueno</b>: barato (un formulario en grupos de WhatsApp, una cocina prestada, un coche particular), rápido (una semana) y "
-                 "pedía dinero real: pagaron 38 personas. Validó la <b>hipótesis de valor</b> para los primeros usuarios (early adopters): hay gente "
+                 "pedía dinero real: pagaron 38 personas. Validó la <b>hipótesis de valor</b> para los primeros usuarios: hay gente "
                  "dispuesta a pagar 49 € por cinco comidas saludables.",
                  "<b>La hipótesis de crecimiento falló</b>: la captación de pago no escala con rentabilidad. El CAC subió de 50 € a 120 € (×2,4), el "
                  "abandono del 9% al 25% mensual, y los suscriptores activos están estancados en torno a 1.000 desde el T4 de 2025 aunque el marketing "
@@ -1214,8 +1214,8 @@ OLLA = dict(
              ]) +
              RECO("Dejar la captación de pago de la suscripción a domicilio: ya no crea valor. El modelo de oficinas tiene una economía unitaria sólida "
                   "incluso con un abandono pesimista; la prioridad es medir su abandono real en más centros.")),
-        dict(pts=1.5, topic="Lienzo de modelo de negocio (Business Model Canvas)",
-             stem="Describe el lienzo de modelo de negocio (Business Model Canvas) de Olla Viva Office y muestra cuáles de los nueve bloques cambian "
+        dict(pts=1.5, topic="Lienzo de modelo de negocio",
+             stem="Describe el lienzo de modelo de negocio de Olla Viva Office y muestra cuáles de los nueve bloques cambian "
                   "respecto a la suscripción a domicilio. ¿Qué bloque contiene la hipótesis más arriesgada?",
              answer=H("Estructura") + P("Los nueve bloques uno al lado del otro, marcando lo que cambia; después, la hipótesis más arriesgada y cómo "
                                         "ponerla a prueba.") +
@@ -1242,13 +1242,13 @@ OLLA = dict(
              opts=[("Abandonar la visión de la empresa y empezar un negocio distinto", False),
                    ("Un cambio estructurado en un elemento del modelo de negocio (segmento de clientes, canal, modelo de ingresos…) para poner a prueba "
                     "una nueva hipótesis, manteniendo la visión", True),
-                   ("Aumentar el gasto en marketing hasta que el producto alcance el encaje producto-mercado (product–market fit)", False),
+                   ("Aumentar el gasto en marketing hasta que el producto alcance el encaje producto-mercado", False),
                    ("Lanzar el producto completo una vez aprobado el plan de negocio", False)],
              why="Un <b>pivote</b> cambia el rumbo dentro de la misma visión general; no es un salto de una estrategia a otra sin relación. El paso de "
                  "Olla Viva de las familias a las oficinas es un pivote de segmento de clientes: la misma misión («comida casera y saludable para quien "
                  "no tiene tiempo de cocinar»), la misma cocina y las mismas recetas, con un cliente y un modelo de ingresos nuevos."),
         dict(pts=1.5, topic="Grupos de interés: poder, legitimidad, urgencia",
-             stem="Identifica los principales grupos de interés (stakeholders) de Olla Viva en la decisión de pivotar y clasifícalos con el modelo de "
+             stem="Identifica los principales grupos de interés de Olla Viva en la decisión de pivotar y clasifícalos con el modelo de "
                   "Mitchell (poder, legitimidad, urgencia). ¿Quiénes son los grupos definitivos, y cómo deberían gestionar los fundadores cada grupo clave?",
              answer=H("Estructura") + P("Una tabla con los tres atributos, el tipo (latente: un atributo; expectante: dos; definitivo: tres) y una "
                                         "acción para cada uno.") +
@@ -1265,8 +1265,8 @@ OLLA = dict(
              RECO("Los dos grupos definitivos (el fondo y el inspector) marcan el calendario; a los dominantes (business angels, jefe de cocina, clientes) "
                   "hay que convencerlos con datos; a los dependientes (repartidores, agricultores) hay que protegerlos, porque el pivote es lo que más "
                   "cambia su trabajo.")),
-        dict(pts=1.0, topic="Pivotar o perseverar: autonomía de caja (runway)",
-             stem="¿Cuántos meses de autonomía de caja (runway) tiene hoy Olla Viva, y cuántos si deja el marketing de pago B2C? ¿Cuánto costaría "
+        dict(pts=1.0, topic="Pivotar o perseverar: autonomía de caja",
+             stem="¿Cuántos meses de autonomía de caja tiene hoy Olla Viva, y cuántos si deja el marketing de pago B2C? ¿Cuánto costaría "
                   "llegar a los 40 centros que pide el fondo? Decide: perseverar, pivotar o las dos cosas, y justifícalo con las cifras.",
              answer=H("Estructura") + P("Autonomía de caja, el coste del hito y después la decisión.") +
              H("Análisis") + UL([

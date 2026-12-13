@@ -634,7 +634,7 @@ W = {
                   "Gestión: tres segmentos (2023); los líderes creativos vuelven a controlar su presupuesto", "blue"),
                  ("Altos costes", "una estructura pensada para un grupo mayor y que crecía más deprisa",
                   "Activos: unos 7.000 despidos y un objetivo de ahorro de %s (2023)", "blue"),
-                 ("Caída estructural de la demanda", "menos hogares pagan por canales de televisión (cord-cutting)",
+                 ("Caída estructural de la demanda", "menos hogares pagan por canales de televisión",
                   "Cosecha: gestionar los canales para dar caja; en 2023 Iger dijo que quizá no son centrales", "red"),
                  ("Nuevos competidores", "Star India perdió los derechos de streaming de la IPL frente a un rival respaldado por Reliance (2022)",
                   "Salida parcial: fusión en una empresa mixta liderada por Reliance (2024); Disney conserva un 37%", "red")],

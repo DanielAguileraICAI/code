@@ -20,7 +20,7 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("DAFO (SWOT)", "fortalezas y debilidades dentro, oportunidades y amenazas fuera; al cruzarlas salen cuatro tipos de estrategia."),
+    ("DAFO", "fortalezas y debilidades dentro, oportunidades y amenazas fuera; al cruzarlas salen cuatro tipos de estrategia."),
     ("Cadena de valor", "cinco actividades primarias y cuatro de apoyo; el margen es lo que pagan los compradores menos el coste de todas ellas."),
     ("Recursos y capacidades", "activos tangibles e intangibles, y la habilidad de combinarlos para obtener resultados."),
     ("VRIO / VRIN", "valioso, raro, difícil de imitar (y no sustituible) y organizado: la prueba de una ventaja sostenible."),
@@ -161,7 +161,7 @@ CHAPTERS = [
         steps=[dict(
             id="u4-swot",
             title="De cuatro listas a cuatro estrategias: el DAFO cruzado de Inditex",
-            kp="Un <b>DAFO</b> (SWOT) sitúa las <b>fortalezas</b> y <b>debilidades</b> internas de la empresa junto a las <b>oportunidades</b> y "
+            kp="Un <b>DAFO</b> sitúa las <b>fortalezas</b> y <b>debilidades</b> internas de la empresa junto a las <b>oportunidades</b> y "
                "<b>amenazas</b> externas de su entorno. Por sí solo, únicamente resume el diagnóstico. Lo que lo vuelve estratégico es el <b>DAFO "
                "cruzado</b>: cada casilla interna se cruza con cada casilla externa, y cada cruce sugiere un tipo de opción: ofensiva, defensiva, de "
                "reorientación o de supervivencia.",

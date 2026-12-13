@@ -617,7 +617,7 @@
         The forces | tenders on price, clients that pay late, scarce subcontractors
           Skilled labour shortage | scarce trades push up costs and delays
         Volume, backlog and cash | advances fund the works: high financial leverage
-          Contractor: backlog (cartera) | margin, cash conversion, claims, overruns
+          Contractor: backlog | margin, cash conversion, claims, overruns
           Heavy financial leverage | big working capital financed by developers
         Sharing the risk | contingencies, revision clauses, joint ventures
           Mega projects | alliances and JVs
@@ -655,7 +655,7 @@
         Personnel | the staff who deliver the service
         Delivery model | direct, tender or public-private partnership
           Own capacity | direct delivery by public staff
-          Public tenders (licitaciones) | private providers: fixed budget or pay per outcome
+          Public tenders | private providers: fixed budget or pay per outcome
           PPP | colaboración público-privada: risk shared with a private partner
       Key KPIs | outcome per euro, never profit or revenue
         Waiting days | e.g. target under 90
@@ -670,7 +670,7 @@
         Base frame | market, capabilities, incentives and actions, funding
           Market | target citizens, providers, benchmark with other markets
           Incentives and actions | levers that change behaviour
-        SMART objectives (objetivos SMART) | plus the stakeholder map
+        SMART objectives | plus the stakeholder map
         Healthcare | cut waiting times, better outcomes, universal access
           Control cost growth
           Healthcare funding | social insurance, limited co-payments
@@ -678,7 +678,7 @@
           Decarbonise transport
           Transport funding | public budget, tolls and fares, EU and federal grants
         Education | more enrolment, better results, trade schools, specialisation
-          Stipends (ayudas) | the incentive model
+          Stipends | the incentive model
           Public and private schools
           Materials | books, internet, AI, software and hardware
           Study spaces | light, desks, quiet

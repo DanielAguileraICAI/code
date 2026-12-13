@@ -352,11 +352,11 @@ W["es"].update(
             "que une clientes, vendedores y proveedores de servicio y cobra una comisión, con el efecto de red cruzado; a la derecha, la "
             "contribución de un pedido en cascada, comisión y tarifas menos pago al proveedor, promociones y cobros, y las reglas del punto "
             "muerto y la densidad.",
-    pf_pipe="Modelo lineal (pipeline): el valor va en un sentido", pf_plat="Plataforma: une lados y cobra una parte",
+    pf_pipe="Modelo lineal: el valor va en un sentido", pf_plat="Plataforma: une lados y cobra una parte",
     pf_sup="Proveedores", pf_firm="La empresa\ncompra o fabrica,\nes dueña del stock", pf_cus="Clientes",
     pf_margin="gana un margen sobre lo que vende",
     pf_hub="Plataforma\nemparejamiento,\ncobros, datos, reglas", pf_sides=["Clientes", "Vendedores", "Proveedores"],
-    pf_ne="efecto de red cruzado: cada lado atrae al otro", pf_take="cobra una comisión (take rate) por cada encuentro",
+    pf_ne="efecto de red cruzado: cada lado atrae al otro", pf_take="cobra una comisión por cada encuentro",
     pf_ct="Contribución por pedido", pf_bars=["comi-\nsión", "tarifas", "pago al\nprov.", "promo-\nciones", "cobros", "contri-\nbución"],
     pf_r=["Pedidos de equilibrio = costes fijos ÷ contribución", "Densidad: más pedidos por hora de proveedor y por km² abaratan cada pedido"],
     p2_desc="Descripción: a la izquierda, la misma venta a través de un minorista y directa al consumidor: en directo la marca se queda el "
@@ -1360,7 +1360,7 @@ W["en"].update(
             (2.3, 3.6, "Multiperson comparison", "ranks people; legal risk", "grey", "start"),
             (3.0, 2.0, "Critical incident", "vivid, hard to quantify", "blue", "start"),
             (4.1, 4.1, "BARS", "scale anchored in real behaviours", "blue", "end"),
-            (3.4, 4.75, "MBO (APO)", "results against agreed goals", "green", "end"),
+            (3.4, 4.75, "MBO", "results against agreed goals", "green", "end"),
             (4.6, 3.05, "360°", "boss, peers, reports, clients", "blue", "end")],
     pe_x="Time and cost to run →", pe_y="How specific and comparable the evidence",
     pe_leg=[("solid_dark", "overall judgement"), ("solid_blue", "behaviour"), ("solid_green", "results")],
@@ -1394,7 +1394,7 @@ W["en"].update(
     gm_desc="Description: three Glovo jobs and the appraisal method that fits each: a city manager with MBO on results, a support agent with "
             "BARS on behaviours, an engineering team lead with 360-degree feedback.",
     gm_t="Match the method to what the job controls (Glovo jobs, illustrative)",
-    gm_cols=[("City manager", "MBO (APO)", "results against goals agreed in advance", "solid_green",
+    gm_cols=[("City manager", "MBO", "results against goals agreed in advance", "solid_green",
               "orders per courier hour, delivery time, contribution per order", "time-consuming"),
              ("Support agent", "BARS", "each point of the scale is a real behaviour of the job", "solid_blue",
               "e.g. solves a courier's or a customer's problem in the first chat", "slow to build"),
@@ -1432,7 +1432,7 @@ W["es"].update(
             (2.3, 3.6, "Comparación multipersonal", "ordena personas; riesgo legal", "grey", "start"),
             (3.0, 2.0, "Incidente crítico", "vívido, difícil de cuantificar", "blue", "start"),
             (4.1, 4.1, "BARS", "escala anclada en conductas reales", "blue", "end"),
-            (3.4, 4.75, "APO (MBO)", "resultados frente a objetivos pactados", "green", "end"),
+            (3.4, 4.75, "APO", "resultados frente a objetivos pactados", "green", "end"),
             (4.6, 3.05, "360°", "jefe, compañeros, colaboradores, clientes", "blue", "end")],
     pe_x="Tiempo y coste de aplicarlo →", pe_y="Lo específica y comparable que es la evidencia",
     pe_leg=[("solid_dark", "juicio global"), ("solid_blue", "comportamiento"), ("solid_green", "resultados")],
@@ -1464,7 +1464,7 @@ W["es"].update(
     gm_desc="Descripción: tres puestos de Glovo y el método de evaluación que encaja con cada uno: un director de ciudad con APO sobre resultados, "
             "un agente de soporte con BARS sobre conductas, un jefe de equipo de ingeniería con evaluación de 360 grados.",
     gm_t="Ajustar el método a lo que controla el puesto (puestos de Glovo, ilustrativo)",
-    gm_cols=[("Director de ciudad", "APO (MBO)", "resultados frente a objetivos pactados de antemano", "solid_green",
+    gm_cols=[("Director de ciudad", "APO", "resultados frente a objetivos pactados de antemano", "solid_green",
               "pedidos por hora de repartidor, tiempo de entrega, contribución por pedido", "lleva tiempo"),
              ("Agente de soporte", "BARS", "cada punto de la escala es una conducta real del puesto", "solid_blue",
               "p. ej., resuelve el problema de un repartidor o cliente en el primer chat", "lenta de construir"),

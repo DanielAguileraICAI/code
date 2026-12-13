@@ -19,7 +19,7 @@ TERMO = dict(
            "original figures. The PDF numbers the questions 1–7 and 9: there is no question 8, and the integrating question has no points printed "
            "(the other seven add up to 9, so it is taken as 1 point).",
     context=[
-        "<p><b>1. The company.</b> Termoibérica makes air-source heat pumps (aerotermia) and ventilation units for homes and small buildings at its plant "
+        "<p><b>1. The company.</b> Termoibérica makes air-source heat pumps and ventilation units for homes and small buildings at its plant "
         "in Paterna (Valencia). Founded in 1987, it sold €184m in 2023 with 920 employees and a 9.8% operating margin, above the European industry average. "
         "The founder's daughter, an industrial engineer with an MBA and eight years at a German HVAC multinational, has been CEO since 2019.</p>",
         "<p>Its advantage has always been twofold: a reliable, efficient product designed for the Mediterranean climate, and a network of <b>1,400 installers</b> "

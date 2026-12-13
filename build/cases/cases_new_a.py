@@ -292,7 +292,7 @@ BRUMA = dict(
     ],
     questions=[
         dict(pts=1.5, topic="Five forces",
-             stem="Apply Porter's five forces (5 fuerzas de Porter) to the coffee-shop industry in Spanish cities. For each force give its intensity "
+             stem="Apply Porter's five forces to the coffee-shop industry in Spanish cities. For each force give its intensity "
                   "(high, medium or low) and the evidence from the case, and conclude on the attractiveness of the industry for a mid-priced chain like Bruma.",
              answer=H("Structure") + P("One line per force: intensity, the driver behind it and the case evidence. Then a conclusion on attractiveness and "
                                        "what it means for Bruma.") +
@@ -316,7 +316,7 @@ BRUMA = dict(
                   "position where they press less: either a cost position it can hardly reach with prime rents, or a value that bakery chains and "
                   "capsules do not offer, such as a place to stay and work.")),
         dict(pts=1.0, topic="Generic strategies and Bowman's clock",
-             stem="Using Porter's generic strategies (estrategias competitivas genéricas) and Bowman's strategic clock (reloj estratégico de Bowman), "
+             stem="Using Porter's generic strategies and Bowman's strategic clock, "
                   "diagnose Bruma's competitive position in 2024 and in 2026. Where is it on the clock, and where would options A and B take it?",
              answer=H("Structure") + P("The verdict first, then the evidence on the two axes of the clock (price and perceived value) in 2024 and 2026, "
                                        "then where options A and B would move Bruma.") +
@@ -340,7 +340,7 @@ BRUMA = dict(
         dict(pts=1.5, topic="Café economics and break-even",
              stem="Using Exhibit 1, calculate the average café's EBITDA in 2024, in the 2026 plan and in 2026, and the group EBITDA. Explain the fall "
                   "from 2024 to 2026 by its causes (revenue, cost of goods, fixed costs). Then calculate how many tickets a day a café needs to break "
-                  "even in 2026 (punto muerto) and its margin of safety.",
+                  "even in 2026 and its margin of safety.",
              answer=H("Structure") + P("A small P&amp;L per café for the three columns, the group figure, a bridge from 2024 to 2026 and the break-even.") +
              T([
                  ["Revenue", "630.0", "700.0", "588.0"],
@@ -400,8 +400,8 @@ BRUMA = dict(
                   "EBITDA unless volume holds almost completely. Keep from B only what is cheap and visible (one better house blend) and look for a "
                   "position where Bruma can be the best (Q5).")),
         dict(pts=2.0, topic="Blue ocean: strategy canvas and ERRC",
-             stem="Draw the strategy canvas (lienzo estratégico) with the value curves of Exhibit 2 and build the ERRC grid (eliminate, reduce, raise, "
-                  "create: eliminar, reducir, incrementar, crear) for Bruma Desk. Is it a blue ocean (océano azul) or just another segment? Use the "
+             stem="Draw the strategy canvas with the value curves of Exhibit 2 and build the ERRC grid (eliminate, reduce, raise, "
+                  "create) for Bruma Desk. Is it a blue ocean or just another segment? Use the "
                   "pilot data in Exhibit 3 to estimate the extra annual contribution per café and the payback of the refit.",
              answer=H("Structure") + P("Draw the canvas (factors on the horizontal axis, offering level on the vertical axis), read the curves, build "
                                        "the ERRC grid, test the features of a good blue-ocean strategy and finish with the pilot economics.") +
@@ -681,7 +681,7 @@ NORDVIA = dict(
                   "owner staying for two years, Nordvía batteries in Hainbach bikes and an option to buy the remaining 70% in 2029. Mexico: no licence; "
                   "revisit after Europe, and never with access to the battery software.")),
         dict(pts=1.5, topic="NPV and payback: France",
-             stem="Calculate the net present value (VAN) at 10% and the payback period (plazo de recuperación) of both ways into France (Exhibit 2). "
+             stem="Calculate the net present value at 10% and the payback period of both ways into France (Exhibit 2). "
                   "Which is better on each measure, and what do the numbers leave out? What would happen if the year-5 cash flows were repeated in years "
                   "6 and 7 (discount factors 0.564 and 0.513)?",
              answer=H("Structure") + P("Discount each cash flow, add up, compute payback from the cumulative cash flow, then the sensitivity and "
@@ -711,7 +711,7 @@ NORDVIA = dict(
                   "the highest cost and risk, should enter a foreign market through:",
              opts=[("Exporting through an independent distributor", False), ("A licence or a franchise", False),
                    ("A 50/50 joint venture with a local partner", False), ("A wholly owned subsidiary", True)],
-             why="A <b>wholly owned subsidiary</b> (filial propia al 100%) protects technology, allows global coordination and captures location and "
+             why="A <b>wholly owned subsidiary</b> protects technology, allows global coordination and captures location and "
                  "experience economies, at the highest cost and risk. Exporting is cheap but suffers transport costs, trade barriers and dependence on "
                  "local agents; licences and franchises cost little but give little control over technology and quality; a joint venture shares cost, "
                  "risk and local knowledge, and also control."),
@@ -838,7 +838,7 @@ CENDAL = dict(
     ],
     questions=[
         dict(pts=2.0, topic="BCG matrix",
-             stem="Build the BCG growth–share matrix (matriz BCG) for the five businesses: calculate each one's relative market share, place it in the "
+             stem="Build the BCG growth–share matrix for the five businesses: calculate each one's relative market share, place it in the "
                   "matrix with its weight in group sales, and say what the matrix recommends for each and how cash should flow between them.",
              answer=H("Structure") + P("Relative market share = own share / largest rival's share (cut at 1); market growth on the vertical axis (cut "
                                        "at 10%); bubble size = sales. Then the logic of each quadrant and the cash flows.") +
@@ -868,7 +868,7 @@ CENDAL = dict(
                   "and €10m requested by Lino Casa and Kids are the first candidates to cut.")),
         dict(pts=1.5, topic="McKinsey/GE matrix",
              stem="Calculate the weighted industry-attractiveness and competitive-strength scores from Exhibit 2, place the five businesses in the "
-                  "nine-cell McKinsey/GE matrix (matriz McKinsey) and compare the result with the BCG. Where do the two matrices disagree, and why?",
+                  "nine-cell McKinsey/GE matrix and compare the result with the BCG. Where do the two matrices disagree, and why?",
              answer=H("Structure") + P("Weighted scores, the cell and the zone for each business, then the comparison with the BCG.") +
              T([
                  ["Cendal Mujer", "0.4×2 + 0.3×3 + 0.3×3 = <b>2.6</b> (medium)", "0.3×5 + 0.4×4 + 0.3×4 = <b>4.3</b> (high)", "Green: invest to hold and grow selectively"],
@@ -892,7 +892,7 @@ CENDAL = dict(
              RECO("Follow both matrices where they agree. For Cendal Re the matrices disagree because its value is not standalone: fund it in stages, "
                   "tied to milestones that measure that link (break-even and the share of returners who buy new).")),
         dict(pts=1.0, topic="ADL matrix",
-             stem="Place the businesses in the Arthur D. Little matrix (matriz ADL) using the life-cycle stage and the competitive position in "
+             stem="Place the businesses in the Arthur D. Little matrix using the life-cycle stage and the competitive position in "
                   "Exhibit 2. What strategy does it suggest for each, and what does it add to the BCG and GE views?",
              answer=H("Structure") + P("Stage × position for each business, the natural strategy of its zone, and what the ADL adds: the two "
                                        "kinds of risk.") +
@@ -912,7 +912,7 @@ CENDAL = dict(
              RECO("ADL confirms the roles: Mujer and Brezo develop, Cendal Re proves viability in stages, Lino Casa and Kids move towards withdrawal or "
                   "a small niche.")),
         dict(pts=1.5, topic="Value chain and VRIO",
-             stem="Use the value chain (cadena de valor) and the VRIO test (valioso, raro, inimitable, organizado) to identify Cendal's sources of "
+             stem="Use the value chain and the VRIO test to identify Cendal's sources of "
                   "sustainable advantage. Assess at least three resources or capabilities from the case and show which businesses use them. What does "
                   "this imply for the portfolio?",
              answer=H("Structure") + P("Locate value creation along the chain, run the four VRIO questions on the key resources, then match "
@@ -944,7 +944,7 @@ CENDAL = dict(
              stem="In the BCG matrix, a business with a relative market share of 0.4 in a market growing at 18% a year is:",
              opts=[("A star", False), ("A cash cow", False), ("A question mark", True), ("A dog", False)],
              why="Relative share = own share / largest rival's share; 0.4 is below 1 (it is not the leader), and 18% is above the 10% growth line. High "
-                 "growth with low relative share is a <b>question mark</b> (interrogante or dilema): it absorbs cash, and the company must choose "
+                 "growth with low relative share is a <b>question mark</b>: it absorbs cash, and the company must choose "
                  "between investing to become a leader or leaving."),
         dict(pts=1.5, topic="Restructuring: Lino Casa and Cendal Kids",
              stem="Evaluate the €30m offer for Lino Casa (what multiple of its profit is it, and who is the better parent?) and the Kids restructuring "
@@ -1087,8 +1087,8 @@ OLLA = dict(
     ],
     questions=[
         dict(pts=1.5, topic="Lean Startup: MVP and metrics",
-             stem="Assess how Olla Viva has applied the Lean Startup method (build–measure–learn: construir, medir, aprender). Was the November 2024 "
-                  "test a good minimum viable product (producto mínimo viable)? Which hypotheses (value and growth) has the company validated and which "
+             stem="Assess how Olla Viva has applied the Lean Startup method (build–measure–learn). Was the November 2024 "
+                  "test a good minimum viable product? Which hypotheses (value and growth) has the company validated and which "
                   "not? Which of its metrics are vanity metrics and which are actionable?",
              answer=H("Structure") + P("Judge the MVP, then each hypothesis with evidence, then the metrics, and finish with what the company should "
                                        "have done differently.") +
@@ -1135,7 +1135,7 @@ OLLA = dict(
              RECO("Stop paid acquisition for the home subscription: it no longer creates value. The office model has strong unit economics even under "
                   "a pessimistic churn; the priority is to measure its real churn on more sites.")),
         dict(pts=1.5, topic="Business Model Canvas",
-             stem="Describe the Business Model Canvas (lienzo de modelo de negocio) of Olla Viva Office and show which of the nine blocks change "
+             stem="Describe the Business Model Canvas of Olla Viva Office and show which of the nine blocks change "
                   "compared with the home subscription. Which block holds the riskiest assumption?",
              answer=H("Structure") + P("The nine blocks side by side, marking what changes; then the riskiest assumption and how to test it.") +
              T([
@@ -1167,7 +1167,7 @@ OLLA = dict(
                  "from families to offices is a customer-segment pivot: same mission (“home-style, healthy food for people with no time to cook”), "
                  "same kitchen and recipes, a new customer and revenue model."),
         dict(pts=1.5, topic="Stakeholders: power, legitimacy, urgency",
-             stem="Identify Olla Viva's main stakeholders (grupos de interés) in the pivot decision and classify them with Mitchell's model (power, "
+             stem="Identify Olla Viva's main stakeholders in the pivot decision and classify them with Mitchell's model (power, "
                   "legitimacy, urgency). Who are the definitive stakeholders, and how should the founders manage each key group?",
              answer=H("Structure") + P("A table with the three attributes, the type (latent: one attribute; expectant: two; definitive: three), and an "
                                        "action for each.") +
@@ -1326,7 +1326,7 @@ BRIO = dict(
     ],
     questions=[
         dict(pts=2.0, topic="Profit tree",
-             stem="Build Brío's profit tree (árbol de rentabilidad) and use it to explain, with numbers, why group EBIT fell between 2024 and 2026 "
+             stem="Build Brío's profit tree and use it to explain, with numbers, why group EBIT fell between 2024 and 2026 "
                   "and why it is so far from the plan. Which branches explain most of the fall?",
              answer=H("Structure") + P("Profit = revenue − costs, opened down to the drivers in Exhibit 1: gyms, members per gym, fee and other "
                                        "revenue per member, variable cost per member, each fixed cost, central costs. Then quantify each branch.") +
@@ -1352,8 +1352,8 @@ BRIO = dict(
              RECO("Fixed costs (42%, with rent and energy alone 32%) and lost members (33%) explain three-quarters of the fall. Opening more gyms "
                   "does not fix it: the plan must work on the cost branches and on keeping members.")),
         dict(pts=1.5, topic="Break-even and operating leverage",
-             stem="Calculate the break-even number of members per gym (punto muerto) and the margin of safety in 2024 and 2026, and the degree of "
-                  "operating leverage (apalancamiento operativo). What happens to the gym's EBIT, and to the group, if members fall by a further 5%?",
+             stem="Calculate the break-even number of members per gym and the margin of safety in 2024 and 2026, and the degree of "
+                  "operating leverage. What happens to the gym's EBIT, and to the group, if members fall by a further 5%?",
              answer=H("Structure") + P("Contribution per member, break-even, margin of safety, DOL = contribution / EBIT = 1 / margin of safety, "
                                        "then the 5% test.") +
              T([
@@ -1375,7 +1375,7 @@ BRIO = dict(
              RECO("Brío is on a knife's edge: high fixed costs make every lost member hurt eight times more than in 2024. The priority is to lower "
                   "the fixed-cost base (break-even) and to protect the member count, not to take risks on price.")),
         dict(pts=1.0, topic="Industry life cycle",
-             stem="In which stage of the industry life cycle (ciclo de vida de la industria) is the Spanish low-cost gym segment? Justify it with "
+             stem="In which stage of the industry life cycle is the Spanish low-cost gym segment? Justify it with "
                   "Exhibit 2 and say what strategies the course suggests for that stage and which fit Brío.",
              answer=H("Structure") + P("Calculate growth by period, read the signals (capacity, price, concentration), name the stage and the strategies.") +
              T([

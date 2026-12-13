@@ -9,7 +9,7 @@ SHORT = "Propósito y grupos de interés"
 INTRO = [
     "El módulo 1 abre el proceso estratégico por arriba: para qué existe la empresa (misión, visión, valores y propósito), qué quiere "
     "conseguir (objetivos) y ante quién debe responder (grupos de interés). También trata cómo nacen y se ponen a prueba los negocios "
-    "nuevos: el método Lean Startup, la innovación y el lienzo de modelo de negocio (Business Model Canvas). El caso de clase es "
+    "nuevos: el método Lean Startup, la innovación y el lienzo de modelo de negocio. El caso de clase es "
     "<b>El Bulli</b>, el restaurante elegido cinco veces el mejor del mundo que, aun así, cerró como restaurante en 2011. "
     "Termoibérica, el caso de bombas de calor del curso, sostiene el capítulo de objetivos, y dos startups con una historia inicial "
     "pública, Dropbox y Airbnb, sostienen el Lean Startup y el lienzo.",
@@ -29,7 +29,7 @@ KEYWORDS = [
     ("Propósito", "la contribución más allá del beneficio que da sentido a la organización."),
     ("Objetivos SMART y OKR", "metas específicas, medibles, alcanzables, relevantes y con plazo (temporales); "
      "un OKR une un objetivo cualitativo con 2–5 resultados clave medibles."),
-    ("Grupos de interés (stakeholders)", "colectivos con fines propios que afectan a la empresa o se ven afectados por ella; se ordenan por poder, legitimidad y urgencia."),
+    ("Grupos de interés", "colectivos con fines propios que afectan a la empresa o se ven afectados por ella; se ordenan por poder, legitimidad y urgencia."),
     ("Creación de valor", "disposición a pagar menos coste; para los accionistas, beneficio por encima del coste del capital empleado."),
     ("Producto mínimo viable (MVP)", "el producto más barato que genera aprendizaje validado; el centro del ciclo crear–medir–aprender."),
 ]
@@ -249,7 +249,7 @@ CHAPTERS = [
                  "diapositivas del curso contrastan también SMART con los objetivos FAST: frecuentes, ambiciosos, específicos y transparentes."),
                 ("Resultados clave, iniciativas y KPI", "Tres cosas se confunden a menudo. Un resultado clave es un logro que demuestra que se cumple el "
                  "objetivo; una iniciativa es el trabajo que se hace para mover un resultado clave y simplemente está hecha o no; un KPI es un indicador "
-                 "que se vigila siempre, con o sin meta, y que el cuadro de mando integral (Balanced Scorecard) enlaza en un mapa estratégico. "
+                 "que se vigila siempre, con o sin meta, y que el cuadro de mando integral enlaza en un mapa estratégico. "
                  "Escribir tareas como resultados clave es el error clásico: un equipo puede terminar todas las tareas sin mover ningún resultado."),
                 ("Lo que se mide es lo que se hace", "Como las recompensas siguen a los objetivos, una sola cifra invita a cumplirla a costa de todo lo "
                  "que deja fuera: volumen a costa del margen, rapidez a costa de la calidad. La defensa es un conjunto de resultados clave que se "
@@ -294,7 +294,7 @@ CHAPTERS = [
         steps=[dict(
             id="u2-stakeholders",
             title="Quién puede influir en la empresa: tres atributos y la matriz poder-interés",
-            kp="Los grupos de interés (stakeholders) son los grupos con fines propios que influyen en lo que hace la empresa o se ven afectados por "
+            kp="Los grupos de interés son los grupos con fines propios que influyen en lo que hace la empresa o se ven afectados por "
                "ello: accionistas, directivos y trabajadores dentro; clientes, proveedores, bancos, el Estado, la comunidad local y la sociedad fuera. "
                "Mitchell, Agle y Wood los ordenan por tres atributos, el <b>poder</b> para imponer su voluntad, la <b>legitimidad</b> de su "
                "reclamación y la <b>urgencia</b> de su demanda: con los tres un grupo es <b>definitivo</b>; con dos, <b>expectante</b>; con uno, "
@@ -504,7 +504,7 @@ CHAPTERS = [
         steps=[dict(
             id="u2-bmc",
             title="Los nueve bloques de un modelo de negocio, y el Lean Canvas",
-            kp="El <b>lienzo de modelo de negocio</b> (Business Model Canvas) de Osterwalder y Pigneur describe en una página, en nueve bloques, cómo "
+            kp="El <b>lienzo de modelo de negocio</b> de Osterwalder y Pigneur describe en una página, en nueve bloques, cómo "
                "una empresa crea, entrega y captura valor. La derecha es el <b>lado del valor</b>: segmentos de clientes, propuesta de valor, canales, "
                "relación con clientes y fuentes de ingresos. La izquierda es el <b>lado de la eficiencia</b>: actividades clave, recursos clave, socios "
                "clave y estructura de costes. El <b>Lean Canvas</b> lo adapta a una startup que todavía busca su modelo y sustituye cuatro bloques por "

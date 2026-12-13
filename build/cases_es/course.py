@@ -44,7 +44,7 @@ TERMO = dict(
         "se homologaron para los programas públicos de sustitución de estufas de leña, pero los pedidos tardaban de 10 a 14 semanas en llegar desde Paterna, "
         "no había stock de repuestos en el país y los instaladores chilenos no conocían los equipos.</li>"
         "<li><b>Marruecos</b>: un auge de la construcción a dos horas de Valencia, con aranceles altos sobre el producto terminado importado y bajos sobre los "
-        "componentes. Empresa mixta (joint venture) al 50% con un grupo familiar de Casablanca dueño de una distribuidora de material eléctrico y de una pequeña "
+        "componentes. Empresa mixta al 50% con un grupo familiar de Casablanca dueño de una distribuidora de material eléctrico y de una pequeña "
         "planta de montaje: el socio aporta la planta, los permisos y la red comercial; Termoibérica, la tecnología y los componentes. Desde el primer trimestre "
         "discreparon: el socio quería un equipo básico de bajo coste con su propia marca, vendido también a los hogares; Paterna se negó a asociar su marca a "
         "un producto de gama baja y exigió los estándares de calidad españoles antes de fabricar una sola unidad.</li></ul>",
@@ -200,7 +200,7 @@ TERMO = dict(
                     "se copiaron de España por defecto (estructura, sistemas, personal). Los sistemas son el síntoma más urgente de corregir, porque el bonus "
                     "por volumen empuja activamente contra la estrategia; los valores compartidos son los más lentos de cambiar.</p>"),
         dict(pts=1.5, topic="Cuadro de mando integral",
-             stem="Diseña un cuadro de mando integral (Balanced Scorecard) para el negocio internacional de Termoibérica: para cada una de las cuatro "
+             stem="Diseña un cuadro de mando integral para el negocio internacional de Termoibérica: para cada una de las cuatro "
                   "perspectivas (financiera, clientes, procesos internos, aprendizaje y crecimiento) propón un objetivo estratégico y dos indicadores con su "
                   "meta para 2027. Explica cómo se enlazan causalmente las perspectivas (mapa estratégico) y qué problema del sistema de incentivos actual "
                   "corrige tu propuesta.",
@@ -286,7 +286,7 @@ MCD = dict(
         "franquiciados, y es propietaria o arrendataria de buena parte de los inmuebles donde están sus restaurantes. Su ventaja se apoya en la escala en "
         "compras y publicidad, un sistema operativo muy estandarizado, ubicaciones privilegiadas y una de las marcas más valiosas del mundo.</p>",
         "<p>A mediados de la década de 2010 las ventas comparables cayeron varios años seguidos. Los clientes se desplazaban hacia una comida más sana y "
-        "fresca, las cadenas de comida informal rápida (fast casual) ofrecían una calidad percibida mayor a precios algo más altos, las cadenas de cafeterías "
+        "fresca, las cadenas de comida informal rápida ofrecían una calidad percibida mayor a precios algo más altos, las cadenas de cafeterías "
         "y las tiendas de conveniencia competían por los desayunos y los tentempiés, y las apps de reparto empezaban a cambiar la forma de comprar comida. La "
         "empresa respondió con un plan de reconducción: un menú más sencillo, desayunos todo el día en EE. UU., más restaurantes traspasados a franquiciados, "
         "quioscos de autopedido y una app móvil, y acuerdos con plataformas de reparto.</p>",
@@ -413,7 +413,7 @@ BULLI = dict(
                     "gastronomía. <b>Visión</b>: ser el laboratorio de referencia de la innovación culinaria. <b>Valores</b>: creatividad, libertad, rigor, "
                     "generosidad para compartir.</p>"),
         dict(pts=1.5, topic="Grupos de interés",
-             stem="¿Qué grupos de interés (stakeholders) importan para elBulli y cómo los clasificarías?",
+             stem="¿Qué grupos de interés importan para elBulli y cómo los clasificarías?",
              answer="<p>Usar los atributos de Mitchell (poder, legitimidad, urgencia):</p><ul>"
                     "<li><b>Definitivos</b> (los tres): el chef y los socios (propietarios), el equipo creativo y de cocina.</li>"
                     "<li><b>Dominantes</b> (poder y legitimidad): los comensales y los críticos y guías gastronómicos que hacen la reputación; las empresas "

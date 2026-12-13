@@ -29,7 +29,7 @@ TXT = {
         db="Which description fits the <b>%s</b> digital business model?",
         ta="Tool for a question", tb="Definition", tc="Phase", tda="Digital model for a question", tdb="Digital model by its description",
         why='<p><b>%s</b>: %s. It answers <i>“%s”</i></p><p class="ss-where">Phase %d, %s. %s, %s (course case: %s).</p>',
-        dwhy='<p><b>%s</b> (%s): %s. Wins by: %s. Main risk: %s. It answers <i>“%s”</i> Examples: %s.</p>',
+        dwhy='<p><b>%s</b>: %s. Wins by: %s. Main risk: %s. It answers <i>“%s”</i> Examples: %s.</p>',
         phase="%d. %s: <i>%s</i>", src="Study sheet, %s: %s",
         card=dict(type="Question bank", brief="Choice questions built from the study sheet: which tool answers a question, what it means and its phase."),
     ),
@@ -44,7 +44,7 @@ TXT = {
         db="¿Qué descripción corresponde al modelo de negocio digital <b>%s</b>?",
         ta="Herramienta para una pregunta", tb="Definición", tc="Fase", tda="Modelo digital para una pregunta", tdb="Modelo digital por su descripción",
         why='<p><b>%s</b>: %s. Responde a <i>«%s»</i></p><p class="ss-where">Fase %d, %s. %s, %s (caso del curso: %s).</p>',
-        dwhy='<p><b>%s</b> (%s): %s. Gana con: %s. Riesgo principal: %s. Responde a <i>«%s»</i> Ejemplos: %s.</p>',
+        dwhy='<p><b>%s</b>: %s. Gana con: %s. Riesgo principal: %s. Responde a <i>«%s»</i> Ejemplos: %s.</p>',
         phase="%d. %s: <i>%s</i>", src="Ficha de estudio, %s: %s",
         card=dict(type="Banco de preguntas", brief="Preguntas tipo test sacadas de la ficha: qué herramienta responde a cada pregunta, qué significa y en qué fase va."),
     ),
@@ -155,10 +155,10 @@ def questions(lang="en"):
         den = _en_slugs()[1]
         for di, (name, es, what, wins, risk, qq, ex) in enumerate(sheet.DBM):
             slug = den[di] if di < len(den) else _slug(name)
-            w = X["dwhy"] % (name, es, _low(what), _low(wins), _low(risk), qq, ex)
+            w = X["dwhy"] % (name, _low(what), _low(wins), _low(risk), qq, ex)
             k = "qz-sheet|da-" + slug
             qs.append(dict(key=k, tool="dbm-" + slug, phase=pn, step="u8-dbm", src=src, pts=1, topic="%s: %s" % (X["tda"], name),
-                           stem=X["da"] % qq, opts=[("%s (%s)" % (m[0], m[1]), m[0] == name) for m in sheet.DBM], why=w))
+                           stem=X["da"] % qq, opts=[(_label(dict(name=m[0], es=m[1])), m[0] == name) for m in sheet.DBM], why=w))
             k = "qz-sheet|db-" + slug
             r = _rng(k)
             qs.append(dict(key=k, tool="dbm-" + slug, phase=pn, step="u8-dbm", src=src, pts=1, topic="%s: %s" % (X["tdb"], name),

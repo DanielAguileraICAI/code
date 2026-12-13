@@ -79,7 +79,7 @@ N06 = dict(
             "la PAC, que Valdemora ofrecía gratis, y el 70% no usaba nada más. Los grandes distribuidores de insumos se negaron a entrar: la "
             "plataforma mostraría sus precios junto a los de sus competidores y el banco sería dueño de los datos de sus clientes. En 2025 "
             "las dos mayores cooperativas de la región lanzaron su propia app para socios, con un banco rival dentro. La plataforma también "
-            "dejó al descubierto la tecnología del banco: el sistema central (core banking) databa de 1998, el equipo digital tardó nueve "
+            "dejó al descubierto la tecnología del banco: el sistema central databa de 1998, el equipo digital tardó nueve "
             "meses en obtener acceso a los datos de clientes y se retrasaron tres lanzamientos. El gasto en TI y digital llegó a 118 M€."),
         sec(4, "Dos bancos bajo un mismo techo",
             "El equipo digital, 140 personas dirigidas por el director digital (CDO), Martín Ochoa, fichado de un neobanco, depende de la "
@@ -97,7 +97,7 @@ N06 = dict(
             "El consejo se reúne el 15 de enero de 2027. La fundación, dueña del 62%, quiere dividendos estables y ningún conflicto más con "
             "los alcaldes; los consejeros independientes quieren una elección clara. El equipo de estrategia ha preparado tres opciones para "
             "2027–2029 (Anexo 2): (A) hacer crecer Campo Abierto abriéndolo a muchos más socios y comprando la start-up agrotecnológica; "
-            "(B) convertir el crédito agrario de Valdemora y su anticipo de las ayudas de la PAC en productos conectables (plug-in) que "
+            "(B) convertir el crédito agrario de Valdemora y su anticipo de las ayudas de la PAC en productos conectables que "
             "cooperativas y concesionarios puedan ofrecer dentro de sus propias apps mediante API; (C) cerrar el marketplace, mantener el "
             "módulo de la PAC dentro de la app del banco e invertir en integrar oficinas, centros agro y app en torno a los clientes propios "
             "de Valdemora. Lucía Arroyo sabe que, proponga lo que proponga, el consejo también preguntará por qué los dos primeros años "
@@ -258,7 +258,7 @@ N06 = dict(
                  "transformación digital tiene que ver más con las personas y el cambio que con la tecnología, como muestran los 118 M€ de "
                  "Valdemora con malos resultados."),
         dict(pts=1.5, topic="Cuadro de mando integral",
-             stem="Diseña un cuadro de mando integral (Balanced Scorecard) para la transformación de Valdemora: para cada perspectiva, un "
+             stem="Diseña un cuadro de mando integral para la transformación de Valdemora: para cada perspectiva, un "
                   "objetivo y dos indicadores con una meta para 2028, enlazados en un mapa estratégico. ¿Qué problema del sistema de control "
                   "actual corrige?",
              answer=ans(
@@ -348,11 +348,11 @@ N07 = dict(
             "cartón. En tercer lugar, los proveedores: el PET reciclado de grado alimentario (rPET) escasea, cuesta unos 400 € por tonelada "
             "más que la resina virgen, y la mayoría de los contratos a largo plazo se los han quedado los fabricantes de botellas. En cuarto "
             "lugar, el dinero: el préstamo sindicado de 80 M€ de Ondaval se renueva en 2027 y los bancos ofrecen un préstamo ligado a la "
-            "sostenibilidad (sustainability-linked loan) cuyo diferencial baja 0,15 puntos porcentuales si, en 2029, el contenido reciclado "
+            "sostenibilidad cuyo diferencial baja 0,15 puntos porcentuales si, en 2029, el contenido reciclado "
             "llega al 25% y las emisiones de alcance 1+2 bajan a 30.000 toneladas de CO2e. En quinto lugar, la propiedad: la familia negocia "
-            "la venta del 30% a un fondo de capital riesgo (private equity) especializado en industria sostenible, que exige un comité ASG "
-            "(ESG) en el consejo, un análisis de doble materialidad y una retribución de los directivos ligada a objetivos ASG. Por último, "
-            "en octubre de 2026 una ONG ambiental publicó fotos de granza de plástico (pellets) encontrada en un arroyo junto a la planta de "
+            "la venta del 30% a un fondo de capital riesgo especializado en industria sostenible, que exige un comité ASG "
+            "en el consejo, un análisis de doble materialidad y una retribución de los directivos ligada a objetivos ASG. Por último, "
+            "en octubre de 2026 una ONG ambiental publicó fotos de granza de plástico encontrada en un arroyo junto a la planta de "
             "Navarra, y la prensa local siguió la historia durante una semana."),
         sec(3, "Un plan que se quedó corto",
             "En 2022 la familia aprobó «Ondaval Circular 2030», con metas para 2026 y 2030 (Anexo 1). Cuatro años después, la mayoría de los "
@@ -366,7 +366,7 @@ N07 = dict(
         sec(4, "Tres opciones",
             "La dirección ha presentado tres opciones al consejo (Anexo 3). La primera es seguir comprando resina reciclada en el mercado y "
             "pagar la prima; los proveedores pueden garantizar como máximo un 22% de contenido reciclado en 2028. La segunda es una planta de "
-            "reciclaje en una empresa mixta (joint venture) con un grupo de gestión de residuos que explota plantas de clasificación en "
+            "reciclaje en una empresa mixta con un grupo de gestión de residuos que explota plantas de clasificación en "
             "Aragón y Navarra, con un 60% para Ondaval y un 40% para el socio: 42 M€ de inversión y 25.000 toneladas al año de escamas de "
             "rPET de grado alimentario desde 2029, obtenidas de bandejas usadas recogidas en la región, a un coste 300 € por tonelada inferior "
             "al precio de mercado del rPET. La tercera es una línea de bandejas de fibra moldeada para carne: 30 M€ para sustituir 8.000 "
@@ -747,7 +747,7 @@ N08 = dict(
                   "directa no cueste más por pedido que las flotas.",
              answer=ans(
                  "Crítica de la puntuación, después la propuesta (evaluación + retribución) y, por último, la productividad de equilibrio.",
-                 ["<b>Qué es la puntuación.</b> Una comparación multipersonal (ranking) construida solo con resultados fáciles de medir: "
+                 ["<b>Qué es la puntuación.</b> Una comparación multipersonal construida solo con resultados fáciles de medir: "
                   "aceptación 40%, velocidad 40%, valoración 20%. Tiene un efecto directo en la retribución, porque decide quién se queda los "
                   "turnos con propinas.",
                   "<b>Efectos secundarios.</b> Mide lo que no debe (un repartidor que para en un semáforo en rojo pierde puntos), castiga la "
@@ -881,12 +881,12 @@ N09 = dict(
             "solo los hoteles canarios trabajan todo el año. Crecer en la costa también es difícil: quedan pocos solares en primera línea de "
             "playa y dos comunidades autónomas han congelado las nuevas plazas turísticas."),
         sec(2, "Una cadena urbana en venta",
-            "En septiembre de 2026 un fondo de capital privado (private equity) puso a la venta Plazuela Urban Hotels, siete años después de "
+            "En septiembre de 2026 un fondo de capital privado puso a la venta Plazuela Urban Hotels, siete años después de "
             "comprarla. Plazuela tiene 19 hoteles de cuatro estrellas con 3.100 habitaciones en Madrid, Barcelona, Valencia, Sevilla, Málaga, "
             "Bilbao, Lisboa y Oporto: 5 en propiedad, 11 en alquiler y 3 con contrato de gestión. En 2026 tuvo unos ingresos de 165 M€ y un "
             "EBITDA de 38 M€. Sus clientes son viajeros de negocios (el 45% de las noches de habitación), turistas de escapada urbana y "
             "eventos: reuniones, viajes de incentivo, congresos y ferias (MICE). La ocupación es del 81% en el conjunto del año, con picos en "
-            "primavera y otoño y un valle en agosto. Plazuela es conocida por un equipo muy sólido de gestión de ingresos (revenue management) "
+            "primavera y otoño y un valle en agosto. Plazuela es conocida por un equipo muy sólido de gestión de ingresos "
             "que cambia los precios cientos de veces al día, un moderno sistema de gestión hotelera (PMS) en la nube y una marca lifestyle "
             "que funciona bien con los clientes de menos de 40 años. El fondo pide 530 M€ por la empresa, libre de deuda. El consejero "
             "delegado, Andrés Villalba, y 14 directores de hotel recibirán un bonus de retención si se quedan 18 meses después de la venta."),
@@ -934,7 +934,7 @@ N09 = dict(
         dict(title="Anexo 2. La operación y las alternativas (estimaciones de los asesores y del equipo de estrategia)",
              html=tbl(["Partida de la operación", "Valor"], [
                  ("Precio pedido, valor de empresa, libre de deuda (M€)", "530"),
-                 ("Valor independiente (standalone) de Plazuela, descuento de flujos de caja (M€)", "430"),
+                 ("Valor independiente de Plazuela, descuento de flujos de caja (M€)", "430"),
                  ("Operaciones recientes de hoteles urbanos en España y Portugal, EV/EBITDA", "11,0x–12,5x"),
                  ("Sinergias de costes, EBITDA en régimen (M€): compras 4,0, servicios centrales 3,5, comisiones de OTA ahorradas 2,5", "10,0"),
                  ("Sinergias de ingresos, EBITDA en régimen (M€): estancias urbanas del Club, eventos de invierno en los resorts, viajes de incentivo", "6,0"),
@@ -1002,7 +1002,7 @@ N09 = dict(
                  "abandono).",
                  ["<b>Clasificación.</b> De costes (economías de escala): compras 4,0 M€, servicios centrales 3,5 M€, comisiones de OTA "
                   "2,5 M€. De ingresos: estancias urbanas del Club, eventos de invierno y viajes de incentivo (6,0 M€). Otras, que no están en "
-                  "las cifras: flujos de caja más estables a lo largo del año, diversificación, talento (revenue management), tecnología y una "
+                  "las cifras: flujos de caja más estables a lo largo del año, diversificación, talento, tecnología y una "
                   "marca más joven.",
                   "<b>Prima de adquisición.</b> 530 − 430 = 100 M€, es decir, 100 / 430 = 23,3% sobre el valor independiente.",
                   "<b>Sinergias después de impuestos.</b> Costes 10,0 × 75% = 7,5 M€ al año; ingresos 6,0 × 75% = 4,5 M€ al año. Como rentas "
@@ -1033,7 +1033,7 @@ N09 = dict(
                   "solo podría caer de 136 a 530 / 4,0 = 132,5, una caída de 3,5 M€ o del 2,6%, antes de romper el covenant: un mal verano, "
                   "como dice la directora financiera."],
                  "A 530 M€ la oferta es cara por múltiplos y peligrosa por deuda. Harían falta un precio más bajo, más capital o una venta con "
-                 "arrendamiento posterior (sale and leaseback) de algunos de los cinco hoteles en propiedad de Plazuela para mantener el "
+                 "arrendamiento posterior de algunos de los cinco hoteles en propiedad de Plazuela para mantener el "
                  "apalancamiento cerca de 3,5x.")),
         dict(pts=1.5, topic="Riesgos de integración",
              stem="Identifica los principales riesgos de integración de la operación (financieros, legales, operativos, culturales y de "
@@ -1146,7 +1146,7 @@ N10 = dict(
             "multinacional de alimentación."),
         sec(2, "Dos años de sequía",
             "En 2023 y 2024 la sequía redujo a la mitad la cosecha española de aceituna. El precio del AOVE a granel en origen, 2,4 €/kg en "
-            "2019, llegó a 7,9 €/kg en 2024 (Anexo 1). Valcorza compra el 85% de su aceite en el mercado al contado (spot), así que pagó los "
+            "2019, llegó a 7,9 €/kg en 2024 (Anexo 1). Valcorza compra el 85% de su aceite en el mercado al contado, así que pagó los "
             "nuevos precios de inmediato, pero sus contratos de marca blanca solo revisaban los precios cada trimestre y los supermercados se "
             "resistían a cada subida. El EBITDA cayó a 4 M€ en 2024, Valcorza perdió un concurso de marca blanca y muchos hogares se pasaron "
             "al aceite de girasol. En 2026 el precio había vuelto a 4,1 €/kg y los volúmenes se habían recuperado en parte, pero la familia "
@@ -1240,7 +1240,7 @@ N10 = dict(
         dict(pts=2.0, topic="Integración vertical y costes de transacción",
              stem="Explica el enfoque de costes de transacción de la integración vertical. Úsalo para evaluar las opciones A (comprar la "
                   "finca) y B (contratos a largo plazo): para A calcula el ahorro anual al precio medio de 2019–2026, el plazo de recuperación "
-                  "(payback) y el resultado en un año barato (2019) y en uno caro (2024); para B calcula su coste anual y el efecto del techo "
+                  "y el resultado en un año barato (2019) y en uno caro (2024); para B calcula su coste anual y el efecto del techo "
                   "en 2024 y del suelo en 2019. ¿Qué compra de verdad Valcorza con cada opción y puede permitírsela?",
              answer=ans(
                  "La teoría en tres líneas, la opción A con cifras, la opción B con cifras y, después, la comparación (qué se compra, con qué "
@@ -1267,7 +1267,7 @@ N10 = dict(
                   "A compra propiedad y rigidez con una deuda que Valcorza no puede soportar; B compra una banda de precios, casi el doble de "
                   "volumen y la trazabilidad que necesita la exportación (el activo específico es el aceite trazable de una sola finca, que un "
                   "contrato híbrido con agrónomos puede asegurar)."],
-                 "Elegir B ahora. Volver a A más adelante solo como participación minoritaria o empresa mixta (joint venture) con una almazara "
+                 "Elegir B ahora. Volver a A más adelante solo como participación minoritaria o empresa mixta con una almazara "
                  "cooperativa, nunca con una deuda por encima de 3,5x.")),
         dict(pts=1.5, topic="Matriz de Ansoff",
              stem="Clasifica las cinco opciones de crecimiento del Anexo 3 en la matriz de Ansoff y ordénalas con cifras (beneficio bruto "
@@ -1331,7 +1331,7 @@ N10 = dict(
                   "<b>Exportación: diferenciación con enfoque</b> en AOVE premium trazable: 56 M€ / 8 = 7,0 €/kg, margen del 26%, +14% al "
                   "año. El 18% de los ingresos (56 / 310), pero el 35% del beneficio bruto (14,6 / 41,6).",
                   "<b>Granel: commodity</b>, sin más estrategia que vender a precio de mercado.",
-                  "<b>Atrapado a mitad de camino (stuck in the middle).</b> Sí, el riesgo es real: el 55% del volumen es un negocio de costes "
+                  "<b>Atrapado a mitad de camino.</b> Sí, el riesgo es real: el 55% del volumen es un negocio de costes "
                   "en el que Valcorza no tiene ventaja en costes, gestionado en la misma planta y con las mismas compras spot que una marca "
                   "premium. Las botellas de marca blanca compiten con la propia marca de Valcorza en el mismo lineal, y la crisis de 2024 "
                   "mostró quién carga con el riesgo de precio."],
@@ -1399,7 +1399,7 @@ N11 = dict(
             "bancaseguros a diez años con Banco Costandina, un banco mediano con 380 oficinas y 2,4 millones de clientes, que vende el seguro "
             "de hogar de Alcotán y el seguro de vida vinculado a sus préstamos. Alcotán pagó al banco 45 M€ por adelantado por el acceso y le "
             "paga el 28% de las primas como comisión; la nueva aseguradora necesitó 30 M€ de capital. <i>Panamá (2024).</i> Un centro "
-            "regional (hub) de 40 personas que suscribe grandes riesgos de empresas y reaseguro para Centroamérica, con 12 M€ de capital."),
+            "regional de 40 personas que suscribe grandes riesgos de empresas y reaseguro para Centroamérica, con 12 M€ de capital."),
         sec(3, "Tres años después",
             "En 2026 el plan iba muy por detrás (Anexo 1). Los tres países tuvieron pérdidas técnicas. En Colombia las primas superaron el "
             "plan, pero porque el equipo local había bajado un 12% los precios de automóviles para alcanzar su objetivo; la siniestralidad "
@@ -1489,7 +1489,7 @@ N11 = dict(
                   "reaseguro, gestión del capital y estándares de riesgo compartidos desde el grupo.",
                   "<b>Modos de entrada.</b> Colombia, adquisición: rápida y con licencia y equipo locales, pero el equipo se fue cuando Madrid "
                   "tomó el control. Perú, nueva aseguradora más una alianza exclusiva: acceso a 2,4 millones de clientes, pero dependencia "
-                  "total de un socio con incentivos distintos. Panamá, un pequeño centro creado desde cero (greenfield): poco riesgo, poco "
+                  "total de un socio con incentivos distintos. Panamá, un pequeño centro creado desde cero: poco riesgo, poco "
                   "impacto."],
                  "Pasar de replicar España a un modelo multidoméstico con límites fijados por el grupo sobre capital y riesgo.")),
         dict(pts=2.0, topic="Las 7S de McKinsey",

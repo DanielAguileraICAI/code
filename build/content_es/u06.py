@@ -38,7 +38,7 @@ KEYWORDS = [
     ("Liderazgo en costes", "ser el productor de menor coste del sector, de modo que la empresa puede igualar los precios de los rivales y aun así ganar más."),
     ("Diferenciación", "ofrecer algo único y valioso por lo que los clientes pagan una prima mayor que el coste extra de ofrecerlo."),
     ("Segmentación o enfoque", "aplicar el bajo coste o la diferenciación a un segmento, nicho o región concretos en lugar de a todo el mercado."),
-    ("Atrapado a mitad de camino (stuck in the middle)", "ni ventaja en costes ni precio premium: la rentabilidad más baja del sector."),
+    ("Atrapado a mitad de camino", "ni ventaja en costes ni precio premium: la rentabilidad más baja del sector."),
     ("Reloj estratégico de Bowman", "ocho rutas definidas por el precio y el valor añadido percibido; tres de ellas suelen fracasar."),
     ("Océano azul", "un espacio de mercado nuevo creado mediante la innovación en valor: menor coste y más valor para el cliente a la vez, construido con ERRC."),
     ("Ciclo de vida de la industria", "emergente, crecimiento, madurez y declive; la estrategia adecuada cambia con la etapa."),

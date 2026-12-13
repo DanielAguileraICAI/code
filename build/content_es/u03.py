@@ -16,7 +16,7 @@ INTRO = [
     "En el examen es la pregunta de apertura más habitual: «¿Qué factores externos afectan a la empresa?», «¿Es atractivo el sector?», "
     "«¿Cómo está posicionada la empresa frente a sus competidores?». Una buena respuesta no enumera factores: valora cada uno (oportunidad o "
     "amenaza, y con qué fuerza), lo respalda con una cifra del caso y termina con la implicación. Esta unidad añade además lo que la "
-    "asignatura deja implícito: el tamaño y el crecimiento del mercado, estimados de arriba abajo (top-down) y comprobados de abajo arriba (bottom-up).",
+    "asignatura deja implícito: el tamaño y el crecimiento del mercado, estimados de arriba abajo y comprobados de abajo arriba.",
     "El análisis externo aporta las oportunidades y las amenazas del DAFO; el análisis interno añade las fortalezas y las debilidades desde dentro.",
 ]
 
@@ -157,8 +157,8 @@ CHAPTERS = [
             kp="El <b>entorno general</b> es el sistema socioeconómico que rodea a todas las empresas: fuerzas políticas, económicas, "
                "socioculturales, tecnológicas, ecológicas y legales que ninguna empresa controla y pocas pueden prever. El <b>entorno específico "
                "(o competitivo)</b> es el sector en el que la empresa compite: rivales, clientes, proveedores, competidores potenciales y "
-               "sustitutos. Una empresa atenta al entorno vigila los dos con la <b>observación del entorno</b> (scanning), el <b>control del "
-               "entorno</b> (monitoring) y la <b>inteligencia competitiva</b>, y convierte lo que ve en previsiones y escenarios.",
+               "sustitutos. Una empresa atenta al entorno vigila los dos con la <b>observación del entorno</b>, el <b>control del "
+               "entorno</b> y la <b>inteligencia competitiva</b>, y convierte lo que ve en previsiones y escenarios.",
             fig=B.fig_env_frame("es"),
             ft="El marco: dos capas alrededor de la empresa y tres formas de vigilar",
             side=["Del centro hacia fuera: la empresa y sus rivales, el sector (cinco fuerzas) y la capa macro (PESTEL); a la "
@@ -198,7 +198,7 @@ CHAPTERS = [
                  "termina en las cifras de la propia empresa."],
             case=dict(name="McDonald's en EE. UU., 2015", ctx=[
                 "McDonald's, la mayor cadena de restaurantes del mundo, vivió entre 2012 y 2015 su peor etapa en décadas: las ventas cayeron, el "
-                "beneficio neto bajó cerca de un 15% en 2014 y ese año las ventas comparables (like-for-like) cayeron por primera vez desde 2002. "
+                "beneficio neto bajó cerca de un 15% en 2014 y ese año las ventas comparables cayeron por primera vez desde 2002. "
                 "Las causas venían de las dos capas. En el entorno general, un dólar fuerte reducía el valor del 70% de los ingresos que obtenía "
                 "fuera, una sequía disparaba el precio del vacuno y los clientes, sobre todo los millennials, querían comida fresca y de confianza. "
                 "En el sector, cadenas de fast casual como Chipotle y Panera y de hamburguesa gourmet como Shake Shack se llevaban a quienes estaban "
@@ -550,7 +550,7 @@ CHAPTERS = [
         steps=[dict(
             id="u3-sizing",
             title="Dimensionar un mercado por dos vías y acotarlo a lo que se puede ganar",
-            kp="El <b>tamaño de mercado</b> (market sizing) estima cuánto gastan los clientes de un mercado al año. El <b>top-down</b> parte de la "
+            kp="El <b>tamaño de mercado</b> estima cuánto gastan los clientes de un mercado al año. El <b>top-down</b> parte de la "
                "demanda: la población, acotada por la parte que está en el segmento y la que compra, por compras al año y precio. El "
                "<b>bottom-up</b> parte de la oferta: el número de puntos de venta por el volumen de cada uno y el precio. Dos estimaciones "
                "independientes que coinciden hacen creíble la cifra. Después el mercado se acota del <b>TAM</b> (total) al <b>SAM</b> (lo que la "
@@ -676,7 +676,7 @@ EXS = [
      "<li><b>Tecnológico, MP</b>: las apps, los quioscos y las plataformas de reparto premian a quien tiene más locales y más datos. Implicación: "
      "usar la red para ganar rapidez y personalización.</li><li><b>Económico y legal, N</b>: las subidas del salario mínimo golpean un modelo "
      "intensivo en mano de obra. Implicación: automatización y menús más simples.</li><li><b>Entorno específico</b>: las cadenas de hamburguesa "
-     "gourmet y de comida informal rápida (fast casual) se llevan a los clientes dispuestos a pagar más, y los sustitutos se multiplican en las "
+     "gourmet y de comida informal rápida se llevan a los clientes dispuestos a pagar más, y los sustitutos se multiplican en las "
      "apps de reparto.</li></ul><p><b>Por tanto</b>: la ventaja (escala, locales, rapidez, regularidad) se mantiene si lo digital la convierte "
      "en un servicio más rápido y personal y el menú responde a la tendencia de la salud.</p>"),
 ]

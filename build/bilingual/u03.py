@@ -125,8 +125,8 @@ W = {
         ef_ent="Entrantes", ef_sub="Sustitutos", ef_sup="Proveedores", ef_cus="Clientes",
         ef_out=["fuera de ambos:", "el entorno", "no relevante"],
         ef_r="La empresa atenta al entorno",
-        ef_in=[("Observación (scanning)", "vigilar a lo ancho para detectar pronto el cambio"),
-               ("Control (monitoring)", "seguir tendencias: duras = hechos medibles; blandas = sucesos probables"),
+        ef_in=[("Observación", "vigilar a lo ancho para detectar pronto el cambio"),
+               ("Control", "seguir tendencias: duras = hechos medibles; blandas = sucesos probables"),
                ("Inteligencia competitiva", "fortalezas, debilidades y próximos movimientos de los rivales")],
         ef_fc=("Previsiones y escenarios", "las tendencias duras dan una previsión; las blandas, un escenario; ambas alimentan las O y A del DAFO"),
         el_desc="Descripción: en el centro, los resultados de McDonald's en 2014, con el beneficio neto cerca de un 15% menor y la primera caída "

@@ -273,12 +273,12 @@ CHAPTERS = [
                  "adaptar, buscar un socio o crear."),
                 ("La economía: la cuota de equilibrio", "La rama económica convierte el análisis en una sola comparación. El punto muerto (5.2.1) da el volumen que cubre "
                  "los costes fijos de estar en el mercado, costes fijos / contribución unitaria; dividido entre las unidades del mercado, se "
-                 "convierte en la cuota de equilibrio. El plazo de recuperación (payback) y el VAN (5.4.1) añaden el tiempo, porque una entrada "
+                 "convierte en la cuota de equilibrio. El plazo de recuperación y el VAN (5.4.1) añaden el tiempo, porque una entrada "
                  "suele perder dinero los primeros años. El veredicto compara la cuota de equilibrio con la cuota que la empresa puede ganar de "
                  "forma creíble en el año 3, la que las ramas de competencia y encaje acaban de hacer plausible, y la contrasta con una referencia "
                  "probada, como una unidad madura en el país de origen."),
-                ("El modo de entrada", "Los modos de entrada de 9.3.1 van de la exportación y la licencia, pasando por la franquicia y la empresa mixta "
-                 "(joint venture), a la adquisición y la filial propia: cada paso añade control y margen, pero también costes fijos, capital y "
+                ("El modo de entrada", "Los modos de entrada de 9.3.1 van de la exportación y la licencia, pasando por la franquicia y la empresa mixta, "
+                 "a la adquisición y la filial propia: cada paso añade control y margen, pero también costes fijos, capital y "
                  "riesgo. Por eso el modo cambia la economía: un socio soporta los costes fijos locales y se queda parte del margen, así que la "
                  "cuota de equilibrio baja, y también el beneficio con mucho volumen. La elección sigue la lógica de crear, aliarse o comprar "
                  "(7.4.1): aliarse donde falta conocimiento local o permiso, poseer donde el control importa y el volumen lo paga, y planificar el "
@@ -325,7 +325,7 @@ CHAPTERS = [
                  "una mala entrada.",
             more=qtable([
                 ("¿Es atractivo el mercado Y?", "Tamaño y crecimiento con cifras, factores PESTEL como oportunidades o amenazas, las cinco fuerzas con un veredicto"),
-                ("¿Debe entrar la empresa?", "Cuota de equilibrio frente a una cuota creíble en el año 3, plazo de recuperación (payback) y brechas de capacidades (VRIO, CAGE)"),
+                ("¿Debe entrar la empresa?", "Cuota de equilibrio frente a una cuota creíble en el año 3, plazo de recuperación y brechas de capacidades (VRIO, CAGE)"),
                 ("¿Qué modo de entrada?", "Cada modo según control, recursos comprometidos, velocidad y riesgo; el que respaldan las cifras y las capacidades"),
                 ("¿Fue acertado el modo de entrada? (Termoibérica)", "Por país: qué aportó el modo (velocidad, control, activos locales) y qué salió mal; una alternativa con su motivo"),
             ]),
@@ -363,7 +363,7 @@ CHAPTERS = [
                  "empresa adecuada; aliarse gana cuando la necesidad es parcial o incierta; crear gana cuando el control y el aprendizaje pesan "
                  "más que el tiempo. La rama parte del objetivo en términos de Ansoff (7.1.1), más del mismo mercado, un mercado nuevo o un "
                  "producto nuevo, y pregunta cuánto costaría y cuánto tardaría crearlo, porque esa es la referencia que el precio debe batir."),
-                ("El valor independiente", "El valor independiente (standalone) es lo que vale la empresa objetivo tal como está, gestionada "
+                ("El valor independiente", "El valor independiente es lo que vale la empresa objetivo tal como está, gestionada "
                  "por sus dueños actuales: su mercado (cinco fuerzas, 3.3.1), la posición de sus negocios (BCG y GE, 4.5.1 y 4.6.1) y sus flujos "
                  "de caja (VAN, 5.4.1). En un caso suele estimarse con un múltiplo, EBITDA × el múltiplo del sector, o con la cotización antes de "
                  "cualquier oferta. Es el suelo de la negociación: los accionistas no venderán por menos, así que todo lo que se pague por encima, "
@@ -649,7 +649,7 @@ CHAPTERS = [
                  "entre costes fijos y variables fija también el apalancamiento operativo de cada modelo (GAO, 5.3.1): una plataforma con costes "
                  "fijos altos y casi ningún coste por cliente adicional es muy rentable cuando es grande y frágil mientras es pequeña."),
                 ("Lo que vale un cliente", "El valor de vida une las dos cosas: LTV = contribución anual / abandono, ya que una tasa de "
-                 "abandono (churn) del 10% anual significa que un cliente se queda diez años de media. Comparar el LTV con el CAC da el veredicto "
+                 "abandono del 10% anual significa que un cliente se queda diez años de media. Comparar el LTV con el CAC da el veredicto "
                  "por cliente: 3 o más es sano; por debajo de 1, cada cliente nuevo destruye valor. El abandono es la hipótesis clave, porque el "
                  "LTV es inversamente proporcional a él: duplicar el abandono reduce a la mitad el valor de cada cliente, así que la comparación "
                  "debe repetirse siempre con un abandono mayor."),

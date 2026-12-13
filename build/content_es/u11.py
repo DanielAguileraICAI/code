@@ -39,9 +39,9 @@ KEYWORDS = [
     ("Estructura de costes", "cómo se reparte el coste total entre fijo y variable; decide cuánto reacciona el beneficio al volumen."),
     ("Apalancamiento operativo", "con costes fijos altos, un pequeño cambio de volumen mueve mucho el beneficio (ver 5.3.1)."),
     ("Punto muerto (umbral de rentabilidad)", "el volumen, factor de ocupación o utilización con el que los ingresos cubren justo todos los costes."),
-    ("Economía unitaria (unit economics)", "ingreso y coste de una unidad: un asiento, un paquete, un pedido, una póliza."),
-    ("Indicador clave de rendimiento (KPI)", "la cifra que mejor sigue el motor del beneficio del sector: factor de ocupación, ratio combinado, comisión (take rate)…"),
-    ("Reparto del beneficio (profit pool)", "cómo se reparte el beneficio total de un sector entre los eslabones de su cadena de valor o sus líneas de producto."),
+    ("Economía unitaria", "ingreso y coste de una unidad: un asiento, un paquete, un pedido, una póliza."),
+    ("Indicador clave de rendimiento (KPI)", "la cifra que mejor sigue el motor del beneficio del sector: factor de ocupación, ratio combinado, comisión…"),
+    ("Reparto del beneficio", "cómo se reparte el beneficio total de un sector entre los eslabones de su cadena de valor o sus líneas de producto."),
     ("Sistema de valor", "la cadena de empresas desde la materia prima hasta el cliente final; cada capítulo dibuja el de su sector."),
 ]
 
@@ -374,7 +374,7 @@ def fig_media():
     s.text(x + 148, 104, "€ contenidos", size=9.5, anchor="start")
     s.text(x + 148, 116, "(fijo)", size=9.5, anchor="start")
     s.arrow(x + 38, 169, x + 38, 186, color="red", dash="3 2", sw=1.2)
-    s.text(x + 44, 183, "abandono (churn)", size=9.5, color="red", anchor="start", bold=True)
+    s.text(x + 44, 183, "abandono", size=9.5, color="red", anchor="start", bold=True)
 
     # plataforma
     x = cols[2]
@@ -402,7 +402,7 @@ def fig_media():
                ("repartidores 55; pagos, soporte 15", "promociones 20; contribución 10")]
     kp = [("KPI: difusión, suscriptores digitales,", "CPM publicitario, devoluciones"),
           ("KPI: suscriptores, ARPU, abandono,", "gasto en contenidos / ingresos"),
-          ("KPI: pedidos, comisión (take rate),", "contribución por pedido, CAC/LTV")]
+          ("KPI: pedidos, comisión,", "contribución por pedido, CAC/LTV")]
     for i, x in enumerate(cols):
         s.text(x + 90, 202, notes[i][0], size=9.5, color="fg")
         s.text(x + 90, 214, notes[i][1], size=9.5, color="fg")
@@ -481,7 +481,7 @@ SM_BIG = dict(
     sm=[
         "<b>¿Cómo gana dinero?</b> Escribe la fórmula de ingresos: pasajeros × yield, préstamos × diferencial, primas − siniestros, pedidos × comisión, afluencia × conversión × ticket.",
         "<b>¿Fijo o variable?</b> Un 70% de costes fijos (aerolíneas, logística, farmacéutico) supone un apalancamiento operativo alto: la utilización decide el año.",
-        "<b>El KPI clave</b>: factor de ocupación, utilización, NIM y ratio de eficiencia, ratio combinado, margen de refino, utilización de planta, cartera de desarrollo (pipeline), ventas por m², tasa de abandono (churn), comisión (take rate).",
+        "<b>El KPI clave</b>: factor de ocupación, utilización, NIM y ratio de eficiencia, ratio combinado, margen de refino, utilización de planta, cartera de desarrollo, ventas por m², tasa de abandono, comisión.",
         "<b>La fuerza dominante</b>: quién se lleva el margen (los proveedores en aerolíneas, el Estado como comprador en farmacia, los clientes en distribución, los instaladores en B2B).",
         "<b>La tendencia que cambia las reglas del juego</b>: descarbonización, plataformas, competencia asiática, tipos de interés, regulación.",
     ],
@@ -502,7 +502,7 @@ CHAPTERS = [
             title="Factor de ocupación, yield y CASK: la ecuación del beneficio de una aerolínea",
             kp="Una aerolínea vende asientos en vuelos que salen llenos o no, y casi todo su coste queda comprometido al fijar la programación. El "
                "beneficio depende, por tanto, de cuántos asientos vende, el <b>factor de ocupación</b>, y a qué precio medio, el <b>ingreso por "
-               "pasajero-km (yield)</b>, frente a lo que cuesta volar cada asiento, el <b>CASK</b> (coste por asiento-km). Su cociente, el <b>factor "
+               "pasajero-km</b>, frente a lo que cuesta volar cada asiento, el <b>CASK</b> (coste por asiento-km). Su cociente, el <b>factor "
                "de ocupación de equilibrio</b>, es la cifra que dice si una aerolínea gana dinero.",
             rule="En una aerolínea, el factor de ocupación se compara con el de equilibrio, nunca se lee solo.",
             fig=fig_airlines(),
@@ -514,7 +514,7 @@ CHAPTERS = [
             pts=[
                 ("Un asiento perecedero", "El producto es el asiento-kilómetro, un asiento volado un kilómetro, y no se puede almacenar: un asiento que "
                  "despega vacío es un ingreso perdido para siempre, mientras que el vuelo cuesta casi lo mismo lleno que medio vacío. Por eso las "
-                 "aerolíneas gestionan ingresos en lugar de fijar un precio. La gestión de ingresos (revenue management) vende el mismo asiento barato "
+                 "aerolíneas gestionan ingresos en lugar de fijar un precio. La gestión de ingresos vende el mismo asiento barato "
                  "meses antes y caro en los últimos días, para llenar el avión a la tarifa media más alta posible. Todo negocio que vende capacidad "
                  "perecedera, de los hoteles a los trenes y las redes de reparto (11.2.1), funciona con la misma lógica."),
                 ("Ingresos: yield y extras", "El ingreso es asientos × factor de ocupación × yield × distancia. El yield mezcla clases "
@@ -695,7 +695,7 @@ CHAPTERS = [
                 ("Comisiones y pagos", "El resto de los ingresos son comisiones: tarjetas, cuentas, transferencias, gestión de activos y seguros "
                  "vendidos en las oficinas. Las comisiones no dependen de los tipos, así que amortiguan el ciclo, y los bancos universales obtienen de "
                  "ellas la mayor parte de sus ingresos con la gestión de patrimonios, el trading y la banca de inversión. Los pagos son un negocio "
-                 "propio: las redes de tarjetas no prestan nada y cobran una pequeña comisión por cada operación, volumen × comisión (take rate), la "
+                 "propio: las redes de tarjetas no prestan nada y cobran una pequeña comisión por cada operación, volumen × comisión, la "
                  "misma fórmula que una plataforma (8.2.1), que comparten con los bancos del comercio y del titular de la tarjeta (en la UE, la tasa de "
                  "intercambio de las tarjetas de consumo está limitada al 0,2% en débito y al 0,3% en crédito)."),
                 ("El ratio de eficiencia", "Los costes operativos sobre los ingresos, el ratio de eficiencia, miden la eficiencia: cerca del 50% en un "
@@ -808,7 +808,7 @@ CHAPTERS = [
                  "aseguradora que baja precios parece rentable durante un año y lo paga cuando llegan los siniestros. El poder también está en quien "
                  "controla la distribución, agentes, corredores y bancos, y en los talleres y hospitales que fijan el coste de los siniestros, mientras "
                  "que entrar exige capital, licencias y confianza, así que las insurtech suelen entrar en un nicho con el respaldo de una aseguradora "
-                 "establecida. Por eso el ratio combinado es el primer KPI financiero del cuadro de mando integral (Balanced Scorecard) de una "
+                 "establecida. Por eso el ratio combinado es el primer KPI financiero del cuadro de mando integral de una "
                  "aseguradora (10.7.1)."),
             ],
             how=["En un caso de seguros, separa el resultado en sus dos motores: el negocio técnico, que se juzga por el ratio combinado "
@@ -968,7 +968,7 @@ CHAPTERS = [
             ft="El reloj de arena del automóvil y el beneficio por cada 100 €",
             side=["A la izquierda, quién vende a quién y qué vuelve; a la derecha, dónde está el beneficio: el coche nuevo aporta el 75% de los "
                   "ingresos y menos de la mitad del beneficio."],
-            cap="El reloj de arena del sector, un reparto del beneficio (profit pool) ilustrativo por cada 100 € de ingresos y el reparto típico entre "
+            cap="El reloj de arena del sector, un reparto del beneficio ilustrativo por cada 100 € de ingresos y el reparto típico entre "
                 "costes fijos y variables, sin ninguna empresa.",
             pts=[
                 ("Un sector en reloj de arena", "Muchos proveedores Tier 2 de acero, química y chips venden a menos proveedores Tier 1 de sistemas "
@@ -1000,7 +1000,7 @@ CHAPTERS = [
                  "comparan y negocian en el concesionario o compran por flotas. La electrificación baja la barrera de entrada, porque un coche "
                  "eléctrico tiene menos piezas y ningún motor de combustión que dominar, y los entrantes con baterías más baratas presionan el precio. "
                  "La batería, una parte grande del coste de un eléctrico, se convierte en una decisión de fabricar o comprar (integración vertical, "
-                 "7.2.1) que a menudo se resuelve con empresas mixtas (joint ventures, 7.4.1). Por qué una región gana en coches es una pregunta del "
+                 "7.2.1) que a menudo se resuelve con empresas mixtas (7.4.1). Por qué una región gana en coches es una pregunta del "
                  "Diamante (3.4.1): parques de proveedores, mano de obra cualificada, compradores exigentes y rivalidad alrededor de las plantas."),
             ],
             how=["En un caso de automoción, empieza por la planta y la plataforma: la utilización frente al punto muerto y el volumen entre el que se "
@@ -1052,7 +1052,7 @@ CHAPTERS = [
                "descubrimiento, la fase preclínica y tres fases de ensayos clínicos antes de que lo aprueben los reguladores, y solo entonces gana "
                "dinero, bajo <b>patente</b>, hasta que entran los <b>genéricos</b>. Con un <b>70–80% de costes fijos</b>, sobre todo I+D, ensayos y "
                "red de ventas, cada fármaco aprobado debe pagar los muchos que fracasaron, y una empresa vale lo que su <b>cartera de desarrollo "
-               "(pipeline)</b> y los años de patente que le quedan.",
+               "</b> y los años de patente que le quedan.",
             rule="Un fármaco se valora por su probabilidad de éxito y por los años de patente que le quedan.",
             fig=B.ph_frame("es"),
             ft="La vida de un fármaco: calendario, descarte y flujo de caja anual",
@@ -1073,7 +1073,7 @@ CHAPTERS = [
                  "farmacéuticas gastan el 15–20% de sus ventas en I+D y por qué unos pocos superventas sostienen toda la empresa."),
                 ("La vida de la patente y la caída", "Una patente dura unos 20 años desde su solicitud, pero se solicita pronto en el desarrollo, así "
                  "que un fármaco suele llegar al mercado con unos diez años de protección por delante. Cuando expira, las copias genéricas vendidas "
-                 "por precio se llevan la mayor parte de las ventas en un año: la caída de patente (patent cliff). Los fabricantes de marca y los de "
+                 "por precio se llevan la mayor parte de las ventas en un año: la caída de patente. Los fabricantes de marca y los de "
                  "genéricos son por eso dos grupos estratégicos con modelos opuestos, innovación frente a coste. Una empresa cuyas ventas descansan en "
                  "pocos fármacos cerca de expirar tiene un hueco de ingresos que debe llenar antes de la caída, con lanzamientos, licencias o "
                  "adquisiciones."),
@@ -1151,7 +1151,7 @@ CHAPTERS = [
                  "tiendas, más el canal online. La descomposición importa porque cada rama tiene sus propios motores: la afluencia depende de la "
                  "ubicación, la marca y el horario; la conversión, del personal, del stock en el lineal y de las colas; y el ticket, de la cesta, la "
                  "venta cruzada y los packs. Es el lado de los ingresos del árbol de rentabilidad (5.1.1). El crecimiento se lee además en dos partes: "
-                 "las ventas comparables (like-for-like) en las mismas tiendas, la señal de un concepto sano, y las ventas de tiendas nuevas, que "
+                 "las ventas comparables en las mismas tiendas, la señal de un concepto sano, y las ventas de tiendas nuevas, que "
                  "pueden esconder un concepto en declive."),
                 ("A dónde va cada euro", "El producto es el mayor coste, y su peso define el formato. Un supermercado vende mercancía que cuesta cerca "
                  "de tres cuartas partes del precio; una cadena de moda que diseña sus colecciones conserva un margen bruto superior a la mitad; un "
@@ -1229,8 +1229,7 @@ CHAPTERS = [
             title="Tres formas de ganar con la atención: publicidad, suscripción y comisión",
             kp="Los medios pagan un coste fijo alto para crear contenido o construir una plataforma y casi nada por atender a un lector, espectador "
                "o pedido más, así que la <b>escala</b> decide el beneficio. Lo que cambia de un modelo a otro es <b>quién paga</b>: los anunciantes "
-               "en la prensa, los suscriptores en el streaming y los dos lados del mercado en una plataforma, que se queda una <b>comisión (take "
-               "rate)</b> en cada transacción.",
+               "en la prensa, los suscriptores en el streaming y los dos lados del mercado en una plataforma, que se queda una <b>comisión</b> en cada transacción.",
             rule="En los medios, hay que preguntar quién paga y cómo se reparte el coste fijo.",
             fig=fig_media(),
             ft="La economía de los medios: quién paga y cómo se reparte el coste fijo",
@@ -1247,10 +1246,10 @@ CHAPTERS = [
                 ("Quién paga: tres modelos de ingresos", "La prensa vende lectores a los anunciantes: la difusión fija el precio del espacio, el precio "
                  "de portada suele quedar por debajo del coste variable para ganar volumen y el ejemplar caduca en una noche. El streaming cobra a los "
                  "suscriptores una cuota mensual, así que el ingreso es suscriptores × ARPU, y un suscriptor se va con un clic. Una plataforma cobra a "
-                 "los dos lados, una comisión al vendedor y una tarifa al comprador, y solo se queda su comisión (take rate) sobre el valor bruto que "
+                 "los dos lados, una comisión al vendedor y una tarifa al comprador, y solo se queda su comisión sobre el valor bruto que "
                  "pasa por ella (8.2.1). Muchas empresas mezclan hoy los modelos, añadiendo publicidad a la suscripción o suscripciones a las noticias, "
                  "porque un segundo pagador baja el precio que ve el primero."),
-                ("Los KPI que deciden", "En la suscripción, la ecuación es suscriptores × ARPU menos la tasa de abandono (churn): la parte que se va cada "
+                ("Los KPI que deciden", "En la suscripción, la ecuación es suscriptores × ARPU menos la tasa de abandono: la parte que se va cada "
                  "mes es la fuga que deben rellenar el contenido nuevo y los nuevos suscriptores, y el coste de captar un suscriptor debe quedar por "
                  "debajo de su valor del ciclo de vida (5.5.1). El gasto en contenido sobre los ingresos muestra cuánto se ha diluido el coste fijo. En "
                  "la prensa, las cifras son la difusión de pago, los suscriptores digitales y el rendimiento publicitario; en una plataforma, pedidos, "

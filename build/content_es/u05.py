@@ -15,7 +15,7 @@ INTRO = [
     "operativo, la cadena de valor con el OEE) y muestra cómo cada una alimenta una respuesta de estrategia.",
     "Seis herramientas: el árbol de rentabilidad para encontrar dónde se pierde beneficio; el punto muerto para juzgar una estructura de "
     "costes, una tienda nueva o una bajada de precio; el apalancamiento operativo (GAO) para leer el riesgo; el plazo de recuperación "
-    "(payback), el VAN y la TIR para decidir una inversión; la economía unitaria (CAC, LTV, abandono) para negocios de suscripción y "
+    ", el VAN y la TIR para decidir una inversión; la economía unitaria (CAC, LTV, abandono) para negocios de suscripción y "
     "plataformas; y los márgenes y rentabilidades (EBITDA, ROE, ROI, más el OEE en una planta) de los que están llenos los anexos.",
     "Una empresa recorre la unidad: Starbucks. Sus cifras publicadas (número de tiendas, tráfico y ticket, las cuentas de los ejercicios 2020 "
     "y 2024, el programa Rewards) son reales y se citan en dólares, tal como se publicaron; el mercado, la tienda, la línea de tueste y el socio "
@@ -245,7 +245,7 @@ CHAPTERS = [
             title="El punto muerto de una tienda nueva",
             kp="Los costes son <b>fijos</b>, que no cambian con el volumen a corto plazo, o <b>variables</b>, que suben con cada unidad. Cada "
                "unidad vendida aporta un <b>margen de contribución</b>, precio menos coste variable, que primero cubre los costes fijos y después "
-               "se convierte en beneficio. El <b>punto muerto</b> (break-even) es el volumen con el que los ingresos igualan el coste total, y el "
+               "se convierte en beneficio. El <b>punto muerto</b> es el volumen con el que los ingresos igualan el coste total, y el "
                "<b>margen de seguridad</b> es cuánto queda el volumen previsto por encima de él.",
             rule="Punto muerto = fijos / (precio − variable), siempre frente al volumen realista.",
             fig=B.fig_be_frame("es"),
@@ -405,7 +405,7 @@ CHAPTERS = [
         steps=[dict(
             id="u5-npv",
             title="Juzgar una inversión de 10 M€",
-            kp="Una inversión se juzga por sus <b>flujos de caja</b>, no por su beneficio contable. El <b>plazo de recuperación</b> (payback) "
+            kp="Una inversión se juzga por sus <b>flujos de caja</b>, no por su beneficio contable. El <b>plazo de recuperación</b> "
                "cuenta los años hasta que la caja acumulada se vuelve positiva; el <b>valor actual neto</b> (VAN) descuenta cada flujo al coste "
                "de capital y resta la inversión, así que un VAN positivo significa que el proyecto crea valor; la <b>tasa interna de rentabilidad</b> "
                "(TIR) es la tasa de descuento con la que el VAN es cero. Decide el VAN; la TIR y el plazo de recuperación añaden rentabilidad y "
@@ -490,7 +490,7 @@ CHAPTERS = [
             id="u5-unit-economics",
             title="¿Vale cada cliente nuevo lo que cuesta captarlo?",
             kp="La <b>economía unitaria</b> juzga un negocio cliente a cliente. El <b>coste de captación</b> (CAC) es lo que cuesta ganar uno; la "
-               "<b>tasa de abandono</b> (churn) es la parte de los clientes que se pierde en cada periodo, así que la vida media es 1 ÷ abandono; "
+               "<b>tasa de abandono</b> es la parte de los clientes que se pierde en cada periodo, así que la vida media es 1 ÷ abandono; "
                "el <b>valor del cliente</b> (LTV) es el margen que aporta durante esa vida. Crecer solo crea valor mientras el LTV supere con "
                "holgura al CAC.",
             rule="LTV = margen mensual / abandono; crecer solo mientras el LTV / CAC siga por encima de 3.",
@@ -529,7 +529,7 @@ CHAPTERS = [
             ],
             how=["En el examen, se calcula el margen mensual, la vida a partir del abandono, el LTV y su ratio con el CAC, y después se dice qué "
                  "palanca lo mueve más y qué cuenta el caso de ella. El mismo razonamiento sirve para suscripciones, plataformas y programas de "
-                 "fidelización, y para las métricas de una start-up (Lean Startup)."],
+                 "fidelización, y para las métricas de una start-up."],
             case=dict(name="Starbucks", ctx=[
                 "Starbucks Rewards, el programa de fidelización que funciona a través de la aplicación de Starbucks, tenía al cierre del ejercicio "
                 "2024 33,8 millones de socios activos en los 90 días anteriores en Estados Unidos, y sus compras eran en torno al 60% de lo que se "
@@ -585,7 +585,7 @@ CHAPTERS = [
                  "El EBITDA, resultado antes de intereses, impuestos, depreciaciones y amortizaciones, es una aproximación a la generación de caja "
                  "operativa y se usa mucho para comparar empresas con distinta financiación y activos de distinta edad. Su límite es que deja "
                  "fuera el capital que el negocio necesita: la amortización es la huella contable de la inversión pasada, y una empresa que tiene "
-                 "que reinvertir mucho puede mostrar un EBITDA fuerte y poca caja libre. Hay que leerlo junto a la inversión (capex)."),
+                 "que reinvertir mucho puede mostrar un EBITDA fuerte y poca caja libre. Hay que leerlo junto a la inversión."),
                 ("Rentabilidades sobre el capital",
                  "Un margen dice cuánto de cada euro de ventas es beneficio; una rentabilidad dice cuánto beneficio gana cada euro de capital. ROA "
                  "= beneficio neto ÷ activos totales (EBIT ÷ activos en su versión operativa), ROE = beneficio neto ÷ fondos propios, ROI = "

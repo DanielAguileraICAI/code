@@ -15,7 +15,7 @@ INTRO = [
     "En un caso aparecen como preguntas del tipo: ¿qué modelo de negocio digital sigue la empresa y hacia dónde debe moverse?, ¿qué temas de "
     "sostenibilidad son materiales y qué objetivos se derivan de ellos?, ¿cómo debe la empresa contratar, formar, evaluar y retribuir a su gente "
     "para que la estrategia se cumpla? Las herramientas son la matriz de modelos de negocio digitales del MIT CISR, la economía de plataformas y "
-    "suscripciones, los criterios ASG (ESG) y la matriz de materialidad, la economía circular y la contabilidad del carbono, el ciclo de RRHH "
+    "suscripciones, los criterios ASG y la matriz de materialidad, la economía circular y la contabilidad del carbono, el ciclo de RRHH "
     "de la contratación a la jubilación, y la evaluación y la retribución.",
     "Los casos del curso recorren la unidad: <b>Netflix</b> para la tecnología (cómo una suscripción de DVD por correo se convirtió en el "
     "impulsor del ecosistema del vídeo, y la aritmética de las suscripciones), <b>Ikea</b> para la sostenibilidad (sus temas materiales, sus "
@@ -26,11 +26,11 @@ INTRO = [
 KEYWORDS = [
     ("Modelo de negocio digital (DBM)", "matriz del MIT CISR que cruza el conocimiento del cliente final con el diseño del negocio (cadena de valor o ecosistema): proveedor, omnicanal, productor modular, impulsor del ecosistema."),
     ("Plataforma y ecosistema", "una plataforma pone en contacto a dos o más grupos y crece con los efectos de red; el ecosistema es la red coordinada de empresas, dispositivos y clientes que la rodea."),
-    ("ASG (ESG)", "criterios ambientales, sociales y de gobernanza que usan inversores y reguladores para juzgar a una empresa más allá de sus resultados financieros."),
+    ("ASG", "criterios ambientales, sociales y de gobernanza que usan inversores y reguladores para juzgar a una empresa más allá de sus resultados financieros."),
     ("ODS", "los 17 Objetivos de Desarrollo Sostenible de la ONU, adoptados en 2015 para 2030; una empresa elige los pocos a los que más contribuye."),
     ("Materialidad", "los temas de sostenibilidad que importan a la vez al negocio y a sus grupos de interés; entran en la estrategia, los objetivos y la memoria."),
     ("Economía circular", "mantener productos y materiales en uso mediante la reutilización, la reparación, la refabricación y el reciclaje, en lugar de extraer, fabricar y tirar."),
-    ("Ciclo de RRHH (from hire to retire)", "todo el ciclo del empleado: planificación, reclutamiento, selección, inducción, formación, evaluación, retribución, carrera y salida."),
+    ("Ciclo de RRHH", "todo el ciclo del empleado: planificación, reclutamiento, selección, inducción, formación, evaluación, retribución, carrera y salida."),
     ("Evaluación del desempeño", "juzgar cómo trabajan las personas frente a estándares de comportamiento o de resultados, para formarlas, pagarlas y promocionarlas."),
 ]
 
@@ -269,9 +269,9 @@ CHAPTERS = [
                    "dividido por el abandono."],
             cap2="Vender a través de un minorista frente a vender directo, y la cadena de la suscripción de la cuota al LTV, sin cifras.",
             pts=[
-                ("Modelo lineal o plataforma", "Un modelo lineal (pipeline) crea valor en línea: compra o fabrica un producto, es dueño del stock y "
+                ("Modelo lineal o plataforma", "Un modelo lineal crea valor en línea: compra o fabrica un producto, es dueño del stock y "
                  "lo revende con margen, así que crece añadiendo capacidad. Una plataforma apenas posee lo que cambia de manos; pone el "
-                 "emparejamiento, los cobros, los datos y las reglas que permiten a lados independientes comerciar, y cobra una comisión (take rate) "
+                 "emparejamiento, los cobros, los datos y las reglas que permiten a lados independientes comerciar, y cobra una comisión "
                  "por cada encuentro. Por eso puede crecer más deprisa que cualquier modelo lineal, y por eso sus riesgos son otros: los lados pueden "
                  "irse o usar plataformas rivales a la vez, y los reguladores pueden preguntar quién responde de las personas que trabajan a través "
                  "de ella."),
@@ -291,7 +291,7 @@ CHAPTERS = [
                  "cuando captar clientes sigue siendo barato y hay escala suficiente para diluir los costes fijos; a poca escala, una licencia o un "
                  "minorista suelen valer más."),
                 ("Suscripción", "Una suscripción convierte una venta en un flujo: la cuota mensual × el margen bruto da el margen mensual, y al "
-                 "dividirlo por la tasa de abandono (churn) mensual sale el valor del cliente en su vida (LTV), porque la vida media es 1 ÷ abandono. "
+                 "dividirlo por la tasa de abandono mensual sale el valor del cliente en su vida (LTV), porque la vida media es 1 ÷ abandono. "
                  "El modelo está sano cuando el LTV es al menos tres veces el coste de captar al suscriptor y el plazo de recuperación, CAC ÷ margen "
                  "mensual, es corto. El abandono es la palanca con más efecto: reducirlo a la mitad duplica el LTV, por eso las empresas de "
                  "suscripción gastan en retención, niveles de plan y costes de cambio antes que en captación."),
@@ -342,10 +342,10 @@ CHAPTERS = [
         steps=[dict(
             id="u8-esg",
             title="De ASG y los ODS a los temas que importan",
-            kp="La sostenibilidad entra en la estrategia por tres vías. <b>ASG</b> (ambiental, social y de gobernanza; ESG en inglés) es como "
+            kp="La sostenibilidad entra en la estrategia por tres vías. <b>ASG</b> (ambiental, social y de gobernanza) es como "
                "inversores, financiadores y reguladores juzgan a una empresa más allá de sus cuentas; los 17 <b>Objetivos de Desarrollo "
                "Sostenible</b> (ODS) de la ONU, fijados en 2015 para 2030, dicen dónde puede contribuir; y la <b>matriz de materialidad</b> elige "
-               "los pocos temas que importan a la vez a los grupos de interés (stakeholders) y al negocio. Solo los temas materiales se convierten "
+               "los pocos temas que importan a la vez a los grupos de interés y al negocio. Solo los temas materiales se convierten "
                "en objetivos con un indicador, un responsable y un presupuesto, que es lo que separa una estrategia de una lista de buenas "
                "intenciones.",
             fig=B.fig_esg_frame("es"),

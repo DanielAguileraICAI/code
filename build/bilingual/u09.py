@@ -376,7 +376,7 @@ W["es"].update(
     en_steps=[("Exportación", "vender desde casa, directamente o con agentes", "poco control, poco en riesgo"),
               ("Licencia o franquicia", "un socio local paga por usar la marca o el método", "rápida, barata, control por contrato"),
               ("Alianza o empresa mixta", "un socio aporta conocimiento local, permisos y red", "coste, riesgo y control compartidos"),
-              ("Filial propia", "desde cero (greenfield) o por adquisición", "control total, lo máximo en riesgo")],
+              ("Filial propia", "desde cero o por adquisición", "control total, lo máximo en riesgo")],
     en_y="Propiedad y control", en_x="Inversión y riesgo",
     en_crit_t="Comparar los modos en", en_crit=["control", "compromiso", "ritmo", "saber local", "riesgo"],
     en_crit_plus="+ inversión y plazo de recuperación",

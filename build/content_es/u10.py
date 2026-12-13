@@ -31,7 +31,7 @@ KEYWORDS = [
     ("Descongelación, cambio, recongelación", "las tres fases de Lewin del cambio organizativo."),
     ("Centro de responsabilidad", "unidad gestionada según lo que controla su responsable: costes, ingresos, beneficio, inversión o gasto discrecional."),
     ("Indicador clave de desempeño (KPI)", "objetivo medible que dice si una unidad cumple; también orienta la conducta, para bien o para mal."),
-    ("Cuadro de mando integral (Balanced Scorecard)", "objetivos, indicadores, metas y acciones en cuatro perspectivas: financiera, clientes, procesos, aprendizaje."),
+    ("Cuadro de mando integral", "objetivos, indicadores, metas y acciones en cuatro perspectivas: financiera, clientes, procesos, aprendizaje."),
     ("Mapa estratégico", "los objetivos del cuadro de mando unidos por flechas de causa y efecto, desde el aprendizaje hasta los resultados financieros."),
 ]
 

@@ -1379,7 +1379,7 @@ W["en"].update(
 W["es"].update(
     tl_7s=("Modelo de las 7S", "Comprueba si las siete piezas de la organización encajan entre sí y con la estrategia, alrededor de "
                                "los valores compartidos."),
-    tl_bsc=("Balanced Scorecard", "Une objetivos de cuatro perspectivas por causa y efecto, del aprendizaje y crecimiento al "
+    tl_bsc=("Cuadro de mando integral", "Une objetivos de cuatro perspectivas por causa y efecto, del aprendizaje y crecimiento al "
                                   "resultado financiero, cada uno con su indicador y su meta."),
     t7=dict(names=["Estrategia", "Estructura", "Sistemas", "Estilo", "Personal", "Habilidades"], centre="Valores compartidos",
             hard="S duras", soft="S blandas", weak="eslabón más débil",

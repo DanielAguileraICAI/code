@@ -7,7 +7,7 @@ TITLE = "Growth: Ansoff, integration, diversification and M&A (M5, Disney)"
 SHORT = "Corporate strategy"
 
 INTRO = [
-    "Unit 7 is corporate strategy (estrategia corporativa): <b>which businesses and markets should the company be in, and how does it get "
+    "Unit 7 is corporate strategy: <b>which businesses and markets should the company be in, and how does it get "
     "there?</b> It answers three questions in order: the direction of growth (Ansoff), the boundaries of the firm (vertical integration and "
     "diversification) and the method (internal growth, alliances, or mergers and acquisitions). It ends with the opposite move: restructuring and exit.",
     "The course case is <b>The Walt Disney Company</b> (module 5), a textbook of corporate strategy: related diversification around its "
@@ -19,14 +19,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Corporate strategy (estrategia corporativa)", "decides which businesses the firm competes in and how they create more value together than apart (synergy)."),
-    ("Ansoff matrix (matriz de Ansoff)", "four growth directions: market penetration, product development, market development and diversification."),
-    ("Vertical integration (integración vertical)", "doing in-house what suppliers (backward) or customers (forward) did; it pays when transaction costs exceed administration costs."),
-    ("Related diversification (diversificación relacionada)", "new businesses that share resources or activities with the current ones: economies of scope and market power."),
+    ("Corporate strategy", "decides which businesses the firm competes in and how they create more value together than apart (synergy)."),
+    ("Ansoff matrix", "four growth directions: market penetration, product development, market development and diversification."),
+    ("Vertical integration", "doing in-house what suppliers (backward) or customers (forward) did; it pays when transaction costs exceed administration costs."),
+    ("Related diversification", "new businesses that share resources or activities with the current ones: economies of scope and market power."),
     ("Parenting", "how a corporate centre adds value to unrelated businesses: central functions, restructuring and portfolio management."),
-    ("Merger and acquisition (fusión y adquisición)", "external growth by combining with or buying another firm, usually paying a premium above 30%."),
-    ("Strategic alliance (alianza estratégica)", "cooperation between firms that keep their legal identity: contracts, franchise, licence, subcontracting, spin-off, consortium, joint venture."),
-    ("Restructuring (reestructuración)", "redefining the firm's scope: restructuring assets, capital or management, or exiting by sale, harvest or liquidation."),
+    ("Merger and acquisition", "external growth by combining with or buying another firm, usually paying a premium above 30%."),
+    ("Strategic alliance", "cooperation between firms that keep their legal identity: contracts, franchise, licence, subcontracting, spin-off, consortium, joint venture."),
+    ("Restructuring", "redefining the firm's scope: restructuring assets, capital or management, or exiting by sale, harvest or liquidation."),
 ]
 
 SM_BIG = dict(
@@ -122,11 +122,11 @@ CHAPTERS = [
         steps=[dict(
             id="u7-ansoff",
             title="Four growth directions and the growth gap",
-            kp="Ansoff's matrix (matriz producto-mercado) answers the first question of corporate strategy: <b>in which direction to grow</b>. It "
-               "crosses <b>existing or new products</b> with <b>existing or new markets</b>. Three cells are expansion (expansión), <b>market "
-               "penetration</b>, <b>product development</b> and <b>market development</b>; the fourth, <b>diversification</b> (diversificación), "
+            kp="Ansoff's matrix answers the first question of corporate strategy: <b>in which direction to grow</b>. It "
+               "crosses <b>existing or new products</b> with <b>existing or new markets</b>. Three cells are expansion, <b>market "
+               "penetration</b>, <b>product development</b> and <b>market development</b>; the fourth, <b>diversification</b>, "
                "means new products for new markets. Risk and the need for new capabilities rise as the firm moves away from cell 1, and the "
-               "<b>growth gap</b> (brecha de crecimiento) shows how far the safer cells can take it.",
+               "<b>growth gap</b> shows how far the safer cells can take it.",
             fig=B.fig_ansoff_frame("en"),
             ft="The framework: product × market, and the growth gap",
             side=["The matrix names the direction of each move; the bars add what the three expansion cells bring and leave the gap that only a "
@@ -195,8 +195,8 @@ CHAPTERS = [
         steps=[dict(
             id="u7-integration",
             title="Transaction costs against administration costs",
-            kp="Vertical integration (integración vertical) decides where the firm's boundary lies along the value system: it brings in "
-               "activities of its suppliers (<b>backward</b>, hacia atrás) or of its customers (<b>forward</b>, hacia delante). Using the market "
+            kp="Vertical integration decides where the firm's boundary lies along the value system: it brings in "
+               "activities of its suppliers (<b>backward</b>) or of its customers (<b>forward</b>). Using the market "
                "has <b>transaction costs</b> (Ct: search, negotiation, contracts, monitoring, enforcement); doing it inside has <b>administration "
                "costs</b> (Cadm). If Ct &lt; Cadm, buy from the market; if Ct &gt; Cadm, integrate.",
             fig=B.fig_integ_frame("en"),
@@ -271,10 +271,10 @@ CHAPTERS = [
         steps=[dict(
             id="u7-diversification",
             title="Horizontal synergies against a value-adding parent",
-            kp="Diversification (diversificación) adds businesses with new products in new markets, and it only creates value if the businesses "
+            kp="Diversification adds businesses with new products in new markets, and it only creates value if the businesses "
                "are worth more together than apart. In <b>related</b> diversification the value comes from horizontal links, resources and "
                "activities shared between the businesses; in <b>unrelated</b> diversification there are none, so the value must come from the "
-               "<b>corporate parent</b> (el centro corporativo) through better central functions, restructuring or the allocation of cash.",
+               "<b>corporate parent</b> through better central functions, restructuring or the allocation of cash.",
             fig=B.fig_div_frame("en"),
             ft="The framework: horizontal links or a value-adding parent",
             side=["Left, the links run sideways between businesses that share one resource; right, they only run down from the corporate office. "
@@ -343,9 +343,9 @@ CHAPTERS = [
         steps=[dict(
             id="u7-modes",
             title="Choosing the method of growth, and the seven types of alliance",
-            kp="Once the direction is clear, the firm chooses the method of growth: <b>internal development</b> (desarrollo interno, building "
-               "with its own resources), an <b>alliance</b> (alianza estratégica, cooperating with partners that keep their legal identity) or a "
-               "<b>merger or acquisition</b> (fusión o adquisición). No method is best in general: each wins on some of five criteria, speed, "
+            kp="Once the direction is clear, the firm chooses the method of growth: <b>internal development</b> (building "
+               "with its own resources), an <b>alliance</b> (cooperating with partners that keep their legal identity) or a "
+               "<b>merger or acquisition</b>. No method is best in general: each wins on some of five criteria, speed, "
                "control, cost and capital, integration risk and reversibility, and the case decides which of them matter.",
             fig=B.fig_modes_frame("en"),
             ft="The framework: build, ally or buy on five criteria",
@@ -414,8 +414,8 @@ CHAPTERS = [
         steps=[dict(
             id="u7-ma",
             title="Will the deal create value? The synergy bridge",
-            kp="In a <b>merger</b> (fusión) two firms combine into one legal entity; in an <b>acquisition</b> (adquisición) one buys the shares "
-               "of another and both may survive. Buyers usually pay a <b>premium</b> (prima) above the market value, often more than 30%, and the "
+            kp="In a <b>merger</b> two firms combine into one legal entity; in an <b>acquisition</b> one buys the shares "
+               "of another and both may survive. Buyers usually pay a <b>premium</b> above the market value, often more than 30%, and the "
                "course cites that 70–90% of acquisitions destroy value for the buyer's shareholders. A deal only creates value if the "
                "<b>synergies</b>, net of integration costs, are worth more than the premium.",
             fig=B.fig_ma_frame("en"),
@@ -427,7 +427,7 @@ CHAPTERS = [
                 ("Merger or acquisition", "In a merger one legal entity is left: two firms create a new one (natural merger), one absorbs the "
                  "other (absorption), or a firm splits off a unit that is merged into another (spin-off). In an acquisition the buyer takes a stake "
                  "in the target, which can survive as a subsidiary. Deals are paid in cash, with debt or with the buyer's shares, and for a listed "
-                 "target the instrument is a takeover bid (OPA) to all shareholders. The motives the course gives are speed, resources the buyer "
+                 "target the instrument is a takeover bid to all shareholders. The motives the course gives are speed, resources the buyer "
                  "lacks, synergies, consolidating an industry and entering new segments."),
                 ("Standalone value", "The bridge starts from what the target is worth on its own: its market and stage, its competitors and "
                  "substitutes, its share and recent results, valued like any investment, with its discounted cash flows. For a listed target the "
@@ -496,9 +496,9 @@ CHAPTERS = [
         steps=[dict(
             id="u7-restructuring",
             title="Fix it or leave it",
-            kp="Restructuring (reestructuración) is the opposite of growth: the firm redefines its scope when a business destroys value. It first "
+            kp="Restructuring is the opposite of growth: the firm redefines its scope when a business destroys value. It first "
                "diagnoses why, then tries to fix the business inside by restructuring its <b>assets</b>, its <b>capital</b> or its "
-               "<b>management</b>; if that is not enough, it exits (abandono) by <b>sale</b>, <b>harvest</b> or <b>liquidation</b>, whichever "
+               "<b>management</b>; if that is not enough, it exits by <b>sale</b>, <b>harvest</b> or <b>liquidation</b>, whichever "
                "is worth the most.",
             fig=B.fig_restr_frame("en"),
             ft="The framework: diagnose, fix inside, or exit at the highest value",
@@ -519,7 +519,7 @@ CHAPTERS = [
                  "longer fits the strategy, the idea that structure follows strategy. It is also the hardest change to carry out, because "
                  "it moves power and jobs, so it needs careful change management."),
                 ("Exit: sale, harvest or liquidation", "A sale passes the business to someone who values it more: another company, the public "
-                 "through an offering (OPV) or its managers in a buyout. Harvest stops investing, prices to maximise cash and lets the business "
+                 "through an offering or its managers in a buyout. Harvest stops investing, prices to maximise cash and lets the business "
                  "shrink before closing it. Liquidation sells the assets one by one. Harvest does not rescue anything: it takes the cash on the way "
                  "down and can speed up the decline."),
                 ("Pick the highest value", "The exits are compared as values at the same date: the sale price today, the present value of the "

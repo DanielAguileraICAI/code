@@ -52,11 +52,11 @@ TOOLS = [   # in the order a case analysis uses them: identity, environment, ind
      r"\bmit\b|digital business model|modelo de negocio digital"),
     (7, "ESG", "ESG", "u8-esg", "tool_esg", r"\besg\b|\basg\b"),
     (7, "Economía circular", "Circular economy", "u8-circular", "tool_circular", r"circular"),
-    (8, "Modelo from-hire-to-retire", "Hire-to-retire model", "u8-hr-cycle", "tool_hire_to_retire",
+    (8, "Ciclo de RRHH", "Hire-to-retire model", "u8-hr-cycle", "tool_hire_to_retire",
      r"hire|retire|talento|talent|selecci[oó]n|recruit"),
     (1, "Lean Startup", "Lean Startup", "u2-lean", "tool_lean_cycle", r"lean|mvp|producto m[ií]nimo|minimum viable|pivot"),
     (10, "Modelo de las 7S", "McKinsey 7S model", "u10-7s", "tool_7s", r"\b7s\b|7 s\b"),
-    (10, "Balanced Scorecard", "Balanced Scorecard", "u10-bsc", "tool_bsc",
+    (10, "Cuadro de mando integral", "Balanced Scorecard", "u10-bsc", "tool_bsc",
      r"balanced scorecard|cuadro de mando|\bcmi\b|\bbsc\b"),
 ]
 

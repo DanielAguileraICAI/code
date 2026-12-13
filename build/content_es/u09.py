@@ -26,7 +26,7 @@ KEYWORDS = [
     ("Presión por adaptación local", "cuánto exigen clientes, normas, canales y gobiernos una oferta distinta en cada país; el eje horizontal."),
     ("Industria global / multidoméstica", "global cuando la posición de una empresa en un país depende de su posición en otros; multidoméstica cuando cada país compite por separado."),
     ("Modo de entrada", "cómo entra la empresa en un país: exportación, licencia o franquicia, alianza o empresa mixta, filial 100%."),
-    ("Deslocalización y externalización (offshoring y outsourcing)", "llevar una actividad a otro país, y contratarla con otra empresa; las dos pueden combinarse."),
+    ("Deslocalización y externalización", "llevar una actividad a otro país, y contratarla con otra empresa; las dos pueden combinarse."),
     ("CAGE", "distancia cultural, administrativa, geográfica y económica entre dos países."),
     ("ADDING", "seis formas en que salir al exterior puede crear valor: aumentar el volumen, disminuir costes, diferenciar, mejorar el atractivo de la industria, normalizar el riesgo, generar conocimiento."),
 ]
@@ -179,8 +179,8 @@ CHAPTERS = [
                  "no encajan en el mercado, como una tienda, un precio o una forma de pago copiados de casa. Se gestiona dando a los directivos "
                  "locales poder real de decisión, contratando a gente que conoce el mercado y aprendiendo antes de comprometerse; CAGE es "
                  "la herramienta que mide esa distancia para cada par de países."),
-                ("La deslocalización y sus costes ocultos", "Deslocalizar (offshoring) es llevar una actividad a otro país; externalizar "
-                 "(outsourcing) es encargarla a otra empresa, y las dos cosas pueden combinarse. El ahorro visible es la diferencia entre la oferta "
+                ("La deslocalización y sus costes ocultos", "Deslocalizar es llevar una actividad a otro país; externalizar "
+                 "es encargarla a otra empresa, y las dos cosas pueden combinarse. El ahorro visible es la diferencia entre la oferta "
                  "exterior y el coste en casa, pero el coste real suma transporte y aranceles, coordinación y viajes, respuestas más lentas entre "
                  "husos horarios, rotación y formación del personal, la protección de la propiedad intelectual y la subida de salarios en el país "
                  "barato. Esos costes ocultos pueden reducir el ahorro a la mitad y crecen con la complejidad de la actividad, así que la decisión "
@@ -330,8 +330,8 @@ CHAPTERS = [
             title="Exportación, licencia, empresa mixta o filial propia",
             kp="Un <b>modo de entrada</b> es la forma en que una empresa sirve un mercado exterior. El curso ordena cuatro de menos a más "
                "propiedad, control, inversión y riesgo: <b>exportación</b>, <b>acuerdos contractuales</b> (licencias y franquicias), "
-               "<b>alianzas estratégicas y empresas mixtas</b> (joint ventures) y <b>filiales propias</b> (filial 100%), creadas desde cero "
-               "(greenfield) o compradas. El modo se elige país por país, y las empresas suelen subir la escalera a medida que aprenden.",
+               "<b>alianzas estratégicas y empresas mixtas</b> y <b>filiales propias</b> (filial 100%), creadas desde cero "
+               "o compradas. El modo se elige país por país, y las empresas suelen subir la escalera a medida que aprenden.",
             fig=B.fig_entry_frame("es"),
             ft="El marco: la escalera de modos de entrada y cómo compararlos",
             side=["Cada peldaño compra control a cambio de compromiso y riesgo; las etiquetas de arriba son los criterios para elegir, y el plazo "
@@ -354,20 +354,20 @@ CHAPTERS = [
                  "baratas, porque el socio invierte y asume la mayor parte del riesgo. El precio es el control: la empresa no puede coordinar el "
                  "país con el resto de su red, renuncia a las economías de escala y de localización y corre el riesgo de formar a un futuro rival; "
                  "por eso las empresas cuya ventaja es una tecnología o un sistema integrado rara vez la licencian."),
-                ("Alianzas y empresas mixtas", "En una empresa mixta (joint venture) dos empresas son dueñas juntas de una sociedad nueva; una "
+                ("Alianzas y empresas mixtas", "En una empresa mixta dos empresas son dueñas juntas de una sociedad nueva; una "
                  "alianza es un acuerdo de cooperación más laxo. El socio aporta conocimiento local, permisos, una red y cobertura política, y "
                  "comparte el coste y el riesgo; en algunos países la ley hace del socio local la única vía de entrada. El control se comparte por "
                  "contrato, así que los estándares no pueden imponerse de forma unilateral, y los objetivos de los socios se separan con el tiempo: "
                  "muchas empresas mixtas terminan con un socio comprando al otro o con una ruptura."),
                 ("Filiales propias", "Una filial propia da el control total de la tecnología, la marca y la calidad y permite coordinar el país con "
-                 "la red global. Creada desde cero (greenfield), es lenta, pero encaja exactamente con el modelo de la empresa; comprada, es rápida "
+                 "la red global. Creada desde cero, es lenta, pero encaja exactamente con el modelo de la empresa; comprada, es rápida "
                  "y aporta clientes, plantilla y saber hacer, pero con una prima y con una cultura y unos activos que pueden no encajar. Es el modo "
                  "más caro y más arriesgado, porque todo el capital está en juego si el país falla."),
                 ("Elegir, con cifras", "La elección sale de unas pocas preguntas: qué hay que proteger (tecnología, marca y calidad piden "
                  "control), con qué rapidez hay que moverse (comprar es la vía más rápida), cuánto conocimiento local falta (lo aporta un socio o "
                  "una adquisición), qué permite la ley y qué hacen los aranceles a la exportación. La distancia CAGE alimenta la respuesta, "
                  "porque un país lejano aumenta el valor del conocimiento local. Después hay que poner cifras al compromiso: inversión inicial, "
-                 "plazo de recuperación (payback) y el margen necesario para alcanzarlo."),
+                 "plazo de recuperación y el margen necesario para alcanzarlo."),
             ],
             how=["Para cada país, nombrar el modo, justificarlo con control, compromiso, rapidez, conocimiento local y riesgo, y comprobar qué "
                  "permiten la ley y los aranceles. Después añadir el plazo de recuperación de la inversión y decir si la culpa de unos malos "
@@ -677,7 +677,7 @@ EXS = [
      "<p>Año 1: 26 + 4 + 1,20 + 1,50 + 1,00 = <b>33,70 €</b>, un ahorro de 6,30 € (16%), no el 35% que sugiere la oferta (14 / 40).</p>"
      "<p>Año 3: mano de obra 13 × 1,12² = 16,31 €, así que la oferta pasa a 29,31 € y el total a <b>37,01 €</b>: el ahorro cae a 2,99 € (7%).</p>"
      "<p>Conclusión: un ahorro escaso y menguante que añade una respuesta más lenta y riesgo para la PI. Mirar antes la producción cercana "
-     "(nearshoring) o la automatización en España.</p>"),
+     "o la automatización en España.</p>"),
     ("Hidrovalle (ficticia) fabrica bombas de agua industriales (70% de las ventas: productos estándar, rivales alemanes y chinos, "
      "compradores que comparan por precio) y una gama de jardín para consumidores (30%: gustos, enchufes y canales minoristas distintos en "
      "cada país). ¿Qué estrategia internacional encaja en cada negocio?",

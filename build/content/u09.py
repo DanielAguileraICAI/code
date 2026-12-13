@@ -21,12 +21,12 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Multinational (multinacional)", "a company that operates in two or more countries and manages them to maximise the profit of the group as a whole."),
-    ("Pressure for cost reduction (presión por reducir costes)", "how hard price competition pushes for standard products, scale and cheap locations; the vertical axis of the matrix."),
-    ("Pressure for local adaptation (presión por adaptación local)", "how much customers, standards, channels and governments require a different offer in each country; the horizontal axis."),
-    ("Global vs multidomestic industry (industria global / multidoméstica)", "global when a firm's position in one country depends on its position in others; multidomestic when each country competes on its own."),
-    ("Entry mode (modo de entrada)", "how the firm enters a country: export, licence or franchise, alliance or joint venture, wholly owned subsidiary."),
-    ("Offshoring and outsourcing (deslocalización y externalización)", "moving an activity to another country, and contracting it out to another firm; the two can be combined."),
+    ("Multinational", "a company that operates in two or more countries and manages them to maximise the profit of the group as a whole."),
+    ("Pressure for cost reduction", "how hard price competition pushes for standard products, scale and cheap locations; the vertical axis of the matrix."),
+    ("Pressure for local adaptation", "how much customers, standards, channels and governments require a different offer in each country; the horizontal axis."),
+    ("Global vs multidomestic industry", "global when a firm's position in one country depends on its position in others; multidomestic when each country competes on its own."),
+    ("Entry mode", "how the firm enters a country: export, licence or franchise, alliance or joint venture, wholly owned subsidiary."),
+    ("Offshoring and outsourcing", "moving an activity to another country, and contracting it out to another firm; the two can be combined."),
     ("CAGE", "cultural, administrative, geographic and economic distance between two countries."),
     ("ADDING", "six ways going abroad can create value: adding volume, decreasing costs, differentiating, improving industry attractiveness, normalising risk, generating knowledge."),
 ]
@@ -317,9 +317,9 @@ CHAPTERS = [
         steps=[dict(
             id="u9-entry",
             title="Export, licence, joint venture or own subsidiary",
-            kp="An <b>entry mode</b> (modo de entrada) is how a firm serves a foreign market. The course ranks four in rising order of "
+            kp="An <b>entry mode</b> is how a firm serves a foreign market. The course ranks four in rising order of "
                "ownership, control, investment and risk: <b>exporting</b>, <b>contractual agreements</b> (licences and franchises), <b>strategic "
-               "alliances and joint ventures</b> (empresa mixta) and <b>wholly owned subsidiaries</b> (filial 100%), built from scratch "
+               "alliances and joint ventures</b> and <b>wholly owned subsidiaries</b>, built from scratch "
                "(greenfield) or bought. The mode is chosen country by country, and firms often climb the ladder as they learn.",
             fig=B.fig_entry_frame("en"),
             ft="The framework: the entry-mode ladder and the criteria to compare it",

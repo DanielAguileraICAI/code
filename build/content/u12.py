@@ -12,7 +12,7 @@ INTRO = [
     "branch of the map. The exam never says “this is an M&amp;A case”; the board's dilemma does: “should we buy "
     "the distributor?”, “why are margins falling?”, “the plan is not delivering”. Recognise the type, draw the tree, fill each branch with "
     "a tool and a number.",
-    "Every template has the same parts: an <b>issue tree</b> (árbol de problemas) whose branches do not overlap and together cover the "
+    "Every template has the same parts: an <b>issue tree</b> whose branches do not overlap and together cover the "
     "question (MECE), the <b>course tool</b> that answers each branch, the <b>numbers to compute</b> from the exhibits, the <b>typical exam "
     "questions</b>; each template is taught first, branch by branch, and then worked through one real, well-known case. Termoibérica mixes three of them: market entry (Mexico, Chile, Morocco), M&amp;A (the €11m "
     "purchase of Climas del Norte) and a plan that is not delivering (12.8).",
@@ -22,14 +22,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Issue tree (árbol de problemas)", "the case question split into branches that do not overlap and together cover it (MECE)."),
-    ("Break-even share (cuota de equilibrio)", "fixed costs / (unit contribution × market units): the share needed to stop losing money."),
-    ("Synergies (sinergias)", "extra value from combining two firms: lower costs, more revenue, or other gains; worth their present value."),
-    ("Growth gap (brecha de crecimiento)", "target revenue minus where momentum takes the company; the options must fill it."),
+    ("Issue tree", "the case question split into branches that do not overlap and together cover it (MECE)."),
+    ("Break-even share", "fixed costs / (unit contribution × market units): the share needed to stop losing money."),
+    ("Synergies", "extra value from combining two firms: lower costs, more revenue, or other gains; worth their present value."),
+    ("Growth gap", "target revenue minus where momentum takes the company; the options must fill it."),
     ("LTV/CAC", "lifetime contribution of a customer divided by the cost of acquiring one; about 3 or more is healthy."),
-    ("OEE (eficiencia global del equipo)", "availability × performance × quality: the share of planned time that makes good units."),
+    ("OEE", "availability × performance × quality: the share of planned time that makes good units."),
     ("TAM, SAM, SOM", "total market, the part your model can serve, and the share you can realistically win."),
-    ("Variance (desviación)", "actual minus plan, by unit, product or country: the starting point of a turnaround."),
+    ("Variance", "actual minus plan, by unit, product or country: the starting point of a turnaround."),
 ]
 
 SM_BIG = dict(
@@ -203,7 +203,7 @@ CHAPTERS = [
             kp="A market-entry case asks two questions at once: whether the company should go into a new country or segment, and how. The "
                "template answers them in a fixed order, because each branch feeds the next: an attractive market is worth nothing if the company "
                "cannot win in it, winning is worth nothing if the economics do not pay, and the economics depend on the entry mode. The number "
-               "that usually decides the case is the <b>break-even share</b> (cuota de equilibrio): the share of the market needed to cover the "
+               "that usually decides the case is the <b>break-even share</b>: the share of the market needed to cover the "
                "fixed costs of being there, set against the share the company can credibly win.",
             fig=B.fig_entry("en"),
             ft="The market-entry template: six branches, a tool and a number each",
@@ -296,8 +296,8 @@ CHAPTERS = [
             title="Template: should X buy Y, and at what price?",
             kp="An M&amp;A case asks whether to buy a company and at what price. The template keeps the two questions apart: first whether "
                "buying is the right way to reach the goal at all, then what the target is worth to this buyer, its value on its own plus the "
-               "synergies the buyer can add, minus what it costs to combine them. The number that decides it is the <b>walk-away price</b> "
-               "(precio máximo): above it the buyer hands the target's shareholders all the synergies, and more.",
+               "synergies the buyer can add, minus what it costs to combine them. The number that decides it is the <b>walk-away price</b>"
+               ": above it the buyer hands the target's shareholders all the synergies, and more.",
             fig=B.fig_ma("en"),
             ft="The M&amp;A template: five branches, a tool and a number each",
             side=["The first branch asks whether to buy at all; the next three build the price; the last asks what could make the deal fail "
@@ -387,8 +387,8 @@ CHAPTERS = [
             title="Template: profits are falling, why and how to fix it?",
             kp="A profitability case starts from a symptom, profits are falling, and asks for the cause and the cure. The template is a "
                "diagnosis before a prescription: first rule out the whole industry, then break profit into its drivers to find the node that "
-               "moved, and only then choose levers, which must fit how the company competes. The tool at its centre is the <b>profit tree</b> "
-               "(árbol de rentabilidad): profit = revenue − costs, revenue = customers × frequency × spend, costs = variable cost per unit × "
+               "moved, and only then choose levers, which must fit how the company competes. The tool at its centre is the <b>profit tree</b>"
+               ": profit = revenue − costs, revenue = customers × frequency × spend, costs = variable cost per unit × "
                "units + fixed costs.",
             fig=B.fig_profit("en"),
             ft="The profitability template: diagnose first, then choose levers",
@@ -472,8 +472,8 @@ CHAPTERS = [
         steps=[dict(
             id="u12-growth",
             title="Template: how do we grow from €A to €B?",
-            kp="A growth case gives a target, reach €B from €A by a date, and asks how. The template turns the target into a <b>growth gap</b> "
-               "(brecha de crecimiento): the part of the target that the current business will not reach on its own momentum. The rest of the "
+            kp="A growth case gives a target, reach €B from €A by a date, and asks how. The template turns the target into a <b>growth gap</b>"
+               ": the part of the target that the current business will not reach on its own momentum. The rest of the "
                "template fills that gap with options, each sized in euros and weighted by its probability, funded where the company's position "
                "is strongest and pursued in a way the company can carry.",
             fig=B.fig_growth("en"),
@@ -639,9 +639,8 @@ CHAPTERS = [
             id="u12-operations",
             title="Template: how do we cut costs or serve better?",
             kp="An operations case asks how to cut costs or serve customers better, and the template follows the flow of goods: demand, supply, "
-               "production, distribution and service. At each stage it looks for the <b>bottleneck</b> (cuello de botella), the step that "
-               "limits the whole flow, because extra capacity anywhere else is wasted. In production the measure is the <b>OEE</b> (eficiencia "
-               "global del equipo), availability × performance × quality, the share of planned time that produces good units: a low OEE means "
+               "production, distribution and service. At each stage it looks for the <b>bottleneck</b>, the step that "
+               "limits the whole flow, because extra capacity anywhere else is wasted. In production the measure is the <b>OEE</b>, availability × performance × quality, the share of planned time that produces good units: a low OEE means "
                "hidden capacity that can be recovered before buying more.",
             fig=B.fig_ops("en"),
             ft="The operations template: follow the flow, find the bottleneck",
@@ -721,8 +720,8 @@ CHAPTERS = [
             kp="A launch case asks whether a new product or start-up should go ahead, and how. Its uncertainty is not in the figures of an "
                "existing business but in assumptions nobody has tested yet: that the problem exists, that customers will pay, that they can be "
                "reached at a reasonable cost. The template checks the problem, the market and the edge, then the <b>unit economics</b> "
-               "(economía unitaria) and the way to the first customers, and ends with the cheapest test of the riskiest assumption, the "
-               "<b>MVP</b> (producto mínimo viable).",
+               "and the way to the first customers, and ends with the cheapest test of the riskiest assumption, the "
+               "<b>MVP</b>.",
             fig=B.fig_launch("en"),
             ft="The launch template: from the problem to the cheapest test",
             side=["The first three branches test the idea, the next two the business, and the last turns the riskiest assumption into an "
@@ -893,7 +892,7 @@ CHAPTERS = [
         steps=[dict(
             id="u12-exhibits",
             title="From the table to the diagnosis: three calculations",
-            kp="The <b>exhibits</b> (anexos) hold the numbers the answer must use, but a table is not an argument until it is transformed. Three "
+            kp="The <b>exhibits</b> hold the numbers the answer must use, but a table is not an argument until it is transformed. Three "
                "calculations do most of the work: the <b>change</b> against a reference (last year, the plan, a rival, the market), the "
                "<b>proportion</b> that puts each figure in context (a margin, each part's weight in the total) and the <b>non-financial "
                "signals</b> (satisfaction, service time, staff turnover) that explain why the money moved. Done before writing, they turn the "
@@ -905,7 +904,7 @@ CHAPTERS = [
             cap="The three calculations that turn an exhibit into a diagnosis, drawn without a company: the case below applies them.",
             pts=[
                 ("Change against a reference", "A number alone says nothing; against a reference it says whether things are getting better or "
-                 "worse, and by how much. The reference can be last year (growth), the plan or objective (variance, desviación), or a rival or the "
+                 "worse, and by how much. The reference can be last year (growth), the plan or objective (variance), or a rival or the "
                  "market (relative performance), and the question decides which: a question about the plan needs actual against plan, a question "
                  "about position needs the company against its rivals. The change is (new − reference) / reference, and a fall in one line is "
                  "traced to the lines that cause it, as in the profit tree."),

@@ -21,15 +21,15 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Mission (misión)", "why the company exists today: what it does, for whom and on what advantage."),
-    ("Vision (visión)", "the inspiring picture of the future the company wants to reach; long term and broad."),
-    ("Values (valores)", "the few unbreakable principles that guide behaviour and shape the culture."),
-    ("Purpose (propósito)", "the contribution beyond profit that gives the organisation its meaning."),
-    ("SMART objectives and OKRs (objetivos SMART y OKR)", "targets that are specific, measurable, achievable, relevant and time-bound; "
+    ("Mission", "why the company exists today: what it does, for whom and on what advantage."),
+    ("Vision", "the inspiring picture of the future the company wants to reach; long term and broad."),
+    ("Values", "the few unbreakable principles that guide behaviour and shape the culture."),
+    ("Purpose", "the contribution beyond profit that gives the organisation its meaning."),
+    ("SMART objectives and OKRs", "targets that are specific, measurable, achievable, relevant and time-bound; "
      "an OKR pairs one qualitative objective with 2–5 measurable key results."),
-    ("Stakeholders (grupos de interés)", "groups with their own goals who affect or are affected by the company; ranked by power, legitimacy and urgency."),
-    ("Value creation (creación de valor)", "willingness to pay minus cost; for shareholders, profit above the cost of the capital used."),
-    ("MVP (producto mínimo viable)", "the cheapest product that yields validated learning; the core of the build–measure–learn loop."),
+    ("Stakeholders", "groups with their own goals who affect or are affected by the company; ranked by power, legitimacy and urgency."),
+    ("Value creation", "willingness to pay minus cost; for shareholders, profit above the cost of the capital used."),
+    ("MVP", "the cheapest product that yields validated learning; the core of the build–measure–learn loop."),
 ]
 
 SM_BIG = dict(
@@ -143,16 +143,15 @@ def mini_bmc():
 CHAPTERS = [
     dict(
         title="Mission, vision, values and purpose",
-        lead="The hierarchy of goals (jerarquía de objetivos) runs from the inspiring and long term to the specific and measurable; each level makes the one above concrete.",
+        lead="The hierarchy of goals runs from the inspiring and long term to the specific and measurable; each level makes the one above concrete.",
         mini=mini_mvv(),
         gl="Vision = where to; mission = what, for whom, how; values = how we behave; objectives = what we measure.",
         steps=[dict(
             id="u2-mvv",
             title="The hierarchy of goals, from purpose to objectives",
-            kp="A company states its direction as a <b>hierarchy of goals</b> (jerarquía de objetivos). At the top, <b>purpose</b> (propósito) and "
-               "<b>vision</b> (visión) say why it matters beyond profit and where it wants to be; the <b>mission</b> (misión) says what it does today, "
-               "for whom and on what advantage; the <b>values</b> (valores) say how it behaves; and the <b>strategic objectives</b> (objetivos "
-               "estratégicos) say what it will measure and by when. Each level makes the one above concrete, and together they are the yardstick "
+            kp="A company states its direction as a <b>hierarchy of goals</b>. At the top, <b>purpose</b> and "
+               "<b>vision</b> say why it matters beyond profit and where it wants to be; the <b>mission</b> says what it does today, "
+               "for whom and on what advantage; the <b>values</b> say how it behaves; and the <b>strategic objectives</b> say what it will measure and by when. Each level makes the one above concrete, and together they are the yardstick "
                "every later strategy is judged against.",
             rule="Vision inspires, mission defines, values guide, objectives measure.",
             fig=B.fig_mvv_frame("en"),
@@ -222,7 +221,7 @@ CHAPTERS = [
         steps=[dict(
             id="u2-objectives",
             title="From a wish to a target: the SMART check and the OKR cascade",
-            kp="<b>Strategic objectives</b> (objetivos estratégicos) quantify the mission: what, how much and by when. A good objective is <b>SMART</b>: "
+            kp="<b>Strategic objectives</b> quantify the mission: what, how much and by when. A good objective is <b>SMART</b>: "
                "specific, measurable, achievable, relevant and time-bound. To run objectives over shorter periods many companies use <b>OKRs</b> "
                "(objectives and key results): one qualitative objective for the quarter with two to five measurable key results, each scored at the "
                "end. Because objectives become the benchmark for incentives, the way they are set decides what people actually do.",
@@ -290,10 +289,10 @@ CHAPTERS = [
         steps=[dict(
             id="u2-stakeholders",
             title="Who can shape the firm: three attributes and the power–interest grid",
-            kp="Stakeholders (grupos de interés) are the groups with their own goals who affect or are affected by what the company does: shareholders, "
+            kp="Stakeholders are the groups with their own goals who affect or are affected by what the company does: shareholders, "
                "managers and workers inside; customers, suppliers, banks, the state, the local community and society outside. Mitchell, Agle and Wood "
-               "rank them by three attributes, <b>power</b> (poder) to impose their will, <b>legitimacy</b> (legitimidad) of their claim and "
-               "<b>urgency</b> (urgencia) of their demand: with all three a group is <b>definitive</b>, with two <b>expectant</b>, with one "
+               "rank them by three attributes, <b>power</b> to impose their will, <b>legitimacy</b> of their claim and "
+               "<b>urgency</b> of their demand: with all three a group is <b>definitive</b>, with two <b>expectant</b>, with one "
                "<b>latent</b>. Mendelow's <b>power–interest grid</b> then turns the map into one action for each group.",
             rule="Conflicts are settled by power: find who has it, and who could gain it.",
             fig=B.fig_stk_frame("en"),
@@ -359,11 +358,11 @@ CHAPTERS = [
         steps=[dict(
             id="u2-value",
             title="Value created, value captured and the fit between firm and industry",
-            kp="A company <b>creates value</b> (crea valor) when its customers would pay more for what it offers than it costs to produce: the value "
-               "created is the gap between their <b>willingness to pay</b> (disposición a pagar) and what the suppliers need to receive. Price and cost "
+            kp="A company <b>creates value</b> when its customers would pay more for what it offers than it costs to produce: the value "
+               "created is the gap between their <b>willingness to pay</b> and what the suppliers need to receive. Price and cost "
                "then split that value between customers, the firm and its suppliers. For shareholders a company creates value only when its profit "
-               "beats the cost of the capital it uses, its <b>economic profit</b> (beneficio económico). And the value lasts only when the firm's "
-               "goals, resources and structure <b>fit</b> its industry (encaje empresa-sector).",
+               "beats the cost of the capital it uses, its <b>economic profit</b>. And the value lasts only when the firm's "
+               "goals, resources and structure <b>fit</b> its industry.",
             rule="A firm creates value only if it earns more than the cost of the capital it uses.",
             fig=B.fig_val_frame("en"),
             ft="The framework: the value stick, who keeps the value created",
@@ -421,8 +420,7 @@ CHAPTERS = [
             id="u2-lean",
             title="The build–measure–learn loop, the MVP and the pivot decision",
             kp="A <b>startup</b> is an organisation searching for a business model under extreme uncertainty. The <b>Lean Startup</b> method replaces "
-               "the long business plan with a loop of fast experiments: state the riskiest hypothesis, build a <b>minimum viable product</b> (producto "
-               "mínimo viable, MVP) that can test it, measure the result against a threshold set beforehand, and learn whether to <b>persevere</b> or "
+               "the long business plan with a loop of fast experiments: state the riskiest hypothesis, build a <b>minimum viable product</b> that can test it, measure the result against a threshold set beforehand, and learn whether to <b>persevere</b> or "
                "<b>pivot</b>. The aim is to go round the loop as fast and as cheaply as possible, because what a startup really produces at first is "
                "validated learning.",
             rule="Test the riskiest assumption first, with the cheapest experiment that could prove it wrong.",
@@ -494,7 +492,7 @@ CHAPTERS = [
         steps=[dict(
             id="u2-bmc",
             title="The nine blocks of a business model, and the Lean Canvas",
-            kp="The <b>Business Model Canvas</b> (lienzo de modelo de negocio) of Osterwalder and Pigneur describes on one page, in nine blocks, how a "
+            kp="The <b>Business Model Canvas</b> of Osterwalder and Pigneur describes on one page, in nine blocks, how a "
                "company creates, delivers and captures value. The right side is the <b>value side</b>: customer segments, value proposition, channels, "
                "customer relationships and revenue streams. The left side is the <b>efficiency side</b>: key activities, key resources, key partners "
                "and the cost structure. The <b>Lean Canvas</b> adapts it for a startup that is still searching, replacing four blocks with problem, "

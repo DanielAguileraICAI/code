@@ -52,12 +52,12 @@ N06 = dict(
     source=SOURCE,
     context=[
         sec(1, "A savings bank that became a regional bank",
-            "Banco Valdemora was born in 1904 as a provincial savings bank (caja de ahorros) in Castilla y León and became a commercial "
+            "Banco Valdemora was born in 1904 as a provincial savings bank in Castilla y León and became a commercial "
             "bank in 2013, when a foundation linked to the old savings bank kept 62% of the shares and placed the rest with local investors. "
             "At the end of 2023 it had €21bn of assets, 1.1 million active customers, 310 branches and 2,450 employees. Its strength is "
             "proximity: in 180 villages it is the only bank with a branch, and it finances one farm in three in the region. Agriculture and "
             "agri-food SMEs make up 34% of its loan book. Its weakness is age. The average customer is 58, only 19% of new current accounts "
-            "were opened by people under 35, and its cost-to-income ratio (ratio de eficiencia) of 61% compared with 45–50% at the large "
+            "were opened by people under 35, and its cost-to-income ratio of 61% compared with 45–50% at the large "
             "national banks. A further 38% of new farm loans came through cooperatives and machinery dealers that sent their members to the "
             "bank: Valdemora knew those farmers through a loan file, not through a relationship."),
         sec(2, "The plan “Valdemora 2027”",
@@ -67,7 +67,7 @@ N06 = dict(
             "“agro hubs” with specialised advisers, and add video advice. Third, and most ambitious, <i>Campo Abierto</i>: a digital "
             "platform where farmers would run their farm. Third parties (input distributors, machinery dealers, a crop insurer, an agtech "
             "start-up selling weather and soil data, independent agronomists) would sell through it, while the bank provided payments, "
-            "working capital and help with the application for EU farm subsidies (ayudas de la PAC). Valdemora would earn a 4% fee on "
+            "working capital and help with the application for EU farm subsidies. Valdemora would earn a 4% fee on "
             "partner sales and €15 a month from farms buying the premium data service. The targets for 2026 were 18,000 farms, 60 partners "
             "and €9m of platform revenue. The slogan in the board presentation was “the place where the farm is run”."),
         sec(3, "Two years later",
@@ -148,11 +148,11 @@ N06 = dict(
              answer=ans(
                  "Draw the two axes, name the four models, then place five points on the grid (Valdemora 2023, the plan, A, B, C). End with "
                  "why the diagonal jump is the hardest and what it implies.",
-                 ["<b>The framework.</b> The MIT CISR grid of digital business models (modelos de negocio digital) crosses <i>knowledge of the "
+                 ["<b>The framework.</b> The MIT CISR grid of digital business models crosses <i>knowledge of the "
                   "end customer</i> (partial or complete) with <i>business design</i> (a value chain the company controls, or an ecosystem of "
-                  "partners). Four models result: supplier (proveedor: value chain, partial knowledge), omnichannel (omnicanal: value chain, "
-                  "complete knowledge), modular producer (productor modular: plug-and-play product inside other firms' ecosystems, partial "
-                  "knowledge) and ecosystem driver (impulsor de ecosistema: organises partners and owns the customer). In the research, "
+                  "partners). Four models result: supplier (value chain, partial knowledge), omnichannel (value chain, "
+                  "complete knowledge), modular producer (plug-and-play product inside other firms' ecosystems, partial "
+                  "knowledge) and ecosystem driver (organises partners and owns the customer). In the research, "
                   "ecosystem drivers do best on growth and margin, suppliers worst.",
                   "<b>Valdemora in 2023: between supplier and omnichannel.</b> It sells its own products through its own branches (value "
                   "chain) and owns the relationship in the villages, but its knowledge is partial: only 41% of customers were digitally active, "
@@ -178,7 +178,7 @@ N06 = dict(
                  ["<b>The gap.</b> Farms 6,300 / 18,000 = 35% of plan; partners 14 / 60 = 23%; revenue 1.8 / 9.0 = 20%. Farms that bought "
                   "from a partner: 12% × 6,300 = 756, against 50% × 18,000 = 9,000 planned (8%). Revenue per registered farm: €1.8m / 6,300 = "
                   "€286, against €9.0m / 18,000 = €500 in the plan.",
-                  "<b>The two sides never met.</b> A platform (plataforma) is worth more to each side the more there is on the other "
+                  "<b>The two sides never met.</b> A platform is worth more to each side the more there is on the other "
                   "(network effects). Farmers came for one free module (70% use only the subsidy form) and partners did not come because "
                   "there were no buyers; buyers did not buy because there were few partners. The proposal to partners was poor: show their "
                   "prices next to rivals' and give the bank their customer data (distributor's quote).",
@@ -196,19 +196,19 @@ N06 = dict(
              answer=ans(
                  "One line per S with evidence; separate the hard S (strategy, structure, systems) from the soft ones; then pick the weakest "
                  "link and justify it.",
-                 ["<b>Strategy (estrategia).</b> Unclear: the plan tried to become an ecosystem driver while keeping a branch model, with "
+                 ["<b>Strategy.</b> Unclear: the plan tried to become an ecosystem driver while keeping a branch model, with "
                   "three pillars and no priority. Spending ran 24% over budget (118 vs 95).",
-                  "<b>Structure (estructura).</b> Two banks: a digital team of 140 under the CEO and a network of 1,900 under the retail "
+                  "<b>Structure.</b> Two banks: a digital team of 140 under the CEO and a network of 1,900 under the retail "
                   "director. Campo Abierto lives in the digital team, the agricultural specialists in the branches. Nobody owns the farmer "
                   "as a customer across channels.",
-                  "<b>Systems (sistemas).</b> Branch managers are paid on sales in their branch and app sales go to “digital”, so branches "
+                  "<b>Systems.</b> Branch managers are paid on sales in their branch and app sales go to “digital”, so branches "
                   "discourage the app (branch manager's quote). No indicators for partners, data use or platform revenue reach the board "
                   "(independent director). The 1998 core slowed everything.",
-                  "<b>Shared values (valores compartidos).</b> Prudence and personal relationships versus speed and data. They are also an "
+                  "<b>Shared values.</b> Prudence and personal relationships versus speed and data. They are also an "
                   "asset: trust in 180 villages is what a fintech does not have.",
-                  "<b>Style (estilo).</b> Top-down: closures announced without negotiating the calendar, two strikes, protests by 30 mayors.",
+                  "<b>Style.</b> Top-down: closures announced without negotiating the calendar, two strikes, protests by 30 mayors.",
                   "<b>Staff (personal).</b> Branch staff average 52 years; digital team paid 40% more and losing 22% a year: two tribes.",
-                  "<b>Skills (habilidades).</b> 35% trained against 80% planned; no skills in partner management or platform pricing; the "
+                  "<b>Skills.</b> 35% trained against 80% planned; no skills in partner management or platform pricing; the "
                   "agricultural know-how sits in the branches, far from the platform team.",
                   "<b>Weakest link: systems (incentives).</b> They actively turn 1,900 people against the strategy, explain why digital sales "
                   "stopped at 31% vs 40%, and are the quickest S to change. Structure is a close second."],
@@ -223,11 +223,11 @@ N06 = dict(
                   "<b>Group:</b> the union (two strikes), branch managers who lose sales credit and power, mayors and the regional government "
                   "outside the bank.",
                   "<b>Organisational:</b> separate structures, incentives that reward branch sales only, a 1998 core system, a prudent culture.",
-                  "<b>Unfreeze (descongelar):</b> share the facts that make change necessary: cost-to-income 57% vs 45–50% at large banks, only "
+                  "<b>Unfreeze:</b> share the facts that make change necessary: cost-to-income 57% vs 45–50% at large banks, only "
                   "27% of new accounts from under-35s. Agree the closure calendar with the union and mayors (participation, not announcement).",
-                  "<b>Change (cambiar):</b> mixed teams per area (agri specialist + digital); give branches the credit for their customers' app "
+                  "<b>Change:</b> mixed teams per area (agri specialist + digital); give branches the credit for their customers' app "
                   "sales; training up to 80%; quick wins (credit approved in the app when the subsidy is late).",
-                  "<b>Refreeze (recongelar):</b> new incentives and Balanced Scorecard, promotion of respected branch managers who lead the "
+                  "<b>Refreeze:</b> new incentives and Balanced Scorecard, promotion of respected branch managers who lead the "
                   "change, keep the mobile branches as a visible commitment to villages."],
                  "Tactics from the course: information and communication, participation, negotiation and incentives, and support from key "
                  "people (respected branch managers and the union).")),
@@ -246,14 +246,14 @@ N06 = dict(
                   "2028 target, linked in a strategy map. Which problem of the current control system does it correct?",
              answer=ans(
                  "Four perspectives, bottom-up cause and effect (strategy map), targets anchored on Exhibit 1, then the problem it fixes.",
-                 ["<b>Learning and growth (aprendizaje):</b> objective, a digitally skilled organisation. Staff with digital training 35% → 80%; "
+                 ["<b>Learning and growth:</b> objective, a digitally skilled organisation. Staff with digital training 35% → 80%; "
                   "digital team turnover 22% → 12%.",
-                  "<b>Internal processes (procesos internos):</b> objective, sell and serve across channels. Products sold digitally 31% → 45%; "
+                  "<b>Internal processes:</b> objective, sell and serve across channels. Products sold digitally 31% → 45%; "
                   "cooperatives and dealer platforms connected through APIs 0 → 12 (9 + 3); farm credit approved in under 48 hours.",
-                  "<b>Customers (clientes):</b> objective, win young customers and keep farmers. New accounts from under-35s 27% → 33%; digitally "
+                  "<b>Customers:</b> objective, win young customers and keep farmers. New accounts from under-35s 27% → 33%; digitally "
                   "active customers 58% → 68%; app NPS +22 → +30.",
-                  "<b>Financial (financiera):</b> objective, efficiency and fee growth. Cost-to-income 57% → 53%; net fee income €126m → €138m.",
-                  "<b>Strategy map (mapa estratégico):</b> trained people and data → faster, joined-up processes and API products → more young and "
+                  "<b>Financial:</b> objective, efficiency and fee growth. Cost-to-income 57% → 53%; net fee income €126m → €138m.",
+                  "<b>Strategy map:</b> trained people and data → faster, joined-up processes and API products → more young and "
                   "digital customers, more farmers reached through cooperatives → fees up and cost-to-income down.",
                   "<b>What it corrects:</b> today branches are judged only on branch sales and the board sees one number (app NPS), so nobody "
                   "knows whether a business is being built. The BSC mixes leading indicators (training, APIs) with lagging ones (fees, "
@@ -324,7 +324,7 @@ N07 = dict(
             "25% and Scope 1+2 emissions fall to 30,000 tonnes of CO2e. Fifth, ownership: the family is negotiating the sale of 30% to a "
             "private equity fund specialised in sustainable industry, which demands an ESG committee on the board, a double materiality "
             "assessment and executive pay linked to ESG targets. Finally, in October 2026 an environmental NGO published photos of plastic "
-            "pellets (granza) found in a stream next to the Navarra plant, and the local press ran the story for a week."),
+            "pellets found in a stream next to the Navarra plant, and the local press ran the story for a week."),
         sec(3, "A plan that fell short",
             "In 2022 the family approved “Ondaval Circular 2030”, with targets for 2026 and 2030 (Exhibit 1). Four years on, most indicators "
             "are behind. Recycled content rose from 9% to 14% against 20% planned, because Ondaval could not secure enough rPET. Renewable "
@@ -332,7 +332,7 @@ N07 = dict(
             "agreement (PPA). Plant managers' bonuses still depend only on output and scrap rates, and the company's single sustainability "
             "manager reports to the quality director. The plan had no target for Scope 3 emissions, which come mostly from producing the "
             "virgin resin Ondaval buys, nor for the food safety of recycled material. In 2026, for the first time, Ondaval ran a materiality "
-            "assessment (análisis de materialidad) with 140 customers, employees, suppliers, banks, NGOs and neighbours (Exhibit 2)."),
+            "assessment with 140 customers, employees, suppliers, banks, NGOs and neighbours (Exhibit 2)."),
         sec(4, "Three options",
             "Management has put three options to the board (Exhibit 3). The first is to keep buying recycled resin on the market and pay the "
             "premium; suppliers can guarantee at most 22% recycled content by 2028. The second is a recycling plant in a joint venture (60% "
@@ -397,18 +397,18 @@ N07 = dict(
              answer=ans(
                  "Six short lines (factor, evidence, rating), then the profile in one sentence, the two key factors and the link to two of "
                  "the five forces.",
-                 ["<b>Political (político):</b> EU drive against plastic waste; the packaging regulation makes recyclability compulsory and sets "
+                 ["<b>Political:</b> EU drive against plastic waste; the packaging regulation makes recyclability compulsory and sets "
                   "minimum recycled content from 2030. Negative for laggards, positive for whoever gets there first (−/+).",
-                  "<b>Economic (económico):</b> Spanish tax: 40,000 t × 86% non-recycled × €450/t = €15.5m invoiced in 2026; rPET costs €400/t "
+                  "<b>Economic:</b> Spanish tax: 40,000 t × 86% non-recycled × €450/t = €15.5m invoiced in 2026; rPET costs €400/t "
                   "more than virgin; banks price ESG (−0.15 pp) and a fund brings capital with ESG conditions (−).",
                   "<b>Social (sociocultural):</b> consumers reject plastic; the three largest customers promise 30% recycled content by 2028; "
                   "one customer moved 9% of its trays to cardboard; NGO campaign on pellets (−−).",
-                  "<b>Technological (tecnológico):</b> food-grade recycling of trays and moulded fibre are maturing; Ondaval's thin-wall "
+                  "<b>Technological:</b> food-grade recycling of trays and moulded fibre are maturing; Ondaval's thin-wall "
                   "technology already saves 12% of material (+/−).",
-                  "<b>Ecological (ecológico):</b> the footprint is mainly Scope 3 (resin); microplastics are a growing concern (−).",
+                  "<b>Ecological:</b> the footprint is mainly Scope 3 (resin); microplastics are a growing concern (−).",
                   "<b>Legal (legal):</b> tax law, EU regulation, food-contact rules for recycled plastic, ESG reporting and double materiality "
                   "asked by the fund (−).",
-                  "<b>Strategic profile (perfil estratégico):</b> most factors are negative today. The two that matter most are legal-political "
+                  "<b>Strategic profile:</b> most factors are negative today. The two that matter most are legal-political "
                   "(regulation sets the dates) and social (customers' commitments turn recycled content into a condition for keeping contracts).",
                   "<b>Five forces.</b> Suppliers of rPET gain power: scarce input, contracts taken by bottle makers, a €400/t premium; this is "
                   "the motive for integrating backwards. Customers gain power: concentrated (top five = 58% of sales) and able to switch to a "
@@ -416,7 +416,7 @@ N07 = dict(
                  "The environment rewards the first packaging maker that secures recycled resin and punishes those that only comply. "
                  "Ondaval should treat recycled content as a competitive variable, not a compliance cost.")),
         dict(pts=2.0, topic="Materiality matrix",
-             stem="Build the materiality matrix (matriz de materialidad) with Exhibit 2: axes, the 3.5 threshold and the issues in each "
+             stem="Build the materiality matrix with Exhibit 2: axes, the 3.5 threshold and the issues in each "
                   "quadrant. Which issues are material? Compare with the 2022 plan: which material issues had no target, and which issue is "
                   "a trap if you only look at the business axis? Explain double materiality.",
              answer=ans(
@@ -432,7 +432,7 @@ N07 = dict(
                   "<b>The trap: pellet loss.</b> With 2.4 on the business axis it falls out under the company's rule, yet incidents rose from "
                   "3 to 5 against a target of 0, an NGO and the press are on it, and such issues tend to become regulation, fines and "
                   "customer audits. Health and safety is similar: 12.8 accidents per million hours against a 10.0 target.",
-                  "<b>Double materiality (doble materialidad).</b> An issue is material if it matters for the company's impact on people and "
+                  "<b>Double materiality.</b> An issue is material if it matters for the company's impact on people and "
                   "the planet (inside-out) <i>or</i> for the company's financial value (outside-in). The “both axes” rule is too narrow: under "
                   "double materiality F and G are material too."],
                  "Material list for the strategy and the fund: A, B, C, D, E plus F and G. Set targets for the three without one: Scope 3, "
@@ -463,11 +463,11 @@ N07 = dict(
                   "(about €180k per percentage point: 400 t × €450). But buying 20,160 t more rPET at +€400/t costs €8.1m: the tax only applies "
                   "to the 42% of tonnes sold in Spain (40 / 96), so it does not pay for the premium on its own. Recycled content needs cheaper "
                   "rPET or a better price, not just the tax.",
-                  "<b>Circular economy (economía circular) levers.</b> Reduce: extend thin-wall to all lines (12% less material). Design for "
+                  "<b>Circular economy levers.</b> Reduce: extend thin-wall to all lines (12% less material). Design for "
                   "recycling: single-material packs, from 78% to 100% of references. Recycle in a closed loop: collect used trays and turn them "
                   "into food-grade flakes (option 2). Reuse: returnable transport crates for B2B customers. Substitute where it fits: fibre for "
                   "some meat trays.",
-                  "<b>Decarbonisation (descarbonización) levers.</b> Scope 2: sign the PPA (31% → 100% renewable). Scope 1: electrify heating, "
+                  "<b>Decarbonisation levers.</b> Scope 2: sign the PPA (31% → 100% renewable). Scope 1: electrify heating, "
                   "replace old extruders. Scope 3: recycled content, low-carbon resin from suppliers, logistics. Measure each product with a "
                   "life cycle assessment (LCA) so customers get the product footprint they ask for."],
                  "The biggest single lever on both circularity and carbon is recycled content; the PPA is the quickest win for the "
@@ -507,7 +507,7 @@ N07 = dict(
                   "40 thousand t CO2e less Scope 3. Risks: technology, collecting enough used trays, governing the JV.",
                   "<b>Option 3, fibre trays.</b> €30m for 8,000 t, 8 / 96 = 8.3% of volume, margin unknown, a new capability. It hedges the "
                   "cardboard threat but does not solve the 92% of the business that stays plastic.",
-                  "<b>Vertical integration (integración vertical).</b> Option 2 is backward integration into a supplier activity. The "
+                  "<b>Vertical integration.</b> Option 2 is backward integration into a supplier activity. The "
                   "transaction cost view supports it: the input is scarce, quality-specific (food grade) and uncertain in price and supply, so "
                   "using the market is expensive and risky. The JV shares the capex and brings the partner's collection know-how that Ondaval "
                   "lacks."],
@@ -561,10 +561,10 @@ N08 = dict(
             "Recadia earns a 28% commission on the restaurant bill (the average order is €24) plus a €2.20 delivery fee paid by the customer. "
             "Its website opens with its purpose: “Your city, delivered in 30 minutes, fairly for everyone who makes it possible.”"),
         sec(2, "The rider law and the hybrid model",
-            "Until 2021 Recadia's riders were self-employed (autónomos). That year Spain's rider law (Ley Rider) presumed an employment "
+            "Until 2021 Recadia's riders were self-employed. That year Spain's rider law (Ley Rider) presumed an employment "
             "relationship for delivery workers organised through a digital platform, and gave workers' representatives the right to be "
             "informed about the algorithms that affect their working conditions. Recadia chose a hybrid model. It hired 1,400 riders as "
-            "part-time employees on 25-hour contracts and bought the rest of its capacity from 23 subcontracted fleet companies (flotas), which "
+            "part-time employees on 25-hour contracts and bought the rest of its capacity from 23 subcontracted fleet companies, which "
             "provide 2,500 riders and are paid €13.20 per rider-hour. An employed rider costs Recadia €15.80 per hour, including social "
             "security, equipment and insurance. Fleet riders wear Recadia's jacket and box, use its app and receive their orders from its "
             "algorithm, but they are hired, paid and dismissed by the fleets."),
@@ -579,7 +579,7 @@ N08 = dict(
             "score punishes illness, rain and riding safely. Monthly turnover is 4.5% among employees and 11.8% among fleet riders."),
         sec(4, "Autumn 2026",
             "In September the labour inspectorate (Inspección de Trabajo) concluded that the fleet riders were in fact Recadia's workers, "
-            "supplied illegally through the fleets (cesión ilegal de trabajadores), and proposed a fine of €9.6m plus €21m of unpaid social "
+            "supplied illegally through the fleets, and proposed a fine of €9.6m plus €21m of unpaid social "
             "security contributions for 2022–2025. Recadia can appeal; no court ruling is expected before 2028. The main union demands direct "
             "hiring of all riders, the information on the algorithm that the law grants and the end of the excellence score, and it has called "
             "a strike for the week before Christmas. The three largest fleet companies depend on Recadia for 90% of their revenue, and one has "
@@ -640,7 +640,7 @@ N08 = dict(
              stem="Identify Recadia's main stakeholders and classify them with Mitchell's model (power, legitimacy, urgency) and with the "
                   "power–interest grid. Who are the definitive stakeholders today, and how should Recadia manage each group?",
              answer=ans(
-                 "Define the three attributes, classify each stakeholder (grupo de interés) with evidence, then place them on the power–interest "
+                 "Define the three attributes, classify each stakeholder with evidence, then place them on the power–interest "
                  "grid and give one line of action per quadrant.",
                  ["<b>Mitchell's attributes:</b> power to impose its will, legitimacy of its claim, urgency of its claim. A group with all three "
                   "is a definitive stakeholder; with two it is dominant (power + legitimacy), dependent (legitimacy + urgency) or dangerous "
@@ -664,21 +664,21 @@ N08 = dict(
                   "appraisal, compensation, development and retention, labour relations and exit) to Recadia's riders. For each stage, "
                   "compare employed and fleet riders with the evidence of Exhibit 1 and say what fails.",
              answer=ans(
-                 "One line per stage of the HR cycle (ciclo de gestión de RRHH), each with a number from the case, then the overall diagnosis.",
-                 ["<b>Planning (planificación).</b> Fleets are used as a buffer for peaks: 3.00 of 4.85 million rider-hours, 62%, come from "
+                 "One line per stage of the HR cycle, each with a number from the case, then the overall diagnosis.",
+                 ["<b>Planning.</b> Fleets are used as a buffer for peaks: 3.00 of 4.85 million rider-hours, 62%, come from "
                   "fleets. There is no workforce plan by city and hour that could cover peaks with employees.",
-                  "<b>Recruitment and selection (reclutamiento y selección).</b> Employees: online, €420 per hire. Fleets: word of mouth, riders "
+                  "<b>Recruitment and selection.</b> Employees: online, €420 per hire. Fleets: word of mouth, riders "
                   "without permits found in Valencia (legal risk). Replacement hires a year: employees 1,400 × 4.5% × 12 = 756 (€0.32m); "
                   "fleets 2,500 × 11.8% × 12 = 3,540, so the fleet workforce is replaced 1.4 times a year.",
-                  "<b>Induction and training (formación).</b> 12 hours against 2, and it shows: accidents 4.0 vs 9.5 per 100 riders, late "
+                  "<b>Induction and training.</b> 12 hours against 2, and it shows: accidents 4.0 vs 9.5 per 100 riders, late "
                   "deliveries 6% vs 13%, complaints 3.1 vs 7.4 per 1,000 orders.",
-                  "<b>Performance appraisal (evaluación del desempeño).</b> Nobody appraises riders: the algorithm ranks them. Six coordinators "
+                  "<b>Performance appraisal.</b> Nobody appraises riders: the algorithm ranks them. Six coordinators "
                   "for 3,900 riders, one per 650.",
-                  "<b>Compensation (retribución).</b> Employees: hourly wage plus €0.40 per order above two an hour. Fleet riders: unknown "
+                  "<b>Compensation.</b> Employees: hourly wage plus €0.40 per order above two an hour. Fleet riders: unknown "
                   "per-order pay. The score rewards speed and acceptance, not safety or care.",
-                  "<b>Development and retention.</b> No career path (rider, team captain, coordinator), no emotional salary (salario emocional) "
+                  "<b>Development and retention.</b> No career path (rider, team captain, coordinator), no emotional salary "
                   "beyond choosing shifts, so turnover stays high.",
-                  "<b>Labour relations and exit (relaciones laborales).</b> The union's legal request for information on the algorithm was "
+                  "<b>Labour relations and exit.</b> The union's legal request for information on the algorithm was "
                   "ignored three times; exits are not managed."],
                  "Recadia runs two workforces. The fleet tier concentrates turnover, accidents, complaints and legal risk: the HR cycle must "
                  "be one for all riders, whatever contract model is chosen.")),
@@ -742,8 +742,8 @@ N08 = dict(
                   "manages its riders and with its strategy? What would make it credible?",
              answer=ans(
                  "Define purpose and values, test them against the evidence, then say what turns a slogan into a commitment.",
-                 ["<b>Concepts.</b> The mission (misión) says what the company does, for whom and how; values (valores) guide behaviour and "
-                  "decisions; purpose (propósito) is the contribution beyond profit that gives meaning to the work. They only count if they "
+                 ["<b>Concepts.</b> The mission says what the company does, for whom and how; values guide behaviour and "
+                  "decisions; purpose is the contribution beyond profit that gives meaning to the work. They only count if they "
                   "guide hard decisions.",
                   "<b>The test fails.</b> Two classes of riders with different training (12 vs 2 hours) and safety (4.0 vs 9.5 accidents); an "
                   "opaque score; information denied to the union three times; riders without permits in the fleets; a fleet rider who does not "
@@ -816,7 +816,7 @@ N09 = dict(
         sec(3, "The case for the deal",
             "Tomás Orts sees the deal as the answer to seasonality: cities fill in winter, when his resorts are empty. Nuria Sempere's team "
             "and its advisers have valued Plazuela on its own (standalone) at €430m with a discounted cash flow model and have estimated the "
-            "synergies (sinergias) of putting both chains together (Exhibit 2). Cost synergies would come from purchasing for 12,900 rooms, "
+            "synergies of putting both chains together (Exhibit 2). Cost synergies would come from purchasing for 12,900 rooms, "
             "shared central services and moving bookings from OTAs to the direct channel. Revenue synergies would come from offering city "
             "stays to Orvalia Club members, selling winter incentive trips and conferences in the resorts to Plazuela's corporate clients, and "
             "reopening three mainland resorts in winter for events. The deal would be financed with €350m of new bank debt and €180m of equity "
@@ -892,10 +892,9 @@ N09 = dict(
                   "numbers for the strategic logic of the deal, and state its main strategic doubt.",
              answer=ans(
                  "Classify the move first, then the arguments for it with numbers, then the doubt that could make the classification wrong.",
-                 ["<b>Classification.</b> Same industry, bought rather than built: horizontal growth through external development (desarrollo "
-                  "externo). In Ansoff's matrix (matriz de Ansoff) it is market development (new segments: business travel, events, city breaks; "
+                 ["<b>Classification.</b> Same industry, bought rather than built: horizontal growth through external development. In Ansoff's matrix it is market development (new segments: business travel, events, city breaks; "
                   "new places: cities and Portugal) with a different product, the urban hotel, so it sits on the border with related "
-                  "diversification (diversificación relacionada): the value must come from shared resources (loyalty club, purchasing, "
+                  "diversification: the value must come from shared resources (loyalty club, purchasing, "
                   "distribution, know-how).",
                   "<b>Counter-seasonality.</b> Plazuela is 79% full in November–February when Orvalia's mainland hotels are at 48%, and 66% in "
                   "July–August when Orvalia is at 92%. Together: revenue €575m, EBITDA €136m; Plazuela would be 165 / 575 = 28.7% of revenue, "
@@ -919,12 +918,12 @@ N09 = dict(
                  ["<b>Classification.</b> Cost (economies of scale): purchasing €4.0m, central services €3.5m, OTA commissions €2.5m. Revenue: "
                   "Club city stays, winter events and incentive trips (€6.0m). Others, not in the numbers: steadier cash flows across the year, "
                   "diversification, talent (revenue management), technology and a younger brand.",
-                  "<b>Premium (prima de adquisición).</b> 530 − 430 = €100m, that is 100 / 430 = 23.3% over the standalone value.",
+                  "<b>Premium.</b> 530 − 430 = €100m, that is 100 / 430 = 23.3% over the standalone value.",
                   "<b>After-tax synergies.</b> Cost 10.0 × 75% = €7.5m a year; revenue 6.0 × 75% = €4.5m a year. As perpetuities at 10%: "
                   "7.5 / 0.10 = €75m and 4.5 / 0.10 = €45m, €120m in total.",
                   "<b>Phasing.</b> In year 1 Orvalia misses half the cost synergies (3.75) and all the revenue synergies (4.5): 8.25, worth "
                   "8.25 / 1.10 = €7.5m today.",
-                  "<b>NPV of synergies (valor actual neto).</b> 120 − 7.5 − 20 (integration) = €92.5m. Against a €100m premium, the deal destroys "
+                  "<b>NPV of synergies.</b> 120 − 7.5 − 20 (integration) = €92.5m. Against a €100m premium, the deal destroys "
                   "100 − 92.5 = €7.5m of value even if every synergy is delivered.",
                   "<b>With a 50% haircut on revenue synergies</b> (prudent, as they are the least certain): revenue 2.25 a year → €22.5m; year-1 "
                   "shortfall 3.75 + 2.25 = 6.0 → 6.0 / 1.10 = €5.5m; NPV = 75 + 22.5 − 5.5 − 20 = €72.0m. The deal destroys about €28m.",
@@ -984,10 +983,10 @@ N09 = dict(
                  "A short comparison with numbers, then the condition under which each option wins.",
                  ["<b>Acquisition.</b> €550m (530 + 20) for 38 + 16 = €54m of EBITDA at run rate: 550 / 54 = 10.2 times EBITDA, in about two "
                   "years. Full control, low reversibility, the highest risk (price, debt, integration).",
-                  "<b>Alliance (alianza estratégica).</b> A long-term commercial contract: 3.0 − 0.5 = €2.5m a year with no capital, in one year, "
+                  "<b>Alliance.</b> A long-term commercial contract: 3.0 − 0.5 = €2.5m a year with no capital, in one year, "
                   "fully reversible, little control. It tests the riskiest assumption of the deal, the revenue synergies from Club members and "
                   "events, at almost no cost.",
-                  "<b>Organic growth (desarrollo interno).</b> €60m for €12m of EBITDA = 5.0 times, the cheapest per euro, but only from 2032, "
+                  "<b>Organic growth.</b> €60m for €12m of EBITDA = 5.0 times, the cheapest per euro, but only from 2032, "
                   "and it needs urban know-how Orvalia does not have; the leases lock it in for 15–20 years. No sharing of profits and no "
                   "cultures to merge, as the course notes, but slow.",
                   "<b>When each wins.</b> Acquisition: only at a price below the walk-away (about €500m) and with Plazuela's team retained. "
@@ -1037,10 +1036,10 @@ N10 = dict(
     context=[
         sec(1, "A bottler in Jaén",
             "Aceites Valcorza was founded in 1962 by Manuel Valcorza as a trader of bulk olive oil and became a bottler with its own brand in "
-            "the 1980s. Today it buys bulk oil from about 40 cooperative mills (almazaras) in Jaén and Córdoba, blends it, refines part of it "
+            "the 1980s. Today it buys bulk oil from about 40 cooperative mills in Jaén and Córdoba, blends it, refines part of it "
             "and bottles it in its plant near Jaén. In 2026 it sold 62,000 tonnes, with revenue of €310m, EBITDA of €17.0m (5.5% of revenue) "
             "and 410 employees. It has four businesses (Exhibit 2): the Valcorza brand in Spanish supermarkets, well known in Andalusia and "
-            "Madrid; private-label oil (marca blanca) for two of the largest Spanish supermarket chains, which is 55% of its volume; branded "
+            "Madrid; private-label oil for two of the largest Spanish supermarket chains, which is 55% of its volume; branded "
             "extra virgin olive oil (EVOO) exported to the United States, Mexico and China; and bulk sales and by-products. The CEO is Manuel "
             "Valcorza, the founder's son, aged 61. His daughter Inés, 34, runs exports and is expected to succeed him; the CFO, Rafael Moya, "
             "came from a food multinational."),
@@ -1141,7 +1140,7 @@ N10 = dict(
              answer=ans(
                  "Theory in three lines, option A with numbers, option B with numbers, then the comparison (what is bought, at what risk, with "
                  "what debt).",
-                 ["<b>Transaction cost view (costes de transacción).</b> Every market transaction has costs: searching, negotiating, "
+                 ["<b>Transaction cost view.</b> Every market transaction has costs: searching, negotiating, "
                   "contracting, monitoring, enforcing and making investments specific to the partner. A firm should integrate when these exceed "
                   "the internal administrative costs of doing the activity itself (Ct &gt; Cadm), which is likely when the asset is specific, "
                   "uncertainty is high and transactions are frequent. Long-term contracts and alliances are hybrids in between.",
@@ -1166,11 +1165,11 @@ N10 = dict(
                   "per euro invested). Which two would you prioritise, and why?",
              answer=ans(
                  "Classify each option, compute gross profit and gross profit per euro, rank, choose two.",
-                 ["<b>G0, market penetration (penetración):</b> same product, same market. 55 × 5% = €2.75m of gross profit with no investment, "
+                 ["<b>G0, market penetration:</b> same product, same market. 55 × 5% = €2.75m of gross profit with no investment, "
                   "but at a 5% margin, quarterly price revision (the problem of 2024) and more dependence on supermarkets.",
-                  "<b>G1, market development (desarrollo de mercados):</b> same product, new market. 40 × 26% = €10.4m a year for €9m: "
+                  "<b>G1, market development:</b> same product, new market. 40 × 26% = €10.4m a year for €9m: "
                   "10.4 / 9 = €1.16 of gross profit a year per euro invested.",
-                  "<b>G2, product development (desarrollo de productos):</b> new formats, same market. 12 × 22% = €2.64m for €3m: €0.88 per euro.",
+                  "<b>G2, product development:</b> new formats, same market. 12 × 22% = €2.64m for €3m: €0.88 per euro.",
                   "<b>G3, related diversification:</b> new product, new market (pharmacies). 10 × 45% = €4.5m for €6m: €0.75 per euro.",
                   "<b>G4, unrelated diversification:</b> €2.4m of cash for €28m: €0.09 per euro, about a tenth of the others.",
                   "<b>Ranking by return:</b> G1 (1.16) &gt; G2 (0.88) &gt; G3 (0.75) &gt; G4 (0.09); G0 needs no capital but adds the most "
@@ -1185,7 +1184,7 @@ N10 = dict(
                  "Test each option against the sources of synergy of related and unrelated diversification.",
                  ["<b>Cosmetics: related, but only partly.</b> It can share resources: raw material (olive leaves and mill residues, accessible "
                   "through the cooperatives of option B), the image of Andalusian olive quality and some R&amp;D on olive compounds: economies "
-                  "of scope (economías de alcance). But the channel (pharmacies), the customer and the regulation are new, so the synergy is "
+                  "of scope. But the channel (pharmacies), the customer and the regulation are new, so the synergy is "
                   "real but small; a partnership with a cosmetics laboratory would capture it at lower risk.",
                   "<b>Solar farm: unrelated.</b> It shares nothing with oil: no customers, channels, skills or market power. In unrelated "
                   "diversification value can only come from the parent (parenting, restructuring, portfolio management), and Valcorza has no "
@@ -1215,7 +1214,7 @@ N10 = dict(
                   "<b>Exports: differentiation with focus</b> on premium traceable EVOO: €56m / 8 = €7.0/kg, margin 26%, +14% a year. "
                   "18% of revenue (56 / 310) but 35% of gross profit (14.6 / 41.6).",
                   "<b>Bulk: commodity</b>, no strategy beyond selling at market price.",
-                  "<b>Stuck in the middle (atrapado en el medio).</b> Yes, the risk is real: 55% of volume is a cost business in which Valcorza "
+                  "<b>Stuck in the middle.</b> Yes, the risk is real: 55% of volume is a cost business in which Valcorza "
                   "has no cost advantage, run in the same plant and with the same spot sourcing as a premium brand. Private-label bottles compete "
                   "with Valcorza's own brand on the same shelf and the 2024 crisis showed who carries the price risk."],
                  "Make differentiation the strategy: premium, traceable oil for the brand and exports. Keep private label only with prices "
@@ -1260,18 +1259,18 @@ N11 = dict(
     source=SOURCE,
     context=[
         sec(1, "A mutual that crossed the Atlantic",
-            "Alcotán Seguros is a Spanish mutual insurer (mutua) founded in Valladolid in 1932 by transport cooperatives. It has no "
-            "shareholders: it belongs to its 1.9 million policyholders (mutualistas), who elect most of its board in their assembly, and it can "
+            "Alcotán Seguros is a Spanish mutual insurer founded in Valladolid in 1932 by transport cooperatives. It has no "
+            "shareholders: it belongs to its 1.9 million policyholders, who elect most of its board in their assembly, and it can "
             "only increase its capital from retained profits or subordinated debt. It sells non-life insurance (motor 46% of premiums, home "
             "28%, small business 16%, health 10%) through 2,600 exclusive agents who are the heart of its culture: “the agent is the "
-            "customer's adviser”. In 2023 it wrote €2.0bn of gross premiums (primas emitidas) with 4,100 employees and a combined ratio "
-            "(ratio combinado: claims plus expenses over premiums) of 94%. With the Spanish motor market in a price war, the CEO, Ignacio "
+            "customer's adviser”. In 2023 it wrote €2.0bn of gross premiums with 4,100 employees and a combined ratio "
+            "(claims plus expenses over premiums) of 94%. With the Spanish motor market in a price war, the CEO, Ignacio "
             "Larrauri, a former CFO, launched the plan “Alcotán América” in 2022: by 2027, 25% of premiums should come from Latin America."),
         sec(2, "Three countries, three ways in",
             "<i>Colombia (2023).</i> Alcotán paid €210m for 70% of Tequendal Seguros, a Bogotá insurer of motor and small businesses with "
             "1,100 employees that sells through 900 independent brokers and agents. The founding family kept 30% and a seat on the board. In "
             "2025 the Colombian supervisor raised capital requirements and Alcotán had to inject €60m more. <i>Peru (2024).</i> Alcotán "
-            "created a new licensed insurer and signed a ten-year exclusive bancassurance (bancaseguros) agreement with Banco Costandina, a "
+            "created a new licensed insurer and signed a ten-year exclusive bancassurance agreement with Banco Costandina, a "
             "mid-sized bank with 380 branches and 2.4 million customers, which sells Alcotán's home insurance and the credit-life cover linked "
             "to its loans. Alcotán paid the bank €45m upfront for access and pays it 28% of premiums as commission; the new insurer needed €30m "
             "of capital. <i>Panama (2024).</i> A hub of 40 people writing large corporate risks and reinsurance for Central America, with €12m "
@@ -1368,18 +1367,18 @@ N11 = dict(
                   "the weakest link?",
              answer=ans(
                  "One line per S with evidence; group hard and soft; choose and justify the weakest link.",
-                 ["<b>Strategy (estrategia).</b> A volume goal (25% of premiums by 2027) without saying what kind of insurer Alcotán wants to be in "
+                 ["<b>Strategy.</b> A volume goal (25% of premiums by 2027) without saying what kind of insurer Alcotán wants to be in "
                   "the region; three different models at once (acquisition, bancassurance, hub). Result: 330 / (2,060 + 330) = 13.8% of premiums "
                   "against 420 / (2,050 + 420) = 17.0% planned, and losses in all three countries.",
-                  "<b>Structure (estructura).</b> Functional and centralised; a six-person department under the CFO with no authority over the "
+                  "<b>Structure.</b> Functional and centralised; a six-person department under the CFO with no authority over the "
                   "functions that decide; products take 7–8 months against 3 in Spain.",
-                  "<b>Systems (sistemas).</b> Bonuses 70% on premium growth; no combined ratio, capital or conduct indicators; a monthly report "
+                  "<b>Systems.</b> Bonuses 70% on premium growth; no combined ratio, capital or conduct indicators; a monthly report "
                   "of premiums and policies; a Spanish IT core that cannot handle Peruvian invoicing; two systems in Colombia.",
-                  "<b>Shared values (valores compartidos).</b> “The agent is the customer's adviser” does not fit a bank that owns the customer; "
+                  "<b>Shared values.</b> “The agent is the customer's adviser” does not fit a bank that owns the customer; "
                   "mutual prudence clashes with the growth push; members question paying for Lima.",
-                  "<b>Style (estilo).</b> Madrid-centred and slow: the CEO visits twice a year, the board reviews the region once a year.",
+                  "<b>Style.</b> Madrid-centred and slow: the CEO visits twice a year, the board reviews the region once a year.",
                   "<b>Staff (personal).</b> Expatriate CEOs without local or bank experience; turnover 19% and 24%; Peru has 2 local actuaries.",
-                  "<b>Skills (habilidades).</b> Alcotán knows how to manage exclusive agents; it lacks bancassurance, broker management and local "
+                  "<b>Skills.</b> Alcotán knows how to manage exclusive agents; it lacks bancassurance, broker management and local "
                   "risk pricing.",
                   "<b>Hard and soft.</b> Hard: strategy, structure, systems. Soft: shared values, style, staff, skills.",
                   "<b>Weakest link: systems.</b> The premium-based bonus explains the two big failures: Colombia reached 238 / 220 = 108% of plan "
@@ -1414,14 +1413,14 @@ N11 = dict(
                   "control system pushed managers into behaviours against the strategy.",
              answer=ans(
                  "Today's type, the numbers, the type each unit should be, the dysfunctional behaviours.",
-                 ["<b>Today: revenue centres (centros de ingresos).</b> Countries are judged on premiums (70% of the bonus), not on costs, "
+                 ["<b>Today: revenue centres.</b> Countries are judged on premiums (70% of the bonus), not on costs, "
                   "claims or capital.",
                   "<b>Underwriting result</b> = premiums × (100% − combined ratio): Colombia 238 × −9% = −€21.4m; Peru 74 × −7% = −€5.2m; Panama "
                   "18 × −3% = −€0.5m; Latin America −€27.1m, against +€123.6m in Spain (2,060 × 6%).",
                   "<b>Return on capital invested</b> (underwriting result / capital): Colombia −21.4 / 270 = −7.9%; Peru −5.2 / 75 = −6.9%; "
                   "Panama −0.5 / 12 = about −4%; region −27.1 / 357 = −7.6%.",
-                  "<b>What they should be.</b> Colombia and Peru: investment centres (centros de inversión), judged on return on the capital "
-                  "they consume, because capital is the scarce resource of a mutual. Panama: a profit centre (centro de beneficios).",
+                  "<b>What they should be.</b> Colombia and Peru: investment centres, judged on return on the capital "
+                  "they consume, because capital is the scarce resource of a mutual. Panama: a profit centre.",
                   "<b>Behaviours against the strategy.</b> Colombia cut prices 12% to reach 108% of the premium plan and lost €21.4m. Peru let the "
                   "bank push credit-life: 31% cancellations, 9.8 complaints per 10,000 policies and a supervisor inquiry. Nobody owned capital "
                   "(“the capital is Madrid's problem”). The course calls this an inappropriate measure: easy to count, wrong behaviour.",
@@ -1460,15 +1459,15 @@ N11 = dict(
                   "indicators with targets, linked in a strategy map. Show how it corrects the problems of the current premium-based system.",
              answer=ans(
                  "Four perspectives built from the bottom up, targets anchored in Exhibit 1, the strategy map in one line, then the correction.",
-                 ["<b>Learning and growth (aprendizaje y crecimiento):</b> local capability. Local actuaries in Peru 2 → 8; local staff turnover "
+                 ["<b>Learning and growth:</b> local capability. Local actuaries in Peru 2 → 8; local staff turnover "
                   "24% → 12% in Peru and 19% → 10% in Colombia; bank staff trained in insurance sales.",
-                  "<b>Internal processes (procesos internos):</b> fast and fair local products. Months to launch a product 8 → 3; 100% of tariffs "
+                  "<b>Internal processes:</b> fast and fair local products. Months to launch a product 8 → 3; 100% of tariffs "
                   "priced with local data; 100% of credit-life sales with information and free choice of insurer.",
-                  "<b>Customers (clientes):</b> keep customers and partners. First-year cancellations in Peru 31% → 15%; complaints per 10,000 "
+                  "<b>Customers:</b> keep customers and partners. First-year cancellations in Peru 31% → 15%; complaints per 10,000 "
                   "policies 9.8 → 3.0; satisfaction of brokers and of the bank.",
-                  "<b>Financial (financiera):</b> profitable growth. Combined ratio ≤ 99% in Colombia (109% today) and ≤ 100% in Peru (107%); "
+                  "<b>Financial:</b> profitable growth. Combined ratio ≤ 99% in Colombia (109% today) and ≤ 100% in Peru (107%); "
                   "return on capital from −7.6% to positive; premiums €420m (the 2026 plan) only as a third indicator.",
-                  "<b>Strategy map (mapa estratégico):</b> local talent and systems → fast local products and fair selling → loyal customers, "
+                  "<b>Strategy map:</b> local talent and systems → fast local products and fair selling → loyal customers, "
                   "satisfied partners and supervisor → profitable premiums and a return on capital.",
                   "<b>What it corrects.</b> Today 70% of the bonus rewards premiums and nothing measures capital, claims or conduct. Proposed "
                   "bonus weights: 40% combined ratio and return on capital, 30% customers and conduct, 30% premium growth."],

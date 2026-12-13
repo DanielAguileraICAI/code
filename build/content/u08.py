@@ -7,7 +7,7 @@ TITLE = "Competing through technology, sustainability and talent"
 SHORT = "Technology, ESG, talent"
 
 INTRO = [
-    "Modules 6 to 8 of the course add three <b>levers</b> (palancas) to the competitive and corporate strategies of Units 6 and 7: "
+    "Modules 6 to 8 of the course add three <b>levers</b> to the competitive and corporate strategies of Units 6 and 7: "
     "<b>technology</b> (the Netflix case), <b>sustainability</b> (Ikea) and <b>talent</b> (Glovo). None of them is a strategy on its own: each "
     "one lowers cost, raises the customer's willingness to pay or opens new growth, and the exam wants you to say which, with a number.",
     "In a case they appear as questions like: which digital business model does the company follow and where should it move; which "
@@ -20,14 +20,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Digital business model (modelo de negocio digital, DBM)", "MIT CISR grid that crosses knowledge of the end customer with business design (value chain or ecosystem): supplier, omnichannel, modular producer, ecosystem driver."),
-    ("Platform and ecosystem (plataforma y ecosistema)", "a platform matches two or more groups and grows with network effects; the ecosystem is the coordinated network of firms, devices and customers around it."),
+    ("Digital business model (DBM)", "MIT CISR grid that crosses knowledge of the end customer with business design (value chain or ecosystem): supplier, omnichannel, modular producer, ecosystem driver."),
+    ("Platform and ecosystem", "a platform matches two or more groups and grows with network effects; the ecosystem is the coordinated network of firms, devices and customers around it."),
     ("ESG", "environmental, social and governance criteria that investors and regulators use to judge a company beyond its financial results."),
-    ("SDGs (ODS)", "the UN's 17 Sustainable Development Goals, adopted in 2015 for 2030; a company picks the few it contributes to most."),
-    ("Materiality (materialidad)", "the sustainability topics that matter both to the business and to its stakeholders; they go into strategy, targets and the report."),
-    ("Circular economy (economía circular)", "keeping products and materials in use through reuse, repair, remanufacturing and recycling instead of take, make and dispose."),
-    ("From hire to retire (ciclo de RRHH)", "the whole employee cycle: planning, recruitment, selection, orientation, training, appraisal, pay, career and exit."),
-    ("Performance appraisal (evaluación del desempeño)", "judging how people perform against standards of behaviour or results, to train, pay and promote them."),
+    ("SDGs", "the UN's 17 Sustainable Development Goals, adopted in 2015 for 2030; a company picks the few it contributes to most."),
+    ("Materiality", "the sustainability topics that matter both to the business and to its stakeholders; they go into strategy, targets and the report."),
+    ("Circular economy", "keeping products and materials in use through reuse, repair, remanufacturing and recycling instead of take, make and dispose."),
+    ("From hire to retire", "the whole employee cycle: planning, recruitment, selection, orientation, training, appraisal, pay, career and exit."),
+    ("Performance appraisal", "judging how people perform against standards of behaviour or results, to train, pay and promote them."),
 ]
 
 SM_BIG = dict(
@@ -156,7 +156,7 @@ CHAPTERS = [
         steps=[dict(
             id="u8-dbm",
             title="Supplier, omnichannel, modular producer, ecosystem driver",
-            kp="The digital business model framework (marco DBM) of MIT CISR (Weill and Woerner) asks two questions about any company: how much "
+            kp="The digital business model framework of MIT CISR (Weill and Woerner) asks two questions about any company: how much "
                "does it know about its <b>end customer</b>, and does it run its own <b>value chain</b> or orchestrate an <b>ecosystem</b> of "
                "partners? Crossing the answers gives four models, supplier, omnichannel, modular producer and ecosystem driver, each winning with a "
                "different digital advantage. In MIT's surveys ecosystem drivers lead in revenue growth and margin and suppliers trail, which is why "
@@ -240,10 +240,10 @@ CHAPTERS = [
         steps=[dict(
             id="u8-platforms",
             title="How platforms, D2C and subscriptions make money",
-            kp="Digital business models earn money in three ways that traditional firms do not. A <b>platform</b> (plataforma) matches two or more "
+            kp="Digital business models earn money in three ways that traditional firms do not. A <b>platform</b> matches two or more "
                "groups, customers and sellers or providers, and takes a commission on each match; <b>direct-to-consumer</b> (D2C) sells without the "
                "retailer and keeps its margin in exchange for logistics, acquisition costs and the customer data; a <b>subscription</b> "
-               "(suscripción) charges every month and lives or dies by how long customers stay. Each model has its own arithmetic, and the exam "
+               "charges every month and lives or dies by how long customers stay. Each model has its own arithmetic, and the exam "
                "expects it in numbers.",
             fig=B.fig_plat_frame("en"),
             ft="The framework: pipeline or platform, and the contribution per order",
@@ -327,7 +327,7 @@ CHAPTERS = [
             title="From ESG and the SDGs to the topics that matter",
             kp="Sustainability enters strategy through three lenses. <b>ESG</b> (environmental, social and governance) is how investors, lenders "
                "and regulators judge a company beyond its accounts; the UN's 17 <b>Sustainable Development Goals</b> (SDGs), set in 2015 for 2030, "
-               "say where it can contribute; and the <b>materiality matrix</b> (matriz de materialidad) selects the few topics that matter both to "
+               "say where it can contribute; and the <b>materiality matrix</b> selects the few topics that matter both to "
                "stakeholders and to the business. Only the material topics become targets with an indicator, an owner and a budget, which is what "
                "separates a strategy from a list of good intentions.",
             fig=B.fig_esg_frame("en"),
@@ -402,9 +402,9 @@ CHAPTERS = [
         steps=[dict(
             id="u8-circular",
             title="Closing the loop and counting the carbon",
-            kp="The <b>circular economy</b> (economía circular) replaces the linear chain of take, make, use and dispose with loops that keep "
+            kp="The <b>circular economy</b> replaces the linear chain of take, make, use and dispose with loops that keep "
                "products and materials in use, and the <b>R-ladder</b> ranks those loops from refusing and reducing material down to recycling and "
-               "energy recovery. Carbon is counted with the same value-chain logic: emissions by <b>scope</b> (alcance), cut first where they are "
+               "energy recovery. Carbon is counted with the same value-chain logic: emissions by <b>scope</b>, cut first where they are "
                "largest, and offsets only for what cannot be cut. Together they turn the two big environmental topics of most companies into "
                "numbers a strategy can target.",
             fig=B.fig_circ_frame("en"),
@@ -484,7 +484,7 @@ CHAPTERS = [
         steps=[dict(
             id="u8-hr-cycle",
             title="The HR cycle and the five strategic HR decisions",
-            kp="Talent becomes a source of advantage only when the whole <b>HR cycle</b> (ciclo de RR. HH.), from hire to retire, works as one "
+            kp="Talent becomes a source of advantage only when the whole <b>HR cycle</b>, from hire to retire, works as one "
                "system that serves the strategy: planning how many people and which skills are needed, recruiting or cutting, selecting, "
                "developing, appraising, paying and retaining them until they leave. Above the cycle sit <b>five strategic HR decisions</b>, on "
                "selection, appraisal, incentives, management development and labour relations, which must fit the strategy and each other.",
@@ -570,8 +570,8 @@ CHAPTERS = [
         steps=[dict(
             id="u8-performance",
             title="Appraisal methods, goals and incentive design",
-            kp="<b>Performance appraisal</b> (evaluación del desempeño) judges how people perform against standards of behaviour or results, so "
-               "that the company can train, pay and promote them; <b>pay</b> (retribución) then turns that judgement into money and other rewards. "
+            kp="<b>Performance appraisal</b> judges how people perform against standards of behaviour or results, so "
+               "that the company can train, pay and promote them; <b>pay</b> then turns that judgement into money and other rewards. "
                "The method, the goals and the weights of the bonus decide what people actually do, which makes them strategy in disguise: what you "
                "measure and pay for is what you get.",
             fig=B.fig_perf_frame("en"),

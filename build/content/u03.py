@@ -21,14 +21,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("General environment (entorno general)", "macro factors that touch every firm and that no firm controls: PESTEL."),
-    ("Specific environment (entorno específico o competitivo)", "the industry: rivals, customers, suppliers, potential entrants and substitutes."),
-    ("Strategic profile (perfil estratégico del entorno)", "each key PESTEL variable scored from very negative to very positive; the dots draw the profile."),
-    ("Five forces (5 fuerzas de Porter)", "entrants, suppliers, buyers, substitutes and rivalry: together they set how much profit an industry can earn."),
-    ("Entry barriers (barreras de entrada)", "what makes entry costly: scale, capital, brand, switching costs, access to channels, regulation."),
-    ("Porter's Diamond (diamante de Porter)", "four determinants that explain why a country or region is competitive in an industry."),
-    ("Cluster (distrito industrial)", "firms and institutions in one activity and one place that make each other more productive and innovative."),
-    ("Strategic group (grupo estratégico)", "firms in an industry with similar strategies, separated from other groups by mobility barriers."),
+    ("General environment", "macro factors that touch every firm and that no firm controls: PESTEL."),
+    ("Specific environment", "the industry: rivals, customers, suppliers, potential entrants and substitutes."),
+    ("Strategic profile", "each key PESTEL variable scored from very negative to very positive; the dots draw the profile."),
+    ("Five forces", "entrants, suppliers, buyers, substitutes and rivalry: together they set how much profit an industry can earn."),
+    ("Entry barriers", "what makes entry costly: scale, capital, brand, switching costs, access to channels, regulation."),
+    ("Porter's Diamond", "four determinants that explain why a country or region is competitive in an industry."),
+    ("Cluster", "firms and institutions in one activity and one place that make each other more productive and innovative."),
+    ("Strategic group", "firms in an industry with similar strategies, separated from other groups by mobility barriers."),
 ]
 
 SM_BIG = dict(
@@ -154,11 +154,11 @@ CHAPTERS = [
         steps=[dict(
             id="u3-environments",
             title="Two layers of environment, and how a company keeps watch",
-            kp="The <b>general environment</b> (entorno general) is the socio-economic system around every firm: political, economic, "
+            kp="The <b>general environment</b> is the socio-economic system around every firm: political, economic, "
                "socio-cultural, technological, ecological and legal forces that no firm controls and few can predict. The <b>specific "
-               "environment</b> (entorno específico o competitivo) is the industry where the firm fights: rivals, customers, suppliers, potential "
-               "entrants and substitutes. An environment-aware company watches both through <b>scanning</b> (observación del entorno), "
-               "<b>monitoring</b> (control del entorno) and <b>competitive intelligence</b> (inteligencia competitiva), and turns what it sees "
+               "environment</b> is the industry where the firm fights: rivals, customers, suppliers, potential "
+               "entrants and substitutes. An environment-aware company watches both through <b>scanning</b>, "
+               "<b>monitoring</b> and <b>competitive intelligence</b>, and turns what it sees "
                "into forecasts and scenarios.",
             fig=B.fig_env_frame("en"),
             ft="The framework: two layers around the firm and three ways to watch",
@@ -229,7 +229,7 @@ CHAPTERS = [
             id="u3-pestel",
             title="Scoring the environment: PESTEL and the strategic profile",
             kp="<b>PESTEL</b> reviews six dimensions of the general environment: political, economic, socio-cultural, technological, ecological and "
-               "legal. The course turns the list into the <b>strategic profile of the environment</b> (perfil estratégico del entorno): fix the "
+               "legal. The course turns the list into the <b>strategic profile of the environment</b>: fix the "
                "scope, choose the key variables in each dimension and score each one for the company on five levels, from very negative (MN) "
                "through indifferent (I) to very positive (MP). Joining the scores draws the profile, and its extremes are the opportunities and "
                "threats that matter.",
@@ -301,10 +301,10 @@ CHAPTERS = [
         steps=[dict(
             id="u3-five-forces",
             title="How much profit the industry leaves: the five forces and their drivers",
-            kp="The <b>five forces</b> (5 fuerzas de Porter) explain why some industries earn more than others: the <b>threat of new entrants</b> "
-               "(amenaza de nuevos entrantes), the <b>bargaining power of suppliers</b> (poder de negociación de los proveedores) and of "
-               "<b>buyers</b> (de los clientes), the <b>threat of substitutes</b> (productos sustitutivos) and the <b>rivalry among existing "
-               "competitors</b> (rivalidad). Each force takes part of the value the industry creates, through lower prices or higher costs, so the "
+            kp="The <b>five forces</b> explain why some industries earn more than others: the <b>threat of new entrants</b>"
+               ", the <b>bargaining power of suppliers</b> and of "
+               "<b>buyers</b>, the <b>threat of substitutes</b> and the <b>rivalry among existing "
+               "competitors</b>. Each force takes part of the value the industry creates, through lower prices or higher costs, so the "
                "stronger the forces, the less profit is left for the firms.",
             fig=B.fig_ff_frame("en"),
             ft="The framework: five forces around the rivalry, with their drivers",
@@ -314,7 +314,7 @@ CHAPTERS = [
                 "analysis.",
             pts=[
                 ("Threat of new entrants", "Entrants bring new capacity and the wish to win share, so incumbents must keep prices low or spend to "
-                 "defend themselves, whether or not anyone actually enters. The threat depends on <b>entry barriers</b> (barreras de entrada): "
+                 "defend themselves, whether or not anyone actually enters. The threat depends on <b>entry barriers</b>: "
                  "economies of scale, differentiation and brand, capital needs, switching costs, access to channels and sites, cost advantages "
                  "independent of scale such as the best locations, regulation, and the reaction newcomers expect from incumbents. High barriers "
                  "protect profits until a new format goes around them."),
@@ -385,10 +385,10 @@ CHAPTERS = [
         steps=[dict(
             id="u3-diamond",
             title="Why a place breeds winners: Porter's Diamond and clusters",
-            kp="<b>Porter's Diamond</b> (diamante de Porter) explains why firms from some countries or regions lead an industry worldwide. Four "
+            kp="<b>Porter's Diamond</b> explains why firms from some countries or regions lead an industry worldwide. Four "
                "determinants reinforce each other: <b>factor conditions</b>, <b>demand conditions</b>, <b>related and supporting industries</b>, "
                "and <b>firm strategy, structure and rivalry</b>; government and chance act on all four from outside. Where the four meet in one "
-               "place they form a <b>cluster</b> (distrito industrial): firms, suppliers and institutions of one activity that make each other "
+               "place they form a <b>cluster</b>: firms, suppliers and institutions of one activity that make each other "
                "more productive and innovative.",
             fig=B.fig_diamond_frame("en"),
             ft="The framework: four determinants, government and chance, clusters",
@@ -464,9 +464,9 @@ CHAPTERS = [
         steps=[dict(
             id="u3-groups",
             title="Strategic groups, mobility barriers and reading a rival",
-            kp="A <b>strategic group</b> (grupo estratégico) is a set of firms in an industry that follow similar strategies on the key dimensions: "
+            kp="A <b>strategic group</b> is a set of firms in an industry that follow similar strategies on the key dimensions: "
                "price, range, scope, channel, service. The <b>strategic group map</b> places the firms on two of those dimensions. Groups are "
-               "separated by <b>mobility barriers</b> (barreras de movilidad), which protect a group's profits the way entry barriers protect an "
+               "separated by <b>mobility barriers</b>, which protect a group's profits the way entry barriers protect an "
                "industry. The closest rivals sit inside the group, and <b>competitor analysis</b> with <b>competitive intelligence</b> anticipates "
                "what they will do.",
             fig=B.fig_groups_frame("en"),
@@ -536,7 +536,7 @@ CHAPTERS = [
         steps=[dict(
             id="u3-sizing",
             title="Sizing a market two ways, then narrowing it to what you can win",
-            kp="<b>Market sizing</b> (tamaño de mercado) estimates how much customers spend in a market per year. <b>Top-down</b> starts from "
+            kp="<b>Market sizing</b> estimates how much customers spend in a market per year. <b>Top-down</b> starts from "
                "demand: the population, narrowed by the share in the segment and the share who buy, times purchases a year and price. "
                "<b>Bottom-up</b> starts from supply: the number of outlets times the volume of each and the price. Two independent estimates that "
                "agree make the number credible. Then the market is narrowed from <b>TAM</b> (total) to <b>SAM</b> (what the firm's offer can "

@@ -24,14 +24,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Contribution margin (margen de contribución)", "price minus variable cost per unit: what each extra sale adds to cover fixed costs."),
-    ("Break-even point (punto muerto)", "the volume at which revenue equals total cost: fixed costs / unit contribution."),
-    ("Degree of operating leverage (grado de apalancamiento operativo)", "contribution / EBIT: the % change in EBIT for each 1% change in sales."),
-    ("NPV (VAN)", "present value of future cash flows at the cost of capital, minus the investment; positive creates value."),
-    ("IRR (TIR)", "the discount rate at which NPV is zero; compare it with the cost of capital."),
+    ("Contribution margin", "price minus variable cost per unit: what each extra sale adds to cover fixed costs."),
+    ("Break-even point", "the volume at which revenue equals total cost: fixed costs / unit contribution."),
+    ("Degree of operating leverage", "contribution / EBIT: the % change in EBIT for each 1% change in sales."),
+    ("NPV", "present value of future cash flows at the cost of capital, minus the investment; positive creates value."),
+    ("IRR", "the discount rate at which NPV is zero; compare it with the cost of capital."),
     ("LTV / CAC", "the margin a customer brings over their life against what it cost to win them; aim above 3."),
     ("EBITDA", "operating profit before depreciation and amortisation; a rough measure of operating cash generation."),
-    ("ROE (rentabilidad financiera)", "net income / equity; DuPont splits it into net margin × asset turnover × leverage."),
+    ("ROE", "net income / equity; DuPont splits it into net margin × asset turnover × leverage."),
 ]
 
 SM_BIG = dict(
@@ -152,7 +152,7 @@ CHAPTERS = [
         steps=[dict(
             id="u5-profit-tree",
             title="Where did the profit go? Drilling down the profit tree",
-            kp="The <b>profit tree</b> (árbol de rentabilidad) breaks profit into the drivers a manager can act on. Profit is <b>revenue</b> minus "
+            kp="The <b>profit tree</b> breaks profit into the drivers a manager can act on. Profit is <b>revenue</b> minus "
                "<b>costs</b>; revenue is <b>number of customers × purchase frequency × average ticket</b>; costs are <b>variable</b>, which rise with "
                "every unit sold, plus <b>fixed</b>, which stay put whatever the volume. Comparing each node with last year, the plan or a rival and "
                "following the branch that moved turns “profit fell” into one driver that can be explained and priced.",
@@ -231,10 +231,10 @@ CHAPTERS = [
         steps=[dict(
             id="u5-breakeven",
             title="Break-even for a new store",
-            kp="Costs are <b>fixed</b> (costes fijos), which do not change with volume in the short run, or <b>variable</b> (costes variables), "
-               "which rise with every unit. Each unit sold brings a <b>contribution margin</b> (margen de contribución), price minus variable cost, "
-               "that first covers the fixed costs and then becomes profit. The <b>break-even point</b> (punto muerto) is the volume at which revenue "
-               "equals total cost, and the <b>margin of safety</b> (margen de seguridad) is how far the expected volume sits above it.",
+            kp="Costs are <b>fixed</b>, which do not change with volume in the short run, or <b>variable</b>, "
+               "which rise with every unit. Each unit sold brings a <b>contribution margin</b>, price minus variable cost, "
+               "that first covers the fixed costs and then becomes profit. The <b>break-even point</b> is the volume at which revenue "
+               "equals total cost, and the <b>margin of safety</b> is how far the expected volume sits above it.",
             rule="Break-even = fixed / (price − variable), always set against the realistic volume.",
             fig=B.fig_be_frame("en"),
             ft="The framework: where revenue meets total cost",
@@ -304,7 +304,7 @@ CHAPTERS = [
         steps=[dict(
             id="u5-dol",
             title="Same sales, same profit, different risk",
-            kp="The <b>degree of operating leverage</b> (grado de apalancamiento operativo, GAO), contribution ÷ EBIT, measures how strongly "
+            kp="The <b>degree of operating leverage</b> (DOL), contribution ÷ EBIT, measures how strongly "
                "operating profit reacts to a change in sales: with a DOL of 5, a 10% fall in sales cuts EBIT by 50%. It is high when fixed costs "
                "are a large share of total costs, because they do not shrink when sales fall, and it rises sharply as sales approach break-even. "
                "Two firms can have the same sales and the same profit and very different risk.",
@@ -385,9 +385,9 @@ CHAPTERS = [
         steps=[dict(
             id="u5-npv",
             title="Judging a €10m investment",
-            kp="An investment is judged on its <b>cash flows</b>, not on its accounting profit. <b>Payback</b> (plazo de recuperación) counts the "
-               "years until the cumulative cash turns positive; <b>net present value</b> (VAN) discounts every cash flow at the cost of capital "
-               "and subtracts the investment, so a positive NPV means the project creates value; the <b>internal rate of return</b> (TIR) is the "
+            kp="An investment is judged on its <b>cash flows</b>, not on its accounting profit. <b>Payback</b> counts the "
+               "years until the cumulative cash turns positive; <b>net present value</b> discounts every cash flow at the cost of capital "
+               "and subtracts the investment, so a positive NPV means the project creates value; the <b>internal rate of return</b> is the "
                "discount rate at which NPV is zero. NPV decides; IRR and payback add return and risk.",
             rule="A positive NPV at the right discount rate decides; payback and IRR add speed and return.",
             fig=B.fig_npv_frame("en"),
@@ -466,8 +466,8 @@ CHAPTERS = [
         steps=[dict(
             id="u5-unit-economics",
             title="Is each new customer worth what it costs to win?",
-            kp="<b>Unit economics</b> (economía unitaria) judges a business customer by customer. The <b>customer acquisition cost</b> (CAC) is "
-               "what it costs to win one; the <b>churn</b> (tasa de abandono) is the share of customers lost each period, so the average life is "
+            kp="<b>Unit economics</b> judges a business customer by customer. The <b>customer acquisition cost</b> (CAC) is "
+               "what it costs to win one; the <b>churn</b> is the share of customers lost each period, so the average life is "
                "1 ÷ churn; the <b>lifetime value</b> (LTV) is the margin a customer brings over that life. Growth creates value only while LTV "
                "comfortably exceeds CAC.",
             rule="LTV = monthly margin / churn; grow only while LTV / CAC stays above 3.",

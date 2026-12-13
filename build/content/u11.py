@@ -7,7 +7,7 @@ TITLE = "Industries: what drives each sector"
 SHORT = "Industries"
 
 INTRO = [
-    "Every exam case sits in an industry (sector): heat pumps in Termoibérica, fast food in McDonald's, fashion retail in Inditex, "
+    "Every exam case sits in an industry: heat pumps in Termoibérica, fast food in McDonald's, fashion retail in Inditex, "
     "streaming in Netflix, insurance in Mapfre. Knowing how that industry makes money lets you read the exhibits faster and argue with "
     "the right number: a 4-point fall in load factor is a crisis for an airline, a 4-point rise in the combined ratio wipes out an insurer's "
     "underwriting profit, and a 20% price cut asks an industrial maker to triple its volume.",
@@ -22,13 +22,13 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Cost structure (estructura de costes)", "how total cost splits into fixed and variable; it decides how sensitive profit is to volume."),
-    ("Operating leverage (apalancamiento operativo)", "with high fixed costs a small change in volume moves profit a lot (see 5.3.1)."),
-    ("Break-even (punto muerto)", "the volume, load factor or utilisation at which revenue just covers all costs."),
-    ("Unit economics (economía unitaria)", "revenue and cost of one unit: one seat, one parcel, one order, one policy."),
-    ("Key performance indicator, KPI (indicador clave)", "the number that best tracks the industry's profit driver: load factor, combined ratio, take rate…"),
-    ("Profit pool (bolsa de beneficios)", "how an industry's total profit splits across the steps of its value chain or its product lines."),
-    ("Value system (sistema de valor)", "the chain of firms from raw material to end customer; each chapter draws the one of its industry."),
+    ("Cost structure", "how total cost splits into fixed and variable; it decides how sensitive profit is to volume."),
+    ("Operating leverage", "with high fixed costs a small change in volume moves profit a lot (see 5.3.1)."),
+    ("Break-even", "the volume, load factor or utilisation at which revenue just covers all costs."),
+    ("Unit economics", "revenue and cost of one unit: one seat, one parcel, one order, one policy."),
+    ("Key performance indicator, KPI", "the number that best tracks the industry's profit driver: load factor, combined ratio, take rate…"),
+    ("Profit pool", "how an industry's total profit splits across the steps of its value chain or its product lines."),
+    ("Value system", "the chain of firms from raw material to end customer; each chapter draws the one of its industry."),
 ]
 
 

@@ -22,7 +22,7 @@
         Fijos ≈ 70% | comprometidos antes de vender el primer billete
           Compra o arrendamiento de aviones | arrendamientos o amortización de la flota
           Tripulaciones y personal | pilotos, tripulantes de cabina, personal de tierra, técnicos
-          Franjas horarias (slots) | escasas en los hubs: un coste y una barrera de entrada
+          Franjas horarias | escasas en los hubs: un coste y una barrera de entrada
           Sistemas informáticos | portales de reserva, programación de tripulaciones y vuelos
           Seguros y marketing | gastos generales que se pagan sea cual sea la ocupación
         Variables ≈ 30% | se mueven con cada vuelo realizado
@@ -155,7 +155,7 @@
           Personal | back office, cumplimiento normativo, ventas, inversión, dirección
           Efectivo, seguridad, informática | más amortizaciones
           Variables: intereses de depósitos | procesamiento de operaciones, pérdidas crediticias, horas extra
-          Costes de clientes | captación, devolución de dinero (cashback), ventajas de tarjetas
+          Costes de clientes | captación, devolución de dinero, ventajas de tarjetas
         Banco universal: 40–50% fijos | 50–60% variables, ligados a los mercados
           Sedes de lujo, salarios base | sistemas de trading y riesgos, operaciones globales, informática, captación
           Variables: bonus sobre ingresos | ganancias o pérdidas de trading, costes de financiación
@@ -249,7 +249,7 @@
         Poder | quien controla la distribución; talleres y hospitales fijan el coste
           La distribución tiene al cliente | agentes, corredores, bancos: grandes redes de venta
         Entrada | capital, licencias, confianza: las insurtech entran en nichos con una aseguradora
-          Seguro integrado (embedded) | vendido junto con otro producto
+          Seguro integrado | vendido junto con otro producto
         ~ Control | el ratio combinado es el primer KPI del cuadro de mando integral
       ~ En el examen | separa lo técnico (el ratio combinado) de los ingresos del float; cuantifica primero el shock sobre el ratio combinado; fuera, trata el seguro como multidoméstico
     Petróleo, gas y energía | tres fórmulas: precio del crudo, tarifa, margen de refino @u11-energy %grid
@@ -306,8 +306,8 @@
     Automoción | miles de millones por modelo: el volumen paga las plantas, la posventa da margen @u11-automotive %grid
       Un sector en reloj de arena | muchos proveedores, pocos fabricantes, muchos concesionarios y conductores
         Sistema de valor: Tier 2 → Tier 1 → OEM | muchos proveedores → pocos fabricantes → concesionarios → conductores
-          Nivel 2 (Tier 2) | materiales y componentes, p. ej. BASF, USS
-          Nivel 1 (Tier 1) | sistemas completos: frenos, asientos, electrónica, p. ej. Brembo
+          Nivel 2 | materiales y componentes, p. ej. BASF, USS
+          Nivel 1 | sistemas completos: frenos, asientos, electrónica, p. ej. Brembo
           Fabricantes (OEM) | diseñan, montan, ponen la marca, p. ej. Ford, Tesla, Audi
           Concesionarios | franquiciados o propiedad del fabricante: tienen al cliente después de la venta
             Modelo mayorista | el concesionario compra antes y asume el riesgo del stock
@@ -347,7 +347,7 @@
           Venta de vehículos | modelo base + opciones; urbano, deportivo, SUV, berlina, industrial
           Posventa | recambios, reparaciones, mantenimiento
           Servicios financieros | préstamos y leasing a través de la financiera de la marca
-        Reparto del beneficio (profit pool) | coche nuevo ≈ 75% de los ingresos, menos de la mitad del beneficio
+        Reparto del beneficio | coche nuevo ≈ 75% de los ingresos, menos de la mitad del beneficio
           Coches nuevos: 75% × 4% = 3,0 | por cada 100 € de ingresos (ilustrativo)
           Posventa: 15% × 15% = 2,25 | recambios y taller ganan mucho más por euro
           Financiación: 10% × 15% = 1,5 | préstamos y leasing
@@ -403,7 +403,7 @@
         Ventas máximas, margen bruto | KPI: hasta dónde llega cada éxito
       La vida de la patente y la caída | ≈ 20 años desde la solicitud, ≈ 10 al lanzar @u11-pharma-f2
         Años de exclusividad restantes | KPI: el reloj de las ventas de cada fármaco
-        Genéricos | la caída de patente (patent cliff): se llevan ≈ 80% de las ventas en un año
+        Genéricos | la caída de patente: se llevan ≈ 80% de las ventas en un año
         Biológicos y biosimilares | las copias de los fármacos biológicos
         Grupos estratégicos | grandes farmacéuticas de marca (innovación) frente a genéricos (copias baratas)
         El hueco de ingresos | llenarlo antes de la caída: lanzamientos, licencias, compras @u11-pharma-f4
@@ -442,7 +442,7 @@
           Canales del restaurante | en sala, para llevar, tienda en el local
             Para llevar | app propia, pedido en mostrador, apps de terceros
         Dos tipos de crecimiento | ventas comparables frente a tiendas nuevas
-          Crecimiento de ventas comparables (like-for-like) | mismas tiendas: la señal de un concepto sano
+          Crecimiento de ventas comparables | mismas tiendas: la señal de un concepto sano
           Tiendas nuevas | sus ventas pueden esconder un concepto en declive
       A dónde va cada euro | producto, personal y alquiler se llevan casi todo
         Supermercado | mercancía ≈ 75 de cada 100 €, margen ≈ 4
@@ -611,7 +611,7 @@
           Seguro de responsabilidad civil | cubre las reclamaciones contra la promotora
         La promotora se juzga sobre el capital | TIR y margen sobre coste; las preventas financian la obra
           KPI de la promotora | preventas, coste por m², plazo de licencia
-          Préstamo sobre coste (loan-to-cost) | la deuda como parte del coste del proyecto
+          Préstamo sobre coste | la deuda como parte del coste del proyecto
           Proyecto privado | VAN y TIR
       Precio cerrado: el margen de la obra | cada sobrecoste sale de pocos puntos @u11-construction-f3
         Las fuerzas | licitaciones por precio, clientes que pagan tarde, subcontratistas escasos
@@ -634,7 +634,7 @@
         Tendencias de fondo | cómo se construyen y se poseen los edificios
           Construcción industrializada y modular | piezas hechas en fábrica, menos trabajo en obra
           Normas de eficiencia energética | para edificios
-          Construir para alquilar (build-to-rent) | viviendas hechas para alquilarse, no venderse
+          Construir para alquilar | viviendas hechas para alquilarse, no venderse
       El marco del sector público | el mejor resultado por euro de un presupuesto cerrado
         Mercado y capacidades | ciudadanos, proveedores, comparación; infraestructura, capacidad, personal
         Financiación y su restricción | impuestos, tasas de los usuarios, fondos europeos, deuda

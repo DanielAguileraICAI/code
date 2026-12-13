@@ -9,7 +9,7 @@ TITLE = "Making it happen: implementation and control"
 SHORT = "Implementation and control"
 
 INTRO = [
-    "A strategy is worth what its execution delivers. This unit covers <b>implementation</b> (implantación estratégica), module 10 of the "
+    "A strategy is worth what its execution delivers. This unit covers <b>implementation</b>, module 10 of the "
     "course: how to tell a bad strategy from a badly executed one, how to align the organisation (the McKinsey 7S), how structure, change "
     "management and leadership make a strategy real, and how planning and control systems and the Balanced Scorecard show whether it works.",
     "It is the heaviest unit in the exam. In the Termoibérica class case the 7S (2 points), the Balanced Scorecard (1.5), leadership and "
@@ -23,14 +23,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Implementation (implantación)", "the decisions and activities that put a formulated strategy into practice with limited resources and time."),
-    ("Strategic and organisational fit (ajuste estratégico y organizativo)", "strategy matches the environment; organisation (structure, systems, people) matches the strategy."),
-    ("McKinsey 7S (las 7S)", "strategy, structure, systems, style, staff, skills and shared values: seven elements that must be aligned."),
-    ("Unfreeze, change, refreeze (descongelación, cambio, recongelación)", "Lewin's three phases of organisational change."),
-    ("Responsibility centre (centro de responsabilidad)", "a unit run on what its manager controls: cost, revenue, profit, investment or discretionary expense."),
-    ("KPI (indicador clave de desempeño)", "a measurable target that says whether a unit is delivering; it also steers behaviour, for better or worse."),
-    ("Balanced Scorecard (cuadro de mando integral)", "objectives, indicators, targets and actions in four perspectives: financial, customer, processes, learning."),
-    ("Strategy map (mapa estratégico)", "the BSC objectives joined by cause-and-effect arrows from learning up to financial results."),
+    ("Implementation", "the decisions and activities that put a formulated strategy into practice with limited resources and time."),
+    ("Strategic and organisational fit", "strategy matches the environment; organisation (structure, systems, people) matches the strategy."),
+    ("McKinsey 7S", "strategy, structure, systems, style, staff, skills and shared values: seven elements that must be aligned."),
+    ("Unfreeze, change, refreeze", "Lewin's three phases of organisational change."),
+    ("Responsibility centre", "a unit run on what its manager controls: cost, revenue, profit, investment or discretionary expense."),
+    ("KPI", "a measurable target that says whether a unit is delivering; it also steers behaviour, for better or worse."),
+    ("Balanced Scorecard", "objectives, indicators, targets and actions in four perspectives: financial, customer, processes, learning."),
+    ("Strategy map", "the BSC objectives joined by cause-and-effect arrows from learning up to financial results."),
 ]
 
 SM_BIG = dict(
@@ -147,7 +147,7 @@ CHAPTERS = [
         steps=[dict(
             id="u10-matrix",
             title="Four outcomes and two fits",
-            kp="<b>Implementation</b> (implantación estratégica) is the set of decisions and activities that turn a formulated strategy into "
+            kp="<b>Implementation</b> is the set of decisions and activities that turn a formulated strategy into "
                "results, with limited time and resources. The formulation × implementation matrix judges the two separately: whether the strategy "
                "was right for its market, and whether the organisation delivered it. Crossing the two answers gives four outcomes, success, trouble, "
                "rescue or ruin and failure, and each calls for a different remedy, which is why the diagnosis comes before any fix.",
@@ -180,9 +180,9 @@ CHAPTERS = [
                  "agree again, and the hardest cell to diagnose, because each problem hides the other: managers blame the execution for what is a "
                  "strategic mistake, or rewrite a strategy that was never really tried. The way out is to fix the order: decide the strategy first, "
                  "then align the organisation to it with the 7S."),
-                ("Two fits", "Behind the two axes are the two fits every strategy needs. Strategic fit (ajuste estratégico) links the strategy with "
+                ("Two fits", "Behind the two axes are the two fits every strategy needs. Strategic fit links the strategy with "
                  "the external context, the market, the rivals and the regulation, and is tested with the tools of Units 3 and 9. Organisational fit "
-                 "(ajuste organizativo) links the strategy with the firm's structure, systems, people and culture, and is tested with the 7S. A "
+                 "links the strategy with the firm's structure, systems, people and culture, and is tested with the 7S. A "
                  "strategy that breaks the first fit sits in the right-hand column; one that breaks only the second sits in trouble."),
                 ("Why implementation fails", "The course lists six predictable causes: it takes longer than planned; key tasks are not defined or "
                  "coordinated; staff lack the skills and training; events outside the firm's control intervene; department heads lead weakly; and the "
@@ -234,7 +234,7 @@ CHAPTERS = [
         steps=[dict(
             id="u10-7s",
             title="Seven S that must fit the strategy: Mapfre, S by S",
-            kp="The <b>McKinsey 7S</b> (modelo de las 7S) lists seven elements of an organisation that must be aligned for a strategy to work: three "
+            kp="The <b>McKinsey 7S</b> lists seven elements of an organisation that must be aligned for a strategy to work: three "
                "<b>hard</b> ones, strategy, structure and systems, and four <b>soft</b> ones, style, staff, skills and, at the centre, shared values. "
                "They are interconnected, so a change in one forces changes in the others, and a strategy fails if any of them pulls the wrong way. "
                "It is the tool the exam asks for most often in implementation questions.",
@@ -305,7 +305,7 @@ CHAPTERS = [
         steps=[dict(
             id="u10-structure",
             title="From the functional company to divisions, holdings and international structures",
-            kp="Chandler's rule is that <b>structure follows strategy</b> (la estructura sigue a la estrategia): when a firm grows, integrates, "
+            kp="Chandler's rule is that <b>structure follows strategy</b>: when a firm grows, integrates, "
                "diversifies or goes abroad, the structure that served the old strategy stops working and a new one is needed, functional, "
                "divisional, holding, international or global. The change comes with a delay and does not raise results on its own, but a structure "
                "that does not match the strategy quietly blocks it.",
@@ -385,7 +385,7 @@ CHAPTERS = [
         steps=[dict(
             id="u10-change",
             title="Unfreeze, change, refreeze, and handle resistance",
-            kp="A new strategy usually needs <b>organisational change</b> (cambio organizativo). Lewin's model has three phases: <b>unfreeze</b> "
+            kp="A new strategy usually needs <b>organisational change</b>. Lewin's model has three phases: <b>unfreeze</b> "
                "(make the need for change felt), <b>change</b> (move to the new structure, systems and behaviour) and <b>refreeze</b> (lock the new "
                "way in). Resistance is inevitable, at individual, group or organisational level, and each kind is reduced with the tactic that fits it.",
             fig=B.fig_change("en"),
@@ -456,10 +456,10 @@ CHAPTERS = [
         steps=[dict(
             id="u10-leadership",
             title="Who leads, who reports to whom, who decides what",
-            kp="<b>Leadership</b> (liderazgo) is the ability to move an organisation towards its strategy. Management copes with complexity through "
+            kp="<b>Leadership</b> is the ability to move an organisation towards its strategy. Management copes with complexity through "
                "plans, budgets and formal authority; leadership copes with change through direction, alignment and motivation; a firm needs both. A "
                "leadership answer uses the leader's four activities, the style the strategic direction calls for and the sources of power, and ends "
-               "with a clear <b>governance</b> (gobierno corporativo): roles, reporting lines and who decides what.",
+               "with a clear <b>governance</b>: roles, reporting lines and who decides what.",
             fig=B.fig_styles("en"),
             ft="The framework: style, power and the leader's four activities",
             side=["Left: the style each strategic direction needs. Right: where a leader's power comes from. Bottom: the four activities every "
@@ -489,7 +489,7 @@ CHAPTERS = [
                  "information power, or from the person, expert power (what the leader knows) and referent power (how far people identify with the "
                  "leader). Change needs both kinds: the post gives the right to decide, the person gives others a reason to follow, which matters most "
                  "when the leader must win over people the hierarchy does not reach, such as a partner's staff."),
-                ("Governance", "Governance (gobierno corporativo) sets who has which role, who reports to whom, who decides what, and how the owners and "
+                ("Governance", "Governance sets who has which role, who reports to whom, who decides what, and how the owners and "
                  "the board control the result. In a multinational the key part is the split of decision rights between head office and the units: "
                  "head office keeps what gives scale and trust, such as the brand, capital, common standards and the decision to enter or leave a "
                  "market; units decide what customers see, such as products, prices, channels and local hiring. The board controls through a scorecard "
@@ -536,7 +536,7 @@ CHAPTERS = [
         steps=[dict(
             id="u10-control",
             title="What each manager controls, and what you measure",
-            kp="<b>Planning and control systems</b> (sistemas de planificación y control) set objectives, allocate resources and compare results with "
+            kp="<b>Planning and control systems</b> set objectives, allocate resources and compare results with "
                "the plan to correct deviations. Each unit is run as a <b>responsibility centre</b> that matches what its manager controls, cost, "
                "revenue, profit, investment or discretionary expense, and is measured accordingly. Because people deliver what they are measured on, "
                "a badly chosen KPI pushes them to act against the strategy.",
@@ -621,9 +621,9 @@ CHAPTERS = [
         steps=[dict(
             id="u10-bsc",
             title="A scorecard and strategy map that show whether the strategy works",
-            kp="The <b>Balanced Scorecard</b> (cuadro de mando integral, Kaplan and Norton) translates the strategy into objectives, indicators, "
+            kp="The <b>Balanced Scorecard</b> (Kaplan and Norton) translates the strategy into objectives, indicators, "
                "targets and actions in four perspectives: <b>financial</b>, <b>customer</b>, <b>internal processes</b> and <b>learning and "
-               "growth</b>. The <b>strategy map</b> (mapa estratégico) links the objectives with cause-and-effect arrows from people and systems at "
+               "growth</b>. The <b>strategy map</b> links the objectives with cause-and-effect arrows from people and systems at "
                "the bottom to financial results at the top, so that the board sees not only whether the strategy pays but why.",
             fig=B.fig_bsc("en"),
             ft="The framework: four perspectives, linked by cause and effect",

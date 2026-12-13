@@ -7,17 +7,17 @@ TITLE = "The exam case: map and method"
 SHORT = "Map of the case"
 
 INTRO = [
-    "The exam is a <b>business case</b> (caso práctico): a company, exhibits with figures and questions that ask you to apply the "
+    "The exam is a <b>business case</b>: a company, exhibits with figures and questions that ask you to apply the "
     "course tools to it. It is 40% of the grade and you need at least 5 out of 10. This unit gives the method: where each tool fits "
     "and how to write an answer that scores.",
 ]
 
 KEYWORDS = [
-    ("Strategy (estrategia)", "the decisions that take the company from where it is to where it wants to be, with an advantage over rivals that lasts."),
-    ("Strategic analysis (análisis estratégico)", "diagnosis of the environment (external) and of the company itself (internal); it ends in a SWOT."),
-    ("Formulation (formulación)", "choosing the strategy: corporate (which businesses and countries), competitive (how to win in each) and functional."),
-    ("Implementation (implantación)", "making the strategy happen: structure, people, systems, culture, leadership and control."),
-    ("Competitive advantage (ventaja competitiva)", "what lets a company earn more than the industry average, year after year."),
+    ("Strategy", "the decisions that take the company from where it is to where it wants to be, with an advantage over rivals that lasts."),
+    ("Strategic analysis", "diagnosis of the environment (external) and of the company itself (internal); it ends in a SWOT."),
+    ("Formulation", "choosing the strategy: corporate (which businesses and countries), competitive (how to win in each) and functional."),
+    ("Implementation", "making the strategy happen: structure, people, systems, culture, leadership and control."),
+    ("Competitive advantage", "what lets a company earn more than the industry average, year after year."),
     ("Recommendation", "the concrete answer to the case: what to do, how, when, and which indicator will show it works."),
 ]
 
@@ -40,7 +40,7 @@ def fig_process():
     s.box(20, 12, 600, 34, "**Mission; vision; values; objectives**  (Unit 2): they set the direction for everything below", tone="blue", size=12)
     cols = [
         (20, "1. Analysis", "Where are we?", "solid_blue",
-         [("External", "PESTEL, five forces, Diamond, strategic groups"), ("Internal", "value chain, VRIO, BCG, GE and ADL portfolios"), ("Synthesis", "SWOT (DAFO)")], "Units 3, 4 and 5"),
+         [("External", "PESTEL, five forces, Diamond, strategic groups"), ("Internal", "value chain, VRIO, BCG, GE and ADL portfolios"), ("Synthesis", "SWOT")], "Units 3, 4 and 5"),
         (228, "2. Formulation", "Where to, and how?", "solid_orange",
          [("Corporate", "Ansoff, integration, diversification, M&A"), ("Competitive", "cost, differentiation, Bowman, blue ocean"), ("Levers", "digital, ESG, talent, international")], "Units 6, 7, 8 and 9"),
         (436, "3. Implementation", "How do we make it real?", "solid_green",
@@ -128,8 +128,8 @@ CHAPTERS = [
         steps=[dict(
             id="u1-process",
             title="What strategy is: three phases and one loop",
-            kp="A <b>strategy</b> (estrategia) is the set of decisions that take a company from where it is to where it wants to be, with an "
-               "advantage over its rivals that lasts. <b>Strategic management</b> (dirección estratégica) turns those decisions into a process in "
+            kp="A <b>strategy</b> is the set of decisions that take a company from where it is to where it wants to be, with an "
+               "advantage over its rivals that lasts. <b>Strategic management</b> turns those decisions into a process in "
                "three phases: <b>analysis</b> (where are we?), <b>formulation</b> (where do we want to go, and how?) and <b>implementation</b> "
                "(how do we get there and stay on course?), under a mission and objectives that set the direction and with control closing the "
                "loop. Every course tool lives in one phase, so placing a case question in its phase is the first step of any answer.",
@@ -282,8 +282,7 @@ CHAPTERS = [
         steps=[dict(
             id="u1-answer",
             title="The answer pyramid",
-            kp="A case answer is read by a marker who wants to know, from the first line, what you conclude. The <b>answer pyramid</b> (pirámide "
-               "de la respuesta) puts the conclusion on top, supports it with two or three arguments that do not overlap, rests each argument on a course tool and a number from the case, and ends with a recommendation: what, how, when "
+            kp="A case answer is read by a marker who wants to know, from the first line, what you conclude. The <b>answer pyramid</b> puts the conclusion on top, supports it with two or three arguments that do not overlap, rests each argument on a course tool and a number from the case, and ends with a recommendation: what, how, when "
                "and with which indicator. The structure is part of the grade because it shows the reasoning, not only the result.",
             fig=fig_answer(),
             ft="The framework: conclusion, arguments, evidence and recommendation",

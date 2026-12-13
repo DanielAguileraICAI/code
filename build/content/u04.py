@@ -7,26 +7,26 @@ TITLE = "Inside the company: SWOT, value chain, VRIO and portfolios"
 SHORT = "Internal analysis"
 
 INTRO = [
-    "Unit 3 looked outside the company; this unit looks inside (análisis interno). In the exam it answers four questions: "
+    "Unit 3 looked outside the company; this unit looks inside. In the exam it answers four questions: "
     "“what is the company good at?”, “where does it create or lose value?”, “what can rivals not copy?” and, for a group with several "
     "businesses, “where should the money go?”. The course case is <b>Inditex</b> (module 3): a multi-brand fashion group whose advantage "
     "sits in the way its activities fit together, not in any single asset.",
-    "The unit follows the order of the slides: the SWOT (DAFO) as the bridge between outside and inside, the value chain (cadena de valor) "
+    "The unit follows the order of the slides: the SWOT as the bridge between outside and inside, the value chain "
     "to find value activity by activity, resources and capabilities tested with VRIO, benchmarking against the best, and the three "
-    "portfolio matrices (matrices de cartera): BCG, McKinsey/GE and Arthur D. Little.",
+    "portfolio matrices: BCG, McKinsey/GE and Arthur D. Little.",
     "How it scores: a SWOT is rarely the whole answer; it earns points when every item carries a case number and the crossings turn into "
     "options. VRIO earns points when you test one resource at a time and name the outcome. A matrix earns points when you show the numbers "
     "that place each business and say where the cash goes.",
 ]
 
 KEYWORDS = [
-    ("SWOT (DAFO)", "strengths and weaknesses inside, opportunities and threats outside; crossing them gives four kinds of strategy."),
-    ("Value chain (cadena de valor)", "five primary and four support activities; the margin is what buyers pay minus the cost of all of them."),
-    ("Resources and capabilities (recursos y capacidades)", "tangible and intangible assets, and the skill of combining them into results."),
+    ("SWOT", "strengths and weaknesses inside, opportunities and threats outside; crossing them gives four kinds of strategy."),
+    ("Value chain", "five primary and four support activities; the margin is what buyers pay minus the cost of all of them."),
+    ("Resources and capabilities", "tangible and intangible assets, and the skill of combining them into results."),
     ("VRIO / VRIN", "valuable, rare, hard to imitate (and not substitutable), organised: the test for a sustained advantage."),
     ("Benchmarking", "measuring a process against the best, inside or outside the industry, to close the gap; it is not copying."),
-    ("Relative market share (cuota relativa de mercado)", "our sales divided by the largest rival's; above 1 means we lead."),
-    ("Portfolio matrix (matriz de cartera)", "a map of the group's businesses on an external and an internal axis, to decide where to invest, hold or exit."),
+    ("Relative market share", "our sales divided by the largest rival's; above 1 means we lead."),
+    ("Portfolio matrix", "a map of the group's businesses on an external and an internal axis, to decide where to invest, hold or exit."),
 ]
 
 SM_BIG = dict(
@@ -161,9 +161,9 @@ CHAPTERS = [
         steps=[dict(
             id="u4-swot",
             title="From four lists to four strategies: Inditex's cross-SWOT",
-            kp="A <b>SWOT</b> (DAFO) sets the company's internal <b>strengths</b> (fortalezas) and <b>weaknesses</b> (debilidades) next to the "
-               "external <b>opportunities</b> (oportunidades) and <b>threats</b> (amenazas) of its environment. On its own it only summarises the "
-               "diagnosis. The <b>cross-SWOT</b> (DAFO cruzado) is what makes it strategic: each inside box is crossed with each outside box, and "
+            kp="A <b>SWOT</b> sets the company's internal <b>strengths</b> and <b>weaknesses</b> next to the "
+               "external <b>opportunities</b> and <b>threats</b> of its environment. On its own it only summarises the "
+               "diagnosis. The <b>cross-SWOT</b> is what makes it strategic: each inside box is crossed with each outside box, and "
                "every crossing suggests a kind of option: offensive, defensive, reorientation or survival.",
             fig=B.fig_swot_frame("en"),
             ft="The framework: inside rows × outside columns, four postures",
@@ -225,10 +225,10 @@ CHAPTERS = [
         steps=[dict(
             id="u4-value-chain",
             title="Nine activities and their links: Inditex's quick-response chain",
-            kp="The <b>value chain</b> (cadena de valor) splits a company into the activities through which it creates value for its buyers: "
+            kp="The <b>value chain</b> splits a company into the activities through which it creates value for its buyers: "
                "<b>five primary activities</b> that make, move, sell and service the product, and <b>four support activities</b> that serve all of "
                "them. Value is what buyers are willing to pay; the <b>margin</b> is that value minus the cost of all nine activities. Read activity "
-               "by activity, the chain shows where the firm makes or loses its margin and, through the <b>links</b> (interrelaciones) between "
+               "by activity, the chain shows where the firm makes or loses its margin and, through the <b>links</b> between "
                "activities, where an advantage is hard to copy.",
             fig=B.fig_vc_frame("en"),
             ft="The framework: five primary and four support activities, one margin",
@@ -302,7 +302,7 @@ CHAPTERS = [
             id="u4-vrio",
             title="From resources to a sustained advantage",
             kp="The <b>resource-based view</b> explains why firms in the same industry perform differently by what each one has and knows how to do. "
-               "<b>Resources</b> (recursos) are the assets a firm owns or controls, tangible or intangible; <b>capabilities</b> (capacidades) are its "
+               "<b>Resources</b> are the assets a firm owns or controls, tangible or intangible; <b>capabilities</b> are its "
                "ability to combine them into results. Not every resource gives an advantage, and the <b>VRIO</b> test sorts them: to sustain one, a "
                "resource or capability must be <b>valuable</b>, <b>rare</b>, <b>hard to imitate</b> and exploited by an <b>organisation</b> built "
                "for it, and the first “no” names the outcome.",
@@ -438,10 +438,10 @@ CHAPTERS = [
             id="u4-bcg",
             title="Plotting a portfolio: relative share, growth and cash",
             kp="A group with several businesses must decide where its money goes. The <b>BCG growth-share matrix</b> places each business by two "
-               "numbers: the <b>growth of its market</b> and its <b>relative market share</b> (cuota relativa de mercado), its sales divided by "
+               "numbers: the <b>growth of its market</b> and its <b>relative market share</b>, its sales divided by "
                "those of its largest rival. Because share lowers cost through the experience curve and growth calls for investment, the four boxes "
-               "describe the cash each business generates or consumes: <b>stars</b> (estrellas), <b>question marks</b> (dilemas), <b>cash cows</b> "
-               "(vacas lecheras) and <b>dogs</b> (perros).",
+               "describe the cash each business generates or consumes: <b>stars</b>, <b>question marks</b>, <b>cash cows</b> "
+               "and <b>dogs</b>.",
             fig=B.fig_bcg_frame("en"),
             ft="The framework: market growth × relative share, four cash profiles",
             side=["Share on a log scale with the cut at 1, growth with the cut near 10%; cash flows from the cows, which need little, to the stars "
@@ -507,8 +507,8 @@ CHAPTERS = [
             id="u4-ge",
             title="Weighted scores, nine cells and three zones",
             kp="The <b>McKinsey/GE matrix</b> answers the same question as the BCG, where the group's money should go, with richer axes. Instead of "
-               "market growth it uses <b>industry attractiveness</b> (atractivo de la industria), and instead of relative share <b>competitive "
-               "position</b> (posición competitiva), each built as a <b>weighted score</b> of several factors. The nine cells fall into three "
+               "market growth it uses <b>industry attractiveness</b>, and instead of relative share <b>competitive "
+               "position</b>, each built as a <b>weighted score</b> of several factors. The nine cells fall into three "
                "zones: <b>invest and grow</b>, <b>selective</b> investment, and <b>harvest or divest</b>.",
             fig=B.fig_ge_frame("en"),
             ft="The framework: attractiveness × position, nine cells, three zones",

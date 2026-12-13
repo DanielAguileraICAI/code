@@ -10,7 +10,7 @@ SHORT = "Competitive strategy"
 
 INTRO = [
     "Unit 6 answers the competitive question of the case: <b>how does this business win against its rivals?</b> The course calls it "
-    "competitive strategy (estrategia competitiva). The tools are Porter's generic strategies (cost leadership, differentiation and focus), "
+    "competitive strategy. The tools are Porter's generic strategies (cost leadership, differentiation and focus), "
     "the value chain to find where the low cost or the uniqueness comes from, the five forces to test whether the advantage protects the "
     "margin, Bowman's clock, the blue ocean canvas and the industry life cycle.",
     "The course case is <b>Starbucks</b> (module 4): a broad differentiator that sells an experience, the café as a “third place” between "
@@ -22,14 +22,14 @@ INTRO = [
 ]
 
 KEYWORDS = [
-    ("Competitive advantage (ventaja competitiva)", "a feature that lets the firm earn a persistently higher profit rate than its rivals; it must matter to customers and last."),
-    ("Cost leadership (liderazgo en costes)", "being the lowest-cost producer in the industry, so the firm can match rivals' prices and still earn more."),
-    ("Differentiation (diferenciación)", "offering something unique and valuable that customers pay a premium for, larger than the extra cost of providing it."),
-    ("Focus (segmentación o enfoque)", "applying low cost or differentiation to a narrow segment, niche or region instead of the whole market."),
+    ("Competitive advantage", "a feature that lets the firm earn a persistently higher profit rate than its rivals; it must matter to customers and last."),
+    ("Cost leadership", "being the lowest-cost producer in the industry, so the firm can match rivals' prices and still earn more."),
+    ("Differentiation", "offering something unique and valuable that customers pay a premium for, larger than the extra cost of providing it."),
+    ("Focus", "applying low cost or differentiation to a narrow segment, niche or region instead of the whole market."),
     ("Stuck in the middle", "neither a cost lead nor a price premium: the lowest profitability in the industry."),
-    ("Bowman's clock (reloj estratégico)", "eight routes defined by price and perceived added value; three of them usually fail."),
-    ("Blue ocean (océano azul)", "new market space created by value innovation: lower cost and higher buyer value at the same time, built with ERRC."),
-    ("Industry life cycle (ciclo de vida de la industria)", "emerging, growth, maturity and decline; the right strategy changes with the stage."),
+    ("Bowman's clock", "eight routes defined by price and perceived added value; three of them usually fail."),
+    ("Blue ocean", "new market space created by value innovation: lower cost and higher buyer value at the same time, built with ERRC."),
+    ("Industry life cycle", "emerging, growth, maturity and decline; the right strategy changes with the stage."),
 ]
 
 SM_BIG = dict(
@@ -317,9 +317,9 @@ CHAPTERS = [
         steps=[dict(
             id="u6-generic",
             title="Two ways to earn more than the industry",
-            kp="A firm has a <b>competitive advantage</b> (ventaja competitiva) when it earns a persistently higher profit rate than its rivals. "
+            kp="A firm has a <b>competitive advantage</b> when it earns a persistently higher profit rate than its rivals. "
                "Porter shows that there are only two ways to get one, a lower cost or a higher price for something unique, and that each can be "
-               "pursued across the whole market or in a niche. Choosing among these <b>generic strategies</b> (estrategias competitivas genéricas) "
+               "pursued across the whole market or in a niche. Choosing among these <b>generic strategies</b> "
                "is the core of competitive strategy.",
             fig=B.fig_frame("en"),
             ft="The framework: two sources of advantage × two scopes",
@@ -390,7 +390,7 @@ CHAPTERS = [
         steps=[dict(
             id="u6-sources",
             title="Cost drivers and uniqueness drivers along the value chain",
-            kp="A generic strategy says where the firm wants to stand; the <b>value chain</b> (cadena de valor, 4.2.1) shows where the advantage is "
+            kp="A generic strategy says where the firm wants to stand; the <b>value chain</b> (4.2.1) shows where the advantage is "
                "actually built. Every activity can be run to <b>lower its cost</b> or to <b>add uniqueness</b> the buyer pays for, and the firm's cost "
                "gap or premium is the sum of those choices, activity by activity. Proving an advantage in a case means pointing to the activities "
                "that create it.",
@@ -477,7 +477,7 @@ CHAPTERS = [
         steps=[dict(
             id="u6-risks",
             title="How each generic strategy defends, and how it fails",
-            kp="A generic strategy is an advantage only if it protects the margin from Porter's <b>five forces</b> (5 fuerzas, 3.3.1): rivals, "
+            kp="A generic strategy is an advantage only if it protects the margin from Porter's <b>five forces</b> (3.3.1): rivals, "
                "entrants, buyers, suppliers and substitutes each try to take part of it. Cost leadership defends through <b>price</b>, "
                "differentiation through <b>loyalty</b>, and focus through its fit with one segment. Testing the strategy force by force, and naming "
                "the way it typically fails (its desventajas), is how you judge whether the advantage will last.",
@@ -551,7 +551,7 @@ CHAPTERS = [
         steps=[dict(
             id="u6-bowman",
             title="Eight routes on the strategy clock",
-            kp="Bowman's strategy clock (reloj estratégico) looks at competitive strategy through the buyer's eyes. Buyers compare two things, the "
+            kp="Bowman's strategy clock looks at competitive strategy through the buyer's eyes. Buyers compare two things, the "
                "<b>price</b> they pay and the <b>added value</b> they perceive, against the market average, and the eight directions in which a firm "
                "can move away from that average are eight routes: price-based, hybrid, differentiation and three that usually fail. Where Porter's "
                "grid (6.1.1) starts from the firm's cost, the clock starts from the buyer's perception.",
@@ -626,9 +626,9 @@ CHAPTERS = [
             id="u6-blue-ocean",
             title="The strategy canvas and the four actions (ERRC)",
             kp="A <b>red ocean</b> is an existing market where rivals fight for the same buyers on the same factors, so one firm's gain is another's "
-               "loss. A <b>blue ocean</b> (océano azul, Kim and Mauborgne) is new market space created by <b>value innovation</b>: a lower cost and a "
+               "loss. A <b>blue ocean</b> (Kim and Mauborgne) is new market space created by <b>value innovation</b>: a lower cost and a "
                "higher value for the buyer at the same time, which makes the competition irrelevant for a while. The tools are the <b>strategy "
-               "canvas</b> (lienzo estratégico) and the <b>four actions</b>: eliminate, reduce, raise, create (ERRC).",
+               "canvas</b> and the <b>four actions</b>: eliminate, reduce, raise, create (ERRC).",
             fig=B.fig_canvas("en"),
             ft="The strategy canvas and the four actions (ERRC)",
             side=["The red curve is the industry's, where rivals look alike; the new curve drops what buyers value little and adds what nobody "
@@ -696,8 +696,7 @@ CHAPTERS = [
         steps=[dict(
             id="u6-life-cycle",
             title="Four stages, four strategies, and the decline matrix",
-            kp="Industries pass through four stages, <b>emerging</b>, <b>growth</b>, <b>maturity</b> and <b>decline</b> (ciclo de vida de la "
-               "industria), and what wins changes with the stage: the key success factors, the generic strategy, the activities that create value "
+            kp="Industries pass through four stages, <b>emerging</b>, <b>growth</b>, <b>maturity</b> and <b>decline</b>, and what wins changes with the stage: the key success factors, the generic strategy, the activities that create value "
                "and the financial objectives. In decline, the choice between leading, keeping a niche, harvesting and leaving depends on two things: "
                "how favourable the industry's decline is and whether the firm has the strengths to stay.",
             fig=B.fig_cycle("en"),

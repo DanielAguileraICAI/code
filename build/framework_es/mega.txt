@@ -82,7 +82,7 @@ Análisis de un caso de empresa
         ~ Concreta, no genérica | nombra la palanca, la fecha y la cifra; «mejorar la calidad» sirve para cualquier empresa y puntúa poco
       ~ En el examen | primero la frase de conclusión, un párrafo corto por argumento y después la recomendación; dedica el tiempo que vale cada pregunta
   Entorno general | ¿qué tendencias externas ayudan o perjudican a la empresa?
-    Dos capas de entorno | general (macro) frente a específico (el sector) @u3-environments @u3-environments-f2 %stack
+    Dos capas de entorno | general frente a específico (el sector) @u3-environments @u3-environments-f2 %stack
       Entorno general | tendencias macro que tocan a todos los rivales; nadie las controla @u3-environments-f3
         Qué contiene | política, economía, sociedad, tecnología, ecología y leyes
         Sus herramientas | PESTEL y perfil estratégico; el Diamante para lugares
@@ -127,7 +127,7 @@ Análisis de un caso de empresa
       Por qué compensa un clúster | productividad, innovación y nuevas empresas
       Ubicarse fuera | los mismos clústeres pesan cuando una empresa elige dónde producir fuera
   Mercado y sector | ¿qué tamaño tiene, cuánto crece, quién gana?
-    Tamaño y crecimiento (market sizing) | € y unidades al año, tasa de crecimiento, lo que podemos ganar @u3-sizing @u3-sizing-f2 %flow
+    Tamaño y crecimiento | € y unidades al año, tasa de crecimiento, lo que podemos ganar @u3-sizing @u3-sizing-f2 %flow
       Top-down | población × parte en el segmento × parte que compra × frecuencia × precio
         Rápido, con datos públicos | pero cada porcentaje es una suposición
         Los errores se multiplican | di de dónde sale cada cifra
@@ -253,7 +253,7 @@ Análisis de un caso de empresa
       ~ Resultados clave, iniciativas y KPI | un resultado clave demuestra que se cumple el objetivo, una iniciativa es una tarea, un KPI se vigila siempre; los enlaza el cuadro de mando integral
       ~ Lo que se mide es lo que se hace | una sola cifra se cumple a costa del resto, volumen frente a margen, rapidez frente a calidad: incentivos sobre el conjunto
       ~ Objetivos FAST | el curso contrasta SMART con objetivos frecuentes, ambiciosos, específicos y transparentes
-    Grupos de interés (stakeholders) | ¿quién puede influir en la empresa, y cuánto? @u2-stakeholders %grid
+    Grupos de interés | ¿quién puede influir en la empresa, y cuánto? @u2-stakeholders %grid
       Poder | la capacidad de imponer la propia voluntad a la empresa
         Fuentes | propiedad, un recurso escaso, la ley, la capacidad de bloquear
         Resuelve los conflictos | gana el grupo con más poder
@@ -342,7 +342,7 @@ Análisis de un caso de empresa
     Decisiones actuales | ¿cómo está posicionada hoy la empresa?
       Posición de precio | frente a los rivales
       Países atendidos | y exposición geopolítica
-    DAFO (SWOT) y DAFO cruzado | resume lo interno y lo externo y lo cruza en opciones @u4-swot @u4-swot-f2 %flow
+    DAFO y DAFO cruzado | resume lo interno y lo externo y lo cruza en opciones @u4-swot @u4-swot-f2 %flow
       Fortalezas y debilidades | internas y relativas a los rivales, cada una con una cifra del caso
         Fortalezas | lo que la empresa hace mejor que los rivales con los que compite
         Debilidades | lo que hace peor, juzgado con la misma evidencia
@@ -400,7 +400,7 @@ Análisis de un caso de empresa
         Invertir en maquinaria
         Formar a los trabajadores
         Aumentar la capacidad
-        Producción ajustada (lean)
+        Producción ajustada
     Envase y embalaje | formato y material: coste, protección, residuos
       Formato | tamaño, espacio en el lineal, peso
       Residuos | servilletas, papel de más
@@ -449,8 +449,8 @@ Análisis de un caso de empresa
         Más gasto por cliente | ¿cómo vendemos más en cada visita?
           Productos y servicios complementarios | la comida con el café
           Packs y ofertas | combinaciones libres, 2x1
-          Venta cruzada (cross-selling) | recomendaciones en caja, personal formado
-          Venta adicional (up-selling) | +1 € por tamaño doble; elegir asiento, facturar maleta
+          Venta cruzada | recomendaciones en caja, personal formado
+          Venta adicional | +1 € por tamaño doble; elegir asiento, facturar maleta
           Imagen premium | líneas premium, marca, colaboraciones
       Costes variables y fijos | se comportan distinto cuando se mueve el volumen
         Costes variables | suben con cada unidad vendida
@@ -471,7 +471,7 @@ Análisis de un caso de empresa
         Contribución = precio − coste variable | lo que aporta cada unidad: el enlace con el punto muerto
       ~ Seguir la rama que se movió | comparar cada nodo con el año anterior, el plan o un rival y bajar solo donde cambió; los efectos volumen y ticket deben sumar (MECE)
       ~ De la hoja a la palanca | valorar cada palanca en beneficio al año (una visita, un cliente o diez céntimos de ticket más), ordenarlas y elegir una que toque la hoja que se movió
-    Punto muerto (break-even) | ¿cuántas unidades cubren los costes fijos? @u5-breakeven %flow
+    Punto muerto | ¿cuántas unidades cubren los costes fijos? @u5-breakeven %flow
       Costes fijos y variables | clasificarlos para la decisión concreta
         Fijos | alquiler, encargado, equipos: no cambian dentro de un rango de volumen
         Variables | café, leche, vasos, comisiones: una unidad más, un coste más
@@ -832,7 +832,7 @@ Análisis de un caso de empresa
           Subcontratación | otra empresa fabrica parte del producto según tus especificaciones
           Spin-off | empleados crean una empresa que pasa a ser tu proveedor
           Consorcio | varias empresas hacen juntas lo que ninguna podría sola
-          Empresa mixta (joint venture) | los socios crean una tercera empresa; una UTE es temporal
+          Empresa mixta | los socios crean una tercera empresa; una UTE es temporal
           ~ Con o sin participación accionarial | cualquier tipo puede ir con o sin participaciones entre los socios
       Comprar: fusiones y adquisiciones | lo más rápido y control total, pero prima y riesgo de integración
         Costes desde el primer día | una prima a menudo superior al 30% y riesgo de integración
@@ -861,7 +861,7 @@ Análisis de un caso de empresa
           La mayoría destruye valor | el curso cita un 70–90% para los accionistas del comprador
       Control por participación y defensas | control minoritario, mayoritario o absoluto @u7-ma-f5
         Umbrales | menos del 50% minoritario, 50–80% mayoritario, más del 80% absoluto
-        Defensas | chantaje (greenmail), blindajes, píldoras venenosas
+        Defensas | chantaje, blindajes, píldoras venenosas
         El dilema | protegen a los grupos de interés, o atrincheran a los directivos
       ~ Fusión o adquisición | una fusión deja una entidad jurídica (pura, por absorción, por escisión); una adquisición compra parte de una empresa que sigue viva; efectivo, deuda o acciones; OPA si cotiza
       ~ Por qué comprar | velocidad, recursos que faltan, sinergias, concentrar un sector, entrar en segmentos nuevos
@@ -961,7 +961,7 @@ Análisis de un caso de empresa
         El control se comparte | los estándares no se imponen de forma unilateral
         Cómo terminan | compra de un socio o ruptura cuando los objetivos se separan
       Filiales propias | control total, todo el capital en juego
-        Desde cero (greenfield) | lenta, encaja exactamente con el modelo
+        Desde cero | lenta, encaja exactamente con el modelo
         Adquisición | rápida, aporta clientes y plantilla; una prima y riesgo de encaje
       ~ Una escalera de control y compromiso | cada peldaño compra control de la tecnología, la marca y la calidad con más capital en riesgo; una empresa puede estar en peldaños distintos en cada país
       ~ Elegir, con cifras | qué proteger, con qué rapidez, con el saber local de quién, qué permiten la ley y los aranceles; después, recuperación = inversión ÷ beneficio anual, y decide el margen
@@ -991,7 +991,7 @@ Análisis de un caso de empresa
       ~ Valor, no volumen | valor = volumen × (DAP − coste), ± riesgo, + conocimiento: el volumen multiplica el margen, así que más unidades con margen negativo multiplican una pérdida
       ~ Una ficha creíble | cada letra con evidencia: dos o tres fuertes y las débiles nombradas; también por actividad, para cerrar lo que destruye valor
   Modelo de negocio, digital, sostenibilidad | ¿cómo gana dinero y cómo está cambiando? [L]
-    Lienzo del modelo de negocio (Canvas) | nueve bloques: el lado del valor y el de la eficiencia @u2-bmc @u2-bmc-f5 %grid
+    Lienzo del modelo de negocio | nueve bloques: el lado del valor y el de la eficiencia @u2-bmc @u2-bmc-f5 %grid
       El lado del valor | segmentos, propuesta, canales, relación, ingresos: quién paga y por qué @u2-bmc-f2
         Segmentos de clientes | para quién crea valor y quién paga
         Propuesta de valor | la necesidad que cubre a cada segmento, mejor que los rivales
@@ -1048,7 +1048,7 @@ Análisis de un caso de empresa
     Plataformas, D2C y suscripciones | cómo gana dinero cada una @u8-platforms @u8-platforms-f4 %grid
       Modelo lineal o plataforma | ser dueño del stock y ganar un margen, o emparejar lados por una comisión
         Modelo lineal | compra o fabrica, es dueño del stock, gana un margen; crece con capacidad
-        Plataforma | emparejamiento, cobros, datos y reglas; cobra una comisión (take rate)
+        Plataforma | emparejamiento, cobros, datos y reglas; cobra una comisión
         Sus riesgos | los lados usan también plataformas rivales; quién responde de los trabajadores
       Efectos de red | cada lado atrae al otro; uno o dos ganadores @u8-platforms-f3
         El huevo y la gallina | subvencionar un lado hasta que el bucle funcione solo
@@ -1068,7 +1068,7 @@ Análisis de un caso de empresa
         El abandono es la palanca | reducirlo a la mitad duplica el LTV: retener antes que captar
       ~ En un caso | di qué modelo usa (muchas los mezclan), calcula su número clave y nombra la palanca que más lo mueve
       ~ El volumen no es beneficio | quien compra stock y lo revende es un modelo lineal con app; los pedidos comprados con promociones pueden perder dinero
-    ASG (ESG) y ODS | ¿qué temas sociales y ambientales importan al negocio? @u8-esg @u8-esg-f2 %grid
+    ASG y ODS | ¿qué temas sociales y ambientales importan al negocio? @u8-esg @u8-esg-f2 %grid
       Los tres pilares ASG | cómo juzgan los inversores a una empresa más allá de sus cuentas
         A: ambiental | clima, contaminación y residuos, agua, recursos escasos
         S: social | derechos humanos, condiciones laborales, seguridad del producto, igualdad, datos
@@ -1280,7 +1280,7 @@ Análisis de un caso de empresa
         Nivel inadecuado | demasiado alto para ser creíble o demasiado fácil
         Competencia interna | rankings que frenan el compartir entre unidades
         ~ Diseño de la retribución | comprobar qué conducta premia un indicador antes de adoptarlo
-    Cuadro de mando integral (Balanced Scorecard) | objetivos en cuatro perspectivas @u10-bsc @u10-bsc-f2 @u10-bsc-f3 %grid
+    Cuadro de mando integral | objetivos en cuatro perspectivas @u10-bsc @u10-bsc-f2 @u10-bsc-f3 %grid
       Perspectiva financiera | cómo nos ven los accionistas: crecimiento, márgenes, ROA o ROE
         Indicadores | crecimiento de ingresos, márgenes, ROA o ROE, productividad
         En lo alto del mapa | todos los demás objetivos deberían notarse aquí
@@ -1328,7 +1328,7 @@ Análisis de un caso de empresa
         Seguridad física y condiciones
         Conciliación laboral y familiar
         Explotación, acoso
-        Desgaste profesional (burnout)
+        Desgaste profesional
         Retribución percibida como injusta | fijo + bonus, acciones, retribución en especie
         Traslados
         Falta de liderazgo

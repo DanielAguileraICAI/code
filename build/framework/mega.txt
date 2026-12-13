@@ -145,7 +145,7 @@ Analysing a business case
         Projection | size × (1 + g)ⁿ
         Look inside the total | one segment can grow while another shrinks
         The stage | read it in the life cycle
-    Five forces (5 fuerzas de Porter) | how much profit does the industry leave? @u3-five-forces @u3-five-forces-f2 %star
+    Five forces | how much profit does the industry leave? @u3-five-forces @u3-five-forces-f2 %star
       Threat of new entrants | new capacity forces incumbents to keep prices low
         Entry barriers | how high are they?
           Legal, regulation and standards | licences and rules raise the cost of entry
@@ -253,7 +253,7 @@ Analysing a business case
       ~ Key results, initiatives and KPIs | a key result proves the objective is met, an initiative is a task, a KPI is watched all the time; the Balanced Scorecard links them
       ~ What gets measured gets done | a single number is hit at the expense of the rest, volume over margin, speed over quality: tie incentives to the whole set
       ~ FAST goals | the course contrasts SMART with goals that are frequently discussed, ambitious, specific and transparent
-    Stakeholders (grupos de interés) | who can shape the firm, and how much? @u2-stakeholders %grid
+    Stakeholders | who can shape the firm, and how much? @u2-stakeholders %grid
       Power | the ability to impose one's will on the firm
         Sources | ownership, a scarce resource, the law, the capacity to disrupt
         It settles conflicts | the group with more power gets its way
@@ -282,7 +282,7 @@ Analysing a business case
         ~ Watch the movers | groups gaining power need closer management
       ~ Who the stakeholders are | inside, shareholders, managers and workers; outside, customers, suppliers, lenders, the state and the community; the direction is negotiated
       ~ In a case answer | mark the three attributes for each group, name its class, give one action from the grid, and say which conflict the map predicts
-    Value creation (creación de valor) | who captures the value, and does the firm fit? @u2-value %flow
+    Value creation | who captures the value, and does the firm fit? @u2-value %flow
       Value created | willingness to pay − suppliers' floor
         Two lines move it | differentiation raises willingness to pay; efficiency lowers cost
         Created is not captured | a firm can create value and keep none of it
@@ -342,7 +342,7 @@ Analysing a business case
     Current choices | how is the company positioned today?
       Price position | against rivals
       Countries served | and geopolitical exposure
-    SWOT and cross-SWOT (DAFO) | sums up inside and outside, then crosses them into options @u4-swot @u4-swot-f2 %flow
+    SWOT and cross-SWOT | sums up inside and outside, then crosses them into options @u4-swot @u4-swot-f2 %flow
       Strengths and weaknesses | inside the firm and relative to rivals, each with a case figure
         Strengths | what the firm does better than the rivals it meets
         Weaknesses | what it does worse, judged by the same evidence
@@ -362,7 +362,7 @@ Analysing a business case
       ~ Build it last | from the analysis already done, then one option per crossing, as a sentence that names the two boxes it uses
       ~ Limits of the tool | it lists, it does not choose: a strength still has to pass VRIO, and it is a static snapshot along one dimension
   Value chain and operations | which activities make the margin, and how to run them?
-    Porter's value chain (cadena de valor) | nine activities; margin = value − their cost @u4-value-chain @u4-value-chain-f2 %grid
+    Porter's value chain | nine activities; margin = value − their cost @u4-value-chain @u4-value-chain-f2 %grid
       Primary activities | five that follow the product from its inputs to the buyer
         Inbound, operations, outbound | receive the inputs, make the product, deliver it
         Marketing and sales, service | get buyers to choose and pay, keep the value after the sale
@@ -416,7 +416,7 @@ Analysing a business case
       Reverse logistics | returns and end-of-life management
       Storage | storage costs; damage: expiry, defects
   Profitability and the numbers | where does profit come from, and does it pay?
-    Profit tree (árbol de rentabilidad) | profit = customers × frequency × ticket − costs @u5-profit-tree @u5-profit-tree-f3 @u5-profit-tree-f4 %grid
+    Profit tree | profit = customers × frequency × ticket − costs @u5-profit-tree @u5-profit-tree-f3 @u5-profit-tree-f4 %grid
       Revenue or costs | first split: a market problem or an operations problem @u5-profit-tree-f2
         Revenue fell | customers, visits or ticket: look outside, with the five forces
         Costs rose | variable or fixed: look inside, along the value chain
@@ -471,7 +471,7 @@ Analysing a business case
         Contribution = price − variable cost | what each unit adds: the link to break-even
       ~ Follow the branch that moved | compare each node with last year, the plan or a rival and go down only where it changed; the volume and ticket effects must add up (MECE)
       ~ From the leaf to the lever | price each lever in profit a year (one more visit, customer or ten cents of ticket), rank them and pick one that touches the leaf that moved
-    Break-even (punto muerto) | how many units cover the fixed costs? @u5-breakeven %flow
+    Break-even | how many units cover the fixed costs? @u5-breakeven %flow
       Fixed and variable costs | classify them for the decision at hand
         Fixed | rent, manager, equipment: stay within a range of volume
         Variable | coffee, milk, cups, card fees: one more unit, one more cost
@@ -798,7 +798,7 @@ Analysing a business case
         Standard or specific input | many suppliers: buy; few suppliers: make
         With volumes | the break-even shows where the cost lines cross
       ~ Strategic side and in-between options | integrate to protect a scarce input or the customer relationship, not just to tie up capital; long-term contracts, licences and minority stakes sit in between
-    Restructure or exit (reestructuración) | fix assets, capital or management, or leave @u7-restructuring @u7-restructuring-f3 %flow
+    Restructure or exit | fix assets, capital or management, or leave @u7-restructuring @u7-restructuring-f3 %flow
       Diagnose the cause | the remedy depends on why the business loses money
         Triggers | losses, no synergies with the group
         Usually fixable inside | inefficient management, overstretched growth, wrong strategy, high costs
@@ -812,7 +812,7 @@ Analysing a business case
         Structure follows strategy | the structure must fit the strategy
         The hardest change | it moves power and jobs: change management
       Exit: sale, harvest or liquidation | leave at the highest value @u7-restructuring-f5 @u7-restructuring-f2
-        Sale | to a company, the public (OPV) or the managers (buyout)
+        Sale | to a company, the public or the managers (buyout)
         Harvest | stop investing, take the cash, then close
         Liquidation | sell the assets one by one
       ~ Pick the highest value | compare at the same date: the price today, the PV of the harvest cash, the asset value; an offer is certain, harvest cash is not; check what the unit gives the group
@@ -832,7 +832,7 @@ Analysing a business case
           Subcontracting | another firm makes part of the product to your specs
           Spin-off | staff set up a firm that becomes your supplier
           Consortium | several firms do together what none could do alone
-          Joint venture (empresa mixta) | the partners create a third company; a UTE is temporary
+          Joint venture | the partners create a third company; a UTE is temporary
           ~ Equity or non-equity | any type can come with or without the partners taking stakes
       Buy: mergers and acquisitions | the fastest and full control, but a premium and integration risk
         Costs on day one | a premium often above 30%, and integration risk
@@ -1135,7 +1135,7 @@ Analysing a business case
       ~ Two judgements, not one | results alone cannot tell a bad plan from bad execution: judge the strategy as formulated (does it fit customers, rivals, regulation?) and as implemented
       ~ Two fits | the columns test strategic fit (strategy ↔ market, rivals, regulation); the rows test organisational fit (strategy ↔ structure, systems, people, culture)
       ~ Why implementation fails | longer than planned, tasks undefined, missing skills, outside events, weak department heads, no tracking; a staged roll-out is safer
-    McKinsey 7S (modelo de las 7S) | seven pieces that must pull the same way @u10-7s @u10-7s-f3 %grid
+    McKinsey 7S | seven pieces that must pull the same way @u10-7s @u10-7s-f3 %grid
       The hard S | strategy, structure, systems: quick to describe and to change @u10-7s-f2
         Strategy | the plan to win: where to compete and how
         Structure | who reports to whom, where decisions are taken

@@ -311,7 +311,7 @@ CHAPTERS = [
                  "poder de mercado: negociación conjunta, subvenciones cruzadas entre negocios y la opción de integrarse verticalmente. El "
                  "riesgo es sobrestimar el vínculo: compartir clientes o un nombre no es sinergia si no cambia costes o ingresos."),
                 ("Diversificación no relacionada", "Sin operaciones compartidas, la oficina corporativa debe aportar el "
-                 "valor por sí misma, con tres papeles. Como matriz (parenting) aporta funciones centrales competentes y saber hacer directivo; "
+                 "valor por sí misma, con tres papeles. Como matriz aporta funciones centrales competentes y saber hacer directivo; "
                  "como reestructuradora compra negocios y sanea sus activos, su capital y su gestión; como gestora de la cartera mueve la "
                  "caja entre ellos. Si no hace nada de esto mejor que los propios negocios o el mercado de capitales, el grupo vale menos que sus "
                  "partes, y por eso los conglomerados suelen cotizar con descuento."),
@@ -385,8 +385,8 @@ CHAPTERS = [
                  "económica. Da acceso a mercados, dinero, saber hacer, costes menores o tecnología con menos capital, y se puede deshacer. Funciona "
                  "cuando el socio aporta fortalezas complementarias y difíciles de copiar y ambos confían el uno en el otro; falla por conflictos de "
                  "control, beneficios que se reparten y saber hacer que se escapa hacia un futuro rival. El curso distingue siete tipos, de vínculo "
-                 "más laxo a más estrecho: contrato a largo plazo, franquicia, licencia, subcontratación, spin-off, consorcio y empresa mixta (joint "
-                 "venture), con la UTE como versión temporal."),
+                 "más laxo a más estrecho: contrato a largo plazo, franquicia, licencia, subcontratación, spin-off, consorcio y empresa mixta, "
+                 "con la UTE como versión temporal."),
                 ("Comprar: fusiones y adquisiciones", "Comprar es el método más rápido y da el control total por encima de la mitad de las acciones, "
                  "junto con recursos que no se podrían crear a tiempo. Sus costes llegan el primer día: una prima, a menudo superior al "
                  "30%, y un riesgo de integración que está detrás de la mayoría de las operaciones fallidas. Encaja cuando la velocidad importa y "
@@ -566,7 +566,7 @@ CHAPTERS = [
                  "salida protege el precio, pero exige un plan para la plantilla y los clientes."],
             case=dict(name="The Walt Disney Company", ctx=[
                 "Después de 2019 Disney afrontó varios problemas a la vez: el streaming perdía dinero cada año mientras Disney+ crecía, el abandono "
-                "de la televisión de pago (cord-cutting) reducía la audiencia de sus canales tradicionales y una reorganización de 2020 había "
+                "de la televisión de pago reducía la audiencia de sus canales tradicionales y una reorganización de 2020 había "
                 "alejado las decisiones de presupuesto de quienes hacían los contenidos. Bob Iger volvió como consejero delegado en noviembre de "
                 "2022 y en 2023 reorganizó el grupo en tres segmentos, recortó unos 7.000 empleos y fijó un objetivo de ahorro de 5.500 M$; el "
                 "streaming tuvo su primer beneficio en 2024. Disney también ha salido de negocios: vendió Miramax en 2010, vendió las cadenas "
