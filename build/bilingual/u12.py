@@ -981,9 +981,9 @@ def _tree(L, k):
         cy = y + rh / 2
         s.line(95, cy, 102, cy, color="muted", sw=1.3)
         s.box(102, y, 214, rh, q, title=name, tone="grey", size=9.5, title_size=10)
-        s.arrow(317, cy, 324, cy, color="blue", sw=1.2)
+        s.line(316, cy, 326, cy, color="blue", sw=1.2)
         s.box(326, y, 140, rh, tool, tone="blue", size=9.5)
-        s.arrow(467, cy, 474, cy, color="orange", sw=1.2)
+        s.line(466, cy, 476, cy, color="orange", sw=1.2)
         s.box(476, y, 160, rh, num_, tone="orange", size=9.5)
     s.box(4, yd, 86, 34, w["dec_rule"], tone="solid_green", size=10, bold=True)
     s.box(102, yd, 534, 34, d["rule"], tone="green", size=10)
@@ -1040,9 +1040,9 @@ def ex_entry_cage(L):
     for i, (name, lvl, tone, far, did) in enumerate(d["cols"]):
         x = 8 + i * 158
         s.box(x, 6, 148, 42, lvl, title=name, tone="solid_" + tone if tone != "grey" else "grey", size=10.5, bold=True)
-        s.box(x, 56, 148, 96, far, title=d["far"], tone="white", size=9.5, title_size=9.5)
-        s.arrow(x + 74, 154, x + 74, 166, color="green", sw=1.4)
-        s.box(x, 168, 148, 92, did, title=d["did"], tone="green", size=9.5, title_size=9.5)
+        s.box(x, 56, 148, 92, far, title=d["far"], tone="white", size=9.5, title_size=9.5)
+        s.arrow(x + 74, 150, x + 74, 168, color="green", sw=1.4)
+        s.box(x, 170, 148, 90, did, title=d["did"], tone="green", size=9.5, title_size=9.5)
     s.box(8, 268, 622, 34, d["note"], tone="grey", size=9.5)
     return s.render()
 
@@ -1169,7 +1169,9 @@ def ex_ma_price(L):
     s.line(20, base, 386, base, color="muted")
     s.text(20, base - 4, "≈", size=12, color="muted", anchor="end")
     s.line(310, Y(70.2), 384, Y(70.2), color="blue", dash="3 3")
-    s.arrow(380, Y(70.2) + 1, 380, Y(71.3) - 1, color="red", head="both", sw=1.3)
+    s.line(366, Y(71.3), 384, Y(71.3), color="red", dash="2 2")
+    s.arrow(380, Y(71.3) - 15, 380, Y(71.3) - 1, color="red", sw=1.3)
+    s.arrow(380, Y(70.2) + 15, 380, Y(70.2) + 1, color="red", sw=1.3)
     s.text(386, Y(71.3) + 2, d["gap"], size=9.5, color="red", anchor="start", bold=True, valign="middle")
     s.text(26, 298, d["axis"], size=9, color="muted", anchor="start")
     s.box(452, 26, 182, 272, d["calc"], title=d["calc_t"], tone="white", size=9.5, align="start", valign="top")

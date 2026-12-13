@@ -387,15 +387,16 @@ def ex_lego_curve(L):
     as bars on the same years."""
     w = W[L]
     s = Svg(640, 300, w["gc_desc"])
-    y, ys = 8, []
-    for i, ((t, b, tone), h) in enumerate(zip(w["gc_cards"], (68, 50, 68, 68))):
+    y, ys, bot = 6, [], None
+    for i, ((t, b, tone), h) in enumerate(zip(w["gc_cards"], (60, 44, 60, 60))):
         _box(s, 30, y, 230, h, b, title=t, tone=tone, size=10, title_size=10.5)
         ys.append(y + h / 2)
-        if i < 2:
-            s.arrow(145, y + h + 1, 145, y + h + 9, color="fg", sw=1.3)
-        y += h + 10
-    s.arrow(144, ys[2] + 35, 144, ys[3] - 35, color="red", sw=1.3, dash="4 3")
-    s.arrow(29, ys[3], 29, ys[0], color="red", curve=-14, dash="5 3", sw=1.3)
+        if bot is not None:
+            s.arrow(145, bot + 2, 145, y - 2, color="fg" if i < 3 else "red", sw=1.3, dash=False if i < 3 else "4 3")
+        bot = y + h
+        y += h + 20
+    a, b = ys[3], ys[0]
+    s.path("M29,%g L17,%g Q12,%g 12,%g L12,%g Q12,%g 17,%g L28,%g" % (a, a, a, a - 5, b + 5, b, b, b), color="red", dash="5 3", sw=1.3, head="end")
     X = lambda yr: 302 + (yr - 2003) * 29
     Y = lambda v: 158 - v * 15.5
     s.line(292, Y(0), 626, Y(0), color="muted", dash=True, sw=1)
@@ -450,8 +451,8 @@ def ex_lego_swot(L):
         for k in range(2):
             body = "\n".join("**%s** %s" % (c, t) for c, t in w["gs_q"][r][k])
             _box(s, 20 + k * (cw + gap), 28 + r * (ch + gap), cw, ch, body, title=w["gs_h"][r][k], tone=QTONE[r][k], size=10, title_size=10.5)
-    s.arrow(298, 156, 309, 156, color="muted", sw=1.6)
-    x0, ow, mx = 312, 228, (558, 612)
+    s.arrow(299, 156, 317, 156, color="muted", sw=1.6)
+    x0, ow, mx = 319, 224, (560, 613)
     s.text(470, 18, w["gs_ot"], size=11, bold=True)
     for xx, t in zip(mx, w["gs_tests"]):
         s.text(xx, 39, t, size=9, bold=True, color="muted")
@@ -546,11 +547,11 @@ def ex_lego_fit(L):
         xs, bw = ((20, 62, 26, 66), 216) if p == 0 else ((350,) * 4, 266)
         prev = None
         for i, (lv, t) in enumerate(zip(w["gf_lv"], w["gf_rows"][p])):
-            y, x, last = 36 + i * 64, xs[i], i == 3
-            _box(s, x, y, bw, 50, t, title=lv, tone="solid_" + tone if last else tone, size=10, title_size=10.5, bold=last)
+            y, x, last = 36 + i * 66, xs[i], i == 3
+            _box(s, x, y, bw, 46, t, title=lv, tone="solid_" + tone if last else tone, size=10, title_size=10.5, bold=last)
             if prev:
-                s.arrow(prev[0], prev[1], x + bw / 2, y - 1, color=tone, sw=1.5)
-            prev = (x + bw / 2, y + 51)
+                s.arrow(prev[0], prev[1], x + bw / 2, y - 2, color=tone, sw=1.5)
+            prev = (x + bw / 2, y + 48)
     return s.render()
 
 
@@ -593,10 +594,10 @@ def fig_exhibits(L):
     for (t, b), y, tone in zip(w["xf_calcs"], ys, tones):
         _box(s, 232, y, 226, 72, b, title=t, tone=tone, size=10, title_size=10.5)
         s.arrow(202, 130, 230, y + 36, color="muted", sw=1.2)
-        s.arrow(459, y + 36, 486, 120, color="muted", sw=1.2)
-    _box(s, 488, 70, 132, 100, w["xf_diag"], title=w["xf_diag_t"], tone="solid_blue", size=10.5, title_size=12)
-    _box(s, 488, 182, 132, 80, w["xf_ev"], tone="grey", size=10)
-    s.arrow(554, 171, 554, 181, color="muted", sw=1.2)
+        s.arrow(459, y + 36, 486, 118, color="muted", sw=1.2)
+    _box(s, 488, 70, 132, 96, w["xf_diag"], title=w["xf_diag_t"], tone="solid_blue", size=10.5, title_size=12)
+    _box(s, 488, 186, 132, 76, w["xf_ev"], tone="grey", size=10)
+    s.arrow(554, 168, 554, 184, color="muted", sw=1.2)
     s.text(320, 290, w["xf_note"], size=10.5, color="muted", italic=True)
     return s.render()
 
@@ -707,10 +708,10 @@ def ex_mcd_signals(L):
             s.text(x0 + v * k + 26, y + 16, w["ms_drop"], size=10, anchor="start", color="red")
     s.line(x0, 30, x0, 290, color="muted")
     for i, (t, b) in enumerate(w["ms_chain"]):
-        y = 14 + i * 61
-        _box(s, 400, y, 220, 48, b, title=t, tone="red" if i == 4 else "orange", size=10, title_size=10.5)
+        y = 14 + i * 64
+        _box(s, 400, y, 220, 44, b, title=t, tone="red" if i == 4 else "orange", size=10, title_size=10.5)
         if i:
-            s.arrow(510, y - 12, 510, y - 1, color="fg", sw=1.3)
+            s.arrow(510, y - 18, 510, y - 2, color="fg", sw=1.3)
     return s.render()
 
 

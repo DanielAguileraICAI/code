@@ -499,13 +499,13 @@ def ex_glovo_loop(L):
     for (x, y), t, tone in zip(P, w["gl_nodes"], tones):
         s.box(x, y, bw, bh, t, tone=tone, size=10)
     # cross-side loop: partners <-> customers
-    s.arrow(84, 117, 150, 76, color="orange", sw=1.6, head="both")
+    s.arrow(84, 117, 149, 66, color="orange", sw=1.6, head="both")
     s.text(92, 90, w["gl_cross"], size=10, color="orange", bold=True, anchor="end")
     # density loop: customers -> orders per hour -> faster delivery -> customers
     s.arrow(278, 80, 318, 117, color="green", sw=1.6)
-    s.arrow(318, 167, 270, 205, color="green", sw=1.6)
+    s.arrow(318, 167, 280, 214, color="green", sw=1.6)
     s.arrow(214, 195, 214, 89, color="green", sw=1.6)
-    s.text(224, 146, w["gl_dens"], size=10, color="green", bold=True, anchor="start")
+    s.text(204, 146, w["gl_dens"], size=10, color="green", bold=True, anchor="end")
     rx, rw = 406, 224
     for i, (t, d) in enumerate(w["gl_boxes"]):
         s.box(rx, 26 + i * 90, rw, 82, d, title=t, tone=["orange", "blue", "green"][i], size=9.5, title_size=10.5, align="start", pad=14)
@@ -727,12 +727,13 @@ def fig_esg_frame(L):
         hl = k in (6, 11, 12)
         s.rect(x, 220, 12, 12, fill=C["green"] if hl else C["grey"], stroke=C["green"] if hl else C["line"], rx=2)
     n = len(w["ef_chain"])
-    cw, g = 52, 14
+    cw = 48
+    g = (rw - n * cw) / (n - 1)
     for i, t in enumerate(w["ef_chain"]):
         x = rx + i * (cw + g)
-        s.box(x, 248, cw + 4, 40, t, tone="green" if i else "solid_green", size=9.5)
+        s.box(x, 248, cw, 40, t, tone="green" if i else "solid_green", size=9.5, pad=3)
         if i:
-            s.arrow(x - g + 3, 268, x - 1, 268, color="green", sw=1.4)
+            s.arrow(x - g + 2, 268, x - 2, 268, color="green", sw=1.4)
     return s.render()
 
 
@@ -787,7 +788,7 @@ def ex_ikea_targets(L):
     """Case: Ikea's material topics turned into public goals with an indicator and an SDG."""
     w = W[L]
     s = Svg(640, 300, w["it_desc"])
-    xs, ws = [16, 140, 350, 566], [118, 204, 210, 58]
+    xs, ws = [16, 148, 364, 566], [112, 196, 204, 58]
     for x, wd, h in zip(xs, ws, w["it_head"]):
         s.text(x + 4, 20, h, size=10.5, bold=True, color="muted", anchor="start")
     for i, (t, goal, kpi, sdg, tone) in enumerate(w["it_rows"]):
@@ -796,8 +797,8 @@ def ex_ikea_targets(L):
         s.box(xs[1], y, ws[1], 50, goal, tone="green" if tone == "green" else "red", size=10, align="start")
         s.box(xs[2], y, ws[2], 50, kpi, tone="white", size=9.5, align="start", pad=9)
         s.circle(xs[3] + 26, y + 25, 17, tone="solid_green" if tone == "green" else "grey", text=sdg, size=12, bold=True)
-        s.arrow(xs[0] + ws[0] + 1, y + 25, xs[1] - 1, y + 25, color="muted", sw=1.2)
-        s.arrow(xs[1] + ws[1] + 1, y + 25, xs[2] - 1, y + 25, color="muted", sw=1.2)
+        s.arrow(xs[0] + ws[0] + 2, y + 25, xs[1] - 2, y + 25, color="muted", sw=1.2)
+        s.arrow(xs[1] + ws[1] + 2, y + 25, xs[2] - 2, y + 25, color="muted", sw=1.2)
     s.box(16, 260, 608, 38, w["it_foot"], tone="grey", size=10)
     return s.render()
 
@@ -1291,7 +1292,7 @@ def ex_glovo_cycle(L):
     """Case: Glovo's HR cycle for couriers, self-employed against employed."""
     w = W[L]
     s = Svg(640, 300, w["gc_desc"])
-    xs, ws = [12, 144, 390], [124, 232, 238]
+    xs, ws = [12, 144, 392], [124, 226, 236]
     _table(s, w["gc_heads"], w["gc_rows"], xs, ws, 28, 62)
     for i in range(len(w["gc_rows"])):
         y = 28 + i * 62 + 28
@@ -1304,11 +1305,11 @@ def ex_glovo_decisions(L):
     """Case: the five strategic HR decisions at Glovo, self-employed against employed couriers."""
     w = W[L]
     s = Svg(640, 300, w["gd_desc"])
-    xs, ws = [12, 168, 402], [150, 222, 228]
+    xs, ws = [12, 168, 406], [150, 216, 222]
     _table(s, w["gd_heads"], w["gd_rows"], xs, ws, 28, 54)
     for i in range(len(w["gd_rows"])):
         y = 28 + i * 54 + 24
-        s.arrow(xs[1] + ws[1] + 1, y, xs[2] - 1, y, color="blue", sw=1.3)
+        s.arrow(xs[1] + ws[1] + 2, y, xs[2] - 2, y, color="blue", sw=1.3)
     return s.render()
 
 
@@ -1553,13 +1554,15 @@ def fig_pay_frame(L):
         s.text(28, y + 26, d, size=10, color="muted", anchor="start")
     s.line(270, 10, 270, 258, color="light")
     s.text(452, 18, w["py_t2"], size=11.5, bold=True)
-    cw, g = 60, 12
-    for i, (t, d) in enumerate(zip(w["py_chain"], w["py_chain_d"])):
-        xx = 284 + i * (cw + g)
-        s.box(xx, 30, cw, 30, t, tone="solid_green" if i == 4 else "blue", size=10.5, bold=True)
+    bws = [max(text_width(t, 10.5, True) + 16, 46) for t in w["py_chain"]]
+    g = (346 - sum(bws)) / (len(bws) - 1)
+    xx = 284
+    for i, (t, d, cw) in enumerate(zip(w["py_chain"], w["py_chain_d"], bws)):
+        s.box(xx, 30, cw, 30, t, tone="solid_green" if i == 4 else "blue", size=10.5, bold=True, pad=4)
         s.text(xx + cw / 2, 76, d, size=9.5, color="muted")
         if i:
-            s.arrow(xx - g + 1, 45, xx - 1, 45, color="muted", sw=1.3)
+            s.arrow(xx - g + 2, 45, xx - 2, 45, color="muted", sw=1.3)
+        xx += cw + g
     s.box(284, 116, 346, 50, w["py_f"][1], title=w["py_f"][0], tone="green", size=11, title_size=11)
     s.box(284, 178, 346, 56, w["py_rule"], tone="grey", size=10, align="start", pad=12)
     return s.render()

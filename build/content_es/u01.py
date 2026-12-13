@@ -48,20 +48,20 @@ def fig_process():
     cols = [
         (20, "1. Análisis", "¿Dónde estamos?", "solid_blue",
          [("Externo", "PESTEL, cinco fuerzas, Diamante, grupos estratégicos"), ("Interno", "cadena de valor, VRIO, carteras BCG, GE y ADL"), ("Síntesis", "DAFO")], "Unidades 3, 4 y 5"),
-        (225, "2. Formulación", "¿Adónde vamos y cómo?", "solid_orange",
+        (228, "2. Formulación", "¿Adónde vamos y cómo?", "solid_orange",
          [("Corporativa", "Ansoff, integración, diversificación, M&A"), ("Competitiva", "costes, diferenciación, Bowman, océano azul"), ("Palancas", "digital, ASG, talento, internacional")], "Unidades 6, 7, 8 y 9"),
-        (430, "3. Implantación", "¿Cómo lo hacemos realidad?", "solid_green",
+        (436, "3. Implantación", "¿Cómo lo hacemos realidad?", "solid_green",
          [("Organización", "estructura y las 7S"), ("Personas", "cambio (Lewin) y liderazgo"), ("Control", "CMI y centros de responsabilidad")], "Unidad 10"),
     ]
     for x, head, q, tone, rows, units in cols:
-        s.arrow(x + 95, 46, x + 95, 64, color="blue", sw=1.3)
-        s.box(x, 66, 190, 40, q, tone=tone, title=head, size=11)
+        s.arrow(x + 92, 46, x + 92, 64, color="blue", sw=1.3)
+        s.box(x, 66, 184, 40, q, tone=tone, title=head, size=11)
         for i, (t, b) in enumerate(rows):
-            s.box(x, 114 + i * 52, 190, 48, b, title=t, tone="white", size=11, title_size=11)
-        s.text(x + 95, 288, units, size=10.5, color="muted", italic=True)
-    s.arrow(212, 190, 223, 190, color="fg", sw=1.6)
-    s.arrow(417, 190, 428, 190, color="fg", sw=1.6)
-    s.arrow(525, 296, 115, 296, color="red", curve=-22, label="control: ¿se cumplen los objetivos? Si no, vuelta al análisis",
+            s.box(x, 114 + i * 52, 184, 48, b, title=t, tone="white", size=11, title_size=11)
+        s.text(x + 92, 288, units, size=10.5, color="muted", italic=True)
+    s.arrow(206, 190, 226, 190, color="fg", sw=1.6)
+    s.arrow(414, 190, 434, 190, color="fg", sw=1.6)
+    s.arrow(528, 296, 112, 296, color="red", curve=-22, label="control: ¿se cumplen los objetivos? Si no, vuelta al análisis",
             lsize=10.5, loff=(0, 26), dash="5 3")
     return s.render()
 

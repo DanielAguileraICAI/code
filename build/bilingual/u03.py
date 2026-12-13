@@ -212,13 +212,13 @@ def fig_env_frame(L):
         s.text(cx + 151 * math.cos(a), cy + 112 * math.sin(a) + 4, lab, size=10.5, color="blue", bold=True)
     s.text(cx, cy - 66, w["ef_s1"], size=10.5, bold=True, color="orange")
     s.text(cx, cy - 53, w["ef_s2"], size=10.5, bold=True, color="orange")
-    s.box(cx - 33, cy - 18, 66, 36, w["ef_firm"], tone="solid_dark", size=10.5, bold=True, pad=4)
-    s.text(cx, cy - 34, w["ef_ent"], size=10, color="fg")
-    s.text(cx, cy + 44, w["ef_sub"], size=10, color="fg")
+    s.box(cx - 33, cy - 16, 66, 32, w["ef_firm"], tone="solid_dark", size=10.5, bold=True, pad=4)
+    s.text(cx, cy - 37, w["ef_ent"], size=10, color="fg")
+    s.text(cx, cy + 46, w["ef_sub"], size=10, color="fg")
     s.text(cx - 53, cy + 4, w["ef_sup"], size=10, color="fg", anchor="end")
     s.text(cx + 53, cy + 4, w["ef_cus"], size=10, color="fg", anchor="start")
-    s.arrow(cx, cy - 29, cx, cy - 19, color="orange", sw=1.2)
-    s.arrow(cx, cy + 30, cx, cy + 19, color="orange", sw=1.2)
+    s.arrow(cx, cy - 33, cx, cy - 18, color="orange", sw=1.2)
+    s.arrow(cx, cy + 35, cx, cy + 18, color="orange", sw=1.2)
     s.arrow(cx - 49, cy, cx - 34, cy, color="orange", sw=1.2)
     s.arrow(cx + 49, cy, cx + 34, cy, color="orange", sw=1.2)
     for y, t in zip((296, 308, 320), w["ef_out"]):
@@ -229,8 +229,7 @@ def fig_env_frame(L):
         y = 28 + i * 66
         s.box(rx, y, 182, 58, d, title=t, tone="white", size=10, title_size=10.5)
         s.line(rx + 182, y + 29, rx + 200, y + 29, color="blue", sw=1.4)
-    s.line(rx + 200, 57, rx + 200, 222, color="blue", sw=1.4)
-    s.arrow(rx + 200, 222, rx + 200, 232, color="blue", sw=1.4)
+    s.arrow(rx + 200, 57, rx + 200, 232, color="blue", sw=1.4)
     s.box(rx, 234, 216, 70, w["ef_fc"][1], title=w["ef_fc"][0], tone="solid_blue", size=10.5, title_size=11)
     return s.render()
 
@@ -316,7 +315,7 @@ def fig_pestel_frame(L):
     for x, y in pts:
         s.circle(x, y, 5.5, tone="solid_blue")
     s.text(348, y0 + 6 * rh + 12, w["pf_sample"], size=10, color="blue", anchor="start")
-    s.flow(w["pf_steps"], 10, 252, 620, 56, gap=14, tones=["blue"] * 4, size=10)
+    s.flow(w["pf_steps"], 10, 252, 620, 56, gap=24, tones=["blue"] * 4, size=10)
     return s.render()
 
 
@@ -774,7 +773,7 @@ W["es"].update(dict(
           ("Un lugar de salarios bajos", "(2 + 2 + 1 + 1) / 4 = **1,5**: la mano de obra barata mejora un insumo básico; falta el sistema")],
 ))
 
-_DIA = dict(riv=(130, 10, 190, 74), fac=(6, 130, 162, 82), dem=(282, 130, 162, 82), rel=(130, 258, 190, 76))
+_DIA = dict(riv=(134, 10, 186, 74), fac=(6, 130, 162, 82), dem=(282, 130, 162, 82), rel=(134, 258, 186, 76))
 
 
 def _diamond(s, w, verts, gov, cha, centre, csize=9.5, vsize=10):
@@ -783,10 +782,10 @@ def _diamond(s, w, verts, gov, cha, centre, csize=9.5, vsize=10):
     s.circle(225, 171, 46, tone="solid_orange", text=centre, size=csize, bold=True)
     for (x1, y1), (x2, y2) in [((185, 85), (110, 129)), ((265, 85), (340, 129)), ((110, 213), (185, 257)), ((340, 213), (265, 257))]:
         s.arrow(x1, y1, x2, y2, color="blue", sw=1.6, head="both")
-    s.box(6, 10, 112, 74, gov[1], title=gov[0], tone="dashed", size=9.5, title_size=10.5, pad=6)
-    s.box(6, 258, 112, 76, cha[1], title=cha[0], tone="dashed", size=9.5, title_size=10.5, pad=6)
-    s.arrow(119, 47, 128, 47, color="muted", sw=1.3, dash="3 3")
-    s.arrow(119, 296, 128, 296, color="muted", sw=1.3, dash="3 3")
+    s.box(6, 10, 106, 74, gov[1], title=gov[0], tone="dashed", size=9.5, title_size=10.5, pad=6)
+    s.box(6, 258, 106, 76, cha[1], title=cha[0], tone="dashed", size=9.5, title_size=10.5, pad=6)
+    s.arrow(114, 47, 132, 47, color="muted", sw=1.3, dash="3 3")
+    s.arrow(114, 296, 132, 296, color="muted", sw=1.3, dash="3 3")
 
 
 def fig_diamond_frame(L):
@@ -1051,10 +1050,10 @@ def fig_groups_frame(L):
     s.text(511, 14, w["gf_ca"], size=11, bold=True)
     for i, (t, d) in enumerate(w["gf_comp"]):
         y = 24 + i * 52
-        s.box(rx, y, 128, 44, d, title=t, tone="white", size=10, title_size=10.5, pad=5)
-        s.arrow(rx + 129, y + 22, rx + 139, y + 22, color="blue", sw=1.3)
+        s.box(rx, y, 120, 44, d, title=t, tone="white", size=10, title_size=10.5, pad=5)
+        s.arrow(rx + 122, y + 22, rx + 138, y + 22, color="blue", sw=1.3)
     s.box(rx + 140, 24, 98, 200, w["gf_resp"][1], title=w["gf_resp"][0], tone="solid_blue", size=10.5, title_size=11, pad=6)
-    s.flow(w["gf_loop"], 20, 274, 610, 44, gap=16, tones=["orange"] * 4, size=10)
+    s.flow(w["gf_loop"], 20, 274, 610, 44, gap=26, tones=["orange"] * 4, size=10)
     return s.render()
 
 
@@ -1113,16 +1112,16 @@ def ex_groups_bk(L):
     w = W[L]
     s = Svg(640, 330, w["gk_desc"])
     s.text(10, 14, w["gk_t"], size=11, bold=True, color="muted", anchor="start")
-    cw, gap, ty = 146, 12, 100
+    cw, gap, ty = 146, 12, 96
     s.arrow(10, ty, 630, ty, color="line", sw=2)
     for i, (yr, ev, comp, what) in enumerate(w["gk_ev"]):
         x = 10 + i * (cw + gap)
         cx = x + cw / 2
-        s.box(x, 24, cw, 60, ev, title=yr, tone="white", size=10, title_size=11, pad=6)
-        s.line(cx, 84, cx, ty - 6, color="muted", sw=1.2)
+        s.box(x, 24, cw, 56, ev, title=yr, tone="white", size=10, title_size=11, pad=6)
+        s.line(cx, 80, cx, ty - 6, color="muted", sw=1.2)
         s.circle(cx, ty, 6, tone="solid_blue")
-        s.arrow(cx, ty + 7, cx, 116, color="blue", sw=1.3)
-        s.box(x, 118, cw, 70, what, title=comp, tone="blue", size=10, title_size=10.5, pad=6)
+        s.arrow(cx, ty + 7, cx, 122, color="blue", sw=1.3)
+        s.box(x, 124, cw, 64, what, title=comp, tone="blue", size=10, title_size=10.5, pad=6)
     s.box(10, 200, 108, 62, w["gk_rp"], tone="solid_blue", size=11, bold=True, pad=6)
     for i, (q, a) in enumerate(w["gk_q"]):
         x = 126 + i * 128

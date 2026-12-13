@@ -127,12 +127,12 @@ def mini_ops():
     s = Svg(200, 110, "Supply chain of four steps, supply, make, store, deliver, with OEE 65 percent under make.")
     steps = [("supply", "grey"), ("make", "blue"), ("store", "grey"), ("deliver", "grey")]
     for i, (t, tone) in enumerate(steps):
-        x = 4 + i * 49
-        s.box(x, 30, 42, 26, t, tone=tone, size=9, rx=5, pad=2, bold=i == 1)
-        if i:
-            s.arrow(x - 6, 43, x - 1, 43, color="fg", sw=1.1)
-    s.text(74, 74, "OEE 65%", size=10, color="orange", bold=True)
-    s.text(74, 88, "A × P × Q", size=9, color="muted")
+        x = 2 + i * 49
+        f, st = ("blue_s", "blue") if tone == "blue" else ("grey", "line")
+        s.polygon([(x, 30), (x + 41, 30), (x + 47, 43), (x + 41, 56), (x, 56)] + ([(x + 6, 43)] if i else []), fill=f, stroke=st, sw=1.2)
+        s.text(x + (26 if i else 22), 46.5, t, size=9, bold=i == 1)
+    s.text(77, 74, "OEE 65%", size=10, color="orange", bold=True)
+    s.text(77, 88, "A × P × Q", size=9, color="muted")
     s.text(100, 16, "cost; time; quality per step", size=9, color="muted")
     return s.render()
 

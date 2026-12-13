@@ -799,25 +799,25 @@ def fig_vrio_frame(L):
     w = W[L]
     s = Svg(640, 338, w["vr_desc"])
     QX, QW, OX, OW, EX, EW = 20, 196, 262, 178, 454, 176
-    s.box(QX, 4, QW, 28, w["vr_res"], tone="grey", size=11.5, bold=True)
+    s.box(QX, 4, QW, 26, w["vr_res"], tone="grey", size=11.5, bold=True)
     s.text(OX + OW / 2, 23, w["vr_out"], size=11, color="muted", bold=True)
     s.text(EX + EW / 2, 23, w["vr_mean"], size=11, color="muted", bold=True)
     outs_t = ["red", "grey", "orange", "purple"]
-    prev = 32
+    prev = 30
     for i in range(4):
-        y = 44 + i * 58
-        s.arrow(QX + QW / 2, prev + 1, QX + QW / 2, y - 1, color="green", sw=1.4)
+        y = 48 + i * 58
+        s.arrow(QX + QW / 2, prev + 2, QX + QW / 2, y - 2, color="green", sw=1.4)
         if i:
-            s.text(QX + QW / 2 + 6, y - 2, w["vr_yes"], size=10, color="green", bold=True, anchor="start")
+            s.text(QX + QW / 2 + 6, y - 6, w["vr_yes"], size=10, color="green", bold=True, anchor="start")
         q, d = w["vr_q"][i]
-        s.box(QX, y, QW, 46, d, title=q, tone="blue", size=10, title_size=11, pad=6)
-        s.arrow(QX + QW + 1, y + 23, OX - 1, y + 23, color="red", sw=1.4)
-        s.text((QX + QW + OX) / 2, y + 17, w["vr_no"], size=10, color="red", bold=True)
-        s.box(OX, y, OW, 46, w["vr_o"][i], tone=outs_t[i], size=10.5, bold=True)
-        s.line(OX + OW + 1, y + 23, EX - 1, y + 23, color="line", sw=1.1)
-        s.box(EX, y, EW, 46, w["vr_m"][i], tone="white", size=10, pad=8)
-        prev = y + 46
-    s.arrow(QX + QW / 2, prev + 1, QX + QW / 2, 281, color="green", sw=1.4)
+        s.box(QX, y, QW, 38, d, title=q, tone="blue", size=10, title_size=11, pad=6)
+        s.arrow(QX + QW + 1, y + 19, OX - 1, y + 19, color="red", sw=1.4)
+        s.text((QX + QW + OX) / 2, y + 13, w["vr_no"], size=10, color="red", bold=True)
+        s.box(OX, y, OW, 38, w["vr_o"][i], tone=outs_t[i], size=10.5, bold=True)
+        s.line(OX + OW + 1, y + 19, EX - 1, y + 19, color="line", sw=1.1)
+        s.box(EX, y, EW, 38, w["vr_m"][i], tone="white", size=10, pad=8)
+        prev = y + 38
+    s.arrow(QX + QW / 2, prev + 2, QX + QW / 2, 280, color="green", sw=1.4)
     s.text(QX + QW / 2 + 6, 278, w["vr_all"], size=10, color="green", bold=True, anchor="start")
     s.box(QX, 282, 610, 52, w["vr_sus"][1], title=w["vr_sus"][0], tone="green", size=10.5, title_size=11.5, pad=14)
     return s.render()
@@ -893,11 +893,11 @@ def fig_bm_frame(L):
     s = Svg(640, 320, w["bf_desc"])
     s.text(105, 16, w["bf_steps_t"], size=11.5, bold=True)
     for i, t in enumerate(w["bf_steps"]):
-        y = 26 + i * 56
-        s.box(10, y, 190, 44, t, tone="blue" if i != 2 else "solid_blue", size=10.5)
+        y = 26 + i * 58
+        s.box(10, y, 190, 38, t, tone="blue" if i != 2 else "solid_blue", size=10.5)
         if i < 4:
-            s.arrow(105, y + 45, 105, y + 55, color="fg", sw=1.3)
-    s.path("M201,272 L216,272 L216,48 L201,48", color="muted", sw=1.2, dash="4 3", head="end")
+            s.arrow(105, y + 40, 105, y + 56, color="fg", sw=1.3)
+    s.path("M201,277 L216,277 L216,45 L201,45", color="muted", sw=1.2, dash="4 3", head="end")
     s.vtext(226, 160, w["bf_repeat"], size=10, color="muted", bold=False)
     X = 246
     s.text(X, 16, w["bf_refs_t"], size=11.5, bold=True, anchor="start")
@@ -1085,12 +1085,13 @@ def ex_bcg_dog(L):
         for i, f in enumerate(facts):
             s.pill(x, 26 + i * 24, f, tone="red" if i else "grey", size=9.5, bold=False)
         s.text(x, 112, w["bd_opts"] if chosen >= 0 else w["bd_opts2"], size=10, bold=True, color="muted", anchor="start")
+        bw, step = (96, 102) if chosen >= 0 else (88, 107)
         for i, (t, b) in enumerate(opts):
-            ox = x + i * 102
+            ox = x + i * step
             hl = i == chosen
-            s.box(ox, 120, 96, 72, b, title=t, tone="solid_green" if hl else ("blue" if chosen < 0 else "white"), size=9.5, title_size=10.5)
+            s.box(ox, 120, bw, 72, b, title=t, tone="solid_green" if hl else ("blue" if chosen < 0 else "white"), size=9.5, title_size=10.5)
             if chosen < 0 and i < 2:
-                s.arrow(ox + 97, 156, ox + 101, 156, color="blue", sw=1.2)
+                s.arrow(ox + bw + 2, 156, ox + step - 2, 156, color="blue", sw=1.2)
         s.box(x, 206, 302, 104, verdict, tone="green" if chosen >= 0 else "orange", size=10.5)
     s.line(320, 10, 320, 312, color="line", sw=1)
     return s.render()

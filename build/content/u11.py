@@ -423,12 +423,12 @@ def mini_industrial():
 
 def mini_construction():
     s = Svg(200, 110, "Cascade: the developer pays a fixed price to the contractor, who pays subcontractors at the end; risk flows down.")
-    s.box(4, 6, 84, 24, "developer", tone="solid_blue", size=9.5, bold=True, rx=5, pad=2)
-    s.box(58, 43, 84, 24, "contractor", tone="orange", size=9.5, bold=True, rx=5, pad=2)
-    s.box(112, 80, 84, 24, "subcontractor", tone="grey", size=9.5, rx=5, pad=2)
-    s.arrow(72, 31, 72, 42, color="fg", sw=1.2)
-    s.text(66, 40, "fixed price", size=9, anchor="end")
-    s.arrow(126, 68, 126, 79, color="fg", sw=1.2)
+    s.box(4, 4, 84, 20, "developer", tone="solid_blue", size=9.5, bold=True, rx=5, pad=2)
+    s.box(58, 44, 84, 20, "contractor", tone="orange", size=9.5, bold=True, rx=5, pad=2)
+    s.box(112, 84, 84, 20, "subcontractor", tone="grey", size=9.5, rx=5, pad=2)
+    s.arrow(72, 26, 72, 42, color="fg", sw=1.2)
+    s.text(66, 37, "fixed price", size=9, anchor="end")
+    s.arrow(126, 66, 126, 82, color="fg", sw=1.2)
     s.text(120, 77, "paid last", size=9, anchor="end")
     s.text(150, 22, "risk flows down", size=9, color="red", bold=True)
     return s.render()

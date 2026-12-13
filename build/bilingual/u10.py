@@ -1113,10 +1113,10 @@ def ex_gov(L):
     s.box(447, 22, 185, 28, w["oth"], tone="grey", size=10, rx=5, pad=4)
     s.text(8, 70, w["line_t"], size=10.5, bold=True, color="muted", anchor="start")
     for k, t in enumerate(w["line"]):
-        x = 8 + k * 159.33
-        s.box(x, 77, 146, 36, t, tone="blue", size=9.5, rx=5, pad=8)
+        x = 8 + k * 162
+        s.box(x, 77, 138, 36, t, tone="blue", size=9.5, rx=5, pad=8)
         if k:
-            s.arrow(x - 12, 95, x - 2, 95, color="blue", sw=1.4)
+            s.arrow(x - 22, 95, x - 2, 95, color="blue", sw=1.4)
     s.text(320, 136, w["dec_t"], size=11.5, bold=True)
     s.arrow(8, 146, 632, 146, color="muted", sw=1.4, head="both")
     zones = [(8, 228, "blue", w["g_t"], w["g"]), (246, 148, "orange", w["p_t"], [w["p"]]), (404, 228, "green", w["c_t"], w["c"])]
@@ -1219,14 +1219,14 @@ def ex_bonus(L):
     cols = [(14, w["a_h"], "green", w["a"], w["a_b"], "orange"), (330, w["b_h"], "red", w["b"], w["b_b"], "green")]
     for x, head, tone, steps, bonus, btone in cols:
         cx = x + 148
-        s.box(x, 26, 296, 32, head, tone="solid_" + tone, size=11, bold=True)
-        s.arrow(cx, 58, cx, 69, color="muted", sw=1.3)
+        s.box(x, 24, 296, 30, head, tone="solid_" + tone, size=11, bold=True)
+        s.arrow(cx, 56, cx, 72, color="muted", sw=1.3)
         for k, t in enumerate(steps):
-            y = 70 + k * 44
-            s.box(x, y, 296, 32, t, tone="white", size=10.5)
-            s.arrow(cx, y + 32, cx, y + 43, color="muted", sw=1.3)
-        s.box(x, 202, 296, 36, "**" + w["bonus"] + "**: " + bonus, tone=btone, size=10.5)
-    s.box(14, 252, 612, 70, w["foot"], tone="red", size=10, align="start", pad=26)
+            y = 74 + k * 48
+            s.box(x, y, 296, 28, t, tone="white", size=10.5)
+            s.arrow(cx, y + 30, cx, y + 46, color="muted", sw=1.3)
+        s.box(x, 218, 296, 32, "**" + w["bonus"] + "**: " + bonus, tone=btone, size=10.5)
+    s.box(14, 262, 612, 60, w["foot"], tone="red", size=10, align="start", pad=26)
     return s.render()
 
 

@@ -1206,9 +1206,9 @@ def ph_frame(L):
     s.line(X(25), 96, X(25), zero, color="red", dash="4 3")
     s.arrow(X(14) + 10, 212, X(14) + 10, zero + 1, color="green", sw=1.3)
     s.text(X(14) + 16, 214, w["f_launch"], size=10, color="green", bold=True, anchor="start")
-    s.arrow(X(25) + 10, 204, X(25) + 10, zero + 1, color="red", sw=1.3)
-    s.text(614, 216, w["f_exp"][0], size=10, color="red", anchor="end")
-    s.text(614, 229, w["f_exp"][1], size=10, color="red", anchor="end", bold=True)
+    s.arrow(X(25) + 10, 213, X(25) + 10, zero + 1, color="red", sw=1.3)
+    s.text(614, 225, w["f_exp"][0], size=10, color="red", anchor="end")
+    s.text(614, 238, w["f_exp"][1], size=10, color="red", anchor="end", bold=True)
     hseg(s, 20, 258, 600, 22, [(w["f_fixed"], 75, C["blue"]), (w["f_var"], 25, C["orange"])], size=10.5)
     for j, t in enumerate(w["f_fx"]):
         s.text(24, 294 + j * 13, t, size=9.5, anchor="start")
@@ -1708,12 +1708,12 @@ def _ind_system(s, boxes, rival, subs, loop1, loop2, y0=58, bh=74):
             s.arrow(x - gap + 1, y0 + bh / 2, x - 2, y0 + bh / 2, color="fg", sw=1.4)
     # pressures above
     cx_r = (xs[2] + xs[3] + bw) / 2
-    s.pill(cx_r, 24, rival, tone="red", size=9.5, anchor="middle", h=20)
-    s.arrow(cx_r, 45, cx_r, y0 - 2, color="red", sw=1.3, dash="4 3")
+    s.pill(cx_r, 16, rival, tone="red", size=9.5, anchor="middle", h=20)
+    s.arrow(cx_r, 38, cx_r, y0 - 2, color="red", sw=1.3, dash="4 3")
     cx_s = xs[4] + bw / 2
     wsub = text_width(subs, 9.5, True) + 18
-    s.pill(min(cx_s, 630 - wsub / 2), 24, subs, tone="green", size=9.5, anchor="middle", h=20)
-    s.arrow(cx_s, 45, cx_s, y0 - 2, color="green", sw=1.3)
+    s.pill(min(cx_s, 630 - wsub / 2), 16, subs, tone="green", size=9.5, anchor="middle", h=20)
+    s.arrow(cx_s, 38, cx_s, y0 - 2, color="green", sw=1.3)
     # the loop between plant and installers
     a, b, yb = xs[1] + bw / 2, xs[3] + bw / 2, y0 + bh
     s.path("M%s,%s L%s,%s L%s,%s L%s,%s" % (a, yb + 2, a, yb + 18, b, yb + 18, b, yb + 2), color="blue", sw=1.5, head="both")

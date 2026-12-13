@@ -45,14 +45,14 @@ SM_BIG = dict(
 # ------------------------------------------------------------------ 4.1 SWOT (mini figure for the unit map)
 def mini_swot():
     s = Svg(200, 110, "Small cross-SWOT: rows S and W, columns O and T, and the four postures attack, defend, reorient, survive.")
-    s.box(66, 4, 62, 20, "O", tone="green", size=10, bold=True, rx=5, pad=2)
-    s.box(134, 4, 62, 20, "T", tone="red", size=10, bold=True, rx=5, pad=2)
-    s.box(4, 30, 54, 36, "S", tone="blue", size=10, bold=True, rx=5, pad=2)
-    s.box(4, 70, 54, 36, "W", tone="orange", size=10, bold=True, rx=5, pad=2)
-    for (x, y, t) in [(66, 30, "attack"), (134, 30, "defend"), (66, 70, "reorient"), (134, 70, "survive")]:
-        s.box(x, y, 62, 36, t, tone="white", size=9.5, rx=5, pad=2)
-    s.arrow(59, 48, 65, 48, color="fg", sw=1.1)
-    s.arrow(97, 24, 97, 29, color="fg", sw=1.1)
+    s.box(70, 2, 58, 16, "O", tone="green", size=10, bold=True, rx=5, pad=2)
+    s.box(136, 2, 60, 16, "T", tone="red", size=10, bold=True, rx=5, pad=2)
+    s.box(4, 38, 46, 32, "S", tone="blue", size=10, bold=True, rx=5, pad=2)
+    s.box(4, 74, 46, 32, "W", tone="orange", size=10, bold=True, rx=5, pad=2)
+    for (x, y, t) in [(70, 38, "attack"), (136, 38, "defend"), (70, 74, "reorient"), (136, 74, "survive")]:
+        s.box(x, y, 58 if x == 70 else 60, 32, t, tone="white", size=9.5, rx=5, pad=2)
+    s.arrow(52, 54, 68, 54, color="fg", sw=1.1)
+    s.arrow(99, 20, 99, 36, color="fg", sw=1.1)
     return s.render()
 
 
@@ -81,13 +81,13 @@ def mini_vrio():
     s = Svg(200, 110, "Four circles V, R, I, O ticked in a chain that ends in a green sustained-advantage circle.")
     labs = [("V", "value"), ("R", "rare"), ("I", "copy?"), ("O", "organised")]
     for i, (l, d) in enumerate(labs):
-        x = 18 + i * 40
-        s.circle(x, 40, 14, tone="blue", text=l, size=11, bold=True)
+        x = [15, 57, 99, 141][i]
+        s.circle(x, 40, 11, tone="blue", text=l, size=11, bold=True)
         s.text(x, 68, d, size=9, color="muted")
         if i:
-            s.arrow(x - 25, 40, x - 15, 40, color="fg", sw=1.1)
-    s.arrow(153, 40, 166, 40, color="fg", sw=1.1)
-    s.circle(182, 40, 15, tone="solid_green", text="✓", size=12, bold=True)
+            s.arrow(x - 29, 40, x - 13, 40, color="fg", sw=1.1)
+    s.arrow(154, 40, 169, 40, color="fg", sw=1.1)
+    s.circle(184, 40, 13, tone="solid_green", text="✓", size=12, bold=True)
     s.text(100, 98, "first “no” names the outcome", size=9.5, color="red", bold=True)
     return s.render()
 

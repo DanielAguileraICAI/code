@@ -433,7 +433,7 @@ def ex_imitation(L):
     s.text(px(1.30) - 4, py(0.80) - 8, "Starbucks", size=10, color="purple", bold=True, anchor="end")
     s.line(px(1.10), Y0, px(1.10), py(0.60), color="red", sw=1, dash=True)
     s.text(px(1.10) + 5, py(0.34), w["im_be"], size=9.5, color="red", anchor="start", bold=True)
-    s.arrow(px(1.20) - 6, py(0.70) - 9, px(1.00) + 6, py(0.50) - 9, color="red", sw=1.4, curve=-8)
+    s.arrow(px(1.20) - 6, py(0.70) - 13, px(1.00) + 6, py(0.50) - 13, color="red", sw=1.4)
     s.circle(px(1.20), py(0.70), 5, tone="solid_green")
     s.text(px(1.20) + 8, py(0.70) + 4, w["im_today"] + " " + money(L, 0.70), size=9.5, color="green", bold=True, anchor="start")
     s.circle(px(1.00), py(0.50), 5, tone="solid_red")
@@ -1097,7 +1097,11 @@ def ex_dumbbell(L):
         s.text(48, y + 4, name, size=10.5, bold=True, anchor="start")
         s.line(X0, y, X1, y, color="light", sw=1)
         c = "green" if v > p else "red"
-        s.arrow(px(p) + (6 if v > p else -6), y, px(v) + (-7 if v > p else 7), y, color=c, sw=2.4)
+        sg = 1 if v > p else -1
+        if abs(px(v) - px(p)) >= 30:
+            s.arrow(px(p) + 6 * sg, y, px(v) - 7 * sg, y, color=c, sw=2.4)
+        elif abs(px(v) - px(p)) > 13:
+            s.line(px(p) + 6 * sg, y, px(v) - 6 * sg, y, color=c, sw=2.4)
         s.circle(px(p), y, 5.5, tone="white", stroke="fg", sw=1.6)
         s.circle(px(v), y, 5.5, tone="solid_dark")
         s.text(px(p), y + 17, str(p), size=9, color="muted")

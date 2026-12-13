@@ -436,14 +436,14 @@ def fig_obj_frame(L):
     s.text(20, 300, w["sm_note"], size=10, color="orange", anchor="start", italic=True)
     rx = 336
     s.text(478, 16, w["ok_t"], size=11.5, bold=True)
-    ys = [26, 78, 130, 194]
-    hs = [42, 42, 54, 42]
+    ys = [26, 84, 142, 204]
+    hs = [38, 38, 42, 38]
     for i, ((t, sub, tone), y, h) in enumerate(zip(w["ok_lv"], ys, hs)):
         s.box(rx, y, 284, h, sub, title=t, tone=tone, size=10, title_size=11, pad=18)
         if i < 3:
-            s.arrow(rx + 142, y + h + 1, rx + 142, ys[i + 1] - 1, color="fg", sw=1.3)
-    s.box(rx, 246, 284, 56, w["ok_f"], tone="blue", size=10, pad=18)
-    s.text(rx, 322, w["ok_kpi"], size=10, color="muted", anchor="start", italic=True)
+            s.arrow(rx + 142, y + h + 2, rx + 142, ys[i + 1] - 2, color="fg", sw=1.3)
+    s.box(rx, 252, 284, 56, w["ok_f"], tone="blue", size=10, pad=18)
+    s.text(rx, 324, w["ok_kpi"], size=10, color="muted", anchor="start", italic=True)
     return s.render()
 
 
@@ -558,10 +558,10 @@ def ex_incentives(L):
     s.box(20, 26, 280, 46, w["in_target"], tone="solid_red", size=10.5)
     for i, t in enumerate(w["in_eff"]):
         y = 92 + i * 66
-        s.box(20, y, 280, 56, t, tone="red", size=10.5)
+        s.box(34, y, 266, 56, t, tone="red", size=10.5)
     s.line(10, 49, 10, 92 + 2 * 66 + 28, color="red", sw=1.3)
     for i in range(3):
-        s.arrow(10, 92 + i * 66 + 28, 19, 92 + i * 66 + 28, color="red", sw=1.3)
+        s.arrow(10, 92 + i * 66 + 28, 32, 92 + i * 66 + 28, color="red", sw=1.3)
     s.line(10, 49, 19, 49, color="red", sw=1.3)
     rx = 330
     s.text(475, 16, w["in_r"], size=11.5, bold=True, color="green")
@@ -1122,9 +1122,9 @@ def fig_lean_frame(L):
     _loop(s, w["lf_nodes"], bh=44, goal=w["lf_goal"])
     rx = 344
     dcx = rx + 70
-    s.box(dcx - 75, 6, 150, 26, w["lf_res"], tone="white", size=10, bold=True)
-    s.arrow(dcx, 33, dcx, 43, color="fg", sw=1.3)
-    dcy = 76
+    s.box(dcx - 75, 4, 150, 24, w["lf_res"], tone="white", size=10, bold=True)
+    s.arrow(dcx, 30, dcx, 44, color="fg", sw=1.3)
+    dcy = 77
     s.polygon([(dcx - 70, dcy), (dcx, dcy - 32), (dcx + 70, dcy), (dcx, dcy + 32)], fill=C["grey"], stroke=C["fg"])
     s.text(dcx, dcy, w["lf_q"], size=9, bold=True, valign="middle")
     s.arrow(dcx + 71, dcy, rx + 160, dcy, color="green", sw=1.4, label=w["lf_yes"], lsize=10, loff=(0, -5))
@@ -1150,13 +1150,13 @@ def ex_lean_mvp(L):
     """Case: the product Dropbox did not build yet, the video it built instead, what the video tested, and the waiting list against a threshold."""
     w = W[L]
     s = Svg(640, 320, w["dl_desc"])
-    s.box(20, 8, 140, 110, w["lm_skip"][1], title=w["lm_skip"][0], tone="dashed", size=10, title_size=10.5, pad=10)
-    s.box(190, 8, 150, 110, w["lm_mvp"][1], title=w["lm_mvp"][0], tone="green", size=10, title_size=10.5, pad=10)
-    s.arrow(162, 63, 188, 63, color="green", sw=1.5)
-    s.text(175, 132, w["lm_arrow"], size=9.5, color="green", bold=True)
-    s.arrow(265, 119, 265, 141, color="blue", sw=1.5)
-    s.box(20, 142, 320, 52, w["lm_hyp"][1], title=w["lm_hyp"][0], tone="blue", size=10.5, title_size=11, pad=12)
-    s.arrow(180, 195, 180, 207, color="muted", sw=1.3)
+    s.box(20, 8, 140, 104, w["lm_skip"][1], title=w["lm_skip"][0], tone="dashed", size=10, title_size=10.5, pad=10)
+    s.box(190, 8, 150, 104, w["lm_mvp"][1], title=w["lm_mvp"][0], tone="green", size=10, title_size=10.5, pad=10)
+    s.arrow(162, 60, 188, 60, color="green", sw=1.5)
+    s.text(175, 127, w["lm_arrow"], size=9.5, color="green", bold=True)
+    s.arrow(265, 114, 265, 134, color="blue", sw=1.5)
+    s.box(20, 136, 320, 50, w["lm_hyp"][1], title=w["lm_hyp"][0], tone="blue", size=10.5, title_size=11, pad=12)
+    s.arrow(180, 188, 180, 206, color="muted", sw=1.3)
     s.box(20, 208, 320, 50, w["lm_met"][1], title=w["lm_met"][0], tone="grey", size=10, title_size=10.5, pad=10)
     s.box(20, 268, 320, 44, w["dl_ok"], tone="solid_green", size=10.5, bold=True, pad=12)
     rx = 368
@@ -1203,8 +1203,8 @@ def ex_lean_channel(L):
         s.line(x0 + v * k, 132, x0 + v * k, 136, color="muted")
         s.text(x0 + v * k, 147, usd(L, v), size=9, color="muted")
     s.text(x0 + 200 * k, 164, w["dc_thr"], size=9.5, color="muted", italic=True)
-    s.arrow(170, 172, 170, 184, color="orange", sw=1.4)
-    s.box(20, 186, 300, 66, w["dc_piv"], tone="orange", size=10.5, bold=True, pad=14)
+    s.arrow(170, 172, 170, 190, color="orange", sw=1.4)
+    s.box(20, 192, 300, 62, w["dc_piv"], tone="orange", size=10.5, bold=True, pad=14)
     rows(s, 346, 26, 276, w["dc_r"], rh=50, tone="red", size=10.5)
     return s.render()
 

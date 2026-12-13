@@ -114,25 +114,25 @@ def mini_sources():
 # ------------------------------------------------------------------ 6.3 five forces and risks
 def mini_risks():
     s = Svg(200, 110, "The advantage in the centre, with arrows from rivals, entrants, buyers, suppliers and substitutes stopped by short green shields.")
-    s.box(70, 34, 60, 46, "cost or\nuniqueness", tone="solid_blue", size=9, rx=6, pad=2)
+    s.box(70, 39, 60, 36, "cost or\nuniqueness", tone="solid_blue", size=9, rx=6, pad=2)
     g = C["green"]
     # top: rivals
     s.text(100, 11, "rivals", size=9.5)
-    s.arrow(100, 15, 100, 27, color="red", sw=1.2)
-    s.line(88, 30, 112, 30, color=g, sw=3)
+    s.arrow(100, 15, 100, 32, color="red", sw=1.2)
+    s.line(88, 36, 112, 36, color=g, sw=3)
     # bottom: substitutes
-    s.text(100, 106, "substitutes", size=9.5)
-    s.arrow(100, 96, 100, 87, color="red", sw=1.2)
-    s.line(88, 84, 112, 84, color=g, sw=3)
+    s.text(100, 107, "substitutes", size=9.5)
+    s.arrow(100, 97, 100, 82, color="red", sw=1.2)
+    s.line(88, 78, 112, 78, color=g, sw=3)
     # left: entrants, buyers
-    for y, lab in [(46, "entrants"), (68, "buyers")]:
-        s.text(4, y + 3, lab, size=9.5, anchor="start")
-        s.arrow(48, y, 60, y, color="red", sw=1.2)
-        s.line(65, y - 7, 65, y + 7, color=g, sw=3)
+    for y, lab in [(48, "entrants"), (66, "buyers")]:
+        s.text(2, y + 3, lab, size=9.5, anchor="start")
+        s.arrow(48, y, 62, y, color="red", sw=1.2)
+        s.line(67, y - 7, 67, y + 7, color=g, sw=3)
     # right: suppliers
     s.text(196, 60, "suppliers", size=9.5, anchor="end")
-    s.arrow(150, 57, 140, 57, color="red", sw=1.2)
-    s.line(135, 50, 135, 64, color=g, sw=3)
+    s.arrow(152, 57, 137, 57, color="red", sw=1.2)
+    s.line(133, 50, 133, 64, color=g, sw=3)
     return s.render()
 
 

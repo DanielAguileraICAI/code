@@ -794,15 +794,15 @@ def fig_integ_frame(L):
     w = W[L]
     s = Svg(640, 312, w["if_desc"])
     s.text(193, 16, w["if_t1"], size=11.5, bold=True)
-    xs = [20, 110, 200, 290]
+    xs = [20, 116, 212, 308]
     for i, (x, t) in enumerate(zip(xs, w["if_chain"])):
-        s.box(x, 30, 76, 30, t, tone="solid_blue" if i == 1 else "grey", size=10, bold=i == 1, pad=3)
+        s.box(x, 30, 74, 30, t, tone="solid_blue" if i == 1 else "grey", size=10, bold=i == 1, pad=3)
         if i:
-            s.arrow(x - 13, 45, x - 1, 45, color="muted", sw=1.2)
-    s.arrow(140, 62, 66, 62, color="orange", sw=1.5, curve=-16)
-    s.text(103, 92, w["if_back"], size=10, bold=True, color="orange")
-    s.arrow(164, 62, 318, 62, color="green", sw=1.5, curve=22)
-    s.text(241, 98, w["if_fwd"], size=10, bold=True, color="green")
+            s.arrow(x - 20, 45, x - 2, 45, color="muted", sw=1.2)
+    s.arrow(146, 62, 64, 62, color="orange", sw=1.5, curve=-16)
+    s.text(105, 92, w["if_back"], size=10, bold=True, color="orange")
+    s.arrow(160, 62, 338, 62, color="green", sw=1.5, curve=22)
+    s.text(249, 98, w["if_fwd"], size=10, bold=True, color="green")
     s.box(20, 110, 346, 68, w["if_ct"][1], title=w["if_ct"][0], tone="orange", size=10, title_size=10.5)
     s.box(20, 186, 346, 62, w["if_ca"][1], title=w["if_ca"][0], tone="purple", size=10, title_size=10.5)
     s.box(20, 256, 346, 40, w["if_drv"], tone="grey", size=10)
@@ -895,9 +895,9 @@ def ex_integ_chain(L):
     out = w["ic_out"]
     for j, y in enumerate(ys):
         if j == 2:
-            for (t, d, tone), x in zip(out[2:4], (372, 504)):
-                s.box(x, y, 122, 44, d, title=t, tone=tone, size=9.5, title_size=10.5, pad=5)
-            s.arrow(495, y + 22, 503, y + 22, color="muted", sw=1.2)
+            for (t, d, tone), x, bw in zip(out[2:4], (372, 510), (118, 116)):
+                s.box(x, y, bw, 44, d, title=t, tone=tone, size=9.5, title_size=10.5, pad=5)
+            s.arrow(492, y + 22, 508, y + 22, color="muted", sw=1.2)
             s.arrow(331, 128, 371, y + 22, color="green", sw=1.2)
             continue
         t, d, tone = out[j if j < 2 else j + 1]
