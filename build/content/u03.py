@@ -15,9 +15,9 @@ INTRO = [
     "it competes abroad.",
     "In the exam this is the most common opening question: “Which external factors affect the company?”, “Is the industry attractive?”, "
     "“How is the company positioned against its competitors?”. A good answer does not list factors: it rates each one (opportunity or "
-    "threat, and how strong), backs it with a number from the case and ends with the implication. Your consulting framework adds what the "
+    "threat, and how strong), backs it with a number from the case and ends with the implication. This unit also adds what the "
     "course leaves implicit: the size and growth of the market, estimated top-down and checked bottom-up.",
-    "The external analysis produces the opportunities and threats of the SWOT; Unit 4 adds the strengths and weaknesses from inside.",
+    "The external analysis produces the opportunities and threats of the SWOT; the internal analysis adds the strengths and weaknesses.",
 ]
 
 KEYWORDS = [
@@ -162,7 +162,7 @@ CHAPTERS = [
                "into forecasts and scenarios.",
             fig=B.fig_env_frame("en"),
             ft="The framework: two layers around the firm and three ways to watch",
-            side=["Read from the centre out: the firm and its rivals, the industry (five forces, 3.3.1), then the macro layer (PESTEL, 3.2.1). "
+            side=["Read from the centre out: the firm and its rivals, the industry (five forces), then the macro layer (PESTEL). "
                   "Right: the three inputs that end in forecasts."],
             cap="The two layers of the environment, each with its tool, and the three ways a company watches them, drawn without a company: the "
                 "case below fills them in.",
@@ -170,12 +170,12 @@ CHAPTERS = [
                 ("General environment", "The outer layer holds the macro forces that touch every firm in a country or region at once: politics and "
                  "regulation, the economic cycle, demography and values, technology, climate and resources, and the law. No firm can change them, so "
                  "the question is never whether a trend is good or bad in general but how it moves the demand and the costs of this industry. The "
-                 "course reads this layer with PESTEL and the strategic profile (3.2.1), and with Porter's Diamond (3.4.1) when the question is why a "
+                 "course reads this layer with PESTEL and the strategic profile, and with Porter's Diamond when the question is why a "
                  "place is competitive. A trend belongs here only if it would hit every rival in the same way."),
                 ("Specific environment", "The inner layer is the industry: the firms selling the same thing to the same customers, and the "
                  "suppliers, buyers, potential entrants and substitutes they deal with. Here the firm has some leverage, since it can bargain, "
-                 "differentiate or raise barriers, and the forces press differently on each rival. The five forces (3.3.1) measure how much profit "
-                 "this layer leaves, strategic groups (3.5.1) show who the closest rivals are, and market sizing (3.6.1) gives its size and growth."),
+                 "differentiate or raise barriers, and the forces press differently on each rival. The five forces measure how much profit "
+                 "this layer leaves, strategic groups show who the closest rivals are, and market sizing gives its size and growth."),
                 ("Drawing the boundary", "Before any analysis, fix the industry, the segment and the geography, because the boundary decides what "
                  "falls in each layer. Define the industry too broadly (“food”) and every trend looks relevant; too narrowly (“burgers sold at "
                  "drive-throughs”) and real substitutes look like outsiders. A useful test: a rival sells the same product to the same customers, a "
@@ -188,8 +188,8 @@ CHAPTERS = [
                  "counts only when the chain reaches the company: trend, effect on the industry, effect on the firm, evidence."),
                 ("Competitive intelligence", "Competitive intelligence collects and interprets information about rivals to anticipate their moves "
                  "and cut the time it takes to respond. It works with public sources only: annual reports, job ads, prices, permits, patents, social "
-                 "media. Its output joins the forecasts and scenarios as the opportunities and threats of the SWOT (4.1.1); how to read one rival "
-                 "in depth is in 3.5.1."),
+                 "media. Its output joins the forecasts and scenarios as the opportunities and threats of the SWOT, and Porter's competitor analysis "
+                 "reads the closest rival in depth."),
             ],
             how=["In an exam, answer any question about “the environment” or “external factors” in these two layers and name the tool for each. "
                  "Draw the boundary in the first line, place each fact in its layer and write every trend as a chain that ends in the company's own "
@@ -202,11 +202,11 @@ CHAPTERS = [
                 "Chipotle and Panera and premium burgers such as Shake Shack took the customers willing to pay a little more, while Burger King and "
                 "Wendy's fought for the rest. In 2015 a new chief executive had to decide which of these changes to answer first."]),
             figs=[
-                dict(case=True, t="The two layers: six macro trends around the US quick-service industry", fig=B.ex_env_layers("en"),
-                     cap="McDonald's environment in 2015 sorted into the two layers; every fact comes from the case.",
-                     side=["Test each fact: would it hit every US restaurant alike? Then it is general (the drought, the strong dollar). A named rival, "
-                           "supplier or buyer belongs to the industry."]),
-                dict(case=True, t="Hard and soft trends: trading up is measured, the $15 wage push is a scenario", fig=B.ex_env_chain("en"),
+                dict(case=True, t="Two layers: McDonald's 2014 slump came from both", fig=B.ex_env_layers("en"),
+                     cap="McDonald's 2014 results with the pressures behind them, sorted by layer; every fact comes from the case.",
+                     side=["Would it hit every US restaurant alike? Then it is general, and McDonald's can only adapt. A named rival, substitute or "
+                           "buyer is the industry: there it can act."]),
+                dict(case=True, t="General environment: trading up is a hard trend, a $15 wage a soft one", fig=B.ex_env_chain("en"),
                      cap="Two impact chains from the case, read left to right from the general environment to McDonald's.",
                      side=["The hard trend has a number at every step, so it is scored in the profile; the wage dispute may or may not come, so it "
                            "gets a scenario and a response ready."]),
@@ -256,7 +256,7 @@ CHAPTERS = [
                  "the threats as well as the net, then name the extremes. The strategy should ride the strongest opportunity and neutralise the "
                  "strongest threat."),
                 ("From profile to SWOT", "The scored variables become the opportunities (positive scores) and threats (negative scores) of the SWOT "
-                 "(4.1.1), ranked by score. Strengths and weaknesses come from inside the firm (Unit 4), and crossing an extreme threat or "
+                 ", ranked by score. Strengths and weaknesses come from inside the firm, and crossing an extreme threat or "
                  "opportunity with them gives the first strategic options."),
             ],
             how=["In an exam, write each factor as trend → effect on the company → score, with a fact from the case, then rank them and say which "
@@ -270,10 +270,11 @@ CHAPTERS = [
                 "dispute over sanctions. On the other side, smartphones opened a new channel: ordering apps, mobile payment and ordering tablets in "
                 "the restaurant. The scores below are an analyst's judgement built on these facts."]),
             figs=[
-                dict(case=True, t="Scoring and joining the dots: McDonald's 2015 profile sums to −3", fig=B.ex_pestel_profile("en"),
-                     cap="Strategic profile of McDonald's US environment in 2015: eight case facts scored from −2 to +2.",
-                     side=["The dots lean left: six of the eight factors are threats. Two stand out, health at −2 and digital at +2, and they set the "
-                           "agenda."]),
+                dict(case=True, t="Scoring: five of McDonald's eight 2015 facts sit below zero", fig=B.ex_pestel_profile("en"),
+                     cap="McDonald's US environment in 2015: eight case facts placed on the five levels, from very positive (MP) to very negative "
+                         "(MN).",
+                     side=["The threat side is crowded: five facts below zero against two above. The extremes, digital at +2 and health at −2, set "
+                           "the agenda."]),
                 dict(case=True, t="Reading the profile: a net −3 made of +3 opportunities and −6 threats", fig=B.ex_pestel_sum("en"),
                      cap="The eight scores grouped by dimension, with the totals of opportunities and threats.",
                      side=["Quote both totals, not only the net: the profile is hostile, but one strong opportunity (+2, digital) gives McDonald's "
@@ -320,7 +321,7 @@ CHAPTERS = [
                 ("Supplier power", "Suppliers capture profit by raising prices or cutting quality. They are strong when a few of them dominate, their "
                  "input is critical or unique, switching costs the buyer a lot, the industry is not an important customer for them, or they could "
                  "integrate forwards and compete. Check each driver with evidence rather than guessing. A rise in input prices caused by a macro "
-                 "shock, a drought or a tax, is not supplier power: it hits every buyer of the input and belongs in the PESTEL (3.2.1)."),
+                 "shock, a drought or a tax, is not supplier power: it hits every buyer of the input and belongs in the PESTEL."),
                 ("Buyer power", "Buyers capture profit by pushing prices down or asking for more. They are strong when they are few or buy in volume, "
                  "the product is standard, switching is free, the purchase weighs on their budget, they are well informed, or they could make the "
                  "product themselves. Identify the buyer correctly: for a food maker it is the supermarket chain, not the shopper. Many small buyers "
@@ -337,7 +338,7 @@ CHAPTERS = [
                 ("From forces to profit", "Score each force from 1 (weak, good for profit) to 5 (strong) with its main driver and its trend, then "
                  "conclude on the industry: the average gives a rough attractiveness and the strongest force shows where the profit leaks. Finish "
                  "with the <b>key success factors</b>, what a firm must master to earn money despite the forces. The model rates the industry, not "
-                 "one firm; the generic strategies are ways to defend against each force (6.3.1)."),
+                 "one firm; the generic strategies are ways to defend against each force."),
             ],
             how=["In an exam, define the industry in one line, then give each force a score, the driver with a fact from the case and the trend, and "
                  "close with the average, the key success factors and what they imply for the company."],
@@ -349,10 +350,11 @@ CHAPTERS = [
                 "rival matches, yet a drought sent beef prices soaring. Here the industry is the traditional US fast-food chains: fast casual counts "
                 "as a substitute and premium burgers as entrants. The force scores are an analyst's judgement built on these facts."]),
             figs=[
-                dict(case=True, t="Scoring the five forces: US fast food is medium-low, 3.4 out of 5", fig=B.ex_ff_case("en"),
-                     cap="The five forces of US quick-service restaurants in 2015, with the case evidence behind each score.",
-                     side=["Three forces score 4: buyers who switch for free, substitutes that diners rate higher and a saturated market. Only "
-                           "suppliers are weak, because McDonald's buys at scale."]),
+                dict(case=True, t="Five forces scored: three are high, so US fast food averages 3.4", fig=B.ex_ff_case("en"),
+                     cap="The five forces of US quick-service restaurants in 2015, ranked by score, each with its case driver; the dashed line is "
+                         "the average.",
+                     side=["Buyers, substitutes and rivalry all score 4 and pull the average to 3.4; only suppliers are weak, because McDonald's buys "
+                           "at scale."]),
                 dict(case=True, t="Supplier power, driver by driver: weak, even when beef prices soar", fig=B.ex_ff_suppliers("en"),
                      cap="The four drivers of supplier power checked with facts from the case.",
                      side=["Every driver is rated low, so supplier power is 2 out of 5. The beef-price spike is real but macro: a drought raises the "
@@ -417,7 +419,7 @@ CHAPTERS = [
                  "four determinants feed each other. It pays in three ways (the course list): higher <b>productivity</b>, because specialised "
                  "suppliers, workers, information and infrastructure are close; more <b>innovation</b>, because research centres and rivals next "
                  "door force constant novelty; and the creation of <b>new firms</b>, because suppliers, banks and know-how lower the cost of "
-                 "starting. Choosing where to locate abroad weighs the same clusters (9.1.1)."),
+                 "starting. Choosing where to locate abroad weighs the same clusters."),
             ],
             how=["In an exam, use the Diamond for “why is this country or region competitive?” and for location questions. Go through the four "
                  "vertices with evidence, show how they feed each other, add government and chance, and conclude on the weakest vertex, which is "
@@ -431,11 +433,12 @@ CHAPTERS = [
                 "2022 spike in gas prices, a key cost for ceramic kilns. No single firm explains this success, which is why the Diamond is applied "
                 "to the place. The scores on the last slide are an analyst's judgement."]),
             figs=[
-                dict(case=True, t="The four vertices: what each one gives the Castellón tile cluster", fig=B.ex_diamond_case("en"),
-                     cap="Porter's Diamond filled for the Castellón ceramic tile cluster; right, the evidence of its advantage.",
-                     side=["Every vertex is strong and specialised: no single firm built the skills, the glaze makers or the research institute, so "
+                dict(case=True, t="The four vertices in one place: Castellón's tile cluster on a map", fig=B.ex_diamond_case("en"),
+                     cap="A schematic map of the Castellón ceramic tile cluster (not to scale): where each vertex of the Diamond sits, and the "
+                         "evidence of its advantage.",
+                     side=["Every vertex sits within a few towns: no single firm built the skills, the glaze makers or the research institute, so "
                            "the advantage belongs to the place."]),
-                dict(case=True, t="The vertices reinforce each other: Castellón's loop of rivalry and innovation", fig=B.ex_diamond_loop("en"),
+                dict(case=True, t="Rivalry: in Castellón it starts a loop through suppliers and skills", fig=B.ex_diamond_loop("en"),
                      cap="How each determinant feeds the next in Castellón, read clockwise from rivalry.",
                      side=["The loop is why clusters last: rivalry creates demand for better glazes, the suppliers' research spreads to every maker, "
                            "and success abroad draws more firms in."]),
@@ -476,13 +479,13 @@ CHAPTERS = [
                  "choices serve the same customers with the same weapons, so rivalry is fiercest inside a group and weaker between groups. The map "
                  "shows each firm's real rivals, the direct ones in its group and the indirect ones nearby, and which groups suffer most from each of "
                  "the five forces."),
-                ("Choosing the axes", "The two dimensions must be strategic choices that separate firms, and they must not move together. Price and "
+                ("Strategic group map", "The two dimensions must be strategic choices that separate firms, and they must not move together. Price and "
                  "quality usually rise together, so every firm falls on one diagonal and no group appears; price and range, or price and geographic "
                  "scope, are independent and split the firms. Good axes come from the generic choices: cost or differentiation, broad or narrow "
-                 "scope (6.1.1). Draw each group as a bubble, sized by its sales when the data exist."),
-                ("Mobility barriers and empty spaces", "A mobility barrier is whatever makes it costly to move from one group to another: brand and "
+                 "scope. Draw each group as a bubble, sized by its sales when the data exist."),
+                ("Mobility barriers", "A mobility barrier is whatever makes it costly to move from one group to another: brand and "
                  "credibility, the way operations are set up, specific assets, channels, scale. It explains why profitable groups are not invaded "
-                 "at once, and why a move needs new resources (test them with VRIO, 4.3.1). Empty spaces on the map are either opportunities nobody "
+                 "at once, and why a move needs new resources (test them with VRIO). Empty spaces on the map are either opportunities nobody "
                  "has seen or positions nobody wants: check the demand before moving there."),
                 ("Competitor analysis", "Porter reads a rival through four components: its <b>future goals</b> (what drives it, set by owners and "
                  "managers), its <b>current strategy</b> (how it competes today), its <b>assumptions</b> (what it believes about itself and the "
@@ -491,7 +494,7 @@ CHAPTERS = [
                 ("Competitive intelligence", "Competitive intelligence keeps the analysis current: collect public signals (results, job ads, prices, "
                  "launches, statements), interpret them with the four components, anticipate the move and act first. It is legal and ethical by "
                  "definition: public sources only, never misrepresenting yourself or obtaining confidential data. A rival's likely move is a soft "
-                 "trend for monitoring (3.1.1) and a threat for the SWOT (4.1.1)."),
+                 "trend for monitoring and a threat for the SWOT."),
             ],
             how=["In an exam, the trigger is “How is the company positioned against its competitors?”, which the McDonald's case asks. Draw the map "
                  "with two independent axes, place the company with evidence, name its direct rivals, show the move it is tempted by and the barrier "
@@ -504,7 +507,7 @@ CHAPTERS = [
                 "burger ordered on tablets, which took 7–8 minutes to make. Its closest rival, Burger King, controlled by the investment firm 3G "
                 "Capital and merged with Tim Hortons in 2014, competed with a simple menu, limited-time offers and aggressive promotions."]),
             figs=[
-                dict(case=True, t="Mapping the groups: McDonald's sits in a crowded group, stuck between two", fig=B.ex_groups_map("en"),
+                dict(case=True, t="Strategic group map: McDonald's is stuck in a crowded group", fig=B.ex_groups_map("en"),
                      cap="Strategic groups of US restaurants in 2015 on price per meal and menu breadth (positions read from the case).",
                      side=["McDonald's fights Burger King, Wendy's and Taco Bell inside its group, while the growth is on the other side of the "
                            "barrier, where its premium tries failed."]),
@@ -512,8 +515,9 @@ CHAPTERS = [
                      cap="The three barriers between McDonald's group and the premium-burger group, each with a figure from the case.",
                      side=["Each barrier is a resource McDonald's lacks for that group: credibility on food, a kitchen built to cook to order, and "
                            "sales at the counter, not the drive-through."]),
-                dict(case=True, t="Competitor analysis: Burger King's response profile in 2015", fig=B.ex_groups_bk("en"),
-                     cap="Porter's four components applied to Burger King with facts from the case; its assumptions are inferred.",
+                dict(case=True, t="Competitor analysis: Burger King's signals point to a price fight", fig=B.ex_groups_bk("en"),
+                     cap="Burger King's public signals from 2010 to 2015, each read as one of Porter's four components; its assumptions are "
+                         "inferred.",
                      side=["The public signals all point one way: a lean, cash-rich challenger that will answer any price cut at once. McDonald's "
                            "should compete where Burger King is weak."]),
             ],
@@ -556,7 +560,7 @@ CHAPTERS = [
                  "market) is the part the firm's products, channels and geography can serve; the <b>SOM</b> (serviceable obtainable market) is the "
                  "share it can realistically win or, for an incumbent, hold. A newcomer plans on its SOM, not on the TAM. An incumbent that already "
                  "holds a large share of its SAM can only grow by widening the SAM: new products, occasions or places."),
-                ("Growth", "A market is attractive for its size and for its growth. Project it with size × (1 + g)ⁿ, and work out the compound "
+                ("Growth rate (CAGR)", "A market is attractive for its size and for its growth. Project it with size × (1 + g)ⁿ, and work out the compound "
                  "annual growth rate (CAGR) from two figures: (end / start)^(1/years) − 1. Look inside the total too: the average can hide one "
                  "segment growing fast and another shrinking, and the firm's own growth can lag the market's."),
             ],
@@ -572,15 +576,17 @@ CHAPTERS = [
                 "rounded and the price per visit is derived from the case, so the results are estimates built on the case's figures, not McDonald's "
                 "reported sales."]),
             figs=[
-                dict(case=True, t="Top-down and bottom-up: two routes to McDonald's US sales agree within 5%", fig=B.ex_size_twoways("en"),
-                     cap="McDonald's US sales sized with the case's own figures; the two chains share only the price per visit.",
-                     side=["One chain starts from diners, the other from restaurants; landing 5% apart makes about $24bn credible. Counting all 320m "
-                           "Americans instead of adults would open a 22% gap."]),
+                dict(case=True, t="Triangulation: top-down $23.2bn and bottom-up $24.3bn land 5% apart", fig=B.ex_size_twoways("en"),
+                     cap="Three estimates of McDonald's US sales on one scale, built with the case's own figures; the two methods share only the "
+                         "price per visit.",
+                     side=["Landing 5% apart makes about $24bn credible. Counting all 320m Americans instead of adults opens a 22% gap: the sign of "
+                           "a wrong assumption."]),
                 dict(case=True, t="TAM, SAM and SOM: McDonald's holds half its SAM, so it must widen it", fig=B.ex_size_tam("en"),
-                     cap="US quick-service sales, the burger chains and McDonald's, bars to scale (estimates from the case's figures).",
+                     cap="US quick-service sales, the burger chains and McDonald's as nested areas to scale (estimates from the case's figures), "
+                         "with the moves that widen the SAM.",
                      side=["An incumbent's SOM is what it can hold. With half the burger market already won, growth has to come from new occasions: "
                            "all-day breakfast, coffee, chicken."]),
-                dict(case=True, t="Growth: the market grows 4.1% a year, but the growth goes to fast casual", fig=B.ex_size_growth("en"),
+                dict(case=True, t="Growth rate: the market grows 4.1% a year, but fast casual takes it", fig=B.ex_size_growth("en"),
                      cap="US quick-service sales: 2012 and the 2017 forecast are from the case (Mintel); the years between are computed at the same rate.",
                      side=["A growing market is no comfort if the growth goes elsewhere: fast casual grows +10.5% while McDonald's like-for-like "
                            "sales fall."]),

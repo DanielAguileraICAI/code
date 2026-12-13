@@ -1,5 +1,5 @@
-"""Unidad 12: plantillas de caso, una estructura por tipo de caso (la hoja «Casos Consultoría» del autor y el megamarco,
-combinadas con las herramientas de CODE)."""
+"""Unidad 12: plantillas de caso, una estructura por tipo de caso (la rama «Tipos de caso» del mapa del caso, combinada
+con las herramientas de CODE)."""
 import re
 from svg import Svg as _Svg
 import bilingual.u12 as B
@@ -43,8 +43,8 @@ class _F:
 
 
 INTRO = [
-    "Esta unidad convierte tus marcos de casos de consultoría (la hoja «Casos Consultoría» y el megamarco) en una plantilla por tipo "
-    "de caso, con la herramienta de CODE en cada rama. El examen nunca dice «este es un caso de fusiones y adquisiciones (M&amp;A)»; "
+    "Esta unidad da una plantilla por tipo de caso, con la herramienta de CODE en cada rama; los mismos planes forman la rama "
+    "«Tipos de caso» del mapa. El examen nunca dice «este es un caso de fusiones y adquisiciones (M&amp;A)»; "
     "lo dice el dilema del consejo: «¿compramos el distribuidor?», «¿por qué caen los márgenes?», «el plan no da resultados». Reconoce "
     "el tipo, dibuja el árbol y llena cada rama con una herramienta y una cifra.",
     "Todas las plantillas tienen las mismas partes: un <b>árbol de problemas</b> cuyas ramas no se solapan y juntas cubren la pregunta "
@@ -285,10 +285,6 @@ CHAPTERS = [
                 "Coffee, compitieron con dureza en precio. Los precios, costes y número de tiendas de las diapositivas económicas son "
                 "ilustrativos, elegidos para que se vea cada punto de la plantilla."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: Starbucks entra con socios, región a región", fig=B.ex_entry_tree("es"),
-                     cap="Cada rama de la plantilla respondida con los datos de la entrada de Starbucks en China, y la decisión a la que llevan.",
-                     side=["Las tres primeras ramas dicen que entre; la economía y el modo dicen cómo: primero las grandes ciudades, primero "
-                           "socios, tiendas propias cuando la región tiene volumen."]),
                 dict(case=True, t="¿Podemos ganar allí? CAGE: tres distancias altas, cada una con su respuesta", fig=B.ex_entry_cage("es"),
                      cap="Las cuatro distancias CAGE entre EE. UU. y China en 1999 y cómo respondió Starbucks a cada una.",
                      side=["La distancia no impidió la entrada: le dio forma. Cada distancia alta se convirtió en una adaptación de la tienda o "
@@ -301,6 +297,11 @@ CHAPTERS = [
                      cap="Beneficio de Starbucks en una región con un socio o con tiendas propias, según el número de tiendas (ilustrativo).",
                      side=["El dilema de 9.3.1: el socio no tiene costes fijos regionales y las tiendas propias dan el doble de margen. La "
                            "compra del este de China con 1.300 tiendas lo siguió."]),
+                dict(case=True, t="¿Qué podría frenarlo? Una guerra de precios del 12% borra el beneficio", fig=B.ex_entry_risk("es"),
+                     cap="Beneficio anual de una tienda madura ante tres golpes del 10%, y el tamaño de cada golpe que lo lleva a cero "
+                         "(cifras ilustrativas, las del punto muerto).",
+                     side=["La prueba de estrés de los riesgos: bajar el precio quita margen a cada bebida y es lo que más duele; rivales "
+                           "con app como Luckin atacaron así desde 2017."]),
             ],
             trap="No respondas «sí, el mercado es grande». China era enorme en 1999, pero el caso dependía de la cuota que Starbucks podía ganar "
                  "tienda a tienda y del modo que le permitía soportar los costes fijos: un mercado grande con una cuota de equilibrio alta es "
@@ -360,7 +361,7 @@ CHAPTERS = [
                  "entre los dos grupos de accionistas; un precio por encima destruye valor para el comprador por buena que sea la estrategia. La "
                  "prima tiene, por tanto, un techo, y una puja es el momento en que suele cruzarse: la maldición del ganador es pagar más de lo "
                  "que valen las sinergias porque un rival ha pujado."),
-                ("Los riesgos tras la firma, y la decisión", "La mayoría de las operaciones fracasan después de firmarse, no al firmarlas. Los "
+                ("Riesgos tras la firma, y la decisión", "La mayoría de las operaciones fracasan después de firmarse, no al firmarlas. Los "
                  "reguladores pueden bloquearlas o exigir ventas de activos; la financiación puede tensar el balance del comprador; la integración "
                  "es donde se ganan o se pierden las sinergias, porque dos culturas, estructuras y sistemas tienen que convertirse en uno (7S, "
                  "10.2.1) y el cambio hay que gestionarlo (Lewin, 10.4.1); rivales y clientes también reaccionan (3.3.1). La decisión sigue la "
@@ -380,14 +381,15 @@ CHAPTERS = [
                 "regionales de Fox, y anunció unos 2.000 M$ anuales de ahorro de costes. La tasa de descuento y el coste de integración de la "
                 "diapositiva del precio son ilustrativos."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: Disney tenía que comprar, pero pagó cerca del límite", fig=B.ex_ma_tree("es"),
-                     cap="Cada rama de la plantilla respondida con los datos de la compra de 21st Century Fox por Disney, y la decisión.",
-                     side=["Un motivo sólido y unos activos valiosos justificaban comprar; la puja con Comcast llevó el precio cerca de la línea "
-                           "del precio máximo."]),
                 dict(case=True, t="¿Por qué comprar? Ni crear ni licenciar llenaba Disney+ en 2019", fig=B.ex_ma_modes("es"),
                      cap="Crear, aliarse o comprar comparados para el objetivo de Disney: un gran catálogo para su propio servicio de streaming.",
                      side=["La prueba de 7.4.1: la rapidez y el control pesaban más que el coste y existía una empresa objetivo; licenciar se "
                            "cerraba, porque cada estudio guardaba sus títulos."]),
+                dict(case=True, t="¿Qué sinergias? 2.000 M$ anuales de ahorro valen unos 20.000 M$ hoy", fig=B.ex_ma_syn("es"),
+                     cap="Los ahorros de costes anunciados por Disney llevados a valor actual (impuestos y tasa de descuento como en la "
+                         "diapositiva del precio), y las sinergias de ingresos apartadas según su seguridad.",
+                     side=["Las sinergias de costes salen de solapamientos y son bastante seguras; las de ingresos, mayores pero lentas, se "
+                           "tratan como potencial y no se pagan."]),
                 dict(case=True, t="¿Cuánto podemos pagar? Unos 70.000 M$: Disney pagó 1.100 M$ más", fig=B.ex_ma_price("es"),
                      cap="Un puente de valor para Fox: el primer precio pactado, más las sinergias de costes a valor actual, menos la integración "
                          "(tasa de descuento y coste de integración ilustrativos).",
@@ -444,7 +446,7 @@ CHAPTERS = [
                  "movió, porque cada nodo tiene causas distintas: menos clientes es un problema de atracción o de rivales; un precio menor, de "
                  "posicionamiento o de poder de los compradores. Un puente del beneficio del año pasado al de este año, inductor a inductor, hace "
                  "visible el diagnóstico."),
-                ("Los inductores de coste y el apalancamiento operativo", "Los costes se dividen en variables por unidad y fijos en total, y cada uno se sigue hasta sus "
+                ("Inductores de coste y apalancamiento", "Los costes se dividen en variables por unidad y fijos en total, y cada uno se sigue hasta sus "
                  "inductores en la cadena de valor (4.2.1; inductores de coste, 6.2.1): precios de los insumos, escala, uso de la capacidad, "
                  "salarios. La división explica además por qué pequeños cambios de volumen o de precio producen grandes oscilaciones del "
                  "beneficio: el grado de apalancamiento operativo, GAO = contribución / beneficio (5.3.1), multiplica cualquier cambio de las "
@@ -474,10 +476,11 @@ CHAPTERS = [
                 "un 66%, hasta 867 M€. La Comisión Europea había bloqueado sus ofertas por Aer Lingus en 2007 y 2013. El beneficio por pasajero "
                 "se calcula con los totales publicados."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: la caída de Ryanair era suya, y de ingresos", fig=B.ex_profit_tree("es"),
-                     cap="Cada rama de la plantilla respondida con los datos de la caída del beneficio de Ryanair en 2013–2014, y la decisión.",
-                     side=["Los rivales prosperaban, así que la causa estaba dentro; los pasajeros crecían, así que el nodo que se movió fue la "
-                           "tarifa; las palancas debían mantener el coste."]),
+                dict(case=True, t="¿Nosotros o el sector? easyJet ganó un 22% más; Ryanair, un 8% menos", fig=B.ex_profit_peer("es"),
+                     cap="Variación del beneficio de Ryanair y de su rival más cercano, easyJet, en sus ejercicios 2014 (publicado; Ryanair "
+                         "después de impuestos, ejercicio a marzo; easyJet antes de impuestos, ejercicio a septiembre).",
+                     side=["La primera rama de la plantilla: un rival cercano en el mismo mercado prosperaba, así que la causa estaba dentro "
+                           "de Ryanair y había que arreglar la empresa."]),
                 dict(case=True, t="¿Qué inductor de ingresos cayó? El beneficio por pasajero, no los pasajeros", fig=B.ex_profit_pax("es"),
                      cap="El beneficio de Ryanair dividido en pasajeros × beneficio por pasajero, ejercicios a marzo de 2013 a 2015 (con los "
                          "totales publicados).",
@@ -564,10 +567,6 @@ CHAPTERS = [
                 "su hardware. Los ingresos por servicios llegaron a 53.800 M$ en el ejercicio 2020. La tasa de inercia y el tamaño y la "
                 "probabilidad de cada opción son ilustrativos."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: Apple crece en servicios desde su base instalada", fig=B.ex_growth_tree("es"),
-                     cap="Cada rama de la plantilla respondida con los datos del impulso de Apple a los servicios, y la decisión.",
-                     side=["La brecha era grande, pero la base era la capacidad: 1.500 millones de aparatos hacían de vender más a los usuarios "
-                           "actuales la opción mayor y más segura."]),
                 dict(case=True, t="¿Cuánto mide la brecha? Unos 13.000 M$ por encima de la inercia en 2020", fig=B.ex_growth_gap("es"),
                      cap="Ingresos por servicios de Apple del ejercicio 2016 a la meta de 2020: la inercia, las opciones ponderadas "
                          "(ilustrativo) y el resultado publicado.",
@@ -578,7 +577,12 @@ CHAPTERS = [
                          "(ilustrativo).",
                      side=["La casilla más segura, la penetración, es la que más pesa; la diversificación no hacía falta para cerrar la brecha, "
                            "así que queda vacía (7.1.1)."]),
-                dict(case=True, t="¿Cómo crecemos? Comprar por rapidez, aliarse por licencias, crear por control", fig=B.ex_growth_modes("es"),
+                dict(case=True, t="¿Qué negocios reciben el dinero? Servicios: 20% de ventas, 34% del margen", fig=B.ex_growth_fund("es"),
+                     cap="Ventas netas y margen bruto de Apple por segmento en el ejercicio 2020, y el crecimiento anual del iPhone y de "
+                         "los servicios desde el ejercicio 2016 (publicado).",
+                     side=["La lógica de cartera de la BCG: financiar el negocio que crece deprisa con margen alto; el iPhone, plano pero el "
+                           "mayor, es la vaca lechera y la base de los servicios."]),
+                dict(case=True, t="¿Cómo crecemos? Comprar rápido, aliarse por licencias, crear para controlar", fig=B.ex_growth_modes("es"),
                      cap="Los servicios nuevos de Apple y el método por el que llegó cada uno.",
                      side=["Cada método cubrió una carencia distinta: Beats dio a Apple Music un arranque rápido, Goldman Sachs una licencia "
                            "bancaria, sus equipos las plataformas que debe controlar."]),
@@ -656,19 +660,20 @@ CHAPTERS = [
                 "mes a mes. Desde 2015 los ingresos crecieron deprisa y llegaron a 7.300 M$ en el ejercicio 2017. El patrón de actualizaciones, "
                 "el margen y las tasas de abandono de las diapositivas de valor de vida son ilustrativos."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: la suscripción gana si los diseñadores se quedan", fig=B.ex_bm_tree("es"),
-                     cap="Cada rama de la plantilla respondida con la elección de Adobe entre licencias y suscripciones, y la decisión.",
-                     side=["Las ramas por cliente favorecen la suscripción porque el abandono es bajo; la rama de riesgo muestra su precio, un "
-                           "bache de ingresos que Adobe tuvo que financiar."]),
                 dict(case=True, t="¿Cuánto vale un cliente? Más con suscripción, mientras el abandono sea bajo", fig=B.ex_bm_ltv("es"),
                      cap="Valor de vida de un cliente con cada modelo y dos tasas de abandono (ilustrativo).",
                      side=["LTV = contribución / abandono: al 10% el suscriptor vale 1,6 veces el comprador de licencia, al 20% algo menos; la "
                            "elección depende del abandono (5.5.1)."]),
-                dict(case=True, t="Tamaño y riesgo: el cambio cuesta un bache antes de crecer", fig=B.ex_bm_dip("es"),
+                dict(case=True, t="¿Qué tamaño, con qué riesgo? El cambio cuesta un bache antes de crecer", fig=B.ex_bm_dip("es"),
                      cap="A la izquierda, ingresos acumulados de un cliente con cada modelo (ilustrativo). A la derecha, ingresos publicados "
                          "de Adobe, ejercicios 2011 a 2017.",
                      side=["El riesgo de transición en cifras: los ingresos cayeron un 8% en el ejercicio 2013 mientras la base cambiaba, y "
                            "subieron un 80% en cuatro años al acumularse suscriptores."]),
+                dict(case=True, t="¿Cuál encaja con cómo competimos? Uso diario y cambio costoso: suscripción", fig=B.ex_bm_fit("es"),
+                     cap="Cuatro condiciones en las que la suscripción supera a la venta única, y dónde estaba el software de diseño de "
+                         "Adobe en cada una (posiciones juzgadas a partir del caso).",
+                     side=["Un producto de uso diario, costoso de abandonar y que mejora sin parar encaja con la suscripción; Adobe cumplía "
+                           "las cuatro: el riesgo era el abandono y el bache."]),
             ],
             trap="No compares el precio de una licencia con un mes de suscripción. Compara lo que vale un cliente a lo largo de su vida con cada "
                  "modelo, y pruébalo con un abandono mayor: la suscripción solo es mejor mientras los clientes se quedan.",
@@ -711,7 +716,7 @@ CHAPTERS = [
                  "capacidad que la empresa puede entregar es el problema que resolver, y los picos importan tanto como la media, porque una planta "
                  "dimensionada para la media falla en cada pico. Una cartera de pedidos pendientes es la señal más clara de que la restricción "
                  "está en la oferta, no en el mercado."),
-                ("Aprovisionamiento: comprar mejor", "El aprovisionamiento es la primera etapa del flujo. El poder de los proveedores (3.3.1) dice cuánto "
+                ("Suministro: comprar mejor", "El aprovisionamiento es la primera etapa del flujo. El poder de los proveedores (3.3.1) dice cuánto "
                  "margen hay para negociar: pocos proveedores de un insumo crítico controlan el margen y los plazos. Fabricar o comprar (7.2.1) "
                  "pregunta si una etapa debe hacerse dentro, cuando es específica, incierta y frecuente, o comprarse fuera. La cifra que calcular "
                  "es el peso de cada insumo en el coste de ventas, porque unos pocos insumos suelen llevarse la mayor parte."),
@@ -744,10 +749,11 @@ CHAPTERS = [
                 "2018 a 53.239 en el tercero, cuando entregar los coches se convirtió en el siguiente cuello de botella. Los OEE de las "
                 "diapositivas son ilustrativos."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: el cuello de botella era la propia línea de Tesla", fig=B.ex_ops_tree("es"),
-                     cap="Cada etapa de la plantilla respondida con los datos de la subida de producción del Model 3, y la decisión.",
-                     side=["La demanda no era el problema: el flujo se paraba en producción y después pasó a la distribución, porque un cuello "
-                           "de botella se mueve cuando se alivia."]),
+                dict(case=True, t="¿Cuánta demanda atendemos? 325.000 reservas: el límite era la oferta", fig=B.ex_ops_demand("es"),
+                     cap="Reservas del Model 3 en la primera semana frente a coches fabricados por trimestre y por semana, 2017 a 2018 "
+                         "(publicado).",
+                     side=["Una cartera tan grande dice que el mercado espera a la fábrica: la restricción es la oferta, así que el caso pasa "
+                           "a dónde pierde capacidad la producción."]),
                 dict(case=True, t="¿Dónde pierde capacidad la producción? Un OEE del 42% ocultaba media línea", fig=B.ex_ops_oee("es"),
                      cap="Una cascada de OEE de la línea del Model 3 en la primavera de 2018 (tasas ilustrativas).",
                      side=["Paradas, ciclos lentos de los robots y retoques se llevan cada uno una parte; subir solo el rendimiento añadiría 600 "
@@ -832,18 +838,20 @@ CHAPTERS = [
                 "millones de usuarios registrados, unos 11 millones de pago, y 1.100 M$ de ingresos en 2017. Los umbrales de la prueba son "
                 "ilustrativos."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: un problema real, una prueba barata, un canal viral", fig=B.ex_launch_tree("es"),
-                     cap="Cada rama de la plantilla respondida con los datos del lanzamiento de Dropbox, y la decisión.",
-                     side=["Solo una rama dijo que no, la publicidad en buscadores; la decisión cambió el canal, no el producto."]),
                 dict(case=True, t="¿Es el mercado bastante grande? Planificar sobre los que pagan: un 2%", fig=B.ex_launch_som("es"),
                      cap="Usuarios, clientes de pago e ingresos de Dropbox al salir a bolsa en 2018.",
                      side=["El TAM parecía todo el que tuviera un ordenador; la parte que pagaba eran unos 11 millones de personas, así que el "
                            "punto muerto y el LTV se calculan por cliente de pago."]),
+                dict(case=True, t="¿Por qué nos elegirían? Nada que llevar encima y sincronía sin esfuerzo", fig=B.ex_launch_edge("es"),
+                     cap="Dropbox frente a las formas de mover archivos en 2008, una memoria USB y enviarse los archivos por correo, factor "
+                         "a factor (puntuaciones ilustrativas).",
+                     side=["La ventaja frente a los sustitutivos, leída con la ERRC: Dropbox competía por singularidad, quitaba el trabajo de "
+                           "llevar y sincronizar, y probarlo era gratis."]),
                 dict(case=True, t="¿Cómo captar primeros clientes? Los anuncios costaban más que el cliente", fig=B.ex_launch_cac("es"),
                      cap="Coste de ganar un cliente de pago con publicidad en buscadores y con recomendaciones, frente al precio anual.",
                      side=["Un CAC de 2,4 a 3,9 años de ingresos hunde un producto freemium; una recomendación que cuesta un poco de "
                            "almacenamiento convierte a los usuarios en el canal."]),
-                dict(case=True, t="Probarlo barato: un vídeo puso a prueba la demanda antes que el producto", fig=B.ex_launch_mvp("es"),
+                dict(case=True, t="¿Cómo lo probamos barato? Un vídeo probó la demanda antes que el producto", fig=B.ex_launch_mvp("es"),
                      cap="La primera vuelta crear, medir, aprender de Dropbox (umbrales ilustrativos).",
                      side=["El MVP probó la hipótesis más arriesgada, la demanda, por el coste de un vídeo; el resultado fijó la vuelta "
                            "siguiente: construir el producto (2.5.1)."]),
@@ -886,10 +894,10 @@ CHAPTERS = [
                 "de decisión.",
             pts=[
                 ("Localizar la desviación", "Un plan que falla se empieza localizando el problema: real frente a plan, unidad a unidad, "
-                 "producto a producto, país a país, tal como lo muestran los anexos (1.4.1). El cumplimiento = real / plan y el margen de cada "
+                 "producto a producto, país a país, tal como lo muestran los anexos (1.3.1). El cumplimiento = real / plan y el margen de cada "
                  "unidad suelen revelar que la desviación está concentrada, en unos pocos países, en las tiendas más nuevas o en una línea de "
                  "producto. Localizarla evita el error más común: tratar a toda la empresa de una enfermedad que está en una parte de ella."),
-                ("Estrategia equivocada o ejecución deficiente", "La matriz formulación × implantación (10.1.1) cruza la calidad de la estrategia con la "
+                ("Falla la estrategia o la ejecución", "La matriz formulación × implantación (10.1.1) cruza la calidad de la estrategia con la "
                  "calidad de su ejecución: éxito cuando las dos son buenas, problema cuando una buena estrategia se ejecuta mal, rescate o ruina "
                  "cuando una buena ejecución sostiene una mala estrategia, fracaso cuando las dos son malas. La estrategia se contrasta con el "
                  "mercado (cinco fuerzas, 3.3.1): ¿sigue encajando la posición?, ¿aguantan precios y cuotas frente a los rivales? La ejecución, "
@@ -903,7 +911,7 @@ CHAPTERS = [
                  "mando integral (10.7.1) convierten el plan en cinco a ocho KPI, cada uno con una meta y una fecha, que mezclan indicadores "
                  "adelantados, como las visitas de clientes, la satisfacción o la rotación de personal, con otros retrasados, como el margen y el "
                  "beneficio. Una regla de salida, el nivel al que se cierra una unidad o un proyecto, mantiene honesto el plan."),
-                ("La decisión: la propuesta del consejero delegado", "La respuesta integradora es una propuesta con la voz del consejero "
+                ("La propuesta del consejero delegado", "La respuesta integradora es una propuesta con la voz del consejero "
                  "delegado: el diagnóstico en una frase, el cuadrante, tres decisiones con fechas (qué se cambia, qué se repara, qué se cierra), "
                  "un objetivo revisado con sus cuentas y los KPI. La regla que hay detrás: separa estrategia y ejecución antes de decidir, cambia "
                  "lo que no encaja, arregla lo que se ejecuta mal, sal de lo que no se puede salvar y liga cada decisión a un KPI."),
@@ -922,10 +930,6 @@ CHAPTERS = [
                 "10.000 encargados en Nueva Orleans. El beneficio neto cayó de 673 M$ en el ejercicio 2007 a 316 M$ en 2008, y llegó a un récord "
                 "de 946 M$ en el ejercicio 2010."]),
             figs=[
-                dict(case=True, t="La plantilla rellena: buena estrategia, plan excesivo, ejecución diluida", fig=B.ex_turn_tree("es"),
-                     cap="Cada rama de la plantilla respondida con los datos de Starbucks entre 2007 y 2010, y la decisión.",
-                     side=["La posición seguía encajando con el mercado; el plan la desbordó y la ejecución diluyó la experiencia: mantener la "
-                           "estrategia, recortar el plan, arreglar las tiendas."]),
                 dict(case=True, t="¿Dónde está la desviación? En las tiendas nuevas de EE. UU.", fig=B.ex_turn_gap("es"),
                      cap="Beneficio neto y número de tiendas de Starbucks, ejercicios 2006 a 2010 (publicados, redondeados).",
                      side=["Las tiendas crecieron un tercio y el beneficio cayó un 44%: cada tienda ganaba menos, y la mayoría de las cerradas "
@@ -934,10 +938,15 @@ CHAPTERS = [
                      cap="Las 7S aplicadas a Starbucks en 2007, con las pruebas de cada S.",
                      side=["Sistemas, valores compartidos y habilidades eran los eslabones débiles y la meta de crecimiento tensaba el resto: "
                            "el cuadrante problema de 10.1.1."]),
-                dict(case=True, t="¿Qué corregimos y cómo lo sabrá el consejo? Un KPI por decisión", fig=B.ex_turn_fix("es"),
+                dict(case=True, t="¿Cómo lo sabrá el consejo? Un KPI para cada decisión de 2008", fig=B.ex_turn_fix("es"),
                      cap="Las decisiones de Starbucks en 2008 ordenadas por la causa que tratan, con el KPI que sigue cada una.",
                      side=["Cada decisión responde a una causa y tiene su propio indicador; las visitas y las ventas comparables se vigilan "
                            "antes que el beneficio (10.6.1)."]),
+                dict(case=True, t="¿Qué propone el consejero delegado? Mantener la estrategia, reparar, cerrar", fig=B.ex_turn_plan("es"),
+                     cap="Las decisiones de Starbucks en 2008 ordenadas como la propuesta del consejero delegado: qué cambia, qué se "
+                         "repara, qué se cierra, cuándo, y el resultado.",
+                     side=["La respuesta integradora: un diagnóstico en una línea y después decisiones con fecha en cambiar, reparar y "
+                           "salir; Starbucks mantuvo su estrategia y arregló el resto."]),
             ],
             trap="No cambies la estrategia cuando lo que falló fue la ejecución. Starbucks no dejó de ser una experiencia de café prémium: arregló "
                  "las tiendas, frenó el plan y cerró las unidades que no se podían salvar, y el beneficio récord de 2010 salió de la misma "

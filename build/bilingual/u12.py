@@ -5,7 +5,7 @@ Starbucks 2007-2010 (a plan that is not delivering). Dates, deal values and repo
 per-region, momentum, option sizes, churn, OEE rates and thresholds are illustrative and the slides say so."""
 import re
 
-from svg import Svg as _Svg, C
+from svg import Svg as _Svg, C, text_width
 
 _NB = re.compile(r"(\d) (M€|M\$|€|\$)")
 
@@ -37,6 +37,12 @@ def usd_bn(L, v, d=1):
     return "$" + dec(L, v, d) + "bn"
 
 
+def usd(L, v):
+    """$87,400 in English, 87.400 $ in Spanish; a typographic minus."""
+    sg = "−" if v < 0 else ""
+    return sg + ("$" + th(L, abs(v)) if L == "en" else th(L, abs(v)) + " $")
+
+
 def usd_m(L, v):
     """$235m in English, 235 M$ in Spanish; a typographic minus."""
     sg = "−" if v < 0 else ""
@@ -47,43 +53,35 @@ TONE_C = {"grey": "#8a95a8", "light": "#c3ccd9", "blue": C["blue"], "green": C["
 
 W = {
     "en": dict(
-        h_branch="Branch: the question to answer", h_tool="Course tool (section)", h_num="Number to compute",
+        h_branch="Branch: the question to answer", h_tool="Course tool", h_num="Number to compute",
         h_br="Branch", h_ver="Verdict", dec="Decision", dec_rule="Decision rule",
         # ---------------------------------------------------------------- 12.1 market entry
         entry=dict(
             root="Should X enter market Y, and how?",
-            rows=[("Is the market attractive?", "size, growth, the rules of the game", "market sizing (3.6.1), life cycle (6.6.1), PESTEL (3.2.1)",
+            rows=[("Is the market attractive?", "size, growth, the rules of the game", "market sizing, life cycle, PESTEL",
                    "market € = units × price; growth % a year"),
-                  ("Who competes, how will they react?", "rivals, their response, substitutes", "five forces (3.3.1), strategic groups (3.5.1)",
+                  ("Who competes, how will they react?", "rivals, their response, substitutes", "five forces, strategic groups",
                    "top-3 share; our price against theirs"),
-                  ("Can we win there?", "what travels, what we lack, distance", "VRIO (4.3.1), CAGE distance (9.4.1)",
+                  ("Can we win there?", "what travels, what we lack, distance", "VRIO, CAGE distance",
                    "capability gaps; distance on each axis"),
-                  ("Does it pay?", "margin, fixed costs, time to profit", "break-even (5.2.1), payback and NPV (5.4.1)",
+                  ("Does it pay?", "margin, fixed costs, time to profit", "break-even, payback and NPV",
                    "break-even share = fixed / (unit contribution × units)"),
-                  ("Which way in?", "export, license, ally, buy or build", "entry modes (9.3.1), build, ally or buy (7.4.1)",
+                  ("Which way in?", "export, license, ally, buy or build", "entry modes, build, ally or buy",
                    "break-even share per mode; control kept"),
-                  ("What could stop it?", "country, barriers, rivals' reaction", "PESTEL (3.2.1), SWOT (4.1.1)", "payback at half the planned share")],
+                  ("What could stop it?", "country, barriers, rivals' reaction", "PESTEL, SWOT", "payback at half the planned share")],
             rule="Enter if the share you can win by year 3 beats the break-even share of a mode you can carry; run a pilot first if the gap is thin.",
             desc="Description: the market-entry template: the question on the left, six branches (market, competition, fit, economics, entry mode, "
                  "risks), each with its course tool and the number to compute, and the decision rule at the bottom."),
-        entry_c=dict(
-            head="Starbucks in China, from 1999: the evidence",
-            rows=[("Market", "a tea-drinking country of over a billion people, a fast-growing urban middle class, and coffee drunk a few cups a year "
-                   "per person", "large, growing from a low base", "green"),
-                  ("Competition", "almost no coffee chains in 1999; tea houses as the substitute; app-based rivals such as Luckin only from 2017",
-                   "open field at entry", "green"),
-                  ("Fit", "the brand and the third place travelled as aspiration; tea culture and ownership rules were the big distances",
-                   "fits, with adaptation", "orange"),
-                  ("Does it pay?", "US-level prices in the richest cities; a store must sell a few hundred drinks a day to cover rent and staff",
-                   "yes, big cities first", "green"),
-                  ("Entry mode", "licensees and joint ventures by region; the East China joint venture bought out for about $1.3bn in 2017",
-                   "partners first, own later", "blue"),
-                  ("Risks", "rules on foreign ownership, slow adoption of coffee, rivals copying the format at lower prices", "real: watch rivals",
-                   "orange")],
-            dec="Enter the big cities through regional partners, adapt the menu and the stores, and buy the partners out once each region has "
-                "the volume; KPI: drinks per store per day.",
-            desc="Description: the market-entry template filled with Starbucks in China: for each branch the evidence and a verdict, and the "
-                 "decision: enter through regional partners and buy them out once each region has the volume."),
+        entry_risk=dict(
+            t="A mature store's profit a year under each shock ($, illustrative)",
+            base_l="Base case", base_s="450 drinks a day at $4.50", base=87400,
+            rows=[("Price −10%", "$4.05 a drink", 14500), ("Drinks −10%", "405 a day", 43660), ("Fixed costs +10%", "rent and staff", 52400)],
+            zero_t="What takes the profit to zero:", zero=["price −12%", "drinks −20%", "fixed costs +25%"],
+            note="A price war is the risk to test first: a 10% price cut costs a store more than 10% fewer drinks, because it removes margin on "
+                 "every drink sold.",
+            desc="Description: yearly profit of one mature Starbucks store in China, illustrative: 87,400 dollars in the base case; 14,500 with "
+                 "prices 10 percent lower, 43,660 with 10 percent fewer drinks, 52,400 with fixed costs 10 percent higher; profit reaches zero with "
+                 "a 12 percent price cut, 20 percent fewer drinks or fixed costs 25 percent higher."),
         cage=dict(
             cols=[("Cultural", "high", "red", "a tea-drinking country; coffee drunk a few cups a year per person; small homes",
                    "tea-based drinks and local food; larger stores with more seats, for meeting friends and clients"),
@@ -120,36 +118,34 @@ W = {
         # ---------------------------------------------------------------- 12.2 M&A
         ma=dict(
             root="Should X buy Y, and at what price?",
-            rows=[("Why buy, not build or ally?", "the goal: content, capabilities, customers", "build, ally or buy (7.4.1), Ansoff (7.1.1)",
+            rows=[("Why buy, not build or ally?", "the goal: content, capabilities, customers", "build, ally or buy, Ansoff",
                    "time and cost to build it instead"),
-                  ("What is it worth on its own?", "the target's market and results", "five forces (3.3.1), BCG/GE (4.5.1), NPV (5.4.1)",
+                  ("What is it worth on its own?", "the target's market and results", "five forces, BCG/GE, NPV",
                    "EBITDA × multiple; share price before the bid"),
-                  ("Which synergies?", "cost and revenue gains from combining", "value chain overlap (4.2.1), synergies (7.5.1)",
+                  ("Which synergies?", "cost and revenue gains from combining", "value chain overlap, synergies",
                    "PV = yearly synergy after tax / discount rate"),
-                  ("What is the most we can pay?", "walk-away price, premium, funding", "synergy bridge (7.5.1), NPV (5.4.1)",
+                  ("What is the most we can pay?", "walk-away price, premium, funding", "synergy bridge, NPV",
                    "max = standalone + PV synergies − integration"),
-                  ("What could break it?", "regulators, funding, integration, rivals", "7S (10.2.1), Lewin (10.4.1), five forces (3.3.1)",
+                  ("What could break it?", "regulators, funding, integration, rivals", "7S, Lewin, five forces",
                    "share of synergies the premium uses")],
             rule="Buy only if the price stays below standalone value + PV of synergies − integration costs, with a plan for who integrates what; "
                  "otherwise walk away.",
             desc="Description: the M&A template: the question on the left, five branches (why buy, standalone value, synergies, walk-away price, "
                  "risks), each with its course tool and number, and the decision rule at the bottom."),
-        ma_c=dict(
-            head="Disney and 21st Century Fox, 2017–2019: the evidence",
-            rows=[("Why buy?", "Disney+ needed a large library, more subscribers and reach abroad by 2019; building them would take decades",
-                   "strong rationale", "green"),
-                  ("Standalone", "two studios (Avatar, X-Men, The Simpsons), FX, National Geographic, Star India, 30% of Hulu, 39% of Sky",
-                   "rich assets", "green"),
-                  ("Synergies", "about $2bn a year of cost savings announced; revenue from Fox content on Disney+, control of Hulu, Star India's Hotstar",
-                   "large, half uncertain", "orange"),
-                  ("Price", "agreed at $52.4bn in shares (2017); after Comcast's $65bn cash bid, $71.3bn in cash and shares (2018)",
-                   "premium pushed up", "red"),
-                  ("Risks", "22 regional sports networks to sell; debt for the cash half; two studios and their cultures to merge",
-                   "real, and costly", "orange")],
-            dec="Buy, because nothing else delivered content by 2019; but the price was near the walk-away line, so the value depended on the "
-                "streaming (revenue) synergies.",
-            desc="Description: the M&A template filled with Disney's purchase of 21st Century Fox: the evidence and a verdict for each branch, "
-                 "and the decision: buy, with a price close to the walk-away line."),
+        ma_syn=dict(
+            chain=[("Cost savings announced", "**$2bn** a year"), ("After tax", "× (1 − 21%) = **$1.58bn** a year"),
+                   ("Present value", "÷ 8% (illustrative) = **$19.8bn**")],
+            rev_h="Revenue synergies: larger, slower, less certain", cost_h="Cost synergies: the ones to price",
+            rev=[("Disney+", "Fox's films and series, The Simpsons among them, in the library at launch"),
+                 ("Hulu", "Fox's 30% took Disney to 60%, and then to control"),
+                 ("Star India", "Hotstar, a large streaming service in India")],
+            cost=("Overlaps", "two film studios, marketing, distribution and head-office functions merged"),
+            axis_l="less certain, slower", axis_r="more certain, quicker",
+            note="Price the deal on the cost synergies, the fairly certain kind; the revenue synergies are the upside, yet at $71.3bn they had "
+                 "to cover the last $1.1bn.",
+            desc="Description: Disney's announced cost savings of 2 billion dollars a year, 1.58 after tax, worth 19.8 billion at an illustrative "
+                 "8 percent; the revenue synergies, Fox titles on Disney+, control of Hulu and Star India's Hotstar, placed as larger but less "
+                 "certain."),
         mamodes=dict(
             cols=[("Build", "grey"), ("Ally: license content", "grey"), ("Buy Fox", "blue")],
             rows=[("What it gives", ["new films and series of its own", "rights to other studios' titles", "Fox's studios, FX, Nat Geo, Star India, Hulu stake"]),
@@ -158,7 +154,7 @@ W = {
                   ("Cost", ["billions a year, spread over time", "fees every year", "$71.3bn up front"]),
                   ("Verdict", ["too slow for 2019", "a door that was closing", "the only route in time"])],
             vtones=["red", "orange", "green"],
-            rule="The rule of 7.4.1: buy when speed and control matter more than cost and a target exists; Disney itself had stopped licensing its films to Netflix.",
+            rule="The rule of build, ally or buy: buy when speed and control matter more than cost and a target exists; Disney itself had stopped licensing its films to Netflix.",
             desc="Description: three ways for Disney to fill its streaming service, build, license or buy Fox, compared on what each gives, "
                  "speed, control and cost; only buying was fast enough for a 2019 launch."),
         maprice=dict(
@@ -186,33 +182,29 @@ W = {
         # ---------------------------------------------------------------- 12.3 profitability
         profit=dict(
             root="Profits are falling: why, and how to fix it?",
-            rows=[("Is it us or the industry?", "do rivals' margins fall too?", "benchmarking (4.4.1), five forces (3.3.1), life cycle (6.6.1)",
+            rows=[("Is it us or the industry?", "do rivals' margins fall too?", "benchmarking, five forces, life cycle",
                    "our margin and share against the closest rival's"),
-                  ("Which revenue driver fell?", "customers × frequency × spend", "profit tree (5.1.1)", "change in each driver and its € effect"),
-                  ("Which cost driver rose?", "variable per unit, fixed in total", "value chain (4.2.1), cost drivers (6.2.1), DOL (5.3.1)",
+                  ("Which revenue driver fell?", "customers × frequency × spend", "profit tree", "change in each driver and its € effect"),
+                  ("Which cost driver rose?", "variable per unit, fixed in total", "value chain, cost drivers, DOL",
                    "cost per unit; DOL = contribution / profit"),
-                  ("Which levers fit our strategy?", "levers for a differentiator or a cost leader", "generic strategies (6.1.1), Bowman (6.4.1)",
+                  ("Which levers fit our strategy?", "levers for a differentiator or a cost leader", "generic strategies, Bowman",
                    "volume a price cut needs: m / (m − cut) − 1"),
-                  ("Can we buy scale?", "merge or acquire to cut costs", "M&A template (12.2.1), synergies (7.5.1)", "cost synergies as % of the profit gap")],
+                  ("Can we buy scale?", "merge or acquire to cut costs", "M&A template, synergies", "cost synergies as % of the profit gap")],
             rule="Act on the node that moved with two or three levers that fit how the company competes, each with its € effect; never cut costs "
                  "to cure a revenue problem.",
             desc="Description: the profitability template: the question on the left, five branches (us or the industry, revenue, costs, levers "
                  "that fit, buying scale), each with its course tool and number, and the decision rule at the bottom."),
-        profit_c=dict(
-            head="Ryanair, years to March 2014 and 2015: the evidence",
-            rows=[("Us or industry?", "easyJet reported record profits in 2013 and 2014 while Ryanair issued two profit warnings in autumn 2013",
-                   "us, not the industry", "red"),
-                  ("Revenue", "passengers still grew 3%, to 81.7m, but fares were cut to fill seats: profit per passenger fell from €7.2 to €6.4",
-                   "the node that moved", "red"),
-                  ("Costs", "fuel, the largest cost, stayed high; aircraft, crews and airports are paid per flight, so most costs are fixed",
-                   "amplified the fall", "orange"),
-                  ("Levers that fit", "a cost leader whose service irritants drove customers away: allocated seats, a second small bag, lower fees, an app",
-                   "cheap fixes, cost lead kept", "green"),
-                  ("Buy scale?", "its bids for Aer Lingus had been blocked by the European Commission in 2007 and 2013", "closed", "blue")],
-            dec="Keep the lowest cost, remove the irritants that cost little and fill the planes at better fares; KPI: load factor and fare. "
-                "Result: 88% and €867m in the year to March 2015.",
-            desc="Description: the profitability template filled with Ryanair in 2013 to 2015: the evidence and a verdict for each branch, and "
-                 "the decision: keep the cost lead and fix the service irritants."),
+        profit_peer=dict(
+            t="Change in profit, 2014 financial year (reported)",
+            rows=[("easyJet", 22, "£478m → £581m, before tax, year to September"), ("Ryanair", -8, "€569m → €523m, after tax, year to March")],
+            box_t="The verdict",
+            box="The same short-haul market, the same fuel prices: the closest rival earned **record profits** while Ryanair's fell.\n\n"
+                "The cause was **inside Ryanair**: a company fix, not a strategic retreat.\n\n"
+                "Benchmark the gap: allocated seats, main airports, fewer fees.",
+            note="Had easyJet's profit fallen too, the cause would have been the industry, fuel, fares or a new rival: one comparison tells which "
+                 "case this is.",
+            desc="Description: change in profit in the 2014 financial year: easyJet plus 22 percent, from 478 to 581 million pounds before tax; "
+                 "Ryanair minus 8 percent, from 569 to 523 million euros after tax."),
         pax=dict(
             years=["year to\nMarch 2013", "year to\nMarch 2014", "year to\nMarch 2015"],
             rows=[("Passengers (m)", ["79.3", "81.7", "90.6"], ["+3%", "+11%"]),
@@ -242,37 +234,33 @@ W = {
             calc="DOL ≈ % change in profit / % change in volume = 66 / 11 ≈ **6** (rough: fares and fuel moved too).\n\n"
                  "Why: aircraft, crews and airports are paid per flight, full or not, so each extra passenger is mostly profit.\n\n"
                  "Backwards: with a DOL of 6, 1% fewer passengers at the same fare costs about **6%** of profit.",
-            note="The same leverage cut both ways: in 2014 a small fall in fares turned 3% more passengers into 8% less profit (5.3.1).",
+            note="The same leverage cut both ways: in 2014 a small fall in fares turned 3% more passengers into 8% less profit.",
             desc="Description: Ryanair's change in passengers and in profit: plus 3 percent passengers and minus 8 percent profit in the year to "
                  "March 2014, plus 11 percent passengers and plus 66 percent profit in the year to March 2015; a degree of operating leverage near 6."),
         # ---------------------------------------------------------------- 12.4 growth
         growth=dict(
             root="How do we grow from €A to €B?",
-            rows=[("How big is the growth gap?", "target against where momentum leads", "SMART objectives (2.2.1)", "gap = target − base × (1 + g)ⁿ"),
-                  ("Where can we grow?", "same or new products, same or new markets", "Ansoff (7.1.1), market sizing (3.6.1)", "each option: € × probability"),
-                  ("Which businesses get the money?", "where position and returns are best", "BCG (4.5.1), McKinsey/GE (4.6.1)",
+            rows=[("How big is the growth gap?", "target against where momentum leads", "SMART objectives", "gap = target − base × (1 + g)ⁿ"),
+                  ("Where can we grow?", "same or new products, same or new markets", "Ansoff, market sizing", "each option: € × probability"),
+                  ("Which businesses get the money?", "where position and returns are best", "BCG, McKinsey/GE",
                    "market growth, relative share, margin"),
-                  ("How do we grow?", "organic, alliance or acquisition", "build, ally or buy (7.4.1), entry modes (9.3.1)", "cost, time to revenue, control"),
-                  ("Can we do it?", "capabilities, parenting fit, funding", "VRIO (4.3.1), parenting (7.3.1), NPV (5.4.1)", "capex and NPV per option")],
+                  ("How do we grow?", "organic, alliance or acquisition", "build, ally or buy, entry modes", "cost, time to revenue, control"),
+                  ("Can we do it?", "capabilities, parenting fit, funding", "VRIO, parenting, NPV", "capex and NPV per option")],
             rule="Add risk-weighted options, safest first, until they cover the gap; enter diversification only with a capability link, and keep "
                  "a plan B for the largest option.",
             desc="Description: the growth template: the question on the left, five branches (the gap, where to grow, which businesses, how, "
                  "feasibility), each with its course tool and number, and the decision rule at the bottom."),
-        growth_c=dict(
-            head="Apple's services, fiscal 2016 to 2020: the evidence",
-            rows=[("Growth gap", "goal: double $24.3bn by fiscal 2020, 19% a year; momentum alone, at an illustrative 10%, reaches $35.6bn",
-                   "about $13bn to fill", "orange"),
-                  ("Where", "more to its own users (iCloud, Music, AppleCare), new services (Arcade, TV+, News+, Card), other makers' devices",
-                   "three Ansoff boxes", "green"),
-                  ("Which business", "services earned a gross margin of about two-thirds, double that of its hardware, while iPhone sales stalled",
-                   "invest", "green"),
-                  ("How", "mostly built in-house; bought Beats (2014) for Apple Music; allied with Goldman Sachs for the Card",
-                   "build, buy and ally", "blue"),
-                  ("Can we do it?", "about 1.5 billion active devices by 2020, each with an account and a payment method", "yes: the base", "green")],
-            dec="Close the gap from the installed base first and with new services second; KPI: paid subscriptions and services revenue. "
-                "Result: $53.8bn in fiscal 2020.",
-            desc="Description: the growth template filled with Apple's services from 2016 to 2020: the evidence and a verdict for each branch, "
-                 "and the decision: grow from the installed base, then new services."),
+        growth_fund=dict(
+            l_t="Apple, fiscal 2020 (reported)",
+            bars=[("Net sales: $274.5bn", 220.7, 53.8), ("Gross profit: $105.0bn", 69.5, 35.5)],
+            prod="products", serv="services", rate="gross margin rate: products 31.5%, services 66.0%",
+            r_t="Growth a year, fiscal 2016 to 2020",
+            growth=[("iPhone", 0.2, "$136.7bn → $137.8bn"), ("Services", 22, "$24.3bn → $53.8bn")],
+            note="Services grow fast at twice the margin: they get the money. The flat iPhone, still the largest business, is the cash cow that "
+                 "funds them and the base they sell to.",
+            desc="Description: Apple in fiscal 2020: net sales of 274.5 billion dollars, 220.7 from products and 53.8 from services, 20 percent; "
+                 "gross profit of 105.0 billion, 69.5 from products and 35.5 from services, 34 percent; from 2016 to 2020 the iPhone grew 0.2 "
+                 "percent a year and services 22 percent."),
         gap=dict(
             t="Apple's services revenue ($bn), fiscal 2016 to the 2020 goal",
             cols=[("fiscal\n2016", 0, 24.3, "grey", "24.3"), ("momentum\n10% a year", 24.3, 35.6, "light", "+11.3"),
@@ -302,37 +290,36 @@ W = {
                   ("Apple Card (2019)", "Ally: Goldman Sachs, Mastercard", "a bank's licence and balance sheet Apple lacked", "green"),
                   ("Apple Arcade (2019)", "Ally: games paid for by Apple, made by outside studios", "games it could not make itself", "green"),
                   ("iCloud, App Store, AppleCare", "Build", "its own platforms, tied to its devices", "blue")],
-            rule="The rule of 7.4.1: buy what you need fast, ally for what you cannot do alone, build what you must control.",
+            rule="The rule of build, ally or buy: buy what you need fast, ally for what you cannot do alone, build what you must control.",
             desc="Description: Apple's new services and the mode each came by: Apple Music through the purchase of Beats, Apple TV+ and "
                  "iCloud built in-house, the Apple Card and Apple Arcade through partners."),
         # ---------------------------------------------------------------- 12.5 business models
         bm=dict(
             root="Model A or model B?",
-            rows=[("How does each make money?", "who pays, for what, how often", "Canvas (2.6.1), DBM grid (8.1.1)", "revenue per customer per year"),
-                  ("What does each cost?", "acquisition, cost to serve, platform", "unit economics (5.5.1), DOL (5.3.1)",
+            rows=[("How does each make money?", "who pays, for what, how often", "Canvas, DBM grid", "revenue per customer per year"),
+                  ("What does each cost?", "acquisition, cost to serve, platform", "unit economics, DOL",
                    "CAC; contribution per customer; fixed costs"),
-                  ("What is a customer worth?", "how long customers stay and pay", "unit economics (5.5.1)", "LTV = yearly contribution / churn; LTV/CAC"),
-                  ("How big must it get, how risky?", "break-even base, transition dip, rivals", "break-even (5.2.1), platforms (8.2.1)",
+                  ("What is a customer worth?", "how long customers stay and pay", "unit economics", "LTV = yearly contribution / churn; LTV/CAC"),
+                  ("How big must it get, how risky?", "break-even base, transition dip, rivals", "break-even, platforms",
                    "break-even customers = fixed / contribution"),
-                  ("Which fits how we compete?", "strategy, resources, switching costs", "generic strategies (6.1.1), VRIO (4.3.1)",
+                  ("Which fits how we compete?", "strategy, resources, switching costs", "generic strategies, VRIO",
                    "capabilities to build, and their cost")],
             rule="Choose the model with the better LTV/CAC that the company can fund through the transition, after stressing churn, its key assumption.",
             desc="Description: the business-model template: the question on the left, five branches (revenue, cost, lifetime value, scale and "
                  "risk, fit), each with its course tool and number, and the decision rule at the bottom."),
-        bm_c=dict(
-            head="Adobe: Creative Suite (A) or Creative Cloud (B), 2013: the evidence",
-            rows=[("How each earns", "A: up to about $2,600 once, plus paid upgrades many skipped; B: about $50 a month while the user stays",
-                   "B, per customer", "green"),
-                  ("What each costs", "an extra copy costs almost nothing in both; B adds cloud services but cuts piracy and the entry price",
-                   "similar", "blue"),
-                  ("Customer worth", "B is worth more if users stay: designers' files and skills are tied to Adobe's tools, so few leave",
-                   "B, if churn stays low", "green"),
-                  ("Scale and risk", "revenue fell 8% in fiscal 2013 as income arrived month by month; users protested with an online petition",
-                   "a dip to fund", "orange"),
-                  ("Fit", "the professional standard, used every working day: the profile that suits a subscription", "fits", "green")],
-            dec="Switch to subscription only and fund the dip; KPI: subscribers and churn. Revenue rose from $4.06bn (fiscal 2013) to $7.3bn (2017).",
-            desc="Description: the business-model template filled with Adobe's move from Creative Suite licences to Creative Cloud: the "
-                 "evidence and a verdict for each branch, and the decision: subscription only."),
+        bm_fit=dict(
+            left="← one-off sale", right="subscription →", ev_h="Adobe's design software", marker="Adobe",
+            rows=[("How often it is used", "rarely, for one job", "every day, all year", 0.9,
+                   "designers and agencies work in Photoshop and Illustrator daily"),
+                  ("Cost of switching", "easy to swap", "files, skills, habits", 0.85, "files, training and workflows are built on Adobe's formats"),
+                  ("Pace of improvement", "finished when sold", "improves all the time", 0.8, "updates and cloud storage come with the monthly fee"),
+                  ("Paying for each version", "users buy each upgrade", "users skip or copy", 0.85,
+                   "many skipped paid upgrades; pirated copies were common")],
+            note="All four point to subscription, so the fit holds; the decision still rests on churn staying low and on funding the dip of "
+                 "fiscal 2013.",
+            desc="Description: four conditions that favour a subscription over a one-off sale, how often the product is used, the cost of "
+                 "switching, the pace of improvement and how users pay for versions, with Adobe's design software placed near the subscription "
+                 "end of each."),
         ltv=dict(
             t="Lifetime value per customer ($, illustrative)", lic="licence (A)", sub="subscription (B)",
             groups=[("churn 10%: users\nstay 10 years", 3420, 5400), ("churn 20%: users\nstay 5 years", 2880, 2700)],
@@ -353,29 +340,29 @@ W = {
         # ---------------------------------------------------------------- 12.6 operations
         ops=dict(
             root="How do we cut costs or serve better?",
-            rows=[("How much demand must we serve?", "orders, peaks, backlog", "profit tree (5.1.1), market sizing (3.6.1)", "units per period; peak against average"),
-                  ("Can we buy better?", "suppliers: how many, how powerful", "supplier power (3.3.1), make or buy (7.2.1)", "share of cost of sales per input"),
-                  ("Where does production lose capacity?", "stops, slow cycles, scrap", "value chain (4.2.1), cost drivers (6.2.1)",
+            rows=[("How much demand must we serve?", "orders, peaks, backlog", "profit tree, market sizing", "units per period; peak against average"),
+                  ("Can we buy better?", "suppliers: how many, how powerful", "supplier power, make or buy", "share of cost of sales per input"),
+                  ("Where does production lose capacity?", "stops, slow cycles, scrap", "value chain, cost drivers",
                    "OEE = availability × performance × quality"),
-                  ("How do goods reach the customer?", "storage, transport, last mile", "transaction costs (7.2.1), value chain (4.2.1)",
+                  ("How do goods reach the customer?", "storage, transport, last mile", "transaction costs, value chain",
                    "cost per delivery; stock days; damage %"),
-                  ("Is service good enough?", "lead time, defects, claims", "BSC process KPIs (10.7.1)", "lead time; fill rate; claims per 100")],
+                  ("Is service good enough?", "lead time, defects, claims", "BSC process KPIs", "lead time; fill rate; claims per 100")],
             rule="Relieve the bottleneck and raise the OEE before buying capacity; invest only when hidden capacity cannot close the gap, and test the NPV.",
             desc="Description: the operations template: the question on the left, five branches following the flow (demand, supply, production, "
                  "distribution, service), each with its course tool and number, and the decision rule at the bottom."),
-        ops_c=dict(
-            head="Tesla's Model 3, 2017–2018: the evidence",
-            rows=[("Demand", "about 325,000 reservations in the first week; 5,000 cars a week promised by the end of 2017", "far above output", "blue"),
-                  ("Supply", "battery modules from the Nevada Gigafactory, where an automated line was slow at first", "an early bottleneck", "orange"),
-                  ("Production", "Fremont's final assembly relied on robots that stopped and ran slowly; lines halted in early 2018 to fix them",
-                   "the main bottleneck", "red"),
-                  ("Distribution", "as output rose in 2018, delivering thousands of cars a week strained Tesla's own delivery network",
-                   "the next bottleneck", "orange"),
-                  ("Service", "buyers waited months longer than promised: 2,425 cars were built in the last quarter of 2017", "below promise", "red")],
-            dec="Raise the OEE of the lines it had (less automation, fix the stations that stop), then add capacity the fastest way, a line in a "
-                "tent: about 5,000 a week by end-June 2018.",
-            desc="Description: the operations template filled with Tesla's Model 3 ramp: the evidence and a verdict for each stage, and the "
-                 "decision: fix the existing lines first, then add a line in a tent."),
+        ops_demand=dict(
+            t="Model 3: reservations against cars built (reported)",
+            res="325,000 reservations in the first week (2016)",
+            q=[("Q3 2017", 260), ("Q4 2017", 2425), ("Q1 2018", 9766), ("Q2 2018", 28578), ("Q3 2018", 53239)],
+            built="94,268 built from Q3 2017 to Q3 2018: 29%",
+            w_t="Cars a week",
+            week=[("promised for end-2017", 5000, "grey", "5,000"), ("built in Q4 2017", 187, "red", "about 190"),
+                  ("built in Q3 2018", 4095, "blue", "about 4,100")],
+            note="With the market waiting, every car not built was revenue delayed: the constraint was supply, so the case turns to production, "
+                 "where the flow stopped.",
+            desc="Description: 325,000 Model 3 reservations in the first week against 94,268 cars built from the third quarter of 2017 to the "
+                 "third of 2018, 29 percent; 5,000 cars a week promised for the end of 2017 against about 190 built in its last quarter and about "
+                 "4,100 in the third quarter of 2018."),
         oee=dict(
             rows=[("Rated capacity", 5000, None, "100%"), ("Availability 75%", 3750, "−1,250: stops and halts", "75%"),
                   ("Performance 70%", 2625, "−1,125: slow robot cycles", "52.5%"), ("Quality 80%", 2100, "−525: rework", "42%")],
@@ -396,30 +383,28 @@ W = {
         # ---------------------------------------------------------------- 12.7 launch
         launch=dict(
             root="Should we launch X, and how?",
-            rows=[("Who has the problem?", "the pain, today's fix, willingness to pay", "Lean Canvas (2.6.1)", "% of interviews with the problem; WTP"),
-                  ("Is the market big enough?", "TAM, SAM, SOM", "market sizing (3.6.1)", "SOM in € by year 3"),
-                  ("Why would customers pick us?", "the edge against substitutes", "ERRC (6.5.1), generic strategies (6.1.1)", "price against substitutes; € saved"),
-                  ("Do the unit economics work?", "CAC, LTV, break-even, cash", "unit economics (5.5.1), break-even (5.2.1)", "break-even customers; months of runway"),
-                  ("How do we reach first customers?", "first segment, channel, partners", "Canvas channels (2.6.1)", "CAC per channel"),
-                  ("How do we test it cheaply?", "the riskiest assumption first", "Lean Startup (2.5.1)", "MVP metric against a set threshold")],
+            rows=[("Who has the problem?", "the pain, today's fix, willingness to pay", "Lean Canvas", "% of interviews with the problem; WTP"),
+                  ("Is the market big enough?", "TAM, SAM, SOM", "market sizing", "SOM in € by year 3"),
+                  ("Why would customers pick us?", "the edge against substitutes", "ERRC, generic strategies", "price against substitutes; € saved"),
+                  ("Do the unit economics work?", "CAC, LTV, break-even, cash", "unit economics, break-even", "break-even customers; months of runway"),
+                  ("How do we reach first customers?", "first segment, channel, partners", "Canvas channels", "CAC per channel"),
+                  ("How do we test it cheaply?", "the riskiest assumption first", "Lean Startup", "MVP metric against a set threshold")],
             rule="Launch at scale only when the SOM clears the break-even customers and the MVP clears a threshold fixed before the test: persevere, "
                  "iterate or pivot.",
             desc="Description: the launch template: the question on the left, six branches (problem, market size, edge, unit economics, first "
                  "customers, test), each with its course tool and number, and the decision rule at the bottom."),
-        launch_c=dict(
-            head="Dropbox, 2007–2010: the evidence",
-            rows=[("Problem", "people moved files by e-mailing them to themselves or on USB sticks; existing tools were clumsy", "real and common", "green"),
-                  ("Market", "anyone with more than one computer; by 2018 over 500 million registered users, about 11 million of them paying",
-                   "huge, few payers", "orange"),
-                  ("Edge", "one folder that simply works on every computer, against setups, uploads and backups", "simplicity", "green"),
-                  ("Unit economics", "freemium: free users cost storage; paid search cost $233–388 to win a payer of a $99-a-year product",
-                   "ads unviable", "red"),
-                  ("First customers", "a demo video for early adopters, then a referral programme giving free space to both sides", "referrals", "green"),
-                  ("Test", "the video before the product: the beta waiting list went from about 5,000 to 75,000 overnight", "persevere", "green")],
-            dec="Launch freemium and grow through referrals, not ads; KPI: sign-ups and the share who pay. Users went from about 100,000 (2008) "
-                "to around 4 million (early 2010).",
-            desc="Description: the launch template filled with Dropbox: the evidence and a verdict for each branch, and the decision: launch "
-                 "freemium and grow through referrals."),
+        launch_edge=dict(
+            factors=["free to\nstart", "nothing to\ncarry", "syncs by\nitself", "sharing", "file\nhistory", "storage\nspace"],
+            lines=[("USB stick", [2, 1, 1, 2, 1, 4], "grey"), ("email to yourself", [5, 4, 1, 3, 2, 1], "orange"),
+                   ("Dropbox", [5, 5, 5, 4, 4, 2], "blue")],
+            lo="low", hi="high",
+            errc=[("Eliminate", "a device to carry and forget"), ("Raise", "sharing and file history"),
+                  ("Reduce", "free space: 2 GB, more for a fee"), ("Create", "a folder that syncs itself on every computer")],
+            note="Uniqueness, not price: the edge is the work customers no longer do, and the free tier makes trying it cost nothing "
+                 "(scores illustrative).",
+            desc="Description: a value curve of Dropbox against a USB stick and emailing files to oneself on six factors, free to start, "
+                 "nothing to carry, syncing by itself, sharing, file history and storage space, with illustrative scores, and the ERRC grid it "
+                 "implies."),
         mvp=dict(
             boxes=[("The riskiest assumption", "that people want sync badly enough to sign up for a product they have never tried"),
                    ("The MVP", "a three-minute video of the prototype syncing files, posted for early adopters"),
@@ -451,29 +436,30 @@ W = {
         # ---------------------------------------------------------------- 12.8 turnaround
         turn=dict(
             root="The plan is not delivering: why, and what now?",
-            rows=[("Where is the gap?", "actual against plan, unit by unit", "reading the exhibits (1.4.1)", "attainment = actual / plan; margin by unit"),
-                  ("Wrong strategy?", "does it still fit the market?", "matrix (10.1.1), five forces (3.3.1)", "price and share against rivals; demand"),
-                  ("Wrong execution?", "structure, systems, people, style", "7S (10.2.1), structure (10.3.1)", "lead time, turnover, claims, delays"),
-                  ("What do we fix?", "strategy, organisation, mode, or exit", "Lewin (10.4.1), entry modes (9.3.1), exit (7.6.1)",
-                   "cost of exit against cost of staying"),
-                  ("How will the board know?", "KPIs, targets, a kill rule", "control systems (10.6.1), BSC (10.7.1)", "5 to 8 KPIs with targets and dates")],
+            rows=[("Where is the gap?", "actual against plan, unit by unit", "reading the exhibits", "attainment = actual / plan; margin by unit"),
+                  ("Strategy or execution?", "fit with the market; structure, systems, people", "formulation × implementation matrix, five forces, 7S",
+                   "price and share against rivals; lead time, turnover"),
+                  ("What do we fix?", "change, repair or exit", "Lewin, entry modes, exit", "cost of exit against cost of staying"),
+                  ("How will the board know?", "KPIs, targets, a kill rule", "control systems, BSC", "5 to 8 KPIs with targets and dates"),
+                  ("What does the CEO propose?", "diagnosis and three dated decisions", "the integrating question", "a revised target with its arithmetic")],
             rule="Separate strategy from execution before deciding: change what does not fit, repair what is badly run, exit what cannot be saved, "
                  "and tie each decision to a KPI.",
-            desc="Description: the turnaround template: the question on the left, five branches (the gap, wrong strategy, wrong execution, the "
-                 "fix, control), each with its course tool and number, and the decision rule at the bottom."),
-        turn_c=dict(
-            head="Starbucks, 2007–2010: the evidence",
-            rows=[("Gap", "US store traffic fell from late 2007; net earnings fell 53% in fiscal 2008; many of the weakest stores were the newest",
-                   "the US, newest stores", "red"),
-                  ("Strategy", "differentiation through the experience still fitted the market; the goal of 40,000 stores outran it",
-                   "the plan, not the position", "orange"),
-                  ("Execution", "automatic machines, flavour-locked bags, fast hiring and short training: the experience diluted", "the main cause", "red"),
-                  ("Fix", "slower openings, 600 US stores and most Australian ones closed, baristas retrained, coffee ground in store again",
-                   "repair and exit", "green"),
-                  ("Control", "traffic and comparable sales as the leading signs; record net earnings of $946m in fiscal 2010", "it worked", "green")],
-            dec="Keep the strategy, cut the plan back, repair the execution store by store and close the units that cannot be saved; KPI: US store traffic.",
-            desc="Description: the turnaround template filled with Starbucks in 2007 to 2010: the evidence and a verdict for each branch, and "
-                 "the decision: keep the strategy, cut the plan, repair the execution."),
+            desc="Description: the turnaround template: the question on the left, five branches (the gap, strategy or execution, the fix, "
+                 "control, the CEO's proposal), each with its course tool and number, and the decision rule at the bottom."),
+        turn_plan=dict(
+            diag="Diagnosis: a sound strategy, a plan that outran it, an experience diluted: the trouble quadrant.",
+            cols=["Jan–Mar 2008", "Apr–Jun 2008", "Jul–Sep 2008", "Oct–Dec 2008"],
+            lanes=[("Change", "the strategy", "grey"), ("Repair", "the execution", "blue"), ("Exit", "what cannot be saved", "red")],
+            keep="No change: the premium coffee experience and the third place stay",
+            repair=[(0, "Feb: 7,100 stores closed an afternoon to retrain baristas"), (1, "Apr: Pike Place Roast, ground in the store"),
+                    (3, "Oct: 10,000 store managers gathered in New Orleans")],
+            repair_all="Through 2008: lower espresso machines, the barista in view; a loyalty card",
+            exits=[(0, 1, "Jan: far fewer new US stores"), (2, 2, "Jul: close 600 US stores and 61 of the 84 in Australia")],
+            res_t="Result", res="Net earnings: **$316m** in 2008, a record **$946m** in 2010",
+            desc="Description: Starbucks' 2008 decisions as the chief executive's proposal, on a timeline: the strategy kept; execution repaired "
+                 "with retraining in February, Pike Place Roast in April, new machines and a loyalty card, and a managers' conference in October; "
+                 "exits with fewer openings in January and 600 US and 61 Australian closures in July; net earnings from 316 million dollars in "
+                 "2008 to a record 946 million in 2010."),
         tgap=dict(
             t="Net earnings ($m) and stores, fiscal years", yrs=["2006", "2007", "2008", "2009", "2010"], vals=[564, 673, 316, 391, 946],
             stores=["12.4k", "15.0k", "16.7k", "16.6k", "16.9k"], st_l="stores:",
@@ -493,7 +479,7 @@ W = {
                    ("Staff", "orange", "thousands of new baristas hired fast for new stores"),
                    ("Skills", "red", "espresso craft lost: 7,100 stores closed for an afternoon to retrain")],
             leg=[("red", "weak link"), ("orange", "strained"), ("grey", "not the cause")],
-            verdict="A sound strategy executed badly, the trouble quadrant of 10.1.1, with a plan that stretched the organisation: repair the "
+            verdict="A sound strategy executed badly, the trouble quadrant, with a plan that stretched the organisation: repair the "
                     "execution, cut the plan, keep the position.",
             desc="Description: the 7S applied to Starbucks in 2007: strategy, systems, shared values and skills as weak links, style and staff "
                  "strained, structure not the cause; a sound strategy executed badly."),
@@ -513,43 +499,36 @@ W = {
 
 # ---------------------------------------------------------------------------------------------------------------- Spanish
 W["es"] = dict(
-    h_branch="Rama: la pregunta que responder", h_tool="Herramienta (apartado)", h_num="Cifra que calcular",
+    h_branch="Rama: la pregunta que responder", h_tool="Herramienta del curso", h_num="Cifra que calcular",
     h_br="Rama", h_ver="Veredicto", dec="Decisión", dec_rule="Regla de decisión",
     entry=dict(
         root="¿Debe X entrar en el mercado Y, y cómo?",
-        rows=[("¿Es atractivo el mercado?", "tamaño, crecimiento, reglas del juego", "tamaño de mercado (3.6.1), ciclo de vida (6.6.1), PESTEL (3.2.1)",
+        rows=[("¿Es atractivo el mercado?", "tamaño, crecimiento, reglas del juego", "tamaño de mercado, ciclo de vida, PESTEL",
                "mercado € = unidades × precio; crecimiento % anual"),
-              ("¿Quién compite y cómo responde?", "rivales, su respuesta, sustitutivos", "cinco fuerzas (3.3.1), grupos estratégicos (3.5.1)",
+              ("¿Quién compite y cómo responde?", "rivales, su respuesta, sustitutivos", "cinco fuerzas, grupos estratégicos",
                "cuota de los 3 primeros; nuestro precio frente al suyo"),
-              ("¿Podemos ganar allí?", "qué viaja, qué nos falta, a qué distancia", "VRIO (4.3.1), distancia CAGE (9.4.1)",
+              ("¿Podemos ganar allí?", "qué viaja, qué nos falta, a qué distancia", "VRIO, distancia CAGE",
                "carencias de capacidades; distancia en cada eje"),
-              ("¿Compensa?", "margen, costes fijos y plazo", "punto muerto (5.2.1), plazo de recuperación y VAN (5.4.1)",
+              ("¿Compensa?", "margen, costes fijos y plazo", "punto muerto, plazo de recuperación y VAN",
                "cuota de equilibrio = fijos / (contribución × unidades)"),
-              ("¿Cómo entrar?", "exportar, licenciar, aliarse o invertir", "modos de entrada (9.3.1), crear, aliarse o comprar (7.4.1)",
+              ("¿Cómo entrar?", "exportar, licenciar, aliarse o invertir", "modos de entrada, crear, aliarse o comprar",
                "cuota de equilibrio por modo; control que se conserva"),
-              ("¿Qué podría frenarlo?", "país, barreras, reacción de los rivales", "PESTEL (3.2.1), DAFO (4.1.1)", "recuperación con la mitad de la cuota prevista")],
+              ("¿Qué podría frenarlo?", "país, barreras, reacción de los rivales", "PESTEL, DAFO", "recuperación con la mitad de la cuota prevista")],
         rule="Entra si la cuota que puedes ganar en el año 3 supera la cuota de equilibrio de un modo que puedas sostener; si el margen es "
              "estrecho, empieza con un piloto.",
         desc="Descripción: la plantilla de entrada en un mercado: la pregunta a la izquierda, seis ramas (mercado, competencia, encaje, "
              "economía, modo de entrada, riesgos), cada una con su herramienta y la cifra que calcular, y la regla de decisión abajo."),
-    entry_c=dict(
-        head="Starbucks en China, desde 1999: los datos",
-        rows=[("Mercado", "un país de té con más de mil millones de habitantes, una clase media urbana que crece deprisa y unas pocas tazas de "
-               "café al año por persona", "grande, crece desde muy abajo", "green"),
-              ("Competencia", "casi ninguna cadena de café en 1999; las casas de té como sustitutivo; rivales de app como Luckin solo desde 2017",
-               "campo libre al entrar", "green"),
-              ("Encaje", "la marca y el tercer lugar viajaron como aspiración; la cultura del té y las normas de propiedad eran las grandes distancias",
-               "encaja, adaptando", "orange"),
-              ("¿Compensa?", "precios como en EE. UU. en las ciudades más ricas; una tienda debe vender unos cientos de bebidas al día para "
-               "cubrir local y plantilla", "sí, primero grandes ciudades", "green"),
-              ("Modo de entrada", "licenciatarios y empresas mixtas por región; compra de la mitad del socio en el este de China por unos "
-               "1.300 M$ en 2017", "socios primero, propio después", "blue"),
-              ("Riesgos", "normas sobre propiedad extranjera, adopción lenta del café, rivales que copian el formato más barato", "reales: vigilar a los rivales",
-               "orange")],
-        dec="Entrar en las grandes ciudades con socios regionales, adaptar la carta y las tiendas, y comprar a los socios cuando cada región tenga "
-            "volumen; KPI: bebidas por tienda y día.",
-        desc="Descripción: la plantilla de entrada aplicada a Starbucks en China: para cada rama, los datos y un veredicto, y la decisión: "
-             "entrar con socios regionales y comprarlos cuando cada región tenga volumen."),
+    entry_risk=dict(
+        t="Beneficio anual de una tienda madura ante cada golpe ($, ilustrativo)",
+        base_l="Caso base", base_s="450 bebidas al día a 4,50 $", base=87400,
+        rows=[("Precio −10%", "4,05 $ la bebida", 14500), ("Bebidas −10%", "405 al día", 43660), ("Costes fijos +10%", "alquiler y personal", 52400)],
+        zero_t="Lo que lleva el beneficio a cero:", zero=["precio −12%", "bebidas −20%", "costes fijos +25%"],
+        note="La guerra de precios es el riesgo que hay que probar primero: bajar el precio un 10% le cuesta a la tienda más que vender un 10% "
+             "menos, porque quita margen a cada bebida vendida.",
+        desc="Descripción: beneficio anual de una tienda madura de Starbucks en China, ilustrativo: 87.400 dólares en el caso base; 14.500 con "
+             "precios un 10 por ciento más bajos, 43.660 con un 10 por ciento menos de bebidas, 52.400 con costes fijos un 10 por ciento más "
+             "altos; el beneficio llega a cero con una bajada de precio del 12 por ciento, un 20 por ciento menos de bebidas o unos fijos un 25 "
+             "por ciento más altos."),
     cage=dict(
         cols=[("Cultural", "alta", "red", "un país de té; unas pocas tazas de café al año por persona; viviendas pequeñas",
                "bebidas con té y comida local; tiendas más grandes, con más asientos, para quedar con amigos y clientes"),
@@ -585,36 +564,34 @@ W["es"] = dict(
              "tiendas; con 1.300 tiendas las propias ganan 235 millones frente a 130."),
     ma=dict(
         root="¿Debe X comprar Y, y a qué precio?",
-        rows=[("¿Comprar, y no crear ni aliarse?", "el objetivo: contenidos, capacidades, clientes", "crear, aliarse o comprar (7.4.1), Ansoff (7.1.1)",
+        rows=[("¿Comprar, y no crear ni aliarse?", "el objetivo: contenidos, capacidades, clientes", "crear, aliarse o comprar, Ansoff",
                "plazo y coste de crearlo nosotros"),
-              ("¿Cuánto vale por sí sola?", "el mercado y los resultados de la empresa objetivo", "cinco fuerzas (3.3.1), BCG/GE (4.5.1), VAN (5.4.1)",
+              ("¿Cuánto vale por sí sola?", "el mercado y los resultados de la empresa objetivo", "cinco fuerzas, BCG/GE, VAN",
                "EBITDA × múltiplo; cotización antes de la oferta"),
-              ("¿Qué sinergias?", "ganancias de costes e ingresos al combinarse", "solapamiento en la cadena de valor (4.2.1), sinergias (7.5.1)",
+              ("¿Qué sinergias?", "ganancias de costes e ingresos al combinarse", "solapamiento en la cadena de valor, sinergias",
                "VA = sinergia anual tras impuestos / tasa de descuento"),
-              ("¿Cuánto podemos pagar como máximo?", "precio máximo, prima, financiación", "puente de sinergias (7.5.1), VAN (5.4.1)",
+              ("¿Cuánto podemos pagar como máximo?", "precio máximo, prima, financiación", "puente de sinergias, VAN",
                "máximo = independiente + VA sinergias − integración"),
-              ("¿Qué podría romperla?", "reguladores, financiación, integración, rivales", "7S (10.2.1), Lewin (10.4.1), cinco fuerzas (3.3.1)",
+              ("¿Qué podría romperla?", "reguladores, financiación, integración, rivales", "7S, Lewin, cinco fuerzas",
                "parte de las sinergias que consume la prima")],
         rule="Compra solo si el precio queda por debajo del valor independiente + VA de las sinergias − costes de integración, con un plan de "
              "quién integra qué; si no, retírate.",
         desc="Descripción: la plantilla de fusiones y adquisiciones: la pregunta a la izquierda, cinco ramas (por qué comprar, valor "
              "independiente, sinergias, precio máximo, riesgos), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    ma_c=dict(
-        head="Disney y 21st Century Fox, 2017–2019: los datos",
-        rows=[("¿Por qué comprar?", "Disney+ necesitaba un gran catálogo, más suscriptores y presencia exterior en 2019; crearlos llevaría décadas",
-               "motivo sólido", "green"),
-              ("Independiente", "dos estudios (Avatar, X-Men, Los Simpson), FX, National Geographic, Star India, el 30% de Hulu y el 39% de Sky",
-               "activos valiosos", "green"),
-              ("Sinergias", "unos 2.000 M$ al año de ahorro de costes anunciados; ingresos de Fox en Disney+, control de Hulu, Hotstar de Star India",
-               "grandes, la mitad inciertas", "orange"),
-              ("Precio", "pactado en 52.400 M$ en acciones (2017); tras la oferta de Comcast de 65.000 M$ en efectivo, 71.300 M$ en efectivo y "
-               "acciones (2018)", "prima inflada", "red"),
-              ("Riesgos", "22 cadenas deportivas regionales que vender; deuda para la mitad en efectivo; dos estudios y dos culturas que fusionar",
-               "reales y costosos", "orange")],
-        dec="Comprar, porque nada más daba contenidos en 2019; pero el precio quedó cerca del máximo, así que el valor dependía de las sinergias "
-            "de ingresos del streaming.",
-        desc="Descripción: la plantilla de fusiones y adquisiciones aplicada a la compra de 21st Century Fox por Disney: los datos y un "
-             "veredicto por rama, y la decisión: comprar, con un precio cercano al máximo."),
+    ma_syn=dict(
+        chain=[("Ahorros de costes anunciados", "**2.000 M$** al año"), ("Tras impuestos", "× (1 − 21%) = **1.580 M$** al año"),
+               ("Valor actual", "÷ 8% (ilustrativo) = **19.800 M$**")],
+        rev_h="Sinergias de ingresos: mayores, más lentas, menos seguras", cost_h="Sinergias de costes: las que se pagan",
+        rev=[("Disney+", "las películas y series de Fox, Los Simpson entre ellas, en el catálogo desde el lanzamiento"),
+             ("Hulu", "el 30% de Fox llevó a Disney al 60%, y después al control"),
+             ("Star India", "Hotstar, un gran servicio de streaming en la India")],
+        cost=("Solapamientos", "dos estudios de cine, marketing, distribución y funciones centrales fusionados"),
+        axis_l="menos seguras, más lentas", axis_r="más seguras, más rápidas",
+        note="Valora la operación con las sinergias de costes, las bastante seguras; las de ingresos son el potencial, pero a 71.300 M$ "
+             "tuvieron que cubrir los últimos 1.100 M$.",
+        desc="Descripción: los ahorros de costes anunciados por Disney, 2.000 millones de dólares al año, 1.580 tras impuestos, valen 19.800 "
+             "millones al 8 por ciento ilustrativo; las sinergias de ingresos, títulos de Fox en Disney+, control de Hulu y Hotstar de Star "
+             "India, aparecen como mayores pero menos seguras."),
     mamodes=dict(
         cols=[("Crear", "grey"), ("Aliarse: licenciar", "grey"), ("Comprar Fox", "blue")],
         rows=[("Qué aporta", ["películas y series propias nuevas", "derechos de títulos de otros estudios", "estudios de Fox, FX, Nat Geo, Star India, parte de Hulu"]),
@@ -623,7 +600,7 @@ W["es"] = dict(
               ("Coste", ["miles de millones al año, repartidos", "derechos cada año", "71.300 M$ de una vez"]),
               ("Veredicto", ["demasiado lento para 2019", "una puerta que se cerraba", "la única vía a tiempo"])],
         vtones=["red", "orange", "green"],
-        rule="La regla de 7.4.1: comprar cuando la rapidez y el control pesan más que el coste y existe una empresa objetivo; la propia Disney "
+        rule="La regla de crear, aliarse o comprar: comprar cuando la rapidez y el control pesan más que el coste y existe una empresa objetivo; la propia Disney "
              "había dejado de licenciar sus películas a Netflix.",
         desc="Descripción: tres formas de llenar el servicio de streaming de Disney, crear, licenciar o comprar Fox, comparadas por lo que "
              "aporta cada una, rapidez, control y coste; solo la compra llegaba a tiempo para 2019."),
@@ -651,34 +628,31 @@ W["es"] = dict(
              "la venta de Sky alivió la mitad en efectivo, la integración costó empleos, películas y un estudio, y Disney+ superó los 100 millones de suscriptores."),
     profit=dict(
         root="El beneficio cae: ¿por qué y cómo corregirlo?",
-        rows=[("¿Somos nosotros o el sector?", "¿caen también los márgenes de los rivales?", "benchmarking (4.4.1), cinco fuerzas (3.3.1), ciclo de vida (6.6.1)",
+        rows=[("¿Somos nosotros o el sector?", "¿caen también los márgenes de los rivales?", "benchmarking, cinco fuerzas, ciclo de vida",
                "nuestro margen y cuota frente a los del rival más cercano"),
-              ("¿Qué inductor de ingresos cayó?", "clientes × frecuencia × gasto", "árbol de rentabilidad (5.1.1)", "cambio de cada inductor y su efecto en €"),
-              ("¿Qué inductor de costes subió?", "variables por unidad, fijos en total", "cadena de valor (4.2.1), inductores de coste (6.2.1), GAO (5.3.1)",
+              ("¿Qué inductor de ingresos cayó?", "clientes × frecuencia × gasto", "árbol de rentabilidad", "cambio de cada inductor y su efecto en €"),
+              ("¿Qué inductor de costes subió?", "variables por unidad, fijos en total", "cadena de valor, inductores de coste, GAO",
                "coste por unidad; GAO = contribución / beneficio"),
-              ("¿Qué palancas encajan con la estrategia?", "de diferenciador o de líder en costes", "estrategias genéricas (6.1.1), Bowman (6.4.1)",
+              ("¿Qué palancas encajan con la estrategia?", "de diferenciador o de líder en costes", "estrategias genéricas, Bowman",
                "volumen que exige bajar precio: m / (m − bajada) − 1"),
-              ("¿Podemos comprar escala?", "fusión o compra para bajar costes", "plantilla de M&A (12.2.1), sinergias (7.5.1)",
+              ("¿Podemos comprar escala?", "fusión o compra para bajar costes", "plantilla de M&A, sinergias",
                "sinergias de costes en % de la brecha de beneficio")],
         rule="Actúa sobre el nodo que se movió con dos o tres palancas que encajen con cómo compite la empresa, cada una con su efecto en €; "
              "nunca recortes costes para curar un problema de ingresos.",
         desc="Descripción: la plantilla de rentabilidad: la pregunta a la izquierda, cinco ramas (nosotros o el sector, ingresos, costes, "
              "palancas que encajan, comprar escala), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    profit_c=dict(
-        head="Ryanair, ejercicios a marzo de 2014 y 2015: los datos",
-        rows=[("¿Nosotros o el sector?", "easyJet presentó beneficios récord en 2013 y 2014 mientras Ryanair lanzaba dos avisos de beneficios en "
-               "el otoño de 2013", "nosotros, no el sector", "red"),
-              ("Ingresos", "los pasajeros aún crecieron un 3%, hasta 81,7 millones, pero se bajaron tarifas para llenar asientos: el beneficio por "
-               "pasajero cayó de 7,2 € a 6,4 €", "el nodo que se movió", "red"),
-              ("Costes", "el combustible, el mayor coste, seguía alto; aviones, tripulaciones y aeropuertos se pagan por vuelo: casi todo es fijo",
-               "amplificó la caída", "orange"),
-              ("Palancas que encajan", "un líder en costes cuyas molestias al cliente le restaban pasajeros: asiento asignado, segundo bulto, "
-               "menos cargos, una app", "arreglos baratos, coste intacto", "green"),
-              ("¿Comprar escala?", "la Comisión Europea había bloqueado sus ofertas por Aer Lingus en 2007 y 2013", "cerrada", "blue")],
-        dec="Mantener el coste más bajo, quitar las molestias baratas de arreglar y llenar los aviones a mejor tarifa; KPI: ocupación y "
-            "tarifa. Resultado: 88% y 867 M€ (ejercicio a marzo de 2015).",
-        desc="Descripción: la plantilla de rentabilidad aplicada a Ryanair entre 2013 y 2015: los datos y un veredicto por rama, y la "
-             "decisión: mantener la ventaja en costes y arreglar las molestias al cliente."),
+    profit_peer=dict(
+        t="Variación del beneficio, ejercicio 2014 (publicado)",
+        rows=[("easyJet", 22, "de 478 a 581 M£, antes de impuestos, ejercicio a septiembre"),
+              ("Ryanair", -8, "de 569 a 523 M€, después de impuestos, ejercicio a marzo")],
+        box_t="El veredicto",
+        box="El mismo mercado de corto radio y el mismo combustible: el rival más cercano tuvo **beneficios récord** mientras el de "
+            "Ryanair caía.\n\nLa causa estaba **dentro de Ryanair**: arreglar la empresa, no retirarse.\n\n"
+            "Benchmarking de la diferencia: asiento asignado, aeropuertos principales, menos cargos.",
+        note="Si el beneficio de easyJet también hubiera caído, la causa sería el sector, el combustible, las tarifas o un nuevo rival: una "
+             "comparación dice qué caso es.",
+        desc="Descripción: variación del beneficio en el ejercicio 2014: easyJet, más 22 por ciento, de 478 a 581 millones de libras antes de "
+             "impuestos; Ryanair, menos 8 por ciento, de 569 a 523 millones de euros después de impuestos."),
     pax=dict(
         years=["ejercicio a\nmarzo 2013", "ejercicio a\nmarzo 2014", "ejercicio a\nmarzo 2015"],
         rows=[("Pasajeros (millones)", ["79,3", "81,7", "90,6"], ["+3%", "+11%"]),
@@ -709,38 +683,34 @@ W["es"] = dict(
         calc="GAO ≈ % de cambio del beneficio / % de cambio del volumen = 66 / 11 ≈ **6** (aproximado: también se movieron tarifas y combustible).\n\n"
              "Por qué: aviones, tripulaciones y aeropuertos se pagan por vuelo, lleno o no, así que cada pasajero extra es casi todo beneficio.\n\n"
              "Al revés: con un GAO de 6, un 1% menos de pasajeros a la misma tarifa cuesta cerca del **6%** del beneficio.",
-        note="El mismo apalancamiento corta en los dos sentidos: en 2014 una pequeña bajada de tarifas convirtió un 3% más de pasajeros en un 8% menos de beneficio (5.3.1).",
+        note="El mismo apalancamiento corta en los dos sentidos: en 2014 una pequeña bajada de tarifas convirtió un 3% más de pasajeros en un 8% menos de beneficio.",
         desc="Descripción: variación de pasajeros y de beneficio de Ryanair: más 3 por ciento de pasajeros y menos 8 por ciento de beneficio "
              "en el ejercicio a marzo de 2014; más 11 por ciento de pasajeros y más 66 por ciento de beneficio en el de 2015; un apalancamiento operativo cercano a 6."),
     growth=dict(
         root="¿Cómo crecemos de A € a B €?",
-        rows=[("¿Cuánto mide la brecha?", "objetivo frente a donde lleva la inercia", "objetivos SMART (2.2.1)", "brecha = objetivo − base × (1 + g)ⁿ"),
-              ("¿Dónde podemos crecer?", "productos y mercados actuales o nuevos", "Ansoff (7.1.1), tamaño de mercado (3.6.1)", "cada opción: € × probabilidad"),
-              ("¿Qué negocios reciben el dinero?", "donde la posición y el rendimiento son mejores", "BCG (4.5.1), McKinsey/GE (4.6.1)",
+        rows=[("¿Cuánto mide la brecha?", "objetivo frente a donde lleva la inercia", "objetivos SMART", "brecha = objetivo − base × (1 + g)ⁿ"),
+              ("¿Dónde podemos crecer?", "productos y mercados actuales o nuevos", "Ansoff, tamaño de mercado", "cada opción: € × probabilidad"),
+              ("¿Qué negocios reciben el dinero?", "donde la posición y el rendimiento son mejores", "BCG, McKinsey/GE",
                "crecimiento del mercado, cuota relativa, margen"),
-              ("¿Cómo crecemos?", "orgánico, alianza o adquisición", "crear, aliarse o comprar (7.4.1), modos de entrada (9.3.1)",
+              ("¿Cómo crecemos?", "orgánico, alianza o adquisición", "crear, aliarse o comprar, modos de entrada",
                "coste, plazo hasta los ingresos, control"),
-              ("¿Podemos hacerlo?", "capacidades, encaje con el centro, financiación", "VRIO (4.3.1), el centro (7.3.1), VAN (5.4.1)",
+              ("¿Podemos hacerlo?", "capacidades, encaje con el centro, financiación", "VRIO, el centro, VAN",
                "inversión y VAN por opción")],
         rule="Suma opciones ponderadas por probabilidad, primero las más seguras, hasta cubrir la brecha; entra en diversificación solo con un "
              "vínculo de capacidades y ten un plan B para la opción mayor.",
         desc="Descripción: la plantilla de crecimiento: la pregunta a la izquierda, cinco ramas (la brecha, dónde crecer, qué negocios, cómo, "
              "viabilidad), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    growth_c=dict(
-        head="Los servicios de Apple, ejercicios 2016 a 2020: los datos",
-        rows=[("Brecha", "meta: duplicar 24.300 M$ en el ejercicio 2020, un 19% anual; la inercia sola, a un 10% ilustrativo, llega a 35.600 M$",
-               "unos 13.000 M$ que llenar", "orange"),
-              ("Dónde", "más a sus usuarios (iCloud, Music, AppleCare), servicios nuevos (Arcade, TV+, News+, Card), aparatos de otras marcas",
-               "tres casillas de Ansoff", "green"),
-              ("Qué negocio", "los servicios daban un margen bruto de unos dos tercios, el doble que su hardware, cuando el iPhone se estancaba",
-               "invertir", "green"),
-              ("Cómo", "sobre todo desarrollo propio; compra de Beats (2014) para Apple Music; alianza con Goldman Sachs para la Card",
-               "crear, comprar y aliarse", "blue"),
-              ("¿Podemos?", "unos 1.500 millones de aparatos activos en 2020, cada uno con una cuenta y un medio de pago", "sí: la base", "green")],
-        dec="Cerrar la brecha primero desde la base instalada y después con servicios nuevos; KPI: suscripciones de pago e ingresos por servicios. "
-            "Resultado: 53.800 M$ en el ejercicio 2020.",
-        desc="Descripción: la plantilla de crecimiento aplicada a los servicios de Apple entre 2016 y 2020: los datos y un veredicto por rama, "
-             "y la decisión: crecer desde la base instalada y después con servicios nuevos."),
+    growth_fund=dict(
+        l_t="Apple, ejercicio 2020 (publicado)",
+        bars=[("Ventas netas: 274.500 M$", 220.7, 53.8), ("Margen bruto: 105.000 M$", 69.5, 35.5)],
+        prod="productos", serv="servicios", rate="tasa de margen bruto: productos 31,5%, servicios 66,0%",
+        r_t="Crecimiento anual, ejercicios 2016 a 2020",
+        growth=[("iPhone", 0.2, "de 136.700 a 137.800 M$"), ("Servicios", 22, "de 24.300 a 53.800 M$")],
+        note="Los servicios crecen deprisa con el doble de margen: reciben el dinero. El iPhone, plano pero aún el mayor negocio, es la vaca "
+             "lechera que los financia y la base a la que venden.",
+        desc="Descripción: Apple en el ejercicio 2020: ventas netas de 274.500 millones de dólares, 220.700 de productos y 53.800 de "
+             "servicios, el 20 por ciento; margen bruto de 105.000 millones, 69.500 de productos y 35.500 de servicios, el 34 por ciento; de "
+             "2016 a 2020 el iPhone creció un 0,2 por ciento al año y los servicios un 22 por ciento."),
     gap=dict(
         t="Ingresos por servicios de Apple (miles de M$), del ejercicio 2016 a la meta de 2020",
         cols=[("ejercicio\n2016", 0, 24.3, "grey", "24,3"), ("inercia\n10% anual", 24.3, 35.6, "light", "+11,3"),
@@ -771,38 +741,38 @@ W["es"] = dict(
               ("Apple Card (2019)", "Aliarse: Goldman Sachs, Mastercard", "la licencia y el balance de un banco, que Apple no tenía", "green"),
               ("Apple Arcade (2019)", "Aliarse: juegos pagados por Apple, hechos por estudios externos", "juegos que no podía hacer ella", "green"),
               ("iCloud, App Store, AppleCare", "Crear", "plataformas propias, ligadas a sus aparatos", "blue")],
-        rule="La regla de 7.4.1: comprar lo que se necesita deprisa, aliarse para lo que no se puede hacer solo, crear lo que hay que controlar.",
+        rule="La regla de crear, aliarse o comprar: comprar lo que se necesita deprisa, aliarse para lo que no se puede hacer solo, crear lo que hay que controlar.",
         desc="Descripción: los servicios nuevos de Apple y el método de cada uno: Apple Music con la compra de Beats, Apple TV+ e iCloud con "
              "desarrollo propio, la Apple Card y Apple Arcade con socios."),
     bm=dict(
         root="¿Modelo A o modelo B?",
-        rows=[("¿Cómo gana dinero cada uno?", "quién paga, por qué, con qué frecuencia", "lienzo (2.6.1), matriz DBM (8.1.1)", "ingresos por cliente y año"),
-              ("¿Cuánto cuesta cada uno?", "captación, coste de servir, plataforma", "economía unitaria (5.5.1), GAO (5.3.1)",
+        rows=[("¿Cómo gana dinero cada uno?", "quién paga, por qué, con qué frecuencia", "lienzo, matriz DBM", "ingresos por cliente y año"),
+              ("¿Cuánto cuesta cada uno?", "captación, coste de servir, plataforma", "economía unitaria, GAO",
                "CAC; contribución por cliente; costes fijos"),
-              ("¿Cuánto vale un cliente?", "cuánto tiempo se queda y paga", "economía unitaria (5.5.1)", "LTV = contribución anual / abandono; LTV/CAC"),
-              ("¿Qué tamaño, con qué riesgo?", "base de equilibrio, bache de transición, rivales", "punto muerto (5.2.1), plataformas (8.2.1)",
+              ("¿Cuánto vale un cliente?", "cuánto tiempo se queda y paga", "economía unitaria", "LTV = contribución anual / abandono; LTV/CAC"),
+              ("¿Qué tamaño, con qué riesgo?", "base de equilibrio, bache de transición, rivales", "punto muerto, plataformas",
                "clientes de equilibrio = fijos / contribución"),
-              ("¿Cuál encaja con cómo competimos?", "estrategia, recursos, costes de cambio", "estrategias genéricas (6.1.1), VRIO (4.3.1)",
+              ("¿Cuál encaja con cómo competimos?", "estrategia, recursos, costes de cambio", "estrategias genéricas, VRIO",
                "capacidades que crear y su coste")],
         rule="Elige el modelo con mejor LTV/CAC que la empresa pueda financiar durante la transición, después de estresar el abandono, su "
              "hipótesis clave.",
         desc="Descripción: la plantilla de modelos de negocio: la pregunta a la izquierda, cinco ramas (ingresos, costes, valor del cliente, "
              "escala y riesgo, encaje), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    bm_c=dict(
-        head="Adobe: Creative Suite (A) o Creative Cloud (B), 2013: los datos",
-        rows=[("Cómo gana", "A: hasta unos 2.600 $ una vez, más actualizaciones de pago que muchos se saltaban; B: unos 50 $ al mes mientras "
-               "el usuario sigue", "B, por cliente", "green"),
-              ("Qué cuesta", "una copia más no cuesta casi nada en los dos; B añade servicios en la nube pero reduce la piratería y el precio de entrada",
-               "parecido", "blue"),
-              ("Valor del cliente", "B vale más si los usuarios se quedan: los archivos y las habilidades de los diseñadores están atados a Adobe",
-               "B, si el abandono es bajo", "green"),
-              ("Escala y riesgo", "los ingresos cayeron un 8% en el ejercicio 2013 al llegar mes a mes; los usuarios protestaron con una petición en línea",
-               "un bache que financiar", "orange"),
-              ("Encaje", "el estándar profesional, usado cada día de trabajo: el perfil que encaja con una suscripción", "encaja", "green")],
-        dec="Pasar solo a suscripción y financiar el bache; KPI: suscriptores y abandono. Los ingresos subieron de 4.060 M$ (ejercicio 2013) a "
-            "7.300 M$ (2017).",
-        desc="Descripción: la plantilla de modelos de negocio aplicada al paso de Adobe de las licencias de Creative Suite a Creative Cloud: "
-             "los datos y un veredicto por rama, y la decisión: solo suscripción."),
+    bm_fit=dict(
+        left="← venta única", right="suscripción →", ev_h="El software de diseño de Adobe", marker="Adobe",
+        rows=[("Frecuencia de uso", "rara, para un trabajo", "a diario, todo el año", 0.9,
+               "diseñadores y agencias trabajan cada día con Photoshop e Illustrator"),
+              ("Coste de cambiar", "fácil de sustituir", "archivos, destrezas, hábitos", 0.85,
+               "archivos, formación y flujos de trabajo se apoyan en sus formatos"),
+              ("Ritmo de mejora", "terminado al venderse", "mejora sin parar", 0.8,
+               "actualizaciones y almacenamiento en la nube llegan con la cuota"),
+              ("Pago de cada versión", "se compra cada mejora", "se salta o se copia", 0.85,
+               "muchos se saltaban mejoras de pago; las copias piratas abundaban")],
+        note="Las cuatro apuntan a la suscripción, así que el encaje se cumple; la decisión sigue dependiendo de que el abandono sea bajo y "
+             "de financiar el bache del ejercicio 2013.",
+        desc="Descripción: cuatro condiciones que favorecen la suscripción frente a la venta única, la frecuencia de uso, el coste de cambiar, "
+             "el ritmo de mejora y cómo se pagan las versiones, con el software de diseño de Adobe cerca del extremo de la suscripción en cada "
+             "una."),
     ltv=dict(
         t="Valor de vida de un cliente ($, ilustrativo)", lic="licencia (A)", sub="suscripción (B)",
         groups=[("abandono 10%: se\nquedan 10 años", 3420, 5400), ("abandono 20%: se\nquedan 5 años", 2880, 2700)],
@@ -822,35 +792,33 @@ W["es"] = dict(
              "suscripción 600 al año; a la derecha, ingresos de Adobe en miles de millones: 4,22, 4,40, 4,06, 4,15, 4,80, 5,85 y 7,30 de 2011 a 2017."),
     ops=dict(
         root="¿Cómo reducimos costes o servimos mejor?",
-        rows=[("¿Cuánta demanda atendemos?", "pedidos, picos, pedidos pendientes", "árbol de rentabilidad (5.1.1), tamaño de mercado (3.6.1)",
+        rows=[("¿Cuánta demanda atendemos?", "pedidos, picos, pedidos pendientes", "árbol de rentabilidad, tamaño de mercado",
                "unidades por periodo; pico frente a media"),
-              ("¿Podemos comprar mejor?", "proveedores: cuántos y con cuánto poder", "poder de proveedores (3.3.1), fabricar o comprar (7.2.1)",
+              ("¿Podemos comprar mejor?", "proveedores: cuántos y con cuánto poder", "poder de proveedores, fabricar o comprar",
                "peso de cada insumo en el coste de ventas"),
-              ("¿Dónde pierde capacidad la producción?", "paradas, ciclos lentos, defectos", "cadena de valor (4.2.1), inductores de coste (6.2.1)",
+              ("¿Dónde pierde capacidad la producción?", "paradas, ciclos lentos, defectos", "cadena de valor, inductores de coste",
                "OEE = disponibilidad × rendimiento × calidad"),
-              ("¿Cómo llega el producto al cliente?", "almacén, transporte, última milla", "costes de transacción (7.2.1), cadena de valor (4.2.1)",
+              ("¿Cómo llega el producto al cliente?", "almacén, transporte, última milla", "costes de transacción, cadena de valor",
                "coste por entrega; días de stock; % de daños"),
-              ("¿Es suficiente el servicio?", "plazo de entrega, defectos, reclamaciones", "KPI de procesos del CMI (10.7.1)",
+              ("¿Es suficiente el servicio?", "plazo de entrega, defectos, reclamaciones", "KPI de procesos del CMI",
                "plazo; tasa de servicio; reclamaciones por 100")],
         rule="Alivia el cuello de botella y sube el OEE antes de comprar capacidad; invierte solo si la capacidad oculta no cierra la brecha, y "
              "comprueba el VAN.",
         desc="Descripción: la plantilla de operaciones: la pregunta a la izquierda, cinco ramas que siguen el flujo (demanda, aprovisionamiento, "
              "producción, distribución, servicio), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    ops_c=dict(
-        head="El Model 3 de Tesla, 2017–2018: los datos",
-        rows=[("Demanda", "unas 325.000 reservas la primera semana; 5.000 coches por semana prometidos para finales de 2017", "muy por encima de la producción", "blue"),
-              ("Aprovisionamiento", "módulos de batería de la Gigafactory de Nevada, cuya línea automatizada fue lenta al principio",
-               "un primer cuello de botella", "orange"),
-              ("Producción", "el montaje final de Fremont dependía de robots que se paraban e iban lentos; las líneas se pararon a principios de "
-               "2018 para arreglarlas", "el gran cuello de botella", "red"),
-              ("Distribución", "al subir la producción en 2018, entregar miles de coches por semana desbordó la red de entregas propia de Tesla",
-               "el siguiente cuello", "orange"),
-              ("Servicio", "los compradores esperaron meses más de lo prometido: se fabricaron 2.425 coches en el último trimestre de 2017",
-               "por debajo de lo prometido", "red")],
-        dec="Subir el OEE de las líneas existentes (menos automatización, arreglar los puestos que se paran) y después añadir una línea en "
-            "una carpa: unos 5.000 por semana a finales de junio de 2018.",
-        desc="Descripción: la plantilla de operaciones aplicada a la subida de producción del Model 3 de Tesla: los datos y un veredicto por "
-             "etapa, y la decisión: arreglar primero las líneas existentes y después añadir una línea en una carpa."),
+    ops_demand=dict(
+        t="Model 3: reservas frente a coches fabricados (publicado)",
+        res="325.000 reservas en la primera semana (2016)",
+        q=[("T3 2017", 260), ("T4 2017", 2425), ("T1 2018", 9766), ("T2 2018", 28578), ("T3 2018", 53239)],
+        built="94.268 fabricados del T3 2017 al T3 2018: 29%",
+        w_t="Coches por semana",
+        week=[("prometidos para fin de 2017", 5000, "grey", "5.000"), ("fabricados en el T4 2017", 187, "red", "unos 190"),
+              ("fabricados en el T3 2018", 4095, "blue", "unos 4.100")],
+        note="Con el mercado esperando, cada coche sin fabricar era un ingreso aplazado: la restricción era la oferta, así que el caso pasa a "
+             "la producción, donde se paraba el flujo.",
+        desc="Descripción: 325.000 reservas del Model 3 en la primera semana frente a 94.268 coches fabricados del tercer trimestre de 2017 "
+             "al tercero de 2018, el 29 por ciento; 5.000 coches por semana prometidos para finales de 2017 frente a unos 190 fabricados en "
+             "su último trimestre y unos 4.100 en el tercer trimestre de 2018."),
     oee=dict(
         rows=[("Capacidad nominal", 5000, None, "100%"), ("Disponibilidad 75%", 3750, "−1.250: paradas", "75%"),
               ("Rendimiento 70%", 2625, "−1.125: ciclos lentos de los robots", "52,5%"), ("Calidad 80%", 2100, "−525: retoques", "42%")],
@@ -870,34 +838,29 @@ W["es"] = dict(
              "trimestre de 2017 al tercero de 2018, con las paradas para arreglar la automatización y la línea en carpa; un OEE ilustrativo antes y después."),
     launch=dict(
         root="¿Debemos lanzar X, y cómo?",
-        rows=[("¿Quién tiene el problema?", "el problema, la solución actual, la DAP", "Lean Canvas (2.6.1)", "% de entrevistas con el problema; DAP"),
-              ("¿Es el mercado bastante grande?", "TAM, SAM, SOM", "tamaño de mercado (3.6.1)", "SOM en € en el año 3"),
-              ("¿Por qué nos elegirían?", "la ventaja frente a los sustitutivos", "ERRC (6.5.1), estrategias genéricas (6.1.1)", "precio frente a sustitutivos; € ahorrados"),
-              ("¿Funciona la economía unitaria?", "CAC, LTV, punto muerto, caja", "economía unitaria (5.5.1), punto muerto (5.2.1)",
+        rows=[("¿Quién tiene el problema?", "el problema, la solución actual, la DAP", "Lean Canvas", "% de entrevistas con el problema; DAP"),
+              ("¿Es el mercado bastante grande?", "TAM, SAM, SOM", "tamaño de mercado", "SOM en € en el año 3"),
+              ("¿Por qué nos elegirían?", "la ventaja frente a los sustitutivos", "ERRC, estrategias genéricas", "precio frente a sustitutivos; € ahorrados"),
+              ("¿Funciona la economía unitaria?", "CAC, LTV, punto muerto, caja", "economía unitaria, punto muerto",
                "clientes de equilibrio; meses de caja"),
-              ("¿Cómo captar primeros clientes?", "primer segmento, canal, socios", "canales del lienzo (2.6.1)", "CAC por canal"),
-              ("¿Cómo lo probamos barato?", "primero la hipótesis más arriesgada", "Lean Startup (2.5.1)", "métrica del MVP frente a un umbral fijado")],
+              ("¿Cómo captar primeros clientes?", "primer segmento, canal, socios", "canales del lienzo", "CAC por canal"),
+              ("¿Cómo lo probamos barato?", "primero la hipótesis más arriesgada", "Lean Startup", "métrica del MVP frente a un umbral fijado")],
         rule="Lanza a escala solo cuando el SOM supere los clientes de equilibrio y el MVP supere un umbral fijado antes de la prueba: perseverar, "
              "iterar o pivotar.",
         desc="Descripción: la plantilla de lanzamiento: la pregunta a la izquierda, seis ramas (problema, tamaño de mercado, ventaja, economía "
              "unitaria, primeros clientes, prueba), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    launch_c=dict(
-        head="Dropbox, 2007–2010: los datos",
-        rows=[("Problema", "la gente movía archivos enviándoselos por correo o en memorias USB; las herramientas existentes eran torpes",
-               "real y extendido", "green"),
-              ("Mercado", "cualquiera con más de un ordenador; en 2018, más de 500 millones de usuarios registrados, unos 11 millones de pago",
-               "enorme, pocos pagan", "orange"),
-              ("Ventaja", "una carpeta que simplemente funciona en todos los ordenadores, frente a instalaciones, subidas y copias", "sencillez", "green"),
-              ("Economía unitaria", "freemium: los usuarios gratis cuestan almacenamiento; la publicidad en buscadores costaba 233–388 $ por "
-               "cliente de pago de un producto de 99 $ al año", "anuncios inviables", "red"),
-              ("Primeros clientes", "un vídeo de demostración para los pioneros y después un programa de recomendación con espacio gratis para "
-               "los dos", "recomendaciones", "green"),
-              ("Prueba", "el vídeo antes que el producto: la lista de espera de la beta pasó de unas 5.000 a 75.000 personas en una noche",
-               "perseverar", "green")],
-        dec="Lanzar en freemium y crecer con recomendaciones, no con anuncios; KPI: altas y porcentaje que paga. Los usuarios pasaron de unos "
-            "100.000 (2008) a unos 4 millones (principios de 2010).",
-        desc="Descripción: la plantilla de lanzamiento aplicada a Dropbox: los datos y un veredicto por rama, y la decisión: lanzar en "
-             "freemium y crecer con recomendaciones."),
+    launch_edge=dict(
+        factors=["gratis para\nempezar", "nada que\nllevar", "sincroniza\nsolo", "compartir", "historial\nde archivos", "espacio"],
+        lines=[("memoria USB", [2, 1, 1, 2, 1, 4], "grey"), ("correo a uno mismo", [5, 4, 1, 3, 2, 1], "orange"),
+               ("Dropbox", [5, 5, 5, 4, 4, 2], "blue")],
+        lo="bajo", hi="alto",
+        errc=[("Eliminar", "un dispositivo que llevar y olvidar"), ("Incrementar", "compartir y el historial de archivos"),
+              ("Reducir", "espacio gratis: 2 GB, más pagando"), ("Crear", "una carpeta que se sincroniza sola en cada ordenador")],
+        note="Singularidad, no precio: la ventaja es el trabajo que el cliente deja de hacer, y el plan gratuito hace que probarlo no cueste "
+             "nada (puntuaciones ilustrativas).",
+        desc="Descripción: curva de valor de Dropbox frente a una memoria USB y el correo a uno mismo en seis factores, gratis para empezar, "
+             "nada que llevar, sincronización sola, compartir, historial de archivos y espacio, con puntuaciones ilustrativas, y la matriz "
+             "ERRC que se deduce."),
     mvp=dict(
         boxes=[("La hipótesis más arriesgada", "que la gente quiere sincronizar lo bastante como para apuntarse a un producto que no ha probado"),
                ("El MVP", "un vídeo de tres minutos del prototipo sincronizando archivos, publicado para los pioneros"),
@@ -928,31 +891,30 @@ W["es"] = dict(
              "el 2,2 por ciento, a unos 112 dólares al año, 1.100 millones de ingresos en 2017."),
     turn=dict(
         root="El plan no da resultados: ¿por qué y qué hacemos?",
-        rows=[("¿Dónde está la desviación?", "real frente a plan, unidad a unidad", "lectura de los anexos (1.4.1)", "cumplimiento = real / plan; margen por unidad"),
-              ("¿Falla la estrategia?", "¿sigue encajando con el mercado?", "matriz (10.1.1), cinco fuerzas (3.3.1)", "precio y cuota frente a rivales; demanda"),
-              ("¿Falla la ejecución?", "estructura, sistemas, personas, estilo", "7S (10.2.1), estructura (10.3.1)", "plazo, rotación, reclamaciones, retrasos"),
-              ("¿Qué corregimos?", "estrategia, organización, modo o salida", "Lewin (10.4.1), modos de entrada (9.3.1), salida (7.6.1)",
-               "coste de salir frente a coste de quedarse"),
-              ("¿Cómo sabrá el consejo?", "KPI, metas, una regla de salida", "sistemas de control (10.6.1), CMI (10.7.1)", "de 5 a 8 KPI con metas y fechas")],
+        rows=[("¿Dónde está la desviación?", "real frente a plan, unidad a unidad", "lectura de los anexos", "cumplimiento = real / plan; margen por unidad"),
+              ("¿Estrategia o ejecución?", "encaje con el mercado; estructura, sistemas, personas", "matriz formulación × implantación, cinco fuerzas, 7S",
+               "precio y cuota frente a rivales; plazo, rotación"),
+              ("¿Qué corregimos?", "cambiar, reparar o salir", "Lewin, modos de entrada, salida", "coste de salir frente a coste de quedarse"),
+              ("¿Cómo sabrá el consejo?", "KPI, metas, una regla de salida", "sistemas de control, CMI", "de 5 a 8 KPI con metas y fechas"),
+              ("¿Qué propone el consejero delegado?", "diagnóstico y tres decisiones con fecha", "la pregunta integradora", "un objetivo revisado con su aritmética")],
         rule="Separa estrategia y ejecución antes de decidir: cambia lo que no encaja, arregla lo que se ejecuta mal, sal de lo que no se puede "
              "salvar y liga cada decisión a un KPI.",
-        desc="Descripción: la plantilla de un plan que no da resultados: la pregunta a la izquierda, cinco ramas (la desviación, la estrategia, "
-             "la ejecución, la corrección, el control), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
-    turn_c=dict(
-        head="Starbucks, 2007–2010: los datos",
-        rows=[("Desviación", "las visitas a las tiendas de EE. UU. cayeron desde finales de 2007; el beneficio neto cayó un 53% en el ejercicio "
-               "2008; muchas de las peores tiendas eran las más nuevas", "EE. UU., tiendas nuevas", "red"),
-              ("Estrategia", "la diferenciación por la experiencia seguía encajando con el mercado; la meta de 40.000 tiendas la desbordó",
-               "el plan, no la posición", "orange"),
-              ("Ejecución", "máquinas automáticas, bolsas selladas sin aroma, contratación rápida y formación corta: la experiencia se diluyó",
-               "la causa principal", "red"),
-              ("Corrección", "menos aperturas, cierre de 600 tiendas en EE. UU. y de casi todas las de Australia, baristas reformados, café molido "
-               "otra vez en tienda", "arreglar y salir", "green"),
-              ("Control", "visitas y ventas comparables como señales adelantadas; beneficio neto récord de 946 M$ en el ejercicio 2010", "funcionó", "green")],
-        dec="Mantener la estrategia, recortar el plan, arreglar la ejecución tienda a tienda y cerrar las unidades que no se pueden salvar; KPI: "
-            "visitas a las tiendas de EE. UU.",
-        desc="Descripción: la plantilla aplicada a Starbucks entre 2007 y 2010: los datos y un veredicto por rama, y la decisión: mantener la "
-             "estrategia, recortar el plan y arreglar la ejecución."),
+        desc="Descripción: la plantilla de un plan que no da resultados: la pregunta a la izquierda, cinco ramas (la desviación, estrategia o ejecución, la "
+             "corrección, el control, la propuesta del consejero delegado), cada una con su herramienta y su cifra, y la regla de decisión abajo."),
+    turn_plan=dict(
+        diag="Diagnóstico: buena estrategia, un plan que la desbordó, una experiencia diluida: el cuadrante problema.",
+        cols=["ene–mar 2008", "abr–jun 2008", "jul–sep 2008", "oct–dic 2008"],
+        lanes=[("Cambiar", "la estrategia", "grey"), ("Reparar", "la ejecución", "blue"), ("Salir", "de lo que no se salva", "red")],
+        keep="Sin cambio: se mantienen la experiencia de café prémium y el tercer lugar",
+        repair=[(0, "Feb: 7.100 tiendas cierran una tarde para formar a los baristas"), (1, "Abr: Pike Place Roast, molido en la tienda"),
+                (3, "Oct: 10.000 encargados reunidos en Nueva Orleans")],
+        repair_all="Durante 2008: máquinas de espresso más bajas, con el barista a la vista; una tarjeta de fidelización",
+        exits=[(0, 1, "Ene: muchas menos aperturas en EE. UU."), (2, 2, "Jul: cerrar 600 tiendas de EE. UU. y 61 de las 84 de Australia")],
+        res_t="Resultado", res="Beneficio neto: **316 M$** en 2008, récord de **946 M$** en 2010",
+        desc="Descripción: las decisiones de Starbucks en 2008 como propuesta del consejero delegado, en una línea de tiempo: la estrategia se "
+             "mantiene; la ejecución se repara con formación en febrero, Pike Place Roast en abril, máquinas nuevas y una tarjeta de "
+             "fidelidad, y una convención de encargados en octubre; salidas con menos aperturas en enero y 600 cierres en EE. UU. y 61 en "
+             "Australia en julio; el beneficio neto pasa de 316 millones de dólares en 2008 a un récord de 946 millones en 2010."),
     tgap=dict(
         t="Beneficio neto (M$) y tiendas, ejercicios", yrs=["2006", "2007", "2008", "2009", "2010"], vals=[564, 673, 316, 391, 946],
         stores=["12.400", "15.000", "16.700", "16.600", "16.900"], st_l="tiendas:",
@@ -972,7 +934,7 @@ W["es"] = dict(
                ("Personal", "orange", "miles de baristas nuevos contratados deprisa para tiendas nuevas"),
                ("Habilidades", "red", "se perdió el oficio del espresso: 7.100 tiendas cerradas una tarde para reformar")],
         leg=[("red", "eslabón débil"), ("orange", "tensionado"), ("grey", "no es la causa")],
-        verdict="Una buena estrategia mal ejecutada, el cuadrante problema de 10.1.1, con un plan que desbordó a la organización: arreglar la "
+        verdict="Una buena estrategia mal ejecutada, el cuadrante problema, con un plan que desbordó a la organización: arreglar la "
                 "ejecución, recortar el plan, mantener la posición.",
         desc="Descripción: las 7S aplicadas a Starbucks en 2007: estrategia, sistemas, valores compartidos y habilidades como eslabones "
              "débiles, estilo y personal tensionados, estructura no es la causa; una buena estrategia mal ejecutada."),
@@ -1028,28 +990,6 @@ def _tree(L, k):
     return s.render()
 
 
-def _filled(L, k):
-    """The template filled with the case: each branch with the case evidence and a verdict, and the decision taken."""
-    w, d = W[L], W[L][k]
-    rows = d["rows"]
-    n = len(rows)
-    rh, gap, top = _rows_geom(n)
-    tot = n * rh + (n - 1) * gap
-    yd = top + tot + 7
-    s = Svg(640, yd + 38, d["desc"])
-    s.text(68, 15, w["h_br"], size=10, bold=True, color="muted")
-    s.text(324, 15, d["head"], size=10.5, bold=True, color="blue")
-    s.text(576, 15, w["h_ver"], size=10, bold=True, color="muted")
-    for i, (name, fact, ver, tone) in enumerate(rows):
-        y = top + i * (rh + gap)
-        s.box(4, y, 128, rh, name, tone="grey", size=10, bold=True)
-        s.box(138, y, 372, rh, fact, tone="white", size=9.5, align="start")
-        s.box(516, y, 120, rh, ver, tone=tone, size=9.5, bold=True)
-    s.box(4, yd, 128, 34, w["dec"], tone="solid_green", size=10.5, bold=True)
-    s.box(138, yd, 498, 34, d["dec"], tone="green", size=9.5)
-    return s.render()
-
-
 def _table(s, heads, rows, xs, top, rh, gap=4, hsize=10, size=9.5, tone_col=None):
     """Header row and rows of boxes; rows = tuples of texts (+ an optional tone for column tone_col)."""
     for (x, wd), h in zip(xs, heads):
@@ -1067,8 +1007,30 @@ def fig_entry(L):
     return _tree(L, "entry")
 
 
-def ex_entry_tree(L):
-    return _filled(L, "entry_c")
+def ex_entry_risk(L):
+    """Case: a mature store's profit under three shocks of 10%, and the size of each shock that takes it to zero (illustrative)."""
+    d = W[L]["entry_risk"]
+    s = Svg(640, 300, d["desc"])
+    s.text(320, 16, d["t"], size=11, bold=True)
+    x0, k, base = 160, 250 / 87400.0, d["base"]
+    rows = [(d["base_l"], d["base_s"], base)] + list(d["rows"])
+    for i, (lab, sub, v) in enumerate(rows):
+        y = 30 + i * 44
+        s.text(x0 - 8, y + 12, lab, size=10.5, bold=True, anchor="end")
+        s.text(x0 - 8, y + 25, sub, size=9.5, color="muted", anchor="end")
+        c = C["blue"] if i == 0 else C["orange"]
+        s.rect(x0, y, v * k, 28, fill=c, stroke=c, rx=2, opacity=0.88)
+        s.text(x0 + base * k + 8, y + 18, usd(L, v), size=10.5, bold=True, anchor="start")
+        if i:
+            s.rect(x0 + v * k, y, (base - v) * k, 28, fill="red_s", stroke="red", rx=2, dash="3 2")
+            s.text(x0 + base * k + 66, y + 18, usd(L, v - base), size=10.5, bold=True, color="red", anchor="start")
+    s.line(x0 + base * k, 24, x0 + base * k, 194, color="muted", dash="3 2")
+    s.text(8, 222, d["zero_t"], size=10.5, bold=True, anchor="start")
+    x = 16 + text_width(d["zero_t"], 10.5, True)
+    for z in d["zero"]:
+        x += s.pill(x, 209, z, tone="red", size=10) + 8
+    s.box(8, 238, 624, 56, d["note"], tone="orange", size=10)
+    return s.render()
 
 
 def ex_entry_cage(L):
@@ -1145,12 +1107,30 @@ def fig_ma(L):
     return _tree(L, "ma")
 
 
-def ex_ma_tree(L):
-    return _filled(L, "ma_c")
+def ex_ma_syn(L):
+    """Case: Disney's announced cost synergies taken to present value, and the revenue synergies set apart by how certain they were."""
+    d = W[L]["ma_syn"]
+    s = Svg(640, 304, d["desc"])
+    for i, (t, b) in enumerate(d["chain"]):
+        x = 8 + i * 212
+        s.box(x, 8, 196, 60, b, title=t, tone="green" if i == 2 else "blue", size=10.5, title_size=10)
+        if i:
+            s.arrow(x - 15, 38, x - 2, 38, color="fg", sw=1.4)
+    s.text(8, 92, d["rev_h"], size=10.5, bold=True, color="orange", anchor="start")
+    s.text(632, 92, d["cost_h"], size=10.5, bold=True, color="green", anchor="end")
+    for i, (t, b) in enumerate(d["rev"]):
+        s.box(8 + i * 140, 100, 132, 96, b, title=t, tone="orange", size=9.5, title_size=10, dash=True)
+    t, b = d["cost"]
+    s.box(452, 100, 180, 96, b, title=t, tone="green", size=9.5, title_size=10)
+    s.arrow(16, 210, 624, 210, color="muted", sw=1.4)
+    s.text(16, 226, d["axis_l"], size=9.5, color="muted", anchor="start")
+    s.text(624, 226, d["axis_r"], size=9.5, color="muted", anchor="end")
+    s.box(8, 238, 624, 58, d["note"], tone="grey", size=10)
+    return s.render()
 
 
 def ex_ma_modes(L):
-    """Case: build, ally (license) or buy Fox, on the criteria of 7.4.1."""
+    """Case: build, ally (license) or buy Fox, on the criteria of build, ally or buy."""
     w, d = W[L], W[L]["mamodes"]
     s = Svg(640, 300, d["desc"])
     xs = [(110 + j * 176, 168) for j in range(3)]
@@ -1212,8 +1192,25 @@ def fig_profit(L):
     return _tree(L, "profit")
 
 
-def ex_profit_tree(L):
-    return _filled(L, "profit_c")
+def ex_profit_peer(L):
+    """Case: Ryanair's profit change against its closest rival's in the 2014 financial year (reported)."""
+    d = W[L]["profit_peer"]
+    s = Svg(640, 272, d["desc"])
+    s.text(208, 16, d["t"], size=11, bold=True)
+    zx, k = 210, 7.0
+    for i, (name, v, sub) in enumerate(d["rows"]):
+        y = 42 + i * 80
+        s.line(zx, y - 5, zx, y + 35, color="muted")
+        c = C["green"] if v > 0 else C["red"]
+        s.text(8, y + 20, name, size=12, bold=True, anchor="start")
+        s.rect(zx if v > 0 else zx + v * k, y, abs(v) * k, 30, fill=c, stroke=c, rx=2, opacity=0.88)
+        lab = ("+%d%%" % v) if v > 0 else ("−%d%%" % -v)
+        s.text(zx + v * k + (8 if v > 0 else -8), y + 21, lab, size=12.5, bold=True, color="green" if v > 0 else "red",
+               anchor="start" if v > 0 else "end")
+        s.text(8, y + 48, sub, size=9.5, color="muted", anchor="start")
+    s.box(424, 26, 208, 172, d["box"], title=d["box_t"], tone="white", size=9.5, align="start", valign="top")
+    s.box(8, 208, 624, 56, d["note"], tone="orange", size=10)
+    return s.render()
 
 
 def ex_profit_pax(L):
@@ -1279,8 +1276,44 @@ def fig_growth(L):
     return _tree(L, "growth")
 
 
-def ex_growth_tree(L):
-    return _filled(L, "growth_c")
+def ex_growth_fund(L):
+    """Case: Apple's sales and gross profit by segment in fiscal 2020, and the growth of the iPhone and of services (reported)."""
+    d = W[L]["growth_fund"]
+    s = Svg(640, 290, d["desc"])
+    s.text(166, 16, d["l_t"], size=11, bold=True)
+    X0, Wb = 8, 316
+    for i, (lab, p, sv) in enumerate(d["bars"]):
+        y = 48 + i * 70
+        s.text(X0, y - 7, lab, size=10.5, bold=True, anchor="start")
+        tot = p + sv
+        wp = Wb * p / tot
+        s.rect(X0, y, wp, 38, fill=TONE_C["grey"], stroke="white", rx=2)
+        s.rect(X0 + wp, y, Wb - wp, 38, fill=C["green"], stroke="white", rx=2)
+        s.text(X0 + wp / 2, y + 16, "%s %s" % (d["prod"], usd_bn(L, p)), size=10, color="white", bold=True)
+        s.text(X0 + wp / 2, y + 31, "%d%%" % round(100 * p / tot), size=10, color="white")
+        s.text(X0 + wp + (Wb - wp) / 2, y + 16, usd_bn(L, sv), size=10, color="white", bold=True)
+        s.text(X0 + wp + (Wb - wp) / 2, y + 31, "%d%%" % round(100 * sv / tot), size=10, color="white")
+    s.rect(X0, 186, 12, 12, fill=TONE_C["grey"], stroke=TONE_C["grey"], rx=3)
+    s.text(X0 + 17, 196, d["prod"], size=10, color="muted", anchor="start")
+    s.rect(X0 + 90, 186, 12, 12, fill=C["green"], stroke=C["green"], rx=3)
+    s.text(X0 + 107, 196, d["serv"], size=10, color="muted", anchor="start")
+    s.text(X0, 216, d["rate"], size=10, color="fg", anchor="start")
+    s.text(490, 16, d["r_t"], size=11, bold=True)
+    gx, gk = 436, 8.0
+    for i, (name, g, sub) in enumerate(d["growth"]):
+        y = 48 + i * 70
+        c = C["green"] if g > 5 else TONE_C["grey"]
+        s.text(gx - 8, y + 20, name, size=10.5, bold=True, anchor="end")
+        s.rect(gx, y, max(g * gk, 2), 30, fill=c, stroke=c, rx=2)
+        lab = "+%s%% %s" % (dec(L, g, 1 if g < 1 else 0), "a year" if L == "en" else "al año")
+        if g * gk > 90:
+            s.text(gx + g * gk - 8, y + 20, lab, size=10.5, bold=True, color="white", anchor="end")
+        else:
+            s.text(gx + max(g * gk, 2) + 8, y + 20, lab, size=10.5, bold=True, anchor="start")
+        s.text(gx, y + 46, sub, size=9.5, color="muted", anchor="start")
+        s.line(gx, y - 5, gx, y + 35, color="muted")
+    s.box(8, 228, 624, 56, d["note"], tone="green", size=10)
+    return s.render()
 
 
 def ex_growth_gap(L):
@@ -1335,8 +1368,29 @@ def fig_bm(L):
     return _tree(L, "bm")
 
 
-def ex_bm_tree(L):
-    return _filled(L, "bm_c")
+def ex_bm_fit(L):
+    """Case: four conditions that favour a subscription, and where Adobe's design software stood on each (judged from the case)."""
+    d = W[L]["bm_fit"]
+    s = Svg(640, 310, d["desc"])
+    sx0, sx1 = 196, 452
+    s.text(sx0, 16, d["left"], size=10, bold=True, color="muted", anchor="start")
+    s.text(sx1, 16, d["right"], size=10, bold=True, color="blue", anchor="end")
+    s.text(548, 16, d["ev_h"], size=10, bold=True, color="muted")
+    for i, (name, lo, hi, pos, ev) in enumerate(d["rows"]):
+        y = 28 + i * 56
+        cy = y + 18
+        s.box(8, y, 176, 48, name, tone="grey", size=10.5, bold=True)
+        s.line(sx0, cy, sx1, cy, color="line", sw=4)
+        s.line(sx0, cy - 6, sx0, cy + 6, color="muted", sw=1.2)
+        s.line(sx1, cy - 6, sx1, cy + 6, color="muted", sw=1.2)
+        mx = sx0 + pos * (sx1 - sx0)
+        s.line(sx0 + (sx1 - sx0) / 2, cy, mx, cy, color="blue", sw=4)
+        s.circle(mx, cy, 8, tone="solid_blue")
+        s.text(sx0, y + 42, lo, size=9, color="muted", anchor="start")
+        s.text(sx1, y + 42, hi, size=9, color="muted", anchor="end")
+        s.box(464, y, 168, 48, ev, tone="white", size=9.5, align="start")
+    s.box(8, 254, 624, 50, d["note"], tone="blue", size=10)
+    return s.render()
 
 
 def ex_bm_ltv(L):
@@ -1398,8 +1452,37 @@ def fig_ops(L):
     return _tree(L, "ops")
 
 
-def ex_ops_tree(L):
-    return _filled(L, "ops_c")
+def ex_ops_demand(L):
+    """Case: Model 3 reservations in the first week against cars built per quarter and per week (reported)."""
+    d = W[L]["ops_demand"]
+    s = Svg(640, 300, d["desc"])
+    s.text(320, 16, d["t"], size=11, bold=True)
+    x0, wt = 16, 608
+    k = wt / 325000.0
+    s.rect(x0, 28, wt, 44, fill="grey", stroke="line", rx=4)
+    s.text(x0 + wt - 10, 55, d["res"], size=10.5, bold=True, anchor="end")
+    x = x0
+    shades = ["#c3ccd9", "#9fb2e6", "#7393e0", "#4f75d9", C["blue"]]
+    for (q, v), c in zip(d["q"], shades):
+        w = v * k
+        s.rect(x, 28, w, 44, fill=c, stroke="white", sw=0.6, rx=0)
+        if w > 46:
+            s.text(x + w / 2, 54, q, size=9, color="white", bold=True)
+        x += w
+    s.line(x0, 80, x, 80, color="blue", sw=1.4)
+    s.line(x0, 76, x0, 84, color="blue", sw=1.4)
+    s.line(x, 76, x, 84, color="blue", sw=1.4)
+    s.text(x0, 98, d["built"], size=10.5, bold=True, color="blue", anchor="start")
+    s.text(x0, 126, d["w_t"], size=10.5, bold=True, anchor="start")
+    bx, bk = 230, 340 / 5000.0
+    for i, (lab, v, tone, vl) in enumerate(d["week"]):
+        y = 136 + i * 30
+        c = TONE_C[tone]
+        s.text(bx - 8, y + 15, lab, size=10, anchor="end", color="fg")
+        s.rect(bx, y, max(v * bk, 2), 22, fill=c, stroke=c, rx=2, opacity=0.9)
+        s.text(bx + max(v * bk, 2) + 6, y + 15, vl, size=10, bold=True, anchor="start", color=tone if tone != "grey" else "fg")
+    s.box(8, 236, 624, 58, d["note"], tone="orange", size=10)
+    return s.render()
 
 
 def ex_ops_oee(L):
@@ -1450,8 +1533,34 @@ def fig_launch(L):
     return _tree(L, "launch")
 
 
-def ex_launch_tree(L):
-    return _filled(L, "launch_c")
+def ex_launch_edge(L):
+    """Case: a value curve of Dropbox against the substitutes of 2008, and the ERRC grid it implies (scores illustrative)."""
+    d = W[L]["launch_edge"]
+    s = Svg(640, 300, d["desc"])
+    xs = [70 + i * 64 for i in range(len(d["factors"]))]
+    Y = lambda v: 196 - v * 30
+    s.line(44, 196, xs[-1] + 26, 196, color="muted")
+    s.line(44, 40, 44, 196, color="muted")
+    s.text(38, Y(5) + 4, d["hi"], size=9, color="muted", anchor="end")
+    s.text(38, Y(1) + 4, d["lo"], size=9, color="muted", anchor="end")
+    for x, f in zip(xs, d["factors"]):
+        s.text(x, 210, f, size=9, color="fg")
+    lx = 50
+    for name, vals, tone in d["lines"]:
+        c = C["blue"] if tone == "blue" else (C["orange"] if tone == "orange" else TONE_C["grey"])
+        sw, dash = (3, False) if tone == "blue" else (2, "5 3" if tone == "orange" else False)
+        s.path("M" + " L".join("%s,%s" % (x, Y(v)) for x, v in zip(xs, vals)), color=c, sw=sw, dash=dash)
+        for x, v in zip(xs, vals):
+            s.circle(x, Y(v), 3.5, fill=c, stroke=c)
+        s.line(lx, 14, lx + 18, 14, color=c, sw=sw, dash=dash)
+        s.text(lx + 23, 18, name, size=10, color="fg", anchor="start", bold=tone == "blue")
+        lx += 30 + text_width(name, 10, tone == "blue") + 14
+    tones = {0: "red", 1: "green", 2: "orange", 3: "blue"}
+    for i, (t, b) in enumerate(d["errc"]):
+        x, y = 434 + (i % 2) * 101, 28 + (i // 2) * 100
+        s.box(x, y, 96, 94, b, title=t, tone=tones[i], size=9.5, title_size=10.5)
+    s.box(8, 236, 624, 58, d["note"], tone="blue", size=10)
+    return s.render()
 
 
 def ex_launch_mvp(L):
@@ -1515,8 +1624,25 @@ def fig_turn(L):
     return _tree(L, "turn")
 
 
-def ex_turn_tree(L):
-    return _filled(L, "turn_c")
+def ex_turn_plan(L):
+    """Case: Starbucks' 2008 decisions laid out as the chief executive's proposal: change, repair, exit, dated, and the result."""
+    d = W[L]["turn_plan"]
+    s = Svg(640, 292, d["desc"])
+    s.box(8, 6, 624, 30, d["diag"], tone="grey", size=10, bold=True)
+    cx = [104 + i * 108 for i in range(4)]
+    for x, t in zip(cx, d["cols"]):
+        s.text(x + 51, 54, t, size=9.5, bold=True, color="muted")
+    lanes = [(62, 44), (112, 106), (224, 62)]
+    for (name, sub, tone), (y, h) in zip(d["lanes"], lanes):
+        s.box(8, y, 88, h, sub, title=name, tone=tone, size=9, title_size=10.5)
+    s.box(104, 62, 426, 44, d["keep"], tone="dashed", size=9.5)
+    for col, t in d["repair"]:
+        s.box(cx[col], 112, 102, 60, t, tone="blue", size=9)
+    s.box(104, 178, 426, 40, d["repair_all"], tone="blue", size=9.5)
+    for col, span, t in d["exits"]:
+        s.box(cx[col], 224, 102 + (span - 1) * 108, 62, t, tone="red", size=9)
+    s.box(538, 62, 94, 224, d["res"], title=d["res_t"], tone="solid_green", size=10.5, title_size=11)
+    return s.render()
 
 
 def ex_turn_gap(L):

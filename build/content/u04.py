@@ -201,14 +201,14 @@ CHAPTERS = [
                 "lower prices, the EU is tightening its rules on textile waste, and in 2022 the group left Russia. The items below are public facts; "
                 "the crossings are options drawn from them, not the group's announced plan."]),
             figs=[
-                dict(case=True, t="Inside and outside: Inditex's SWOT, one fact per item, each in its own box", fig=B.ex_swot_items("en"),
+                dict(case=True, t="Inside and outside: Inditex's SWOT, one public fact per item", fig=B.ex_swot_items("en"),
                      cap="Inditex's SWOT from public facts: strengths and weaknesses relative to rivals, opportunities and threats from the environment.",
                      side=["Speed is a strength because rivals plan their season months ahead; online growth is an opportunity, not a strength, because "
                            "Inditex does not control it."]),
-                dict(case=True, t="The four crossings: each Inditex option uses an inside box to answer an outside one", fig=B.ex_swot_cross("en"),
-                     cap="Inditex's cross-SWOT: one option per crossing, each naming the strength or weakness it uses and the trend it answers.",
-                     side=["SO and ST rest on the same strength, the fast and controlled chain; WO and WT work on the two weaknesses, the dependence on "
-                           "Zara and the fast-fashion image."]),
+                dict(case=True, t="The four crossings: one strength, the fast chain, carries SO and ST", fig=B.ex_swot_cross("en"),
+                     cap="Inditex's four options as a map: each joined to the inside fact it uses and the outside trend it answers.",
+                     side=["One strength, the fast, controlled chain, answers an opportunity and a threat; the two weaknesses, the dependence on "
+                           "Zara and the image, need options of their own."]),
             ],
             trap="Do not put external facts in the internal boxes or the reverse: “the market grows 12% a year” is an opportunity, never a strength, even "
                  "if the company benefits from it; “we hold a 23% share” is a strength, not an opportunity.",
@@ -270,20 +270,21 @@ CHAPTERS = [
                 "part of each season in advance and sell more at full price. The euros per garment below are illustrative, chosen to make each "
                 "point of the theory visible."]),
             figs=[
-                dict(case=True, t="Primary and support activities: Inditex's nine activities, filled in from the case", fig=B.ex_vc_chain("en"),
-                     cap="Inditex's value chain, each activity described from the case, with the link from store sales back to design and production.",
-                     side=["Operations and outbound logistics are where Inditex differs most from its rivals; marketing is light because the stores and "
-                           "the fresh stock bring customers back."]),
-                dict(case=True, t="Margin: making near Spain costs €1.20 more per garment and earns €3.00 more in full-price sales",
+                dict(case=True, t="Primary and support activities: Inditex's speed is built in four of nine", fig=B.ex_vc_chain("en"),
+                     cap="The nine activities side by side, a typical mid-market chain sourcing in Asia against Inditex, and how far each one differs "
+                         "(the typical chain is illustrative).",
+                     side=["Procurement, HR, operations and outbound logistics are where Inditex departs from a typical chain; inbound logistics and "
+                           "service look much like a rival's."]),
+                dict(case=True, t="Margin: making near Spain costs €1.20 more a garment and saves €3.00",
                      fig=B.ex_vc_margin("en"),
                      cap="Cost per garment by activity for a mid-market chain sourcing in Asia and for Inditex, with a €30 list price and the unsold "
                          "rest marked down 40% (illustrative).",
                      side=["Inditex spends more on operations and logistics and less on marketing; the extra €1.20 saves €3.00 of markdowns, so the "
                            "margin rises by €1.80."]),
-                dict(case=True, t="Links: the store-to-design loop, not any single activity, is Inditex's advantage", fig=B.ex_vc_links("en"),
+                dict(case=True, t="Links: the store-to-design loop, not one activity, is the advantage", fig=B.ex_vc_links("en"),
                      cap="The loop that links Inditex's stores, design teams, nearby factories and logistics centres, against a traditional chain.",
                      side=["Rivals have each box too; what they lack is sales data that reach design and production within days, which is why VRIO "
-                           "finds the loop hard to imitate (4.3.1)."]),
+                           "finds the loop hard to imitate."]),
             ],
             trap="Do not mix the two groups. Training staff is HR (support), not service; baggage handling at an airline is a primary activity "
                  "(operations), while the buy-or-lease decision on aircraft is procurement and lobbying is firm infrastructure.",
@@ -342,16 +343,16 @@ CHAPTERS = [
                 "founder's first workshops in the 1970s, while many large chains have since tried to speed up their own supply chains. The VRIO "
                 "answers below are judgements from public facts, not the group's own assessment."]),
             figs=[
-                dict(case=True, t="Resources and capabilities: Inditex combines ordinary resources into one capability, quick response",
+                dict(case=True, t="Resources and capabilities: ordinary assets combine into quick response",
                      fig=B.ex_vrio_resources("en"),
                      cap="Inditex's tangible and intangible resources, the capability that combines them and what it delivers.",
                      side=["A rival can buy or build every resource on the left; the capability in the middle is what delivers full-price sales and "
                            "frequent visits."]),
-                dict(case=True, t="The VRIO test: what rivals can buy gives parity, what took decades to build lasts", fig=B.ex_vrio_table("en"),
+                dict(case=True, t="The VRIO test: what rivals can buy gives parity; the system lasts", fig=B.ex_vrio_table("en"),
                      cap="The VRIO ladder run on four Inditex resources, stopping at the first no.",
                      side=["Stores and RFID are valuable but common; a hit design is copied within weeks; the brand and the quick-response system "
                            "pass all four questions."]),
-                dict(case=True, t="Hard to imitate: rivals can see every piece of Inditex's model but cannot rebuild the whole",
+                dict(case=True, t="Hard to imitate: rivals see every piece but cannot rebuild the whole",
                      fig=B.ex_vrio_inimit("en"),
                      cap="Why the combination is hard to imitate: three sources of inimitability and the organisation that exploits it.",
                      side=["Path dependence, causal ambiguity and social complexity protect the system; the O holds because store managers and "
@@ -406,16 +407,16 @@ CHAPTERS = [
                 "its season months ahead. Its figures, and the values used for Inditex's lead time, full-price share, stock turns and online share, "
                 "are illustrative, chosen to make each point of the theory visible."]),
             figs=[
-                dict(case=True, t="Choose the KPI and the reference: a mid-market chain measures four KPIs against Inditex", fig=B.ex_bm_kpis("en"),
+                dict(case=True, t="Choose the KPI and the reference: four KPIs against Inditex", fig=B.ex_bm_kpis("en"),
                      cap="Four KPIs of a mid-market chain against Inditex, its competitive reference (illustrative figures).",
                      side=["All four gaps point the same way but weigh differently: lead time drives the others, and full-price sales is the KPI that "
                            "turns straight into euros."]),
-                dict(case=True, t="Measure the gap in euros: 25 points of full-price sales are worth €60m a year", fig=B.ex_bm_value("en"),
+                dict(case=True, t="Measure the gap in euros: 25 points of full-price sales = €60m a year", fig=B.ex_bm_value("en"),
                      cap="Revenue from €600m of stock at list price, the unsold rest marked down 40%, at the chain's 60%, its 70% target and "
                          "Inditex's 85% (illustrative).",
                      side=["Each point of full-price share is worth 600 × 1% × 40% = €2.4m a year: the 10-point target is worth €24m, the whole gap "
                            "€60m."]),
-                dict(case=True, t="Learn how, then adapt: the gap comes from lead time, so the chain shortens it where fashion moves fastest",
+                dict(case=True, t="Learn how, then adapt: cut lead time where fashion moves fastest",
                      fig=B.ex_bm_learn("en"),
                      cap="The mechanism behind the gap, for the chain and for Inditex, and the adapted target.",
                      side=["Copying Inditex's stores or prices would leave the gap open; shortening the lead time of the fast-changing part of the "
@@ -476,19 +477,19 @@ CHAPTERS = [
                 "star, Zara and Stradivarius cash cows, Massimo Dutti, Oysho and Zara Home question marks, and Pull&Bear and Uterqüe dogs. The sales "
                 "below are approximate, and the rivals and growth rates are illustrative, set to reproduce that placement."]),
             figs=[
-                dict(case=True, t="Relative share and market growth: the numbers that place each Inditex brand (course exercise, 2015)",
+                dict(case=True, t="Relative share and growth: the numbers that place each brand (2015)",
                      fig=B.ex_bcg_calc("en"),
                      cap="Relative share and market growth for Inditex's eight brands in 2015 (sales approximate; rivals and growth illustrative).",
                      side=["Only Zara, Bershka and Stradivarius lead their segments; the market's growth, not the brand's, splits stars from cows "
                            "and question marks from dogs."]),
-                dict(case=True, t="Cash cows: Zara's cash funds Bershka's lead and the question marks Inditex chooses", fig=B.ex_bcg_plot("en"),
-                     cap="Inditex's brands on the BCG, circles sized by sales, with the flows of cash from Zara.",
-                     side=["Zara is about two thirds of the group: the cow is large enough to fund every question mark, so the choice is where its "
-                           "cash earns most, not whether there is cash."]),
-                dict(case=True, t="Dogs: Inditex folded Uterqüe into Massimo Dutti; Pull&Bear shows the matrix's limit", fig=B.ex_bcg_dog("en"),
+                dict(case=True, t="Cash cows: Zara and Stradivarius bring 71% of sales and fund the rest", fig=B.ex_bcg_plot("en"),
+                     cap="Share of Inditex's 2015 sales in each BCG box, brand by brand, and where the cows' cash goes (sales approximate).",
+                     side=["Zara alone is about two thirds of the group: the cows can fund the star and every question mark, so the choice is where "
+                           "the cash earns most, not whether there is cash."]),
+                dict(case=True, t="Dogs: Uterqüe folded into Massimo Dutti, Pull&Bear kept", fig=B.ex_bcg_dog("en"),
                      cap="The two dogs of the 2015 exercise and two different decisions.",
                      side=["The matrix flags dogs, it does not decide: a tiny brand was folded in, a large one with its own customers was kept, and the "
-                           "GE view (4.6.1) explains why."]),
+                           "GE view explains why."]),
             ],
             trap="Relative share is not market share: a 15% share is a relative share of 1.5 if the next rival has 10%. And the growth axis is the "
                  "market's growth, not the company's own sales growth.",
@@ -542,15 +543,16 @@ CHAPTERS = [
                 "than growth alone. The factors, weights and scores below are illustrative judgements from public facts, set to reproduce the "
                 "course's placement; they show how the scores are built, not the group's own assessment."]),
             figs=[
-                dict(case=True, t="Weighted scores: Zara lands in the top-left cell because of its factors, not by opinion", fig=B.ex_ge_score("en"),
+                dict(case=True, t="Weighted scoring: Zara's factors, not an opinion, put it top left", fig=B.ex_ge_score("en"),
                      cap="Zara's two weighted scores, factor by factor (illustrative weights and scores).",
                      side=["Size, margins and barriers make the industry attractive despite fierce rivalry; brand and speed make Zara's position "
                            "strong, so it lands in invest and grow."]),
-                dict(case=True, t="Three zones: only Zara sits in the invest-and-grow corner (course exercise, 2010)", fig=B.ex_ge_plot("en"),
-                     cap="Inditex's brands on the GE matrix after the course's 2010 exercise (illustrative scores).",
-                     side=["Most brands sit in the selective centre and get money only for a purpose, such as growing online or abroad; the bottom "
-                           "row is harvested or rethought."]),
-                dict(case=True, t="GE against BCG: Pull&Bear is a dog on growth and share but a selective bet once margins and brand count",
+                dict(case=True, t="Three zones: only Zara gets growth money, five brands selective money", fig=B.ex_ge_plot("en"),
+                     cap="Inditex's brands sorted into the three zones after the course's 2010 exercise, each with its two weighted scores "
+                         "(illustrative).",
+                     side=["Five of the eight brands are selective: they get money only for a purpose, such as growing online or abroad; Oysho and "
+                           "Uterqüe are harvested or rethought."]),
+                dict(case=True, t="GE against BCG: Pull&Bear moves from dog to selective bet",
                      fig=B.ex_ge_vs_bcg("en"),
                      cap="Pull&Bear on the BCG (2015 exercise) and on the GE (illustrative scores).",
                      side=["The BCG sees only 0.70 and 4%; the GE adds the size and margins of the market and the brand, and moves Pull&Bear from "
@@ -609,11 +611,12 @@ CHAPTERS = [
                 "brand in a mature industry, was folded into Massimo Dutti. The stages and positions below are judgements from public facts, not the "
                 "group's own assessment."]),
             figs=[
-                dict(case=True, t="Maturity × position: Inditex's businesses fall in all three zones", fig=B.ex_adl_plot("en"),
-                     cap="Five Inditex businesses on the ADL matrix (stages and positions are judgements from public facts).",
-                     side=["Zara and Oysho's sportswear are both in zone I for different reasons: Zara holds a dominant position, Oysho grows with a "
-                           "growing market."]),
-                dict(case=True, t="Two risks: resale carries the industry's risk, Uterqüe carried the position's", fig=B.ex_adl_life("en"),
+                dict(case=True, t="Three zones: in mature industries, position alone sets the zone", fig=B.ex_adl_plot("en"),
+                     cap="Three Inditex businesses in mature industries on a ladder of positions, and two in younger industries (stages and "
+                         "positions are judgements from public facts).",
+                     side=["Zara, Zara Home and Uterqüe all face mature industries, so their positions alone split them into zones I, II and III; "
+                           "Oysho's growing market lifts it to zone I."]),
+                dict(case=True, t="The two risks: resale carries the industry's, Uterqüe the position's", fig=B.ex_adl_life("en"),
                      cap="The same businesses on the industry life cycle, with the position, the risks and the zone of each.",
                      side=["Zara Pre-Owned is young and weak, so it is a test with a deadline; Uterqüe faced known rules but held a marginal position, "
                            "so the group withdrew it."]),

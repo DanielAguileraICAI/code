@@ -1,4 +1,4 @@
-"""Unidad 5: las cifras detrás de una respuesta de estrategia (de los marcos de consultoría del autor): árbol de rentabilidad, punto muerto,
+"""Unidad 5: las cifras detrás de una respuesta de estrategia (la rama de rentabilidad del mapa del caso): árbol de rentabilidad, punto muerto,
 GAO, VAN, economía unitaria y los KPI de los anexos, con Starbucks como el caso que recorre la unidad. Las figuras de los pasos se dibujan en
 bilingual/u05.py; cada cifra se comprobó con un pequeño script."""
 from svg import Svg, C, text_width
@@ -10,8 +10,8 @@ SHORT = "Las cifras"
 
 INTRO = [
     "El curso usa cifras sin enseñarlas: un caso da una cuenta de resultados, una estructura de costes o una inversión, y espera que se "
-    "conviertan en un argumento. Esta unidad reúne las herramientas de finanzas y de entrevistas de casos de tu marco de consultoría (la rama "
-    "«Rentabilidad»: ingresos = clientes × frecuencia × gasto por cliente, costes fijos frente a variables, el grado de apalancamiento "
+    "conviertan en un argumento. Esta unidad reúne las herramientas de finanzas en las que se apoya la respuesta a un caso (la rama "
+    "«Rentabilidad y números» del mapa: ingresos = clientes × frecuencia × gasto por cliente, costes fijos frente a variables, el grado de apalancamiento "
     "operativo, la cadena de valor con el OEE) y muestra cómo cada una alimenta una respuesta de estrategia.",
     "Seis herramientas: el árbol de rentabilidad para encontrar dónde se pierde beneficio; el punto muerto para juzgar una estructura de "
     "costes, una tienda nueva o una bajada de precio; el apalancamiento operativo (GAO) para leer el riesgo; el plazo de recuperación "
@@ -174,8 +174,8 @@ CHAPTERS = [
                 ("Ingresos o costes",
                  "La primera división separa dos problemas distintos. Una caída de los ingresos es un problema de mercado: los clientes se fueron, "
                  "vinieron menos o gastaron menos, y la explicación está fuera de la empresa, en los rivales, los sustitutivos o los compradores "
-                 "(las cinco fuerzas, 3.3.1). Una subida de los costes es un problema de operaciones, y su explicación está dentro, en las "
-                 "actividades de la cadena de valor (4.2.1). Decir qué lado se movió, con cifras, es la primera frase de cualquier respuesta de "
+                 "(las cinco fuerzas). Una subida de los costes es un problema de operaciones, y su explicación está dentro, en las "
+                 "actividades de la cadena de valor. Decir qué lado se movió, con cifras, es la primera frase de cualquier respuesta de "
                  "rentabilidad, y ya indica qué herramienta del curso usar después."),
                 ("Clientes × frecuencia × ticket",
                  "Los ingresos se dividen en tres factores que se multiplican, así que cada uno puede moverse por su cuenta y cada uno tiene una "
@@ -187,8 +187,8 @@ CHAPTERS = [
                  "Los costes variables (materiales, envases, distribución, comisiones de tarjeta, energía por unidad) suben con cada unidad "
                  "vendida; los fijos (alquiler, salarios, seguros, amortizaciones, estructura) no cambian dentro de un rango de volumen. La división "
                  "importa porque los dos se comportan distinto cuando se mueve el volumen: si caen las ventas, los variables caen con ellas y los "
-                 "fijos no. Precio menos coste variable es la contribución de cada unidad, la cifra que une el árbol con el punto muerto (5.2.1) y "
-                 "con el apalancamiento operativo (5.3.1)."),
+                 "fijos no. Precio menos coste variable es la contribución de cada unidad, la cifra que une el árbol con el punto muerto y "
+                 "con el apalancamiento operativo."),
                 ("Seguir la rama que se movió",
                  "Se ponen los dos periodos uno junto a otro en cada nodo y se baja solo donde la cifra cambió. Cuando se movieron varias hojas, se "
                  "valora cada una: un efecto volumen (la variación de unidades × la contribución unitaria anterior) y un efecto ticket (la "
@@ -201,7 +201,7 @@ CHAPTERS = [
                  "se movió rara vez resuelve el problema."),
             ],
             how=["En una respuesta de examen, se abre con la rama que se movió y su tamaño, después la hoja y por qué se movió, con datos del caso, "
-                 "y al final la palanca con su valor en euros. La plantilla de rentabilidad de 12.3.1 sigue este orden, y la hoja dice qué "
+                 "y al final la palanca con su valor en euros. Toda respuesta de rentabilidad sigue este orden, y la hoja dice qué "
                  "herramienta del curso usar: las cinco fuerzas para los clientes, la cadena de valor para los costes."],
             case=dict(name="Starbucks", ctx=[
                 "En 2024 Starbucks tenía un problema de tráfico. En el último trimestre de su ejercicio, las ventas de las tiendas de Estados "
@@ -211,17 +211,17 @@ CHAPTERS = [
                 "servicio más rápido y menos descuentos. Las cifras de abajo siguen esos porcentajes en un mercado ilustrativo de 2,0 millones de "
                 "clientes; los importes en euros son ilustrativos, no las cuentas de Starbucks."]),
             figs=[
-                dict(case=True, t="Clientes × frecuencia × ticket: Starbucks perdió visitas (−10%) mientras su ticket subía (+4%)",
-                     fig=B.ex_tree("es"),
-                     cap="El árbol de rentabilidad de Starbucks en un mercado ilustrativo, del año 1 al año 2: solo se movieron dos hojas.",
-                     side=["Los clientes y los costes fijos no se movieron, así que la búsqueda se para en dos hojas: las visitas por cliente, de "
-                           "30 a 27 al año, y el ticket, de 4,80 € a 5,00 €."]),
-                dict(case=True, t="Seguir la rama que se movió: el ticket más alto (+10,8 M€) compensó solo la mitad de las visitas perdidas (−19,8 M€)",
+                dict(case=True, t="Ingresos o costes: la caída vino de los ingresos, y ningún coste subió",
+                     fig=B.ex_rev_costs("es"),
+                     cap="Los factores del beneficio de Starbucks en un mercado ilustrativo, cada uno como variación del año 1 al año 2.",
+                     side=["Los variables bajaron solo con las visitas y los fijos no se movieron: el problema es de mercado, las visitas por "
+                           "cliente pasaron de 30 a 27 al año."]),
+                dict(case=True, t="Seguir la rama que se movió: −19,8 M€ por visitas, +10,8 M€ por ticket",
                      fig=B.ex_bridge("es"),
                      cap="El mismo mercado línea a línea en millones de euros, y el puente del beneficio del año 1 al del año 2.",
                      side=["Cada visita perdida se lleva su contribución, 4,80 € − 1,50 € = 3,30 €, no su ticket: el coste variable que ahorra "
                            "ya está restado, y los efectos suman −9,0 M€."]),
-                dict(case=True, t="De la hoja a la palanca: recuperar una visita por cliente al año vale 7,0 M€",
+                dict(case=True, t="De la hoja a la palanca: recuperar una visita al año vale 7,0 M€",
                      fig=B.ex_levers("es"),
                      cap="Cinco palancas valoradas con las cifras del año 2, en millones de euros de beneficio al año, frente a la caída de 9,0 M€.",
                      side=["Recuperar visitas actúa sobre la hoja que se movió, que es lo que busca Back to Starbucks; las dos palancas de costes "
@@ -272,19 +272,18 @@ CHAPTERS = [
                 ("Margen de seguridad",
                  "El margen de seguridad, (volumen previsto − punto muerto) ÷ volumen previsto, dice cuánto puede caer el volumen antes de que el "
                  "beneficio se convierta en pérdida. Convierte el punto muerto en un juicio: un 5% es frágil, un 30% es holgado. Es además la "
-                 "inversa del apalancamiento operativo en ese volumen (GAO = 1 ÷ margen de seguridad, 5.3.1), y por eso los negocios con muchos "
+                 "inversa del apalancamiento operativo en ese volumen (GAO = 1 ÷ margen de seguridad), y por eso los negocios con muchos "
                  "costes fijos y cerca del punto muerto oscilan tanto."),
                 ("Probar un cambio de precio",
                  "Una bajada de precio reduce la contribución de cada unidad, así que sube el punto muerto y el volumen necesario para mantener el "
                  "mismo beneficio: volumen necesario = volumen anterior × contribución anterior ÷ contribución nueva. El volumen adicional que hace "
                  "falta es siempre mayor, en porcentaje, que la bajada de precio, porque la bajada sale entera de la contribución. La misma "
                  "aritmética prueba una subida de costes y explica por qué las guerras de precios cuestan tanto donde la contribución es pequeña "
-                 "(el reloj de Bowman, 6.4.1)."),
+                 "(el reloj de Bowman)."),
             ],
             how=["En el examen, se calcula el punto muerto en la unidad del propio caso (visitas al día, habitaciones por noche, unidades al mes), "
                  "se compara con el volumen previsto y la diferencia se convierte en un margen de seguridad; después se dice si ese margen basta "
-                 "según lo que el caso cuenta del riesgo de la demanda. La unidad 11 aplica la misma prueba sector a sector (la cuenta de "
-                 "resultados de la tienda en 11.8.1)."],
+                 "según lo que el caso cuenta del riesgo de la demanda."],
             case=dict(name="Starbucks", ctx=[
                 "Starbucks cerró su ejercicio 2024 con 40.199 tiendas en el mundo: un 52% gestionadas por la propia empresa y un 48% con licencia, "
                 "en manos de socios como operadores de aeropuertos, supermercados y librerías. Una tienda propia soporta sus propios costes fijos, "
@@ -293,12 +292,12 @@ CHAPTERS = [
                 "tráfico, una decisión que cambia la contribución de cada visita. Las cifras de la tienda (5,00 € por visita, 1,50 € de coste "
                 "variable, 511.000 € de costes fijos al año) son ilustrativas, no las cuentas de Starbucks."]),
             figs=[
-                dict(case=True, t="Punto muerto y margen de seguridad: una tienda nueva de Starbucks necesita 400 visitas al día y espera 500",
-                     fig=B.ex_be_chart("es"),
-                     cap="Gráfico y cálculo del punto muerto de una tienda ilustrativa abierta los 365 días del año.",
-                     side=["Con 400 visitas al día los ingresos (730.000 €) igualan el coste total; las 500 previstas dejan un margen de "
-                           "seguridad del 20%: una visita de cada cinco."]),
-                dict(case=True, t="Contribución: un descuento del 10% exige un 17% más de visitas solo para quedarse igual",
+                dict(case=True, t="Margen de seguridad: punto muerto en 400 visitas al día, previstas 500",
+                     fig=B.ex_store_day("es"),
+                     cap="Un día en una tienda nueva ilustrativa abierta los 365 días del año: lo que paga cada tramo de visitas.",
+                     side=["Con 400 visitas al día las contribuciones cubren justo los 1.400 € de fijos diarios, 730.000 € de ingresos al año; las "
+                           "500 previstas dejan un margen de seguridad del 20%."]),
+                dict(case=True, t="Contribución: un descuento del 10% exige un 17% más de visitas",
                      fig=B.ex_discount("es"),
                      cap="La misma tienda con todos los tickets un 10% más baratos: contribución, punto muerto y visitas necesarias para "
                          "mantener el beneficio.",
@@ -341,10 +340,10 @@ CHAPTERS = [
                  "Cuanto mayor es la parte fija de los costes, mayor es la contribución frente al EBIT y más alto el GAO. Las aerolíneas, los "
                  "hoteles, la siderurgia, el software y las tiendas con alquileres largos tienen mucho apalancamiento operativo; los distribuidores, "
                  "las consultoras que cobran por hora y los franquiciadores, poco. Un apalancamiento alto no es malo en sí: multiplica tanto el "
-                 "crecimiento como la caída, y por eso la escala compensa cuando hay volumen (liderazgo en costes, 6.1.1)."),
+                 "crecimiento como la caída, y por eso la escala compensa cuando hay volumen (liderazgo en costes)."),
                 ("El colchón: 1 ÷ GAO",
                  "Como el EBIT cae GAO × la caída de las ventas, llega a cero cuando las ventas caen 1 ÷ GAO. Esa cifra es el margen de seguridad "
-                 "del análisis del punto muerto (5.2.1) visto desde el otro lado: un GAO de 5 significa que las ventas pueden caer un 20% antes de "
+                 "del análisis del punto muerto visto desde el otro lado: un GAO de 5 significa que las ventas pueden caer un 20% antes de "
                  "que desaparezca el resultado de explotación. Dar las dos cifras en una respuesta, el multiplicador y el colchón, hace concreto el "
                  "riesgo."),
                 ("Distancia al punto muerto",
@@ -355,7 +354,7 @@ CHAPTERS = [
                  "Una empresa puede cambiar margen por seguridad convirtiendo costes fijos en variables: externalizar, alquilar en vez de comprar, "
                  "pagar a la plantilla por horas, contratos de reparto de ingresos, franquiciar o dar licencias en vez de tener los locales. El "
                  "precio es una parte menor de las subidas. Qué lado elegir depende de lo volátil que sea la demanda y lo sólido que sea el "
-                 "balance, una pregunta que vuelve en los modos de entrada (9.3.1) y en las decisiones de fabricar o comprar (7.2.1)."),
+                 "balance, una pregunta que vuelve en los modos de entrada y en las decisiones de fabricar o comprar."),
             ],
             how=["En una respuesta de examen, se calcula el GAO con la estructura de costes del caso o con dos años de resultados y se traduce en "
                  "dos frases: «una caída del 10% de las ventas recorta el EBIT un X%» y «el EBIT desaparece si las ventas caen un Y%». Después se "
@@ -368,25 +367,26 @@ CHAPTERS = [
                 "tiendas que se quedaron mientras las ventas caían. Una parte de la red soporta menos ese riesgo: el 48% de las tiendas son con "
                 "licencia, en manos de socios que compran sus productos a Starbucks y le pagan royalties. Las cifras de una tienda son ilustrativas."]),
             figs=[
-                dict(case=True, t="El GAO en una cuenta real: en el ejercicio 2020 los ingresos de Starbucks cayeron un 11% y su resultado de explotación un 62%",
+                dict(case=True, t="Los costes fijos crean la palanca: ejercicio 2020, ventas −11%, EBIT −62%",
                      fig=B.ex_fy2020("es"),
                      cap="Ingresos y resultado de explotación publicados por Starbucks, ejercicios 2019 y 2020, en índice con el ejercicio "
                          "2019 = 100.",
                      side=["El GAO implícito de 5,5 mezcla el apalancamiento operativo con los costes de la pandemia, pero el mecanismo es el "
                            "de la teoría: el tráfico cayó y los costes no."]),
-                dict(case=True, t="GAO = contribución ÷ EBIT: la tienda nueva, con 500 visitas al día, tiene un GAO de 5",
-                     fig=B.ex_store_dol("es"),
-                     cap="La tienda ilustrativa de 5.2.1 con 500 y con 450 visitas al día, en miles de euros al año.",
+                dict(case=True, t="GAO = contribución ÷ EBIT: cada 10% de visitas mueve el EBIT un 50%",
+                     fig=B.ex_store_sens("es"),
+                     cap="EBIT de la tienda nueva ilustrativa cuando sus 500 visitas al día se mueven un 10% y un 20%, en miles de euros al año.",
                      side=["Un 10% menos de visitas quita un 10% de la contribución y nada de los 511.000 € de fijos, así que el EBIT se reduce "
                            "a la mitad: de 127.750 € a 63.875 €."]),
-                dict(case=True, t="Distancia al punto muerto: la misma tienda tiene un GAO de 21 con 420 visitas al día y de 2 con 800",
+                dict(case=True, t="Distancia al punto muerto: GAO de 21 con 420 visitas al día y de 2 con 800",
                      fig=B.ex_dol_curve("es"),
                      cap="GAO de la tienda ilustrativa con distintos volúmenes; el punto muerto está en 400 visitas al día.",
                      side=["Con 511.000 € de fijos y 3,50 € por visita, GAO = visitas ÷ (visitas − 400): una tienda floja cerca del punto "
                            "muerto arriesga más de lo que dicen sus ventas."]),
-                dict(case=True, t="Bajar el GAO: una tienda con licencia da a Starbucks lo mismo con 500 visitas al día y con un GAO de 1",
-                     fig=B.ex_licensed("es"),
-                     cap="El beneficio de Starbucks en un local, como tienda propia o con licencia por unos ilustrativos 0,70 € por visita.",
+                dict(case=True, t="Bajar el GAO: con licencia, el local gana lo mismo con un GAO de 1",
+                     fig=B.ex_lic_range("es"),
+                     cap="El beneficio de Starbucks en un local cuando las visitas se mueven un 20% arriba o abajo, como tienda propia o con licencia "
+                         "por unos ilustrativos 0,70 € por visita.",
                      side=["La licencia renuncia a casi toda la subida (+20% en vez de +100% si las visitas suben un 20%) a cambio de no tener "
                            "fijos ni pérdidas si cae el tráfico."]),
             ],
@@ -443,7 +443,7 @@ CHAPTERS = [
                  "Las cifras descansan en previsiones, así que hay que presentarlas con su sensibilidad: la caída de los flujos que lleva el VAN a "
                  "cero, la tasa con la que cambia la decisión. Además dejan fuera el valor estratégico: opciones de crecer, aprendizaje, el coste "
                  "de no invertir mientras un rival sí lo hace. En un caso de estrategia el VAN es un argumento para la decisión, que se pesa junto "
-                 "al encaje del proyecto con la estrategia (unidades 6 y 7) y sus riesgos."),
+                 "al encaje del proyecto con la estrategia y sus riesgos."),
             ],
             how=["En el examen, se ponen los flujos de caja en una tabla, se descuentan a la tasa que da el caso (o se fija una), se da el VAN y se "
                  "dice qué significa, y después se añade el plazo de recuperación para el riesgo y la TIR o una sensibilidad para la seguridad. Si "
@@ -451,22 +451,23 @@ CHAPTERS = [
             case=dict(name="Starbucks", ctx=[
                 "Starbucks tuesta la mayor parte de su propio café: el grano verde comprado a los caficultores se tuesta y se envasa en plantas "
                 "de la empresa en Estados Unidos y en Ámsterdam, que abastece a sus tiendas de Europa, Oriente Medio y África. Tostar en casa "
-                "protege la regularidad en la que se apoya su precio premium (6.1.1), y exige capital: una línea de tueste nueva es una decisión "
+                "protege la regularidad en la que se apoya su precio premium, y exige capital: una línea de tueste nueva es una decisión "
                 "de inversión clásica, que se juzga por la caja que genera o ahorra a lo largo de su vida. En 2024, con el tráfico a la baja, la "
                 "misma aritmética decidía también dónde gastar para recuperar clientes. La línea de 10 M€ y las dos opciones de 5 M€ son "
                 "ilustrativas."]),
             figs=[
-                dict(case=True, t="VAN y plazo de recuperación: la línea de tueste de 10 M€ se recupera en 2,9 años y crea 3,8 M€ de valor al 10%",
-                     fig=B.ex_npv_flows("es"),
-                     cap="Una línea de tueste ilustrativa: 10 M€ hoy y después 3 M€, 3,5 M€ y 4 M€ al año durante tres años, descontados al 10%.",
+                dict(case=True, t="VAN: la línea de tueste de 10 M€ crea 3,8 M€ de valor al 10%",
+                     fig=B.ex_npv_bridge("es"),
+                     cap="Una línea de tueste ilustrativa: 10 M€ hoy y después 3 M€, 3,5 M€ y 4 M€ al año durante tres años; de su caja a su VAN "
+                         "al 10%.",
                      side=["La línea devuelve 8,5 M€ de caja más de lo que costó, pero solo 3,84 M€ son valor hoy: cuanto más tarde llega un "
                            "flujo, menos vale."]),
-                dict(case=True, t="TIR: la línea de tueste rinde en torno al 23%, muy por encima de su coste de capital del 10%",
-                     fig=B.ex_irr("es"),
-                     cap="VAN de la misma línea con tasas de descuento del 0% al 30%.",
+                dict(case=True, t="TIR: la línea rinde un 23%, 13 puntos sobre su coste de capital del 10%",
+                     fig=B.ex_irr_rulers("es"),
+                     cap="Cuánto pueden moverse la tasa de descuento y los flujos de la misma línea antes de que su VAN sea negativo.",
                      side=["Los 13 puntos entre la TIR y el coste de capital son el margen de seguridad del proyecto: sus flujos pueden caer un "
                            "28% antes de que el VAN al 10% se vuelva negativo."]),
-                dict(case=True, t="Plazo de recuperación frente a VAN: la opción más rápida (1,7 años) es la que menos valor crea",
+                dict(case=True, t="Plazo de recuperación: la opción más rápida (1,7 años) crea menos valor",
                      fig=B.ex_payback("es"),
                      cap="Dos opciones ilustrativas de 5 M€ para recuperar tráfico: una campaña de descuentos que rinde dos años o equipos para un "
                          "servicio más rápido que rinden cinco.",
@@ -513,7 +514,7 @@ CHAPTERS = [
                 ("LTV",
                  "LTV = margen por periodo ÷ abandono por periodo, donde el margen son los ingresos menos los costes variables de servir y "
                  "recompensar al cliente, no los ingresos. Usar los ingresos es el error más común y sobrestima el LTV en todo el coste del "
-                 "producto. Con vidas largas los márgenes también deberían descontarse, como en el VAN (5.4.1), lo que reduce aún más el LTV."),
+                 "producto. Con vidas largas los márgenes también deberían descontarse, como en el VAN, lo que reduce aún más el LTV."),
                 ("LTV ÷ CAC y recuperación del CAC",
                  "LTV ÷ CAC por encima de 3 es el listón habitual: el cliente devuelve tres veces lo que costó, suficiente para cubrir los costes "
                  "fijos y dejar beneficio. La recuperación del CAC, CAC ÷ margen mensual, dice cuánto tiempo está en riesgo la caja gastada en "
@@ -523,12 +524,12 @@ CHAPTERS = [
                  "El ratio mejora con cuatro palancas: menos abandono (mejor producto, hábito, fidelización, costes de cambio), más margen por "
                  "periodo (precio, mix, frecuencia), un CAC más bajo (recomendaciones, canales más baratos, mejor conversión) y un coste de servir "
                  "más bajo. Como la vida es 1 ÷ abandono, la retención suele ser la palanca más fuerte. El crecimiento comprado con grandes "
-                 "descuentos suele subir el CAC y atraer a los clientes que antes se van, y así las plataformas que crecen deprisa (8.2.1) pueden "
+                 "descuentos suele subir el CAC y atraer a los clientes que antes se van, y así las plataformas que crecen deprisa pueden "
                  "perder más cuanto más crecen."),
             ],
             how=["En el examen, se calcula el margen mensual, la vida a partir del abandono, el LTV y su ratio con el CAC, y después se dice qué "
                  "palanca lo mueve más y qué cuenta el caso de ella. El mismo razonamiento sirve para suscripciones, plataformas y programas de "
-                 "fidelización (8.2.1) y para las métricas de una start-up (Lean Startup, 2.5.1)."],
+                 "fidelización, y para las métricas de una start-up (Lean Startup)."],
             case=dict(name="Starbucks", ctx=[
                 "Starbucks Rewards, el programa de fidelización que funciona a través de la aplicación de Starbucks, tenía al cierre del ejercicio "
                 "2024 33,8 millones de socios activos en los 90 días anteriores en Estados Unidos, y sus compras eran en torno al 60% de lo que se "
@@ -537,12 +538,12 @@ CHAPTERS = [
                 "Starbucks paga por captarlo con ofertas, y las estrellas que canjea reducen el margen de cada visita. Las cifras por socio son "
                 "ilustrativas."]),
             figs=[
-                dict(case=True, t="LTV ÷ CAC: un socio nuevo de Rewards vale 180 € y cuesta 60 € captarlo",
-                     fig=B.ex_rewards("es"),
-                     cap="Una cohorte ilustrativa de 1.000 socios nuevos, de los que un 5% deja de estar activo cada mes, y el valor de un socio.",
+                dict(case=True, t="LTV ÷ CAC: un socio de Rewards aporta 180 € de margen por 60 € de CAC",
+                     fig=B.ex_member("es"),
+                     cap="Lo que gasta un socio nuevo ilustrativo durante una vida media de 20 meses, y adónde va.",
                      side=["Tres visitas al mes con 3,00 € de margen, durante una vida media de 20 meses, dan un LTV de 180 €, tres veces el CAC "
                            "de 60 €, que se recupera en menos de siete meses."]),
-                dict(case=True, t="Palancas: un punto menos de abandono supera a subir el precio un 10%; crecer a base de descuentos hunde el ratio a 1,3",
+                dict(case=True, t="Palancas: un punto menos de abandono supera a subir el precio un 10%",
                      fig=B.ex_ue_levers("es"),
                      cap="LTV ÷ CAC de un socio cuando cambia un solo dato cada vez (ilustrativo).",
                      side=["Bajar el abandono del 5% al 4% añade cinco meses de vida y sube el LTV ÷ CAC a 3,75; los grandes descuentos suben "
@@ -578,8 +579,8 @@ CHAPTERS = [
                  "El margen bruto (ingresos − coste de ventas) mide el producto y las compras; el EBITDA resta además los gastos de explotación, "
                  "las tiendas, la plantilla y la estructura; el EBIT resta las amortizaciones; el beneficio neto resta intereses e impuestos. El "
                  "escalón donde se pierde el margen dice dónde mirar: un margen bruto débil apunta al precio o al coste de los insumos, una gran "
-                 "caída hasta el EBITDA a los costes de explotación (la cadena de valor, 4.2.1). Cada margen se compara con la historia de la "
-                 "empresa y con los rivales (benchmarking, 4.4.1), porque los niveles cambian mucho de un sector a otro."),
+                 "caída hasta el EBITDA a los costes de explotación (la cadena de valor). Cada margen se compara con la historia de la "
+                 "empresa y con los rivales (benchmarking), porque los niveles cambian mucho de un sector a otro."),
                 ("EBITDA",
                  "El EBITDA, resultado antes de intereses, impuestos, depreciaciones y amortizaciones, es una aproximación a la generación de caja "
                  "operativa y se usa mucho para comparar empresas con distinta financiación y activos de distinta edad. Su límite es que deja "
@@ -599,36 +600,37 @@ CHAPTERS = [
                  "La eficiencia global del equipo = disponibilidad (parte del tiempo planificado en que la línea funciona) × rendimiento (velocidad "
                  "real ÷ velocidad nominal) × calidad (producción buena ÷ producción total). Muestra cuánta capacidad de una planta se convierte en "
                  "producto vendible y dónde se pierde el resto: averías y cambios de formato, marcha lenta y microparadas, defectos y reprocesos. "
-                 "Un OEE más alto es capacidad extra sin inversión nueva, a menudo la alternativa barata a construir más (12.6.1)."),
+                 "Un OEE más alto es capacidad extra sin inversión nueva, a menudo la alternativa barata a construir más."),
             ],
             how=["En el examen, se calculan los márgenes con la cuenta de resultados del caso, se busca el escalón donde la empresa se queda atrás "
                  "frente a su historia o sus rivales, y se usa DuPont para decir si una rentabilidad viene del margen, de la rotación o de la "
                  "deuda. Si el caso es de una planta, se descompone el OEE antes de recomendar capacidad nueva. El cuadro de mando integral "
-                 "(10.7.1) pone estos indicadores junto a los de clientes y procesos."],
+                 "pone estos indicadores junto a los de clientes y procesos."],
             case=dict(name="Starbucks", ctx=[
                 "Las cuentas del ejercicio 2024 de Starbucks dan las cifras reales: 36,2 mil millones de dólares de ingresos, 5,4 mil millones de "
                 "resultado de explotación (un 15,0% de los ingresos) y 3,8 mil millones de beneficio neto (un 10,4%). Su balance tiene una cifra "
                 "poco habitual: los fondos propios son negativos, −7,4 mil millones de dólares, porque años de recompras de acciones y dividendos, "
                 "financiados en parte con deuda, han devuelto a los accionistas más caja que el beneficio que la empresa retuvo. Detrás de las "
-                "tiendas están las plantas de tueste de 5.4.1, donde el uso de la capacidad de cada línea decide cuánto café entrega. Las cifras "
+                "tiendas están las plantas de tueste, donde el uso de la capacidad de cada línea decide cuánto café entrega. Las cifras "
                 "de la línea de tueste son ilustrativas."]),
             figs=[
-                dict(case=True, t="La escalera de márgenes: de cada dólar de ventas, Starbucks se queda 15 céntimos de resultado de explotación y 10 de beneficio neto",
-                     fig=B.ex_sbux_pl("es"),
-                     cap="La cuenta de resultados del ejercicio 2024 de Starbucks tal como se publicó, en miles de millones de dólares; el EBITDA "
-                         "se calcula como resultado de explotación más amortizaciones.",
+                dict(case=True, t="La escalera de márgenes: las tiendas se llevan 42 céntimos de cada dólar",
+                     fig=B.ex_dollar("es"),
+                     cap="La cuenta de resultados del ejercicio 2024 de Starbucks tal como se publicó, en céntimos de cada dólar de ventas; el "
+                         "EBITDA se calcula como resultado de explotación más amortizaciones.",
                      side=["El escalón mayor son los gastos de las tiendas, el 42% de los ingresos: el peso de costes fijos detrás del "
-                           "apalancamiento operativo de 5.3.1, y lo primero que mirar."]),
-                dict(case=True, t="DuPont: el ROE de Starbucks no se puede leer porque sus fondos propios son negativos; su ROA del 12% sí",
-                     fig=B.ex_sbux_dupont("es"),
-                     cap="DuPont con las cifras del ejercicio 2024 de Starbucks tal como se publicaron, en miles de millones de dólares.",
+                           "apalancamiento operativo de Starbucks, y lo primero que mirar."]),
+                dict(case=True, t="DuPont: con fondos propios negativos el ROE no dice nada; el ROA, un 12%",
+                     fig=B.ex_balance("es"),
+                     cap="El balance de Starbucks al cierre del ejercicio 2024 tal como se publicó, en miles de millones de dólares, y las dos "
+                         "rentabilidades que permite.",
                      side=["Margen neto × rotación de activos da un ROA del 12,0%; el término de apalancamiento es negativo, así que el ROE del "
                            "−50% es un efecto del balance, no una pérdida."]),
-                dict(case=True, t="OEE: subir la línea de tueste del 73% al 80% añade un 9% de producción sin la línea de 10 M€",
-                     fig=B.ex_oee("es"),
-                     cap="Adónde va el tiempo planificado de una línea de tueste ilustrativa: disponibilidad, rendimiento y calidad.",
-                     side=["El rendimiento pierde más tiempo (13,5 puntos): tuestes lentos y microparadas son el primer objetivo, y un OEE del "
-                           "80% podría retrasar la línea nueva de 5.4.1."]),
+                dict(case=True, t="OEE: llegar al 80% añade 656 toneladas al año sin comprar la línea de 10 M€",
+                     fig=B.ex_oee_losses("es"),
+                     cap="Las toneladas que pierde al año una línea de tueste ilustrativa, ordenadas por causa.",
+                     side=["La marcha lenta es la que más pierde, 1.350 toneladas: tuestes lentos y microparadas son el primer objetivo, y un OEE "
+                           "del 80% podría retrasar la línea nueva de 10 M€."]),
             ],
             trap="Los márgenes y las rentabilidades solo significan algo frente a una referencia (la historia de la empresa, sus rivales, el coste "
                  "de capital), y el ROE no significa nada si los fondos propios son negativos o muy pequeños: hay que usar el ROA o la "
@@ -657,7 +659,7 @@ EXS = [
      "<p>(b) A 72 € la contribución es de 22 €. El punto muerto sube a 1.200.000 / 22 = 54.545 unidades. Para mantener 300.000 € de beneficio: "
      "(1.200.000 + 300.000) / 22 = <b>68.182 unidades, +36%</b>.</p>"
      "<p>Una bajada del 10% exige un 36% más de volumen. Salvo que la demanda sea muy elástica al precio, no hay que seguir la bajada: hay que "
-     "defenderse con diferenciación o servicio (unidad 6).</p>"),
+     "defenderse con diferenciación o servicio.</p>"),
     ("Un hotel tiene unas ventas de 50 M€, costes variables de 10 M€ y costes fijos de 32 M€. Se espera que el turismo caiga un 12% el año que viene. "
      "¿Qué pasa con el EBIT y qué recomendarías?",
      "<p>Contribución = 50 − 10 = 40 M€; EBIT = 40 − 32 = 8 M€; <b>GAO = 40 / 8 = 5</b>.</p>"

@@ -66,7 +66,7 @@ W["en"].update(
              ("The rivals' clock", "Walmart paid **$16bn** for 77% of Flipkart, the local leader, in 2018: waiting meant leaving India to a rival"),
              ("The commitment", "Bezos pledged $2bn in 2014 and $3bn more in 2016: **$5bn** to build Amazon India")],
     em_so="Growth, scale and a rival's clock justify the bet. Spreading risk is missing on purpose: India adds risk to Amazon, "
-          "it does not spread it (N of ADDING, 9.5.1).",
+          "it does not spread it (the N of ADDING).",
     em_desc="Description: five rows, each a motive with Amazon's evidence for India: 1.4 billion people, one platform serving one more market, "
             "engineering centres in Bangalore and Hyderabad, Walmart paying 16 billion dollars for Flipkart in 2018, and the 5 billion dollars "
             "Amazon pledged; a conclusion box below.",
@@ -113,17 +113,6 @@ W["en"].update(
                                                         "host governments ask for local content",
     mx_desc="Description: the internationalisation matrix, pressure for cost reduction against pressure for local adaptation: global "
             "standardisation top left, transnational top right, international bottom left, multidomestic bottom right; right, what raises each pressure.",
-    # case: placing China and India
-    cm_cn="China", cm_in="India",
-    cm_cn_t="Amazon China, 2004–19", cm_cn_s="answered as international", cm_in_s="answered as transnational",
-    cm_box=[("China: both pressures high", "Cost: free listings on Taobao, price wars. Adaptation: chat with sellers, payment held until "
-                                            "delivery, shopping as entertainment. **Answer:** a US-style store run from Seattle. **Result:** "
-                                            "share under 1%, marketplace closed in 2019.", "red"),
-            ("India: both pressures high", "Cost: price-sensitive buyers, Flipkart's discounts. Adaptation: cash on delivery, many languages, "
-                                           "a law that allows only a marketplace. **Answer:** global platform, local store. **Result:** "
-                                           "one of the two leaders.", "green")],
-    cm_desc="Description: the matrix with China and India both placed in the transnational quadrant; a red arrow shows that Amazon answered "
-            "China from the international quadrant, a green mark that it answered India as a transnational; right, the evidence for each country.",
     # case: industry reading
     ci_a="A. Supply structure: global", ci_a_items=["a few giant platforms: Amazon, Alibaba, JD.com, Walmart with Flipkart",
                                                    "software, data and logistics have large scale economies",
@@ -160,19 +149,10 @@ W["en"].update(
     en_crit_t="Compare the modes on", en_crit=["control", "commitment", "speed", "local know-how", "risk"], en_crit_plus="+ investment and payback",
     en_desc="Description: four entry modes as a rising staircase, export, licence or franchise, alliance or joint venture and own subsidiary, "
             "each with what it gives and what it costs; ownership and control rise upwards, investment and risk to the right; below, the criteria to compare them.",
-    # case: ladder applied
-    ea_moves=["cross-border sales of imported goods to Chinese shoppers, kept after 2019",
-              "a store on Alibaba's Tmall (2015), a contract with a rival platform; it does not license its own store",
-              "India: a joint venture with Catamaran Ventures owned Cloudtail, for years its largest seller (ended 2022)",
-              "built: Amazon.in (2013)\nbought: Joyo.com, China (2004), Souq.com, Gulf (2017)"],
-    ea_note="One rung per country, not one for the firm: Amazon bought where speed and local know-how mattered, built where the law "
-            "shaped the model, and does not license its own store.",
-    ea_desc="Description: the entry-mode staircase filled with Amazon's moves: cross-border sales to China, a store on Tmall, a joint venture in "
-            "India that owned its largest seller, Amazon.in built from scratch, and Joyo.com and Souq.com bought.",
     # case: compare
     eb_cols=["Control", "Commitment", "Speed", "Know-how", "Risk"], eb_verdict="Verdict",
     eb_lv={"h": "High", "m": "Medium", "l": "Low"},
-    eb_rows=[("China, 2004", "bought Joyo.com", "hmhhm", "red", "fast, but run with the US model: right mode, wrong strategy (9.2.1)"),
+    eb_rows=[("China, 2004", "bought Joyo.com", "hmhhm", "red", "fast, but run with the US model: right mode, wrong strategy"),
              ("India, 2013", "built Amazon.in", "hhlmh", "green", "the law set the model; slow, but control kept: a leader"),
              ("Gulf, 2017", "bought Souq.com", "hhhhm", "green", "speed and local know-how; Amazon.ae (2019), then Saudi Arabia and Egypt")],
     eb_note="Control, commitment and risk rise together; speed and local know-how decide between modes with similar control.",
@@ -203,18 +183,6 @@ W["en"].update(
     cg_pair="Always for a pair: from the home country to the host",
     cg_desc="Description: the four CAGE distances as rows, cultural, administrative, geographic and economic; for each, what makes it grow and "
             "the industries it hurts most; at the top, the reminder that distance is measured for a pair of countries.",
-    # case: scoring the pairs
-    cc_cols=["US → India", "US → China"], cc_lv={"h": "High", "m": "Medium", "l": "Low"},
-    cc_rows=[("C", "Cultural", [("h", "22 official languages; little trust in paying online"), ("h", "another language; shopping by chatting and browsing")]),
-             ("A", "Administrative", [("h", "foreign firms may run only a marketplace; rules tightened 2019"),
-                                      ("h", "internet rules, local champions, US–China tensions")]),
-             ("G", "Geographic", [("m", "12½ to 13½ hours' time gap with Seattle; vast, weak roads, vague addresses"),
-                                  ("m", "far from Seattle, but goods made locally")]),
-             ("E", "Economic", [("h", "income per head about 1/30 of the US; few credit cards"),
-                                ("m", "income about 1/6 of the US; rivals' mobile pay and delivery")])],
-    cc_bite="For online retail the rules (A) and shopping habits (C) bite hardest; E decides price and payment.",
-    cc_desc="Description: CAGE scores from the US to India and to China, coloured low, medium or high with evidence: India high on cultural, "
-            "administrative and economic distance and medium on geographic; China high on cultural and administrative, medium on the others.",
     # case: economic distance worked
     ce_t="Income per head, 2023 (approx., $ thousand)",
     ce_bars=[("US", 82, "blue"), ("China", 12.6, "purple"), ("India", 2.5, "orange")],
@@ -222,18 +190,6 @@ W["en"].update(
           ("Ratio", "about **33 times** heavier in India"), ("So", "adapt **basket, price and payment**")],
     ce_desc="Description: bars of income per head in 2023, about 82 thousand dollars in the US, 12.6 in China and 2.5 in India; right, the same "
             "20-dollar purchase is 0.09 days of income in the US and 2.9 days in India, about 33 times heavier.",
-    # case: closing each distance
-    cf_h=["Distance", "In India", "What Amazon changed"],
-    cf_rows=[("C", "Cultural", "many languages; first-time online buyers who distrust paying in advance",
-              "a Hindi site (2018) and four more Indian languages (2020); assisted-shopping points"),
-             ("A", "Administrative", "foreign firms may run only a marketplace; rules tightened in 2019",
-              "a marketplace of Indian sellers; stakes in sellers cut to comply"),
-             ("G", "Geographic", "a vast country, weak roads, incomplete addresses, small towns",
-              "its own delivery network, plus local shops as delivery and pick-up points"),
-             ("E", "Economic", "low incomes, few credit cards, small baskets",
-              "cash on delivery, Amazon Pay over UPI, cheaper ranges")],
-    cf_desc="Description: the four CAGE distances in India and what Amazon changed to close each: languages for culture, a marketplace for "
-            "the rules, its own delivery network and local shops for geography, cash on delivery and UPI for economics.",
 )
 
 # ====================================================================== 9.5 ADDING
@@ -249,16 +205,6 @@ W["en"].update(
              ("G", "Generating knowledge", "Future", "purple", "ideas learned abroad used elsewhere")],
     ad_desc="Description: the value equation, value equals volume times willingness to pay minus cost, plus or minus risk and knowledge; below, "
             "the six ADDING letters, the term each one moves and the test that proves it.",
-    # case: scorecard
-    as_h=["Letter", "Amazon India", "Amazon China (to 2019)"], as_lab=["volume", "cost", "WTP", "industry", "risk", "learning"],
-    as_rows=[("A", "blue", 4, "hundreds of millions of new buyers on the same platform", 1, "share under 1%"),
-             ("D", "orange", 2, "platform shared; delivery and cash built from scratch", 1, "no scale against Alibaba and JD.com"),
-             ("D", "green", 4, "trust: genuine goods, reliable delivery, Prime", 2, "genuine imported goods: the part that survived"),
-             ("I", "fg", 2, "a fight with Flipkart and Reliance; heavy discounts", 1, "two giants set prices and terms"),
-             ("N", "red", 2, "adds regulatory risk; a small part of group sales", 1, "adds risk"),
-             ("G", "purple", 4, "lessons on cash, languages, cheap delivery; engineers", 2, "Chinese sellers on its stores abroad")],
-    as_desc="Description: the ADDING scorecard from 1 to 5 for Amazon India and Amazon China up to 2019, with evidence: India strong on adding "
-            "volume, differentiating and knowledge, weak on industry and risk; China weak on almost every letter.",
     # case: per order
     ao_t="One order on an Indian marketplace (illustrative ₹)",
     ao_today="today: ₹500 basket,\ncash on delivery", ao_after="₹700 basket, prepaid,\ndenser routes",
@@ -353,7 +299,7 @@ W["es"].update(
              ("El compromiso", "Bezos comprometió 2.000 M$ en 2014 y 3.000 M$ más en 2016: **5.000 M$** para construir "
                                "Amazon India")],
     em_so="El crecimiento, la escala y el reloj de un rival justifican la apuesta. Falta a propósito repartir el riesgo: la India añade "
-          "riesgo a Amazon, no lo reparte (la N de ADDING, 9.5.1).",
+          "riesgo a Amazon, no lo reparte (la N de ADDING).",
     em_desc="Descripción: cinco filas, cada una un motivo con la evidencia de Amazon en la India: 1.400 millones de habitantes, una plataforma "
             "que sirve a un mercado más, centros de ingeniería en Bangalore y Hyderabad, los 16.000 millones de dólares que pagó Walmart por "
             "Flipkart en 2018 y los 5.000 millones comprometidos por Amazon; debajo, una conclusión.",
@@ -401,18 +347,6 @@ W["es"].update(
     mx_desc="Descripción: la matriz de internacionalización, presión por reducir costes frente a presión por adaptación local: "
             "estandarización global arriba a la izquierda, transnacional arriba a la derecha, internacional abajo a la izquierda y "
             "multidoméstica abajo a la derecha; a la derecha, qué eleva cada presión.",
-    cm_cn="China", cm_in="India",
-    cm_cn_t="Amazon China, 2004–19", cm_cn_s="respuesta: internacional", cm_in_s="respuesta: transnacional",
-    cm_box=[("China: las dos presiones altas", "Coste: publicar gratis en Taobao, guerras de precios. Adaptación: chat con los vendedores, "
-                                               "pago retenido hasta la entrega, la compra como entretenimiento. **Respuesta:** una tienda "
-                                               "al estilo de EE. UU. dirigida desde Seattle. **Resultado:** cuota inferior al 1%, "
-                                               "marketplace cerrado en 2019.", "red"),
-            ("India: las dos presiones altas", "Coste: clientes sensibles al precio, descuentos de Flipkart. Adaptación: pago contra "
-                                               "reembolso, muchos idiomas, una ley que solo permite un marketplace. **Respuesta:** "
-                                               "plataforma global, tienda local. **Resultado:** uno de los dos líderes.", "green")],
-    cm_desc="Descripción: la matriz con China y la India situadas en el cuadrante transnacional; una flecha roja muestra que Amazon respondió "
-            "a China desde el cuadrante internacional y una marca verde que respondió a la India como transnacional; a la derecha, la "
-            "evidencia de cada país.",
     ci_a="A. Estructura de la oferta: global", ci_a_items=["unas pocas plataformas gigantes: Amazon, Alibaba, JD.com, Walmart con Flipkart",
                                                         "el software, los datos y la logística tienen grandes economías de escala",
                                                         "la misma tecnología sirve a cualquier país"],
@@ -448,17 +382,9 @@ W["es"].update(
     en_desc="Descripción: los cuatro modos de entrada como una escalera ascendente, exportación, licencia o franquicia, alianza o empresa "
             "mixta y filial propia, cada uno con lo que aporta y lo que cuesta; la propiedad y el control suben hacia arriba, la inversión y "
             "el riesgo hacia la derecha; arriba, los criterios para compararlos.",
-    ea_moves=["ventas transfronterizas de productos importados a compradores chinos, mantenidas tras 2019",
-              "una tienda en Tmall, de Alibaba (2015): un contrato con una plataforma rival; no licencia su tienda",
-              "India: empresa mixta con Catamaran Ventures, dueña de Cloudtail, su mayor vendedor durante años (fin en 2022)",
-              "creada: Amazon.in (2013)\ncompradas: Joyo.com, China (2004), Souq.com, Golfo (2017)"],
-    ea_note="Un peldaño por país, no uno para toda la empresa: Amazon compró donde importaban la rapidez y el conocimiento local, "
-            "construyó donde la ley marcaba el modelo y no licencia su propia tienda.",
-    ea_desc="Descripción: la escalera de modos de entrada con los movimientos de Amazon: ventas transfronterizas a China, una tienda en "
-            "Tmall, una empresa mixta en la India dueña de su mayor vendedor, Amazon.in creada desde cero y Joyo.com y Souq.com compradas.",
     eb_cols=["Control", "Compromiso", "Ritmo", "Saber local", "Riesgo"], eb_verdict="Veredicto",
     eb_lv={"h": "Alto", "m": "Medio", "l": "Bajo"},
-    eb_rows=[("China, 2004", "compró Joyo.com", "hmhhm", "red", "rápida, pero gestionada con el modelo de EE. UU.: buen modo, mala estrategia (9.2.1)"),
+    eb_rows=[("China, 2004", "compró Joyo.com", "hmhhm", "red", "rápida, pero gestionada con el modelo de EE. UU.: buen modo, mala estrategia"),
              ("India, 2013", "creó Amazon.in", "hhlmh", "green", "la ley fijó el modelo; lenta, pero con control: un líder"),
              ("Golfo, 2017", "compró Souq.com", "hhhhm", "green", "ritmo y saber local; Amazon.ae (2019), después Arabia Saudí y Egipto")],
     eb_note="Control, compromiso y riesgo suben juntos; el ritmo y el saber local deciden entre modos con un control parecido.",
@@ -488,18 +414,6 @@ W["es"].update(
     cg_pair="Siempre para un par: del país de origen al de destino",
     cg_desc="Descripción: las cuatro distancias de CAGE en filas, cultural, administrativa, geográfica y económica; en cada una, qué la "
             "hace crecer y las industrias a las que más perjudica; arriba, el recordatorio de que la distancia se mide para un par de países.",
-    cc_cols=["EE. UU. → India", "EE. UU. → China"], cc_lv={"h": "Alta", "m": "Media", "l": "Baja"},
-    cc_rows=[("C", "Cultural", [("h", "22 lenguas oficiales; poca confianza en pagar online"), ("h", "otro idioma; se compra chateando y navegando")]),
-             ("A", "Administrativa", [("h", "las empresas extranjeras solo pueden operar un marketplace; normas endurecidas en 2019"),
-                                      ("h", "normas de internet, campeones locales, tensiones EE. UU.–China")]),
-             ("G", "Geográfica", [("m", "12,5 a 13,5 h de diferencia horaria con Seattle; país enorme, malas carreteras, direcciones imprecisas"),
-                                  ("m", "lejos de Seattle, pero los productos se fabrican allí")]),
-             ("E", "Económica", [("h", "renta por habitante de 1/30 de la de EE. UU.; pocas tarjetas de crédito"),
-                                 ("m", "renta de 1/6 de la de EE. UU.; pago móvil y reparto de los rivales")])],
-    cc_bite="En el comercio online pesan más las normas (A) y los hábitos (C); E decide precio y pago.",
-    cc_desc="Descripción: puntuación CAGE de EE. UU. a la India y a China, coloreada baja, media o alta con evidencia: la India alta en "
-            "distancia cultural, administrativa y económica y media en la geográfica; China alta en la cultural y la administrativa y media "
-            "en las demás.",
     ce_t="Renta por habitante, 2023 (aprox., miles de $)",
     ce_bars=[("EE. UU.", 82, "blue"), ("China", 12.6, "purple"), ("India", 2.5, "orange")],
     ce_r=[("Renta por habitante al día", "EE. UU. 82.000 / 365 = **225 $**; India **6,85 $**"),
@@ -507,18 +421,6 @@ W["es"].update(
           ("Proporción", "unas **33 veces** más pesada en la India"), ("Por tanto", "adaptar **cesta, precio y forma de pago**")],
     ce_desc="Descripción: barras de renta por habitante en 2023, unos 82.000 dólares en EE. UU., 12.600 en China y 2.500 en la India; a la "
             "derecha, la misma compra de 20 dólares supone 0,09 días de renta en EE. UU. y 2,9 días en la India, unas 33 veces más.",
-    cf_h=["Distancia", "En la India", "Qué cambió Amazon"],
-    cf_rows=[("C", "Cultural", "muchos idiomas; compradores primerizos que desconfían de pagar por adelantado",
-              "una web en hindi (2018) y otros cuatro idiomas indios (2020); puntos de compra asistida"),
-             ("A", "Administrativa", "las empresas extranjeras solo pueden operar un marketplace; normas endurecidas en 2019",
-              "un marketplace de vendedores indios; participaciones en vendedores reducidas para cumplir"),
-             ("G", "Geográfica", "un país enorme, malas carreteras, direcciones incompletas, pueblos pequeños",
-              "su propia red de reparto y tiendas de barrio como puntos de entrega y recogida"),
-             ("E", "Económica", "rentas bajas, pocas tarjetas de crédito, cestas pequeñas",
-              "pago contra reembolso, Amazon Pay sobre UPI, gamas más baratas")],
-    cf_desc="Descripción: las cuatro distancias CAGE en la India y lo que cambió Amazon para acortar cada una: idiomas para la cultural, un "
-            "marketplace para las normas, su propia red de reparto y tiendas de barrio para la geográfica, pago contra reembolso y UPI para "
-            "la económica.",
     # ---- 9.5
     ad_eq=[("Valor =", None), ("Volumen", "blue"), ("× (", None), ("DAP", "green"), ("−", None), ("Coste", "orange"), (")", None),
            ("± riesgo", "red"), ("+ conocimiento", "purple")],
@@ -531,16 +433,6 @@ W["es"].update(
              ("G", "Generar conocimiento", "Futuro", "purple", "lo aprendido fuera se usa en otros países")],
     ad_desc="Descripción: la ecuación del valor, valor igual a volumen por disposición a pagar menos coste, más o menos riesgo y "
             "conocimiento; debajo, las seis letras de ADDING, el término que mueve cada una y la prueba que la demuestra.",
-    as_h=["Letra", "Amazon India", "Amazon China (hasta 2019)"],
-    as_lab=["volumen", "coste", "DAP", "industria", "riesgo", "aprendizaje"],
-    as_rows=[("A", "blue", 4, "cientos de millones de nuevos compradores", 1, "cuota inferior al 1%"),
-             ("D", "orange", 2, "plataforma compartida; reparto y cobro desde cero", 1, "sin escala frente a Alibaba y JD.com"),
-             ("D", "green", 4, "confianza: auténticos, entrega fiable, Prime", 2, "importados auténticos: la parte que sobrevivió"),
-             ("I", "fg", 2, "pelea con Flipkart y Reliance; descuentos", 1, "dos gigantes fijan precios y condiciones"),
-             ("N", "red", 2, "añade riesgo regulatorio; poco peso en el grupo", 1, "añade riesgo"),
-             ("G", "purple", 4, "lecciones de efectivo, idiomas y reparto barato", 2, "vendedores chinos en sus tiendas de fuera")],
-    as_desc="Descripción: la ficha ADDING de 1 a 5 para Amazon India y para Amazon China hasta 2019, con evidencia: la India fuerte en "
-            "aumentar el volumen, diferenciar y conocimiento, débil en industria y riesgo; China débil en casi todas las letras.",
     ao_t="Un pedido en un marketplace indio (₹, ilustrativo)",
     ao_today="hoy: cesta de 500 ₹,\ncontra reembolso", ao_after="cesta de 700 ₹, prepago,\nrutas más densas",
     ao_rev="ingreso", ao_cost="coste",
@@ -596,6 +488,135 @@ W["es"].update(
     ct_desc="Descripción: el test CATs para tres cosas que Amazon obtuvo fuera: Souq.com supera los tres; la empresa mixta india y la tienda "
             "en Tmall son complementarias, pero no son apropiables ni transferibles.",
 )
+
+
+# ====================================================================== redesigned case slides: their words
+W["en"].update(
+    # 9.2 case: the same two pressures, two answers, two results
+    cm_top="China and India: cost pressure high and adaptation pressure high, so both called for a transnational answer",
+    cm_call="the pressures called for", cm_ans="Amazon answered",
+    cm_rows=[("China, 2004–19", "red", "Transnational", "International", "≠",
+              "a store run much like the US one, with the key decisions taken in Seattle",
+              "< 1%", "market share when the domestic marketplace closed, 2019"),
+             ("India, from 2013", "green", "Transnational", "Transnational", "=",
+              "the global platform with an Indian store: cash on delivery, Indian languages, local shops",
+              "1 of 2", "one of the two market leaders, with Flipkart")],
+    cm_desc="Description: China and India both face high cost pressure and high adaptation pressure, which call for a transnational answer. "
+            "Amazon answered China as an international firm, a US-style store run from Seattle, and ended with under 1 percent of the market "
+            "and its marketplace closed in 2019; it answered India as a transnational and became one of the two leaders.",
+    # 9.3 case: the rung used in each market, over time
+    ea_leg=[("exp", "Export"), ("con", "Contract (licence, franchise, store)"), ("jv", "Joint venture"), ("own", "Own subsidiary")],
+    ea_lanes=["China", "India", "Gulf"],
+    ea_ev=[(0, 2004, "own", "bought Joyo.com", "up"), (0, 2015, "con", "store on Alibaba's Tmall", "up"),
+           (0, 2019, "exp", "domestic marketplace closed;\ncross-border sales kept", "down"),
+           (1, 2013, "own", "built Amazon.in", "up"),
+           (2, 2017, "own", "bought Souq.com", "up"), (2, 2019, "own", "Amazon.ae", "down"),
+           (2, 2020.5, "own", "Saudi Arabia, Egypt", "upend")],
+    ea_jv=(1, 2014, 2022, "joint venture with Catamaran (Cloudtail), to 2022"),
+    ea_note="The rung is chosen country by country, and it changes as the firm learns and the rules move.",
+    ea_desc="Description: a timeline from 2004 to 2022 with one lane per market, each move coloured by its rung: China, Joyo.com bought in "
+            "2004, a store on Tmall in 2015 and, from 2019, cross-border sales only; India, Amazon.in built in 2013 and a joint venture that "
+            "owned Cloudtail until 2022; the Gulf, Souq.com bought in 2017, Amazon.ae in 2019, then Saudi Arabia and Egypt.",
+    # 9.4 case: the CAGE profiles of two pairs
+    cc_leg=[("orange", "US → India"), ("purple", "US → China")],
+    cc_rings="rings: low, medium, high distance",
+    cc_ax=[("C", "Cultural", "22 official languages; little trust in paying online", "shopping by chatting with sellers and browsing"),
+           ("A", "Administrative", "only a marketplace allowed; rules tightened in 2019", "its own internet rules and local champions"),
+           ("G", "Geographic", "vast, weak roads, vague addresses", "far from Seattle, but goods made locally"),
+           ("E", "Economic", "1/30 of US income; few cards", "1/6 of US income")],
+    cc_in="India", cc_cn="China",
+    cc_bite="For online retail the rules (A) and shopping habits (C) bite hardest; E sets India apart.",
+    cc_desc="Description: a radar of the four CAGE distances, cultural at the top, administrative right, geographic bottom, economic left. "
+            "The US to India profile is high on cultural, administrative and economic distance and medium on geographic; the US to China "
+            "profile is high on cultural and administrative and medium on geographic and economic; the evidence sits next to each axis.",
+    # 9.4 case: India's changes, one lane per distance
+    cf_t="Amazon India, 2013–2020: each change on the lane of the distance it shortened",
+    cf_lanes=[("C", "Cultural", "blue"), ("A", "Administrative", "orange"), ("G", "Geographic", "green"), ("E", "Economic", "purple")],
+    cf_ev=[(0, 2018, "the site in Hindi", "up"), (0, 2020, "four more Indian languages", "downend"),
+           (1, 2013, "a marketplace of Indian sellers", "upstart"), (1, 2019, "stakes in sellers cut to meet the rules", "upend"),
+           (2, 2015, "local shops as pick-up and delivery points", "up"),
+           (3, 2013, "cash on delivery", "upstart"), (3, 2016, "Prime at an Indian price", "up"), (3, 2019, "Amazon Pay over UPI", "up")],
+    cf_note="Every distance got its own change, and the changes took seven years.",
+    cf_desc="Description: four lanes, one per CAGE distance, on a timeline from 2013 to 2020: cultural, the site in Hindi in 2018 and four "
+            "more Indian languages in 2020; administrative, a marketplace of Indian sellers in 2013 and stakes in sellers cut in 2019; "
+            "geographic, local shops as pick-up and delivery points in 2015; economic, cash on delivery in 2013, Prime at an Indian price in "
+            "2016 and Amazon Pay over UPI in 2019.",
+    # 9.5 case: two score profiles
+    as_cols=[("Amazon India", "orange"), ("Amazon China, to 2019", "purple")],
+    as_lab=["volume", "cost", "WTP", "industry", "risk", "learning"],
+    as_tags=[{0: "new buyers", 2: "trust, Prime", 5: "cash, languages"}, {2: "imported goods", 5: "Chinese sellers"}],
+    as_strong="strong letter (4 or 5)",
+    as_verdict=[("Three strong letters, A, D (trust) and G: the case rests on them", "green"),
+                ("No strong letter: the domestic marketplace closed in 2019", "red")],
+    as_desc="Description: two bar charts of ADDING scores from 1 to 5. Amazon India: adding volume 4, decreasing costs 2, differentiating "
+            "4, improving industry 2, normalising risk 2, generating knowledge 4. Amazon China up to 2019: 1, 1, 2, 1, 1, 2. A dashed line "
+            "marks a strong letter at 4.",
+)
+W["es"].update(
+    cm_top="China y la India: presión por costes alta y presión por adaptación alta; las dos pedían una respuesta transnacional",
+    cm_call="lo que pedían las presiones", cm_ans="lo que hizo Amazon",
+    cm_rows=[("China, 2004–19", "red", "Transnacional", "Internacional", "≠",
+              "una tienda casi igual que la de EE. UU., con las decisiones clave tomadas en Seattle",
+              "< 1%", "cuota de mercado al cerrar el marketplace nacional, 2019"),
+             ("India, desde 2013", "green", "Transnacional", "Transnacional", "=",
+              "la plataforma global con una tienda india: pago contra reembolso, idiomas indios, tiendas de barrio",
+              "1 de 2", "uno de los dos líderes del mercado, con Flipkart")],
+    cm_desc="Descripción: China y la India sufren presión por costes alta y presión por adaptación alta, que piden una respuesta "
+            "transnacional. Amazon respondió a China como internacional, con una tienda al estilo de EE. UU. dirigida desde Seattle, y acabó "
+            "con menos del 1 por ciento del mercado y el marketplace cerrado en 2019; a la India respondió como transnacional y llegó a ser "
+            "uno de los dos líderes.",
+    ea_leg=[("exp", "Exportación"), ("con", "Contrato (licencia, franquicia, tienda)"), ("jv", "Empresa mixta"), ("own", "Filial propia")],
+    ea_lanes=["China", "India", "Golfo"],
+    ea_ev=[(0, 2004, "own", "compró Joyo.com", "up"), (0, 2015, "con", "tienda en Tmall, de Alibaba", "up"),
+           (0, 2019, "exp", "marketplace nacional cerrado;\nventas transfronterizas mantenidas", "down"),
+           (1, 2013, "own", "creó Amazon.in", "up"),
+           (2, 2017, "own", "compró Souq.com", "up"), (2, 2019, "own", "Amazon.ae", "down"),
+           (2, 2020.5, "own", "Arabia Saudí, Egipto", "upend")],
+    ea_jv=(1, 2014, 2022, "empresa mixta con Catamaran (Cloudtail), hasta 2022"),
+    ea_note="El peldaño se elige país a país, y cambia a medida que la empresa aprende y cambian las normas.",
+    ea_desc="Descripción: una línea de tiempo de 2004 a 2022 con un carril por mercado y cada movimiento con el color de su peldaño: China, "
+            "Joyo.com comprada en 2004, una tienda en Tmall en 2015 y, desde 2019, solo ventas transfronterizas; la India, Amazon.in creada en "
+            "2013 y una empresa mixta dueña de Cloudtail hasta 2022; el Golfo, Souq.com comprada en 2017, Amazon.ae en 2019 y después Arabia "
+            "Saudí y Egipto.",
+    cc_leg=[("orange", "EE. UU. → India"), ("purple", "EE. UU. → China")],
+    cc_rings="anillos: distancia baja, media, alta",
+    cc_ax=[("C", "Cultural", "22 lenguas oficiales; poca confianza en pagar online", "se compra chateando con el vendedor y navegando"),
+           ("A", "Administrativa", "solo se permite un marketplace; normas endurecidas en 2019", "normas de internet propias y campeones locales"),
+           ("G", "Geográfica", "país enorme, malas carreteras, direcciones imprecisas", "lejos de Seattle, pero se fabrica allí"),
+           ("E", "Económica", "1/30 de la renta de EE. UU.;\npocas tarjetas", "1/6 de la renta de EE. UU.")],
+    cc_in="India", cc_cn="China",
+    cc_bite="En el comercio online pesan más las normas (A) y los hábitos (C); la E separa a la India.",
+    cc_desc="Descripción: un radar de las cuatro distancias CAGE, cultural arriba, administrativa a la derecha, geográfica abajo y económica "
+            "a la izquierda. El perfil de EE. UU. a la India es alto en distancia cultural, administrativa y económica y medio en la "
+            "geográfica; el de EE. UU. a China es alto en la cultural y la administrativa y medio en la geográfica y la económica; la "
+            "evidencia acompaña a cada eje.",
+    cf_t="Amazon India, 2013–2020: cada cambio en el carril de la distancia que acortó",
+    cf_lanes=[("C", "Cultural", "blue"), ("A", "Administrativa", "orange"), ("G", "Geográfica", "green"), ("E", "Económica", "purple")],
+    cf_ev=[(0, 2018, "la web en hindi", "up"), (0, 2020, "otros cuatro idiomas indios", "downend"),
+           (1, 2013, "un marketplace de vendedores indios", "upstart"), (1, 2019, "participaciones en vendedores recortadas", "upend"),
+           (2, 2015, "tiendas de barrio como puntos de recogida y entrega", "up"),
+           (3, 2013, "pago contra reembolso", "upstart"), (3, 2016, "Prime a precio indio", "up"), (3, 2019, "Amazon Pay sobre UPI", "up")],
+    cf_note="Cada distancia tuvo su propio cambio, y los cambios llevaron siete años.",
+    cf_desc="Descripción: cuatro carriles, uno por distancia CAGE, en una línea de tiempo de 2013 a 2020: cultural, la web en hindi en 2018 "
+            "y otros cuatro idiomas indios en 2020; administrativa, un marketplace de vendedores indios en 2013 y participaciones en "
+            "vendedores recortadas en 2019; geográfica, tiendas de barrio como puntos de recogida y entrega en 2015; económica, pago contra "
+            "reembolso en 2013, Prime a precio indio en 2016 y Amazon Pay sobre UPI en 2019.",
+    as_cols=[("Amazon India", "orange"), ("Amazon China, hasta 2019", "purple")],
+    as_lab=["volumen", "coste", "DAP", "industria", "riesgo", "aprendizaje"],
+    as_tags=[{0: "compradores", 2: "confianza, Prime", 5: "efectivo, idiomas"}, {2: "importados", 5: "vendedores chinos"}],
+    as_strong="letra fuerte (4 o 5)",
+    as_verdict=[("Tres letras fuertes, A, D (confianza) y G: el caso se apoya en ellas", "green"),
+                ("Ninguna letra fuerte: el marketplace nacional cerró en 2019", "red")],
+    as_desc="Descripción: dos gráficos de barras con la puntuación ADDING de 1 a 5. Amazon India: aumentar el volumen 4, disminuir costes 2, "
+            "diferenciar 4, mejorar la industria 2, normalizar el riesgo 2, generar conocimiento 4. Amazon China hasta 2019: 1, 1, 2, 1, 1, 2. "
+            "Una línea discontinua marca una letra fuerte en el 4.",
+)
+
+# scores read from the case (1 to 5 for ADDING; 1 low to 3 high for CAGE), the same in both languages
+ADD_SC = [[4, 2, 4, 2, 2, 4], [1, 1, 2, 1, 1, 2]]
+ADD_C = ["blue", "orange", "green", "fg", "red", "purple"]
+CAGE_SC = [[3, 3, 2, 3], [3, 3, 2, 2]]
+RUNG = {"exp": "muted", "con": "blue", "jv": "purple", "own": "green"}
 
 
 # ====================================================================== drawing helpers
@@ -756,24 +777,24 @@ def fig_matrix_frame(L):
 
 
 def ex_matrix(L):
-    """Case: China and India placed on the matrix, and the strategy Amazon followed in each."""
+    """Case: the same two high pressures in China and India, the strategy Amazon answered with in each, and the result."""
     w = W[L]
-    s = Svg(640, 318, w["cm_desc"])
-    pos, cw, ch = _quad(s, w, 84, 12, 272, 250, text=False)
-    tx, ty = pos["tr"]
-    bx, by = pos["bl"]
-    cn, ind = (tx + cw * 0.28, ty + ch * 0.38), (tx + cw * 0.74, ty + ch * 0.6)
-    s.circle(cn[0], cn[1], 7, tone="solid_red")
-    s.text(cn[0] + 11, cn[1] + 4, w["cm_cn"], size=10.5, bold=True, color="red", anchor="start")
-    s.circle(ind[0], ind[1], 7, tone="solid_green")
-    s.text(ind[0] - 11, ind[1] + 4, w["cm_in"], size=10.5, bold=True, color="green", anchor="end")
-    s.text(tx + cw - 6, ind[1] + 24, w["cm_in_s"], size=9, color="green", anchor="end")
-    px, py = bx + cw / 2, by + ch * 0.62
-    s.pill(px, py - 10, w["cm_cn_t"], tone="red", size=9.5, anchor="middle")
-    s.text(px, py + 22, w["cm_cn_s"], size=9, color="red")
-    s.arrow(px + 30, py - 12, cn[0] - 6, cn[1] + 8, color="red", sw=1.4, dash="4 3", curve=-20)
-    for i, (t, txt, tone) in enumerate(w["cm_box"]):
-        _box(s, 372, 12 + i * 128, 254, 122, txt, tone=tone, title=t, size=9.5, title_size=10.5, align="start", pad=10)
+    s = Svg(640, 304, w["cm_desc"])
+    _box(s, 14, 8, 612, 38, w["cm_top"], tone="blue", size=10.5, bold=True)
+    for p, (name, tone, call, ans, sign, detail, big, res) in enumerate(w["cm_rows"]):
+        x, y = 14 + p * 316, 58
+        s.rect(x, y, 296, 238, fill="white", stroke=tone, rx=8, sw=1.4)
+        s.text(x + 14, y + 22, name, size=12.5, bold=True, color=tone, anchor="start")
+        s.text(x + 72, y + 44, w["cm_call"], size=9, color="muted")
+        s.text(x + 224, y + 44, w["cm_ans"], size=9, color="muted")
+        _box(s, x + 14, y + 50, 116, 32, call, tone="grey", size=11, bold=True)
+        s.circle(x + 148, y + 66, 12, tone="solid_" + tone)
+        s.text(x + 148, y + 66, sign, size=15, bold=True, color="#ffffff", valign="middle")
+        _box(s, x + 166, y + 50, 116, 32, ans, tone="solid_" + tone, size=11, bold=True)
+        _box(s, x + 14, y + 92, 268, 54, detail, tone=tone, size=10, align="start", pad=10)
+        s.arrow(x + 148, y + 150, x + 148, y + 168, color=tone, sw=1.6)
+        s.text(x + 66, y + 214, big, size=30, bold=True, color=tone)
+        _box(s, x + 124, y + 176, 160, 56, res, tone="none", size=10, align="start", pad=4)
     return s.render()
 
 
@@ -848,15 +869,38 @@ def fig_entry_frame(L):
 
 
 def ex_entry_ladder(L):
-    """Case: the same staircase filled with Amazon's moves."""
+    """Case: Amazon's entries market by market on a timeline, each move coloured by its rung of the ladder."""
     w = W[L]
-    s = Svg(640, 338, w["ea_desc"])
-    _stairs(s, w, w["ea_moves"], tones=["grey", "blue", "purple", "green"], bh=68, y0=242, dy=70)
-    _box(s, 54, 14, 330, 66, w["ea_note"], tone="white", size=10, align="start", pad=10)
-    s.arrow(36, 312, 36, 24, color="muted", sw=1.2)
-    s.vtext(24, 170, w["en_y"], size=10.5)
-    s.arrow(54, 318, 630, 318, color="muted", sw=1.2)
-    s.text(342, 334, w["en_x"], size=10.5, bold=True)
+    s = Svg(640, 322, w["ea_desc"])
+    x = 14
+    for k, t in w["ea_leg"]:
+        s.circle(x + 6, 15, 6, fill=C[RUNG[k]], stroke=C[RUNG[k]])
+        s.text(x + 17, 19, t, size=10, color="muted", anchor="start")
+        x += 17 + text_width(t, 10) + 22
+    X0, X1 = 96, 618
+    X = lambda yr: X0 + (yr - 2003) * (X1 - X0) / 20
+    lanes = [86, 164, 242]
+    for yr in range(2004, 2023, 4):
+        s.line(X(yr), 44, X(yr), 282, color="light", sw=1)
+        s.text(X(yr), 298, str(yr), size=10, color="muted")
+    s.line(X0, 282, X1, 282, color="muted")
+    for i, nm in enumerate(w["ea_lanes"]):
+        s.text(14, lanes[i] + 4, nm, size=12, bold=True, anchor="start")
+        s.line(X0, lanes[i], X1, lanes[i], color="line", sw=1.4)
+    lane, a, b, lab = w["ea_jv"]
+    y = lanes[lane]
+    s.rect(X(a), y - 5, X(b) - X(a), 10, fill=C["purple"], stroke=C["purple"], rx=5)
+    s.text((X(a) + X(b)) / 2, y + 22, lab, size=9.5, color="purple", bold=True)
+    for lane, yr, k, lab, pos in w["ea_ev"]:
+        y, x = lanes[lane], X(yr)
+        c = RUNG[k]
+        s.circle(x, y, 7, fill=C[c], stroke="#ffffff", sw=1.5)
+        n = lab.count("\n") + 1
+        anchor = "end" if pos.endswith("end") else ("start" if pos.endswith("start") else "middle")
+        tx = {"end": X1 + 8, "start": x - 6, "middle": x}[anchor]
+        ty = y - 14 - (n - 1) * 12.5 if pos.startswith("up") else y + 22
+        s.text(tx, ty, lab, size=10, bold=True, color="fg" if c == "muted" else c, anchor=anchor)
+    s.text(320, 316, w["ea_note"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -930,19 +974,43 @@ def fig_cage_frame(L):
 
 
 def ex_cage_grid(L):
-    """Case: CAGE scores from the US to India and to China, with evidence."""
+    """Case: the CAGE profiles of the pairs US → India and US → China drawn as a radar, with the evidence beside each axis."""
     w = W[L]
-    s = Svg(640, 322, w["cc_desc"])
-    cx = [118, 374]
-    for x, c in zip(cx, w["cc_cols"]):
-        s.text(x + 126, 18, c, size=11, bold=True)
-    tone = {"l": "green", "m": "orange", "h": "red"}
-    for i, (l, name, cells) in enumerate(w["cc_rows"]):
-        y = 28 + i * 64
-        _letter(s, 14, y, 58, l, name)
-        for x, (lv, ev) in zip(cx, cells):
-            _box(s, x, y, 252, 58, ev, tone=tone[lv], title=w["cc_lv"][lv], size=10, title_size=10.5, align="start", pad=14)
-    _box(s, 14, 288, 612, 30, w["cc_bite"], tone="blue", size=10.5, bold=True)
+    s = Svg(640, 334, w["cc_desc"])
+    cx, cy, R = 320, 158, 86
+    dirs = [(0, -1), (1, 0), (0, 1), (-1, 0)]          # C top, A right, G bottom, E left
+    for k in (1, 2, 3):
+        r = R * k / 3
+        s.polygon([(cx + dx * r, cy + dy * r) for dx, dy in dirs], fill="white", stroke="light", sw=1)
+    for dx, dy in dirs:
+        s.line(cx, cy, cx + dx * R, cy + dy * R, color="line", sw=1)
+    for (tone, _), sc, dash in zip(w["cc_leg"], CAGE_SC, (False, "6 3")):
+        pts = [(cx + dx * R * v / 3, cy + dy * R * v / 3) for (dx, dy), v in zip(dirs, sc)]
+        s.polygon(pts, fill=C[tone], stroke="none", opacity=0.13)
+        s.path("M" + " L".join("%.1f,%.1f" % p for p in pts) + " Z", color=tone, sw=2.2, dash=dash)
+        for px, py in pts:
+            s.circle(px, py, 3.6, fill=C[tone], stroke="#ffffff", sw=1)
+    for j, (tone, t) in enumerate(w["cc_leg"]):
+        s.line(14, 14 + j * 17, 36, 14 + j * 17, color=tone, sw=2.4, dash="6 3" if j else False)
+        s.text(42, 18 + j * 17, t, size=10, bold=True, color=tone, anchor="start")
+    s.text(14, 52, w["cc_rings"], size=9, color="muted", anchor="start")
+    for i, (l, name, ev_in, ev_cn) in enumerate(w["cc_ax"]):
+        lines = [("**%s %s**" % (l, name), "fg")]
+        wide = 330 if i in (0, 2) else 196
+        for who, ev, tone in ((w["cc_in"], ev_in, "orange"), (w["cc_cn"], ev_cn, "purple")):
+            lines += [(ln, tone) for ln in wrap("**%s:** %s" % (who, ev), wide, 9.5)]
+        h = len(lines) * 12.5
+        if i == 0:
+            x, y0, anchor = cx, cy - R - 14 - h, "middle"
+        elif i == 2:
+            x, y0, anchor = cx, cy + R + 8, "middle"
+        elif i == 1:
+            x, y0, anchor = cx + R + 16, cy - h / 2, "start"
+        else:
+            x, y0, anchor = cx - R - 16, cy - h / 2, "end"
+        for j, (ln, tone) in enumerate(lines):
+            s.text(x, y0 + 11 + j * 12.5, ln, size=11 if j == 0 else 9.5, color=tone, anchor=anchor)
+    _box(s, 14, 300, 612, 28, w["cc_bite"], tone="blue", size=10.5, bold=True)
     return s.render()
 
 
@@ -963,17 +1031,30 @@ def ex_cage_econ(L):
 
 
 def ex_cage_fix(L):
-    """Case: what Amazon changed in India to close each distance."""
+    """Case: Amazon India's changes from 2013 to 2020, each on the lane of the CAGE distance it shortened."""
     w = W[L]
-    s = Svg(640, 300, w["cf_desc"])
-    for x, t in [(14, w["cf_h"][0]), (118, w["cf_h"][1]), (382, w["cf_h"][2])]:
-        s.text(x, 18, t, size=10.5, bold=True, color="muted", anchor="start")
-    for i, (l, name, india, fix) in enumerate(w["cf_rows"]):
-        y = 28 + i * 66
-        _letter(s, 14, y, 60, l, name)
-        _box(s, 118, y, 256, 60, india, tone="white", size=10, align="start", pad=13)
-        s.arrow(376, y + 30, 381, y + 30, color="green", sw=1.4)
-        _box(s, 384, y, 242, 60, fix, tone="green", size=10, align="start", pad=13)
+    s = Svg(640, 304, w["cf_desc"])
+    s.text(14, 18, w["cf_t"], size=11, bold=True, anchor="start")
+    X0, X1 = 150, 600
+    X = lambda yr: X0 + (yr - 2013) * (X1 - X0) / 7
+    lanes = [64, 120, 176, 232]
+    for yr in range(2013, 2021):
+        s.line(X(yr), 36, X(yr), 256, color="light", sw=1)
+        s.text(X(yr), 272, str(yr), size=10, color="muted")
+    s.line(X0 - 12, 256, X1 + 12, 256, color="muted")
+    for i, (l, nm, tone) in enumerate(w["cf_lanes"]):
+        y = lanes[i]
+        s.line(X0 - 12, y, X1 + 12, y, color="line", sw=1.4)
+        s.circle(26, y, 11, fill=C[tone], stroke=C[tone])
+        s.text(26, y, l, size=12, bold=True, color="#ffffff", valign="middle")
+        s.text(44, y + 4, nm, size=10.5, bold=True, color=tone, anchor="start")
+    for lane, yr, lab, pos in w["cf_ev"]:
+        y, x, tone = lanes[lane], X(yr), w["cf_lanes"][lane][2]
+        s.circle(x, y, 6.5, fill=C[tone], stroke="#ffffff", sw=1.5)
+        anchor = "end" if pos.endswith("end") else ("start" if pos.endswith("start") else "middle")
+        tx = {"end": X1 + 26, "start": x - 6, "middle": x}[anchor]
+        s.text(tx, y - 12 if pos.startswith("up") else y + 21, lab, size=10, bold=True, color=tone, anchor=anchor)
+    s.text(320, 294, w["cf_note"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -1010,21 +1091,31 @@ def fig_adding_frame(L):
 
 
 def ex_adding_score(L):
-    """Case: the ADDING scorecard for Amazon India and Amazon China (to 2019), scores 1 to 5 with evidence."""
+    """Case: the ADDING scores of Amazon India and Amazon China (to 2019) as two bar profiles, with the bar for a strong letter."""
     w = W[L]
-    s = Svg(640, 304, w["as_desc"])
-    hx = [14, 60, 366]
-    for x, h in zip(hx, w["as_h"]):
-        s.text(x, 18, h, size=10.5, anchor="start", bold=True, color="muted")
-    for i, (l, c, a, at, b, bt) in enumerate(w["as_rows"]):
-        y = 26 + i * 46
-        s.rect(10, y, 620, 42, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
-        s.text(28, y + 22, l, size=16, bold=True, color=c)
-        s.text(28, y + 36, w["as_lab"][i], size=8, color="muted")
-        for x0, sc, txt in [(60, a, at), (366, b, bt)]:
-            for k in range(5):
-                s.circle(x0 + 6 + k * 13, y + 12, 4.5, fill=C[c] if k < sc else "white", stroke=C[c], sw=1.2)
-            s.text(x0, y + 33, txt, size=9.5, anchor="start")
+    s = Svg(640, 300, w["as_desc"])
+    base, k, pw = 204, 24, 292
+    for p, ((name, tone), sc, tags) in enumerate(zip(w["as_cols"], ADD_SC, w["as_tags"])):
+        x0 = 14 + p * 320
+        s.text(x0, 20, name, size=12, bold=True, color=tone, anchor="start")
+        s.line(x0, 37, x0 + 22, 37, color="muted", sw=1.2, dash="5 3")
+        s.text(x0 + 28, 41, w["as_strong"], size=9.5, color="muted", anchor="start")
+        for v in range(1, 6):
+            s.line(x0, base - v * k, x0 + pw, base - v * k, color="light", sw=1)
+        s.line(x0, base - 4 * k, x0 + pw, base - 4 * k, color="muted", sw=1.2, dash="5 3")
+        s.line(x0, base, x0 + pw, base, color="muted")
+        slot = pw / 6
+        for i, v in enumerate(sc):
+            bx, c = x0 + slot * (i + 0.5), ADD_C[i]
+            s.rect(bx - 15, base - v * k, 30, v * k, fill=C[c], stroke=C[c], rx=2, opacity=0.85)
+            s.text(bx, base - v * k + 15, str(v), size=10.5, bold=True, color="#ffffff")
+            s.text(bx, base + 16, "ADDING"[i], size=13, bold=True, color=c)
+            s.text(bx, base + 29, w["as_lab"][i], size=8.5, color="muted")
+            if i in tags:
+                tw = text_width(tags[i], 9, True)
+                tx = min(max(bx, x0 + tw / 2), x0 + pw + 6 - tw / 2)
+                s.text(tx, base - v * k - 6, tags[i], size=9, bold=True)
+        _box(s, x0, 246, pw, 46, w["as_verdict"][p][0], tone=w["as_verdict"][p][1], size=10, bold=True)
     return s.render()
 
 

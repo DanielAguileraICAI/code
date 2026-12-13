@@ -166,16 +166,16 @@ CHAPTERS = [
                  "best or the leader, orients nothing. The vision is a destination, not a description of today, and confusing it with the mission is "
                  "the most common error in an exam answer."),
                 ("Mission", "The mission is today's reason to exist, and a good one names three elements: what the company does, for whom (the customers "
-                 "or needs it serves) and on what advantage it wins, meaning the resources and capabilities that Unit 4 tests with VRIO (4.3.1). It "
-                 "should also speak to the key stakeholders (2.3.1). A mission that names an outcome instead of an activity, or that could belong to any "
+                 "or needs it serves) and on what advantage it wins, meaning the resources and capabilities that the VRIO test checks. It "
+                 "should also speak to the key stakeholders. A mission that names an outcome instead of an activity, or that could belong to any "
                  "rival, fails the test. Nor is a mission set in stone: it should change when the competitive conditions change."),
                 ("Values", "Values are the few principles that guide behaviour when no rule says what to do, and through them the culture shapes how "
-                 "the strategy is actually carried out; the 7S check them as shared values (10.2.1). A list of virtues is not a set of values: a value "
+                 "the strategy is actually carried out; the 7S check them as shared values. A list of virtues is not a set of values: a value "
                  "is real only when it explains decisions, ideally decisions that cost the company something. A value that no decision reflects is "
                  "decoration, and one that contradicts the mission warns that the two will clash at the first hard choice."),
                 ("Strategic objectives", "Objectives translate the mission into what will be measured: the indicator, the amount and the date. They can "
                  "be financial or not, they should stretch, and they become the benchmark for incentives and control, which is why they need the SMART "
-                 "check (2.2.1). The condition that matters here is traceability: every objective should serve an element of the mission, or the "
+                 "check. The condition that matters here is traceability: every objective should serve an element of the mission, or the "
                  "organisation ends up working hard towards results that nobody chose."),
                 ("Coherence", "The hierarchy works as a chain, so the real test is coherence. Read down to see whether each level makes the one above "
                  "concrete, and read up to see whether every objective and every decision in the case traces back to the mission. A gap anywhere is a "
@@ -194,18 +194,18 @@ CHAPTERS = [
                 "to creativity. El Bulli never published its statements in this form: the levels below are drafted from the case facts, as an exam "
                 "answer would draft them."]),
             figs=[
-                dict(case=True, t="The hierarchy of goals: at El Bulli every level points to creativity, not to covers", fig=B.ex_mvv_chain("en"),
-                     cap="El Bulli's four levels drafted from the case, each with the evidence that supports it.",
-                     side=["Purpose, mission, values and objectives all name creativity, and the objectives count new dishes, not diners: that is what makes the chain coherent."]),
-                dict(case=True, t="Mission: “the best restaurant in the world” fails all three elements, and the case supplies them", fig=B.ex_mission("en"),
+                dict(case=True, t="Purpose and vision: creativity over growth, 1 seat per 250 requests", fig=B.ex_mvv_purpose("en"),
+                     cap="El Bulli's purpose drafted from the case, and four things a restaurant normally pursues that it rules out.",
+                     side=["A purpose earns its place when it rules something out: El Bulli's gave up the demand, a full calendar, a stable menu and profit from the dining room."]),
+                dict(case=True, t="Mission: “the best restaurant in the world” fails all three elements", fig=B.ex_mission("en"),
                      cap="A tempting candidate mission checked element by element, then rewritten with facts from the case.",
                      side=["“Best in the world” is a ranking the guides awarded, so at most it is a vision; the rewrite names the activity, the customers and the creative advantage."]),
-                dict(case=True, t="Values: “creativity before customers” is proved by a decision that costs El Bulli half its year", fig=B.ex_values("en"),
+                dict(case=True, t="Values: “creativity before customers” cost El Bulli half its year", fig=B.ex_values("en"),
                      cap="Two El Bulli values with the decision each explains, what it costs and what it buys (the extra covers are illustrative).",
                      side=["A value earns the name when it costs something: closing half the year gives up covers, and publishing every technique lets rivals copy it."]),
-                dict(case=True, t="Coherence over time: in 2011 El Bulli kept its purpose and values and rewrote its mission", fig=B.ex_mvv_2011("en"),
-                     cap="The four levels before and after the restaurant became a foundation.",
-                     side=["When the restaurant stopped paying its way (2.4.1), the mission and the objectives changed; the purpose and the values are what carried over."]),
+                dict(case=True, t="Mission: in 2011 El Bulli rewrote it and kept purpose and values", fig=B.ex_mvv_2011("en"),
+                     cap="A timeline cut by the day the restaurant closed: what ran across the date and what was rewritten.",
+                     side=["When the restaurant stopped paying its way, the mission and the objectives changed; the purpose and the values are what carried over."]),
             ],
             trap="Do not confuse vision and mission: the vision is the destination, the mission is today's reason to exist (what, for whom, on what "
                  "advantage). And a mission is not permanent: it should change when the conditions change, as El Bulli's did in 2011.",
@@ -232,9 +232,9 @@ CHAPTERS = [
             side=["Three letters are checked by reading the target; achievable and relevant (orange) need analysis. The cascade turns a multi-year objective into quarterly key results."],
             cap="The SMART letters with the test for each, and the levels from a strategic objective down to tasks, drawn without a company.",
             pts=[
-                ("Strategic objectives", "Objectives sit at the bottom of the hierarchy of goals (2.1.1): they turn the mission into amounts and dates. "
+                ("Strategic objectives", "Objectives sit at the bottom of the hierarchy of goals: they turn the mission into amounts and dates. "
                  "They can be financial, such as revenue or margin, or not, such as market share, quality or people, and they should stretch the "
-                 "organisation rather than describe what it would do anyway. They also become the reference for incentives and control (10.6.1), which "
+                 "organisation rather than describe what it would do anyway. They also become the reference for incentives and control, which "
                  "gives them a power the mission does not have: people pursue what they are measured on."),
                 ("The SMART check", "Specific means one variable and one scope, measurable means a unit and a source, and time-bound means a date and a "
                  "date to review; those three can be checked by reading the wording. Achievable and relevant cannot. Achievable needs arithmetic, the "
@@ -246,12 +246,12 @@ CHAPTERS = [
                  "also contrast SMART with FAST goals: frequently discussed, ambitious, specific and transparent."),
                 ("Key results, initiatives and KPIs", "Three things are often confused. A key result is an outcome that proves the objective is met; an "
                  "initiative is work done to move a key result and is simply done or not done; a KPI is an indicator watched all the time, with or "
-                 "without a target, which the Balanced Scorecard links in a strategy map (10.7.1). Writing tasks as key results is the classic "
+                 "without a target, which the Balanced Scorecard links in a strategy map. Writing tasks as key results is the classic "
                  "mistake: a team can finish every task and move no result."),
                 ("What gets measured gets done", "Because rewards follow objectives, a single number invites people to hit it at the expense of "
                  "everything it leaves out: volume at the expense of margin, speed at the expense of quality. The defence is a set of key results that "
                  "guard each other, so that no number can be reached by sacrificing another, with incentives tied to the whole set rather than to one "
-                 "figure. This is where objectives meet the control systems of Unit 10 (10.6.1)."),
+                 "figure. This is where objectives meet the firm's control systems."),
             ],
             how=["Run the five letters on every target in a case, and always compute the A with the case numbers: the growth the target needs against "
                  "what the company has achieved. Then rewrite the target so that it passes, and attach the key results and indicators that will drive it."],
@@ -263,16 +263,16 @@ CHAPTERS = [
                 "and the board saw only sales and margin. Exhibit 1 gives Iberia's sales (€192m) and, for Mexico, a −8.5% operating margin, 35 "
                 "certified installers, 4.8 claims per 100 units and a six-week lead time; the 2% growth for Iberia is an assumption."]),
             figs=[
-                dict(case=True, t="SMART: “30% of revenue abroad by 2027” passes four letters and fails the A", fig=B.ex_smart("en"),
-                     cap="The board's target checked letter by letter, next to a rewrite that passes all five.",
-                     side=["Specific, measurable, relevant and time-bound can be read in the wording; only the arithmetic on the next slide shows that the target is out of reach."]),
-                dict(case=True, t="Achievable: the 2027 target needs four times today's sales abroad in one year", fig=B.ex_achievable("en"),
+                dict(case=True, t="SMART: “30% abroad by 2027” passes four letters and fails the A", fig=B.ex_smart("en"),
+                     cap="The board's target written out, with the words that pass each letter, and a rewrite that passes all five.",
+                     side=["Specific, measurable and time-bound sit in the words, relevant in the mission; only the arithmetic on the next slide shows that the target is out of reach."]),
+                dict(case=True, t="Achievable: the 2027 target needs four times today's sales abroad", fig=B.ex_achievable("en"),
                      cap="Inputs, the arithmetic of the A and the rewrite to 15% by the end of 2028.",
                      side=["Iberia's 70% share fixes the total, so abroad must reach €84m; 15% by 2028 needs about +30% a year, stretching but possible if Mexico stops losing money."]),
-                dict(case=True, t="OKR: “win the trust of Mexican installers” scores 0.73 on three key results", fig=B.ex_okr("en"),
-                     cap="The cascade from the rewritten objective to a quarterly OKR for Mexico, with each key result scored (results illustrative).",
+                dict(case=True, t="OKRs: “win the trust of Mexican installers” scores 0.73", fig=B.ex_okr("en"),
+                     cap="Each key result as a track from its start to its target, the point reached, and the average score (results illustrative).",
                      side=["Each score is (reached − start) / (target − start); an average of 0.73 is a good stretch. The course in Monterrey is an initiative, so it is not scored."]),
-                dict(case=True, t="What gets measured gets done: a units-only bonus made Mexico sell at 30% discounts", fig=B.ex_incentives("en"),
+                dict(case=True, t="Key results: one number sank Mexico's margin; four guard each other", fig=B.ex_incentives("en"),
                      cap="Left, the targets and bonus as the case describes them, and their effects; right, a proposed set of key results that guard each other.",
                      side=["One number was hit at the expense of margin and service; with margin, installers and claims beside sales, no result can be bought by sacrificing another."]),
             ],
@@ -303,11 +303,11 @@ CHAPTERS = [
             pts=[
                 ("Who the stakeholders are", "A stakeholder is any group whose goals depend on the company or that can influence the company's goals: "
                  "inside, shareholders, managers and workers; outside, customers, suppliers, lenders, the state, the community and society. Their goals "
-                 "overlap only in part, so the company is in practice a coalition whose direction is negotiated. The mission (2.1.1) should speak to the "
-                 "key groups, and a strategy that ignores a powerful one will meet it at implementation, usually as resistance to change (10.4.1)."),
+                 "overlap only in part, so the company is in practice a coalition whose direction is negotiated. The mission should speak to the "
+                 "key groups, and a strategy that ignores a powerful one will meet it at implementation, usually as resistance to change."),
                 ("Power", "Power is the ability to impose one's will on the company, through ownership, control of a scarce resource, the law or the "
                  "capacity to disrupt. It is the attribute that settles conflicts: when goals collide, the group with more power gets its way, which is "
-                 "why the five forces (3.3.1) speak of buyer and supplier power. Power is not fixed: a group that organises, finds alternatives or "
+                 "why the five forces speak of buyer and supplier power. Power is not fixed: a group that organises, finds alternatives or "
                  "gains a lever acquires it, and one that loses its lever drops to the margins."),
                 ("Legitimacy", "Legitimacy is the perception that a group's claim is proper, because of a contract, a right, a moral claim or the risk "
                  "it bears. A legitimate group without power can be overruled, but ignoring it damages reputation and can hand power to others who take "
@@ -334,13 +334,13 @@ CHAPTERS = [
                 "restaurant closed in 2011 to become a foundation, the same groups faced a different situation. The power and interest scores below, "
                 "from 1 to 5, are illustrative judgements drawn from the case."]),
             figs=[
-                dict(case=True, t="The three attributes: El Bulli's owners are definitive, its diners only discretionary", fig=B.ex_stk_classes("en"),
-                     cap="Seven El Bulli groups placed in the three circles, with the reason for each class.",
-                     side=["Diners had a legitimate claim but neither power nor urgency: with two million requests for 8,000 seats, any one of them could be replaced."]),
-                dict(case=True, t="Power–interest grid: the owners and the creative team are managed closely, and power settled the calendar", fig=B.ex_stk_grid("en"),
-                     cap="The seven groups placed by illustrative scores from 1 to 5, with the action for each.",
+                dict(case=True, t="Seven classes: El Bulli's owners are definitive, its diners discretionary", fig=B.ex_stk_classes("en"),
+                     cap="Seven El Bulli groups ranked by how many attributes they hold, with the reason for each class.",
+                     side=["Diners had a legitimate claim but neither power nor urgency: with about 250 requests for every seat, any one of them could be replaced."]),
+                dict(case=True, t="Power–interest grid: the owners' power settled the calendar", fig=B.ex_stk_power("en"),
+                     cap="Each group's power and interest on illustrative scores from 1 to 5, and the action that follows.",
                      side=["The calendar conflict is the grid at work: diners wanted more dates, the owners chose six months of creation, and the group with more power won."]),
-                dict(case=True, t="Urgency comes and goes: the 2011 change drops the diners and makes the sponsors definitive", fig=B.ex_stk_2011("en"),
+                dict(case=True, t="Urgency: in 2011 the diners drop out and the sponsors become definitive", fig=B.ex_stk_2011("en"),
                      cap="Four groups before and after the restaurant became a foundation, with the new action for each.",
                      side=["The classes moved because the situation did: without a dining room the diners have no claim, and the companies that fund the foundation gain urgency."]),
             ],
@@ -375,8 +375,8 @@ CHAPTERS = [
                  "efficiency lowers the cost. A firm can create a great deal of value and still keep none of it, which is why the next question is "
                  "always who captures it."),
                 ("Value captured", "Price and cost split the value created into three parts: the customer keeps willingness to pay minus price, the firm "
-                 "keeps price minus cost, and suppliers get cost minus their own floor. Who gets more depends on bargaining power, the forces of 3.3.1: "
-                 "powerful buyers push the price down and powerful suppliers push the cost up. The generic strategies (6.1.1) are the two ways of "
+                 "keeps price minus cost, and suppliers get cost minus their own floor. Who gets more depends on bargaining power, as in the five forces: "
+                 "powerful buyers push the price down and powerful suppliers push the cost up. The generic strategies are the two ways of "
                  "widening the firm's slice, raising the willingness to pay or lowering the cost."),
                 ("Economic profit", "Accounting profit is not enough, because the capital tied up in the business has a cost: the return its owners "
                  "could earn elsewhere at similar risk. Economic profit is profit after tax minus the cost of capital times the capital used, and only "
@@ -385,7 +385,7 @@ CHAPTERS = [
                 ("Firm–industry fit", "The firm's goals and values, resources and capabilities, and structure and systems must fit its industry's "
                  "customers, competitors and suppliers. Fit is what turns value created into value the firm can keep over time: a firm built for one "
                  "environment loses its advantage when the environment changes or when its own goals pull away from it. A misfit is a diagnosis, and "
-                 "the remedy is to change the firm or to move it to where it fits, as Unit 10 discusses for structure (10.3.1)."),
+                 "the remedy is to change the firm or to move it to where it fits."),
             ],
             how=["In a case, put numbers on the stick, willingness to pay, price, cost and the suppliers' floor, and say who keeps what. Then compute "
                  "economic profit with the capital and its cost, and close with the fit: does the firm's set-up suit its industry, and if not, what must change?"],
@@ -396,14 +396,14 @@ CHAPTERS = [
                 "below are illustrative, chosen to make each point of the theory visible: a willingness to pay of €1,000, a price of €250 and a cost "
                 "of €300 per diner, a suppliers' floor of €200, and €5m of capital at 8%."]),
             figs=[
-                dict(case=True, t="Value created and captured: El Bulli created about €800 a diner, and the diners kept it all", fig=B.ex_val_stick("en"),
-                     cap="The value stick for one diner (illustrative euros).",
+                dict(case=True, t="Value captured: El Bulli created €800 a diner and kept −€50", fig=B.ex_val_split("en"),
+                     cap="The value one diner creates, split between diners, suppliers and El Bulli (illustrative euros).",
                      side=["The price was below the cost, so the firm's slice was negative: El Bulli lost €50 a diner while the diners kept €750 of the value it created."]),
-                dict(case=True, t="Economic profit: at €250 a diner the restaurant destroyed value; €350 would have paid for its capital", fig=B.ex_val_econ("en"),
+                dict(case=True, t="Economic profit: −€0.8m a season at €250; €350 would pay the capital", fig=B.ex_val_econ("en"),
                      cap="One season's revenue against operating costs and the capital charge, at the actual price and at the price that earns the capital (illustrative).",
                      side=["At €250 the economic profit is −€0.8m a season; at €350 revenue covers costs and capital. Diners would have paid far more, so the loss was a choice."]),
-                dict(case=True, t="Firm–industry fit: El Bulli fitted its diners and its creative goals, not its own economics", fig=B.ex_val_fit("en"),
-                     cap="The industry's three groups against the firm's three elements, with the misfit that led to 2011.",
+                dict(case=True, t="Firm–industry fit: everything fitted but the money, so El Bulli moved", fig=B.ex_val_fit("en"),
+                     cap="El Bulli checked against its industry, the one misfit, and the two ways out of it.",
                      side=["The fit worked on every side but the money; the 2011 change rebuilt the firm around creativity, where its goals and resources fit."]),
             ],
             trap="Do not confuse value created with profit: a firm can create a lot of value and keep none of it, as El Bulli did. And an accounting "
@@ -448,7 +448,7 @@ CHAPTERS = [
                  "model or the product, while the vision stays. It is not starting again: what the team has learned stays, and only the hypothesis "
                  "that failed is replaced."),
                 ("Innovation", "Innovation can be of product, of process or of management, and incremental or radical. Product innovation dominates "
-                 "early in an industry's life cycle and process innovation later, once a dominant design exists (6.6.1). Lean Startup is a method for "
+                 "early in an industry's life cycle and process innovation later, once a dominant design exists. Lean Startup is a method for "
                  "managing product and business-model innovation under uncertainty, and established firms use it too, for new businesses their usual "
                  "planning cannot evaluate."),
                 ("Funding the search", "Funding follows the evidence. In the first stage the founders, friends and family, accelerators and business "
@@ -467,16 +467,16 @@ CHAPTERS = [
                 "permanently raised sign-ups by 60%. Registered users grew from 100,000 in September 2008 to 4 million in January 2010, and the "
                 "company listed on Nasdaq in 2018. The figures come from Houston's public talks; the thresholds in the slides are illustrative."]),
             figs=[
-                dict(case=True, t="The loop and the MVP: Dropbox tested demand with a video before it built the product", fig=B.ex_lean_loop("en"),
-                     cap="The first turn of Dropbox's loop, from hypothesis to decision, and the waiting list against an illustrative threshold.",
+                dict(case=True, t="Minimum viable product: Dropbox tested demand with a video", fig=B.ex_lean_mvp("en"),
+                     cap="What Dropbox did not build yet, what it built instead, what that tested, and the waiting list against an illustrative threshold.",
                      side=["The video was an MVP because it tested the value hypothesis without building the expensive part; 75,000 sign-ups cleared any reasonable threshold."]),
-                dict(case=True, t="Measure, then pivot: search ads cost $233–388 per customer for a $99 product, so Dropbox changed the channel", fig=B.ex_lean_channel("en"),
+                dict(case=True, t="Measure: search ads cost $233–388 per customer for a $99 product", fig=B.ex_lean_channel("en"),
                      cap="The cost to acquire a customer through search ads against one year of revenue from a paying customer.",
                      side=["Cost per customer is an actionable metric: 2.4 to 3.9 years to pay it back failed the threshold, so the growth hypothesis was replaced, not the product."]),
-                dict(case=True, t="Persevere: the two-sided referral lifted sign-ups by 60%, and users grew from 100,000 to 4 million", fig=B.ex_lean_referral("en"),
+                dict(case=True, t="Pivot or persevere: the referral lifted sign-ups 60%, so Dropbox scaled it", fig=B.ex_lean_referral("en"),
                      cap="Registered users before and after the referral programme, with the reasoning behind the decision.",
                      side=["The new channel passed the test, so Dropbox persevered and scaled it: free space costs the firm little, and users who share files bring others in."]),
-                dict(case=True, t="Funding the search: each stage of Dropbox's funding came after a proof", fig=B.ex_lean_funding("en"),
+                dict(case=True, t="Funding the search: each Dropbox round came after a proof", fig=B.ex_lean_funding("en"),
                      cap="Dropbox's funding by stage, as the course defines the stages: who paid and what had been proved.",
                      side=["The money grew as uncertainty fell: an accelerator for the idea, a seed round and an early round on the demand shown, then larger rounds and a listing."]),
             ],
@@ -511,7 +511,7 @@ CHAPTERS = [
                  "serve more than one segment; in a platform two segments need each other, and each needs its own proposition."),
                 ("The efficiency side", "The left half lists what it takes to deliver the proposition: the key activities the company must do well, the "
                  "key resources it needs, the key partners who supply or do part of the work, and the cost structure that results. This is where the "
-                 "value chain (4.2.1) and the VRIO test (4.3.1) apply: the activities and resources that are rare and hard to copy are where the "
+                 "value chain and the VRIO test apply: the activities and resources that are rare and hard to copy are where the "
                  "advantage of the model lives."),
                 ("Reading the canvas", "The canvas is read as a system, not as nine lists: the revenue streams must exceed the cost structure, and each "
                  "block should support the value proposition. Its main use in a case is comparison: write two models side by side, and the blocks that "
@@ -520,7 +520,7 @@ CHAPTERS = [
                 ("The Lean Canvas", "Ash Maurya's Lean Canvas keeps segments, the value proposition (as a unique value proposition), channels, costs and "
                  "revenue, and swaps four blocks for a startup that does not yet know its model: problem replaces key partners, solution replaces key "
                  "activities, key metrics replace key resources and unfair advantage replaces customer relationships. Each block is a hypothesis to "
-                 "test with the loop of 2.5.1, and “none yet” is an honest answer for the unfair advantage at the start."),
+                 "test with the build–measure–learn loop, and “none yet” is an honest answer for the unfair advantage at the start."),
             ],
             how=["In a case, fill the nine blocks with facts from the case, then say which blocks carry the advantage and how revenue covers cost. To "
                  "compare two models, write only the blocks that differ; for a startup, use the Lean Canvas and name its riskiest block."],
@@ -532,17 +532,17 @@ CHAPTERS = [
                 "14% to the guest, although rates vary by market and the company has been moving many listings to a single fee paid by the host. The "
                 "canvases below are drafted from this public story, not taken from Airbnb's own documents."]),
             figs=[
-                dict(case=True, t="The nine blocks: Airbnb runs a lodging business without owning a single room", fig=B.ex_bmc_airbnb("en"),
-                     cap="Airbnb's canvas, drafted from public information.",
-                     side=["Hosts appear twice, as the key partner that supplies the rooms and as a segment that pays a fee: the mark of a two-sided platform."]),
-                dict(case=True, t="Comparing two models: Airbnb and a hotel chain differ in four blocks, and those blocks explain its growth", fig=B.ex_bmc_compare("en"),
+                dict(case=True, t="The value side: Airbnb serves two segments that need each other", fig=B.ex_bmc_platform("en"),
+                     cap="Airbnb's value side drafted from public information: two segments, each with its own proposition, joined through the platform.",
+                     side=["Guests and hosts are both customers, each with its own proposition, and each comes because the other is there: the mark of a two-sided platform."]),
+                dict(case=True, t="The efficiency side: a hotel builds rooms, Airbnb signs up hosts", fig=B.ex_bmc_compare("en"),
                      cap="A typical hotel chain and Airbnb, block by block; only the blocks that differ are written out.",
                      side=["Both sell nights to travellers; the difference is on the efficiency side, where a platform replaces buildings and capacity grows by signing up hosts."]),
-                dict(case=True, t="Revenue streams: of the €114 a guest pays for a €100 night, Airbnb keeps €17 without owning the room", fig=B.ex_bmc_take("en"),
+                dict(case=True, t="Revenue streams: Airbnb keeps €17 of the €114 a guest pays", fig=B.ex_bmc_take("en"),
                      cap="One booking under the split-fee model (illustrative rates).",
                      side=["Revenue grows with bookings rather than with rooms, while costs barely grow with them: that is how the revenue streams fit the cost structure."]),
-                dict(case=True, t="The Lean Canvas: AirBed & Breakfast in 2008, every block a hypothesis and no unfair advantage yet", fig=B.ex_bmc_lean("en"),
-                     cap="A Lean Canvas for the 2008 startup, drafted from its public story.",
+                dict(case=True, t="The Lean Canvas: the problem was AirBed & Breakfast's riskiest block", fig=B.ex_bmc_lean("en"),
+                     cap="The four blocks the Lean Canvas swaps in, as the 2008 startup might have written them, ranked by risk.",
                      side=["The riskiest block was the problem: would strangers pay to sleep in someone's home? The network of hosts and reviews became the unfair advantage only later."]),
             ],
             trap="The canvas describes a model, it does not prove that it works: check that revenue covers costs and that the blocks support each "
@@ -596,5 +596,5 @@ EXS = [
      "<b>Customer segments</b>: from diners to chefs, researchers, companies and the public. <b>Revenue streams</b>: from menus (which did not cover "
      "costs) to sponsorship, partnerships, books and exhibitions. <b>Key activities</b>: from cooking a season's menu to researching, cataloguing "
      "and communicating creativity. <b>Cost structure</b>: no restaurant service costs; research and content costs instead.</p><p>Unchanged: the "
-     "key resources (the creative team and the reputation) and the value of creativity first. The change is a re-fit between goals and structure (2.4.1).</p>"),
+     "key resources (the creative team and the reputation) and the value of creativity first. The change is a re-fit between goals and structure.</p>"),
 ]

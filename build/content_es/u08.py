@@ -37,10 +37,10 @@ KEYWORDS = [
 SM_BIG = dict(
     title="Tres palancas, una prueba",
     sm=[
-        "<b>Tecnología</b>: sitúa a la empresa en la matriz DBM (conocimiento del cliente × diseño del negocio), nombra su ventaja digital y el movimiento que debe hacer (8.1.1).",
-        "<b>Plataformas y suscripciones</b>: muestra el efecto de red y calcula la economía unitaria: contribución por pedido, LTV / CAC (8.2.1).",
-        "<b>Sostenibilidad</b>: construye la matriz de materialidad con temas del caso y convierte los tres primeros en objetivos (8.3.1); cuenta las emisiones por alcance (8.4.1).",
-        "<b>Talento</b>: recorre el ciclo de RRHH y comprueba que las cinco decisiones de RRHH encajan con la estrategia (8.5.1); corrige lo que premia el bonus (8.6.1).",
+        "<b>Tecnología</b>: sitúa a la empresa en la matriz DBM (conocimiento del cliente × diseño del negocio), nombra su ventaja digital y el movimiento que debe hacer.",
+        "<b>Plataformas y suscripciones</b>: muestra el efecto de red y calcula la economía unitaria: contribución por pedido, LTV / CAC.",
+        "<b>Sostenibilidad</b>: construye la matriz de materialidad con temas del caso y convierte los tres primeros en objetivos; cuenta las emisiones por alcance.",
+        "<b>Talento</b>: recorre el ciclo de RRHH y comprueba que las cinco decisiones de RRHH encajan con la estrategia; corrige lo que premia el bonus.",
         "Cierra cada respuesta con el vínculo a la ventaja: menor coste, mayor disposición a pagar o nuevo crecimiento.",
     ],
     rule="Una palanca solo cuenta si mueve el coste, la disposición a pagar o el crecimiento: di cuál, con un número.",
@@ -183,7 +183,7 @@ CHAPTERS = [
                  "<b>contenido</b>, el propio producto. A medida que los canales se digitalizan, el intermediario se queda con los datos del cliente "
                  "y compara proveedores uno al lado de otro, así que la presión sobre el precio crece y el sector se concentra: es el modelo en el "
                  "que se pierde poder. Sigue funcionando para una empresa cuyo producto es tan bueno que todos los canales deben tenerlo, lo que lo "
-                 "une a la diferenciación (6.1.1) y al poder de negociación del canal (3.3.1)."),
+                 "une a la diferenciación y al poder de negociación del canal."),
                 ("Omnicanal", "La empresa omnicanal es dueña de la relación con el cliente final en canales físicos y digitales, pero sigue "
                  "gestionando su propia cadena de valor. Su ventaja es la <b>experiencia de cliente</b>: conoce su historial y sus necesidades y "
                  "agrupa los productos en torno a ellas en lugar de venderlos por separado. Fracasa cuando los canales siguen aislados, de modo que el "
@@ -192,7 +192,7 @@ CHAPTERS = [
                 ("Productor modular", "El productor modular hace un producto o servicio listo para conectar que cualquier ecosistema puede integrar "
                  "mediante API, sin ser dueño del cliente final. Su ventaja es la <b>plataforma</b>: procesos, datos e infraestructura lo bastante "
                  "buenos y baratos como para que lo elijan una y otra vez. El mercado es muy competitivo y solo los tres o cuatro mejores de cada "
-                 "categoría ganan dinero, así que es un juego de escala y coste (6.1.1), y la mayor parte de los datos del cliente se queda en el "
+                 "categoría ganan dinero, así que es un juego de escala y coste, y la mayor parte de los datos del cliente se queda en el "
                  "socio que lo integra."),
                 ("Impulsor del ecosistema", "El impulsor del ecosistema es el destino de todo un ámbito de necesidades del cliente: es dueño de la "
                  "relación, añade ofertas de socios e incluso de rivales, y cobra una renta por cada interacción además de quedarse con los datos de "
@@ -203,7 +203,7 @@ CHAPTERS = [
                  "(hacia omnicanal) u ofrece su producto mediante API (hacia productor modular); una empresa omnicanal se convierte en impulsora "
                  "abriendo su plataforma a terceros; un productor modular añade la relación con el cliente. Cada movimiento tiene un coste y un "
                  "riesgo, normalmente un conflicto con el canal que vende hoy, así que se justifica con un número: el margen recuperado, los ingresos "
-                 "añadidos o los datos ganados (8.2.1 da la aritmética)."),
+                 "añadidos o los datos ganados."),
             ],
             how=["En un caso, sitúa la empresa con evidencias en los dos ejes (quién conoce al cliente, quién controla marca, precio, contratos y "
                  "datos), nombra la ventaja digital en que se apoya y el riesgo de quedarse donde está, y propón un movimiento con un número y su "
@@ -220,18 +220,18 @@ CHAPTERS = [
                 "correo se convirtió en el impulsor del ecosistema del entretenimiento en vídeo, y qué es cada socio a su alrededor. La aseguradora "
                 "de la diapositiva de cálculo es ficticia."]),
             figs=[
-                dict(t="El cálculo: lo que vale ir directo (ejemplo resuelto 1)", fig=B.calc_brisamar("es"),
+                dict(t="Moverse entre modelos: lo que vale ir directo (ejemplo resuelto 1)", fig=B.calc_brisamar("es"),
                      cap="Una aseguradora ficticia que vende a través de agentes estudia una app: el paso de proveedor hacia omnicanal, con números.",
                      side=["El ahorro solo compensa si los agentes no se oponen: todo paso hacia omnicanal choca con el canal que vende hoy."]),
-                dict(case=True, t="Situar el caso en la matriz: Netflix impulsa el ecosistema al que se conectan sus socios", fig=B.ex_dbm_market("es"),
-                     cap="El mercado del vídeo en la matriz DBM: posiciones leídas del caso, un socio en cada uno de los otros cuadrantes.",
-                     side=["Cada socio gana con una ventaja, la operadora con el cliente, el estudio con el contenido, AWS con la plataforma; Netflix "
-                           "combina las tres."]),
-                dict(case=True, t="Moverse entre modelos: Netflix pasó de una suscripción por correo a impulsor del ecosistema", fig=B.ex_netflix_path("es"),
+                dict(case=True, t="Dos ejes: solo Netflix ve a cada espectador y fija las reglas de los socios", fig=B.ex_dbm_market("es"),
+                     cap="El mercado del vídeo alrededor de Netflix como una red: cuánto ve del espectador cada actor y quién se conecta a quién.",
+                     side=["Los estudios y AWS nunca ven al espectador y las operadoras solo su factura: un cuadrante cada uno. Netflix ve cada "
+                           "visionado y acoge a los demás: arriba a la derecha."]),
+                dict(case=True, t="Moverse entre modelos: Netflix, del DVD por correo a impulsor del ecosistema", fig=B.ex_netflix_path("es"),
                      cap="El recorrido de Netflix en una línea de tiempo: cada paso añadió una ventaja digital y más socios alrededor del servicio.",
                      side=["El DVD por correo ya era dueño del cliente, así que Netflix empezó como omnicanal, no como proveedor; el streaming y sus "
                            "series añadieron plataforma y contenido."]),
-                dict(case=True, t="Impulsor del ecosistema: Netflix necesita contenido, experiencia y plataforma a la vez", fig=B.ex_netflix_adv("es"),
+                dict(case=True, t="Impulsor del ecosistema: contenido, experiencia y plataforma a la vez", fig=B.ex_netflix_adv("es"),
                      cap="Las tres ventajas digitales con las evidencias de Netflix, y el modelo que daría cada una por separado.",
                      side=["Cada columna por sí sola haría de Netflix un proveedor, una empresa omnicanal o un productor modular; las tres juntas, con "
                            "socios, hacen al impulsor."]),
@@ -274,15 +274,15 @@ CHAPTERS = [
                  "emparejamiento, los cobros, los datos y las reglas que permiten a lados independientes comerciar, y cobra una comisión (take rate) "
                  "por cada encuentro. Por eso puede crecer más deprisa que cualquier modelo lineal, y por eso sus riesgos son otros: los lados pueden "
                  "irse o usar plataformas rivales a la vez, y los reguladores pueden preguntar quién responde de las personas que trabajan a través "
-                 "de ella (8.5.1)."),
+                 "de ella."),
                 ("Efectos de red", "En una plataforma cada lado atrae al otro: más clientes atraen más vendedores, y más vendedores atraen más "
                  "clientes. Este efecto de red cruzado crea el problema del huevo y la gallina, porque al principio ningún lado tiene motivos para "
                  "entrar, así que las plataformas subvencionan a un lado con precios bajos o promociones hasta que el bucle funciona solo. Cuando "
-                 "funciona, es una barrera de entrada (3.3.1) y el mercado tiende a uno o dos ganadores. El efecto llega hasta donde llega la red que "
+                 "funciona, es una barrera de entrada y el mercado tiende a uno o dos ganadores. El efecto llega hasta donde llega la red que "
                  "importa: si el valor viene de la densidad local, cada ciudad es una batalla aparte."),
                 ("La economía unitaria de la plataforma", "La prueba de una plataforma es la contribución por pedido: comisión y tarifas menos lo "
                  "que se paga a los proveedores, las promociones y los costes de cobro. Los costes fijos, tecnología, marketing y equipos locales, "
-                 "se cubren luego con volumen, de modo que pedidos de equilibrio = costes fijos ÷ contribución (5.2.1). La densidad une las dos "
+                 "se cubren luego con volumen, de modo que pedidos de equilibrio = costes fijos ÷ contribución. La densidad une las dos "
                  "cosas: más pedidos por hora de proveedor y por kilómetro cuadrado bajan el coste de cada pedido, mientras que las promociones "
                  "compradas para crecer pueden hacer que cada pedido adicional pierda dinero."),
                 ("D2C", "Vender directo al consumidor elimina al minorista y su margen, a menudo la mayor parte del precio final, pero la marca pasa "
@@ -293,7 +293,7 @@ CHAPTERS = [
                 ("Suscripción", "Una suscripción convierte una venta en un flujo: la cuota mensual × el margen bruto da el margen mensual, y al "
                  "dividirlo por la tasa de abandono (churn) mensual sale el valor del cliente en su vida (LTV), porque la vida media es 1 ÷ abandono. "
                  "El modelo está sano cuando el LTV es al menos tres veces el coste de captar al suscriptor y el plazo de recuperación, CAC ÷ margen "
-                 "mensual, es corto (5.5.1). El abandono es la palanca con más efecto: reducirlo a la mitad duplica el LTV, por eso las empresas de "
+                 "mensual, es corto. El abandono es la palanca con más efecto: reducirlo a la mitad duplica el LTV, por eso las empresas de "
                  "suscripción gastan en retención, niveles de plan y costes de cambio antes que en captación."),
             ],
             how=["En un caso, di primero qué modelo usa la empresa (lineal, plataforma, D2C o suscripción; muchas los mezclan) y calcula después su "
@@ -303,25 +303,26 @@ CHAPTERS = [
                 "Glovo, fundada en Barcelona en 2015, es una plataforma de reparto: los clientes piden comida, compra y otros productos a "
                 "restaurantes y tiendas asociados, y los repartidores los llevan. Cobra una comisión a los socios y una tarifa de envío al cliente, "
                 "compite con Uber Eats y Just Eat ciudad a ciudad, y desde 2022 su accionista mayoritario es el grupo alemán Delivery Hero. Netflix "
-                "(8.1.1) es el lado de la suscripción: una cuota mensual por miembro, un plan más barato con anuncios desde 2022 y un cobro por "
+                "es el lado de la suscripción: una cuota mensual por miembro, un plan más barato con anuncios desde 2022 y un cobro por "
                 "compartir cuenta desde 2023, mientras que estudios que antes le licenciaban sus catálogos, como Disney con Disney+, ahora también "
                 "venden directo. El caso pregunta cómo gana dinero cada modelo: la economía de un pedido de Glovo y sus efectos de red, y la "
                 "aritmética de una suscripción o de un servicio directo. Todas las cifras en euros de las diapositivas son ilustrativas; el pedido de "
                 "Glovo usa los números del ejemplo resuelto 3."]),
             figs=[
-                dict(case=True, t="Efectos de red: en cada ciudad de Glovo, más socios y más pedidos se alimentan entre sí", fig=B.ex_glovo_loop("es"),
+                dict(case=True, t="Efectos de red: en cada ciudad de Glovo, socios y pedidos se alimentan", fig=B.ex_glovo_loop("es"),
                      cap="Los dos bucles de una ciudad de Glovo: el cruzado (socios y clientes) y el de densidad (pedidos por hora de repartidor).",
                      side=["Como el bucle es local, Glovo gana o pierde ciudad a ciudad: una red fuerte en Madrid no aporta nada en una ciudad nueva."]),
-                dict(case=True, t="Economía unitaria de la plataforma: un pedido de Glovo deja 3,60 € para cubrir costes fijos", fig=B.ex_glovo_order("es"),
-                     cap="Contribución de un pedido y punto muerto de una gran ciudad (ilustrativo; el ejemplo resuelto 3 usa las mismas cifras).",
-                     side=["El repartidor es el mayor coste: cada pedido más por hora de repartidor lo baja, por eso la densidad, y no solo el "
-                           "volumen, decide el beneficio."]),
-                dict(case=True, t="D2C: el servicio propio de un estudio solo supera a la licencia a Netflix por encima de 2,5 M de suscriptores",
+                dict(case=True, t="Economía unitaria de la plataforma: 250.000 pedidos a 3,60 € cada uno", fig=B.ex_glovo_order("es"),
+                     cap="La contribución de un pedido con sus inductores, y el punto muerto de una gran ciudad con cuatro contribuciones "
+                         "(ilustrativo; el ejemplo resuelto 3 usa las mismas cifras).",
+                     side=["Un euro más por pedido, por densidad o por menos promociones, baja el punto muerto en 54.000 pedidos al mes; un euro "
+                           "más de promociones lo sube en 96.000."]),
+                dict(case=True, t="D2C: ir directo solo supera a licenciar a Netflix desde 2,5 M de clientes",
                      fig=B.ex_studio_d2c("es"),
                      cap="El catálogo de un estudio licenciado a Netflix o vendido directo (M€ al año, ilustrativo).",
                      side=["Con 2,5 millones de suscriptores ir directo solo iguala a la licencia; lo que inclina la decisión son los datos del público "
                            "y la relación, la lógica de Disney+."]),
-                dict(case=True, t="Suscripción: reducir a la mitad el abandono de Netflix duplica lo que vale cada miembro", fig=B.ex_netflix_ltv("es"),
+                dict(case=True, t="Suscripción: con la mitad de abandono, un miembro de Netflix vale el doble", fig=B.ex_netflix_ltv("es"),
                      cap="LTV de un miembro de Netflix con tres tasas de abandono mensual, frente al CAC (€, ilustrativo).",
                      side=["Con un 4% de abandono un miembro vale 2 veces el CAC, con un 2% 4 veces; el plan con anuncios y el cobro por compartir "
                            "actúan sobre la misma fórmula."]),
@@ -371,10 +372,10 @@ CHAPTERS = [
                  "resto se vigila. Las puntuaciones salen de encuestas, entrevistas y datos, y la matriz debe actualizarse, porque una ley nueva o un "
                  "escándalo pueden mover un tema al otro lado de la línea."),
                 ("De los temas a los objetivos", "Un tema material solo cuenta cuando se convierte en un objetivo con fecha, un indicador (KPI) "
-                 "medible, un responsable y un presupuesto: la misma lógica SMART que cualquier objetivo de negocio (2.2.1, 8.6.1). Los objetivos se "
+                 "medible, un responsable y un presupuesto: la misma lógica SMART que cualquier objetivo de negocio. Los objetivos se "
                  "fijan mejor sobre toda la cadena de valor, no solo sobre los centros propios, y se ligan al ODS al que sirven. Una matriz cuya "
                  "esquina material no tiene objetivos, u objetivos sin indicador, es la forma más común de greenwashing en la práctica."),
-                ("Por qué crea valor", "La sostenibilidad crea valor cuando mueve una rama del árbol del beneficio (5.1.1): más ingresos por "
+                ("Por qué crea valor", "La sostenibilidad crea valor cuando mueve una rama del árbol del beneficio: más ingresos por "
                  "productos que el cliente prefiere o que bajan sus propios costes, menos coste por usar menos energía y material, menos riesgo por un "
                  "suministro seguro o menos multas y escándalos, y un coste del capital más bajo por financiadores e inversores que premian una buena "
                  "calificación ASG. Si no se mueve ninguna rama, es un coste que la empresa debe justificar por otras razones; por eso el examen pide "
@@ -393,16 +394,17 @@ CHAPTERS = [
                 "Norteamérica millones de cómodas, entre ellas la Malm, tras accidentes por vuelco. El caso pregunta qué temas son materiales y cómo "
                 "se convierten en objetivos y en valor. Las puntuaciones de la matriz y las cifras en euros son ilustrativas."]),
             figs=[
-                dict(case=True, t="La matriz de materialidad: clima, madera, productos circulares y seguridad son los temas materiales de Ikea",
+                dict(case=True, t="La matriz de materialidad: cuatro temas de Ikea superan 3,5 en los dos ejes",
                      fig=B.ex_ikea_matrix("es"),
-                     cap="Los temas de Ikea puntuados en los dos ejes (puntuaciones ilustrativas; los temas salen del caso).",
+                     cap="Los temas de Ikea con sus dos puntuaciones, agrupados por la zona de la matriz en la que caen (puntuaciones "
+                         "ilustrativas; los temas salen del caso).",
                      side=["Las condiciones laborales en proveedores importan mucho a los grupos de interés pero quedan bajo el umbral del negocio: se "
                            "gestionan e informan con IWAY, no se ignoran."]),
-                dict(case=True, t="De los temas a los objetivos: cada tema material necesita una meta pública, un KPI y un ODS", fig=B.ex_ikea_targets("es"),
+                dict(case=True, t="De los temas a los objetivos: tres de los cuatro temas tienen meta", fig=B.ex_ikea_targets("es"),
                      cap="Los temas materiales de Ikea convertidos en metas con un indicador y el ODS al que sirven; la fila roja es la brecha.",
                      side=["Tres temas tienen metas públicas con fecha; la seguridad del producto, material desde la retirada de 2016, aún necesita un "
                            "objetivo con responsable y fecha."]),
-                dict(case=True, t="Por qué crea valor: la sostenibilidad de Ikea mueve ingresos, coste, riesgo y coste del capital", fig=B.ex_ikea_value("es"),
+                dict(case=True, t="Por qué crea valor: Ikea mueve ingresos, coste, riesgo y coste del capital", fig=B.ex_ikea_value("es"),
                      cap="Las palancas de valor de la sostenibilidad de Ikea como un árbol (el ahorro del bono verde es ilustrativo).",
                      side=["El embalaje plano se diseñó para bajar costes y además reduce emisiones: los mejores movimientos ASG son los que también "
                            "pagan en el árbol del beneficio."]),
@@ -443,8 +445,7 @@ CHAPTERS = [
                  "en cada desecho y los costes de la empresa siguen a los precios de las materias primas. La economía circular diseña productos y "
                  "modelos de negocio para que productos, piezas y materiales vuelvan a circular: los productos duran más, se comparten, se reparan o "
                  "se revenden, y los materiales vuelven a producción. Cambia el modelo de negocio, no solo la fábrica: vender el uso en lugar de la "
-                 "propiedad, recomprar productos usados o vender piezas de repuesto son decisiones estratégicas con sus propios ingresos y costes "
-                 "(8.2.1)."),
+                 "propiedad, recomprar productos usados o vender piezas de repuesto son decisiones estratégicas con sus propios ingresos y costes."),
                 ("La escalera de las R", "La escalera ordena las opciones según cuánto valor conservan. Arriba está el diseño: rechazar (R0) lo que "
                  "no hace falta, repensar (R1) cómo se usa el producto, reducir (R2) material y energía. Después vienen los bucles que alargan la vida "
                  "del producto: reutilizar (R3), reparar (R4), restaurar (R5), refabricar (R6) y readaptar (R7). Abajo están los bucles que solo "
@@ -458,7 +459,7 @@ CHAPTERS = [
                  "el combustible de sus calderas y vehículos; el alcance 2, la electricidad y el calor que compra; el alcance 3, todo lo demás de su "
                  "cadena de valor, aguas arriba en materiales y transporte comprados y aguas abajo en el uso y el fin de vida de sus productos. En "
                  "casi todas las empresas el alcance 3 es con diferencia el mayor, así que un plan que solo cubre sus centros propios deja fuera la "
-                 "mayor parte del problema, y las palancas están en compras, diseño del producto y proveedores (4.2.1)."),
+                 "mayor parte del problema, y las palancas están en compras, diseño del producto y proveedores."),
                 ("Neutro en carbono o cero neto", "Una empresa puede llamarse neutra en carbono cuando compensa todo lo que sigue emitiendo, por "
                  "grande que sea el residual, y por eso la afirmación es débil. Las normas de cero neto piden recortar primero, en torno al 90% en "
                  "todos los alcances, y solo admiten absorciones para el pequeño residual. El orden es fijo: medir por alcance, recortar donde están "
@@ -469,7 +470,7 @@ CHAPTERS = [
                  "MIPS o un coste por unidad de servicio si hay números. Para el carbono, divide las emisiones por alcance, muestra qué alcance "
                  "domina y construye el plan recortando primero con las palancas mayores, con las compensaciones al final."],
             case=dict(name="Ikea", ctx=[
-                "Ikea (8.3.1) ha hecho de la economía circular parte de su modelo de negocio. Sus muebles en embalaje plano usan menos material y "
+                "Ikea ha hecho de la economía circular parte de su modelo de negocio. Sus muebles en embalaje plano usan menos material y "
                 "viajan muy compactos, vende piezas de repuesto para que los muebles duren más y desde alrededor de 2020 tiene en muchos países un "
                 "servicio de recompra que compra a los clientes muebles de Ikea usados y los revende en sus tiendas. Algunos de sus frentes de "
                 "cocina están hechos con botellas de PET recicladas. Sus metas para 2030 son usar solo materiales renovables o reciclados y ser clima "
@@ -479,17 +480,17 @@ CHAPTERS = [
                 "pregunta dónde está Ikea en la escalera de las R y dónde está de verdad su carbono. Los kilos de la estantería y el reparto de la "
                 "huella en las diapositivas son ilustrativos."]),
             figs=[
-                dict(case=True, t="La escalera de las R: los movimientos de Ikea ocupan cuatro peldaños, del embalaje plano (R2) al PET reciclado (R8)",
+                dict(case=True, t="La escalera de las R: Ikea ocupa cuatro peldaños, de R2 a R8",
                      fig=B.ex_ikea_ladder("es"),
                      cap="Los movimientos circulares de Ikea en la escalera de las R: diseño arriba, vida más larga en medio, materiales abajo.",
                      side=["La recompra y los repuestos mantienen en uso el producto entero, que vale más que reciclar su material; restaurar y "
                            "refabricar son los peldaños por subir."]),
-                dict(case=True, t="Medirlo: una segunda vida gracias a la recompra baja un 48% el MIPS de una estantería", fig=B.ex_ikea_mips("es"),
+                dict(case=True, t="Medirlo: con una segunda vida, el MIPS de una estantería baja un 48%", fig=B.ex_ikea_mips("es"),
                      cap="MIPS de una estantería con una vida y con una segunda vida (kilos y años ilustrativos).",
                      side=["La segunda vida añade 1 kg de piezas y 10 años de uso: el material por año de servicio cae casi a la mitad, e Ikea vende "
                            "dos veces la misma pieza."]),
-                dict(case=True, t="El carbono por alcance: 95 de cada 100 toneladas de la huella de Ikea son de alcance 3", fig=B.ex_ikea_carbon("es"),
-                     cap="La huella de Ikea como índice 100 por alcance, con sus palancas principales (reparto ilustrativo).",
+                dict(case=True, t="El carbono por alcance: 95 de cada 100 toneladas de Ikea son de alcance 3", fig=B.ex_ikea_carbon("es"),
+                     cap="La huella de Ikea en 100 cuadros por alcance, los pálidos recortados por sus palancas principales (reparto ilustrativo).",
                      side=["La electricidad renovable y el reparto eléctrico solo recortan 4 puntos; materiales, proveedores y productos en uso llevan "
                            "el plan, y 60 aún queda lejos del cero neto."]),
             ],
@@ -545,7 +546,7 @@ CHAPTERS = [
                  "cuántos candidatos hay que atraer por cada contratación."),
                 ("Desarrollar y retener", "La acogida presenta a los nuevos el puesto y la empresa; la formación crea capacidades dentro y fuera del "
                  "puesto (rotación, mentoría, e-learning); el desarrollo directivo prepara a los futuros directivos de forma formal o informal. La "
-                 "retención depende de que la evaluación, la retribución y la carrera funcionen juntas (8.6.1). La rotación es un coste, "
+                 "retención depende de que la evaluación, la retribución y la carrera funcionen juntas. La rotación es un coste, "
                  "reclutamiento, formación y productividad perdida, así que una empresa cuya estrategia depende de personas con experiencia debe "
                  "invertir más en esta franja que una que puede sustituirlas con facilidad."),
                 ("Cinco decisiones estratégicas", "El ciclo se dirige con cinco decisiones de política: <b>selección y promoción</b> (formar el "
@@ -559,7 +560,7 @@ CHAPTERS = [
                  "toma la empresa y contrasta cada una con la estrategia. Si hay números, calcula el coste de la decisión sobre personas, "
                  "indemnizaciones frente a desgaste o el coste por unidad de un contrato nuevo, y di qué opción encaja."],
             case=dict(name="Glovo", ctx=[
-                "Glovo (8.2.1) construyó su red de reparto con repartidores que trabajaban como autónomos: se daban de alta en la app, elegían sus "
+                "Glovo construyó su red de reparto con repartidores que trabajaban como autónomos: se daban de alta en la app, elegían sus "
                 "horas y cobraban por pedido. El modelo se cuestionó en los tribunales y después en la ley. En septiembre de 2020 el Tribunal "
                 "Supremo declaró que un repartidor de Glovo era trabajador por cuenta ajena, no autónomo, y la Ley Rider de 2021 presumió la "
                 "relación laboral de los repartidores que trabajan a través de plataformas digitales y obligó a informar a los representantes de los "
@@ -567,20 +568,20 @@ CHAPTERS = [
                 "España a contratos laborales. El caso pregunta cómo cambia el contrato cada etapa del ciclo de RR. HH. y cada decisión estratégica, "
                 "y cuánto cuesta. La planta de la diapositiva de cálculo es ficticia y las cifras en euros son ilustrativas."]),
             figs=[
-                dict(t="El cálculo: suprimir 60 puestos con despidos o con desgaste (ejemplo resuelto 6)", fig=B.calc_cut("es"),
+                dict(t="Planificar: suprimir 60 puestos, despidos o desgaste (ejemplo resuelto 6)", fig=B.calc_cut("es"),
                      cap="Indemnizaciones frente a un plan suave en una planta ficticia, con los números del ejemplo resuelto 6.",
                      side=["Reducir plantilla con desgaste y jubilación anticipada cuesta una décima parte que los despidos improcedentes, pero lleva "
                            "18 meses y exige bonus de retención."]),
-                dict(case=True, t="El ciclo sigue al empleado: pasar a los repartidores a contrato cambia todas las etapas en Glovo", fig=B.ex_glovo_cycle("es"),
+                dict(case=True, t="El ciclo sigue al empleado: el contrato cambia todas las etapas en Glovo", fig=B.ex_glovo_cycle("es"),
                      cap="El ciclo de RR. HH. de los repartidores de Glovo, con autónomos y con asalariados.",
                      side=["Con autónomos casi todo el ciclo pasaba por la app; el contrato laboral trae planificación, obligaciones de formación, "
                            "pago por hora y normas de despido."]),
-                dict(case=True, t="Cinco decisiones estratégicas: el contrato laboral lleva a Glovo de comprar capacidad a dirigir personas",
+                dict(case=True, t="Cinco decisiones estratégicas: de comprar capacidad a dirigir personas",
                      fig=B.ex_glovo_decisions("es"),
                      cap="Las cinco decisiones estratégicas de RR. HH. en Glovo antes y después del cambio de contrato.",
                      side=["Las decisiones se mueven juntas: los turnos piden jefes de equipo, el pago por hora pide evaluación por supervisores y "
                            "los asalariados traen la negociación colectiva."]),
-                dict(case=True, t="Relaciones laborales: un repartidor asalariado debe hacer unos 2 pedidos por hora para costar lo que uno pagado por pedido",
+                dict(case=True, t="Relaciones laborales: un asalariado debe hacer 1,95 pedidos por hora",
                      fig=B.ex_glovo_cost("es"),
                      cap="Coste por pedido de un repartidor asalariado frente a los 5 € que se pagaban por pedido (euros ilustrativos).",
                      side=["Un coste fijo por hora hace de la densidad el número clave: por debajo de 1,95 pedidos por hora cada pedido cuesta más "
@@ -628,7 +629,7 @@ CHAPTERS = [
                  "BARS juzgan lo que la persona puede influir; para directivos cuyo trabajo se ve desde muchos lados, el 360° añade las opiniones que "
                  "un jefe solo no ve. Un único método para todos es más barato, pero juzga algunos puestos por cosas que no controlan, lo que parece "
                  "injusto y lleva a conductas equivocadas."),
-                ("Objetivos: SMART y FAST", "Los objetivos unen la evaluación con la estrategia (2.2.1). <b>SMART</b> revisa cómo se redacta cada "
+                ("Objetivos: SMART y FAST", "Los objetivos unen la evaluación con la estrategia. <b>SMART</b> revisa cómo se redacta cada "
                  "objetivo: específico, medible, alcanzable, realista y con plazo. <b>FAST</b> (tratado a menudo, ambicioso, específico, "
                  "transparente) añade cómo se usan los objetivos durante el año: revisados a menudo y no una sola vez, exigentes y no cómodos, y "
                  "visibles para que los equipos se alineen. Un objetivo que no pasa una de las dos pruebas no se puede evaluar con justicia, y por "
@@ -649,7 +650,7 @@ CHAPTERS = [
                  "calcula el bonus a partir del objetivo, los pesos y el logro. Después muestra qué premia el esquema actual y lleva los pesos a los "
                  "inductores de la estrategia."],
             case=dict(name="Glovo", ctx=[
-                "Con repartidores autónomos (8.5.1), Glovo evaluaba y recompensaba a través de su app: una puntuación de excelencia hecha con las "
+                "Con repartidores autónomos, Glovo evaluaba y recompensaba a través de su app: una puntuación de excelencia hecha con las "
                 "valoraciones de clientes y socios, el trabajo en las horas de más demanda y la fiabilidad decidía qué repartidores podían reservar "
                 "antes las siguientes franjas, y el pago era por pedido. Cuando el Tribunal Supremo declaró en 2020 que un repartidor era trabajador "
                 "por cuenta ajena, este tipo de puntuación formó parte de las pruebas de que la plataforma dirigía el trabajo, y la Ley Rider de 2021 "
@@ -659,21 +660,21 @@ CHAPTERS = [
                 "y qué debe premiar el bonus de un director de ciudad. Los objetivos, los pesos y las cifras en euros de las diapositivas son "
                 "ilustrativos."]),
             figs=[
-                dict(case=True, t="Evaluación: la puntuación de excelencia de Glovo juzgaba resultados con un algoritmo, barata y precisa pero estrecha",
+                dict(case=True, t="Evaluación: la puntuación de Glovo, barata y específica, medía disponibilidad",
                      fig=B.ex_glovo_score("es"),
-                     cap="La puntuación de los repartidores de Glovo entre los siete métodos, con lo que juzgaba, con qué pagaba y su punto débil.",
-                     side=["Era barata y específica porque la aplicaba un algoritmo; su fallo era lo que medía, tanto la disponibilidad como el "
-                           "servicio, y quién podía revisar las reglas."]),
-                dict(case=True, t="Ajustar el método al puesto: APO para directores de ciudad, BARS para soporte, 360° para jefes de equipo",
+                     cap="Cómo funcionaba la puntuación de los repartidores de Glovo y cómo sale ante las pruebas de una buena evaluación.",
+                     side=["Un algoritmo la hacía barata y específica; su fallo era lo que medía, tanto la disponibilidad como el servicio, y que "
+                           "los repartidores no podían revisar las reglas."]),
+                dict(case=True, t="Ajustar el método al puesto: tres puestos de Glovo, tres métodos",
                      fig=B.ex_glovo_match("es"),
                      cap="Tres puestos de Glovo y el método que encaja con lo que controla cada uno (ilustrativo).",
                      side=["El director de ciudad controla resultados medibles, el agente de soporte su conducta en cada chat y al jefe de equipo lo "
                            "ven muchas personas: tres puestos, tres métodos."]),
-                dict(case=True, t="Objetivos: un objetivo FAST se convierte en 3.000 € del bonus de un director de ciudad", fig=B.ex_glovo_goal("es"),
-                     cap="Un objetivo de un director de ciudad de Glovo seguido de la meta a los euros (ilustrativo).",
+                dict(case=True, t="Objetivos: un objetivo FAST da 3.000 € del bonus de un director de ciudad", fig=B.ex_glovo_goal("es"),
+                     cap="Un objetivo de un director de ciudad de Glovo comprobado con SMART y FAST, y lo que paga cada resultado (ilustrativo).",
                      side=["Llegar a medio camino de 1,8 a 2,2 pedidos por hora de repartidor es un 50% de logro; con un peso del 30% gana el 15% de "
                            "un bonus objetivo de 20.000 €."]),
-                dict(case=True, t="Diseño de incentivos: un bonus con el 80% en pedidos paga el 108% por crecimiento comprado con promociones, uno equilibrado el 57%",
+                dict(case=True, t="Diseño de incentivos: 80% en pedidos paga el 108%; el equilibrado, el 57%",
                      fig=B.ex_glovo_bonus("es"),
                      cap="El bonus de un director de ciudad con un esquema antiguo centrado en pedidos y con uno equilibrado (logro y euros ilustrativos).",
                      side=["Los pedidos subieron un 10% gracias a las promociones y la contribución por pedido no: el esquema equilibrado paga la "

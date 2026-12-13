@@ -24,8 +24,8 @@ UI = {
     "en": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unit", intro="Introduction", keywords="Key words",
         glance="Unit %d at a glance: one picture per chapter", exs="Worked examples", exs_title="Worked examples: Unit %d",
-        exs_lead="Mini cases with numbers, as in the exam: think of your answer, then open it.", trap="Exam trap", pts_h="The theory", case_h="Applied to the case: %s", case_ex="Example",
-        sm_h="Summary", sm_sub="A cheat sheet for the exam. First the course study sheet: every tool, its one-line definition and the question it answers. Then one card per theory step with its diagram and the rule to remember. Click ↗ to open the full step.",
+        exs_lead="Mini cases with numbers, as in the exam: think of your answer, then open it.", trap="Exam trap", pts_h="The theory", pts_open="Open all", pts_close="Close all", case_h="Applied to the case: %s", case_ex="Example",
+        sm_h="Summary", sm_sub="A cheat sheet for the exam. First the course study sheet: every tool, its one-line definition and the question it answers. Then one card per theory step with its diagram and the rule to remember. Click ↗ to open the full step. Click a card to open it as a full-screen slide and step through with the arrows.",
         sm_sheet="The study sheet", sm_cards="Unit by unit: one card per step",
         open_step="Open the full step", toc="Contents", show_steps="Show all steps", cases="Cases", choose="Set up a run", progress="Your progress",
         course="Course material", new="New case", st="Case statement and exhibits", t_single="single", t_multi="multiple", t_open="open",
@@ -35,7 +35,7 @@ UI = {
                 "Here are %d cases (%d from the course material and %d new ones written in the same style), %d questions in all, "
                 "plus %d choice questions generated from the course study sheet. Every open question has a <b>model answer</b>: "
                 "structure, analysis with the case numbers and a recommendation. Set up a run below: <b>Study</b> checks each answer as you go, "
-                "<b>Exam</b> shows the key only after you submit, and the <b>Final simulation</b> chains a theory test and one full case against the clock. "
+                "<b>Exam</b> shows the key only after you submit, and the <b>Final simulation</b> is one full case against the clock, like the exam. "
                 "Every run starts blank; only your scores are kept, in this browser."),
         rules=("Scoring. <b>Open questions</b>: write your answer, then mark yourself against the model answer (full, half or none of the points) "
                "the way the teacher would: clear structure, the right course tool applied properly, numbers from the case and a concrete recommendation. "
@@ -44,7 +44,7 @@ UI = {
         views="Theory|Framework|Summary|Practice", remember="Remember.", hide_toc="Hide contents",
         fw_h="Framework: every way to analyse a case, on one map",
         fw_q="Search the map: VRIO, OEE, airlines…", fw_of="of", fw_none="no match", fw_open="Open the theory step",
-        fw_btns="Zoom out|Zoom in|Fit|Expand all|Collapse", fw_maps="By case question|By unit", fw_maps_l="Map",
+        fw_btns="Zoom out|Zoom in|Fit|Expand all|Collapse", fw_maps="Case analysis|By unit|Tool schemas", fw_maps_l="Map", fw_tools_root="The tools at a glance", fw_tools_note="one schema per tool", sm_tools="Tool schemas", sm_tools_sub="Every tool as one schema, no text. Click one to step through them full screen.", land_tools_k="Schemas", land_tools_h="The tools at a glance", land_tools_t="%d schemas, one per tool: the shape of each framework, without the text.", land_tools_go="Open the schemas →",
         fw_go="↗ section", fw_unit_root="The course, unit by unit", fw_unit_note="every chapter with its picture and key points",
         fw_prev_h="One framework to rule them all", fw_prev_sub="",
         fw_prev_btn="Open the full-screen map →",
@@ -52,15 +52,15 @@ UI = {
         land_sheet="Study sheet", land_sheet_h="The course study sheet", land_sheet_t="The teacher's ficha de estudio: %d tools, each with its definition and the question it answers.", land_sheet_go="Open the study sheet →",
         land_sm_h="One card per step", land_sm_t="%d cards: the diagram, the key points and the rule to remember for each theory step.", land_sm_go="Open the summary →",
         land_qz_h="Cases and test questions", land_qz_t=("Three ways to practise: <b>Study</b> checks each answer, <b>Exam</b> gives the key after you submit, "
-            "and the <b>Final simulation</b> runs a theory test and one full case against the clock. "
+            "and the <b>Final simulation</b> is one full case against the clock, like the exam. "
             '<span class="lc-fin" data-go="final">Go to the final simulation →</span>'), land_qz_cases="cases", land_qz_qs="questions", land_qz_units="units", land_qz_go="Start practising →",
         fw_help="Scroll or pinch to zoom, drag to move, click a node to open it, click a picture to read its section, press / to search", desc="Study page for the CODE exam (business strategy): diagram-first theory, summary and cases with model answers.",
     ),
     "es": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unidad", intro="Introducción", keywords="Palabras clave",
         glance="Unidad %d de un vistazo: un dibujo por capítulo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
-        exs_lead="Mini casos con números, como en el examen: piensa la respuesta y luego ábrela.", trap="Trampa de examen", pts_h="La teoría", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
-        sm_h="Resumen", sm_sub="Una chuleta para el examen. Primero la ficha de estudio del curso: cada herramienta, su definición en una línea y la pregunta que responde. Después una tarjeta por paso de teoría con su dibujo y la regla que recordar. Pulsa ↗ para abrir el paso completo.",
+        exs_lead="Mini casos con números, como en el examen: piensa la respuesta y luego ábrela.", trap="Trampa de examen", pts_h="La teoría", pts_open="Abrir todo", pts_close="Cerrar todo", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
+        sm_h="Resumen", sm_sub="Una chuleta para el examen. Primero la ficha de estudio del curso: cada herramienta, su definición en una línea y la pregunta que responde. Después una tarjeta por paso de teoría con su dibujo y la regla que recordar. Pulsa ↗ para abrir el paso completo. Pulsa una tarjeta para verla como diapositiva a pantalla completa y pasa con las flechas.",
         sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad: una tarjeta por paso",
         open_step="Abrir el paso completo", toc="Índice", show_steps="Mostrar todos los pasos", cases="Casos", choose="Preparar una tanda", progress="Tu progreso",
         course="Material del curso", new="Caso nuevo", st="Enunciado y anexos", t_single="una opción", t_multi="varias opciones", t_open="abierta",
@@ -70,7 +70,7 @@ UI = {
                 "Aquí tienes %d casos (%d del material del curso y %d nuevos escritos en el mismo estilo), %d preguntas en total, "
                 "más %d preguntas tipo test generadas a partir de la ficha de estudio. Cada pregunta abierta tiene una <b>respuesta modelo</b>: "
                 "estructura, análisis con los números del caso y recomendación. Prepara una tanda abajo: <b>Estudio</b> corrige cada respuesta sobre la marcha, "
-                "<b>Examen</b> enseña la clave solo al entregar, y el <b>Simulacro final</b> encadena un test de teoría y un caso completo con tiempo. "
+                "<b>Examen</b> enseña la clave solo al entregar, y el <b>Simulacro final</b> es un caso completo con tiempo, como el examen. "
                 "Cada tanda empieza en blanco; solo se guardan tus notas, en este navegador."),
         rules=("Corrección. <b>Preguntas abiertas</b>: escribe tu respuesta y puntúate frente a la respuesta modelo (todos, la mitad o ninguno de los puntos) "
                "como lo haría el profesor: estructura clara, herramienta bien aplicada, números del caso y una recomendación concreta. "
@@ -79,7 +79,7 @@ UI = {
         views="Teoría|Marco|Resumen|Práctica", remember="Recuerda.", hide_toc="Ocultar índice",
         fw_h="Marco: todas las formas de analizar un caso, en un mapa",
         fw_q="Busca en el mapa: VRIO, OEE, aerolíneas…", fw_of="de", fw_none="sin resultados", fw_open="Abrir el paso de teoría",
-        fw_btns="Alejar|Acercar|Encajar|Abrir todo|Plegar", fw_maps="Por pregunta del caso|Por unidad", fw_maps_l="Mapa",
+        fw_btns="Alejar|Acercar|Encajar|Abrir todo|Plegar", fw_maps="Análisis del caso|Por unidad|Esquemas", fw_maps_l="Mapa", fw_tools_root="Las herramientas de un vistazo", fw_tools_note="un esquema por herramienta", sm_tools="Esquemas de las herramientas", sm_tools_sub="Cada herramienta en un esquema, sin texto. Pulsa uno para pasarlos a pantalla completa.", land_tools_k="Esquemas", land_tools_h="Las herramientas de un vistazo", land_tools_t="%d esquemas, uno por herramienta: la forma de cada marco, sin el texto.", land_tools_go="Ver los esquemas →",
         fw_go="↗ sección", fw_unit_root="El curso, unidad a unidad", fw_unit_note="cada capítulo con su dibujo y sus ideas clave",
         fw_prev_h="Un marco para dominarlos a todos", fw_prev_sub="",
         fw_prev_btn="Abrir el mapa a pantalla completa →",
@@ -87,7 +87,7 @@ UI = {
         land_sheet="Ficha de estudio", land_sheet_h="La ficha de estudio del curso", land_sheet_t="La ficha del profesor: %d herramientas, cada una con su definición y la pregunta que responde.", land_sheet_go="Abrir la ficha →",
         land_sm_h="Una tarjeta por paso", land_sm_t="%d tarjetas: el dibujo, las ideas clave y la regla que recordar de cada paso de teoría.", land_sm_go="Abrir el resumen →",
         land_qz_h="Casos y preguntas tipo test", land_qz_t=("Tres formas de practicar: <b>Estudio</b> corrige cada respuesta, <b>Examen</b> da la clave al entregar "
-            "y el <b>Simulacro final</b> encadena un test de teoría y un caso completo con tiempo. "
+            "y el <b>Simulacro final</b> es un caso completo con tiempo, como el examen. "
             '<span class="lc-fin" data-go="final">Ir al simulacro final →</span>'), land_qz_cases="casos", land_qz_qs="preguntas", land_qz_units="unidades", land_qz_go="Empezar a practicar →",
         fw_help="Rueda o pellizco para zoom, arrastra para moverte, pulsa un nodo para abrirlo, pulsa un dibujo para leer su sección, / para buscar", desc="Estudio para el examen de CODE (estrategia de empresa): teoría con diagramas, resumen y casos con respuesta modelo.",
     ),
@@ -179,7 +179,15 @@ def extra_figs(st):
     return out
 
 
+from fwmap import strip_refs
+
+GLANCE = {}   # "<step>-sum": (title, svg), the one-glance summaries drawn from the map (glance.py)
+
+
 def fig_html(fid, title, svg, cap, side=None):
+    cap = strip_refs(cap)
+    side = [strip_refs(x) for x in side] if side else side
+    svg = re.sub(r"(>[^<]*<)", lambda m: strip_refs(m.group(1)), svg)   # section numbers written inside a drawing's text
     """One slide: title, the drawing, optional side notes that explain it and link it to other concepts, caption."""
     t = '<p class="fig-t">%s</p>' % title if title else ""
     if side:
@@ -189,17 +197,60 @@ def fig_html(fid, title, svg, cap, side=None):
     return '<figure class="fig-box%s" id="%s">%s%s<figcaption>%s</figcaption></figure>' % (" has-side" if side else "", fid, t, body, cap)
 
 
+def _no_refs(v):
+    """strip_refs over every string inside a field (str, list, tuple or dict), leaving other values alone."""
+    if isinstance(v, str):
+        return strip_refs(v)
+    if isinstance(v, (list, tuple)):
+        return type(v)(_no_refs(x) for x in v)
+    if isinstance(v, dict):
+        return {k: (_no_refs(x) if k not in ("fig", "id") else x) for k, x in v.items()}
+    return v
+
+
+def _tile_of(label, tiles):
+    """The schema tile a theory point belongs to: its index and colour, matched on the title."""
+    def nm(x):
+        return re.sub(r"[^\w]+", " ", re.sub(r"<[^>]+>", "", x).lower()).strip()
+    a = nm(label)
+    for i, (t, tone) in enumerate(tiles):
+        b = nm(t)
+        if a == b or (min(len(a), len(b)) >= 5 and (a.startswith(b) or b.startswith(a))):
+            soft, stroke, _ = svgmod.TONES[tone]
+            return ' data-gk="%d" style="--tc:%s;--ts:%s"' % (i, stroke, soft)
+    return ""
+
+
+def _gist(x):
+    """First sentence of a point, as plain text, for its folded line."""
+    t = re.sub(r"<[^>]+>", "", x).strip()
+    m = re.search(r"(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÑ¿¡0-9€$])", t)
+    return html.escape(t[:m.start()] if m else t, quote=False)
+
+
 def step_html(st, num):
+    st = dict(st, **{k: _no_refs(st[k]) for k in ("kp", "rule", "pts", "how", "trap", "sm", "case", "more") if k in st})
     o = ['<div class="step" id="%s"><h3><span class="n">%s</span>%s</h3>' % (st["id"], num, st["title"])]
     o.append('<div class="kp">%s</div>' % paras(st["kp"]))
     if st.get("rule"):
         o.append('<p class="rule"><b>%s</b> %s</p>' % (T("remember"), st["rule"]))
-    if st.get("fig"):
-        o.append(fig_html(st["id"] + "-f1", st.get("ft"), st["fig"], st.get("cap", ""), st.get("side")))
+    gl = GLANCE.get(st["id"] + "-sum")
+    if gl:
+        # the framework at a glance: its points only, drawn from the map so the two always agree; a click on a part opens its card below
+        o.append(fig_html(st["id"] + "-sum", gl[0], gl[1], "").replace('class="fig-box', 'class="fig-box glance', 1))
+    f1 = fig_html(st["id"] + "-f1", st.get("ft"), st["fig"], st.get("cap", ""), st.get("side")) if st.get("fig") else ""
+    if not gl:
+        o.append(f1)
     if st.get("pts"):
         # the framework itself, one labelled point per element, with no company examples (those go in the case block)
-        o.append('<div class="how pts"><h4>%s</h4>%s</div>' % (T("pts_h"), "".join(
-            '<p><b class="pt-l">%s.</b> %s</p>' % (a, b) for a, b in st["pts"])))
+        # each point folds: the label and its first sentence show, the full text opens on a click
+        tiles = glance.PTS.get(st["id"] + "-sum", []) if gl else []
+        o.append('<div class="how pts"><h4>%s<button type="button" class="pts-all" data-close="%s">%s</button></h4>%s</div>' % (
+            T("pts_h"), T("pts_close"), T("pts_open"), "".join(
+                '<details class="pt"%s><summary><b class="pt-l">%s</b><span class="pt-g">%s</span></summary><div class="pt-b"><p>%s</p></div></details>'
+                % (_tile_of(a, tiles), a, _gist(b), b) for a, b in st["pts"])))
+    if gl:
+        o.append(f1)
     if st.get("how"):
         o.append('<div class="how">%s</div>' % paras(st["how"]))
     xs = list(enumerate(extra_figs(st), 2))
@@ -215,8 +266,7 @@ def step_html(st, num):
         for k, f in cs:
             o.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
         o.append("</div>")
-    if st.get("trap"):
-        o.append('<details class="trap-more"><summary>%s</summary><p class="trap">%s</p></details>' % (T("trap"), st["trap"]))
+    # exam traps are kept in the sources but no longer shown
     if st.get("more"):
         o.append('<div class="more">%s</div>' % st["more"])
     if st.get("exs"):
@@ -230,7 +280,7 @@ def step_html(st, num):
 
 def toc_html(units, cases_toc, fw_toc=""):
     o = ['<nav class="toc" id="toc-nav" aria-label="%s"><div class="toc-tools"><button type="button" id="toc-all">%s</button></div>' % (T("toc"), T("show_steps"))]
-    o.append('<div class="cheat-toc csm"><h2>%s</h2><ol><li><a href="#sm-sheet">%s</a></li>%s</ol></div>' % (T("sm_h"), T("sm_sheet"), "".join(
+    o.append('<div class="cheat-toc csm"><h2>%s</h2><ol><li><a href="#sm-tools-h">%s</a></li><li><a href="#sm-sheet">%s</a></li>%s</ol></div>' % (T("sm_h"), T("sm_tools"), T("sm_sheet"), "".join(
         '<li><a href="#sm-u%d">%s %d: %s</a></li>' % (u.N, T("unit"), u.N, u.SHORT) for u in units)))
     o.append('<div class="cheat-toc cq"><h2>%s</h2><ol><li><a href="#qz-home" id="qz-toc-home">%s</a></li>'
              '<li><a href="#qz-home" id="qz-toc-dash">%s</a></li>%s</ol></div>' % (T("cases"), T("choose"), T("progress"), cases_toc))
@@ -255,8 +305,34 @@ def toc_html(units, cases_toc, fw_toc=""):
 
 
 # ---------------------------------------------------------------- summary
+def tools_tree(units):
+    """The third map: only the schemas. Unit > tool, and each tool opens one slide, its schema."""
+    us = []
+    for u in units:
+        ks = []
+        for ch in u.CHAPTERS:
+            for st in ch["steps"]:
+                if st["id"] + "-sum" in GLANCE:
+                    tl = glance.TOOLS.get(st["id"], {})
+                    ks.append({"t": fwmap._plain(tl.get("t") or st["title"]), "g": st["id"] + "-sum", "a": st["id"]})
+        if ks:
+            us.append({"t": "%s %d: %s" % (T("unit"), u.N, fwmap._plain(u.SHORT)), "a": "unit-%d" % u.N, "k": ks})
+    for i, x in enumerate(us):
+        if i >= (len(us) + 1) // 2:
+            x["s"] = "L"
+    return {"t": T("fw_tools_root"), "n": T("fw_tools_note"), "k": us}
+
+
 def summary_html(units):
     o = ['<section class="cheat" id="cheat-summary"><h1>%s</h1><p class="sub">%s</p>' % (T("sm_h"), T("sm_sub"))]
+    tools = [(st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"] if st["id"] + "-sum" in GLANCE]
+    if tools:
+        o.append('<h2 class="sm-cards-h" id="sm-tools-h">%s</h2><p class="sub">%s</p><div class="sm-tools" id="sm-tools"><div class="sm-grid">' % (T("sm_tools"), T("sm_tools_sub")))
+        for st, u in tools:
+            gt = glance.TOOLS.get(st["id"], {}).get("t") or strip_tags(st["title"])
+            o.append('<div class="sm-card tool"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4><figure class="fig-box glance">%s</figure></div>' % (
+                u.N, gt, st["id"], T("open_step"), svg_copy(GLANCE[st["id"] + "-sum"][1])))
+        o.append("</div></div>")
     o.append(sheet.html(units))
     o.append('<h2 class="sm-cards-h" id="sm-cards">%s</h2>' % T("sm_cards"))
     for u in units:
@@ -266,16 +342,19 @@ def summary_html(units):
         if big:
             o.append('<div class="sm-card big"><h4>%s</h4>%s<ul>%s</ul>%s</div>' % (
                 big["title"], ('<figure class="fig-box">%s<figcaption>%s</figcaption></figure>' % (svg_copy(big["fig"]), big.get("cap", ""))) if big.get("fig") else "",
-                "".join("<li>%s</li>" % b for b in big.get("sm", [])),
+                "".join("<li>%s</li>" % strip_refs(b) for b in big.get("sm", [])),
                 '<p class="sm-rule">%s</p>' % big["rule"] if big.get("rule") else ""))
         for ci, ch in enumerate(u.CHAPTERS, 1):
             for si, st in enumerate(ch["steps"], 1):
-                fig = st.get("sm_fig") or st.get("fig")
+                # the card shows the framework at a glance when the map draws one (the same picture as the map and the theory)
+                gl = GLANCE.get(st["id"] + "-sum")
+                fig = gl[1] if gl else (st.get("sm_fig") or st.get("fig"))
+                cap = "" if gl else strip_refs(st.get("sm_cap", st.get("cap", "")))
                 o.append('<div class="sm-card"><h4><span class="n">%d.%d.%d</span>%s<a href="#%s" title="%s">↗</a></h4>' % (
                     n, ci, si, st.get("sm_title", strip_tags(st["title"])), st["id"], T("open_step")))
                 if fig:
-                    o.append('<figure class="fig-box">%s<figcaption>%s</figcaption></figure>' % (svg_copy(fig), st.get("sm_cap", st.get("cap", ""))))
-                o.append("<ul>%s</ul>" % "".join("<li>%s</li>" % b for b in st.get("sm", [])))
+                    o.append('<figure class="fig-box%s">%s%s</figure>' % (" glance" if gl else "", svg_copy(fig), "<figcaption>%s</figcaption>" % cap if cap else ""))
+                o.append("<ul>%s</ul>" % "".join("<li>%s</li>" % strip_refs(b) for b in st.get("sm", [])))
                 if st.get("rule"):
                     o.append('<p class="sm-rule">%s</p>' % st["rule"])
                 o.append("</div>")
@@ -434,6 +513,11 @@ def landing(units, cases, fw):
     o.append('<a class="land-c lc-qz" href="#qz-home"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
              '<span class="lc-stats"><span><b>%d</b>%s</span><span><b>%d</b>%s</span><span><b>%d</b>%s</span></span><span class="lc-go">%s</span></a>'
              % (T("views").split("|")[3], T("land_qz_h"), T("land_qz_t"), len(cases), T("land_qz_cases"), nq, T("land_qz_qs"), len(units), T("land_qz_units"), T("land_qz_go")))
+    if GLANCE:
+        th = [GLANCE[k][1] for k in ("u3-five-forces-sum", "u3-diamond-sum", "u6-generic-sum", "u2-lean-sum") if k in GLANCE]
+        o.append('<a class="land-c lc-tools" href="#cheat-frame" data-map="tools"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
+                 '<span class="lc-thumbs">%s</span><span class="lc-go">%s</span></a>' % (
+                     T("land_tools_k"), T("land_tools_h"), T("land_tools_t") % len(GLANCE), "".join("<span>%s</span>" % svg_copy(x) for x in th), T("land_tools_go")))
     o.append("</nav>")
     return "".join(o)
 
@@ -460,7 +544,7 @@ def page(units, cases, home_html="", lang_link="", fw=None, ufw=None):
             '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><line x1="9" y1="4.5" x2="9" y2="19.5"/></svg></button>' % (T("hide_toc"), T("hide_toc")),
             '<div class="wrap">', toc_html(units, cases_toc(cases)), "<main>",
-            practice_html(cases, topn, units) if cases else "", fwmap.section(fw, ufw, T) if fw else "", summary_html(units),
+            practice_html(cases, topn, units) if cases else "", fwmap.section(fw, ufw, T, tools_tree(units)) if fw else "", summary_html(units),
             '<h1 id="dl-title">%s</h1><p class="dl-full">%s</p>' % (T("title"), T("full")), landing(units, cases, fw), home_html,
             '<h2 class="land-theory" id="theory-start">%s</h2>' % T("land_theory")]
     for u in units:
@@ -528,7 +612,13 @@ def main():
     globals()["fwmap"] = fwmap
     globals()["sheet"] = sheet
     fw = fwmap.parse(LANG)
+    import glance
+    import svg as svgmod
+    globals()["glance"] = glance
+    globals()["svgmod"] = svgmod
+    GLANCE.update(glance.collect(fw, LANG))
     ids = {st["id"] for u in units for ch in u.CHAPTERS for st in ch["steps"]}
+    ids |= {g for g in GLANCE if g[:-4] in ids}
     ids |= {"%s-f%d" % (st["id"], k) for u in units for ch in u.CHAPTERS for st in ch["steps"] for k in range(1, 1 + (1 if st.get("fig") else 0) + (1 if st.get("fig2") else 0) + len(st.get("figs", [])))}
     lk = fwmap.links(fw)
     miss = sorted({g for g in lk if g not in ids})
@@ -546,6 +636,11 @@ def main():
         "es/index.html" if LANG == "en" else "../index.html", other, other,
         "Versión en español" if other == "es" else "English version", other.upper())
     h = page(units, cases, home, lang_link=lang_link, fw=fw, ufw=ufw)
+    # section numbers mean nothing to a reader: a last pass over every visible text (scripts and styles left alone)
+    parts = re.split(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>)", h)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r">([^<]+)<", lambda m: ">" + strip_refs(m.group(1)) + "<", parts[i])
+    h = "".join(parts)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(h)

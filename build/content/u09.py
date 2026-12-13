@@ -10,9 +10,9 @@ INTRO = [
     "Module 9 of the course (case: Amazon in emerging markets) and the class case Termoibérica deal with the same decision: why go abroad, "
     "where, with which international strategy and how to enter. In the exam it usually carries the heaviest questions: explain the "
     "internationalisation matrix and place the company, compare entry modes, judge whether a country is worth it.",
-    "The tools fit together in a sequence. Motives and risks say why (9.1); the matrix of cost pressure against local adaptation says which "
-    "strategy (9.2); entry modes say how (9.3); CAGE measures how far each country really is (9.4); ADDING tests whether going abroad creates "
-    "value (9.5); the regional view and the RATs and CATs tests say whether your capabilities travel (9.6).",
+    "The tools fit together in a sequence. Motives and risks say why; the matrix of cost pressure against local adaptation says which "
+    "strategy; entry modes say how; CAGE measures how far each country really is; ADDING tests whether going abroad creates "
+    "value; the regional view and the RATs and CATs tests say whether your capabilities travel.",
     "Your market-entry framework adds the numbers: market size and growth, competitors and their reaction, barriers and country risk, the "
     "company's resources and the economics of the decision (initial investment, payback, expected share), ending in the go-to-market choice: "
     "organic, partnership or joint venture, acquisition, or licence and franchise. Amazon in emerging markets, above all its entries "
@@ -34,11 +34,11 @@ KEYWORDS = [
 SM_BIG = dict(
     title="The international question in five moves",
     sm=[
-        "<b>Why</b>: motives with a number (home share, price gap, concentration) and the risks of each country with their fix (9.1.1); ADDING tests the value (9.5.1).",
-        "<b>Where</b>: market size and growth, discounted by CAGE distance (9.4.1); region by region before going global (9.6.1).",
-        "<b>Which strategy</b>: place the industry and each country on cost pressure × local adaptation; name the strategy, what to standardise and what to adapt (9.2.1).",
-        "<b>How to enter</b>: export, licence or franchise, joint venture or own subsidiary, compared on control, commitment, speed and risk, plus payback (9.3.1).",
-        "<b>With what</b>: are your capabilities relevant, appropriable and transferable (RATs)? What do partners and acquisitions bring (CATs)? (9.6.1)",
+        "<b>Why</b>: motives with a number (home share, price gap, concentration) and the risks of each country with their fix; ADDING tests the value.",
+        "<b>Where</b>: market size and growth, discounted by CAGE distance; region by region before going global.",
+        "<b>Which strategy</b>: place the industry and each country on cost pressure × local adaptation; name the strategy, what to standardise and what to adapt.",
+        "<b>How to enter</b>: export, licence or franchise, joint venture or own subsidiary, compared on control, commitment, speed and risk, plus payback.",
+        "<b>With what</b>: are your capabilities relevant, appropriable and transferable (RATs)? What do partners and acquisitions bring (CATs)?",
     ],
     rule="Why → where → which strategy → how to enter → with what capabilities.",
 )
@@ -149,13 +149,13 @@ CHAPTERS = [
             pts=[
                 ("Motives: why go abroad", "Growth comes first when the home market is saturated: a firm with a high share at home can only grow "
                  "by taking customers from rivals, while a new country adds customers. Going abroad also spreads fixed costs (research, a platform, "
-                 "a brand) over more units, which lowers the average cost; this is the volume and cost logic that ADDING tests later (9.5.1). "
+                 "a brand) over more units, which lowers the average cost; this is the volume and cost logic that ADDING tests later. "
                  "Spreading risk means depending less on one economy, one currency and one regulator. Learning is the subtlest motive: reverse "
                  "innovation designs simpler, cheaper products for emerging markets and then sells them at home. A motive only convinces with a "
                  "number attached: the size of the market, the share at home, the cost gap."),
                 ("Where and when", "Location economies come from placing each activity where it performs best: research where the talent is, "
                  "production where it is cheap or close to the customer, service next to the buyer. The answer can differ activity by activity, "
-                 "which is the root of the transnational strategy (9.2.1). Timing matters too: entering before a rival can lock in customers, "
+                 "which is the root of the transnational strategy. Timing matters too: entering before a rival can lock in customers, "
                  "suppliers and the best partners, and firms often follow their home customers abroad. Entering early has a price, since the first "
                  "entrant pays to build the market and to learn rules that later entrants find already written."),
                 ("Political and economic risk", "Political risk runs from unrest and arbitrary rule changes to the expropriation of assets; it is "
@@ -163,8 +163,7 @@ CHAPTERS = [
                  "managed by diversifying across countries, building coalitions with local stakeholders and taking local partners, and it is "
                  "measured with country-risk ratings and corruption indices. Economic risk threatens the firm's assets inside the market, above all "
                  "through piracy and counterfeits where intellectual property is weakly enforced; it is reduced by protecting that property and "
-                 "controlling the channel. Both risks grow with the capital committed in the country, which is why they weigh on the entry mode "
-                 "(9.3.1)."),
+                 "controlling the channel. Both risks grow with the capital committed in the country, which is why they weigh on the entry mode."),
                 ("Currency risk", "Sales earned in the local currency are worth less at home when that currency falls: value at home = local "
                  "sales ÷ exchange rate, so if the rate rises by 20% (more local units per dollar or euro), the same sales are worth a sixth less "
                  "at home without a single lost customer. The damage depends on where the costs are. If they are in the same currency as the "
@@ -174,7 +173,7 @@ CHAPTERS = [
                 ("Management risk", "Management risk comes from the distance between headquarters and the country: language, culture, incomes, "
                  "distribution channels and ways of doing business that home managers do not know. It shows when decisions taken at headquarters "
                  "do not fit the market, such as a store, a price or a way of paying copied from home. It is managed by giving local managers real "
-                 "decision rights, hiring people who know the market and learning before committing; CAGE (9.4.1) is the tool that measures how "
+                 "decision rights, hiring people who know the market and learning before committing; CAGE is the tool that measures how "
                  "large this distance is for each pair of countries."),
                 ("Offshoring and its hidden costs", "Offshoring moves an activity to another country; outsourcing hands it to another firm, and "
                  "the two can be combined. The visible saving is the gap between the quote abroad and the cost at home, but the true cost adds "
@@ -184,7 +183,7 @@ CHAPTERS = [
             ],
             how=["In a case, give each motive its number and each risk its fix, country by country; then turn the currency exposure and any "
                  "offshoring into the two calculations of the framework. If spreading risk is claimed as a motive, check that the new country does "
-                 "not add more risk than it spreads (9.5.1)."],
+                 "not add more risk than it spreads."],
             case=dict(name="Amazon in India", ctx=[
                 "Amazon launched Amazon.in in 2013, fifteen years after its first stores abroad, as a marketplace for Indian sellers, and Jeff "
                 "Bezos pledged $2bn in 2014 and $3bn more in 2016 to build it. India offered about 1.4 billion people, hundreds of millions of new "
@@ -195,21 +194,21 @@ CHAPTERS = [
                 "The sales on the currency slide and the index on the offshoring slide are illustrative, chosen to make each point of the theory "
                 "visible."]),
             figs=[
-                dict(case=True, t="Motives with a number: growth and a rival's clock made India worth a $5bn bet", fig=B.ex_motives("en"),
+                dict(case=True, t="Motives: growth and a rival's clock made India a $5bn bet", fig=B.ex_motives("en"),
                      cap="Each motive for Amazon's entry into India, with the evidence and the number behind it.",
                      side=["Growth, shared fixed costs and Walmart's move on Flipkart carry the case; spreading risk is missing, since India adds "
-                           "risk to Amazon rather than spreading it (9.5.1)."]),
-                dict(case=True, t="Risks with their fix: India's 2019 rules, fakes, a falling rupee and decisions taken in Seattle",
+                           "risk to Amazon rather than spreading it."]),
+                dict(case=True, t="Risks with their fix: India's 2019 rules, fakes, a falling rupee, Seattle",
                      fig=B.ex_risks("en"),
                      cap="The four families of risk as they appeared in Amazon's Indian and Chinese ventures, each with the response.",
                      side=["The 2019 rules are political risk in its typical form: the market stays open, but the rules for foreign firms change "
                            "after the investment is made."]),
-                dict(case=True, t="Currency risk: a weaker rupee cut the dollar value of the same Indian sales by 27%", fig=B.ex_currency("en"),
+                dict(case=True, t="Currency risk: a weaker rupee cut the same sales by 27% in dollars", fig=B.ex_currency("en"),
                      cap="The same yearly rupee sales in dollars in 2014 and 2024, with costs in rupees and with costs fixed in dollars "
                          "(illustrative sales).",
                      side=["100 / 61 = $1.64bn and 100 / 84 = $1.19bn: 27% less with no lost customer. Costs in rupees keep a profit; costs "
                            "fixed in dollars turn it into a loss."]),
-                dict(case=True, t="Offshoring: a 60% wage gap on engineering in India shrinks to a 30% saving once hidden costs are added",
+                dict(case=True, t="Offshoring: a 60% wage gap in India nets a 30% saving after hidden costs",
                      fig=B.ex_offshore("en"),
                      cap="One hour of software engineering, Seattle = 100, moved to India: the quote and the hidden costs added to it "
                          "(illustrative index).",
@@ -287,17 +286,17 @@ CHAPTERS = [
                 "marketplace on the other, but kept the global platform while adapting the store, and became one of the two market leaders. The "
                 "positions on the matrix are read from the case, not measured."]),
             figs=[
-                dict(case=True, t="The four strategies: the same two high pressures in China and India, two different answers from Amazon",
+                dict(case=True, t="International strategy: a US-style store failed in China; India adapted",
                      fig=B.ex_matrix("en"),
-                     cap="China and India placed on the matrix by their pressures, and the quadrant from which Amazon answered each.",
-                     side=["Both countries call for a transnational answer. In China Amazon answered from the international cell, a US store run "
-                           "from Seattle; in India, as a transnational."]),
-                dict(case=True, t="Global or multidomestic industry: online retail is global in its platform and local in its store",
+                     cap="The same two high pressures in China and India, the strategy Amazon answered with in each, and the result.",
+                     side=["Both countries called for a transnational answer. In China Amazon answered as an international firm, a US store run from "
+                           "Seattle; in India it adapted."]),
+                dict(case=True, t="Global or multidomestic industry: online retail sits in between",
                      fig=B.ex_industry("en"),
                      cap="The two tests that place an industry, applied to online retail.",
                      side=["A global supply structure (a few giant platforms, scale in software and logistics) meets local markets (rules, "
                            "habits, delivery): the industry sits between the poles."]),
-                dict(case=True, t="Transnational in practice: Amazon India standardises the platform and adapts the store, activity by activity",
+                dict(case=True, t="Transnational strategy: Amazon India shares the platform, adapts the store",
                      fig=B.ex_split("en"),
                      cap="Seven activities of Amazon India placed between standardising globally and adapting locally, with the evidence for each.",
                      side=["Platform, logistics systems and brand promise are shared worldwide; business model, delivery, language and payments "
@@ -332,7 +331,7 @@ CHAPTERS = [
                 ("A ladder of control and commitment", "The four modes trade the same two things: the more the firm owns, the more it controls "
                  "its technology, brand and quality, and the more money it commits and stands to lose if the country goes wrong. Moving up also "
                  "means more learning on the ground and more ability to coordinate the country with the rest of the group, which the global and "
-                 "transnational strategies need (9.2.1). There is no best rung in general, only the best one for what must be protected in this "
+                 "transnational strategies need. There is no best rung in general, only the best one for what must be protected in this "
                  "country, and a firm can stand on different rungs in different countries at the same time."),
                 ("Exporting", "Exporting sells from home, directly or through local agents and distributors. It needs little investment, keeps "
                  "production at home with its scale and experience economies and lets the firm test a market before committing; for a first step "
@@ -354,7 +353,7 @@ CHAPTERS = [
                  "most expensive and riskiest mode, since all the capital is at stake if the country fails."),
                 ("Choosing, with numbers", "The choice follows from a few questions: what must be protected (technology, brand and quality call "
                  "for control), how fast the firm must move (buying is the fastest route), how much local knowledge it lacks (a partner or an "
-                 "acquisition supplies it), what the law allows and what tariffs do to exporting. CAGE distance (9.4.1) feeds the answer, since a "
+                 "acquisition supplies it), what the law allows and what tariffs do to exporting. CAGE distance feeds the answer, since a "
                  "far country raises the value of local knowledge. Then put numbers on the commitment: initial investment, payback and the margin "
                  "needed to reach it."),
             ],
@@ -369,17 +368,17 @@ CHAPTERS = [
                 "changes led to its end in 2022. In the Gulf it bought Souq.com in 2017, relaunched it as Amazon.ae in 2019 and used it to enter "
                 "Saudi Arabia and Egypt. The ratings and the payback figures on the slides are illustrative."]),
             figs=[
-                dict(case=True, t="The ladder applied: Amazon has used every rung, from cross-border sales to buying Souq.com",
+                dict(case=True, t="A ladder of control and commitment: a different rung in each country",
                      fig=B.ex_entry_ladder("en"),
-                     cap="Amazon's moves in China, India and the Gulf placed on the entry-mode ladder.",
-                     side=["The rung changes with the country: buying where speed and local know-how mattered, a joint venture and a store built "
-                           "from scratch where Indian law set limits."]),
-                dict(case=True, t="Choosing the mode: India's law shaped Amazon's entry; speed and local know-how made it buy in China and the Gulf",
+                     cap="Amazon's entries in China, India and the Gulf on a timeline, each move coloured by its rung of the ladder.",
+                     side=["China went from an acquisition to a store on Tmall to cross-border sales; India was built under its law, with a joint venture; "
+                           "the Gulf was bought, then extended."]),
+                dict(case=True, t="Choosing the mode: Indian law set the model; speed made Amazon buy",
                      fig=B.ex_entry_compare("en"),
                      cap="Amazon's three main entries rated on the five criteria, with a verdict (ratings read from the case).",
                      side=["China shows that the mode is not the strategy: buying Joyo.com gave speed and know-how, but running it like the US "
-                           "store wasted both (9.2.1)."]),
-                dict(case=True, t="Investment and payback: India's $5bn needs about $10bn of yearly sales at a 5% margin to pay back in ten years",
+                           "store wasted both."]),
+                dict(case=True, t="Payback: India's $5bn needs $10bn of sales a year at a 5% margin",
                      fig=B.ex_payback("en"),
                      cap="Cumulative profit on the $5bn pledged for India at two margins on $10bn of yearly sales (illustrative).",
                      side=["$5bn / 10 = $0.5bn a year, which at a 5% margin needs $10bn of sales and at 2% needs $25bn. The margin, not the "
@@ -422,7 +421,7 @@ CHAPTERS = [
                 ("Administrative distance", "Administrative distance comes from the absence of a shared trade bloc, currency, legal system or "
                  "political ties, and from hostile or weak institutions. It hurts most where governments see an industry as strategic and protect "
                  "it: energy, telecoms, finance, data and platforms. It is the distance a firm controls least, since the rules can change after "
-                 "the investment is made, which links it to political risk (9.1.1) and to the choice of entry mode (9.3.1)."),
+                 "the investment is made, which links it to political risk and to the choice of entry mode."),
                 ("Geographic distance", "Geographic distance is more than kilometres: borders, the quality of transport and communications, the "
                  "size of the country and its time zones all count. It hurts goods with a low value-to-weight ratio, fragile or perishable goods "
                  "and services that must be delivered on the spot, and it raises the cost of supervising operations. It is overcome by producing "
@@ -430,10 +429,10 @@ CHAPTERS = [
                 ("Economic distance", "Economic distance reflects differences in income per head, in the cost and quality of resources and in "
                  "infrastructure. It hurts products whose demand depends on income and business models built for rich customers, who buy bigger "
                  "baskets and pay by card. It is the one distance that can also attract: cost arbitrage, the search for cheaper labour and "
-                 "resources, seeks economic distance on purpose, which is the logic of offshoring (9.1.1)."),
+                 "resources, seeks economic distance on purpose, which is the logic of offshoring."),
                 ("Which distance bites", "The four distances do not weigh the same in every industry, so the analysis ends by naming the one or "
                  "two that matter for this business and how the strategy will overcome them. A firm can shorten a distance (adapt the product, "
-                 "take a partner, build local logistics) or choose countries where it is small, which is the regional logic of 9.6.1. A number "
+                 "take a partner, build local logistics) or choose countries where it is small, which is the logic of going regional first. A number "
                  "makes the argument: the extra days of delivery, the months of licensing, the share of income a purchase takes."),
             ],
             how=["Score the pair on the four rows with evidence, say which distances bite for this industry and put a number on at least one; then "
@@ -447,20 +446,21 @@ CHAPTERS = [
                 "languages, cash on delivery, its own delivery network and corner shops as pickup points, while in China it ran a store designed "
                 "for American buyers. Income figures are rounded; the scores are read from the case."]),
             figs=[
-                dict(case=True, t="Scoring the pairs: from the US, India is far on three distances and China on culture and rules",
+                dict(case=True, t="Distance belongs to a pair: US → India is far on three, US → China on two",
                      fig=B.ex_cage_grid("en"),
-                     cap="CAGE scores from the United States to India and to China, with the evidence for each (scores read from the case).",
-                     side=["For online retail the rules (A) and shopping habits (C) bite hardest; economic distance (E) then decides the price, "
-                           "the basket and the way to pay."]),
-                dict(case=True, t="Economic distance in a number: a $20 purchase weighs about 33 times more on an Indian shopper's income",
+                     cap="CAGE profiles of the pairs US → India and US → China: the further from the centre, the greater the distance (scores read from "
+                         "the case).",
+                     side=["For online retail the rules (A) and shopping habits (C) bite hardest in both; economic distance (E) sets India apart: price, "
+                           "basket and payment."]),
+                dict(case=True, t="Economic distance: a $20 purchase weighs 33 times more in India",
                      fig=B.ex_cage_econ("en"),
                      cap="Income per head in 2023 and the share of a day's income that the same $20 purchase takes (rounded figures).",
                      side=["82,000 / 365 = $225 a day in the US against $6.85 in India: 20 / 225 = 0.09 days and 20 / 6.85 = 2.9 days, about "
                            "33 times more."]),
-                dict(case=True, t="Overcoming each distance: what Amazon changed in India, dimension by dimension", fig=B.ex_cage_fix("en"),
-                     cap="For each CAGE distance in India, the gap and the change Amazon made to shorten it.",
-                     side=["Each fix shortens one distance: languages for C, a compliant marketplace for A, its own delivery network for G, cash "
-                           "on delivery and UPI for E."]),
+                dict(case=True, t="Which distance bites: Amazon shortened each one in India, step by step", fig=B.ex_cage_fix("en"),
+                     cap="Amazon India's main changes from 2013 to 2020, each on the lane of the CAGE distance it shortened.",
+                     side=["Each distance needed its own move, over seven years: languages for C, a compliant marketplace for A, local shops for G, payments "
+                           "and price for E."]),
             ],
             trap="CAGE measures the distance between two countries, not how attractive one country is: always name the pair. And economic "
                  "distance is not always a cost: offshoring seeks it on purpose.",
@@ -495,28 +495,31 @@ CHAPTERS = [
                  "done."),
                 ("Adding volume", "More countries mean more units over which the business model earns its margin. The test is that each extra "
                  "unit leaves a positive margin: volume is value only when the price exceeds the cost of serving the new customers, including the "
-                 "cost of reaching them in a distant market (9.4.1). Fast growth in a market where the firm loses money on each order adds volume "
+                 "cost of reaching them in a distant market. Fast growth in a market where the firm loses money on each order adds volume "
                  "and subtracts value, so this letter is always read together with the others."),
                 ("Decreasing costs", "Volume lowers costs when fixed costs (development, technology, purchasing, brand) are shared across more "
-                 "countries, and when activities move to cheaper locations (9.1.1). The test is a lower cost per unit. It fails when each new "
+                 "countries, and when activities move to cheaper locations. The test is a lower cost per unit. It fails when each new "
                  "country needs its own assets, such as a local network, adapted products or separate teams, so that every market carries its own "
                  "fixed costs and the scale economy never arrives."),
                 ("Differentiating", "Going abroad can raise the willingness to pay when the firm's brand, quality or trust is worth more where "
                  "local offers are weaker, or when local adaptation makes the product fit better. The test is a premium price or a share gain that "
-                 "rivals cannot match. It fails when the firm's uniqueness is not relevant to local buyers, which is the RATs test of 9.6.1."),
-                ("Improving industry and normalising risk", "Improving industry attractiveness means more bargaining power over suppliers or "
-                 "buyers and less rivalry, for example when a few global players meet in many markets and avoid price wars; it is weak when the "
-                 "move only adds one more rival to a crowded market. Normalising risk means steadier profits across countries whose economies and "
-                 "currencies do not move together; it is the letter most often claimed and least often true, since an emerging market usually "
-                 "adds risk to the group."),
+                 "rivals cannot match. It fails when the firm's uniqueness is not relevant to local buyers, which is what the RATs test checks."),
+                ("Improving industry attractiveness", "Going abroad can improve the industry itself: more bargaining power over suppliers "
+                 "or buyers and less rivalry, for example when a few global players meet in many markets and avoid price wars, since an attack in "
+                 "one country invites a reply in another. The test is evidence of softer rivalry or better terms after the move. It is weak when "
+                 "the move only adds one more rival to a crowded market, which raises rivalry instead of lowering it."),
+                ("Normalising risk", "Normalising risk means steadier profits for the group, because the countries' economies and currencies do "
+                 "not move together and a bad year in one is offset by a good year in another. The test is group profits that vary less than "
+                 "those of any single country. It is the letter most often claimed and least often true, since an emerging market usually adds "
+                 "political, currency and regulatory risk to the group rather than spreading it."),
                 ("Generating knowledge", "Operating abroad teaches the firm things it can use elsewhere: new products, cheaper processes, ways of "
                  "serving low-income customers. The test is evidence that the learning is used in other countries, not just acquired; it is the "
-                 "letter behind reverse innovation (9.1.1) and behind the transnational strategy, where knowledge flows both ways (9.2.1). It is a "
+                 "letter behind reverse innovation and behind the transnational strategy, where knowledge flows both ways. It is a "
                  "real source of value, but slow and hard to measure, so it cannot justify a move on its own."),
             ],
             how=["Go letter by letter with case evidence and, where possible, one number per letter; then say which two or three letters the "
                  "strategy is built on. The scorecard also points back to the matrix: decreasing costs leans global, differentiating through "
-                 "local fit leans multidomestic, knowledge flowing both ways leans transnational (9.2.1)."],
+                 "local fit leans multidomestic, knowledge flowing both ways leans transnational."],
             case=dict(name="Amazon in India and China", ctx=[
                 "Amazon's two big emerging-market bets give opposite scorecards. In India it reached hundreds of millions of potential buyers, "
                 "built trust with genuine products, reliable delivery and Prime, launched in 2016 at an Indian price, and learnt how to serve "
@@ -526,19 +529,19 @@ CHAPTERS = [
                 "imported goods sold across the border, Chinese sellers supplying its stores abroad, and its AWS cloud business. The scores and the "
                 "per-order figures are illustrative."]),
             figs=[
-                dict(case=True, t="The scorecard: Amazon in India scores on volume, differentiation and knowledge; in China on almost nothing",
+                dict(case=True, t="The scorecard: India rests on three strong letters, China on none",
                      fig=B.ex_adding_score("en"),
-                     cap="ADDING scores from 1 to 5 for Amazon India and for Amazon China up to 2019, with the evidence (scores read from the case).",
-                     side=["India passes A, the second D and G and is weak on cost, industry and risk. China's only partly positive letters come "
-                           "from imported goods and Chinese sellers."]),
-                dict(case=True, t="Adding volume is not adding value: at −₹10 an order, ten million more orders add ₹100m of loss a month",
+                     cap="ADDING scores from 1 to 5 for Amazon India and for Amazon China up to 2019; the dashed line marks a strong letter (scores read "
+                         "from the case).",
+                     side=["India's case stands on volume, trust and learning and is weak on cost, industry and risk. China has no strong letter: its "
+                           "domestic marketplace closed in 2019."]),
+                dict(case=True, t="Adding volume: at −₹10 an order, more orders only add loss",
                      fig=B.ex_adding_order("en"),
                      cap="Revenue and cost of one marketplace order in India, today and with a bigger, prepaid basket on denser routes "
                          "(illustrative rupees).",
                      side=["At ₹105 against ₹115 every order loses ₹10. A ₹700 prepaid basket on denser routes earns +₹40: value comes from the "
                            "margin, then volume multiplies it."]),
-                dict(case=True, t="Value, activity by activity: in 2019 Amazon closed the Chinese activity that destroyed value and kept "
-                                  "those that created it",
+                dict(case=True, t="Value, not volume: in China Amazon closed one activity and kept three",
                      fig=B.ex_adding_china("en"),
                      cap="Amazon's four activities in China, the ADDING reading of each and the 2019 decision.",
                      side=["ADDING can be run on each activity, not only on the country: the domestic marketplace failed A, D and I, while "
@@ -571,7 +574,7 @@ CHAPTERS = [
                 "without a company.",
             pts=[
                 ("Regional before global", "Countries in the same region share more language, culture, legal systems, infrastructure and income "
-                 "levels, so they are closer on every CAGE distance (9.4.1) and cheaper to serve. That is why most large firms sell mainly in their "
+                 "levels, so they are closer on every CAGE distance and cheaper to serve. That is why most large firms sell mainly in their "
                  "home region, and why truly global firms, with balanced sales across the Americas, Europe and Asia, are a small minority. Going "
                  "regional first lets a firm learn abroad at low distance before taking its model to markets where every distance is high."),
                 ("Trade blocs", "Free-trade areas and customs unions, such as the European Union, the USMCA between the United States, Mexico "
@@ -588,7 +591,7 @@ CHAPTERS = [
                  "Complementary: it fills a gap the firm cannot fill alone, such as customers, local knowledge or permits. Appropriable: the firm "
                  "can keep the value, which is easier with ownership than with a partner who can walk away or a platform that keeps the customers. "
                  "Transferable: it can be used in other countries of the group. CATs is the test behind choosing between alliances and "
-                 "acquisitions on the entry-mode ladder (9.3.1)."),
+                 "acquisitions on the entry-mode ladder."),
                 ("When a capability fails a test", "A failed test is a decision, not a verdict. A capability that is not relevant must be adapted "
                  "or the market avoided; one that is not appropriable must be protected by ownership or by contract; one that is not transferable "
                  "must be rebuilt in the new country, and the plan must budget the time and money that takes. An acquisition is often the shortcut "
@@ -606,19 +609,17 @@ CHAPTERS = [
                 "and card payments did not fit India or China. Abroad it bought Souq.com, formed a joint venture that owned a large Indian seller "
                 "and opened a store on Alibaba's Tmall. Segment shares are rounded."]),
             figs=[
-                dict(case=True, t="Regional first: Amazon's North America segment still brings about 61% of its sales, and rich markets came "
-                                  "before emerging ones",
+                dict(case=True, t="Regional before global: North America still brings 61% of Amazon's sales",
                      fig=B.ex_regional("en"),
                      cap="Amazon's 2023 net sales by segment and the years of its main entries abroad.",
                      side=["Rich markets came first; emerging markets, far on every distance, came later and often by acquisition. After 25 years "
                            "abroad, North America still dominates."]),
-                dict(case=True, t="RATs: Amazon's platform and promise travel; its delivery network must be rebuilt and its US store did not "
-                                  "fit India or China",
+                dict(case=True, t="RATs: the platform travels; delivery is rebuilt, the US store adapted",
                      fig=B.ex_rats("en"),
                      cap="The RATs test for four Amazon capabilities, with the action each result calls for.",
                      side=["The platform passes all three tests; logistics fails “transferable” and is rebuilt country by country; the US store "
                            "fails “relevant” and had to be adapted."]),
-                dict(case=True, t="CATs: Souq.com passed all three tests; the Indian joint venture and the Tmall store failed “appropriable”",
+                dict(case=True, t="CATs: Souq.com passed all three; the JV and Tmall failed “appropriable”",
                      fig=B.ex_cats("en"),
                      cap="The CATs test for three things Amazon obtained abroad, with the outcome of each.",
                      side=["Ownership made Souq's customers and sellers Amazon's own; in the joint venture and on Tmall the partner kept control or "

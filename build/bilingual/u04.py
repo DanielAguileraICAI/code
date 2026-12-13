@@ -54,19 +54,22 @@ W = {
         si_desc="Description: Inditex's SWOT in four boxes. Strengths: speed from design to store, production near Spain, twice-weekly restocking, "
                 "net cash. Weaknesses: dependence on Zara, dearer labour, a fast-fashion image. Opportunities: online, resale, traceability rules. "
                 "Threats: ultra-fast online rivals, EU textile rules, cost swings and geopolitics.",
-        # ---- SWOT crossings (case)
-        sc_corner=("Inditex", "each option uses its row to answer its column"),
-        sc_heads=[("O: opportunities", "online growth; resale and repair; rules that reward traceability"),
-                  ("T: threats", "Shein and other ultra-fast online rivals; EU textile-waste rules; cost swings")],
-        sc_sides=[("S: strengths", "design to store in weeks, production near Spain, twice-weekly restocking, net cash"),
-                  ("W: weaknesses", "Zara ≈ 70% of sales, dearer labour near Spain, a fast-fashion image")],
-        sc_cells=[("SO: offensive", "Use the fast, controlled chain to scale online and resale (Zara Pre-Owned) with little stock risk."),
-                  ("ST: defensive", "Answer ultra-fast rivals with speed plus quality and a traceable chain they cannot show."),
-                  ("WO: reorientation", "Grow the other brands online and abroad so the group depends less on Zara."),
-                  ("WT: survival", "Cut waste and raise recycled fibres before EU rules turn the image problem into a cost.")],
-        sc_foot="Options drawn from the facts, not the group's announced plan: the numbers and VRIO choose among them.",
-        sc_desc="Description: Inditex's cross-SWOT: the strengths and weaknesses as rows, the opportunities and threats as columns, and one option "
-                "in each of the four cells.",
+        # ---- SWOT crossings (case): a map of moves, each option linked to the inside fact it uses and the trend it answers
+        sx_h=("Inside: Inditex", "Four options", "Outside: trends"),
+        sx_in=[("S: a fast, controlled chain", "design to store in weeks, made near Spain, restocked twice a week", "blue"),
+               ("W: dependence on Zara", "about 70% of group sales", "orange"),
+               ("W: a fast-fashion image", "at odds with sustainability", "orange")],
+        sx_out=[("O: online and resale grow", "omnichannel shopping, second-hand and repair", "green"),
+                ("T: ultra-fast online rivals", "Shein and others copy designs at lower prices", "red"),
+                ("T: EU textile-waste rules", "duties on design, waste and recycling", "red")],
+        sx_opts=[("SO offensive", "scale online and resale (Zara Pre-Owned) with little stock risk", 0, 0, "green"),
+                 ("ST defensive", "answer ultra-fast rivals with speed, quality and a traceable chain", 0, 1, "blue"),
+                 ("WO reorientation", "grow the other brands online and abroad to depend less on Zara", 1, 0, "orange"),
+                 ("WT survival", "cut waste and raise recycled fibres before EU rules bite", 2, 2, "red")],
+        sx_foot="SO and ST rest on one strength; WO and WT work on the weaknesses. Options drawn from facts, not the group's plan.",
+        sx_desc="Description: a map of Inditex's four options. On the left, one strength and two weaknesses; on the right, one opportunity and "
+                "two threats; in the middle, four options, each joined to the inside fact it uses and the trend it answers: SO and ST both use "
+                "the fast chain, WO answers online growth by depending less on Zara, WT answers EU textile rules by working on the image.",
         # ---- value chain
         vc_sup="Support activities", vc_prim="Primary activities", vc_margin=("Margin", "value − cost"),
         vf_sup=[("Firm infrastructure", "planning, finance, legal, management and its systems"),
@@ -79,16 +82,21 @@ W = {
         vf_link="a link: how one activity is run changes the cost or the value of another",
         vf_desc="Description: Porter's value chain as a framework: four support activities as bands across the top, five primary activities as "
                 "chevrons flowing to the margin, and a dashed link between marketing and operations.",
-        vi_sup=[("Firm infrastructure", "head office in Arteixo: planning, finance, IT linking every store"),
-                ("Human resource management", "store managers who decide what to order; in-house designers"),
-                ("Technology development", "design studios, RFID tags, one stock for stores and online"),
-                ("Procurement", "fabric bought centrally; a network of suppliers near Spain")],
-        vi_prim=[("Inbound logistics", "fabric and trims to own and nearby workshops"), ("Operations", "small batches, much of it made near Spain"),
-                 ("Outbound logistics", "hubs in Spain; stores restocked twice a week"), ("Marketing and sales", "prime-street stores and online; little advertising"),
-                 ("Service", "returns in store or online; feedback to design")],
-        vi_link="the key link: what sells in the stores is designed, made nearby and shipped within weeks",
-        vi_desc="Description: Porter's value chain filled in for Inditex, with each of the nine activities described, and the key link from store "
-                "sales back to design and production.",
+        # ---- value chain, activity by activity (case): a typical chain against Inditex, and how far each activity differs
+        vx_cols=("Activity", "A typical mid-market chain", "Inditex", "Differs"),
+        vx_rows=[("Firm infrastructure", "season planning at head office", "Arteixo; IT links every store", 1),
+                 ("HR management", "central buyers fix the range early", "store managers decide what to order", 3),
+                 ("Technology", "range designed a year ahead", "in-house design; RFID, one stock", 2),
+                 ("Procurement", "large orders from Asia, far ahead", "fabric bought centrally; makers nearby", 3),
+                 ("Inbound logistics", "bulk shipments by sea", "fabric to own and nearby workshops", 1),
+                 ("Operations", "large batches, far away", "small batches, much of it near Spain", 3),
+                 ("Outbound logistics", "a few big deliveries a season", "hubs in Spain; restock twice a week", 3),
+                 ("Marketing and sales", "heavy advertising; seasonal sales", "prime-street stores; little advertising", 2),
+                 ("Service", "returns in store", "returns anywhere; feedback to design", 1)],
+        vx_foot="Highlighted: the four activities where Inditex's speed is built. The typical chain is illustrative.",
+        vx_desc="Description: the nine activities of the value chain, each compared between a typical mid-market chain that sources in Asia and "
+                "Inditex, with a mark of how much they differ: human resources, procurement, operations and outbound logistics differ most; "
+                "technology and marketing somewhat; infrastructure, inbound logistics and service little.",
         # ---- value chain margin (case)
         vm_t="€ per garment with a €30 list price (illustrative)", vm_chain="mid-market chain (Asia)", vm_idx="Inditex",
         vm_gap="Inditex − chain",
@@ -218,20 +226,24 @@ W = {
         bc_desc="Description: table placing Inditex's eight brands of 2015 on the BCG: Zara relative share 2.0 and growth 5% (cash cow), Bershka 1.5 "
                 "and 12% (star), Stradivarius 1.3 and 2% (cash cow), Massimo Dutti, Oysho and Zara Home below 1 in markets growing over 10% "
                 "(question marks), Pull&Bear and Uterqüe below 1 in slow markets (dogs).",
-        # ---- BCG plot (case)
-        bp_q=("Stars", "Question marks", "Cash cows", "Dogs"),
-        bp_x="Relative share (log scale): high ← 1 → low", bp_y="Market growth (% a year)",
-        bp_boxes=[("green", "Cash cow", "Zara is about two thirds of group sales: its cash keeps Bershka's lead and backs the question marks the group chooses."),
-                  ("orange", "Question marks", "Massimo Dutti, Oysho and Zara Home need cash to lead their segments: back a few."),
-                  ("red", "Dogs", "Pull&Bear and Uterqüe: fix, harvest or fold into another brand.")],
-        bp_desc="Description: Inditex's brands on the BCG matrix, circles sized by sales: Zara and Stradivarius cash cows, Bershka a star, Massimo "
-                "Dutti, Oysho and Zara Home question marks, Pull&Bear and Uterqüe dogs; arrows of cash from Zara to Bershka and to the question marks.",
+        # ---- BCG cash (case): how much of the group each box is, and where the cows' cash goes
+        bs_t="Share of Inditex's 2015 sales, by BCG box (sales approximate)",
+        bs_rows=[("cow", "Cash cows", ["zara", "strad"], "generate the cash"),
+                 ("star", "Star", ["bershka"], "about balanced: hold the lead"),
+                 ("qm", "Question marks", ["md", "zh", "oysho"], "consume cash: back a few"),
+                 ("dog", "Dogs", ["pb", "ut"], "little either way: decide one by one")],
+        bs_cash="cash", bs_unit="(sales, €bn)",
+        bs_note=("Read it", "the cows are more than five times the question marks: there is cash for all of them, so the choice is where it "
+                 "earns most."),
+        bs_desc="Description: four horizontal bars with the share of Inditex's 2015 sales in each BCG box: cash cows 71% (Zara 65%, Stradivarius "
+                "6%), star 9% (Bershka), question marks 13% (Massimo Dutti, Zara Home, Oysho), dogs 7% (Pull&Bear, Uterqüe under 1%); dashed "
+                "arrows of cash run from the cows to the star and the question marks.",
         # ---- BCG dogs (case)
         bd_cols=[("Uterqüe", ["sales €0.1bn, under 1% of the group", "relative share 0.10", "market growth 3%"],
                   [("Harvest", "minimum investment, take the cash"), ("Refocus", "a profitable niche"), ("Fold or sell", "move it into another brand")],
                   2, "Inditex folded it into Massimo Dutti, an upmarket brand with similar customers: its sales stayed, its separate costs went."),
                  ("Pull&Bear", ["sales €1.4bn, 7% of the group", "relative share 0.70", "market growth 4%"],
-                  [("Check the margin", "share is not profit"), ("Check GE", "size, margins, brand (4.6.1)"), ("Then decide", "fix, hold or harvest")],
+                  [("Check the margin", "share is not profit"), ("Check GE", "size, margins, brand"), ("Then decide", "fix, hold or harvest")],
                   -1, "A dog by the two BCG numbers, but large and with its own customers: the matrix flags it, it does not decide. Inditex kept it.")],
         bd_opts="Options for a dog", bd_opts2="Before acting", bd_desc="Description: the two dogs of the 2015 exercise: Uterqüe, tiny in a slow market, with the three options for a "
                 "dog and the one Inditex chose, folding it into Massimo Dutti; Pull&Bear, a dog by the numbers but large, where the margin and "
@@ -240,7 +252,7 @@ W = {
         gf_rows=["High", "Medium", "Low"], gf_cols=["Strong", "Medium", "Weak"],
         gf_x="Competitive position (internal)", gf_y="Industry attractiveness (external)",
         gf_leg=[("green", "invest and grow"), ("orange", "selective"), ("red", "harvest or divest")],
-        gf_a=("Attractiveness factors", "market size and growth, margins, rivalry, entry barriers, risk (five forces, 3.3.1)"),
+        gf_a=("Attractiveness factors", "market size and growth, margins, rivalry, entry barriers, risk (five forces)"),
         gf_p=("Position factors", "relative share, brand, quality, cost position, distribution (value chain, VRIO)"),
         gf_s=("Each axis is a weighted score", "Σ weight × score (1 to 5), weights adding up to 1; low below 2.33, high above 3.67"),
         gf_desc="Description: the McKinsey/GE matrix as a framework: nine cells coloured in three zones, attractiveness on the vertical axis and "
@@ -251,16 +263,17 @@ W = {
               "share": "rel. share", "brand": "brand", "speed": "speed", "stores": "stores"},
         gs_verdict=("GE verdict", "high attractiveness (3.95) × strong position (4.50): the top-left cell, invest and grow. "
                     "Rivalry is the weak factor: fierce, scored 2."),
-        gs_bcg=("Compare BCG (4.5.1)", "a cash cow there, because its market grows slowly; GE adds size, margins and barriers, so Zara "
+        gs_bcg=("Compare BCG", "a cash cow there, because its market grows slowly; GE adds size, margins and barriers, so Zara "
                 "still earns investment."),
         gs_desc="Description: two stacked bars on a 1 to 5 scale: Zara's industry attractiveness adds up to 3.95 (high) and its competitive "
                 "position to 4.50 (strong), which puts it in the invest-and-grow cell.",
-        # ---- GE plot (case)
-        gp_list="Brands", gp_zone={1: "grow", 2: "selective", 3: "harvest"},
-        gp_box=("Reading", "Only Zara earns invest-and-grow money; the centre gets selective money for a purpose; the bottom row is "
-                "harvested or rethought, and Uterqüe was later folded into Massimo Dutti."),
-        gp_desc="Description: Inditex's brands on the GE matrix as numbered markers: Zara alone in the top-left cell; Bershka, Stradivarius, Zara "
-                "Home, Pull&Bear and Massimo Dutti in the centre cell; Oysho and Uterqüe in the bottom row.",
+        # ---- GE zones (case): the brands sorted into the three zones, each with its two scores
+        gz_zones=[("Invest and grow", "a growth budget", "green"), ("Selective", "money only for a clear purpose", "orange"),
+                  ("Harvest or divest", "take the cash, or rethink and exit", "red")],
+        gz_notes=["the only brand in the top-left corner", "", "Uterqüe was later folded into Massimo Dutti"],
+        gz_foot="A = industry attractiveness, P = competitive position: weighted scores from 1 to 5 (illustrative, after the course's 2010 exercise).",
+        gz_desc="Description: Inditex's brands sorted into the three GE zones with their two scores: invest and grow, Zara alone; selective, "
+                "Bershka, Stradivarius, Zara Home, Pull&Bear and Massimo Dutti; harvest or divest, Oysho and Uterqüe.",
         # ---- GE vs BCG (case)
         gv_bcg="BCG: growth and share only", gv_q=["star", "question", "cow", "dog"], gv_ge="GE: weighted factors",
         gv_bcg_v="dog: harvest", gv_ge_v="centre: invest selectively",
@@ -281,13 +294,18 @@ W = {
         af_desc="Description: the Arthur D. Little matrix as a framework: four stages of industry maturity against five competitive positions, "
                 "cells coloured in three zones, arrows showing industry risk rising towards young industries and competitive risk rising towards "
                 "weak positions, and the strategy of each zone.",
-        # ---- ADL plot (case)
-        ap_z=[("Zone I", "Zara: hold the lead and fund the group. Oysho's sportswear: invest to grow with the market.", "green"),
-              ("Zone II", "Zara Home: a niche or online, selectively. Zara Pre-Owned: a test with a deadline.", "orange"),
-              ("Zone III", "Uterqüe: withdraw. The group folded it into Massimo Dutti.", "red")],
-        ap_desc="Description: five Inditex businesses on the ADL matrix: Zara in maturity with a dominant position and Oysho's sportswear in growth "
-                "with a favourable one (zone I); Zara Home in maturity, favourable, and Zara Pre-Owned in an embryonic industry with a weak "
-                "position (zone II); Uterqüe in maturity with a marginal position (zone III).",
+        # ---- ADL zones (case): in mature industries the position alone splits the businesses into zones; younger ones for contrast
+        ad_lt="Mature industries: the position sets the zone",
+        ad_mature=[(0, "Zara", "mainstream fashion", "Zone I: hold the lead, fund the group"),
+                   (2, "Zara Home", "home goods", "Zone II: a niche or online, selectively"),
+                   (4, "Uterqüe", "accessories", "Zone III: withdrawn into Massimo Dutti")],
+        ad_rt="Younger industries",
+        ad_other=[("Oysho sportswear", "growth × favourable", "Zone I: invest to grow with the market", "green"),
+                  ("Zara Pre-Owned", "embryonic × weak", "Zone II: a test with a deadline", "orange")],
+        ad_note="Oysho and Zara Home are both favourable: the growing market lifts Oysho to zone I.",
+        ad_desc="Description: on the left, a ladder of five competitive positions in mature industries: Zara, dominant, in zone I; Zara Home, "
+                "favourable, in zone II; Uterqüe, marginal, in zone III. On the right, two businesses in younger industries: Oysho's sportswear, "
+                "growth and favourable, zone I; Zara Pre-Owned, embryonic and weak, zone II.",
         # ---- ADL life cycle (case)
         al_stages=["Embryonic", "Growth", "Maturity", "Ageing"], al_sales="industry sales",
         al_cards=[("Zara Pre-Owned", "embryonic × weak: both risks high. Zone II: a test with a deadline", "orange"),
@@ -327,18 +345,22 @@ W = {
                 "reposición dos veces por semana, caja neta. Debilidades: dependencia de Zara, mano de obra más cara, imagen de moda rápida. "
                 "Oportunidades: online, reventa, normas de trazabilidad. Amenazas: rivales online ultrarrápidos, normas textiles de la UE, "
                 "vaivenes de costes y geopolítica.",
-        sc_corner=("Inditex", "cada opción usa su fila para responder a su columna"),
-        sc_heads=[("O: oportunidades", "crecimiento online; reventa y reparación; normas que premian la trazabilidad"),
-                  ("A: amenazas", "Shein y otros rivales online ultrarrápidos; normas de residuos textiles de la UE; vaivenes de costes")],
-        sc_sides=[("F: fortalezas", "del diseño a la tienda en semanas, producción cerca de España, reposición dos veces por semana, caja neta"),
-                  ("D: debilidades", "Zara ≈ 70% de las ventas, mano de obra más cara cerca de España, imagen de moda rápida")],
-        sc_cells=[("FO: ofensiva", "Usar la cadena rápida y controlada para crecer en online y reventa (Zara Pre-Owned) con poco riesgo de stock."),
-                  ("FA: defensiva", "Responder a los rivales ultrarrápidos con rapidez más calidad y una cadena trazable que ellos no pueden mostrar."),
-                  ("DO: reorientación", "Hacer crecer las demás marcas online y fuera para que el grupo dependa menos de Zara."),
-                  ("DA: supervivencia", "Reducir residuos y subir las fibras recicladas antes de que las normas de la UE conviertan la imagen en un coste.")],
-        sc_foot="Opciones sacadas de los hechos, no el plan anunciado del grupo: las cifras y el VRIO eligen entre ellas.",
-        sc_desc="Descripción: el DAFO cruzado de Inditex: fortalezas y debilidades en las filas, oportunidades y amenazas en las columnas y una "
-                "opción en cada una de las cuatro celdas.",
+        sx_h=("Dentro: Inditex", "Cuatro opciones", "Fuera: tendencias"),
+        sx_in=[("F: una cadena rápida y controlada", "diseño a tienda en semanas, hecha cerca de España, repuesta dos veces por semana", "blue"),
+               ("D: dependencia de Zara", "cerca del 70% de las ventas del grupo", "orange"),
+               ("D: imagen de moda rápida", "reñida con la sostenibilidad", "orange")],
+        sx_out=[("O: crecen online y reventa", "compra omnicanal, segunda mano y reparación", "green"),
+                ("A: rivales online ultrarrápidos", "Shein y otros copian diseños a precios más bajos", "red"),
+                ("A: normas textiles de la UE", "deberes de diseño, residuos y reciclaje", "red")],
+        sx_opts=[("FO ofensiva", "crecer en online y reventa (Zara Pre-Owned) con poco riesgo de stock", 0, 0, "green"),
+                 ("FA defensiva", "responder a los ultrarrápidos con rapidez, calidad y una cadena trazable", 0, 1, "blue"),
+                 ("DO reorientación", "hacer crecer las demás marcas online y fuera para depender menos de Zara", 1, 0, "orange"),
+                 ("DA supervivencia", "reducir residuos y subir las fibras recicladas antes de que apriete la UE", 2, 2, "red")],
+        sx_foot="FO y FA se apoyan en una fortaleza; DO y DA trabajan las debilidades. Opciones sacadas de hechos, no el plan del grupo.",
+        sx_desc="Descripción: un mapa de las cuatro opciones de Inditex. A la izquierda, una fortaleza y dos debilidades; a la derecha, una "
+                "oportunidad y dos amenazas; en el centro, cuatro opciones, cada una unida al hecho interno que usa y a la tendencia a la que "
+                "responde: FO y FA usan la cadena rápida, DO responde al crecimiento online dependiendo menos de Zara, DA responde a las normas "
+                "textiles de la UE trabajando la imagen.",
         vc_sup="Actividades de apoyo", vc_prim="Actividades primarias", vc_margin=("Margen", "valor − coste"),
         vf_sup=[("Infraestructura de la empresa", "planificación, finanzas, jurídico, dirección y sus sistemas"),
                 ("Gestión de recursos humanos", "selección, formación, retribución e incentivos en cada actividad"),
@@ -350,16 +372,20 @@ W = {
         vf_link="una interrelación: cómo se gestiona una actividad cambia el coste o el valor de otra",
         vf_desc="Descripción: la cadena de valor de Porter como marco: cuatro actividades de apoyo en bandas arriba, cinco actividades primarias en "
                 "flechas que llevan al margen y una interrelación discontinua entre marketing y operaciones.",
-        vi_sup=[("Infraestructura de la empresa", "sede en Arteixo: planificación, finanzas, TI que une las tiendas"),
-                ("Gestión de recursos humanos", "encargados de tienda que deciden qué pedir; diseñadores propios"),
-                ("Desarrollo tecnológico", "estudios de diseño, RFID, un solo stock para tienda y online"),
-                ("Aprovisionamiento", "tejido comprado en central; proveedores cerca de España")],
-        vi_prim=[("Logística interna", "tejido y fornituras a talleres propios y cercanos"), ("Operaciones", "lotes pequeños, buena parte hecha cerca de España"),
-                 ("Logística externa", "centros en España; tiendas repuestas dos veces por semana"), ("Marketing y ventas", "tiendas en calles principales y online; poca publicidad"),
-                 ("Servicio", "devoluciones en tienda u online; información a diseño")],
-        vi_link="la interrelación clave: lo que se vende en tienda se diseña, se fabrica cerca y se envía en semanas",
-        vi_desc="Descripción: la cadena de valor de Porter aplicada a Inditex, con cada una de las nueve actividades descrita y la interrelación "
-                "clave de las ventas en tienda hacia diseño y producción.",
+        vx_cols=("Actividad", "Una cadena media típica", "Inditex", "Difiere"),
+        vx_rows=[("Infraestructura", "planificación por temporadas en la sede", "Arteixo; TI que une las tiendas", 1),
+                 ("Recursos humanos", "compradores centrales fijan la colección", "los encargados deciden qué pedir", 3),
+                 ("Tecnología", "colección diseñada un año antes", "diseño propio; RFID, un solo stock", 2),
+                 ("Aprovisionamiento", "grandes pedidos a Asia, con antelación", "tejido en central; fabricantes cerca", 3),
+                 ("Logística interna", "envíos masivos por barco", "tejido a talleres propios y cercanos", 1),
+                 ("Operaciones", "lotes grandes, lejos", "lotes pequeños, buena parte cerca", 3),
+                 ("Logística externa", "pocas entregas grandes por temporada", "reposición dos veces por semana", 3),
+                 ("Marketing y ventas", "mucha publicidad; rebajas de temporada", "tiendas en buenas calles; poca publicidad", 2),
+                 ("Servicio", "devoluciones en tienda", "devoluciones en todo canal; datos a diseño", 1)],
+        vx_foot="Resaltadas: las cuatro actividades donde se construye la rapidez de Inditex. La cadena típica es ilustrativa.",
+        vx_desc="Descripción: las nueve actividades de la cadena de valor, comparadas entre una cadena media típica que compra en Asia e Inditex, "
+                "con una marca de cuánto difieren: recursos humanos, aprovisionamiento, operaciones y logística externa difieren mucho; tecnología "
+                "y marketing, algo; infraestructura, logística interna y servicio, poco.",
         vm_t="€ por prenda con un precio de catálogo de 30 € (ilustrativo)", vm_chain="cadena media (Asia)", vm_idx="Inditex",
         vm_gap="Inditex − cadena",
         vm_rows={"in": "Log. interna (tejido)", "ops": "Operaciones (confección)", "out": "Logística externa", "ms": "Marketing y ventas",
@@ -481,18 +507,21 @@ W = {
         bc_desc="Descripción: tabla que sitúa las ocho marcas de Inditex de 2015 en la BCG: Zara cuota relativa 2,0 y crecimiento del 5% (vaca "
                 "lechera), Bershka 1,5 y 12% (estrella), Stradivarius 1,3 y 2% (vaca lechera), Massimo Dutti, Oysho y Zara Home por debajo de 1 "
                 "en mercados que crecen más del 10% (dilemas), Pull&Bear y Uterqüe por debajo de 1 en mercados lentos (perros).",
-        bp_q=("Estrellas", "Dilemas", "Vacas lecheras", "Perros"),
-        bp_x="Cuota relativa (escala log.): alta ← 1 → baja", bp_y="Crecimiento del mercado (% anual)",
-        bp_boxes=[("green", "Vaca lechera", "Zara es cerca de dos tercios de las ventas del grupo: su caja mantiene el liderazgo de Bershka y apoya los dilemas que el grupo elige."),
-                  ("orange", "Dilemas", "Massimo Dutti, Oysho y Zara Home necesitan caja para liderar sus segmentos: apoyar a unos pocos."),
-                  ("red", "Perros", "Pull&Bear y Uterqüe: corregir, cosechar o integrar en otra marca.")],
-        bp_desc="Descripción: las marcas de Inditex en la matriz BCG, con círculos según las ventas: Zara y Stradivarius vacas lecheras, Bershka "
-                "estrella, Massimo Dutti, Oysho y Zara Home dilemas, Pull&Bear y Uterqüe perros; flechas de caja de Zara a Bershka y a los dilemas.",
+        bs_t="Peso de cada casilla BCG en las ventas de Inditex de 2015 (ventas aproximadas)",
+        bs_rows=[("cow", "Vacas lecheras", ["zara", "strad"], "generan la caja"),
+                 ("star", "Estrella", ["bershka"], "equilibrada: mantener el liderazgo"),
+                 ("qm", "Dilemas", ["md", "zh", "oysho"], "consumen caja: apoyar a pocos"),
+                 ("dog", "Perros", ["pb", "ut"], "poca caja: decidir uno a uno")],
+        bs_cash="caja", bs_unit="(ventas, mil M€)",
+        bs_note=("Lectura", "las vacas pesan más de cinco veces lo que los dilemas: hay caja para todos, así que la decisión es dónde rinde más."),
+        bs_desc="Descripción: cuatro barras horizontales con el peso de cada casilla BCG en las ventas de Inditex de 2015: vacas lecheras 71% "
+                "(Zara 65%, Stradivarius 6%), estrella 9% (Bershka), dilemas 13% (Massimo Dutti, Zara Home, Oysho), perros 7% (Pull&Bear, "
+                "Uterqüe menos del 1%); flechas discontinuas de caja van de las vacas a la estrella y a los dilemas.",
         bd_cols=[("Uterqüe", ["ventas de 0,1 mil M€, menos del 1% del grupo", "cuota relativa 0,10", "crecimiento del mercado 3%"],
                   [("Cosechar", "inversión mínima, recoger la caja"), ("Reenfocar", "un nicho rentable"), ("Integrar o vender", "llevarla a otra marca")],
                   2, "Inditex la integró en Massimo Dutti, una marca de gama alta con clientes parecidos: sus ventas siguieron, sus costes propios no."),
                  ("Pull&Bear", ["ventas de 1,4 mil M€, 7% del grupo", "cuota relativa 0,70", "crecimiento del mercado 4%"],
-                  [("Mirar el margen", "cuota no es beneficio"), ("Mirar la GE", "tamaño, márgenes, marca (4.6.1)"), ("Después decidir", "corregir, mantener o cosechar")],
+                  [("Mirar el margen", "cuota no es beneficio"), ("Mirar la GE", "tamaño, márgenes, marca"), ("Después decidir", "corregir, mantener o cosechar")],
                   -1, "Perro según los dos datos de la BCG, pero grande y con clientes propios: la matriz lo señala, no lo decide. Inditex la mantuvo.")],
         bd_opts="Opciones para un perro", bd_opts2="Antes de decidir", bd_desc="Descripción: los dos perros del ejercicio de 2015: Uterqüe, muy pequeña en un mercado lento, con las "
                 "tres opciones para un perro y la que eligió Inditex, integrarla en Massimo Dutti; Pull&Bear, perro según las cifras pero grande, "
@@ -500,7 +529,7 @@ W = {
         gf_rows=["Alto", "Medio", "Bajo"], gf_cols=["Fuerte", "Media", "Débil"],
         gf_x="Posición competitiva (interna)", gf_y="Atractivo de la industria (externo)",
         gf_leg=[("green", "invertir y crecer"), ("orange", "selectiva"), ("red", "cosechar o desinvertir")],
-        gf_a=("Factores de atractivo", "tamaño y crecimiento del mercado, márgenes, rivalidad, barreras de entrada, riesgo (cinco fuerzas, 3.3.1)"),
+        gf_a=("Factores de atractivo", "tamaño y crecimiento del mercado, márgenes, rivalidad, barreras de entrada, riesgo (cinco fuerzas)"),
         gf_p=("Factores de posición", "cuota relativa, marca, calidad, posición en costes, distribución (cadena de valor, VRIO)"),
         gf_s=("Cada eje es una puntuación ponderada", "Σ peso × nota (de 1 a 5), con pesos que suman 1; bajo por debajo de 2,33, alto por encima de 3,67"),
         gf_desc="Descripción: la matriz McKinsey/GE como marco: nueve celdas coloreadas en tres zonas, el atractivo en el eje vertical y la "
@@ -510,15 +539,16 @@ W = {
               "share": "cuota rel.", "brand": "marca", "speed": "rapidez", "stores": "tiendas"},
         gs_verdict=("Veredicto GE", "atractivo alto (3,95) × posición fuerte (4,50): la celda superior izquierda, invertir y crecer. "
                     "La rivalidad es el factor débil: intensa, nota 2."),
-        gs_bcg=("Comparar con la BCG (4.5.1)", "allí es vaca lechera porque su mercado crece despacio; la GE añade tamaño, márgenes y "
+        gs_bcg=("Comparar con la BCG", "allí es vaca lechera porque su mercado crece despacio; la GE añade tamaño, márgenes y "
                 "barreras, así que Zara sigue mereciendo inversión."),
         gs_desc="Descripción: dos barras apiladas en una escala de 1 a 5: el atractivo de la industria de Zara suma 3,95 (alto) y su posición "
                 "competitiva 4,50 (fuerte), lo que la sitúa en la celda de invertir y crecer.",
-        gp_list="Marcas", gp_zone={1: "crecer", 2: "selectiva", 3: "cosechar"},
-        gp_box=("Lectura", "Solo Zara recibe dinero para invertir y crecer; el centro recibe dinero selectivo con un fin; la fila inferior se "
-                "cosecha o se replantea, y Uterqüe acabó integrada en Massimo Dutti."),
-        gp_desc="Descripción: las marcas de Inditex en la matriz GE como marcadores numerados: Zara sola en la celda superior izquierda; Bershka, "
-                "Stradivarius, Zara Home, Pull&Bear y Massimo Dutti en la celda central; Oysho y Uterqüe en la fila inferior.",
+        gz_zones=[("Invertir y crecer", "un presupuesto para crecer", "green"), ("Selectiva", "dinero solo con un fin claro", "orange"),
+                  ("Cosechar o desinvertir", "recoger la caja, o replantear y salir", "red")],
+        gz_notes=["la única marca en la esquina superior izquierda", "", "Uterqüe acabó integrada en Massimo Dutti"],
+        gz_foot="A = atractivo de la industria, P = posición competitiva: puntuaciones ponderadas de 1 a 5 (ilustrativas, según el ejercicio del curso de 2010).",
+        gz_desc="Descripción: las marcas de Inditex repartidas en las tres zonas de la GE con sus dos puntuaciones: invertir y crecer, Zara sola; "
+                "selectiva, Bershka, Stradivarius, Zara Home, Pull&Bear y Massimo Dutti; cosechar o desinvertir, Oysho y Uterqüe.",
         gv_bcg="BCG: solo crecimiento y cuota", gv_q=["estrella", "dilema", "vaca", "perro"], gv_ge="GE: factores ponderados",
         gv_bcg_v="perro: cosechar", gv_ge_v="centro: invertir de forma selectiva",
         gv_axes_b=("cuota", "crecimiento"), gv_axes_g=("posición", "atractivo"),
@@ -537,12 +567,17 @@ W = {
         af_desc="Descripción: la matriz de Arthur D. Little como marco: cuatro etapas de madurez del sector frente a cinco posiciones competitivas, "
                 "celdas coloreadas en tres zonas, flechas que muestran el riesgo sectorial que sube hacia los sectores nuevos y el riesgo "
                 "competitivo que sube hacia las posiciones débiles, y la estrategia de cada zona.",
-        ap_z=[("Zona I", "Zara: mantener el liderazgo y financiar el grupo. Oysho en deporte: invertir para crecer con el mercado.", "green"),
-              ("Zona II", "Zara Home: un nicho u online, de forma selectiva. Zara Pre-Owned: una prueba con plazo.", "orange"),
-              ("Zona III", "Uterqüe: retirada. El grupo la integró en Massimo Dutti.", "red")],
-        ap_desc="Descripción: cinco negocios de Inditex en la matriz ADL: Zara en madurez con posición dominante y Oysho en deporte en crecimiento "
-                "con posición favorable (zona I); Zara Home en madurez, favorable, y Zara Pre-Owned en un sector nuevo con posición débil (zona II); "
-                "Uterqüe en madurez con posición marginal (zona III).",
+        ad_lt="Sectores maduros: la posición decide la zona",
+        ad_mature=[(0, "Zara", "moda generalista", "Zona I: mantener el liderazgo, financiar el grupo"),
+                   (2, "Zara Home", "hogar", "Zona II: un nicho u online, de forma selectiva"),
+                   (4, "Uterqüe", "complementos", "Zona III: retirada, integrada en Massimo Dutti")],
+        ad_rt="Sectores más jóvenes",
+        ad_other=[("Oysho en deporte", "crecimiento × favorable", "Zona I: invertir para crecer con el mercado", "green"),
+                  ("Zara Pre-Owned", "nuevo × débil", "Zona II: una prueba con plazo", "orange")],
+        ad_note="Oysho y Zara Home son ambas favorables: el mercado que crece sube a Oysho a la zona I.",
+        ad_desc="Descripción: a la izquierda, una escalera de cinco posiciones competitivas en sectores maduros: Zara, dominante, en la zona I; "
+                "Zara Home, favorable, en la zona II; Uterqüe, marginal, en la zona III. A la derecha, dos negocios de sectores más jóvenes: Oysho "
+                "en deporte, crecimiento y favorable, zona I; Zara Pre-Owned, nuevo y débil, zona II.",
         al_stages=["Nuevo", "Crecimiento", "Madurez", "Declive"], al_sales="ventas del sector",
         al_cards=[("Zara Pre-Owned", "nuevo × débil: los dos riesgos altos. Zona II: una prueba con plazo", "orange"),
                   ("Oysho (deporte)", "crecimiento × favorable. Zona I: invertir para crecer con el mercado", "green"),
@@ -601,10 +636,27 @@ def ex_swot_items(L):
 
 
 def ex_swot_cross(L):
-    """Case: Inditex's cross-SWOT, one option per crossing."""
+    """Case: a map of Inditex's four options, each joined to the inside fact it uses (left) and the trend it answers (right)."""
     w = W[L]
-    s = Svg(640, 330, w["sc_desc"])
-    _cross(s, w["sc_corner"], w["sc_heads"], w["sc_sides"], w["sc_cells"], w["sc_foot"])
+    s = Svg(640, 322, w["sx_desc"])
+    LX, SW, RX, MX, MW = 10, 170, 460, 224, 192
+    sy, sh = [30, 124, 218], 76
+    my, mh = [30, 98, 166, 234], 60
+    for x, t in ((LX + SW / 2, w["sx_h"][0]), (MX + MW / 2, w["sx_h"][1]), (RX + SW / 2, w["sx_h"][2])):
+        s.text(x, 17, t, size=11, bold=True, color="muted")
+    for side, X, stripe in (("sx_in", LX, LX), ("sx_out", RX, RX + SW - 6)):
+        for (t, b, tone), y in zip(w[side], sy):
+            s.rect(X, y, SW, sh, fill="white", stroke=tone, sw=1.3)
+            s.rect(stripe, y, 6, sh, fill=tone, stroke=tone, rx=3)
+            s.box(X + (6 if X == LX else 0), y, SW - 6, sh, b, title=t, tone="none", size=10, title_size=10.5, pad=8)
+    for k, ((t, b, i, o, tone), y) in enumerate(zip(w["sx_opts"], my)):
+        c = y + mh / 2
+        a = sy[i] + sh / 2 + ((k - 0.5) * 12 if i == 0 else 0)
+        z = sy[o] + sh / 2 + ((k - 1) * 12 if o == 0 else 0)
+        s.path("M%d,%.1f C%d,%.1f %d,%.1f %d,%.1f" % (LX + SW + 1, a, LX + SW + 26, a, MX - 26, c, MX - 3, c), color=tone, sw=1.8, head="end")
+        s.path("M%d,%.1f C%d,%.1f %d,%.1f %d,%.1f" % (MX + MW + 1, c, MX + MW + 26, c, RX - 26, z, RX - 3, z), color=tone, sw=1.8, head="end")
+        s.box(MX, y, MW, mh, b, title=t, tone=tone, size=10, title_size=10.5, pad=8)
+    s.text(320, 314, w["sx_foot"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -658,10 +710,32 @@ def fig_vc_frame(L):
 
 
 def ex_vc_chain(L):
-    """Case: Inditex's value chain, activity by activity, with the key link."""
+    """Case: the nine activities side by side, a typical chain against Inditex, with how far each one differs."""
     w = W[L]
-    s = Svg(640, 334, w["vi_desc"])
-    _chain(s, w, w["vi_sup"], w["vi_prim"], w["vi_link"])
+    s = Svg(640, 334, w["vx_desc"])
+    XA, XC, XI, XD, RH = 10, 150, 362, 604, 27
+    cw = [(XC, XI - XC - 10), (XI, XD - XI - 30)]
+    for x, t, a in ((XA, w["vx_cols"][0], "start"), (XC, w["vx_cols"][1], "start"), (XI, w["vx_cols"][2], "start"), (XD, w["vx_cols"][3], "middle")):
+        s.text(x, 16, t, size=10.5, bold=True, color="blue" if t == w["vx_cols"][2] else "muted", anchor=a)
+    s.line(XA, 23, 630, 23, color="line")
+    y = 26
+    for gi, (gname, tone, rws) in enumerate(((w["vc_sup"], "blue", w["vx_rows"][:4]), (w["vc_prim"], "orange", w["vx_rows"][4:]))):
+        s.text(XA, y + 13, gname, size=10.5, bold=True, color=tone, anchor="start")
+        y += 19
+        for act, chain, idx, d in rws:
+            if d == 3:
+                s.rect(XA - 4, y, 628, RH - 3, fill="green_s", stroke="green_s", rx=4)
+            s.rect(XA, y + 4, 4, RH - 11, fill=tone, stroke=tone, rx=1)
+            s.text(XA + 10, y + 16, act, size=10, bold=True, anchor="start")
+            for (x, mw), t, c in zip(cw, (chain, idx), ("muted", "fg")):
+                if text_width(t, 10, c == "fg") > mw:
+                    raise ValueError("value-chain cell too wide: " + t)
+                s.text(x, y + 16, t, size=10, color=c, bold=c == "fg", anchor="start")
+            for k in range(3):
+                s.circle(XD - 13 + 13 * k, y + 12, 4.5, tone="solid_green" if k < d else "white")
+            y += RH
+        y += 4
+    s.text(XA, y + 12, w["vx_foot"], size=10, color="muted", italic=True, anchor="start")
     return s.render()
 
 
@@ -968,65 +1042,36 @@ def ex_bcg_calc(L):
 
 
 def ex_bcg_plot(L):
-    """Case: Inditex's brands on the BCG with circles sized by sales and the cash from Zara."""
+    """Case: how much of Inditex's 2015 sales each BCG box holds, brand by brand, and where the cows' cash goes."""
     w = W[L]
-    s = Svg(640, 324, w["bp_desc"])
-    X0, X1, k = 70, 400, 55          # log2 scale from relative share 4 (left) to 1/16 (right)
-    YB, kg = 280, 14                 # y of 0% growth, px per point of growth
-
-    def bx(r):
-        return X0 + (2 - math.log2(r)) * k
-
-    def by(g):
-        return YB - g * kg
-    xc, yc, yt = bx(1), by(10), by(16)
-    for x, y, ww, hh, f in [(X0, yt, xc - X0, yc - yt, "blue_s"), (xc, yt, X1 - xc, yc - yt, "orange_s"),
-                            (X0, yc, xc - X0, YB - yc, "green_s"), (xc, yc, X1 - xc, YB - yc, "red_s")]:
-        s.rect(x, y, ww, hh, fill=f, stroke="white", rx=0, sw=2)
-    q = w["bp_q"]
-    s.text(X0 + 6, yt + 15, q[0], size=10.5, bold=True, color="blue", anchor="start")
-    s.text(X1 - 6, yt + 15, q[1], size=10.5, bold=True, color="orange", anchor="end")
-    s.text(X0 + 6, YB - 7, q[2], size=10.5, bold=True, color="green", anchor="start")
-    s.text(X1 - 6, yc + 15, q[3], size=10.5, bold=True, color="red", anchor="end")
-    s.line(xc, yt, xc, YB, color="muted", sw=1.2, dash="5 3")
-    s.line(X0, yc, X1, yc, color="muted", sw=1.2, dash="5 3")
-    s.line(X0, YB, X1, YB, color="muted")
-    s.line(X0, yt, X0, YB, color="muted")
-    for r, t in ((4, "4"), (2, "2"), (1, "1"), (0.5, "0.5"), (0.25, "0.25"), (0.125, "0.125")):
-        s.text(bx(r), YB + 14, t.replace(".", ",") if L == "es" else t, size=10, color="muted")
-    for g in (0, 5, 10, 15):
-        s.text(X0 - 6, by(g) + 4, "%d%%" % g, size=10, color="muted", anchor="end")
-    s.text((X0 + X1) / 2, YB + 32, w["bp_x"], size=10.5, bold=True)
-    s.vtext(22, (yt + YB) / 2, w["bp_y"], size=10.5)
+    s = Svg(640, 330, w["bs_desc"])
+    sales = {k: v for k, v, _, _ in BR15}
+    tot = sum(sales.values())
     tones = {"star": "blue", "qm": "orange", "cow": "green", "dog": "red"}
-    pos = {}
-    for key, sales, g, rival in BR15:
-        rs = sales / rival
-        cx, cy, rad = bx(rs), by(g), 8 * math.sqrt(sales)
-        pos[key] = (cx, cy, rad)
-        tone = tones[_bcg_box(g, rs)]
-        s.raw('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="0.8" stroke="%s" stroke-width="1"/>' % (cx, cy, rad, C[tone], C[tone]))
-    lab = {"zara": ("in", 0, 0), "bershka": ("l", 0, 0), "strad": ("l", 0, 0), "pb": ("r", 0, 0), "md": ("r", 0, 0),
-           "oysho": ("t", 0, 0), "zh": ("r", 0, 0), "ut": ("t", 0, 0)}
-    for key, (where, dx, dy) in lab.items():
-        cx, cy, rad = pos[key]
-        if where == "in":
-            s.text(cx, cy + 4, w[key], size=10.5, bold=True, color="#ffffff")
-        elif where == "l":
-            s.text(cx - rad - 4, cy + 4, w[key], size=10, bold=True, anchor="end")
-        elif where == "r":
-            s.text(cx + rad + 4, cy + 4, w[key], size=10, bold=True, anchor="start")
-        else:
-            s.text(cx, cy - rad - 5, w[key], size=10, bold=True)
-    zx, zy, zr = pos["zara"]
-    bxx, byy, br = pos["bershka"]
-    mx, my, mr = pos["md"]
-    s.arrow(zx + 4, zy - zr - 1, bxx - 3, byy + br + 2, color="green", sw=1.8, dash="5 3")
-    s.path("M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f" % (zx + zr + 1, zy - 4, mx, zy - 4, mx, my + mr + 2), color="green", sw=1.8, dash="5 3", head="end")
-    s.text(zx - 6, zy - zr - 10, w["bf_cash"], size=10.5, color="green", bold=True, anchor="end")
-    RX = 418
-    for i, (tone, t, b) in enumerate(w["bp_boxes"]):
-        s.box(RX, 14 + i * 100, 212, 92, b, title=t, tone=tone, size=10, title_size=11, align="start", pad=12)
+    X, k, y0, gap = 150, 4.2, 30, 62
+    s.text(10, 16, w["bs_t"], size=11, bold=True, anchor="start")
+    ends = []
+    for i, (box, name, keys, cash) in enumerate(w["bs_rows"]):
+        y, tone = y0 + i * gap, tones[box]
+        s.text(10, y + 17, name, size=11, bold=True, color=tone, anchor="start")
+        x = X
+        for j, key in enumerate(keys):
+            v = 100 * sales[key] / tot
+            s.rect(x, y + 4, k * v, 22, fill=tone, stroke="white", rx=2, sw=1, opacity=1 if j == 0 else 0.6)
+            x += k * v
+        p = 100 * sum(sales[key] for key in keys) / tot
+        s.text(x + 6, y + 20, pct(L, p), size=12, bold=True, color=tone, anchor="start")
+        parts = " + ".join("%s %s" % (w[key], _bn(L, sales[key])) for key in keys)
+        s.text(X, y + 42, "%s %s" % (parts, w["bs_unit"]), size=10, color="muted", anchor="start")
+        s.pill(630, y + 6, cash, tone=tone, size=10, anchor="end", bold=False)
+        ends.append((x, y + 15))
+    # the cows' cash goes down to the star and to the chosen question marks
+    cx, cy = 420, y0 + 27
+    for i in (1, 2):
+        ex, ey = ends[i]
+        s.path("M%d,%d C%d,%d %d,%.1f %.1f,%.1f" % (cx, cy, cx, ey, ex + 90, ey, ex + 46, ey), color="green", sw=1.8, dash="5 3", head="end")
+    s.text(cx + 8, y0 + 64, w["bs_cash"], size=10.5, color="green", bold=True, anchor="start")
+    s.box(10, 280, 620, 42, "**%s:** %s" % w["bs_note"], tone="grey", size=10.5, pad=12)
     return s.render()
 
 
@@ -1116,28 +1161,30 @@ def ex_ge_score(L):
 
 
 def ex_ge_plot(L):
-    """Case: Inditex's brands on the GE matrix after the course's 2010 exercise, as numbered markers."""
+    """Case: Inditex's brands sorted into the three GE zones (course's 2010 exercise), each with its two weighted scores."""
     w = W[L]
-    s = Svg(640, 334, w["gp_desc"])
-    X0, Y0, CWD, CHT = 90, 14, 96, 84
-    GW, GH = 3 * CWD, 3 * CHT
-    _ge_grid(s, w, X0, Y0, CWD, CHT)
-    gx = lambda p: X0 + (5 - p) / 4 * GW
-    gy = lambda a: Y0 + (5 - a) / 4 * GH
-    RX = 404
-    s.text(RX, 22, w["gp_list"], size=11, bold=True, anchor="start")
-    for i, (key, p, a) in enumerate(GE10, 1):
+    s = Svg(640, 300, w["gz_desc"])
+    cols = {1: [], 2: [], 3: []}
+    for key, p, a in GE10:
         r = 3 if a > 11 / 3 else (2 if a > 7 / 3 else 1)
         c = 3 if p > 11 / 3 else (2 if p > 7 / 3 else 1)
-        zone = {0: 1, 1: 1, 2: 2, 3: 3, 4: 3}[(3 - r) + (3 - c)]
-        tone = "solid_" + ZT[zone]
-        s.circle(gx(p), gy(a), 14 if key == "zara" else 10, tone=tone, text=str(i), size=10.5 if key == "zara" else 9.5, bold=True)
-        y = 40 + (i - 1) * 19
-        s.circle(RX + 8, y - 4, 8, tone=tone, text=str(i), size=8.5, bold=True)
-        s.text(RX + 22, y, w[key], size=10, anchor="start", bold=key == "zara")
-        s.text(630, y, w["gp_zone"][zone], size=9.5, color=ZT[zone], anchor="end")
-    s.box(RX, 202, 226, 104, w["gp_box"][1], title=w["gp_box"][0], tone="white", size=10, title_size=11, align="start", pad=12)
-    s.legend(X0 - 70, 328, w["gf_leg"], size=10)
+        cols[{0: 1, 1: 1, 2: 2, 3: 3, 4: 3}[(3 - r) + (3 - c)]].append((key, p, a))
+    CW, G = 200, 10
+    for z in (1, 2, 3):
+        x = 10 + (z - 1) * (CW + G)
+        t, b, tone = w["gz_zones"][z - 1]
+        s.box(x, 8, CW, 50, b, title=t, tone="solid_" + tone, size=10, title_size=12, pad=8)
+        y = 68
+        for key, p, a in cols[z]:
+            s.rect(x, y, CW, 30, fill=tone + "_s", stroke=tone, rx=6, sw=1.1)
+            s.text(x + 10, y + 19, w[key], size=10.5, bold=True, anchor="start")
+            s.text(x + CW - 10, y + 19, "A %s   P %s" % (num(L, a), num(L, p)), size=10, color="muted", anchor="end")
+            y += 36
+        if w["gz_notes"][z - 1]:
+            s.box(x, y + 2, CW, 40, w["gz_notes"][z - 1], tone="none", size=10, color="muted", pad=6)
+        if z < 3:
+            s.line(x + CW + G / 2, 66, x + CW + G / 2, 248, color="light", sw=1)
+    s.box(10, 256, 620, 40, w["gz_foot"], tone="none", size=10, color="muted", pad=30)
     return s.render()
 
 
@@ -1211,19 +1258,27 @@ def fig_adl_frame(L):
 
 
 def ex_adl_plot(L):
-    """Case: five Inditex businesses on the ADL matrix, each in its zone."""
+    """Case: in mature industries the position alone puts Zara, Zara Home and Uterqüe in zones I, II and III; two younger
+    industries on the right show that the stage moves the zone too."""
     w = W[L]
-    s = Svg(640, 334, w["ap_desc"])
-    X0, Y0, CW, CH = 112, 14, 80, 52
-    _adl_grid(s, w, X0, Y0, CW, CH)
-    for key, c, r in ADL:
-        cx, cy = X0 + c * CW + 11, Y0 + r * CH + CH / 2
-        s.circle(cx, cy, 7, tone="solid_" + ZT[ZONES[r][c]])
-        lines = w[key].split("\n") if "\n" in w[key] else wrap(w[key], CW - 20, 9.5, True)
-        s.text(cx + 10, cy + 4 - (len(lines) - 1) * 6, "\n".join(lines), size=9.5, bold=True, anchor="start", lh=1.2)
-    RX, RW = 456, 174
-    for i, (t, b, c) in enumerate(w["ap_z"]):
-        s.box(RX, 14 + i * 96, RW, 86, b, title=t, tone=c, size=10, title_size=11, align="start", pad=12)
+    s = Svg(640, 320, w["ad_desc"])
+    Y0, RH = 30, 56
+    s.text(10, 17, w["ad_lt"], size=11, bold=True, anchor="start")
+    for r, lev in enumerate(w["af_rows"]):
+        y, tone = Y0 + r * RH, ZT[ZONES[r][2]]
+        s.box(10, y + 4, 96, RH - 8, lev, tone=tone, size=10.5, bold=True)
+        s.line(108, y + RH / 2, 404, y + RH / 2, color="light", sw=1, dash="3 3")
+    for r, name, ind, zone in w["ad_mature"]:
+        y, tone = Y0 + r * RH, ZT[ZONES[r][2]]
+        s.box(122, y + 4, 118, RH - 8, ind, title=name, tone="white", size=10, title_size=11, pad=6)
+        s.arrow(242, y + RH / 2, 256, y + RH / 2, color=tone, sw=1.6)
+        s.box(258, y + 4, 148, RH - 8, zone, tone="solid_" + tone, size=10, bold=True, pad=8)
+    s.line(418, 10, 418, 312, color="line", sw=1)
+    s.text(430, 17, w["ad_rt"], size=11, bold=True, anchor="start")
+    for i, (name, cell, zone, tone) in enumerate(w["ad_other"]):
+        y = Y0 + 4 + i * 96
+        s.box(430, y, 200, 86, "%s\n**%s**" % (cell, zone), title=name, tone=tone, size=10, title_size=11, pad=10)
+    s.box(430, 230, 200, 74, w["ad_note"], tone="grey", size=10, pad=10)
     return s.render()
 
 

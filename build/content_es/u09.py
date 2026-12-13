@@ -10,9 +10,9 @@ INTRO = [
     "El módulo 9 del curso (caso: Amazon en los mercados emergentes) y el caso de clase Termoibérica tratan la misma decisión: por qué "
     "salir al exterior, adónde, con qué estrategia internacional y cómo entrar. En el examen suele llevar las preguntas de más peso: "
     "explicar la matriz de internacionalización y situar a la empresa, comparar modos de entrada, juzgar si un país merece la pena.",
-    "Las herramientas encajan en secuencia. Los motivos y los riesgos dicen por qué (9.1); la matriz de presión por reducir costes frente "
-    "a adaptación local dice qué estrategia (9.2); los modos de entrada dicen cómo (9.3); CAGE mide lo lejos que está de verdad cada país "
-    "(9.4); ADDING comprueba si salir fuera crea valor (9.5); la visión regional y los tests RATs y CATs dicen si las capacidades viajan (9.6).",
+    "Las herramientas encajan en secuencia. Los motivos y los riesgos dicen por qué; la matriz de presión por reducir costes frente "
+    "a adaptación local dice qué estrategia; los modos de entrada dicen cómo; CAGE mide lo lejos que está de verdad cada país; "
+    "ADDING comprueba si salir fuera crea valor; la visión regional y los tests RATs y CATs dicen si las capacidades viajan.",
     "El marco de entrada en mercados añade las cifras: tamaño y crecimiento del mercado, competidores y su reacción, barreras y riesgo país, "
     "recursos de la empresa y la economía de la decisión (inversión inicial, plazo de recuperación, cuota esperada), y termina en la forma "
     "de salir al mercado: crecimiento orgánico, alianza o empresa mixta, adquisición, o licencia y franquicia. Amazon en los mercados "
@@ -34,11 +34,11 @@ KEYWORDS = [
 SM_BIG = dict(
     title="La pregunta internacional en cinco pasos",
     sm=[
-        "<b>Por qué</b>: motivos con una cifra (cuota nacional, diferencia de precio, concentración) y los riesgos de cada país con su solución (9.1.1); ADDING comprueba el valor (9.5.1).",
-        "<b>Adónde</b>: tamaño y crecimiento del mercado, descontados por la distancia CAGE (9.4.1); región a región antes de ir a lo global (9.6.1).",
-        "<b>Qué estrategia</b>: situar la industria y cada país en presión por costes × adaptación local; nombrar la estrategia, qué estandarizar y qué adaptar (9.2.1).",
-        "<b>Cómo entrar</b>: exportación, licencia o franquicia, empresa mixta o filial propia, comparadas en control, compromiso, velocidad y riesgo, más el plazo de recuperación (9.3.1).",
-        "<b>Con qué</b>: ¿son las capacidades relevantes, apropiables y transferibles (RATs)? ¿Qué aportan los socios y las adquisiciones (CATs)? (9.6.1)",
+        "<b>Por qué</b>: motivos con una cifra (cuota nacional, diferencia de precio, concentración) y los riesgos de cada país con su solución; ADDING comprueba el valor.",
+        "<b>Adónde</b>: tamaño y crecimiento del mercado, descontados por la distancia CAGE; región a región antes de ir a lo global.",
+        "<b>Qué estrategia</b>: situar la industria y cada país en presión por costes × adaptación local; nombrar la estrategia, qué estandarizar y qué adaptar.",
+        "<b>Cómo entrar</b>: exportación, licencia o franquicia, empresa mixta o filial propia, comparadas en control, compromiso, velocidad y riesgo, más el plazo de recuperación.",
+        "<b>Con qué</b>: ¿son las capacidades relevantes, apropiables y transferibles (RATs)? ¿Qué aportan los socios y las adquisiciones (CATs)?",
     ],
     rule="Por qué → adónde → qué estrategia → cómo entrar → con qué capacidades.",
 )
@@ -151,13 +151,13 @@ CHAPTERS = [
                 ("Motivos: por qué salir fuera", "El crecimiento manda cuando el mercado nacional está saturado: una empresa con mucha cuota en "
                  "casa solo crece quitando clientes a sus rivales, mientras que un país nuevo añade clientes. Salir fuera también reparte los "
                  "costes fijos (investigación, una plataforma, una marca) entre más unidades y baja el coste medio; es la lógica de volumen y coste "
-                 "que ADDING pone a prueba después (9.5.1). Repartir el riesgo significa depender menos de una sola economía, una sola moneda y un "
+                 "que ADDING pone a prueba después. Repartir el riesgo significa depender menos de una sola economía, una sola moneda y un "
                  "solo regulador. Aprender es el motivo más sutil: la innovación inversa diseña productos más sencillos y baratos para los "
                  "mercados emergentes y luego los vende en casa. Un motivo solo convence con una cifra: el tamaño del mercado, la cuota en casa, "
                  "la diferencia de coste."),
                 ("Dónde y cuándo", "Las economías de localización nacen de situar cada actividad donde mejor funciona: la investigación donde "
                  "está el talento, la producción donde es barata o cerca del cliente, el servicio junto al comprador. La respuesta puede cambiar "
-                 "de una actividad a otra, y esa es la raíz de la estrategia transnacional (9.2.1). El momento también cuenta: entrar antes que un "
+                 "de una actividad a otra, y esa es la raíz de la estrategia transnacional. El momento también cuenta: entrar antes que un "
                  "rival permite asegurarse clientes, proveedores y los mejores socios, y las empresas siguen a menudo a sus clientes de casa. "
                  "Entrar pronto tiene un precio, porque el primero paga por crear el mercado y por aprender unas reglas que los siguientes "
                  "encuentran ya escritas."),
@@ -167,7 +167,7 @@ CHAPTERS = [
                  "tomando socios locales, y se mide con calificaciones de riesgo país e índices de corrupción. El riesgo económico amenaza los "
                  "activos de la empresa dentro del mercado, sobre todo por la piratería y las falsificaciones donde la propiedad intelectual se "
                  "protege mal; se reduce protegiendo esa propiedad y controlando el canal. Ambos crecen con el capital comprometido en el país, "
-                 "y por eso pesan en el modo de entrada (9.3.1)."),
+                 "y por eso pesan en el modo de entrada."),
                 ("Riesgo de divisa", "Las ventas cobradas en moneda local valen menos en casa cuando esa moneda cae: valor en casa = ventas "
                  "locales ÷ tipo de cambio, de modo que si el tipo sube un 20% (más unidades locales por dólar o por euro), las mismas ventas "
                  "valen un sexto menos en casa sin perder un solo cliente. El daño depende de dónde estén los costes. Si están en la misma moneda "
@@ -177,7 +177,7 @@ CHAPTERS = [
                 ("Riesgo de gestión", "El riesgo de gestión nace de la distancia entre la sede y el país: idioma, cultura, rentas, canales de "
                  "distribución y formas de hacer negocios que los directivos de casa no conocen. Se nota cuando las decisiones tomadas en la sede "
                  "no encajan en el mercado, como una tienda, un precio o una forma de pago copiados de casa. Se gestiona dando a los directivos "
-                 "locales poder real de decisión, contratando a gente que conoce el mercado y aprendiendo antes de comprometerse; CAGE (9.4.1) es "
+                 "locales poder real de decisión, contratando a gente que conoce el mercado y aprendiendo antes de comprometerse; CAGE es "
                  "la herramienta que mide esa distancia para cada par de países."),
                 ("La deslocalización y sus costes ocultos", "Deslocalizar (offshoring) es llevar una actividad a otro país; externalizar "
                  "(outsourcing) es encargarla a otra empresa, y las dos cosas pueden combinarse. El ahorro visible es la diferencia entre la oferta "
@@ -188,7 +188,7 @@ CHAPTERS = [
             ],
             how=["En un caso, dar a cada motivo su cifra y a cada riesgo su solución, país por país; después convertir la exposición a la divisa "
                  "y cualquier deslocalización en los dos cálculos del marco. Si se alega el reparto del riesgo como motivo, comprobar que el país "
-                 "nuevo no añade más riesgo del que reparte (9.5.1)."],
+                 "nuevo no añade más riesgo del que reparte."],
             case=dict(name="Amazon en la India", ctx=[
                 "Amazon lanzó Amazon.in en 2013, quince años después de sus primeras tiendas fuera, como un marketplace de vendedores indios, y "
                 "Jeff Bezos comprometió 2.000 M$ en 2014 y 3.000 M$ más en 2016 para construirlo. La India ofrecía unos 1.400 millones de "
@@ -199,25 +199,23 @@ CHAPTERS = [
                 "2024. Amazon tiene además en la India algunos de sus mayores centros de ingeniería. Las ventas de la diapositiva de divisa y el "
                 "índice de la de deslocalización son ilustrativos, elegidos para que se vea cada punto de la teoría."]),
             figs=[
-                dict(case=True, t="Motivos con una cifra: el crecimiento y el reloj de un rival hicieron de la India una apuesta de 5.000 M$",
+                dict(case=True, t="Motivos: crecimiento y el reloj de un rival, una apuesta de 5.000 M$",
                      fig=B.ex_motives("es"),
                      cap="Cada motivo de la entrada de Amazon en la India, con la evidencia y la cifra que lo respaldan.",
                      side=["Crecimiento, costes fijos compartidos y la compra de Flipkart por Walmart sostienen el caso; falta repartir el riesgo: "
-                           "la India añade riesgo (9.5.1)."]),
-                dict(case=True, t="Riesgos con su solución: las normas indias de 2019, las falsificaciones, la caída de la rupia y las "
-                                  "decisiones tomadas en Seattle",
+                           "la India añade riesgo."]),
+                dict(case=True, t="Riesgos con su solución: normas de 2019, falsificaciones, rupia y Seattle",
                      fig=B.ex_risks("es"),
                      cap="Las cuatro familias de riesgo tal como aparecieron en la India y en China, cada una con la respuesta de Amazon.",
                      side=["Las normas de 2019 son el riesgo político en su forma típica: el mercado sigue abierto, pero las reglas para las "
                            "empresas extranjeras cambian después de invertir."]),
-                dict(case=True, t="Riesgo de divisa: una rupia más débil recortó un 27% el valor en dólares de las mismas ventas indias",
+                dict(case=True, t="Riesgo de divisa: la rupia recortó un 27% las mismas ventas en dólares",
                      fig=B.ex_currency("es"),
                      cap="Las mismas ventas anuales en rupias pasadas a dólares en 2014 y en 2024, con costes en rupias y con costes fijados en "
                          "dólares (ventas ilustrativas).",
                      side=["100.000 / 61 = 1.640 M$ y 100.000 / 84 = 1.190 M$: un 27% menos sin perder clientes. Con costes en rupias "
                            "queda beneficio; con costes en dólares, pérdidas."]),
-                dict(case=True, t="Deslocalización: una diferencia salarial del 60% en ingeniería en la India se queda en un ahorro del 30% "
-                                  "con los costes ocultos",
+                dict(case=True, t="Deslocalización: una brecha salarial del 60% deja un ahorro real del 30%",
                      fig=B.ex_offshore("es"),
                      cap="Una hora de ingeniería de software, Seattle = 100, llevada a la India: la oferta y los costes ocultos que se le suman "
                          "(índice ilustrativo).",
@@ -297,18 +295,17 @@ CHAPTERS = [
                 "la plataforma global adaptando la tienda, y llegó a ser uno de los dos líderes del mercado. Las posiciones en la matriz se leen "
                 "en el caso, no se miden."]),
             figs=[
-                dict(case=True, t="Las cuatro estrategias: las mismas dos presiones altas en China y en la India, dos respuestas distintas de "
-                                  "Amazon",
+                dict(case=True, t="Estrategia internacional: fracasó en China; adaptarse ganó en la India",
                      fig=B.ex_matrix("es"),
-                     cap="China y la India situadas en la matriz por sus presiones, y el cuadrante desde el que respondió Amazon en cada una.",
-                     side=["Ambos países piden una respuesta transnacional: en China Amazon respondió como internacional, con una tienda dirigida "
-                           "desde Seattle; en la India, como transnacional."]),
-                dict(case=True, t="Industria global o multidoméstica: el comercio online es global en su plataforma y local en su tienda",
+                     cap="Las mismas dos presiones altas en China y en la India, la estrategia con la que respondió Amazon en cada una y el resultado.",
+                     side=["Los dos países pedían una respuesta transnacional. En China Amazon respondió como internacional, con una tienda de EE. UU. "
+                           "dirigida desde Seattle; en la India se adaptó."]),
+                dict(case=True, t="Industria global o multidoméstica: el comercio online queda en medio",
                      fig=B.ex_industry("es"),
                      cap="Las dos pruebas que sitúan una industria, aplicadas al comercio online.",
                      side=["Oferta global (pocas plataformas gigantes, escala en software y logística) frente a mercados locales (normas, hábitos, "
                            "reparto): la industria queda en medio."]),
-                dict(case=True, t="Transnacional en la práctica: Amazon India estandariza la plataforma y adapta la tienda, actividad a actividad",
+                dict(case=True, t="Estrategia transnacional: plataforma común y tienda india en Amazon India",
                      fig=B.ex_split("es"),
                      cap="Siete actividades de Amazon India situadas entre estandarizar global y adaptar local, con la evidencia de cada una.",
                      side=["Plataforma, sistemas logísticos y promesa de marca se comparten en todo el mundo; modelo de negocio, reparto, idioma "
@@ -344,8 +341,8 @@ CHAPTERS = [
             pts=[
                 ("Una escalera de control y compromiso", "Los cuatro modos intercambian lo mismo: cuanto más posee la empresa, más controla su "
                  "tecnología, su marca y su calidad, y más dinero compromete y puede perder si el país sale mal. Subir también significa aprender "
-                 "más sobre el terreno y poder coordinar el país con el resto del grupo, algo que necesitan las estrategias global y transnacional "
-                 "(9.2.1). No hay un peldaño mejor en general, sino el mejor para lo que hay que proteger en este país, y una empresa puede estar en "
+                 "más sobre el terreno y poder coordinar el país con el resto del grupo, algo que necesitan las estrategias global y transnacional. "
+                 "No hay un peldaño mejor en general, sino el mejor para lo que hay que proteger en este país, y una empresa puede estar en "
                  "peldaños distintos en países distintos a la vez."),
                 ("Exportación", "Exportar es vender desde casa, directamente o a través de agentes y distribuidores locales. Necesita poca "
                  "inversión, mantiene la producción en casa con sus economías de escala y de experiencia y permite probar un mercado antes de "
@@ -368,7 +365,7 @@ CHAPTERS = [
                  "más caro y más arriesgado, porque todo el capital está en juego si el país falla."),
                 ("Elegir, con cifras", "La elección sale de unas pocas preguntas: qué hay que proteger (tecnología, marca y calidad piden "
                  "control), con qué rapidez hay que moverse (comprar es la vía más rápida), cuánto conocimiento local falta (lo aporta un socio o "
-                 "una adquisición), qué permite la ley y qué hacen los aranceles a la exportación. La distancia CAGE (9.4.1) alimenta la respuesta, "
+                 "una adquisición), qué permite la ley y qué hacen los aranceles a la exportación. La distancia CAGE alimenta la respuesta, "
                  "porque un país lejano aumenta el valor del conocimiento local. Después hay que poner cifras al compromiso: inversión inicial, "
                  "plazo de recuperación (payback) y el margen necesario para alcanzarlo."),
             ],
@@ -384,19 +381,17 @@ CHAPTERS = [
                 "Amazon.ae en 2019 y la usó para entrar en Arabia Saudí y Egipto. Las valoraciones y las cifras de recuperación de las "
                 "diapositivas son ilustrativas."]),
             figs=[
-                dict(case=True, t="La escalera aplicada: Amazon ha usado todos los peldaños, de las ventas transfronterizas a la compra de Souq.com",
+                dict(case=True, t="Una escalera de control y compromiso: un peldaño distinto en cada país",
                      fig=B.ex_entry_ladder("es"),
-                     cap="Los movimientos de Amazon en China, la India y el Golfo situados en la escalera de modos de entrada.",
-                     side=["El peldaño cambia con el país: comprar donde importaban la rapidez y el saber local; una empresa mixta y una tienda "
-                           "creada desde cero donde la ley india ponía límites."]),
-                dict(case=True, t="Elegir el modo: la ley india marcó la entrada de Amazon; la rapidez y el saber local la llevaron a comprar en "
-                                  "China y el Golfo",
+                     cap="Las entradas de Amazon en China, la India y el Golfo en una línea de tiempo, cada movimiento con el color de su peldaño.",
+                     side=["China pasó de una adquisición a una tienda en Tmall y a la venta transfronteriza; la India se creó bajo su ley, con una "
+                           "empresa mixta; el Golfo se compró y se amplió."]),
+                dict(case=True, t="Elegir el modo: la ley india fijó el modelo; la rapidez llevó a comprar",
                      fig=B.ex_entry_compare("es"),
                      cap="Las tres entradas principales de Amazon valoradas en los cinco criterios, con un veredicto (valoraciones leídas en el caso).",
                      side=["China muestra que el modo no es la estrategia: comprar Joyo.com dio rapidez y saber local, pero gestionarla como la "
-                           "tienda de EE. UU. desperdició ambos (9.2.1)."]),
-                dict(case=True, t="Inversión y recuperación: los 5.000 M$ de la India piden unos 10.000 M$ de ventas al año con un "
-                                  "margen del 5% para recuperarse en diez años",
+                           "tienda de EE. UU. desperdició ambos."]),
+                dict(case=True, t="Recuperación: los 5.000 M$ de la India piden 10.000 M$ de ventas al 5%",
                      fig=B.ex_payback("es"),
                      cap="Beneficio acumulado sobre los 5.000 M$ comprometidos en la India con dos márgenes sobre 10.000 M$ de "
                          "ventas al año (ilustrativo).",
@@ -442,7 +437,7 @@ CHAPTERS = [
                 ("Distancia administrativa", "La distancia administrativa nace de no compartir bloque comercial, moneda, sistema jurídico ni lazos "
                  "políticos, y de instituciones hostiles o débiles. Perjudica sobre todo donde los gobiernos ven una industria como estratégica y "
                  "la protegen: energía, telecomunicaciones, finanzas, datos y plataformas. Es la distancia que menos controla la empresa, porque "
-                 "las reglas pueden cambiar después de invertir, y eso la une al riesgo político (9.1.1) y a la elección del modo de entrada (9.3.1)."),
+                 "las reglas pueden cambiar después de invertir, y eso la une al riesgo político y a la elección del modo de entrada."),
                 ("Distancia geográfica", "La distancia geográfica es más que kilómetros: cuentan las fronteras, la calidad del transporte y las "
                  "comunicaciones, el tamaño del país y sus husos horarios. Perjudica a los bienes de poco valor por kilo, a los frágiles o "
                  "perecederos y a los servicios que se prestan in situ, y encarece la supervisión de las operaciones. Se supera produciendo o "
@@ -451,10 +446,10 @@ CHAPTERS = [
                  "infraestructuras. Perjudica a los productos cuya demanda depende de la renta y a los modelos de negocio pensados para clientes "
                  "ricos, que compran cestas mayores y pagan con tarjeta. Es la única distancia que también puede atraer: el arbitraje de costes, la "
                  "búsqueda de mano de obra y recursos más baratos, busca a propósito la distancia económica, que es la lógica de la "
-                 "deslocalización (9.1.1)."),
+                 "deslocalización."),
                 ("Qué distancia pesa", "Las cuatro distancias no pesan lo mismo en todas las industrias, así que el análisis termina nombrando la "
                  "una o las dos que importan para este negocio y cómo las superará la estrategia. Una empresa puede acortar una distancia (adaptar "
-                 "el producto, tomar un socio, construir logística local) o elegir países donde sea pequeña, que es la lógica regional de 9.6.1. "
+                 "el producto, tomar un socio, construir logística local) o elegir países donde sea pequeña, que es la lógica de empezar por la región. "
                  "Una cifra sostiene el argumento: los días de entrega de más, los meses de licencias, la parte de la renta que se lleva una compra."),
             ],
             how=["Puntuar el par en las cuatro filas con evidencia, decir qué distancias pesan en esta industria y poner cifra al menos a una; "
@@ -469,20 +464,21 @@ CHAPTERS = [
                 "contra reembolso, su propia red de reparto y tiendas de barrio como puntos de recogida, mientras que en China gestionó una tienda "
                 "pensada para compradores estadounidenses. Las rentas están redondeadas; las puntuaciones se leen en el caso."]),
             figs=[
-                dict(case=True, t="Puntuar los pares: desde EE. UU., la India está lejos en tres distancias y China en cultura y normas",
+                dict(case=True, t="La distancia es de un par: EE. UU. → India, lejos en tres; → China, en dos",
                      fig=B.ex_cage_grid("es"),
-                     cap="Puntuación CAGE de EE. UU. a la India y a China, con la evidencia de cada casilla (puntuaciones leídas en el caso).",
-                     side=["En el comercio online pesan más las normas (A) y los hábitos de compra (C); la distancia económica (E) decide después "
-                           "el precio, la cesta y la forma de pago."]),
-                dict(case=True, t="La distancia económica en una cifra: una compra de 20 $ pesa unas 33 veces más en la renta de un comprador indio",
+                     cap="Perfiles CAGE de los pares EE. UU. → India y EE. UU. → China: cuanto más lejos del centro, mayor la distancia (puntuaciones "
+                         "leídas en el caso).",
+                     side=["En el comercio online pesan más las normas (A) y los hábitos (C) en los dos; la distancia económica (E) separa a la India: "
+                           "precio, cesta y forma de pago."]),
+                dict(case=True, t="Distancia económica: una compra de 20 $ pesa 33 veces más en la India",
                      fig=B.ex_cage_econ("es"),
                      cap="Renta por habitante en 2023 y la parte de la renta de un día que se lleva la misma compra de 20 $ (cifras redondeadas).",
                      side=["82.000 / 365 = 225 $ al día en EE. UU. frente a 6,85 $ en la India: 20 / 225 = 0,09 días y 20 / 6,85 = 2,9 días, "
                            "unas 33 veces más."]),
-                dict(case=True, t="Superar cada distancia: lo que cambió Amazon en la India, dimensión a dimensión", fig=B.ex_cage_fix("es"),
-                     cap="Para cada distancia CAGE en la India, la brecha y el cambio que hizo Amazon para acortarla.",
-                     side=["Cada cambio acorta una distancia: idiomas para la C, un marketplace que cumple la ley para la A, su red de reparto "
-                           "para la G, pago contra reembolso y UPI para la E."]),
+                dict(case=True, t="Qué distancia pesa: Amazon acortó cada una en la India, paso a paso", fig=B.ex_cage_fix("es"),
+                     cap="Los principales cambios de Amazon India entre 2013 y 2020, cada uno en el carril de la distancia CAGE que acortó.",
+                     side=["Cada distancia pidió su propio cambio, a lo largo de siete años: idiomas para la C, un marketplace legal para la A, tiendas de "
+                           "barrio para la G, pagos y precio para la E."]),
             ],
             trap="CAGE mide la distancia entre dos países, no lo atractivo que es uno: hay que nombrar siempre el par. Y la distancia económica no "
                  "siempre es un coste: la deslocalización la busca a propósito.",
@@ -518,30 +514,34 @@ CHAPTERS = [
                  "análisis no se ha hecho."),
                 ("Aumentar el volumen", "Más países significan más unidades sobre las que el modelo de negocio gana su margen. La prueba es que "
                  "cada unidad extra deje un margen positivo: el volumen es valor solo cuando el precio supera el coste de servir a los nuevos "
-                 "clientes, incluido el de llegar a ellos en un mercado lejano (9.4.1). Crecer deprisa en un mercado donde la empresa pierde dinero "
+                 "clientes, incluido el de llegar a ellos en un mercado lejano. Crecer deprisa en un mercado donde la empresa pierde dinero "
                  "en cada pedido suma volumen y resta valor, así que esta letra se lee siempre junto con las demás."),
                 ("Disminuir costes", "El volumen baja los costes cuando los costes fijos (desarrollo, tecnología, compras, marca) se reparten entre "
-                 "más países, y cuando las actividades se llevan a localizaciones más baratas (9.1.1). La prueba es un coste por unidad más bajo. "
+                 "más países, y cuando las actividades se llevan a localizaciones más baratas. La prueba es un coste por unidad más bajo. "
                  "Falla cuando cada país nuevo necesita sus propios activos, como una red local, productos adaptados o equipos separados, de modo "
                  "que cada mercado carga con sus propios costes fijos y la economía de escala nunca llega."),
                 ("Diferenciar", "Salir fuera puede subir la disposición a pagar cuando la marca, la calidad o la confianza de la empresa valen más "
                  "donde la oferta local es más débil, o cuando la adaptación local hace que el producto encaje mejor. La prueba es un sobreprecio o "
                  "una ganancia de cuota que los rivales no pueden igualar. Falla cuando la singularidad de la empresa no es relevante para los "
-                 "compradores locales, que es la prueba RATs de 9.6.1."),
-                ("Mejorar la industria y normalizar el riesgo", "Mejorar el atractivo de la industria significa más poder de negociación frente a "
+                 "compradores locales, que es lo que comprueba la prueba RATs."),
+                ("Mejorar el atractivo de la industria", "Salir fuera puede mejorar la propia industria: más poder de negociación frente a "
                  "proveedores o compradores y menos rivalidad, por ejemplo cuando unos pocos jugadores globales se encuentran en muchos mercados y "
-                 "evitan las guerras de precios; es débil cuando el movimiento solo añade un rival más a un mercado saturado. Normalizar el riesgo "
-                 "significa beneficios más estables entre países cuyas economías y monedas no se mueven a la vez; es la letra que más se alega y "
-                 "menos se cumple, porque un mercado emergente suele añadir riesgo al grupo."),
+                 "evitan las guerras de precios, porque un ataque en un país invita a una respuesta en otro. La prueba es la evidencia de menos "
+                 "rivalidad o de mejores condiciones tras la entrada. Es débil cuando el movimiento solo añade un rival más a un mercado "
+                 "saturado, lo que sube la rivalidad en lugar de bajarla."),
+                ("Normalizar el riesgo", "Normalizar el riesgo significa beneficios más estables para el grupo, porque las economías y las monedas "
+                 "de los países no se mueven a la vez y un mal año en uno se compensa con un buen año en otro. La prueba son unos beneficios del "
+                 "grupo que varían menos que los de cualquier país por separado. Es la letra que más se alega y menos se cumple, porque un "
+                 "mercado emergente suele añadir al grupo riesgo político, de divisa y regulatorio en lugar de repartirlo."),
                 ("Generar conocimiento", "Operar fuera enseña a la empresa cosas que puede usar en otros sitios: productos nuevos, procesos más "
                  "baratos, formas de servir a clientes de renta baja. La prueba es la evidencia de que lo aprendido se usa en otros países, no solo "
-                 "que se adquiere; es la letra detrás de la innovación inversa (9.1.1) y de la estrategia transnacional, en la que el conocimiento "
-                 "fluye en los dos sentidos (9.2.1). Es una fuente real de valor, pero lenta y difícil de medir, así que no justifica sola un "
+                 "que se adquiere; es la letra detrás de la innovación inversa y de la estrategia transnacional, en la que el conocimiento "
+                 "fluye en los dos sentidos. Es una fuente real de valor, pero lenta y difícil de medir, así que no justifica sola un "
                  "movimiento."),
             ],
             how=["Ir letra a letra con evidencia del caso y, si se puede, una cifra por letra; después decir sobre qué dos o tres letras se apoya "
                  "la estrategia. La ficha también remite a la matriz: disminuir costes inclina hacia lo global, diferenciar por ajuste local hacia "
-                 "lo multidoméstico y el conocimiento en los dos sentidos hacia lo transnacional (9.2.1)."],
+                 "lo multidoméstico y el conocimiento en los dos sentidos hacia lo transnacional."],
             case=dict(name="Amazon en la India y China", ctx=[
                 "Las dos grandes apuestas de Amazon en mercados emergentes dan fichas opuestas. En la India llegó a cientos de millones de "
                 "compradores potenciales, ganó confianza con productos auténticos, entregas fiables y Prime, lanzado en 2016 a un precio indio, y "
@@ -551,21 +551,19 @@ CHAPTERS = [
                 "sí creaban valor: los productos importados vendidos desde el extranjero, los vendedores chinos que abastecen sus tiendas de fuera "
                 "y su negocio de nube AWS. Las puntuaciones y las cifras por pedido son ilustrativas."]),
             figs=[
-                dict(case=True, t="La ficha: Amazon en la India puntúa en volumen, diferenciación y conocimiento; en China, casi en nada",
+                dict(case=True, t="La ficha: la India se apoya en tres letras fuertes; China, en ninguna",
                      fig=B.ex_adding_score("es"),
-                     cap="Puntuación ADDING de 1 a 5 para Amazon India y para Amazon China hasta 2019, con la evidencia (puntuaciones leídas en "
-                         "el caso).",
-                     side=["La India supera la A, la segunda D y la G, y es débil en coste, industria y riesgo. Las letras a medias de China vienen "
-                           "de los importados y los vendedores chinos."]),
-                dict(case=True, t="Aumentar el volumen no es añadir valor: a −10 ₹ por pedido, diez millones de pedidos más suman "
-                                  "100 M₹ de pérdidas al mes",
+                     cap="Puntuación ADDING de 1 a 5 para Amazon India y para Amazon China hasta 2019; la línea discontinua marca una letra fuerte "
+                         "(puntuaciones leídas en el caso).",
+                     side=["El caso indio se apoya en volumen, confianza y aprendizaje, y es débil en coste, industria y riesgo. China no tiene "
+                           "ninguna letra fuerte: cerró su marketplace en 2019."]),
+                dict(case=True, t="Aumentar el volumen: a −10 ₹ por pedido, más pedidos solo suman pérdidas",
                      fig=B.ex_adding_order("es"),
                      cap="Ingreso y coste de un pedido en un marketplace indio, hoy y con una cesta mayor, prepagada y en rutas más densas "
                          "(rupias ilustrativas).",
                      side=["Con 105 ₹ frente a 115 ₹ cada pedido pierde 10 ₹. Una cesta prepagada de 700 ₹ en rutas más densas "
                            "gana +40 ₹: el valor sale del margen y el volumen lo multiplica."]),
-                dict(case=True, t="Valor actividad a actividad: en 2019 Amazon cerró la actividad china que destruía valor y mantuvo las que "
-                                  "lo creaban",
+                dict(case=True, t="Valor, no volumen: en China Amazon cerró una actividad y mantuvo tres",
                      fig=B.ex_adding_china("es"),
                      cap="Las cuatro actividades de Amazon en China, la lectura ADDING de cada una y la decisión de 2019.",
                      side=["ADDING se aplica también a cada actividad: el marketplace nacional suspendía la A, la D y la I; el comercio "
@@ -601,7 +599,7 @@ CHAPTERS = [
                 "dibujado sin empresa.",
             pts=[
                 ("Lo regional antes que lo global", "Los países de una misma región comparten más idioma, cultura, sistema jurídico, "
-                 "infraestructuras y nivel de renta, así que están más cerca en todas las distancias CAGE (9.4.1) y es más barato servirlos. Por "
+                 "infraestructuras y nivel de renta, así que están más cerca en todas las distancias CAGE y es más barato servirlos. Por "
                  "eso la mayoría de las grandes empresas vende sobre todo en su región de origen, y las empresas de verdad globales, con ventas "
                  "equilibradas entre América, Europa y Asia, son una pequeña minoría. Empezar por la región permite aprender fuera con poca "
                  "distancia antes de llevar el modelo a mercados donde todas las distancias son altas."),
@@ -619,7 +617,7 @@ CHAPTERS = [
                  "pruebas cambian. Complementaria: cubre un hueco que la empresa no puede cubrir sola, como clientes, conocimiento local o permisos. "
                  "Apropiable: la empresa puede quedarse con el valor, algo más fácil con la propiedad que con un socio que puede marcharse o una "
                  "plataforma que se queda con los clientes. Transferible: puede usarse en otros países del grupo. CATs es la prueba que hay detrás "
-                 "de elegir entre alianzas y adquisiciones en la escalera de modos de entrada (9.3.1)."),
+                 "de elegir entre alianzas y adquisiciones en la escalera de modos de entrada."),
                 ("Cuando una capacidad falla una prueba", "Una prueba fallida es una decisión, no un veredicto. Una capacidad que no es relevante "
                  "hay que adaptarla o evitar el mercado; una que no es apropiable hay que protegerla con propiedad o con contrato; una que no es "
                  "transferible hay que reconstruirla en el país nuevo, y el plan debe presupuestar el tiempo y el dinero que cuesta. Una adquisición "
@@ -640,19 +638,17 @@ CHAPTERS = [
                 "en la India ni en China. Fuera compró Souq.com, formó una empresa mixta dueña de un gran vendedor indio y abrió una tienda en "
                 "Tmall, de Alibaba. Los porcentajes por segmento están redondeados."]),
             figs=[
-                dict(case=True, t="Primero la región: el segmento Norteamérica de Amazon aporta aún en torno al 61% de sus ventas, y los "
-                                  "mercados ricos llegaron antes que los emergentes",
+                dict(case=True, t="Lo regional antes que lo global: Norteamérica aún da el 61% de las ventas",
                      fig=B.ex_regional("es"),
                      cap="Las ventas netas de Amazon en 2023 por segmento y los años de sus principales entradas en el exterior.",
                      side=["Los mercados ricos fueron primero; los emergentes, lejanos en todo, llegaron después y a menudo comprando. Tras 25 años "
                            "fuera, Norteamérica sigue dominando."]),
-                dict(case=True, t="RATs: la plataforma y la promesa de Amazon viajan; su red de reparto hay que reconstruirla y su tienda de "
-                                  "EE. UU. no encajó en la India ni en China",
+                dict(case=True, t="RATs: la plataforma viaja; el reparto se reconstruye y la tienda se adapta",
                      fig=B.ex_rats("es"),
                      cap="La prueba RATs para cuatro capacidades de Amazon, con la acción que pide cada resultado.",
                      side=["La plataforma supera las tres pruebas; la logística falla «transferible» y se reconstruye país a país; la tienda de "
                            "EE. UU. falla «relevante» y hubo que adaptarla."]),
-                dict(case=True, t="CATs: Souq.com superó las tres pruebas; la empresa mixta india y la tienda en Tmall fallaron «apropiable»",
+                dict(case=True, t="CATs: Souq.com superó las tres; empresa mixta y Tmall fallaron «apropiable»",
                      fig=B.ex_cats("es"),
                      cap="La prueba CATs para tres cosas que Amazon obtuvo fuera, con el resultado de cada una.",
                      side=["La propiedad hizo de Amazon los clientes y vendedores de Souq; en la empresa mixta y en Tmall el socio retuvo el "

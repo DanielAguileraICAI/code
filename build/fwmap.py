@@ -1,9 +1,12 @@
 """The Framework view: one zoomable mind map of every way to analyse a case.
 
 Sources are indented outlines in build/framework/ (two spaces per level):
-  mega.txt        the consulting-interview trees merged with every CODE course tool (root + branches)
+  mega.txt        the case-analysis trees merged with every CODE course tool (root + branches)
   industries.txt  the Industries sheet, as one more branch
   cases.txt       the case-type templates, as one more branch
+A line "~ Label | note" is a loose note of the node above it: no branch line, shown beside that node's slides.
+A framework node may end in %grid, %flow, %cycle, %stack, %matrix, %diamond or %star: its points (children) are then
+drawn as a one-glance summary in that shape (glance.py), first on the map and at the top of its theory step.
 A line is "Label | note @step-id [L]": the note is a smaller second line, @step-id shows that theory step's main figure
 (@step-id-f2, -f3... its extra slides; several @ on one line stack several pictures)
 (as a picture after the node's children) and links to it, [L] puts a first-level branch on the left. # starts a comment.
@@ -12,6 +15,39 @@ unit_tree() builds the second map, "by unit", straight from the course content.
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# section numbers such as "(3.3.1)" or "(cinco fuerzas, 3.3.1)" add nothing for the reader: drop them from notes, captions and the map
+_R = r"\d{1,2}\.\d{1,2}\.\d{1,2}(?:\s*(?:a|to|y|and|,)\s*\d{1,2}\.\d{1,2}\.\d{1,2})*"
+def _paren(m):
+    """A bracket made only of section numbers (and words like see, template, step) goes; one with real content stays."""
+    inner = m.group(1)
+    if re.search(r"\d{1,2}\.\d{1,2}\.\d{1,2}", inner):
+        rest = re.sub(r"\d{1,2}\.\d{1,2}\.\d{1,2}", "", inner)
+        rest = re.sub(r"\b(?:ver|véase|see|cf|plantilla|plantillas|template|templates|paso|step|y|and|a|to|unidad|unit|en|in)\b", "", rest, flags=re.I)
+        if not re.sub(r"[\s,;.:]", "", rest):
+            return ""
+    return m.group(0)
+
+
+def strip_refs(s):
+    if not s:
+        return s
+    s = re.sub(r"\s*\(([^()]*)\)", _paren, s)
+    s = re.sub(r"\(" + _R + r"\s*[,;]\s*", "(", s)   # "(4.2.1; cost drivers)" -> "(cost drivers)"
+    s = re.sub(r"\b(El paso|el paso|Paso|paso|The step|the step|Step|step)\s+(\d{1,2})\.\d{1,2}\.\d{1,2}\b",
+               lambda m: {"El paso": "La unidad ", "el paso": "la unidad ", "Paso": "La unidad ", "paso": "la unidad ",
+                          "The step": "Unit ", "the step": "unit ", "Step": "Unit ", "step": "unit "}[m.group(1)] + m.group(2), s)
+    s = re.sub(r"\b(el|la|the one) (de|of) (\d{1,2})\.\d{1,2}\.\d{1,2}\b",
+               lambda m: m.group(1) + " " + m.group(2) + (" la unidad " if m.group(2) == "de" else " unit ") + m.group(3), s)
+    s = re.sub(r"[,;]\s*" + _R + r"\)", ")", s)
+    s = re.sub(r",\s*" + _R + r"(?=\s*;)", "", s)   # "(BCG, 4.5.1; diversification, 7.3.1)" -> "(BCG; diversification)"
+    s = re.sub(r"\s*\(" + _R + r"\)", "", s)
+    s = re.sub(r"\s*\((?:unit|unidad|units|unidades) \d{1,2}(?:\s*(?:a|to|y|and|,)\s*\d{1,2})*\)", "", s)
+    # inside a sentence: "the break-even of 5.2.1" -> "the break-even"; "are in 4.1.1" -> "are in unit 4"
+    s = re.sub(r"\s+(?:de|of|from|del)\s+" + _R + r"(?=[\s.,;:)]|$)", "", s)
+    s = re.sub(r"\b(en|in)\s+(\d{1,2})\.\d{1,2}\.\d{1,2}\b", lambda m: m.group(1) + (" la unidad " if m.group(1) == "en" else " unit ") + m.group(2), s)
+    return s
+
 FILES = ["mega.txt", "industries.txt", "cases.txt"]
 
 
@@ -31,19 +67,35 @@ def parse(lang="en"):
             if ind % 2:
                 raise SystemExit("%s:%d odd indentation" % (fn, no))
             lv, t = ind // 2, ln.strip()
+            if t.startswith("~ "):
+                # a loose note: belongs to the node above, drawn beside its slides with no branch line; it has no children
+                if lv == 0 or lv > len(stack):
+                    raise SystemExit("%s:%d a loose note needs a parent node" % (fn, no))
+                t = t[2:].strip()
+                if re.search(r"@[a-z0-9-]+", t):
+                    raise SystemExit("%s:%d a loose note cannot carry a slide" % (fn, no))
+                ln_ = {"t": strip_refs(t.split(" | ", 1)[0].strip())}
+                if " | " in t:
+                    ln_["n"] = strip_refs(t.split(" | ", 1)[1].strip())
+                stack[lv - 1].setdefault("ln", []).append(ln_)
+                stack[lv:] = []
+                continue
             node = {}
             while True:
                 m = re.search(r"\s+\[(L|R)\]$", t)
                 if m:
                     node["s"] = m.group(1); t = t[:m.start()]; continue
+                m = re.search(r"\s+%(grid|flow|cycle|stack|matrix|diamond|star)$", t)
+                if m:
+                    node["lay"] = m.group(1); t = t[:m.start()]; continue
                 m = re.search(r"\s+@([a-z0-9-]+)$", t)
                 if m:
                     node.setdefault("gs", []).insert(0, m.group(1)); t = t[:m.start()]; continue
                 break
             if " | " in t:
                 t, note = t.split(" | ", 1)
-                node["n"] = note.strip()
-            node["t"] = t.strip()
+                node["n"] = strip_refs(note.strip())
+            node["t"] = strip_refs(t.strip())
             if node.get("gs"):
                 node["g"] = node["a"] = node["gs"][0]
                 if len(node["gs"]) == 1:
@@ -64,7 +116,7 @@ def parse(lang="en"):
 
 
 def _plain(s):
-    s = re.sub(r"<[^>]+>", "", s or "")
+    s = strip_refs(re.sub(r"<[^>]+>", "", s or ""))
     return re.sub(r"\s+", " ", s.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&nbsp;", " ")).strip()
 
 
@@ -133,23 +185,23 @@ def _json(tree):
     return json.dumps({k: v for k, v in tree.items() if k != "dups"}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def section(tree, utree, T):
+def section(tree, utree, T, ttree=None):
     b = T("fw_btns").split("|")
     m = T("fw_maps").split("|")
     return (
         '<section class="cheat" id="cheat-frame" data-open="%s" data-of="%s" data-none="%s" data-go="%s">'
         '<h1 class="fw-sr">%s</h1>'
         '<div id="fw-bar"><span class="fw-maps" role="group" aria-label="%s"><button type="button" data-map="case" aria-pressed="true">%s</button>'
-        '<button type="button" data-map="unit" aria-pressed="false">%s</button></span>'
+        '<button type="button" data-map="unit" aria-pressed="false">%s</button><button type="button" data-map="tools" aria-pressed="false">%s</button></span>'
         '<input type="search" id="fw-q" placeholder="%s" aria-label="%s" autocomplete="off"><span id="fw-n"></span>'
         '<span class="fw-zoom"><button type="button" data-fw="out" title="%s" aria-label="%s">−</button><button type="button" data-fw="in" title="%s" aria-label="%s">+</button>'
         '<button type="button" data-fw="fit">%s</button><button type="button" data-fw="all">%s</button><button type="button" data-fw="reset">%s</button></span></div>'
         '<div id="fw-stage"><svg id="fw-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s"><g id="fw-vp"></g></svg>'
         '<a id="fw-go" href="#" hidden>%s</a>'
         '<div id="fw-panel" aria-live="polite"></div><div id="fw-help">%s</div></div>'
-        '<script type="application/json" id="fw-data">%s</script><script type="application/json" id="fw-data-unit">%s</script></section>'
-        % (T("fw_open"), T("fw_of"), T("fw_none"), T("fw_go"), T("fw_h"), T("fw_maps_l"), m[0], m[1], T("fw_q"), T("fw_q"),
-           b[0], b[0], b[1], b[1], b[2], b[3], b[4], T("fw_h"), T("fw_go"), T("fw_help"), _json(tree), _json(utree)))
+        '<script type="application/json" id="fw-data">%s</script><script type="application/json" id="fw-data-unit">%s</script><script type="application/json" id="fw-data-tools">%s</script></section>'
+        % (T("fw_open"), T("fw_of"), T("fw_none"), T("fw_go"), T("fw_h"), T("fw_maps_l"), m[0], m[1], m[2], T("fw_q"), T("fw_q"),
+           b[0], b[0], b[1], b[1], b[2], b[3], b[4], T("fw_h"), T("fw_go"), T("fw_help"), _json(tree), _json(utree), _json(ttree or {"t": "", "k": []})))
 
 
 def preview(T):

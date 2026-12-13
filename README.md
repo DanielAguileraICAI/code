@@ -7,8 +7,8 @@ Live page: https://danielaguileraicai.github.io/code/
 
 - **Theory**: 12 units, from the exam map and the strategy process to industries and case templates. Each step has a
   purpose-made diagram, the key point, how to use it in a case answer and an exam trap.
-- **Framework**: one zoomable mind map (about 1,400 nodes) that merges consulting-interview case frameworks with every
-  course tool, plus an industries branch and a case-types branch. Tool nodes show their theory diagram and open the step.
+- **Framework**: one zoomable mind map (about 1,400 nodes) that organises every
+  course tool around the questions of a case, plus an industries branch and a case-types branch. Tool nodes show their theory diagram and open the step.
 - **Summary**: one card per theory step with its diagram and the rule to remember.
 - **Practice**: the course's class cases (marked *Course material*) and new cases written in the same style (marked
   *New case*), each with points per question and a model answer.

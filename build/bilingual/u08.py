@@ -52,14 +52,17 @@ W["en"].update(
     br_cells=["Omnichannel", "Ecosystem\ndriver", "Supplier", "Modular\nproducer"], br_today="today", br_app="with the app",
     br_risk=("Risk: channel conflict", "the agents sell 100% today: keep them for advice and pay a smaller commission on online renewals"),
     # case: the video market on the grid
-    mk_desc="Description: the video-entertainment market on the DBM grid: telecom operators such as Movistar as omnichannel, Netflix as "
-            "ecosystem driver, film studios such as Sony Pictures as suppliers and Amazon Web Services as modular producer.",
-    mk_t="Netflix and its partners on the DBM grid",
-    mk_titles=[["Omnichannel: telecom operators", "Ecosystem driver: Netflix"], ["Supplier: film studios", "Modular producer: AWS"]],
-    mk_cells=[["Movistar in Spain owns the customer through broadband, mobile and TV contracts and bundles Netflix as one more product",
-               "knows what every member watches; studios, device makers and operators work around its service"],
-              ["license films and series to whichever service pays, as Sony Pictures does with Netflix; they never see the viewer",
-               "Amazon Web Services, the cloud Netflix runs on, plugged into the systems of many other companies"]],
+    mk_desc="Description: the video market around Netflix as a network: film studios, suppliers, license content to Netflix for a fee "
+            "and never see the viewer; Amazon Web Services, a modular producer, rents it cloud capacity; telecom operators such as Movistar, "
+            "omnichannel, bundle Netflix and see only their own bill; Netflix, the ecosystem driver, holds the membership and every view and "
+            "sets the rules the partners follow.",
+    mk_nodes=[("Film studios", "orange", "supplier", "license series and films to whoever pays, as Sony Pictures does", 0),
+              ("Amazon Web Services", "purple", "modular producer", "the cloud Netflix runs on, plugged into many other firms", 0),
+              ("Telecom operators", "blue", "omnichannel", "Movistar in Spain bundles Netflix into its fibre and TV packages", 1),
+              ("Viewers", "grey", "", "more than 300 million paid memberships, direct or through an operator", -1)],
+    mk_hub=("Netflix: ecosystem driver", "owns the membership, the viewing data and the rules partners follow"),
+    mk_flows=["content, for a licence fee", "cloud capacity, paid by use", "Netflix inside their bundles", "membership in, viewing data back"],
+    mk_meter="sees the viewer:", mk_lv=["never", "its own bill", "every view"],
     # case: Netflix's path
     np_desc="Description: Netflix on a timeline: 1999 DVD-by-mail subscription, 2007 streaming, 2013 its own series, 2022 and 2023 an "
             "ad-supported plan and paid sharing, end of 2024 more than 300 million paid memberships.",
@@ -106,15 +109,17 @@ W["es"].update(
           ("Por tanto", "compensa si los agentes no se oponen")],
     br_cells=["Omnicanal", "Impulsor del\necosistema", "Proveedor", "Productor\nmodular"], br_today="hoy", br_app="con la app",
     br_risk=("Riesgo: conflicto de canal", "los agentes venden hoy el 100%: mantenerlos para asesorar y pagarles menos comisión por las renovaciones online"),
-    mk_desc="Descripción: el mercado del entretenimiento en vídeo en la matriz DBM: operadoras de telecomunicaciones como Movistar como "
-            "omnicanal, Netflix como impulsor del ecosistema, estudios de cine como Sony Pictures como proveedores y Amazon Web Services como "
-            "productor modular.",
-    mk_t="Netflix y sus socios en la matriz DBM",
-    mk_titles=[["Omnicanal: operadoras de telecomunicaciones", "Impulsor del ecosistema: Netflix"], ["Proveedor: estudios de cine", "Productor modular: AWS"]],
-    mk_cells=[["Movistar en España es dueña del cliente por sus contratos de fibra, móvil y televisión e incluye Netflix como un producto más",
-               "sabe qué ve cada suscriptor; estudios, fabricantes de dispositivos y operadoras trabajan alrededor de su servicio"],
-              ["licencian películas y series al servicio que más pague, como hace Sony Pictures con Netflix; nunca ven al espectador",
-               "Amazon Web Services, la nube sobre la que funciona Netflix, conectada a los sistemas de muchas otras empresas"]],
+    mk_desc="Descripción: el mercado del vídeo alrededor de Netflix como una red: los estudios de cine, proveedores, licencian contenido a "
+            "Netflix por una cuota y nunca ven al espectador; Amazon Web Services, productor modular, le alquila capacidad en la nube; las "
+            "operadoras como Movistar, omnicanal, incluyen Netflix en sus paquetes y solo ven su propia factura; Netflix, impulsor del "
+            "ecosistema, tiene la suscripción y cada visionado y fija las reglas que siguen los socios.",
+    mk_nodes=[("Estudios de cine", "orange", "proveedor", "licencian series y películas a quien pague, como Sony Pictures", 0),
+              ("Amazon Web Services", "purple", "productor modular", "la nube sobre la que funciona Netflix, conectada a muchas empresas", 0),
+              ("Operadoras", "blue", "omnicanal", "Movistar en España incluye Netflix en sus paquetes de fibra y televisión", 1),
+              ("Espectadores", "grey", "", "más de 300 millones de suscripciones de pago, directas o a través de una operadora", -1)],
+    mk_hub=("Netflix: impulsor del ecosistema", "dueño de la suscripción, de los datos de visionado y de las reglas"),
+    mk_flows=["contenido, por una cuota de licencia", "capacidad en la nube, pago por uso", "Netflix dentro de sus paquetes", "suscripción y datos de visionado"],
+    mk_meter="ve al espectador:", mk_lv=["nunca", "su factura", "cada visionado"],
     np_desc="Descripción: Netflix en una cronología: 1999 suscripción de DVD por correo, 2007 streaming, 2013 series propias, 2022 y 2023 un "
             "plan con anuncios y el cobro por compartir cuenta, finales de 2024 más de 300 millones de suscripciones de pago.",
     np_ev=[(1999, "1999: DVD por correo", "una suscripción mensual dueña de la relación con el cliente (experiencia)", "blue"),
@@ -189,17 +194,38 @@ def calc_brisamar(L):
     return s.render()
 
 
-def _dbm_grid(s, w, x, y, gw, gh, cells, titles, size=10.5):
-    s.matrix(x, y, gw, gh, 2, 2, cells, titles=titles, tones=[["blue", "green"], ["orange", "purple"]], size=size,
-             xticks=w["dbm_xt"], yticks=w["dbm_yt"], xlabel=w["dbm_x"].split(":")[0], ylabel=w["dbm_y"])
-
-
 def ex_dbm_market(L):
-    """Case: the video-entertainment market on the DBM grid, Netflix and its partners."""
+    """Case: the video market around Netflix as a network, each partner with how much of the viewer it sees and the way it plugs in."""
     w = W[L]
-    s = Svg(640, 300, w["mk_desc"])
-    s.text(370, 18, w["mk_t"], size=11.5, bold=True)
-    _dbm_grid(s, w, 130, 32, 480, 212, w["mk_cells"], w["mk_titles"])
+    s = Svg(640, 310, w["mk_desc"])
+
+    def meter(x, y, lv, light=False):
+        fg = "#ffffff" if light else C["fg"]
+        s.text(x, y + 3.5, w["mk_meter"], size=9.5, color="#ffffff" if light else "muted", anchor="start")
+        x0 = x + text_width(w["mk_meter"], 9.5) * 1.12 + 10
+        for k in range(3):
+            on = k < [0, 1, 3][lv]
+            s.circle(x0 + k * 12, y, 4.2, fill=fg if on else ("none" if light else "white"), stroke=fg, sw=1.2)
+        s.text(x0 + 32, y + 3.5, w["mk_lv"][lv], size=9.5, color=fg, anchor="start", bold=True)
+
+    boxes = [(10, 8), (330, 8), (10, 222), (330, 222)]
+    for (x, y), (t, tone, model, body, lv) in zip(boxes, w["mk_nodes"]):
+        bw, bh = 300, 80
+        f, st = _soft(tone)
+        s.rect(x, y, bw, bh, fill=f, stroke=st, rx=8)
+        s.text(x + 12, y + 20, t, size=11.5, color=st if tone != "grey" else "fg", anchor="start", bold=True)
+        if model:
+            s.pill(x + bw - 10, y + 8, model, tone=tone, size=9.5, h=17, pad=7, anchor="end")
+        s.box(x + 4, y + 24, bw - 34, 34, body, tone="none", size=10, align="start", valign="top", pad=8)
+        if lv >= 0:
+            meter(x + 12, y + 68, lv)
+    s.rect(130, 122, 380, 66, fill=C["green"], stroke=C["green"], rx=8)
+    s.text(320, 141, w["mk_hub"][0], size=12.5, bold=True, color="#ffffff")
+    s.text(320, 158, w["mk_hub"][1], size=10, color="#ffffff")
+    meter(258, 175, 2, light=True)
+    for (x, y1, y2, head), lab in zip([(200, 89, 121, "end"), (440, 89, 121, "end"), (200, 189, 221, "end"), (440, 189, 221, "both")], w["mk_flows"]):
+        s.arrow(x, y1, x, y2, color="muted", sw=1.5, head=head)
+        s.text(x + 8, (y1 + y2) / 2 + 4, lab, size=9.5, color="muted", anchor="start", italic=True)
     return s.render()
 
 
@@ -265,7 +291,7 @@ W["en"].update(
     pf_hub="Platform\nmatching, payments,\ndata, rules", pf_sides=["Customers", "Sellers", "Providers"],
     pf_ne="cross-side network effect: each side attracts the other", pf_take="earns a commission (take rate) on each match",
     pf_ct="Contribution per order", pf_bars=["commis-\nsion", "fees", "provider\npay", "promo-\ntions", "pay-\nments", "contri-\nbution"],
-    pf_r=["Break-even orders = fixed costs ÷ contribution (5.2.1)", "Density: more orders per provider hour and per km² lowers the cost of each order"],
+    pf_r=["Break-even orders = fixed costs ÷ contribution", "Density: more orders per provider hour and per km² lowers the cost of each order"],
     p2_desc="Description: left, the same sale through a retailer and direct to the consumer: direct, the brand keeps the retailer's margin "
             "but pays fulfilment, payments and customer acquisition, and gains the data; right, the subscription chain: fee times gross margin "
             "gives the monthly margin, divided by monthly churn it gives LTV, tested against CAC.",
@@ -276,7 +302,7 @@ W["en"].update(
     p2_leg="fulfil. = fulfilment and payments\nCAC = cost of winning the customer",
     p2_t2="Subscription", p2_fee=("Fee", "a month"), p2_gm=("Gross margin", "% of the fee"), p2_mm=("Margin", "a month"),
     p2_ch=("Churn", "% lost a month"), p2_ltv=("LTV", "margin ÷ churn"), p2_life="average life = 1 ÷ churn",
-    p2_test="Test: LTV ÷ CAC above 3; payback = CAC ÷ monthly margin (5.5.1). Churn is the lever that moves LTV most.",
+    p2_test="Test: LTV ÷ CAC above 3; payback = CAC ÷ monthly margin. Churn is the lever that moves LTV most.",
     # case: Glovo's network effects
     gl_desc="Description: Glovo's loops in one city: more partner restaurants and shops attract more customers and the reverse; more "
             "customers give more orders per courier hour, which makes delivery faster and cheaper and attracts more customers. Right: the "
@@ -286,16 +312,18 @@ W["en"].update(
     gl_cross="cross-side", gl_dens="density",
     gl_boxes=[("Chicken and egg", "a new city starts with no partners and no customers: the platform pays for the start with low commissions and delivery promotions"),
               ("Each city is its own network", "a restaurant in Madrid adds nothing for a customer in Lisbon: density is won city by city, against Uber Eats and Just Eat"),
-              ("Winner takes most", "one or two apps per city keep most orders: the loop is a barrier to entry (3.3.1)")],
+              ("Winner takes most", "one or two apps per city keep most orders: the loop is a barrier to entry")],
     # case: one Glovo order
-    go_desc="Description: contribution of one Glovo order with a 40 euro basket, illustrative: commission 8.00 plus delivery fee 2.90, minus "
-            "courier 5.00, promotions 1.50 and card fees 0.80, leaves 3.60; a city with 900,000 euros of fixed costs a month needs 250,000 orders.",
-    go_t="One Glovo order with a €40 basket (illustrative €)",
-    go_bars=[("Commission", "20% × 40"), ("Delivery", "fee"), ("Courier", "pay"), ("Promo-", "tions"), ("Card fees", "2% × 40"), ("Contri-", "bution")],
-    go_sum="8 + 2.90 − 5 − 1.50 − 0.80 = €3.60 per order",
-    go_be="Break-even of one large city", go_fc=("Fixed costs", "€900k a month: team, marketing"), go_c=("Contribution", "÷ €3.60 per order"),
-    go_bev=("Break-even volume", "**250,000** orders a month, about 8,300 a day"),
-    go_lev="Levers: density lowers the €5 courier cost; fewer promotions once the network holds the customers.",
+    go_desc="Description: one Glovo order with a 40 euro basket, illustrative, leaves 3.60 euros: 8.00 of commission and a 2.90 delivery "
+            "fee, minus 5.00 of courier pay, 1.50 of promotions and 0.80 of card fees. A large city with 900,000 euros of fixed costs a month "
+            "breaks even at 250,000 orders; at 2.60 euros an order it would need 346,000, at 4.60 euros 196,000 and at 5.60 euros 161,000.",
+    go_t="One Glovo order, €40 basket", go_big="€3.60", go_bigl="contribution per order",
+    go_lines=[("+€8.00", "commission, 20% × €40", "green"), ("+€2.90", "delivery fee", "green"), ("−€5.00", "courier pay", "red"),
+              ("−€1.50", "promotions", "red"), ("−€0.80", "card fees, 2% × €40", "red")],
+    go_bt=("Break-even of one large city", "€900k of fixed costs a month ÷ contribution per order"),
+    go_bars=[("promotions +€1", "€2.60 an order", 346000, "red"), ("today", "€3.60 an order", 250000, "blue"),
+             ("density or promotions −€1", "€4.60 an order", 196000, "green"), ("both levers, −€1 each", "€5.60 an order", 161000, "green")],
+    go_unit="orders a month", go_day="Today: 250,000 orders a month, about 8,300 a day.",
     # case: a studio, license or go direct
     sd_desc="Description: a studio's catalogue, illustrative millions of euros a year: licensed to Netflix it earns a fee of 100 with no costs "
             "and no data; sold direct at 2.5 million subscribers it earns 240, minus 40 of delivery and payments, 40 of technology and 60 of "
@@ -328,7 +356,7 @@ W["es"].update(
     pf_hub="Plataforma\nemparejamiento,\ncobros, datos, reglas", pf_sides=["Clientes", "Vendedores", "Proveedores"],
     pf_ne="efecto de red cruzado: cada lado atrae al otro", pf_take="cobra una comisión (take rate) por cada encuentro",
     pf_ct="Contribución por pedido", pf_bars=["comi-\nsión", "tarifas", "pago al\nprov.", "promo-\nciones", "cobros", "contri-\nbución"],
-    pf_r=["Pedidos de equilibrio = costes fijos ÷ contribución (5.2.1)", "Densidad: más pedidos por hora de proveedor y por km² abaratan cada pedido"],
+    pf_r=["Pedidos de equilibrio = costes fijos ÷ contribución", "Densidad: más pedidos por hora de proveedor y por km² abaratan cada pedido"],
     p2_desc="Descripción: a la izquierda, la misma venta a través de un minorista y directa al consumidor: en directo la marca se queda el "
             "margen del minorista, pero paga logística, cobros y captación, y gana los datos; a la derecha, la cadena de la suscripción: cuota "
             "por margen bruto da el margen mensual, dividido por el abandono mensual da el LTV, que se compara con el CAC.",
@@ -339,7 +367,7 @@ W["es"].update(
     p2_leg="logíst. = logística y cobros\nCAC = coste de captar al cliente",
     p2_t2="Suscripción", p2_fee=("Cuota", "al mes"), p2_gm=("Margen bruto", "% de la cuota"), p2_mm=("Margen", "al mes"),
     p2_ch=("Abandono", "% que se va al mes"), p2_ltv=("LTV", "margen ÷ abandono"), p2_life="vida media = 1 ÷ abandono",
-    p2_test="Prueba: LTV ÷ CAC por encima de 3; recuperación = CAC ÷ margen mensual (5.5.1). El abandono es la palanca que más mueve el LTV.",
+    p2_test="Prueba: LTV ÷ CAC por encima de 3; recuperación = CAC ÷ margen mensual. El abandono es la palanca que más mueve el LTV.",
     gl_desc="Descripción: los bucles de Glovo en una ciudad: más restaurantes y tiendas asociados atraen a más clientes y al revés; más clientes "
             "dan más pedidos por hora de repartidor, lo que hace la entrega más rápida y barata y atrae a más clientes. A la derecha: el problema "
             "del huevo y la gallina, la ciudad como unidad de la red y la barrera de entrada.",
@@ -348,16 +376,18 @@ W["es"].update(
     gl_cross="cruzado", gl_dens="densidad",
     gl_boxes=[("El huevo y la gallina", "una ciudad nueva empieza sin socios ni clientes: la plataforma paga el arranque con comisiones bajas y promociones de envío"),
               ("Cada ciudad es su propia red", "un restaurante de Madrid no aporta nada a un cliente de Lisboa: la densidad se gana ciudad a ciudad, ante Uber Eats y Just Eat"),
-              ("El ganador se lleva casi todo", "una o dos apps por ciudad se quedan la mayoría de los pedidos: el bucle es una barrera de entrada (3.3.1)")],
-    go_desc="Descripción: contribución de un pedido de Glovo con una cesta de 40 euros, ilustrativa: comisión 8,00 más tarifa de envío 2,90, menos "
-            "repartidor 5,00, promociones 1,50 y comisiones de tarjeta 0,80, deja 3,60; una ciudad con 900.000 euros de costes fijos al mes "
-            "necesita 250.000 pedidos.",
-    go_t="Un pedido de Glovo con una cesta de 40 € (€, ilustrativo)",
-    go_bars=[("Comisión", "20% × 40"), ("Tarifa", "de envío"), ("Pago al", "repartidor"), ("Promo-", "ciones"), ("Tarjeta", "2% × 40"), ("Contri-", "bución")],
-    go_sum="8 + 2,90 − 5 − 1,50 − 0,80 = 3,60 € por pedido",
-    go_be="Punto muerto de una gran ciudad", go_fc=("Costes fijos", "900.000 € al mes: equipo, marketing"), go_c=("Contribución", "÷ 3,60 € por pedido"),
-    go_bev=("Volumen de equilibrio", "**250.000** pedidos al mes, unos 8.300 al día"),
-    go_lev="Palancas: la densidad baja los 5 € del repartidor; menos promociones cuando la red ya retiene a los clientes.",
+              ("El ganador se lleva casi todo", "una o dos apps por ciudad se quedan la mayoría de los pedidos: el bucle es una barrera de entrada")],
+    go_desc="Descripción: un pedido de Glovo con una cesta de 40 euros, ilustrativo, deja 3,60 euros: 8,00 de comisión y 2,90 de tarifa de "
+            "envío, menos 5,00 de pago al repartidor, 1,50 de promociones y 0,80 de comisiones de tarjeta. Una gran ciudad con 900.000 euros de "
+            "costes fijos al mes llega al punto muerto con 250.000 pedidos; con 2,60 euros por pedido necesitaría 346.000, con 4,60 euros "
+            "196.000 y con 5,60 euros 161.000.",
+    go_t="Un pedido de Glovo, cesta de 40 €", go_big="3,60 €", go_bigl="contribución por pedido",
+    go_lines=[("+8,00 €", "comisión, 20% × 40 €", "green"), ("+2,90 €", "tarifa de envío", "green"), ("−5,00 €", "pago al repartidor", "red"),
+              ("−1,50 €", "promociones", "red"), ("−0,80 €", "tarjeta, 2% × 40 €", "red")],
+    go_bt=("Punto muerto de una gran ciudad", "900.000 € de costes fijos al mes ÷ contribución por pedido"),
+    go_bars=[("promociones +1 €", "2,60 € por pedido", 346000, "red"), ("hoy", "3,60 € por pedido", 250000, "blue"),
+             ("densidad o promociones −1 €", "4,60 € por pedido", 196000, "green"), ("las dos palancas, −1 € cada una", "5,60 € por pedido", 161000, "green")],
+    go_unit="pedidos al mes", go_day="Hoy: 250.000 pedidos al mes, unos 8.300 al día.",
     sd_desc="Descripción: el catálogo de un estudio, en millones de euros al año, ilustrativo: licenciado a Netflix gana una cuota de 100 sin "
             "costes y sin datos; vendido directo con 2,5 millones de suscriptores ingresa 240, menos 40 de distribución y cobros, 40 de tecnología "
             "y 60 de marketing, y le quedan los mismos 100 más los datos.",
@@ -483,34 +513,36 @@ def ex_glovo_loop(L):
 
 
 def ex_glovo_order(L):
-    """Case: the contribution of one illustrative Glovo order and the break-even of one city (worked example 3's numbers)."""
+    """Case: the contribution of one illustrative Glovo order as one number with its drivers, and how break-even moves with it
+    (worked example 3's numbers)."""
     w = W[L]
-    s = Svg(640, 290, w["go_desc"])
-    s.text(206, 18, w["go_t"], size=11.5, bold=True)
-    base, k = 236, 14.5
-    vals = [(0, 8.0, "green", 8.0), (8.0, 10.9, "green", 2.90), (5.9, 10.9, "red", -5.00), (4.4, 5.9, "red", -1.50),
-            (3.6, 4.4, "red", -0.80), (0, 3.6, "blue", 3.60)]
-    level = None
-    for i, ((l1, l2), (lo, hi, tone, v)) in enumerate(zip(w["go_bars"], vals)):
-        x = 26 + i * 64
-        s.rect(x, base - hi * k, 44, (hi - lo) * k, fill=HEX[tone], stroke=HEX[tone], rx=2, opacity=0.85)
-        s.text(x + 22, base - hi * k - 5, num(L, v) if tone == "blue" else nf(L, v, 2, sign=True), size=10.5, bold=True,
-               color="red" if tone == "red" else ("blue" if tone == "blue" else "fg"))
-        s.text(x + 22, base + 14, l1, size=10, color="muted")
-        s.text(x + 22, base + 26, l2, size=10, color="muted")
-        if level is not None:
-            s.line(x - 20, base - level * k, x, base - level * k, color="muted", dash="2 2")
-        level = hi if tone == "green" else lo
-    s.line(16, base, 402, base, color="muted")
-    s.text(16, 282, w["go_sum"], size=10.5, bold=True, color="blue", anchor="start")
-    rx, rw = 428, 200
-    s.text(rx + rw / 2, 18, w["go_be"], size=11.5, bold=True)
-    s.box(rx, 30, rw, 44, w["go_fc"][1], title=w["go_fc"][0], tone="grey", size=10, title_size=10.5)
-    s.arrow(rx + rw / 2, 75, rx + rw / 2, 91, color="muted", sw=1.3)
-    s.box(rx, 92, rw, 44, w["go_c"][1], title=w["go_c"][0], tone="blue", size=10.5, title_size=10.5)
-    s.arrow(rx + rw / 2, 137, rx + rw / 2, 153, color="muted", sw=1.3)
-    s.box(rx, 154, rw, 54, w["go_bev"][1], title=w["go_bev"][0], tone="solid_blue", size=10.5, title_size=10.5)
-    s.box(rx, 216, rw, 66, w["go_lev"], tone="green", size=10, align="start", pad=12)
+    s = Svg(640, 270, w["go_desc"])
+    s.text(16, 20, w["go_t"], size=11.5, bold=True, anchor="start")
+    s.text(16, 66, w["go_big"], size=38, bold=True, color="blue", anchor="start")
+    s.text(16, 86, w["go_bigl"], size=10.5, color="muted", anchor="start")
+    for i, (v, t, tone) in enumerate(w["go_lines"]):
+        y = 118 + i * 25
+        if i:
+            s.line(16, y - 16, 220, y - 16, color="light", sw=1)
+        s.text(78, y, v, size=11, bold=True, color=tone, anchor="end")
+        s.text(88, y, t, size=10, anchor="start")
+    s.line(16, 228, 220, 228, color="muted", sw=1.2)
+    s.text(78, 245, w["go_big"], size=11, bold=True, color="blue", anchor="end")
+    s.text(88, 245, w["go_bigl"], size=10, color="blue", anchor="start", bold=True)
+    s.line(240, 12, 240, 258, color="light")
+    s.text(258, 20, w["go_bt"][0], size=11.5, bold=True, anchor="start")
+    s.text(258, 36, w["go_bt"][1], size=10, color="muted", anchor="start")
+    X, MAXW, vmax = 438, 120, 346000
+    for i, (lab, sub, v, tone) in enumerate(w["go_bars"]):
+        y = 56 + i * 46
+        s.text(258, y + 12, lab, size=10.5, bold=True, anchor="start", color="fg" if tone != "blue" else "blue")
+        s.text(258, y + 27, sub, size=10, color="muted", anchor="start")
+        bw = MAXW * v / vmax
+        s.rect(X, y + 4, bw, 26, fill=C[tone], stroke=C[tone], rx=3, opacity=0.9 if tone == "blue" else 0.75)
+        s.text(X + bw + 6, y + 21, nf(L, v), size=11, bold=True, anchor="start")
+    s.text(X, 248, w["go_unit"], size=9.5, color="muted", anchor="start", italic=True)
+    s.text(258, 262, w["go_day"], size=10, color="blue", anchor="start", bold=True)
+    s.line(X, 56, X, 238, color="muted", sw=1)
     return s.render()
 
 
@@ -586,24 +618,21 @@ W["en"].update(
     ef_sdg="17 SDGs (UN, 2030): pick the few the business moves",
     ef_chain=["Material\ntopic", "Target\nand date", "KPI", "Owner,\nbudget"],
     # case: Ikea's matrix
-    im_desc="Description: an illustrative materiality matrix for Ikea: climate footprint, wood and forests, product safety and circular "
-            "products sit in the material corner; working conditions at suppliers and customer travel are stakeholder concerns; store energy "
-            "costs a business risk; anti-corruption and board diversity are monitored.",
-    im_topics=[(4.5, 4.8, "Climate footprint", "green", "end"), (4.8, 4.35, "Wood and forests", "green", "end"),
-               (3.8, 4.1, "Product safety", "orange", "end"), (4.3, 3.65, "Circular products", "green", "end"),
-               (2.5, 4.5, "Suppliers' workers", "orange", "end"), (1.6, 3.75, "Customer travel", "green", "start"),
-               (4.1, 2.4, "Store energy cost", "green", "end"), (3.0, 2.9, "Anti-corruption", "purple", "start"),
-               (1.9, 1.9, "Board diversity", "purple", "start")],
-    im_t="Ikea's topics (illustrative scores, 1 to 5)", im_thr="threshold 3.5 on both axes",
-    im_v=[("Material", "1 climate footprint, 2 wood and forests, 3 product safety, 4 circular products", "green"),
-          ("Manage and report", "5 working conditions at suppliers, 6 customer travel to stores", "orange"),
-          ("Business risk", "7 store energy cost", "blue"), ("Monitor", "8 anti-corruption, 9 board diversity", "grey")],
-    im_leg=[("green", "E"), ("orange", "S"), ("purple", "G")],
+    im_desc="Description: Ikea's nine sustainability topics, illustrative scores from 1 to 5, each as a row with its importance to "
+            "stakeholders and its impact on the business. With a 3.5 threshold on both, climate footprint, wood and forests, product safety and "
+            "circular products are material; working conditions at suppliers and customer travel are managed and reported; store energy cost "
+            "is a business risk; anti-corruption and board diversity are monitored.",
+    im_leg=[("blue", "importance to stakeholders"), ("orange", "impact on the business")], im_thr="threshold 3.5",
+    im_rows=[("E", "Climate footprint", 4.8, 4.5, 0), ("E", "Wood and forests", 4.35, 4.8, 0), ("S", "Product safety", 4.1, 3.8, 0),
+             ("E", "Circular products", 3.65, 4.3, 0), ("S", "Suppliers' workers", 4.5, 2.5, 1), ("E", "Customer travel", 3.75, 1.6, 1),
+             ("E", "Store energy cost", 2.4, 4.1, 2), ("G", "Anti-corruption", 2.9, 3.0, 3), ("G", "Board diversity", 1.9, 1.9, 3)],
+    im_zones=[("Material", "both at 3.5 or more: a target, a KPI, an owner", "green"), ("Manage and report", "stakeholders only", "orange"),
+              ("Business risk", "", "blue"), ("Monitor", "both below 3.5", "grey")],
     # case: Ikea's targets
     it_desc="Description: Ikea's material topics turned into goals: climate positive by 2030, all wood from more sustainable sources, only "
             "renewable or recycled materials by 2030, each with an indicator and the SDG it moves; product safety has no headline goal yet.",
     it_head=["Material topic", "Public goal", "Indicator (KPI)", "SDG"],
-    it_rows=[("Climate footprint", "climate positive by 2030", "t CO2e of the value chain, by scope (8.4.1)", "13", "green"),
+    it_rows=[("Climate footprint", "climate positive by 2030", "t CO2e of the value chain, by scope", "13", "green"),
              ("Wood and forests", "all wood from more sustainable sources: FSC-certified or recycled", "% of wood certified or recycled", "15", "green"),
              ("Circular products", "only renewable or recycled materials by 2030", "% renewable or recycled material; items resold", "12", "green"),
              ("Product safety", "no headline goal: the test asks for one, with an owner and a date", "e.g. incidents per million products sold", "3", "red")],
@@ -617,7 +646,7 @@ W["en"].update(
            ("Cost", "per unit sold", "flat packs fit more products in each truck; wind and solar farms owned by its parent, Ingka"),
            ("Risk", "a secure supply", "wood is its main raw material: Ingka owns forests in Europe and the US"),
            ("Cost of capital", "cheaper money", "if a green bond saves 0.2 points on €500m: 0.002 × 500m = **€1m a year** (illustrative)")],
-    iv_foot="Each branch ends in the profit tree (5.1.1): price, volume, cost or the cost of capital.",
+    iv_foot="Each branch ends in the profit tree: price, volume, cost or the cost of capital.",
 )
 W["es"].update(
     ef_desc="Descripción: a la izquierda, una matriz de materialidad: importancia para los grupos de interés frente a impacto en el negocio, un "
@@ -632,25 +661,22 @@ W["es"].update(
             ("G: gobernanza", "independencia del consejo, retribución, cuentas, ética", "purple")],
     ef_sdg="17 ODS: elegir los pocos que mueve el negocio",
     ef_chain=["Tema\nmaterial", "Objetivo\ny fecha", "KPI", "Respon-\nsable"],
-    im_desc="Descripción: una matriz de materialidad ilustrativa para Ikea: huella climática, madera y bosques, seguridad del producto y "
-            "productos circulares están en la esquina material; las condiciones laborales en proveedores y los desplazamientos de clientes son "
-            "preocupaciones de los grupos de interés; el coste energético de las tiendas es un riesgo de negocio; la anticorrupción y la "
-            "diversidad del consejo se vigilan.",
-    im_topics=[(4.5, 4.8, "Huella climática", "green", "end"), (4.8, 4.35, "Madera y bosques", "green", "end"),
-               (3.8, 4.1, "Seguridad", "orange", "end"), (4.3, 3.65, "Circularidad", "green", "end"),
-               (2.5, 4.5, "Trabajo en proveedores", "orange", "end"), (1.6, 3.75, "Viajes de clientes", "green", "start"),
-               (4.1, 2.4, "Energía de tiendas", "green", "end"), (3.0, 2.9, "Anticorrupción", "purple", "start"),
-               (1.9, 1.9, "Diversidad del consejo", "purple", "start")],
-    im_t="Los temas de Ikea (puntuaciones ilustrativas, de 1 a 5)", im_thr="umbral de 3,5 en los dos ejes",
-    im_v=[("Material", "1 huella climática, 2 madera y bosques, 3 seguridad del producto, 4 productos circulares", "green"),
-          ("Gestionar e informar", "5 condiciones laborales en proveedores, 6 desplazamiento de clientes", "orange"),
-          ("Riesgo de negocio", "7 coste energético de las tiendas", "blue"), ("Vigilar", "8 anticorrupción, 9 diversidad del consejo", "grey")],
-    im_leg=[("green", "A"), ("orange", "S"), ("purple", "G")],
+    im_desc="Descripción: los nueve temas de sostenibilidad de Ikea, puntuaciones ilustrativas de 1 a 5, cada uno en una fila con su "
+            "importancia para los grupos de interés y su impacto en el negocio. Con un umbral de 3,5 en los dos, huella climática, madera y "
+            "bosques, seguridad del producto y productos circulares son materiales; las condiciones laborales en proveedores y los "
+            "desplazamientos de clientes se gestionan e informan; el coste energético de las tiendas es un riesgo de negocio; la "
+            "anticorrupción y la diversidad del consejo se vigilan.",
+    im_leg=[("blue", "importancia para los grupos de interés"), ("orange", "impacto en el negocio")], im_thr="umbral 3,5",
+    im_rows=[("A", "Huella climática", 4.8, 4.5, 0), ("A", "Madera y bosques", 4.35, 4.8, 0), ("S", "Seguridad del producto", 4.1, 3.8, 0),
+             ("A", "Productos circulares", 3.65, 4.3, 0), ("S", "Trabajo en proveedores", 4.5, 2.5, 1), ("A", "Viajes de clientes", 3.75, 1.6, 1),
+             ("A", "Energía de tiendas", 2.4, 4.1, 2), ("G", "Anticorrupción", 2.9, 3.0, 3), ("G", "Diversidad del consejo", 1.9, 1.9, 3)],
+    im_zones=[("Material", "los dos en 3,5 o más: objetivo, KPI y responsable", "green"), ("Gestionar e informar", "solo los grupos de interés", "orange"),
+              ("Riesgo de negocio", "", "blue"), ("Vigilar", "los dos por debajo de 3,5", "grey")],
     it_desc="Descripción: los temas materiales de Ikea convertidos en metas: clima positivo en 2030, toda la madera de fuentes más sostenibles, "
             "solo materiales renovables o reciclados en 2030, cada uno con un indicador y el ODS que mueve; la seguridad del producto aún no "
             "tiene una meta principal.",
     it_head=["Tema material", "Meta pública", "Indicador (KPI)", "ODS"],
-    it_rows=[("Huella climática", "clima positivo en 2030", "t CO2e de la cadena de valor, por alcance (8.4.1)", "13", "green"),
+    it_rows=[("Huella climática", "clima positivo en 2030", "t CO2e de la cadena de valor, por alcance", "13", "green"),
              ("Madera y bosques", "toda la madera de fuentes más sostenibles: certificada FSC o reciclada", "% de madera certificada o reciclada", "15", "green"),
              ("Productos circulares", "solo materiales renovables o reciclados en 2030", "% de material renovable o reciclado; artículos revendidos", "12", "green"),
              ("Seguridad del producto", "sin meta principal: la prueba pide una, con responsable y fecha", "p. ej., incidentes por millón de productos vendidos", "3", "red")],
@@ -663,7 +689,7 @@ W["es"].update(
            ("Coste", "por unidad vendida", "el embalaje plano mete más productos por camión; parques eólicos y solares de su matriz, Ingka"),
            ("Riesgo", "suministro seguro", "la madera es su principal materia prima: Ingka es dueña de bosques en Europa y EE. UU."),
            ("Coste del capital", "dinero más barato", "si un bono verde ahorra 0,2 puntos sobre 500 M€: 0,002 × 500 M€ = **1 M€ al año** (ilustrativo)")],
-    iv_foot="Cada rama acaba en el árbol del beneficio (5.1.1): precio, volumen, coste o coste del capital.",
+    iv_foot="Cada rama acaba en el árbol del beneficio: precio, volumen, coste o coste del capital.",
 )
 
 
@@ -711,39 +737,49 @@ def fig_esg_frame(L):
 
 
 def ex_ikea_matrix(L):
-    """Case: an illustrative materiality matrix for Ikea and the verdict for each topic."""
+    """Case: Ikea's topics ranked by their two materiality scores and grouped by the zone of the matrix they fall in (illustrative)."""
     w = W[L]
-    s = Svg(640, 330, w["im_desc"])
-    X0, Y0, WW, H = 62, 26, 330, 252
+    s = Svg(640, 306, w["im_desc"])
+    X0, U = 196, 62          # scale: value 1 at X0, U px per point
 
     def px(v):
-        return X0 + (v - 1) / 4 * WW
+        return X0 + (v - 1) * U
 
-    def py(v):
-        return Y0 + H - (v - 1) / 4 * H
-    s.text(X0 + WW / 2, 16, w["im_t"], size=11, bold=True)
-    s.rect(X0, Y0, WW, H, fill="white", stroke="line", rx=4)
-    s.rect(px(3.5), Y0, X0 + WW - px(3.5), py(3.5) - Y0, fill="green_s", stroke="green", rx=0, sw=1)
-    s.line(px(3.5), Y0, px(3.5), Y0 + H, color="muted", dash="4 3")
-    s.line(X0, py(3.5), X0 + WW, py(3.5), color="muted", dash="4 3")
-    for k, (bx, sy, lab, tone, side) in enumerate(w["im_topics"], 1):
-        x, y = px(bx), py(sy)
-        s.circle(x, y, 8.5, fill=HEX[tone], stroke="#ffffff", sw=1.5)
-        s.text(x, y, str(k), size=9.5, bold=True, color="white", valign="middle")
-        s.text(x + (-13 if side == "end" else 13), y, lab, size=9.5, anchor=side, valign="middle")
+    def diamond(x, y, d, sw=1.2):
+        s.polygon([(x, y - d), (x + d, y), (x, y + d), (x - d, y)], fill=C["orange"], stroke="#ffffff", sw=sw)
+    s.circle(22, 14, 5.5, fill=C["blue"], stroke="#ffffff")
+    s.text(32, 17.5, w["im_leg"][0][1], size=10, color="muted", anchor="start")
+    x2 = 32 + text_width(w["im_leg"][0][1], 10) * 1.1 + 28
+    diamond(x2, 14, 6)
+    s.text(x2 + 10, 17.5, w["im_leg"][1][1], size=10, color="muted", anchor="start")
     for v in (1, 2, 3, 4, 5):
-        s.text(px(v), Y0 + H + 13, str(v), size=9.5, color="muted")
-        s.text(X0 - 8, py(v) + 3, str(v), size=9.5, color="muted", anchor="end")
-    s.text(X0 + WW / 2, Y0 + H + 30, w["ef_x"], size=10.5, bold=True)
-    s.vtext(20, Y0 + H / 2, w["ef_y"], size=10.5)
-    s.text(X0 + WW / 2, Y0 + H + 45, w["im_thr"], size=9.5, color="muted", italic=True)
-    rx, rw = 412, 218
-    y = 22
-    for t, d, tone in w["im_v"]:
-        h = 72 if tone == "green" else 54
-        s.box(rx, y, rw, h, d, title=t, tone=tone, size=9.5, title_size=10.5, align="start")
-        y += h + 6
-    s.legend(rx, y + 16, w["im_leg"], size=10.5, gap=18)
+        s.text(px(v), 38, str(v), size=9.5, color="muted")
+    rh, gap, y = 24, 7, 46
+    ys, zone_y = [], {}
+    for i, (pil, lab, st, bz, z) in enumerate(w["im_rows"]):
+        if i and z != w["im_rows"][i - 1][4]:
+            y += gap
+        ys.append(y)
+        zone_y.setdefault(z, [y, y])[1] = y + rh
+        y += rh
+    y_end = y
+    s.rect(10, zone_y[0][0] - 2, px(5) + 4, zone_y[0][1] - zone_y[0][0] + 4, fill="green_s", stroke="green_s", rx=5)
+    for v in (1, 2, 3, 4, 5):
+        s.line(px(v), 44, px(v), y_end, color="light", sw=1)
+    s.line(px(3.5), 42, px(3.5), y_end + 2, color="muted", dash="4 3", sw=1.2)
+    s.text(px(3.5), y_end + 14, w["im_thr"], size=9.5, color="muted", italic=True)
+    ptone = {"E": "green", "A": "green", "S": "orange", "G": "purple"}
+    for yy, (pil, lab, st, bz, z) in zip(ys, w["im_rows"]):
+        c = yy + rh / 2
+        s.circle(22, c, 8, fill=C[ptone[pil]], stroke=C[ptone[pil]])
+        s.text(22, c + 3.5, pil, size=9, bold=True, color="#ffffff")
+        s.text(36, c + 3.5, lab, size=10.5, anchor="start", bold=z == 0)
+        s.line(px(st), c, px(bz), c, color="muted", sw=2)
+        s.circle(px(st), c, 6.5 if abs(st - bz) < 0.15 else 5.5, fill=C["blue"], stroke="#ffffff", sw=1.2)
+        diamond(px(bz), c, 5 if abs(st - bz) < 0.15 else 6)
+    for z, (t, d, tone) in enumerate(w["im_zones"]):
+        y0, y1 = zone_y[z]
+        s.box(470, y0 + 1, 160, y1 - y0 - 2, d, title=t, tone=tone, size=9.5, title_size=10.5, align="start", pad=9)
     return s.render()
 
 
@@ -822,15 +858,14 @@ W["en"].update(
           ("MIPS, two lives", "31 ÷ 20 = **1.55 kg** a year: **−48%**"), ("For Ikea", "a second sale from the same material"),
           ("So", "reuse keeps the product, not just its kilos")],
     # case: Ikea carbon
-    ic_desc="Description: Ikea's climate footprint as an index of 100, illustrative split: scopes 1 and 2 are 5, scope 3 upstream 65 and "
-            "downstream 30; renewable power and electric deliveries cut 4, recycled and renewable materials 14, suppliers on renewable "
-            "energy 10, LED and efficient products 12, leaving 60; net zero would need about 10.",
-    ic_t="Ikea's footprint, index 100 (illustrative split)",
-    ic_seg=[("S1+2", 5, "#6b3fb3"), ("S3\nup", 65, "#576274"), ("S3\ndown", 30, "#2f5bd3")],
-    ic_cols=["Baseline", "Own power,\ndeliveries", "Materials", "Suppliers'\nenergy", "Products\nin use", "Left"],
-    ic_nz="net zero ≈ 10",
+    ic_desc="Description: Ikea's climate footprint as 100 squares, illustrative split: 5 are scopes 1 and 2, 65 scope 3 upstream and 30 "
+            "scope 3 downstream. The pale squares are the 40 its main levers cut, 4 in its own stores and trucks and 36 in scope 3, which "
+            "leaves 60, far above the roughly 10 that net zero allows.",
+    ic_t="Ikea's footprint as 100 squares (illustrative split)",
+    ic_seg=[("5", "scopes 1 and 2", "#6b3fb3", 4), ("65", "scope 3 upstream", "#576274", 24), ("30", "scope 3 downstream", "#2f5bd3", 12)],
+    ic_cut=("40", "pale: cut by\nits levers"),
     ic_r=[("Where the tonnes are", "scope 3 = **95** of every 100"), ("Own stores and trucks", "renewables, electric: only **−4**"),
-          ("The big levers", "materials, suppliers, product use: **−36**"), ("What is left", "**60**: offsets come last, if at all")],
+          ("The big levers", "materials, suppliers, product use: **−36**"), ("What is left", "**60**, against about 10 for net zero")],
 )
 W["es"].update(
     cf_desc="Descripción: la cadena lineal de las materias primas al desecho con los bucles circulares de la escalera de las R: el diseño "
@@ -870,15 +905,14 @@ W["es"].update(
     ip_r=[("MIPS, una vida", "30 kg ÷ 10 años = **3,0 kg** al año"), ("Recomprada y revendida", "+1 kg de piezas nuevas, 10 años más"),
           ("MIPS, dos vidas", "31 ÷ 20 = **1,55 kg** al año: **−48%**"), ("Para Ikea", "una segunda venta del mismo material"),
           ("Por tanto", "reutilizar conserva el producto, no solo los kilos")],
-    ic_desc="Descripción: la huella climática de Ikea como índice 100, reparto ilustrativo: los alcances 1 y 2 son 5, el alcance 3 aguas arriba "
-            "65 y aguas abajo 30; la electricidad renovable y el reparto eléctrico recortan 4, los materiales reciclados y renovables 14, los "
-            "proveedores con energía renovable 10, la iluminación LED y los productos eficientes 12, y quedan 60; el cero neto exigiría unos 10.",
-    ic_t="La huella de Ikea, índice 100 (reparto ilustrativo)",
-    ic_seg=[("A1+2", 5, "#6b3fb3"), ("A3\narriba", 65, "#576274"), ("A3\nabajo", 30, "#2f5bd3")],
-    ic_cols=["Base", "Energía y\nreparto", "Materiales", "Energía de\nproveedores", "Productos\nen uso", "Queda"],
-    ic_nz="cero neto ≈ 10",
+    ic_desc="Descripción: la huella climática de Ikea en 100 cuadros, reparto ilustrativo: 5 son de los alcances 1 y 2, 65 del alcance 3 "
+            "aguas arriba y 30 del alcance 3 aguas abajo. Los cuadros pálidos son los 40 que recortan sus palancas principales, 4 en sus "
+            "tiendas y camiones y 36 en el alcance 3, y quedan 60, muy por encima de los 10 o así que permite el cero neto.",
+    ic_t="La huella de Ikea en 100 cuadros (reparto ilustrativo)",
+    ic_seg=[("5", "alcances 1 y 2", "#6b3fb3", 4), ("65", "alcance 3 arriba", "#576274", 24), ("30", "alcance 3 abajo", "#2f5bd3", 12)],
+    ic_cut=("40", "pálidos: los\nrecortan sus\npalancas"),
     ic_r=[("Dónde están las toneladas", "alcance 3 = **95** de cada 100"), ("Tiendas y camiones propios", "renovables, eléctricos: solo **−4**"),
-          ("Las grandes palancas", "materiales, proveedores, uso: **−36**"), ("Lo que queda", "**60**: compensar va al final, si acaso")],
+          ("Las grandes palancas", "materiales, proveedores, uso: **−36**"), ("Lo que queda", "**60**, frente a unos 10 para el cero neto")],
 )
 
 
@@ -999,39 +1033,34 @@ def ex_ikea_mips(L):
 
 
 def ex_ikea_carbon(L):
-    """Case: Ikea's footprint as an index, by scope, with its main levers (illustrative split)."""
+    """Case: Ikea's footprint as 100 squares by scope, the squares its main levers cut drawn pale (illustrative split)."""
     w = W[L]
-    s = Svg(640, 300, w["ic_desc"])
-    s.text(176, 18, w["ic_t"], size=11, bold=True)
-    base, k = 246, 1.9
-    steps = [None, (100, 96), (96, 82), (82, 72), (72, 60), None]
-    for i, lab in enumerate(w["ic_cols"]):
-        x = 18 + i * 56
-        if i == 0:
-            yy = base
-            for t, v, c in w["ic_seg"]:
-                s.rect(x, yy - v * k, 40, v * k, fill=c, stroke=c, rx=2, opacity=0.85)
-                if v > 8:
-                    s.text(x + 20, yy - v * k / 2, t, size=9, color="white", bold=True, valign="middle")
-                yy -= v * k
-            s.text(x + 47, base - 2.5 * k + 4, w["ic_seg"][0][0], size=9, color="purple", bold=True, anchor="start")
-            s.text(x + 20, base - 100 * k - 5, "100", size=10.5, bold=True)
-        elif i == 5:
-            s.rect(x, base - 60 * k, 40, 60 * k, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.85)
-            s.text(x + 20, base - 60 * k - 5, "60", size=10.5, bold=True)
+    s = Svg(640, 270, w["ic_desc"])
+    s.text(16, 18, w["ic_t"], size=11, bold=True, anchor="start")
+    X0, Y0, c, g = 16, 32, 19, 3
+    cells = []
+    for num_, lab, col, cut in w["ic_seg"]:
+        n = int(num_)
+        cells += [(col, False)] * (n - cut) + [(col, True)] * cut
+    for k, (col, pale) in enumerate(cells):
+        r, q = divmod(k, 10)
+        x, y = X0 + q * (c + g), Y0 + r * (c + g)
+        if pale:
+            s.rect(x + 0.6, y + 0.6, c - 1.2, c - 1.2, fill=col, stroke=col, rx=3, sw=1.2, opacity=0.16)
         else:
-            hi, lo = steps[i]
-            s.rect(x, base - hi * k, 40, (hi - lo) * k, fill=C["green"], stroke=C["green"], rx=2, opacity=0.8)
-            s.text(x + 20, base - hi * k - 5, "−%d" % (hi - lo), size=10.5, bold=True, color="green")
-            s.line(x - 16, base - hi * k, x, base - hi * k, color="muted", dash="3 2")
-        for j, ln in enumerate(lab.split("\n")):
-            s.text(x + 20, base + 13 + j * 11, ln, size=9, color="muted")
-    s.line(10, base, 346, base, color="muted")
-    s.line(10, base - 10 * k, 346, base - 10 * k, color="green", dash="5 3", sw=1.2)
-    s.text(176, base - 10 * k - 4, w["ic_nz"], size=9.5, color="green", bold=True)
+            s.rect(x, y, c, c, fill=col, stroke=col, rx=3, sw=0, opacity=0.9)
+    lx = X0 + 10 * (c + g) + 10
+    y = Y0 + 4
+    for num_, lab, col, cut in w["ic_seg"]:
+        s.rect(lx, y, 14, 14, fill=col, stroke=col, rx=3, opacity=0.9)
+        s.text(lx + 20, y + 12, num_, size=12, bold=True, anchor="start")
+        s.text(lx + 20, y + 27, lab, size=9.5, color="muted", anchor="start")
+        y += 46
+    s.rect(lx + 0.6, y + 0.6, 13, 13, fill="#576274", stroke="#576274", rx=3, sw=1.2, opacity=0.16)
+    s.text(lx + 20, y + 12, w["ic_cut"][0], size=12, bold=True, anchor="start", color="green")
+    s.text(lx + 20, y + 27, w["ic_cut"][1], size=9.5, color="muted", anchor="start")
     rows(s, 368, 30, 262, w["ic_r"], rh=50, tone="green")
     return s.render()
-
 
 
 # ====================================================================== 8.5 the HR cycle
@@ -1087,7 +1116,7 @@ W["en"].update(
     gd_heads=["Decision", "Self-employed couriers", "Employed couriers"],
     gd_rows=[("1 Selection, placement", "buy capacity: whoever qualifies signs up and picks hours", "plan headcount and shifts to each city's demand"),
              ("2 Appraisal", "an algorithm score: ratings, busy hours, reliability", "supervisors and data; the algorithm's rules shared with worker representatives"),
-             ("3 Incentives", "pay per order", "pay per hour, plus any variable part it designs (8.6.1)"),
+             ("3 Incentives", "pay per order", "pay per hour, plus any variable part it designs"),
              ("4 Management dev.", "few managers: the app runs the work", "team leads in each city to plan shifts and coach"),
              ("5 Labour relations", "self-employed: no collective bargaining; court cases", "employees: worker representatives, collective bargaining")],
     # case: cost per order
@@ -1095,7 +1124,7 @@ W["en"].update(
             "match the 5 euros paid per order the courier must deliver 312 orders a month, about 2 an hour. Right: cost per order falls as "
             "orders per hour rise.",
     gk_t="From couriers paid per order to employees (illustrative numbers)",
-    gk_b=[("Self-employed courier", "paid **€5** per order (8.2.1): a variable cost, nothing when idle", "orange"),
+    gk_b=[("Self-employed courier", "paid **€5** per order: a variable cost, nothing when idle", "orange"),
           ("Employed courier", "€1,200 gross a month × 1.30 social security\n= **€1,560**: a fixed cost, paid even when idle", "blue"),
           ("Orders needed to stay at €5 an order", "1,560 ÷ 5 = **312** orders a month; over 160 paid\nhours, 9.75 an hour ÷ 5 = **1.95 orders an hour**", "green"),
           ("How the platform recovers it", "higher fees, more density (orders per hour), better routing", "grey")],
@@ -1149,14 +1178,14 @@ W["es"].update(
     gd_heads=["Decisión", "Repartidores autónomos", "Repartidores asalariados"],
     gd_rows=[("1 Selección, colocación", "comprar capacidad: quien cumple se da de alta y elige horas", "planificar plantilla y turnos según la demanda de cada ciudad"),
              ("2 Evaluación", "una puntuación algorítmica: valoraciones, horas punta, fiabilidad", "supervisores y datos; reglas del algoritmo compartidas con los representantes"),
-             ("3 Incentivos", "pago por pedido", "pago por hora, más la parte variable que diseñe (8.6.1)"),
+             ("3 Incentivos", "pago por pedido", "pago por hora, más la parte variable que diseñe"),
              ("4 Desarrollo directivo", "pocos mandos: la app organiza el trabajo", "jefes de equipo por ciudad que planifican turnos y forman"),
              ("5 Relaciones laborales", "autónomos: sin negociación colectiva; pleitos", "asalariados: representantes de los trabajadores, negociación colectiva")],
     gk_desc="Descripción: un repartidor de Glovo asalariado, ilustrativo: 1.200 euros brutos al mes por 1,30 de Seguridad Social son 1.560; para "
             "igualar los 5 euros que se pagaban por pedido debe entregar 312 pedidos al mes, unos 2 por hora. A la derecha: el coste por pedido "
             "baja al subir los pedidos por hora.",
     gk_t="De repartidores pagados por pedido a asalariados (cifras ilustrativas)",
-    gk_b=[("Repartidor autónomo", "cobra **5 €** por pedido (8.2.1): un coste variable, nada si está parado", "orange"),
+    gk_b=[("Repartidor autónomo", "cobra **5 €** por pedido: un coste variable, nada si está parado", "orange"),
           ("Repartidor asalariado", "1.200 € brutos al mes × 1,30 de Seguridad Social\n= **1.560 €**: un coste fijo, se paga aunque esté parado", "blue"),
           ("Pedidos para seguir en 5 € por pedido", "1.560 ÷ 5 = **312** pedidos al mes; en 160 horas pagadas,\n9,75 € la hora ÷ 5 = **1,95 pedidos por hora**", "green"),
           ("Cómo lo recupera la plataforma", "tarifas más altas, más densidad (pedidos por hora), mejores rutas", "grey")],
@@ -1347,12 +1376,17 @@ W["en"].update(
     py_f=("Bonus", "target bonus × Σ (weight × attainment)"),
     py_rule="You get what you pay for: few weights, on the strategy's drivers; floors and caps limit gaming.",
     # case: Glovo's excellence score
-    gs_desc="Description: the appraisal-methods map with Glovo's excellence score placed as a cheap, specific, results-based method run by an "
-            "algorithm; right, what it judged, what it paid with, and its weak spot.",
-    gs_t="Where Glovo's score sits among the methods", gs_pt="Glovo's excellence score",
-    gs_boxes=[("What it judged", "customer and partner ratings, work in busy hours, showing up to booked hours", "orange"),
-              ("What it paid with", "priority to book the next hours: more hours, more orders, more income", "blue"),
-              ("Its weak spot", "it judged availability as much as service; since the Rider Law (2021) platforms must share such rules with worker representatives", "red")],
+    gs_desc="Description: how Glovo's excellence score worked with self-employed couriers: customer and partner ratings, work in the "
+            "busiest hours and showing up to booked hours fed one score, which gave priority to book the next hours and so more orders and "
+            "income. Right: the score tested as an appraisal: cheap to run and specific, only partly a measure of service, and with rules "
+            "couriers could not check.",
+    gs_t="How the score worked", gs_in=["Customer and partner ratings", "Work in the busiest hours", "Showing up to booked hours"],
+    gs_pt=("Excellence score", "one number per courier"), gs_out=("Priority to book the next hours", "more hours, more orders, more income"),
+    gs_ct="Tested as an appraisal",
+    gs_checks=[("yes", "Cheap to run", "an algorithm scored every courier, every week"),
+               ("yes", "Specific and comparable", "one number on the same scale for everyone"),
+               ("part", "Judges the service", "ratings did; availability in busy hours counted as much"),
+               ("no", "Rules known", "couriers could not check them; the Rider Law (2021) made platforms share them")],
     # case: method to job
     gm_desc="Description: three Glovo jobs and the appraisal method that fits each: a city manager with MBO on results, a support agent with "
             "BARS on behaviours, an engineering team lead with 360-degree feedback.",
@@ -1365,15 +1399,15 @@ W["en"].update(
               "how the lead decides, coaches and communicates, seen from every side", "thorough, but slow")],
     gm_minus="minus: ", gm_leg=[("solid_green", "judges results"), ("solid_blue", "judges behaviour")],
     # case: one goal to euros
-    gg_desc="Description: one goal of a Glovo city manager, illustrative: raise orders per courier hour from 1.8 to 2.2; 2.0 reached is 50 "
-            "percent; with a 30 percent weight it earns 15 percent of a 20,000 euro target bonus, 3,000 euros.",
-    gg_t="City manager, one year: one goal from target to euros (Glovo, illustrative)",
-    gg_chain=[("FAST goal", "raise orders per courier hour from 1.8 to 2.2 by December, reviewed weekly", "blue"),
-              ("Appraisal (MBO)", "2.0 reached: (2.0 − 1.8) ÷ (2.2 − 1.8) = **50%**", "blue"),
-              ("Weight", "orders per courier hour: **30%** of the target bonus", "purple"),
-              ("Points earned", "0.30 × 50% = **15%** of the target", "purple"), ("Pay", "15% × €20k = **€3,000**", "solid_green")],
-    gg_all="The four drivers together: orders 22 + productivity 15 + delivery time 20 + contribution 0\n= **57%** of the target, **€11,400** (next slide).",
-    gg_foot="Goal (2.2.1) → appraisal → weight → pay: if one link is vague, the bonus cannot be calculated.",
+    gg_desc="Description: one goal of a Glovo city manager, illustrative: raise orders per courier hour from 1.8 to 2.2 by December, reviewed "
+            "weekly, checked letter by letter against SMART and FAST. Right: what the goal pays, 30 percent of a 20,000 euro target bonus, from "
+            "0 euros at 1.8 to 6,000 euros at 2.2 with a floor and a cap; reaching 2.0 pays 3,000 euros.",
+    gg_goal=("The goal", "raise orders per courier hour from 1.8 to 2.2 by December"),
+    gg_smart=[("S", "orders per courier hour"), ("M", "counted by the app"), ("A", "+0.4 in a year"), ("R", "denser zones, better routes"),
+              ("T", "by December")],
+    gg_fast=[("F", "reviewed weekly"), ("A", "+22% productivity"), ("S", "one number a city"), ("T", "seen by the city team")],
+    gg_ct="What it pays: 30% of a €20k target bonus", gg_x="orders per courier hour (December)", gg_floor="floor", gg_cap="cap",
+    gg_pt=("2.0 reached", "50% × €6,000", "= **€3,000**"),
     # case: bonus design
     gb_desc="Description: a Glovo city manager's bonus, illustrative: an old scheme with 80 percent on orders pays 108 percent of target, 21,600 "
             "euros, for orders bought with promotions; a balanced scheme pays 57 percent, 11,400 euros.",
@@ -1413,12 +1447,17 @@ W["es"].update(
     py_chain_d=["SMART, FAST", "% de logro", "parte del\nbonus", "peso ×\nlogro", "puntos ×\nobjetivo"],
     py_f=("Bonus", "bonus objetivo × Σ (peso × logro)"),
     py_rule="Obtienes lo que pagas: pocos pesos, sobre los inductores de la estrategia; mínimos y topes limitan las trampas.",
-    gs_desc="Descripción: el mapa de métodos de evaluación con la puntuación de excelencia de Glovo como un método barato, específico y basado en "
-            "resultados que aplica un algoritmo; a la derecha, qué juzgaba, con qué pagaba y su punto débil.",
-    gs_t="Dónde queda la puntuación de Glovo entre los métodos", gs_pt="Puntuación de excelencia de Glovo",
-    gs_boxes=[("Qué juzgaba", "valoraciones de clientes y socios, trabajo en horas punta, presentarse a las horas reservadas", "orange"),
-              ("Con qué pagaba", "prioridad para reservar las horas siguientes: más horas, más pedidos, más ingresos", "blue"),
-              ("Su punto débil", "juzgaba la disponibilidad tanto como el servicio; desde la Ley Rider (2021) las plataformas deben compartir esas reglas con los representantes", "red")],
+    gs_desc="Descripción: cómo funcionaba la puntuación de excelencia de Glovo con repartidores autónomos: las valoraciones de clientes y "
+            "socios, el trabajo en las horas punta y presentarse a las horas reservadas formaban una puntuación que daba prioridad para "
+            "reservar las horas siguientes, y con ella más pedidos e ingresos. A la derecha: la puntuación examinada como evaluación: barata y "
+            "específica, solo en parte una medida del servicio y con reglas que los repartidores no podían comprobar.",
+    gs_t="Cómo funcionaba la puntuación", gs_in=["Valoraciones de clientes y socios", "Trabajo en las horas punta", "Presentarse a las horas reservadas"],
+    gs_pt=("Puntuación de excelencia", "un número por repartidor"), gs_out=("Prioridad para reservar las horas siguientes", "más horas, más pedidos, más ingresos"),
+    gs_ct="Examinada como evaluación",
+    gs_checks=[("yes", "Barata de aplicar", "un algoritmo puntuaba a cada repartidor cada semana"),
+               ("yes", "Específica y comparable", "un número en la misma escala para todos"),
+               ("part", "Juzga el servicio", "las valoraciones sí; la disponibilidad en horas punta pesaba igual"),
+               ("no", "Reglas conocidas", "los repartidores no podían comprobarlas; la Ley Rider (2021) obligó a compartirlas")],
     gm_desc="Descripción: tres puestos de Glovo y el método de evaluación que encaja con cada uno: un director de ciudad con APO sobre resultados, "
             "un agente de soporte con BARS sobre conductas, un jefe de equipo de ingeniería con evaluación de 360 grados.",
     gm_t="Ajustar el método a lo que controla el puesto (puestos de Glovo, ilustrativo)",
@@ -1429,15 +1468,16 @@ W["es"].update(
              ("Jefe de equipo de ingeniería", "360°", "feedback del jefe, compañeros, colaboradores y clientes", "solid_blue",
               "cómo decide, forma y comunica, visto desde todos los lados", "minuciosa, pero lenta")],
     gm_minus="contra: ", gm_leg=[("solid_green", "juzga resultados"), ("solid_blue", "juzga comportamiento")],
-    gg_desc="Descripción: un objetivo de un director de ciudad de Glovo, ilustrativo: subir los pedidos por hora de repartidor de 1,8 a 2,2; "
-            "llegar a 2,0 es el 50 por ciento; con un peso del 30 por ciento gana el 15 por ciento de un bonus objetivo de 20.000 euros, 3.000 euros.",
-    gg_t="Director de ciudad, un año: un objetivo de la meta a los euros (Glovo, ilustrativo)",
-    gg_chain=[("Objetivo FAST", "de 1,8 a 2,2 pedidos por hora de repartidor en diciembre; revisión semanal", "blue"),
-              ("Evaluación (APO)", "llega a 2,0: (2,0 − 1,8) ÷ (2,2 − 1,8) = **50%**", "blue"),
-              ("Peso", "pedidos por hora de repartidor: **30%** del bonus objetivo", "purple"),
-              ("Puntos obtenidos", "0,30 × 50% = **15%** del objetivo", "purple"), ("Pago", "15% × 20.000 € = **3.000 €**", "solid_green")],
-    gg_all="Los cuatro inductores juntos: pedidos 22 + productividad 15 + tiempo de entrega 20 + contribución 0\n= **57%** del objetivo, **11.400 €** (siguiente diapositiva).",
-    gg_foot="Objetivo (2.2.1) → evaluación → peso → pago: si un eslabón es vago, el bonus no se puede calcular.",
+    gg_desc="Descripción: un objetivo de un director de ciudad de Glovo, ilustrativo: subir los pedidos por hora de repartidor de 1,8 a 2,2 "
+            "en diciembre, con revisión semanal, comprobado letra a letra con SMART y FAST. A la derecha: lo que paga el objetivo, el 30 por "
+            "ciento de un bonus objetivo de 20.000 euros, de 0 euros con 1,8 a 6.000 euros con 2,2, con mínimo y tope; llegar a 2,0 paga "
+            "3.000 euros.",
+    gg_goal=("El objetivo", "subir los pedidos por hora de repartidor de 1,8 a 2,2 en diciembre"),
+    gg_smart=[("S", "pedidos por hora de repartidor"), ("M", "los cuenta la app"), ("A", "+0,4 en un año"), ("R", "zonas más densas, mejores rutas"),
+              ("T", "en diciembre")],
+    gg_fast=[("F", "revisión semanal"), ("A", "+22% de productividad"), ("S", "un número por ciudad"), ("T", "lo ve el equipo de la ciudad")],
+    gg_ct="Lo que paga: el 30% de un bonus objetivo de 20.000 €", gg_x="pedidos por hora de repartidor (diciembre)", gg_floor="mínimo", gg_cap="tope",
+    gg_pt=("Llega a 2,0", "50% × 6.000 €", "= **3.000 €**"),
     gb_desc="Descripción: el bonus de un director de ciudad de Glovo, ilustrativo: un esquema antiguo con el 80 por ciento en pedidos paga el 108 "
             "por ciento del objetivo, 21.600 euros, por pedidos comprados con promociones; un esquema equilibrado paga el 57 por ciento, 11.400 euros.",
     gb_wt="Pesos del bonus",
@@ -1526,19 +1566,27 @@ def fig_pay_frame(L):
 
 
 def ex_glovo_score(L):
-    """Case: Glovo's excellence score placed on the methods map, and what it judged and paid."""
+    """Case: how Glovo's excellence score worked (inputs, score, reward) and how it fares against the tests of a good appraisal."""
     w = W[L]
-    s = Svg(640, 310, w["gs_desc"])
-    s.text(186, 16, w["gs_t"], size=11, bold=True)
-    px, py = _methods_map(s, w, 46, 26, 280, 230, labels=False)
-    x, y = px(1.2), py(4.4)
-    s.circle(x, y, 9, tone="solid_orange")
-    s.text(x + 14, y + 4, w["gs_pt"], size=10.5, bold=True, color="orange", anchor="start")
-    s.legend(46, 302, w["pe_leg"], size=10)
-    rx, rw = 352, 278
-    ys, hs = [22, 98, 174], [70, 70, 104]
-    for (t, d, tone), yy, h in zip(w["gs_boxes"], ys, hs):
-        s.box(rx, yy, rw, h, d, title=t, tone=tone, size=10, title_size=10.5, align="start", pad=11)
+    s = Svg(640, 272, w["gs_desc"])
+    s.text(16, 18, w["gs_t"], size=11.5, bold=True, anchor="start")
+    for i, t in enumerate(w["gs_in"]):
+        y = 30 + i * 50
+        s.box(16, y, 150, 42, t, tone="orange", size=10)
+        s.arrow(167, y + 21, 191, 100, color="muted", sw=1.3)
+    s.box(192, 74, 106, 52, w["gs_pt"][1], title=w["gs_pt"][0], tone="solid_orange", size=9.5, title_size=10.5)
+    s.arrow(245, 127, 245, 185, color="muted", sw=1.5)
+    s.box(16, 186, 282, 52, w["gs_out"][1], title=w["gs_out"][0], tone="blue", size=10, title_size=10.5)
+    s.line(318, 12, 318, 262, color="light")
+    s.text(336, 18, w["gs_ct"], size=11.5, bold=True, anchor="start")
+    mark = {"yes": ("✓", "green"), "part": ("~", "orange"), "no": ("✗", "red")}
+    for i, (k, t, d) in enumerate(w["gs_checks"]):
+        y = 32 + i * 58
+        sym, tone = mark[k]
+        s.circle(348, y + 14, 11, tone="solid_" + tone)
+        s.text(348, y + 18.5, sym, size=12.5, bold=True, color="#ffffff")
+        s.text(368, y + 12, t, size=10.5, bold=True, color=tone, anchor="start")
+        s.box(360, y + 16, 270, 34, d, tone="none", size=10, align="start", valign="top", pad=8)
     return s.render()
 
 
@@ -1560,18 +1608,45 @@ def ex_glovo_match(L):
 
 
 def ex_glovo_goal(L):
-    """Case: one FAST goal of a Glovo city manager followed from target to euros (illustrative)."""
+    """Case: one goal of a Glovo city manager checked against SMART and FAST, and the line that turns its result into euros
+    (illustrative)."""
     w = W[L]
-    s = Svg(640, 240, w["gg_desc"])
-    s.text(20, 18, w["gg_t"], size=11.5, bold=True, anchor="start")
-    cw, g = 110, 13
-    for i, (t, d, tone) in enumerate(w["gg_chain"]):
-        x = 20 + i * (cw + g)
-        s.box(x, 32, cw, 104, d, title=t, tone=tone, size=10, title_size=10.5)
-        if i:
-            s.arrow(x - g + 1, 84, x - 1, 84, color="muted", sw=1.4)
-    s.box(20, 150, 602, 54, w["gg_all"], tone="grey", size=10.5, pad=14)
-    s.text(20, 222, w["gg_foot"], size=10, color="muted", anchor="start", italic=True)
+    s = Svg(640, 262, w["gg_desc"])
+    s.box(14, 8, 292, 46, w["gg_goal"][1], title=w["gg_goal"][0], tone="blue", size=10, title_size=10.5, align="start", pad=10)
+    for j, (head, items, tone) in enumerate([("SMART", w["gg_smart"], "blue"), ("FAST", w["gg_fast"], "green")]):
+        x = 14 + j * 152
+        s.text(x, 76, head + " ✓", size=11.5, bold=True, color=tone, anchor="start")
+        for i, (l, t) in enumerate(items):
+            y = 86 + i * 34
+            s.rect(x, y, 22, 22, fill=C[tone], stroke=C[tone], rx=4)
+            s.text(x + 11, y + 15.5, l, size=11, bold=True, color="#ffffff")
+            s.box(x + 24, y - 5, 118, 32, t, tone="none", size=9.5, align="start", pad=4)
+    s.line(318, 10, 318, 252, color="light")
+    s.text(476, 20, w["gg_ct"], size=11, bold=True)
+    X0, X1, Yb, Yt = 368, 620, 206, 56
+
+    def px(v):
+        return X0 + (v - 1.7) / 0.6 * (X1 - X0)
+
+    def py(e):
+        return Yb - e / 6000 * (Yb - Yt)
+    s.line(X0, Yb, X1, Yb, color="muted")
+    s.line(X0, Yb, X0, Yt - 6, color="muted")
+    for e in (0, 3000, 6000):
+        s.text(X0 - 6, py(e) + 3.5, ("€" + nf(L, e)) if L == "en" else nf(L, e) + " €", size=9.5, color="muted", anchor="end")
+        if e:
+            s.line(X0, py(e), X1, py(e), color="light", sw=1)
+    for v in (1.8, 2.0, 2.2):
+        s.text(px(v), Yb + 14, num(L, v, 1), size=9.5, color="muted")
+    s.text((X0 + X1) / 2, Yb + 30, w["gg_x"], size=10, color="muted")
+    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (px(1.7), py(0), px(1.8), py(0), px(2.2), py(6000), px(2.3), py(6000)), color="blue", sw=2.4)
+    s.text(px(1.8) - 4, py(0) - 7, w["gg_floor"], size=9.5, color="blue", italic=True, anchor="end")
+    s.text(px(2.2), py(6000) - 8, w["gg_cap"], size=9.5, color="blue", italic=True)
+    s.line(px(2.0), py(3000), px(2.0), Yb, color="orange", dash="3 2")
+    s.line(X0, py(3000), px(2.0), py(3000), color="orange", dash="3 2")
+    s.circle(px(2.0), py(3000), 5.5, tone="solid_orange")
+    for k, t in enumerate(w["gg_pt"]):
+        s.text(px(2.0) + 16, py(3000) + 24 + k * 14, t, size=10, bold=k == 0, color="orange" if k == 0 else "fg", anchor="start")
     return s.render()
 
 

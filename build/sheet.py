@@ -100,8 +100,8 @@ DBM_MORE = ("Also in the module: platform (the processes, data and infrastructur
             "(a coordinated network of companies, devices and customers), D2C and subscription models, and digitising the value chain.")
 
 
-W_EN = {"h": 'The study sheet <span class="ss-es">(ficha de estudio)</span>', "case": "Case:", "wins": "Wins by", "risk": "Main risk", "open": "Open"}
-W_ES = {"h": 'La ficha de estudio', "case": "Caso:", "wins": "Cómo gana dinero y compite:", "risk": "Riesgo principal:", "open": "Abrir"}
+W_EN = {"h": 'The study sheet <span class="ss-es">(ficha de estudio)</span>', "case": "Case:", "wins": "Wins by", "risk": "Main risk", "open": "Open", "go": "Theory"}
+W_ES = {"h": 'La ficha de estudio', "case": "Caso:", "wins": "Cómo gana dinero y compite:", "risk": "Riesgo principal:", "open": "Abrir", "go": "Teoría"}
 W = W_EN
 
 # ---- Spanish edition: the study sheet as the course handed it out (the "·" separators replaced)
@@ -229,7 +229,7 @@ def html(units):
     num = _numbers(units)
 
     def go(sid):
-        return '<a class="ss-go" href="#%s" title="%s %s">%s ↗</a>' % (sid, W["open"], num[sid], num[sid])
+        return '<a class="ss-go" href="#%s" title="%s %s">%s ↗</a>' % (sid, W["open"], num[sid], W["go"])
 
     o = ['<div class="ss" id="sm-sheet"><h2>%s</h2>' % W["h"],
          '<p class="ss-how">%s</p>' % HOW, '<ol class="ss-phases">']

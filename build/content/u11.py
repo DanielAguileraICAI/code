@@ -494,7 +494,7 @@ CHAPTERS = [
                  "seat to business, with ancillaries: bags, seat choice, priority boarding and food, plus cargo in the hold and miles sold to card "
                  "issuers. Unbundling the fare lets an airline show a low headline price on comparison sites, where buyers compare, and recover yield "
                  "on extras they buy later one by one. Revenue per seat-km (RASK) is yield × load factor, and it is the number to set against CASK."),
-                ("Cost structure: 70% committed before take-off", "About 70% of the costs are fixed once the schedule is set: aircraft leases or "
+                ("Costs: 70% committed before take-off", "About 70% of the costs are fixed once the schedule is set: aircraft leases or "
                  "depreciation, crews, slots, IT, insurance and marketing. The variable 30% is fuel, airport and navigation charges, maintenance per "
                  "flight hour, catering, CO₂ allowances and commissions. Such a split means very high operating leverage (5.3.1): an extra passenger "
                  "on a scheduled flight is almost pure profit and a missing one almost pure loss. Fuel, the largest variable line, is bought at world "
@@ -522,20 +522,20 @@ CHAPTERS = [
                 "fuel a year or more ahead. The case turns on one question: how an airline makes margins several times the industry's 3–5%. The "
                 "euros per seat and per passenger in the slides are rounded and illustrative, in the order of magnitude of its recent annual results."]),
             figs=[
-                dict(case=True, t="Cost per seat: Ryanair flies a seat for about 40% less than a network carrier", fig=B.air_cost("en"),
+                dict(case=True, t="Costs: Ryanair flies a seat for about 40% less than a network carrier", fig=B.air_cost("en"),
                      cap="The cost of one seat on a short-haul flight, a network carrier against Ryanair, and the four activities where the gap is "
                          "built (illustrative euros).",
-                     side=["Fuel costs both about the same per seat; the whole gap sits in activities Ryanair runs for cost: cost leadership (6.1.1) "
-                           "built in the value chain (6.2.1)."]),
-                dict(case=True, t="Yield: ancillaries add a third to what each Ryanair passenger pays", fig=B.air_yield("en"),
+                     side=["Fuel costs both about the same per seat; the whole gap sits in activities Ryanair runs for cost: cost leadership "
+                           "built in the value chain."]),
+                dict(case=True, t="Revenue: ancillaries add a third to what each Ryanair passenger pays", fig=B.air_yield("en"),
                      cap="Average revenue per Ryanair passenger split into fare and ancillaries (rounded, illustrative).",
                      side=["The low fare wins the comparison on search sites; the extras bought after it lift the yield without raising the price "
                            "buyers compare."]),
-                dict(case=True, t="Break-even load factor: Ryanair needs about 81% of its seats and sells 93%", fig=B.air_be("en"),
-                     cap="100 seats of the framework's typical airline and of Ryanair: seats that pay the costs, seats that make the profit, seats "
-                         "that fly empty (illustrative).",
-                     side=["The low cost per seat buys a 12-point cushion: even fuel +20% (about €5 a seat) only lifts Ryanair's break-even to "
-                           "about 89%, still below 93%."]),
+                dict(case=True, t="Break-even load factor: Ryanair's cushion absorbs fuel up to +30%", fig=B.air_be("en"),
+                     cap="Break-even load factor as the fuel price rises, for the framework's typical airline and for Ryanair, against the load factor "
+                         "each one sells (illustrative).",
+                     side=["A low cost per seat buys a 12-point cushion: fuel would have to rise 30% before Ryanair stops earning, against 17% for "
+                           "the typical airline."]),
             ],
             trap="Do not judge an airline by its load factor or its revenue growth alone: a full plane sold at low yields can lose money. Always "
                  "compare the load factor with the break-even load factor (CASK / yield).",
@@ -574,7 +574,7 @@ CHAPTERS = [
                  "that capacity, add know-how in routing and customs, and earn the spread between what the shipper pays and what the capacity costs. "
                  "For a shipper the same choice is make or buy (7.2.1): run the logistics itself when the activity is specific to its promise, "
                  "critical and large enough to fill the assets, and buy it from a third party when it is a commodity."),
-                ("Cost structure: utilisation is the profit", "About 70% of an asset-heavy carrier's costs are fixed: fleet, sorting hubs, warehouses, "
+                ("Costs: utilisation is the profit", "About 70% of an asset-heavy carrier's costs are fixed: fleet, sorting hubs, warehouses, "
                  "tracking IT and most of the labour; the variable 30% is fuel or electricity, tolls and packaging. Cost per parcel is therefore fixed "
                  "cost / volume + variable cost: a truck half full costs 0.7 / 0.5 + 0.3 = 1.70 per parcel against 1.08 at 90%, about 1.6 times more. "
                  "That is operating leverage (5.3.1), and it is why the industry lives on route optimisation, load planning and hub density. Capacity "
@@ -604,11 +604,12 @@ CHAPTERS = [
                 "their goods (Fulfillment by Amazon). The case turns on two questions of this chapter: which legs of the journey to own, and how to make "
                 "the last mile cheap. The euros in the slides are illustrative."]),
             figs=[
-                dict(case=True, t="Make or buy: Amazon owns the legs that decide its delivery promise, about 70% of the cost", fig=B.lg_make("en"),
-                     cap="The framework's five legs with their typical cost shares (not Amazon's own), and who runs each leg for Amazon.",
-                     side=["Amazon integrates where the activity is specific to its promise and its volume fills the assets (7.2.1), and keeps "
-                           "flexibility in drivers through partner firms."]),
-                dict(case=True, t="The last mile: denser routes cut what Amazon pays per parcel from €2.80 to €1.30", fig=B.lg_density("en"),
+                dict(case=True, t="Own the assets: Amazon took its delivery legs in-house, 2014–2023", fig=B.lg_make("en"),
+                     cap="Amazon's moves into its own delivery network, year by year, and the legs of a parcel's journey it runs after each one "
+                         "(the cost shares are the framework's typical ones).",
+                     side=["Amazon took in-house the legs that set its delivery promise and that its volume fills; it keeps drivers flexible through "
+                           "partner firms and still buys the peaks."]),
+                dict(case=True, t="The last mile: density cuts Amazon's cost per parcel from €2.80 to €1.30", fig=B.lg_density("en"),
                      cap="One delivery route that costs €300 a day plus €0.30 a parcel, delivering 120, 200 or 300 parcels (illustrative).",
                      side=["The route-day is fixed, so cost per parcel is a utilisation story: a regional network, more volume per street and lockers "
                            "all add parcels to the same route."]),
@@ -681,18 +682,18 @@ CHAPTERS = [
                 "in Mexico. The figures in the slides are rounded or illustrative: approximate shares of its recent results, worked example 3's book "
                 "for the rate cut, and per-loan figures that only show the direction of the public data."]),
             figs=[
-                dict(case=True, t="The spread: ECB rate cuts take a quarter off the profit of an illustrative Spanish book", fig=B.bk_rates("en"),
+                dict(case=True, t="The spread: ECB rate cuts take a quarter off a Spanish book's profit", fig=B.bk_rates("en"),
                      cap="Worked example 3 as an illustrative Spanish loan book: loans reprice from 4.5% to 3.8% and deposits from 1.0% to 0.7%, with "
                          "the same costs and credit losses.",
                      side=["Loans reprice further than deposits, whose rates were already low: the spread that lifted Spanish profits in 2023–2024 "
                            "narrows as rates fall."]),
-                dict(case=True, t="Cost-to-income: BBVA spends about 40 of every €100 of revenue, against 50 at the typical bank",
+                dict(case=True, t="Cost-to-income: BBVA spends about €40 per €100 of revenue, not €50",
                      fig=B.bk_hundred("en"),
-                     cap="The framework's €100 waterfall with BBVA's approximate shares, rounded from its recent results; the dashed line is the "
-                         "typical retail bank's profit.",
-                     side=["Digital sales keep costs near 40%; even after 18 of every €100 go to bad loans and provisions, BBVA keeps about 42 "
-                           "before tax, against 35."]),
-                dict(case=True, t="Cost of risk: BBVA earns a far wider spread in Mexico and loses ten times more to bad loans",
+                     cap="BBVA's cost-to-income ratio against the typical retail bank's, and the three things that keep it low (approximate, rounded "
+                         "from its recent results).",
+                     side=["The ratio falls when costs fall or revenue rises: the app cuts the first, Mexico's wide spreads lift the second; ten "
+                           "points less are €10 more profit per €100."]),
+                dict(case=True, t="Cost of risk: Mexico's wider spread pays for ten times the bad loans",
                      fig=B.bk_mexico("en"),
                      cap="What €100 of loans earns in a year in Spain and in Mexico, and what the interest pays for (illustrative; the direction "
                          "follows BBVA's public data).",
@@ -767,16 +768,17 @@ CHAPTERS = [
                 "rates lifted their investment income. The case turns on how an insurer keeps the combined ratio under 100% in many different "
                 "markets. The slides use worked example 2's figures as an illustrative Mapfre non-life book in one country."]),
             figs=[
-                dict(case=True, t="Combined ratio: claims and costs take 95 of every €100 of premium in an illustrative Mapfre book",
+                dict(case=True, t="Pricing risk: repair inflation takes the book to 100% until prices rise",
                      fig=B.ins_ratio("en"),
-                     cap="Worked example 2 as a Mapfre non-life book in one country: where €800m of premiums go (illustrative).",
-                     side=["Commissions are the price of Mapfre's agents and brokers; the 5 points left after claims and costs are the underwriting "
-                           "result."]),
-                dict(case=True, t="The float: investment income is 4% of the book's revenue but 47% of its profit", fig=B.ins_float("en"),
+                     cap="Worked example 2's book as an illustrative Mapfre book, quarter by quarter: claim costs rise 8% in a year, premiums are "
+                         "repriced only at renewal, then rise 6%.",
+                     side=["Claims move first and prices follow at renewal: during the lag the loss ratio eats the 5-point margin, as in Spanish "
+                           "motor insurance in 2022–2023."]),
+                dict(case=True, t="The float: 4% of the book's revenue but 47% of its profit", fig=B.ins_float("en"),
                      cap="The same illustrative book's revenue and profit, split into underwriting and investment income on a €1,200m float earning 3%.",
                      side=["Keep the two engines apart: higher interest rates lifted the float's income after 2022, but they do not make an "
                            "underwriting loss acceptable."]),
-                dict(case=True, t="Price war: premiums −5% take the book's combined ratio from 95% to 100% and more than halve its profit",
+                dict(case=True, t="Price war: premiums −5% push the combined ratio from 95% to 100%",
                      fig=B.ins_war("en"),
                      cap="Worked example 2 (c): a rival forces a 5% cut in premiums with the same claims and costs (illustrative).",
                      side=["Motor and home renew yearly and are compared on price; the answer is pricing by risk and a lower expense ratio, not "
@@ -851,17 +853,17 @@ CHAPTERS = [
                 "tax on energy companies. The case turns on how a group with three profit formulas pays for its transition. The dollars per barrel in "
                 "the slides are illustrative, except the refining margins, which are approximate."]),
             figs=[
-                dict(case=True, t="Three formulas: one barrel earns $30 in Repsol's upstream, $8 in refining and $3 at the pump", fig=B.nrg_barrel("en"),
+                dict(case=True, t="Three formulas: a barrel earns Repsol $30 upstream, $8 refining, $3 retail", fig=B.nrg_barrel("en"),
                      cap="One barrel through Repsol's chain with oil at $80: what each segment pays, spends and keeps (illustrative dollars per barrel).",
                      side=["Per barrel the upstream earns most, but only it is exposed to the crude price; refining earns a spread and the stations a "
                            "few cents a litre on volume."]),
-                dict(case=True, t="Refining margin: Repsol's Spanish refineries went from about $2 a barrel in 2021 to about $15 in 2022",
+                dict(case=True, t="Downstream: Repsol's refining margin jumped from $2 to $15 in 2022",
                      fig=B.nrg_margin("en"),
                      cap="Repsol's refining margin indicator in Spain (approximate) and what each dollar of margin is worth across its refineries "
                          "(illustrative arithmetic).",
                      side=["The crude price is passed through; product shortages set the margin, and at 0.9m barrels a day each dollar is worth about "
                            "$300m a year."]),
-                dict(case=True, t="Upstream: an illustrative Repsol field needs $25 to keep pumping and $50 to justify a new one", fig=B.nrg_field("en"),
+                dict(case=True, t="Upstream: a field pumps above $25 a barrel but invests only above $50", fig=B.nrg_field("en"),
                      cap="Profit per barrel of an illustrative field against the oil price: the cash break-even decides whether to pump, the full-cycle "
                          "break-even whether to invest.",
                      side=["Sunk investment decides only whether to invest again, not whether to keep pumping; selling 25% of the upstream to EIG "
@@ -934,16 +936,16 @@ CHAPTERS = [
                 "cut about 35,000 jobs by 2030 and reduce the capacity of its German plants. The case turns on how a carmaker whose profit rests on "
                 "volume adjusts when the volume falls. The euros in the slides are illustrative."]),
             figs=[
-                dict(case=True, t="Volume pays the platform: Volkswagen spreads one development bill over millions of cars and four brands",
+                dict(case=True, t="Volume pays the platform: Volkswagen spreads one bill over four brands",
                      fig=B.au_platform("en"),
                      cap="Four Volkswagen Group compacts on the MQB platform, and an illustrative platform bill per car at three volumes.",
-                     side=["Sharing the platform turns several brands' volumes into one: economies of scale (6.2.1) that a single brand of that size "
+                     side=["Sharing the platform turns several brands' volumes into one: economies of scale that a single brand of that size "
                            "could not reach."]),
-                dict(case=True, t="Plant utilisation: a plant at 60% loses money, which is why Volkswagen is cutting German capacity",
+                dict(case=True, t="Plant utilisation: a plant at 60% loses money; Volkswagen cuts capacity",
                      fig=B.au_plant("en"),
                      cap="An illustrative plant before and after closing a line: the same 180,000 cars make a loss below break-even and a profit above it.",
-                     side=["Cutting capacity lowers the fixed costs and the break-even, so the demand that is left fills the plant: restructuring (7.6.1) "
-                           "read through break-even (5.2.1)."]),
+                     side=["Cutting capacity lowers the fixed costs and the break-even, so the demand that is left fills the plant: restructuring "
+                           "read through break-even."]),
             ],
             trap="Do not judge a carmaker by its margin on new cars alone: the cars already on the road feed parts, service and finance for ten years "
                  "or more. And an electric car needs less maintenance, which shrinks that pool.",
@@ -1009,17 +1011,17 @@ CHAPTERS = [
                 "exclusivity before 2030, it bought the cancer biotech Seagen for about $43bn in 2023. The case turns on how a company that lives on "
                 "patents keeps its revenue when they expire. The figures in the slides are approximate."]),
             figs=[
-                dict(case=True, t="Patent cliff: Lipitor lost about 60% of its sales in the first year of generics", fig=B.ph_lipitor("en"),
+                dict(case=True, t="Patent cliff: Lipitor lost 60% of its sales in the first year of generics", fig=B.ph_lipitor("en"),
                      cap="Lipitor's worldwide sales before and after its US exclusivity ended in November 2011 (approximate).",
                      side=["Fourteen years of exclusivity built the best-selling drug in the world; one year of generics took most of it: the "
                            "framework's cliff, in real sales."]),
-                dict(case=True, t="Partnership: the BioNTech vaccine lifted Pfizer's revenue to about $100bn in 2022, then faded", fig=B.ph_covid("en"),
+                dict(case=True, t="Share the risk: the BioNTech deal took Pfizer to $100bn, then faded", fig=B.ph_covid("en"),
                      cap="Pfizer's revenue by year, split into its COVID products and everything else (approximate).",
                      side=["Sharing risk and profit with BioNTech brought a drug to market in under a year; a pandemic product makes a peak, not a "
                            "lasting franchise."]),
-                dict(case=True, t="Filling the gap: Pfizer bought Seagen to replace most of the sales that lose exclusivity by 2030", fig=B.ph_gap("en"),
+                dict(case=True, t="The revenue gap: Pfizer bought Seagen to replace sales losing patents", fig=B.ph_gap("en"),
                      cap="Sales at stake by 2030 against the risk-adjusted sales Seagen was expected to bring (approximate).",
-                     side=["Risk-adjusted sales are sales × probability of success: buying a pipeline (7.5.1) buys those probabilities now instead of "
+                     side=["Risk-adjusted sales are sales × probability of success: buying a pipeline buys those probabilities now instead of "
                            "in ten years."]),
             ],
             trap="Do not value a pipeline drug as if it were already approved: multiply by the probability of success of its phase. And a patent runs "
@@ -1066,12 +1068,12 @@ CHAPTERS = [
                  "square metre, gross margin and markdowns, stock turns, waste in fresh food, and rent as a share of sales. And because shoppers pay at "
                  "the till while suppliers are paid weeks later, a fast-turning retailer runs on negative working capital: its suppliers fund the "
                  "shelves."),
-                ("Who keeps the margin: own stores, franchise or marketplace", "With own stores the chain keeps the whole store margin and carries the "
+                ("Own stores, franchise or marketplace", "With own stores the chain keeps the whole store margin and carries the "
                  "rent, the staff and the stock. A franchise splits it: the franchisee invests in and runs the store, and the franchisor earns a royalty "
                  "on sales plus rent or fees, a smaller but steadier income on far less capital, which is also why franchising is an entry mode abroad "
                  "(9.3.1). A marketplace sells other sellers' goods for a commission and logistics fees and holds no stock, the platform model of "
                  "8.2.1. The choice decides who carries the risk, and hides the chapter's trap: a franchisor's revenue is not the network's sales."),
-                ("Why stores earn little, and how some earn more", "The five forces (3.3.1) press on every format. Rivalry is intense in fragmented "
+                ("Thin margins and the ways out", "The five forces (3.3.1) press on every format. Rivalry is intense in fragmented "
                  "markets with constant promotions, shoppers compare prices on every street and online at no switching cost, and substitutes keep "
                  "coming: online shops, cooking at home, second-hand clothes. Landlords of prime sites and delivery apps hold real supplier power. A "
                  "retailer earns above the average with a cost gap built across its value chain (4.2.1), with sourcing, logistics and stores run for "
@@ -1090,16 +1092,18 @@ CHAPTERS = [
                 "percent. The case turns on how a retailer that keeps a few cents of each euro builds such a large and steady profit. The figures per "
                 "store, per €100 and per stock turn in the slides are rounded and illustrative."]),
             figs=[
-                dict(case=True, t="Sales tree: Mercadona grows with visits and ticket, as almost every visitor buys", fig=B.rt_tree("en"),
-                     cap="One illustrative Mercadona store through the sales tree, from visitors a day to the chain's sales in a year.",
+                dict(case=True, t="Sales tree: almost every Mercadona visitor buys, so it grows on visits", fig=B.rt_tree("en"),
+                     cap="An illustrative fashion store and Mercadona store, from visitors to buyers to sales a day, and what one more point of "
+                         "conversion is worth in each.",
                      side=["In a supermarket conversion is close to 100%, so the levers are the weekly visit and the size of the basket; a fashion "
                            "store, converting about 20%, works on conversion."]),
-                dict(case=True, t="Margin × speed: Mercadona keeps about €3.50 of every €100 and earns it by turning its stock fast",
+                dict(case=True, t="Margin × speed: €3.50 per €100 turned 20 times beats €12 turned 4 times",
                      fig=B.rt_euro("en"),
-                     cap="Where €100 of Mercadona's sales go, and its profit on the stock against a fashion chain's (illustrative).",
+                     cap="Profit a year on €100 of stock is margin × turns, the area of each rectangle: Mercadona against a typical fashion chain "
+                         "(illustrative).",
                      side=["A thin margin earned twenty times a year on the same stock beats a fat one earned four times; shoppers pay before "
                            "suppliers are paid, so the stock funds itself."]),
-                dict(case=True, t="Cost leadership: everyday low prices and own brands take cost out of Mercadona's chain", fig=B.rt_edlp("en"),
+                dict(case=True, t="A cost gap: low prices and own brands take cost out of Mercadona's chain", fig=B.rt_edlp("en"),
                      cap="Three choices Mercadona made and the costs each removes from its value chain (the mechanism, without figures).",
                      side=["Each choice removes a cost the shopper does not value; the savings fund low prices that bring the weekly shop back, which "
                            "feeds the sales tree of the first slide."]),
@@ -1163,12 +1167,12 @@ CHAPTERS = [
                 "revenue and operating margin. The case turns on a fixed-cost model: what happens to profit when a content bill that stops growing is "
                 "spread over more and more members. The figures in the slides are rounded from its annual reports and approximate."]),
             figs=[
-                dict(case=True, t="Fixed content cost: Netflix's content bill fell from about 70% to 45% of revenue", fig=B.md_scale("en"),
+                dict(case=True, t="A fixed cost: Netflix's content bill fell from 70% to 45% of revenue", fig=B.md_scale("en"),
                      cap="Netflix's revenue and content cash spend in 2019, 2021 and 2024, and what they mean per member (approximate, rounded from "
                          "its annual reports).",
                      side=["Content spend stopped growing while members kept coming, so the content cost per member fell by a third and the "
                            "operating margin doubled: scale at work."]),
-                dict(case=True, t="Who pays: Netflix grows members × ARPU and adds advertisers as a second payer", fig=B.md_rev("en"),
+                dict(case=True, t="Who pays: Netflix adds advertisers to members × ARPU", fig=B.md_rev("en"),
                      cap="Netflix's revenue as members × ARPU, with the levers it pulled on each branch and the leak it fights (approximate).",
                      side=["Paid sharing and the ad plan add members, price rises and advertising lift ARPU; churn is the leak that new shows and "
                            "live events must refill."]),
@@ -1206,18 +1210,18 @@ CHAPTERS = [
                  "(3.3.1) buyer power is measured at the distributors and installers, in the customer perspective of the Balanced Scorecard (10.7.1) "
                  "their satisfaction is the indicator, and the marketing budget goes to training and loyalty programmes for professionals rather than "
                  "to consumer advertising."),
-                ("Revenue: the unit, then the installed base", "Revenue starts with units sold to distributors and installers at a price that must leave "
+                ("Revenue: units, then the installed base", "Revenue starts with units sold to distributors and installers at a price that must leave "
                  "each of them a margin, so the maker's price is set backwards from the installed price the end customer accepts. Spare parts, warranty "
                  "and paid service, maintenance contracts and training follow for the life of each unit, and they earn higher margins than the unit "
                  "itself. Selling service on the installed base, often called servitisation, makes revenue steadier and ties the installer to the "
                  "brand, because the maker that supports him best is the one he keeps recommending."),
-                ("Cost structure: a buyer of components", "Purchased components and materials take about 55% of sales, direct labour about 10% and "
+                ("Costs: a buyer of components", "Purchased components and materials take about 55% of sales, direct labour about 10% and "
                  "logistics and warranty about 5%, so roughly 70% of the cost moves with each unit; plant overheads, R&amp;D and the sales and installer "
                  "programme add about 20% of fixed cost and leave a margin near 10%. With so much variable cost, operating leverage (5.3.1) is moderate, "
                  "but price becomes a dangerous lever: each euro of discount comes straight out of a contribution of about 30%. A 20% price cut leaves a "
                  "third of the contribution per unit, so volume would have to triple just to stand still (break-even, 5.2.1; worked example 5). "
                  "Purchasing, plant utilisation and a lean range are the cost levers."),
-                ("The KPIs that decide: lead time, quality and the network", "Because the advantage sits in the channel, the indicators that decide "
+                ("KPIs: lead time, quality, the network", "Because the advantage sits in the channel, the indicators that decide "
                  "are the ones installers feel: lead time and on-time delivery, warranty claims per 100 units, spare parts in stock, the number of "
                  "certified installers and their loyalty, together with plant OEE and the share of revenue from service. A trained, certified and loyal "
                  "installer network is valuable, rare, slow to imitate and organised around the firm, so it passes the VRIO test (4.3.1) where the "
@@ -1244,16 +1248,17 @@ CHAPTERS = [
                 "in the channel can be carried to other countries. The unit price and costs of the second slide are the assumptions of worked "
                 "example 5, not figures from the case."]),
             figs=[
-                dict(case=True, t="The channel is the customer: 92% of Termoibérica's sales go through installers and distributors", fig=B.ind_chain("en"),
-                     cap="Termoibérica's value system with the facts of the class case (2023): the framework's structure, filled in.",
+                dict(case=True, t="Who buys: installers and distributors bring 92% of Termoibérica's sales", fig=B.ind_chain("en"),
+                     cap="Who chooses the brand at Termoibérica: the share of sales that goes through professionals and what keeps its 1,400 "
+                         "installers recommending it (the class case, 2023).",
                      side=["The 1,400 installers, not the homeowners, choose the brand; the training, points and service loop with them is what rivals "
                            "20% cheaper cannot copy quickly."]),
-                dict(case=True, t="Cost structure: matching the Asian rivals' 20% price cut would need three times the volume", fig=B.ind_price("en"),
+                dict(case=True, t="Costs: matching a 20% price cut would take three times the volume", fig=B.ind_price("en"),
                      cap="Contribution per heat pump today and at a 20% lower price, and the units needed to earn the same €48m (assumptions of worked "
                          "example 5).",
                      side=["With 70% variable cost a 20% discount cuts the contribution by two thirds; tripling volume in a market where it already "
                            "holds 23% is not credible."]),
-                dict(case=True, t="The KPIs that decide: where Termoibérica has installers and short lead times it earns 10%; abroad it loses money",
+                dict(case=True, t="KPIs: installers and lead time track Termoibérica's margin by market",
                      fig=B.ind_kpi("en"),
                      cap="Four indicators of the case's Exhibit 1 for 2026, by market: the network and service indicators move with the margin.",
                      side=["The product is the same everywhere; what did not travel is the channel: few certified installers, long lead times and more "
@@ -1298,7 +1303,7 @@ CHAPTERS = [
                  "its price, architects charge 2–10% of the project cost, and cement and brick makers are often local monopolies because heavy "
                  "materials do not travel far. The developer earns more because it carries the land and market risk, and its result is judged on the "
                  "capital it ties up, with the IRR and the margin on cost (5.4.1), while buyers' down payments and pre-sales fund part of the works."),
-                ("Fixed price: the contractor's thin margin", "The general contractor agrees a price before it knows its final cost, so every overrun in "
+                ("Fixed price: the contractor's margin", "The general contractor agrees a price before it knows its final cost, so every overrun in "
                  "materials, labour, delays or design errors comes out of a margin of a few percent. Its forces (3.3.1) are hard: public tenders "
                  "decided mostly on price, powerful clients that pay late, local cement suppliers and scarce skilled subcontractors. It lives on volume, "
                  "a large backlog and cash: clients' advances finance the works, which is why large contractors run high financial leverage and why a "
@@ -1331,19 +1336,19 @@ CHAPTERS = [
                 "of the asset who collects its cash flows for decades. The shares, margins and cash flows in the slides are approximate or "
                 "illustrative."]),
             figs=[
-                dict(case=True, t="Where the margin sits: construction brings most of Ferrovial's revenue, toll roads most of its profit",
+                dict(case=True, t="Where the money goes: toll roads earn Ferrovial over half its profit",
                      fig=B.con_pool("en"),
                      cap="Ferrovial per €100 of revenue: what each business sells and what it earns (an illustrative split with approximate margins, "
                          "in the order of its recent accounts).",
                      side=["Building carries the execution risk for about 3–4%; owning the road carries traffic risk and earns most of the profit, "
                            "which is why Ferrovial put its capital there."]),
-                dict(case=True, t="Fixed price: a 4% cost overrun turns Ferrovial's construction margin into a loss", fig=B.con_fixed("en"),
+                dict(case=True, t="Fixed price: a 4% cost overrun wipes out the construction margin", fig=B.con_fixed("en"),
                      cap="An illustrative €100m fixed-price contract at a construction margin like Ferrovial's: the margin as budgeted and with cost "
                          "overruns of 2% and 4%.",
                      side=["With a 3.5% margin the contractor has no room for error, so it prices contingencies, negotiates revision clauses and "
                            "shares large projects in joint ventures."]),
                 dict(case=True, t="Concessions: like the 407 ETR, build once and collect tolls for decades", fig=B.con_toll("en"),
-                     cap="Illustrative cash flows of a toll-road concession: four years of investment, then rising tolls, valued with IRR and NPV (5.4.1).",
+                     cap="Illustrative cash flows of a toll-road concession: four years of investment, then rising tolls, valued with IRR and NPV.",
                      side=["The value rests on decades of traffic: 20% less traffic turns an NPV of +€15m into −€5m, the risk the concessionaire is "
                            "paid to carry."]),
             ],

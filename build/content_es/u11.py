@@ -517,12 +517,12 @@ CHAPTERS = [
                  "aerolíneas gestionan ingresos en lugar de fijar un precio. La gestión de ingresos (revenue management) vende el mismo asiento barato "
                  "meses antes y caro en los últimos días, para llenar el avión a la tarifa media más alta posible. Todo negocio que vende capacidad "
                  "perecedera, de los hoteles a los trenes y las redes de reparto (11.2.1), funciona con la misma lógica."),
-                ("Ingresos: yield e ingresos complementarios", "El ingreso es asientos × factor de ocupación × yield × distancia. El yield mezcla clases "
+                ("Ingresos: yield y extras", "El ingreso es asientos × factor de ocupación × yield × distancia. El yield mezcla clases "
                  "de tarifa, del asiento más barato a business, con ingresos complementarios: equipaje, elección de asiento, embarque prioritario y "
                  "comida, más la carga en bodega y las millas vendidas a los emisores de tarjetas. Desagregar la tarifa permite a la aerolínea mostrar "
                  "un precio bajo en los comparadores, donde el cliente compara, y recuperar yield con extras que compra después, uno a uno. El ingreso "
                  "por asiento-km (RASK) es yield × factor de ocupación, y es la cifra que se enfrenta al CASK."),
-                ("Estructura de costes: 70% comprometido antes de despegar", "Cerca del 70% de los costes es fijo en cuanto se fija la programación: "
+                ("Costes: 70% comprometido antes de volar", "Cerca del 70% de los costes es fijo en cuanto se fija la programación: "
                  "arrendamiento o amortización de los aviones, tripulaciones, slots, sistemas, seguros y marketing. El 30% variable es combustible, "
                  "tasas de aeropuerto y de navegación, mantenimiento por hora de vuelo, catering, derechos de emisión de CO₂ y comisiones. Un reparto "
                  "así supone un apalancamiento operativo muy alto (5.3.1): un pasajero más en un vuelo programado es casi beneficio puro, y uno menos, "
@@ -554,20 +554,20 @@ CHAPTERS = [
                 "superiores al 3–5% del sector. Los euros por asiento y por pasajero de las diapositivas están redondeados y son ilustrativos, del "
                 "orden de magnitud de sus últimos resultados anuales."]),
             figs=[
-                dict(case=True, t="Coste por asiento: Ryanair vuela un asiento cerca de un 40% más barato que una aerolínea de red", fig=B.air_cost("es"),
+                dict(case=True, t="Costes: Ryanair vuela cada asiento un 40% más barato que una de red", fig=B.air_cost("es"),
                      cap="El coste de un asiento en un vuelo de corto radio, una aerolínea de red frente a Ryanair, y las cuatro actividades en las "
                          "que se construye la diferencia (euros ilustrativos).",
                      side=["El combustible cuesta casi lo mismo por asiento a las dos; toda la diferencia está en actividades gestionadas para bajar "
-                           "el coste: liderazgo en costes (6.1.1)."]),
-                dict(case=True, t="Yield: los ingresos complementarios suman un tercio a lo que paga cada pasajero de Ryanair", fig=B.air_yield("es"),
+                           "el coste: liderazgo en costes."]),
+                dict(case=True, t="Ingresos: los extras suman un tercio a lo que paga el pasajero de Ryanair", fig=B.air_yield("es"),
                      cap="Ingreso medio por pasajero de Ryanair dividido en tarifa e ingresos complementarios (redondeado, ilustrativo).",
                      side=["La tarifa baja gana la comparación en los buscadores; los extras comprados después suben el yield sin tocar el precio "
                            "que el cliente compara."]),
-                dict(case=True, t="Ocupación de equilibrio: Ryanair necesita cerca del 81% de los asientos y vende el 93%", fig=B.air_be("es"),
-                     cap="100 asientos de la aerolínea típica del marco y de Ryanair: asientos que pagan los costes, asientos que dan el beneficio y "
-                         "asientos que vuelan vacíos (ilustrativo).",
-                     side=["El bajo coste por asiento le da un colchón de 12 puntos: incluso con el combustible +20% (unos 5 € por asiento), su "
-                           "equilibrio solo sube al 89%, aún por debajo del 93%."]),
+                dict(case=True, t="Ocupación de equilibrio: Ryanair aguanta el combustible hasta +30%", fig=B.air_be("es"),
+                     cap="Ocupación de equilibrio según sube el precio del combustible, para la aerolínea típica del marco y para Ryanair, frente a "
+                         "la ocupación que vende cada una (ilustrativo).",
+                     side=["Un bajo coste por asiento da un colchón de 12 puntos: el combustible tendría que subir un 30% para que Ryanair dejara "
+                           "de ganar, frente al 17% de la típica."]),
             ],
             trap="No hay que juzgar una aerolínea solo por su factor de ocupación o por el crecimiento de sus ingresos: un avión lleno vendido con "
                  "yields bajos puede perder dinero. El factor de ocupación se compara siempre con el de equilibrio (CASK / yield).",
@@ -607,7 +607,7 @@ CHAPTERS = [
                  "y lo que cuesta la capacidad. Para un cargador, la misma decisión es fabricar o comprar (7.2.1): hacer la logística él mismo cuando la "
                  "actividad es específica de su promesa, crítica y bastante grande para llenar los activos, y comprarla a un tercero cuando es un "
                  "servicio indiferenciado."),
-                ("Estructura de costes: la utilización es el beneficio", "Cerca del 70% de los costes de un operador con activos propios es fijo: "
+                ("Costes: la utilización es el beneficio", "Cerca del 70% de los costes de un operador con activos propios es fijo: "
                  "flota, hubs de clasificación, almacenes, sistemas de seguimiento y la mayor parte del personal; el 30% variable es combustible o "
                  "electricidad, peajes y embalaje. El coste por paquete es, por tanto, coste fijo / volumen + coste variable: un camión medio lleno "
                  "cuesta 0,7 / 0,5 + 0,3 = 1,70 por paquete frente a 1,08 al 90%, cerca de 1,6 veces más. Es apalancamiento operativo (5.3.1), y por eso "
@@ -642,12 +642,13 @@ CHAPTERS = [
                 "sus productos (Fulfillment by Amazon). El caso gira en torno a dos preguntas de este capítulo: qué etapas del recorrido tener en propiedad "
                 "y cómo abaratar la última milla. Los euros de las diapositivas son ilustrativos."]),
             figs=[
-                dict(case=True, t="Fabricar o comprar: Amazon controla las etapas que deciden su promesa de entrega, cerca del 70% del coste",
+                dict(case=True, t="Tener los activos: Amazon se quedó las etapas de su reparto, 2014–2023",
                      fig=B.lg_make("es"),
-                     cap="Las cinco etapas del marco con su parte típica del coste (no la de Amazon) y quién hace cada etapa para Amazon.",
-                     side=["Amazon integra donde la actividad es específica de su promesa y su volumen llena los activos (7.2.1), y deja los "
-                           "conductores a empresas colaboradoras."]),
-                dict(case=True, t="La última milla: las rutas más densas bajan lo que paga Amazon por paquete de 2,80 € a 1,30 €",
+                     cap="Los pasos de Amazon hacia su propia red de reparto, año a año, y las etapas del recorrido de un paquete que hace tras cada "
+                         "uno (los pesos del coste son los típicos del marco).",
+                     side=["Amazon integró las etapas que fijan su promesa de entrega y que su volumen llena; mantiene flexibles a los conductores "
+                           "con empresas colaboradoras y compra los picos."]),
+                dict(case=True, t="La última milla: la densidad baja el coste de Amazon de 2,80 € a 1,30 €",
                      fig=B.lg_density("es"),
                      cap="Una ruta de reparto que cuesta 300 € al día más 0,30 € por paquete, con 120, 200 o 300 paquetes (ilustrativo).",
                      side=["La ruta del día es un coste fijo, así que el coste por paquete es cuestión de utilización: la red regional, el volumen por "
@@ -731,19 +732,19 @@ CHAPTERS = [
                 "pesos aproximados de sus últimos resultados, la cartera del ejemplo resuelto 3 para la bajada de tipos y cifras por préstamo que solo "
                 "muestran la dirección de los datos públicos."]),
             figs=[
-                dict(case=True, t="El diferencial: las bajadas de tipos del BCE quitan una cuarta parte del beneficio a una cartera española ilustrativa",
+                dict(case=True, t="El diferencial: las bajadas del BCE restan un cuarto del beneficio",
                      fig=B.bk_rates("es"),
                      cap="El ejemplo resuelto 3 como cartera española ilustrativa: los préstamos pasan del 4,5% al 3,8% y los depósitos del 1,0% al "
                          "0,7%, con los mismos costes y pérdidas crediticias.",
                      side=["Los préstamos bajan más que los depósitos, cuyo tipo ya era bajo: el diferencial que disparó los beneficios en España en "
                            "2023–2024 se estrecha al bajar los tipos."]),
-                dict(case=True, t="Ratio de eficiencia: BBVA gasta cerca de 40 de cada 100 € de ingresos, frente a 50 en el banco típico",
+                dict(case=True, t="Ratio de eficiencia: BBVA gasta unos 40 de cada 100 € de ingresos, no 50",
                      fig=B.bk_hundred("es"),
-                     cap="La cascada de 100 € del marco con los pesos aproximados de BBVA, redondeados de sus últimos resultados; la línea discontinua "
-                         "es el beneficio del banco minorista típico.",
-                     side=["Las ventas digitales mantienen los costes cerca del 40%; aun tras dedicar 18 de cada 100 € a impagos y provisiones, BBVA "
-                           "conserva unos 42 antes de impuestos, frente a 35."]),
-                dict(case=True, t="Coste del riesgo: BBVA gana un diferencial mucho mayor en México y pierde diez veces más por impagos",
+                     cap="El ratio de eficiencia de BBVA frente al del banco minorista típico, y las tres cosas que lo mantienen bajo (aproximado, "
+                         "redondeado de sus últimos resultados).",
+                     side=["El ratio baja si bajan los costes o suben los ingresos: la app recorta lo primero y México sube lo segundo; diez puntos "
+                           "menos son 10 € más de beneficio por cada 100 €."]),
+                dict(case=True, t="Coste del riesgo: el gran diferencial de México paga diez veces más impagos",
                      fig=B.bk_mexico("es"),
                      cap="Lo que rinden 100 € de préstamos en un año en España y en México, y qué pagan los intereses (ilustrativo; la dirección sigue "
                          "los datos públicos de BBVA).",
@@ -785,7 +786,7 @@ CHAPTERS = [
                  "la ley de los grandes números sobre la que descansa el negocio. Esto invierte el ciclo productivo de la mayoría de los sectores, donde "
                  "los costes llegan antes que los ingresos: aquí el ingreso llega primero y el coste solo se conoce después, en uno o dos años en los "
                  "ramos de cola corta como autos y hogar, y durante décadas en los de cola larga como la responsabilidad civil o vida."),
-                ("Poner precio al riesgo: la siniestralidad", "La prima se fija con el coste esperado de los siniestros, estimado con tablas de riesgo y "
+                ("Precio del riesgo: la siniestralidad", "La prima se fija con el coste esperado de los siniestros, estimado con tablas de riesgo y "
                  "siniestralidades pasadas, más los costes y un margen. La siniestralidad, siniestros sobre primas, es el núcleo del negocio, y falla de "
                  "formas previsibles: una inflación de los costes de reparación o médicos que el precio anterior no preveía, catástrofes que el cambio "
                  "climático hace más frecuentes y la selección adversa, cuando los peores riesgos son los compradores más interesados. El reaseguro "
@@ -802,7 +803,7 @@ CHAPTERS = [
                  "superior al 100% y por eso los tipos de interés más altos elevan sus beneficios. Los dos resultados se separan, porque el negocio "
                  "técnico se juzga solo por el ratio combinado. Los reguladores exigen capital para cubrir los siniestros futuros (Solvencia II en la "
                  "UE), y la rentabilidad se juzga frente a él."),
-                ("Por qué las guerras de precios son peligrosas", "La rivalidad es alta en autos y hogar, ramos que se renuevan cada año y que el "
+                ("El peligro de las guerras de precios", "La rivalidad es alta en autos y hogar, ramos que se renuevan cada año y que el "
                  "cliente compara en los comparadores; es menor en los riesgos empresariales complejos. Como los siniestros se conocen después, una "
                  "aseguradora que baja precios parece rentable durante un año y lo paga cuando llegan los siniestros. El poder también está en quien "
                  "controla la distribución, agentes, corredores y bancos, y en los talleres y hospitales que fijan el coste de los siniestros, mientras "
@@ -824,18 +825,19 @@ CHAPTERS = [
                 "financieros. El caso gira en torno a cómo mantiene una aseguradora el ratio combinado por debajo del 100% en mercados muy distintos. "
                 "Las diapositivas usan las cifras del ejemplo resuelto 2 como cartera de no vida ilustrativa de Mapfre en un país."]),
             figs=[
-                dict(case=True, t="Ratio combinado: siniestros y costes se llevan 95 de cada 100 € de prima en una cartera ilustrativa de Mapfre",
+                dict(case=True, t="Precio del riesgo: la inflación lleva al 100% hasta que suben las primas",
                      fig=B.ins_ratio("es"),
-                     cap="El ejemplo resuelto 2 como cartera de no vida de Mapfre en un país: a dónde van 800 M€ de primas (ilustrativo).",
-                     side=["Las comisiones son el precio de los agentes y corredores de Mapfre; los 5 puntos que quedan tras siniestros y costes son el "
-                           "resultado técnico."]),
-                dict(case=True, t="El float: los ingresos financieros son el 4% de los ingresos de la cartera pero el 47% de su beneficio",
+                     cap="La cartera del ejemplo resuelto 2 como cartera ilustrativa de Mapfre, trimestre a trimestre: los siniestros suben un 8% en "
+                         "un año, las primas solo se revisan al renovar y después suben un 6%.",
+                     side=["Los siniestros suben primero y las primas al renovar: en ese retraso la siniestralidad se come los 5 puntos de margen, "
+                           "como en el seguro de autos en 2022–2023."]),
+                dict(case=True, t="El float: el 4% de los ingresos de la cartera pero el 47% de su beneficio",
                      fig=B.ins_float("es"),
                      cap="Los ingresos y el beneficio de la misma cartera ilustrativa, separados en negocio técnico e ingresos financieros de un float "
                          "de 1.200 M€ que rinde un 3%.",
                      side=["Hay que separar los dos motores: los tipos más altos elevaron los ingresos del float desde 2022, pero no hacen aceptable "
                            "una pérdida técnica."]),
-                dict(case=True, t="Guerra de precios: primas −5% llevan el ratio combinado del 95% al 100% y recortan el beneficio a menos de la mitad",
+                dict(case=True, t="Guerra de precios: primas −5% llevan el ratio combinado del 95% al 100%",
                      fig=B.ins_war("es"),
                      cap="El ejemplo resuelto 2 (c): un rival obliga a bajar las primas un 5% con los mismos siniestros y costes (ilustrativo).",
                      side=["Autos y hogar se renuevan cada año y se comparan por precio; la respuesta es tarifar por riesgo y bajar el ratio de gastos, "
@@ -921,19 +923,19 @@ CHAPTERS = [
                 "El caso gira en torno a cómo paga su transición un grupo con tres fórmulas de beneficio. Los dólares por barril de las diapositivas "
                 "son ilustrativos, salvo los márgenes de refino, que son aproximados."]),
             figs=[
-                dict(case=True, t="Tres fórmulas: un barril deja 30 $ en el upstream de Repsol, 8 $ en el refino y 3 $ en la gasolinera",
+                dict(case=True, t="Tres fórmulas: el barril deja 30 $ en upstream, 8 $ en refino, 3 $ en venta",
                      fig=B.nrg_barrel("es"),
                      cap="Un barril por la cadena de Repsol con el crudo a 80 $: lo que cada segmento paga, gasta y se queda (dólares por barril, "
                          "ilustrativo).",
                      side=["Por barril el upstream gana más, pero es el único expuesto al precio del crudo; el refino gana un diferencial y las "
                            "estaciones céntimos por litro con volumen."]),
-                dict(case=True, t="Margen de refino: las refinerías de Repsol en España pasaron de unos 2 $ por barril en 2021 a unos 15 $ en 2022",
+                dict(case=True, t="Downstream: el margen de refino de Repsol saltó de 2 $ a 15 $ en 2022",
                      fig=B.nrg_margin("es"),
                      cap="Indicador de margen de refino de Repsol en España (aproximado) y lo que vale cada dólar de margen en sus refinerías (cuenta "
                          "ilustrativa).",
                      side=["El precio del crudo se traslada; el margen lo fija la escasez de productos, y con 0,9 M de barriles al día cada dólar vale "
                            "unos 300 M$ al año."]),
-                dict(case=True, t="Upstream: un yacimiento ilustrativo de Repsol necesita 25 $ para seguir bombeando y 50 $ para justificar uno nuevo",
+                dict(case=True, t="Upstream: bombear compensa sobre 25 $; invertir, solo sobre 50 $",
                      fig=B.nrg_field("es"),
                      cap="Beneficio por barril de un yacimiento ilustrativo según el precio del crudo: el equilibrio de caja decide si se bombea, el de "
                          "ciclo completo si se invierte.",
@@ -975,13 +977,13 @@ CHAPTERS = [
                  "que su poder de compra y su relación con los proveedores pesan mucho en su posición de costes. El poder en la cadena se desplaza: la "
                  "escasez de chips de 2021–2022 paró plantas y mostró la fuerza de un proveedor concentrado (cinco fuerzas, 3.3.1), y la batería da a "
                  "los fabricantes de celdas la misma palanca."),
-                ("El volumen paga la planta y la plataforma", "Desarrollar un modelo, equipar una planta y cumplir las normas de seguridad y emisiones "
+                ("El volumen paga planta y plataforma", "Desarrollar un modelo, equipar una planta y cumplir las normas de seguridad y emisiones "
                  "cuesta miles de millones antes de la primera venta, así que el 50–60% de los costes es fijo y el coste por coche cae con fuerza con "
                  "el volumen: economías de escala (6.2.1) en estado puro. Los fabricantes persiguen esa escala compartiendo plataformas, suelos, ejes, "
                  "motores y electrónica comunes entre modelos y marcas, para repartir una sola factura de desarrollo entre millones de coches; por eso "
                  "también el sector se concentra y se alía (7.4.1, 7.5.1). El precio de la escala es la rigidez: una plataforma o una planta pensada "
                  "para una tecnología cuesta mucho reconvertirla a la siguiente."),
-                ("La utilización de la planta decide el margen", "Una planta de coches suele alcanzar el punto muerto hacia el 75–80% de su capacidad. "
+                ("La utilización de planta fija el margen", "Una planta de coches suele alcanzar el punto muerto hacia el 75–80% de su capacidad. "
                  "Por debajo, sus costes fijos se reparten entre demasiados pocos coches, y cada coche que falta para el punto muerto cuesta toda su "
                  "contribución: el apalancamiento operativo (5.3.1) funciona en los dos sentidos. Las barreras de salida son altas, porque las plantas "
                  "emplean a miles de personas, sindicatos y gobiernos se resisten a los cierres y la maquinaria es específica, así que la capacidad "
@@ -1016,18 +1018,17 @@ CHAPTERS = [
                 "reducir la capacidad de sus plantas en Alemania. El caso gira en torno a cómo se ajusta un fabricante cuyo beneficio descansa en el "
                 "volumen cuando el volumen cae. Los euros de las diapositivas son ilustrativos."]),
             figs=[
-                dict(case=True, t="El volumen paga la plataforma: Volkswagen reparte una sola factura de desarrollo entre millones de coches y cuatro "
-                                  "marcas", fig=B.au_platform("es"),
+                dict(case=True, t="El volumen paga: Volkswagen reparte una plataforma entre cuatro marcas", fig=B.au_platform("es"),
                      cap="Cuatro compactos del grupo Volkswagen sobre la plataforma MQB y una factura ilustrativa de la plataforma por coche con tres "
                          "volúmenes.",
-                     side=["Compartir la plataforma convierte el volumen de varias marcas en uno solo: economías de escala (6.2.1) que una sola marca "
+                     side=["Compartir la plataforma convierte el volumen de varias marcas en uno solo: economías de escala que una sola marca "
                            "de ese tamaño no alcanzaría."]),
-                dict(case=True, t="Utilización de la planta: una planta al 60% pierde dinero, y por eso Volkswagen recorta capacidad en Alemania",
+                dict(case=True, t="Utilización: una planta al 60% pierde dinero; Volkswagen recorta capacidad",
                      fig=B.au_plant("es"),
                      cap="Una planta ilustrativa antes y después de cerrar una línea: los mismos 180.000 coches dan pérdidas por debajo del punto "
                          "muerto y beneficio por encima.",
                      side=["Recortar capacidad baja los costes fijos y el punto muerto, y la demanda que queda llena la planta: la reestructuración "
-                           "(7.6.1) leída con el punto muerto (5.2.1)."]),
+                           "leída con el punto muerto."]),
             ],
             trap="No hay que juzgar a un fabricante solo por su margen en coches nuevos: los coches que ya circulan alimentan recambios, taller y "
                  "financiación durante diez años o más. Y un coche eléctrico necesita menos mantenimiento, lo que encoge esa bolsa.",
@@ -1076,7 +1077,7 @@ CHAPTERS = [
                  "genéricos son por eso dos grupos estratégicos con modelos opuestos, innovación frente a coste. Una empresa cuyas ventas descansan en "
                  "pocos fármacos cerca de expirar tiene un hueco de ingresos que debe llenar antes de la caída, con lanzamientos, licencias o "
                  "adquisiciones."),
-                ("Valorar la cartera: VAN ajustado por riesgo", "Un fármaco en desarrollo no vale sus ventas si se aprobara: vale esas ventas por su "
+                ("La cartera: VAN ajustado por riesgo", "Un fármaco en desarrollo no vale sus ventas si se aprobara: vale esas ventas por su "
                  "probabilidad de éxito, menos el coste que queda por gastar. Un fármaco en fase II con un 15% de probabilidad, 300 M€ por gastar y un "
                  "valor de 2.500 M€ si se aprueba vale 0,15 × 2.500 − 300 = 75 M€ (VAN, 5.4.1). La misma lógica decide los acuerdos: licenciar o "
                  "codesarrollar reparte el riesgo y el beneficio con un socio (alianzas, 7.4.1), y comprar una biotecnológica compra sus "
@@ -1102,19 +1103,18 @@ CHAPTERS = [
                 "la biotecnológica oncológica Seagen por unos 43.000 M$ en 2023. El caso gira en torno a cómo mantiene sus ingresos una empresa que "
                 "vive de las patentes cuando estas expiran. Las cifras de las diapositivas son aproximadas."]),
             figs=[
-                dict(case=True, t="Caída de patente: Lipitor perdió cerca del 60% de sus ventas en el primer año de genéricos", fig=B.ph_lipitor("es"),
+                dict(case=True, t="Caída de patente: Lipitor perdió el 60% de sus ventas con los genéricos", fig=B.ph_lipitor("es"),
                      cap="Ventas mundiales de Lipitor antes y después del fin de su exclusividad en EE. UU. en noviembre de 2011 (aproximadas).",
                      side=["Catorce años de exclusividad hicieron el fármaco más vendido del mundo; un año de genéricos se llevó la mayor parte: la "
                            "caída del marco, con ventas reales."]),
-                dict(case=True, t="Alianza: la vacuna de BioNTech llevó los ingresos de Pfizer a unos 100.000 M$ en 2022 y después se desvaneció",
+                dict(case=True, t="Repartir el riesgo: con BioNTech, Pfizer llegó a 100.000 M$ y luego cayó",
                      fig=B.ph_covid("es"),
                      cap="Ingresos de Pfizer por año, divididos entre sus productos COVID y todo lo demás (aproximados).",
                      side=["Repartir riesgo y beneficio con BioNTech llevó un fármaco al mercado en menos de un año; un producto de pandemia da un pico, "
                            "no un negocio duradero."]),
-                dict(case=True, t="Llenar el hueco: Pfizer compró Seagen para sustituir la mayor parte de las ventas que pierden la exclusividad antes "
-                                  "de 2030", fig=B.ph_gap("es"),
+                dict(case=True, t="El hueco de ingresos: Pfizer compró Seagen para cubrir ventas sin patente", fig=B.ph_gap("es"),
                      cap="Ventas en juego hasta 2030 frente a las ventas ajustadas por riesgo que se esperaba que aportara Seagen (aproximadas).",
-                     side=["Las ventas ajustadas por riesgo son ventas × probabilidad de éxito: comprar una cartera (7.5.1) compra esas probabilidades "
+                     side=["Las ventas ajustadas por riesgo son ventas × probabilidad de éxito: comprar una cartera compra esas probabilidades "
                            "hoy y no dentro de diez años."]),
             ],
             trap="No hay que valorar un fármaco en desarrollo como si ya estuviera aprobado: se multiplica por la probabilidad de éxito de su fase. Y "
@@ -1165,13 +1165,13 @@ CHAPTERS = [
                  "comparables, ventas por m², margen bruto y rebajas, rotación del stock, mermas en el fresco y alquiler sobre ventas. Y como el cliente "
                  "paga en caja mientras que el proveedor cobra semanas después, un distribuidor que rota rápido trabaja con capital circulante "
                  "negativo: sus proveedores financian los lineales."),
-                ("Quién se queda el margen: tiendas propias, franquicia o marketplace", "Con tiendas propias, la cadena se queda todo el margen de la "
+                ("Tienda propia, franquicia o marketplace", "Con tiendas propias, la cadena se queda todo el margen de la "
                  "tienda y asume el alquiler, el personal y el stock. La franquicia lo reparte: el franquiciado invierte en la tienda y la gestiona, y "
                  "el franquiciador cobra un royalty sobre las ventas más alquiler o cuotas, un ingreso menor pero más estable con mucho menos capital; "
                  "por eso la franquicia es también un modo de entrada en el exterior (9.3.1). Un marketplace vende productos de otros a cambio de una "
                  "comisión y tarifas logísticas, sin stock propio: el modelo de plataforma de 8.2.1. La elección decide quién asume el riesgo y "
                  "esconde la trampa del capítulo: los ingresos del franquiciador no son las ventas de la red."),
-                ("Por qué las tiendas ganan poco y cómo algunas ganan más", "Las cinco fuerzas (3.3.1) aprietan a todos los formatos. La rivalidad es "
+                ("Márgenes finos y las salidas", "Las cinco fuerzas (3.3.1) aprietan a todos los formatos. La rivalidad es "
                  "intensa en mercados fragmentados con promociones constantes, el cliente compara precios en cada calle y en internet sin coste de "
                  "cambio, y no dejan de llegar sustitutivos: la tienda online, cocinar en casa, la ropa de segunda mano. Los propietarios de los mejores "
                  "locales y las apps de reparto tienen un poder de proveedor real. Un distribuidor gana por encima de la media con una diferencia de "
@@ -1192,16 +1192,18 @@ CHAPTERS = [
                 "unos céntimos de cada euro construye un beneficio tan grande y estable. Las cifras por tienda, por cada 100 € y por rotación de las "
                 "diapositivas están redondeadas y son ilustrativas."]),
             figs=[
-                dict(case=True, t="Árbol de ventas: Mercadona crece con visitas y ticket, porque casi todo el que entra compra", fig=B.rt_tree("es"),
-                     cap="Una tienda ilustrativa de Mercadona por el árbol de ventas, de los visitantes al día a las ventas de la cadena en un año.",
+                dict(case=True, t="Árbol de ventas: en Mercadona casi todo visitante compra; crece con visitas", fig=B.rt_tree("es"),
+                     cap="Una tienda de moda y una de Mercadona ilustrativas, de las visitas a los compradores y a las ventas del día, y lo que vale "
+                         "un punto más de conversión en cada una.",
                      side=["En un supermercado la conversión roza el 100%: las palancas son la visita semanal y la cesta; una tienda de moda, que "
                            "convierte cerca del 20%, trabaja la conversión."]),
-                dict(case=True, t="Margen × rotación: Mercadona se queda unos 3,50 € de cada 100 € y los gana rotando rápido el stock",
+                dict(case=True, t="Margen × rotación: 3,50 € rotados 20 veces ganan a 12 € rotados 4 veces",
                      fig=B.rt_euro("es"),
-                     cap="A dónde van 100 € de ventas de Mercadona y su beneficio sobre el stock frente al de una cadena de moda (ilustrativo).",
+                     cap="El beneficio anual sobre 100 € de stock es margen × rotaciones, el área de cada rectángulo: Mercadona frente a una cadena "
+                         "de moda típica (ilustrativo).",
                      side=["Un margen fino ganado veinte veces al año sobre el mismo stock supera a uno grueso ganado cuatro; el cliente paga antes de "
                            "que cobre el proveedor."]),
-                dict(case=True, t="Liderazgo en costes: precios siempre bajos y marcas propias sacan coste de la cadena de Mercadona",
+                dict(case=True, t="Diferencia de costes: precios bajos y marcas propias abaratan Mercadona",
                      fig=B.rt_edlp("es"),
                      cap="Tres decisiones de Mercadona y los costes que cada una elimina de su cadena de valor (el mecanismo, sin cifras).",
                      side=["Cada decisión quita un coste que el cliente no valora; el ahorro paga precios bajos que traen de vuelta la compra semanal: "
@@ -1237,7 +1239,7 @@ CHAPTERS = [
             cap="Prensa, streaming y una plataforma de reparto lado a lado: los flujos de dinero, una estructura de costes típica (aproximada) y los "
                 "KPI principales; las cifras de la plataforma son por pedido e ilustrativas.",
             pts=[
-                ("Un coste fijo repartido entre la audiencia", "Una redacción, una película o el software de una plataforma cuestan lo mismo si los "
+                ("Un coste fijo repartido en la audiencia", "Una redacción, una película o el software de una plataforma cuestan lo mismo si los "
                  "usan diez mil personas o diez millones, y atender a una más no cuesta casi nada. El coste medio baja, por tanto, con cada nuevo "
                  "lector, suscriptor o pedido, y el mayor puede gastar más en contenido y aun así cobrar menos por cabeza: economías de escala que "
                  "empujan estos mercados hacia unos pocos líderes, y por eso importa la cuota relativa (BCG, 4.5.1). La otra cara es el apalancamiento "
@@ -1274,12 +1276,12 @@ CHAPTERS = [
                 "una factura de contenidos que deja de crecer se reparte entre cada vez más suscriptores. Las cifras de las diapositivas están "
                 "redondeadas a partir de sus informes anuales y son aproximadas."]),
             figs=[
-                dict(case=True, t="Coste fijo del contenido: la factura de Netflix pasó de cerca del 70% al 45% de los ingresos", fig=B.md_scale("es"),
+                dict(case=True, t="Un coste fijo: el contenido de Netflix pasó del 70% al 45% de los ingresos", fig=B.md_scale("es"),
                      cap="Ingresos y gasto en contenido de Netflix en 2019, 2021 y 2024, y lo que suponen por suscriptor (aproximado, redondeado de "
                          "sus informes anuales).",
                      side=["El gasto en contenido dejó de crecer mientras seguían llegando suscriptores: el contenido por suscriptor bajó un tercio y el "
                            "margen operativo se duplicó. Es la escala."]),
-                dict(case=True, t="Quién paga: Netflix hace crecer suscriptores × ARPU y suma a los anunciantes como segundo pagador",
+                dict(case=True, t="Quién paga: Netflix suma anunciantes a suscriptores × ARPU",
                      fig=B.md_rev("es"),
                      cap="Los ingresos de Netflix como suscriptores × ARPU, con las palancas que movió en cada rama y la fuga que combate "
                          "(aproximado).",
@@ -1321,20 +1323,20 @@ CHAPTERS = [
                  "herramienta del curso: en las cinco fuerzas (3.3.1) el poder del cliente se mide en los distribuidores y los instaladores, en la "
                  "perspectiva de clientes del cuadro de mando integral (10.7.1) el indicador es su satisfacción, y el presupuesto de marketing va a "
                  "formación y programas de fidelización de profesionales, no a publicidad para el consumidor."),
-                ("Ingresos: el equipo y después la base instalada", "El ingreso empieza con los equipos vendidos a distribuidores e instaladores a un "
+                ("Ingresos: equipos, luego base instalada", "El ingreso empieza con los equipos vendidos a distribuidores e instaladores a un "
                  "precio que debe dejar margen a cada uno de ellos, de modo que el precio del fabricante se fija hacia atrás, desde el precio instalado "
                  "que acepta el cliente final. Los recambios, la garantía y el servicio de pago, los contratos de mantenimiento y la formación llegan "
                  "durante toda la vida de cada equipo y dejan más margen que el propio equipo. Vender servicio sobre la base instalada, lo que suele "
                  "llamarse servitización, hace los ingresos más estables y ata al instalador a la marca, porque sigue recomendando al fabricante que "
                  "mejor le atiende."),
-                ("Estructura de costes: un comprador de componentes", "Los componentes y materiales comprados se llevan cerca del 55% de las ventas, la "
+                ("Costes: un comprador de componentes", "Los componentes y materiales comprados se llevan cerca del 55% de las ventas, la "
                  "mano de obra directa cerca del 10% y la logística y las garantías cerca del 5%, así que alrededor del 70% del coste se mueve con cada "
                  "equipo; los gastos generales de planta, la I+D y el programa comercial y de instaladores suman cerca de un 20% de coste fijo y dejan un "
                  "margen próximo al 10%. Con tanto coste variable, el apalancamiento operativo (5.3.1) es moderado, pero el precio se convierte en una "
                  "palanca peligrosa: cada euro de descuento sale directamente de una contribución de cerca del 30%. Una bajada de precio del 20% deja "
                  "un tercio de la contribución por equipo, así que el volumen tendría que triplicarse solo para quedarse igual (punto muerto, 5.2.1; "
                  "ejemplo resuelto 5). Las compras, la utilización de la planta y una gama ajustada son las palancas de coste."),
-                ("Los KPI que deciden: plazo, calidad y la red", "Como la ventaja está en el canal, los indicadores que deciden son los que nota el "
+                ("KPI: plazo, calidad y la red", "Como la ventaja está en el canal, los indicadores que deciden son los que nota el "
                  "instalador: plazo de entrega y entregas a tiempo, reclamaciones en garantía por cada 100 equipos, recambios disponibles, el número de "
                  "instaladores certificados y su fidelidad, junto con el OEE de la planta y el peso de los ingresos de servicio. Una red de instaladores "
                  "formados, certificados y fieles es valiosa, rara, lenta de imitar y está organizada en torno a la empresa, así que supera la prueba "
@@ -1363,18 +1365,19 @@ CHAPTERS = [
                 "caso gira en torno a si una ventaja construida en el canal puede llevarse a otros países. El precio y los costes por equipo de la "
                 "segunda diapositiva son los supuestos del ejemplo resuelto 5, no cifras del caso."]),
             figs=[
-                dict(case=True, t="El canal es el cliente: el 92% de las ventas de Termoibérica pasa por instaladores y distribuidores",
+                dict(case=True, t="Quién compra: instaladores y distribuidores traen el 92% de las ventas",
                      fig=B.ind_chain("es"),
-                     cap="El sistema de valor de Termoibérica con los datos del caso de clase (2023): la estructura del marco, rellenada.",
+                     cap="Quién elige la marca en Termoibérica: la parte de las ventas que pasa por profesionales y lo que hace que sus 1.400 "
+                         "instaladores la recomienden (el caso de clase, 2023).",
                      side=["Eligen la marca los 1.400 instaladores, no los hogares; su circuito de formación, puntos y servicio es lo que unos rivales "
                            "un 20% más baratos no copian deprisa."]),
-                dict(case=True, t="Estructura de costes: igualar la bajada del 20% de los rivales asiáticos exigiría triplicar el volumen",
+                dict(case=True, t="Costes: igualar una bajada del 20% exigiría triplicar el volumen",
                      fig=B.ind_price("es"),
                      cap="Contribución por bomba de calor hoy y con un precio un 20% más bajo, y los equipos necesarios para ganar los mismos 48 M€ "
                          "(supuestos del ejemplo resuelto 5).",
                      side=["Con un 70% de coste variable, un descuento del 20% recorta dos tercios de la contribución; triplicar el volumen en un "
                            "mercado en el que ya tiene el 23% no es creíble."]),
-                dict(case=True, t="Los KPI que deciden: donde Termoibérica tiene instaladores y plazos cortos gana un 10%; fuera pierde dinero",
+                dict(case=True, t="KPI: instaladores y plazo siguen el margen de Termoibérica por mercado",
                      fig=B.ind_kpi("es"),
                      cap="Cuatro indicadores del anexo 1 del caso para 2026, por mercado: los indicadores de la red y del servicio se mueven con el "
                          "margen.",
@@ -1423,7 +1426,7 @@ CHAPTERS = [
                  "del coste del proyecto, y los fabricantes de cemento y ladrillo son a menudo monopolios locales porque los materiales pesados no "
                  "viajan lejos. La promotora gana más porque asume el riesgo del suelo y del mercado, y su resultado se juzga sobre el capital que "
                  "inmoviliza, con la TIR y el margen sobre coste (5.4.1), mientras las entregas a cuenta y las preventas financian parte de la obra."),
-                ("Precio cerrado: el margen escaso de la constructora", "La constructora pacta un precio antes de conocer su coste final, así que cada "
+                ("Precio cerrado: el margen de la obra", "La constructora pacta un precio antes de conocer su coste final, así que cada "
                  "sobrecoste en materiales, mano de obra, retrasos o errores de proyecto sale de un margen de pocos puntos. Sus fuerzas (3.3.1) son "
                  "duras: licitaciones públicas decididas sobre todo por precio, clientes poderosos que pagan tarde, proveedores locales de cemento y "
                  "subcontratistas cualificados escasos. Vive del volumen, de una cartera de pedidos grande y de la caja: los anticipos de los clientes "
@@ -1461,20 +1464,20 @@ CHAPTERS = [
                 "margen escaso, o en el dueño del activo que cobra sus flujos de caja durante décadas. Los repartos, márgenes y flujos de las "
                 "diapositivas son aproximados o ilustrativos."]),
             figs=[
-                dict(case=True, t="Dónde está el margen: la construcción aporta casi todos los ingresos de Ferrovial; las autopistas, casi todo el beneficio",
+                dict(case=True, t="A dónde va el dinero: más de la mitad del beneficio sale de los peajes",
                      fig=B.con_pool("es"),
                      cap="Ferrovial por cada 100 € de ingresos: lo que vende cada negocio y lo que gana (reparto ilustrativo con márgenes aproximados, del "
                          "orden de sus últimas cuentas).",
                      side=["Construir asume el riesgo de ejecución por un 3–4%; ser dueño de la autopista asume el de tráfico y gana la mayor parte del "
                            "beneficio: ahí puso Ferrovial su capital."]),
-                dict(case=True, t="Precio cerrado: un sobrecoste del 4% convierte el margen de construcción de Ferrovial en pérdida", fig=B.con_fixed("es"),
+                dict(case=True, t="Precio cerrado: un sobrecoste del 4% se come el margen de construcción", fig=B.con_fixed("es"),
                      cap="Un contrato ilustrativo de 100 M€ a precio cerrado con un margen de construcción como el de Ferrovial: el margen según "
                          "presupuesto y con sobrecostes del 2% y del 4%.",
                      side=["Con un margen del 3,5% no hay sitio para errores: por eso la constructora presupuesta imprevistos, negocia cláusulas de "
                            "revisión y comparte las grandes obras."]),
-                dict(case=True, t="Concesiones: como la 407 ETR, construir una vez y cobrar peajes durante décadas", fig=B.con_toll("es"),
+                dict(case=True, t="Concesiones: como la 407 ETR, construir una vez y cobrar peajes décadas", fig=B.con_toll("es"),
                      cap="Flujos de caja ilustrativos de una concesión de autopista: cuatro años de inversión y después peajes crecientes, valorados con "
-                         "la TIR y el VAN (5.4.1).",
+                         "la TIR y el VAN.",
                      side=["El valor depende de décadas de tráfico: un 20% menos de tráfico convierte un VAN de +15 M€ en −5 M€, el riesgo por el que se "
                            "paga a la concesionaria."]),
             ],

@@ -1,14 +1,12 @@
 """Unit 6, generic strategies: the framework figure and the Starbucks case figures, in English (L="en") or Spanish (L="es").
 Per-cup figures are illustrative and shared by every drawing: average café 2.50/2.10, McCafé 2.30/1.70, Starbucks 3.50/2.80,
 mid-market chain 2.50/2.30 (price/unit cost)."""
-from svg import Svg, C
+from svg import Svg, C, wrap
 from bilingual.common import money, num, pct, rows
-
-CUPS = [("avg", 2.50, 2.10), ("mcc", 2.30, 1.70), ("sbx", 3.50, 2.80), ("mid", 2.50, 2.30)]
 
 W = {
     "en": dict(
-        avg="Average\ncafé", mcc="McCafé", sbx="Starbucks", mid="Mid-market\nchain",
+        mcc="McCafé", sbx="Starbucks", mid="Mid-market\nchain",
         g_t="Porter's generic strategies", src="Source of advantage", scope="Competitive scope",
         low="Lower cost", uniq="Uniqueness", broad="Broad", narrow="Narrow",
         cl="Cost leadership", df="Differentiation", cf="Cost focus", dfo="Differentiation focus",
@@ -21,20 +19,7 @@ W = {
         lv_a="Average", lv_c="Cost\nleader", lv_d="Differen-\ntiator", lv_cost="cost ↓", lv_price="price ↑", margin="margin",
         frame="Description: left, Porter's grid, two sources of advantage by two scopes, with stuck in the middle at the centre; right, the two levers, "
               "a cost leader lowers the grey cost part of the bar and a differentiator raises the whole bar, the price.",
-        # coffee grid
-        cg_t="The coffee market on Porter's grid",
-        cg_cl="McCafé", cg_cl_t="espresso drinks at fast-food prices, on automatic machines in restaurants it already runs",
-        cg_df="Starbucks", cg_df_t="the third place: arabica it roasts itself, baristas, its own stores, a premium price",
-        cg_cf="Supermarket capsules", cg_cf_t="the cheapest decent cup for people who drink coffee at home",
-        cg_dfo="Specialty roasters", cg_dfo_t="single-origin beans and slow brewing for coffee connoisseurs",
-        cg_mid="mid-market chains: average price, ordinary experience",
-        cg_desc="Description: Porter's grid filled with the coffee market: McCafé in cost leadership, Starbucks in differentiation, supermarket capsules "
-                "in cost focus, specialty roasters in differentiation focus, and mid-market chains stuck in the middle.",
-        # two levers in one cup
-        cup_t="Price, unit cost and margin per cup (illustrative €)",
-        below="cost %s\nbelow average", above="price %s\nabove average", avgp="average price", avgc="average cost",
-        cup_desc="Description: four bars of price per cup split into unit cost and margin: average café 2.50 and 2.10, McCafé 2.30 and 1.70, Starbucks "
-                 "3.50 and 2.80, mid-market chain 2.50 and 2.30. McCafé's cost is 0.40 below the average; Starbucks' price is 1.00 above it.",
+        avgc="average cost",
         # cost leadership waterfall
         wf_t="From the average café's cost to McCafé's (€ per cup)",
         wf_a="average\ncafé", wf_1="buying\nat scale", wf_2="automatic\nmachines,\nshort menu", wf_3="premises\nand staff\nshared", wf_m="McCafé",
@@ -59,7 +44,7 @@ W = {
                 "minus 0.10, Starbucks keeps 0.70 if its buyers stay loyal.",
     ),
     "es": dict(
-        avg="Cafetería\nmedia", mcc="McCafé", sbx="Starbucks", mid="Cadena\nintermedia",
+        mcc="McCafé", sbx="Starbucks", mid="Cadena\nintermedia",
         g_t="Estrategias genéricas de Porter", src="Fuente de la ventaja", scope="Ámbito competitivo",
         low="Coste más bajo", uniq="Singularidad", broad="Amplio", narrow="Reducido",
         cl="Liderazgo en costes", df="Diferenciación", cf="Enfoque en costes", dfo="Enfoque en diferenciación",
@@ -72,18 +57,7 @@ W = {
         lv_a="Media", lv_c="Líder en\ncostes", lv_d="Diferen-\nciador", lv_cost="coste ↓", lv_price="precio ↑", margin="margen",
         frame="Descripción: a la izquierda, la matriz de Porter, dos fuentes de ventaja por dos ámbitos, con la posición a mitad de camino en el centro; "
               "a la derecha, las dos palancas: el líder en costes baja la parte gris de la barra y el diferenciador sube la barra entera, el precio.",
-        cg_t="El mercado del café en la matriz de Porter",
-        cg_cl="McCafé", cg_cl_t="bebidas de espresso a precio de comida rápida, con máquinas automáticas en restaurantes que ya tiene",
-        cg_df="Starbucks", cg_df_t="el tercer lugar: arábica que tuesta ella misma, baristas, tiendas propias, precio superior",
-        cg_cf="Cápsulas de supermercado", cg_cf_t="la taza decente más barata para quien toma el café en casa",
-        cg_dfo="Tostadores de especialidad", cg_dfo_t="granos de origen único y métodos lentos para entendidos",
-        cg_mid="cadenas intermedias: precio medio, experiencia corriente",
-        cg_desc="Descripción: la matriz de Porter con el mercado del café: McCafé en liderazgo en costes, Starbucks en diferenciación, las cápsulas de "
-                "supermercado en enfoque en costes, los tostadores de especialidad en enfoque en diferenciación y las cadenas intermedias a mitad de camino.",
-        cup_t="Precio, coste unitario y margen por taza (€, ilustrativo)",
-        below="coste %s\nbajo la media", above="precio %s\nsobre la media", avgp="precio medio", avgc="coste medio",
-        cup_desc="Descripción: cuatro barras de precio por taza divididas en coste unitario y margen: cafetería media 2,50 y 2,10; McCafé 2,30 y 1,70; "
-                 "Starbucks 3,50 y 2,80; cadena intermedia 2,50 y 2,30. El coste de McCafé está 0,40 por debajo de la media y el precio de Starbucks 1,00 por encima.",
+        avgc="coste medio",
         wf_t="Del coste de la cafetería media al de McCafé (€ por taza)",
         wf_a="cafetería\nmedia", wf_1="compras\na escala", wf_2="máquinas\nautomáticas,\ncarta corta", wf_3="local y\nplantilla\ncompartidos", wf_m="McCafé",
         wf_r=[("Precio", "%s frente a %s: %s"), ("Coste unitario", "%s frente a %s: %s"), ("Margen por taza", "%s frente a %s: %s")],
@@ -134,58 +108,6 @@ def fig_frame(L):
     s.line(424, base - 2.1 * k, 616, base - 2.1 * k, color="muted", dash=True)
     s.text(420, base - 2.1 * k + 4, w["avgc"], size=9, color="muted", anchor="end")
     s.line(424, base, 616, base, color="muted")
-    return s.render()
-
-
-def ex_grid(L):
-    """Case: the coffee market placed on Porter's grid."""
-    w = W[L]
-    s = Svg(640, 300, w["cg_desc"])
-    s.text(370, 18, w["cg_t"], size=11.5, bold=True)
-    _grid(s, w, 130, 34, 480, 210, [[w["cg_cl_t"], w["cg_df_t"]], [w["cg_cf_t"], w["cg_dfo_t"]]],
-          [[w["cg_cl"], w["cg_df"]], [w["cg_cf"], w["cg_dfo"]]], size=10.5, mid=w["cg_mid"])
-    return s.render()
-
-
-def _cup_bars(s, w, L, x0, step, bw, base, k, show_pct=True):
-    out = {}
-    for i, (key, p, c) in enumerate(CUPS):
-        bx = x0 + i * step
-        red = key == "mid"
-        s.rect(bx, base - c * k, bw, c * k, fill="light", stroke="line", rx=2)
-        col = C["red"] if red else C["green"]
-        s.rect(bx, base - p * k, bw, (p - c) * k, fill=col, stroke=col, rx=2, opacity=0.85)
-        s.text(bx + bw / 2, base - p * k - 6, money(L, p), size=10.5, bold=True)
-        s.text(bx + bw / 2, base - c * k / 2, money(L, c), size=10, color="muted", valign="middle")
-        s.text(bx + bw / 2, base + 14, w[key], size=10, color="fg", bold=key in ("mcc", "sbx"))
-        m = p - c
-        if show_pct:
-            s.text(bx + bw / 2, base + 46, money(L, m), size=10.5, bold=True, color="red" if red else "green")
-            s.text(bx + bw / 2, base + 59, pct(L, 100 * m / p), size=10, color="muted")
-        out[key] = (bx, p, c)
-    return out
-
-
-def ex_levers(L):
-    """Case: price, cost and margin per cup for the four players; McCafé wins on cost, Starbucks on price."""
-    w = W[L]
-    s = Svg(640, 300, w["cup_desc"])
-    s.text(320, 18, w["cup_t"], size=11.5, bold=True)
-    base, k = 220, 52
-    b = _cup_bars(s, w, L, 84, 150, 50, base, k)
-    s.line(70, base, 600, base, color="muted")
-    # average levels as dashed guides
-    yc, yp = base - 2.10 * k, base - 2.50 * k
-    s.line(70, yc, 600, yc, color="muted", dash=True, sw=1)
-    s.line(70, yp, 600, yp, color="muted", dash=True, sw=1)
-    s.text(66, yc + 4, w["avgc"], size=9.5, color="muted", anchor="end")
-    s.text(66, yp + 4, w["avgp"], size=9.5, color="muted", anchor="end")
-    bx = b["mcc"][0] + 50
-    s.arrow(bx + 8, yc, bx + 8, base - 1.70 * k, color="blue", sw=1.6)
-    s.text(bx + 14, (yc + base - 1.70 * k) / 2 + 4, w["below"] % money(L, 0.40), size=10, bold=True, color="blue", anchor="start")
-    bx = b["sbx"][0] + 50
-    s.arrow(bx + 8, yp, bx + 8, base - 3.50 * k, color="purple", sw=1.6)
-    s.text(bx + 14, (yp + base - 3.50 * k) / 2 + 4, w["above"] % money(L, 1.00), size=10, bold=True, color="purple", anchor="start")
     return s.render()
 
 
@@ -276,7 +198,7 @@ def ex_price_war(L):
 
 
 # ====================================================================== 6.2 to 6.6: the other five steps
-# Same pattern as above. The case slides reuse CUPS and the pilot's split of Starbucks' extra cost over McCafé's plain cup (1.70):
+# Same pattern as above. The case slides reuse the per-cup figures above and the pilot's split of Starbucks' extra cost over McCafé's plain cup (1.70):
 # arabica and own roasting 0.20, baristas and drinks made to order 0.40, third-place store 0.50 (total 1.10, price premium 1.20).
 import math
 
@@ -295,19 +217,6 @@ W["en"].update(
     ch_lc="lowers cost: a cost driver", ch_lu="adds uniqueness: a uniqueness driver",
     ch_desc="Description: the five primary activities of the value chain as chevrons; above each, how a cost leader lowers its cost; below, how a "
             "differentiator makes it unique; at the bottom, the support activities split the same way.",
-    # ---- 6.2 case: Starbucks' chain
-    sc_t="Starbucks' value chain: cost controlled above, uniqueness built below",
-    sc_cost=["buys at scale, often on long-term contracts", "large roasting plants supply all stores; automatic machines",
-             "stores clustered in each city share deliveries", "little paid advertising: the store does that job",
-             "app orders: the customer keys in the order"],
-    sc_uniq=["only arabica, bought under its own ethical-sourcing rules", "roasts its own beans to its own recipe",
-             "company-run stores in busy places: the third place", "the store, the cup and the Rewards app are the brand",
-             "trained baristas make each drink to order"],
-    sc_tag=["beans and roasting", "the store", "no extra cost", "baristas"],
-    sc_sum="Extra cost of uniqueness over McCafé's plain cup: 0.20 + 0.40 + 0.50 = **€1.10** a cup\nbelow the **€1.20** premium it charges (6.1.1): the premium pays for the uniqueness",
-    sc_lc="where Starbucks controls cost", sc_lu="where it adds uniqueness (extra € a cup, illustrative)",
-    sc_desc="Description: Starbucks' five primary activities; above each, where it controls cost, from buying at scale to app orders; below, where it adds "
-            "uniqueness, from arabica to baristas, with the illustrative extra cost per cup: 0.20 for beans and roasting, 0.50 for the store, 0.40 for baristas.",
     # ---- 6.2 case: the linkage
     lk_t="Operations: one change, two opposite effects (2007)",
     lk_act="Operations", lk_move="automatic espresso machines; coffee in sealed bags",
@@ -333,18 +242,6 @@ W["en"].update(
               "Cost edge erodes in a small segment; entrants and broad rivals imitate; niche too narrow to keep paying"],
     sh_desc="Description: a grid of how cost leadership, differentiation and focus each protect the margin against the five forces, with each strategy's "
             "main risks in the bottom row.",
-    # ---- 6.3 case: Starbucks force by force
-    fs_head="Differentiation: Starbucks, force by force (case facts)", fs_v="Verdict",
-    fs_rows=[("Rivalry", "Dunkin' and McDonald's McCafé added espresso drinks at lower prices: rivals copied the visible product", "o"),
-             ("New entrants", "a global brand and thousands of stores in the best locations take years and huge capital to match", "g"),
-             ("Buyer power", "millions of individual buyers, loyal through habit and the Rewards app; no equivalent experience next door", "g"),
-             ("Supplier power", "arabica from many farms and traders; when bean prices rise, the margin absorbs it or loyal buyers pay more", "g"),
-             ("Substitutes", "coffee at home on capsule and pod machines; Starbucks answered by selling its own (VIA instant, K-Cup pods)", "o")],
-    fs_held="held back", fs_press="under pressure",
-    fs_risk_t="Where it was breached",
-    fs_risk="imitation and substitutes, the differentiation risks of the framework's red row; and in the 2008 recession, a premium that looked too high",
-    fs_desc="Description: the five forces as rows, as in the framework; for each, a fact from the Starbucks case and a verdict: entrants, buyers and suppliers "
-            "held back, rivalry and substitutes under pressure; at the bottom, the risks that breached the defence.",
     # ---- 6.3 case: imitation shrinks the premium
     im_t="Starbucks' margin per cup as copies shrink its premium (€)",
     im_x="premium over McCafé's €2.30", im_y="margin per cup",
@@ -366,14 +263,6 @@ W["en"].update(
              ("Price up, value down", "only possible with a monopoly"), ("Less value, same price", "loses share fast")],
     bw_desc="Description: Bowman's strategy clock; eight numbered routes leave the market average at the centre, with price increasing to the right and "
             "perceived added value upwards; routes 6 to 8 sit in the shaded quarter of likely failure. The list on the right describes each route.",
-    # ---- 6.4 case: the coffee market on the clock
-    bc_lab={1: "capsules", 2: "McCafé", 4: "Starbucks", 5: "specialty\nroasters", 8: "mid-market chains"},
-    bc_list_t="The coffee market, as the buyer sees it",
-    bc_rows=[(1, "Supermarket capsules", "the cheapest cup, at home, no service"), (2, "McCafé", "espresso near the average, at a lower price"),
-             (4, "Starbucks", "more perceived value, at a premium price"), (5, "Specialty roasters", "much more value, for connoisseurs"),
-             (8, "Mid-market chains", "average price, value below the average")],
-    bc_desc="Description: the strategy clock with the coffee market placed on it: supermarket capsules on route 1, McCafé on route 2, Starbucks on route 4, "
-            "specialty roasters on route 5 and mid-market chains on route 8, in the failure quarter.",
     # ---- 6.4 case: value for money
     vf_x="Price index (average café €2.50 = 100)", vf_y="perceived value index",
     vf_good="better value: gains share", vf_bad="worse value: loses share", vf_mkt="market",
@@ -400,19 +289,6 @@ W["es"].update(
     ch_lc="baja el coste: un inductor de coste", ch_lu="añade singularidad: un inductor de singularidad",
     ch_desc="Descripción: las cinco actividades primarias de la cadena de valor como flechas; encima de cada una, cómo baja su coste un líder en costes; "
             "debajo, cómo la hace única un diferenciador; abajo, las actividades de apoyo divididas del mismo modo.",
-    sc_t="La cadena de valor de Starbucks: coste controlado arriba, singularidad abajo",
-    sc_cost=["compra a escala, a menudo con contratos a largo plazo", "grandes plantas de tueste para todas las tiendas; cafeteras automáticas",
-             "tiendas agrupadas en cada ciudad que comparten entregas", "poca publicidad pagada: la tienda hace ese trabajo",
-             "pedidos por app: el cliente teclea su pedido"],
-    sc_uniq=["solo arábica, comprado con sus propias normas de compra ética", "tuesta su propio café con su propia receta",
-             "tiendas propias en zonas de paso: el tercer lugar", "la tienda, el vaso y la app Rewards son la marca",
-             "baristas formados preparan cada bebida al momento"],
-    sc_tag=["café y tueste", "la tienda", "sin coste extra", "baristas"],
-    sc_sum="Coste extra de la singularidad sobre la taza básica de McCafé: 0,20 + 0,40 + 0,50 = **1,10 €**\nmenor que el sobreprecio de **1,20 €** (6.1.1): el sobreprecio paga la singularidad",
-    sc_lc="donde Starbucks controla el coste", sc_lu="donde añade singularidad (€ extra por taza, ilustrativo)",
-    sc_desc="Descripción: las cinco actividades primarias de Starbucks; encima de cada una, dónde controla el coste, de las compras a escala a los pedidos "
-            "por app; debajo, dónde añade singularidad, del arábica a los baristas, con el coste extra ilustrativo por taza: 0,20 en café y tueste, 0,50 en "
-            "la tienda, 0,40 en baristas.",
     lk_t="Operaciones: un cambio, dos efectos opuestos (2007)",
     lk_act="Operaciones", lk_move="cafeteras de espresso automáticas; café en bolsas selladas",
     lk_cost="Coste ↓", lk_cost_t="servicio más rápido y barras más eficientes",
@@ -436,17 +312,6 @@ W["es"].update(
               "La ventaja en coste se erosiona en un segmento pequeño; entrantes y generalistas imitan; nicho demasiado estrecho"],
     sh_desc="Descripción: un cuadro de cómo protegen el margen el liderazgo en costes, la diferenciación y el enfoque frente a cada una de las cinco fuerzas, "
             "con los riesgos principales de cada estrategia en la fila inferior.",
-    fs_head="Diferenciación: Starbucks, fuerza a fuerza (hechos del caso)", fs_v="Veredicto",
-    fs_rows=[("Rivalidad", "Dunkin' y el McCafé de McDonald's añadieron bebidas de espresso más baratas: los rivales copiaron el producto visible", "o"),
-             ("Nuevos entrantes", "una marca global y miles de tiendas en las mejores ubicaciones exigen años y mucho capital para igualarlas", "g"),
-             ("Poder de los clientes", "millones de clientes individuales, fieles por costumbre y por la app Rewards; ninguna experiencia equivalente al lado", "g"),
-             ("Poder de los proveedores", "arábica de muchas fincas y comerciantes; si sube el grano, el margen lo absorbe o el cliente fiel paga más", "g"),
-             ("Sustitutivos", "el café en casa con máquinas de cápsulas; Starbucks respondió vendiendo el suyo (VIA soluble, cápsulas K-Cup)", "o")],
-    fs_held="contenida", fs_press="presiona",
-    fs_risk_t="Por dónde se rompió",
-    fs_risk="la imitación y los sustitutivos, los riesgos de la diferenciación de la fila roja del marco; y en la recesión de 2008, un sobreprecio que parecía excesivo",
-    fs_desc="Descripción: las cinco fuerzas en filas, como en el marco; en cada una, un hecho del caso Starbucks y un veredicto: entrantes, proveedores y "
-            "clientes contenidos, rivalidad y sustitutivos presionando; abajo, los riesgos que rompieron la defensa.",
     im_t="Margen por taza de Starbucks si las copias reducen su sobreprecio (€)",
     im_x="sobreprecio sobre los 2,30 € de McCafé", im_y="margen por taza",
     im_mcc="margen de McCafé", im_zone="gana menos por taza\nque McCafé", im_today="hoy", im_copy="copias",
@@ -467,13 +332,6 @@ W["es"].update(
              ("Más precio, menos valor", "solo es posible con un monopolio"), ("Menos valor, mismo precio", "pierde cuota deprisa")],
     bw_desc="Descripción: el reloj estratégico de Bowman; ocho rutas numeradas salen de la media del mercado, en el centro, con el precio creciendo hacia la "
             "derecha y el valor añadido percibido hacia arriba; las rutas 6 a 8 quedan en el cuarto sombreado de fracaso probable. La lista de la derecha describe cada ruta.",
-    bc_lab={1: "cápsulas", 2: "McCafé", 4: "Starbucks", 5: "tostadores de\nespecialidad", 8: "cadenas intermedias"},
-    bc_list_t="El mercado del café, visto por el cliente",
-    bc_rows=[(1, "Cápsulas de supermercado", "la taza más barata, en casa, sin servicio"), (2, "McCafé", "espresso cerca de la media, a menor precio"),
-             (4, "Starbucks", "más valor percibido, a un precio superior"), (5, "Tostadores de especialidad", "mucho más valor, para entendidos"),
-             (8, "Cadenas intermedias", "precio medio, valor por debajo de la media")],
-    bc_desc="Descripción: el reloj estratégico con el mercado del café: las cápsulas de supermercado en la ruta 1, McCafé en la 2, Starbucks en la 4, los "
-            "tostadores de especialidad en la 5 y las cadenas intermedias en la 8, en el cuarto de fracaso.",
     vf_x="Índice de precio (cafetería media 2,50 € = 100)", vf_y="índice de valor percibido",
     vf_good="mejor valor: gana cuota", vf_bad="peor valor: pierde cuota", vf_mkt="mercado",
     vf_pts=["McCafé 1,03", "Starbucks 1,07", "2008: 0,93", "Intermedia 0,90"],
@@ -513,29 +371,6 @@ def fig_chain(L):
     return s.render()
 
 
-def ex_chain(L):
-    """Case: Starbucks' chain; where it controls cost (above) and where it builds uniqueness (below), with the extra € per cup."""
-    w = W[L]
-    s = Svg(640, 330, w["sc_desc"])
-    s.text(320, 15, w["sc_t"], size=11, bold=True)
-    for i in range(5):
-        x, bw = 20 + i * 120, 116
-        s.box(x, 26, bw, 58, w["sc_cost"][i], tone="blue", size=10)
-        s.arrow(x + bw / 2, 85, x + bw / 2, 99, color="blue", sw=1.2)
-        _chev(s, x, 102, bw, 40, w["ch_acts"][i], i == 0)
-        s.arrow(x + bw / 2, 143, x + bw / 2, 157, color="purple", sw=1.2)
-        s.box(x, 159, bw, 58, w["sc_uniq"][i], tone="purple", size=10)
-    # extra cost per cup, under the activities that carry it (inbound + operations share the beans and roasting)
-    tags = [(20 + 236 / 2 + 2, money(L, 0.20, sign=True) + " " + w["sc_tag"][0], "orange"), (260 + 58, money(L, 0.50, sign=True) + " " + w["sc_tag"][1], "orange"),
-            (380 + 58, w["sc_tag"][2], "grey"), (500 + 58, money(L, 0.40, sign=True) + " " + w["sc_tag"][3], "orange")]
-    s.line(26, 232, 250, 232, color="orange", sw=1.2)
-    for x, t, tone in tags:
-        s.pill(x, 223, t, tone=tone, size=9.5, anchor="middle", h=18)
-    s.box(20, 252, 600, 40, w["sc_sum"], tone="orange", size=10.5)
-    s.legend(20, 318, [("blue", w["sc_lc"]), ("purple", w["sc_lu"])])
-    return s.render()
-
-
 def ex_linkage(L):
     """Case: one change in operations (automatic machines, sealed bags) lowers cost and uniqueness; how many cups the saving can afford to lose."""
     w = W[L]
@@ -569,22 +404,6 @@ def fig_shields(L):
     s.box(20, 259, 110, 76, w["sh_risk_t"], tone="solid_red", bold=True, size=11)
     for x, r in zip(xs, w["sh_risks"]):
         s.box(x, 259, 158, 76, r, tone="red", size=9.5)
-    return s.render()
-
-
-def ex_forces(L):
-    """Case: Starbucks' differentiation force by force, with a verdict per force and the breach in the bottom row."""
-    w = W[L]
-    s = Svg(640, 334, w["fs_desc"])
-    s.box(136, 6, 384, 30, w["fs_head"], tone="purple", bold=True, size=11)
-    s.box(528, 6, 92, 30, w["fs_v"], tone="grey", bold=True, size=11)
-    for i, (force, fact, v) in enumerate(w["fs_rows"]):
-        y = 42 + i * 46
-        s.box(20, y, 110, 42, force, tone="grey", bold=True, size=10.5)
-        s.box(136, y, 384, 42, fact, tone="white", size=10, align="start", pad=18)
-        s.box(528, y, 92, 42, w["fs_held"] if v == "g" else w["fs_press"], tone="green" if v == "g" else "orange", bold=True, size=10.5)
-    s.box(20, 276, 110, 52, w["fs_risk_t"], tone="solid_red", bold=True, size=10.5)
-    s.box(136, 276, 484, 52, w["fs_risk"], tone="red", size=10.5, pad=16)
     return s.render()
 
 
@@ -687,19 +506,6 @@ def fig_clock(L):
     return s.render()
 
 
-def ex_clock(L):
-    """Case: the coffee market on the clock; each player is a route from the average cup."""
-    w = W[L]
-    s = Svg(640, 330, w["bc_desc"])
-    _clock(s, w, w["bc_lab"], grey=(3, 6, 7))
-    s.text(512, 18, w["bc_list_t"], size=11.5, bold=True)
-    for i, (n, t, d) in enumerate(w["bc_rows"]):
-        y, tone = 32 + i * 56, _tone_of(n)
-        _dot(s, 378, y + 22, 11, tone, str(n), 10.5)
-        s.box(396, y, 234, 46, d, title=t, tone=tone, size=10, title_size=11, align="start", pad=8)
-    return s.render()
-
-
 def ex_vfm(L):
     """Case: value for money with price and perceived-value indices (average café = 100); Starbucks drifts from route 4 towards 6."""
     w = W[L]
@@ -748,26 +554,6 @@ W["en"].update(
     cv_desc="Description: a schematic strategy canvas with six factors scored 0 to 5; the industry's curve is high on price and on the factors it takes for "
             "granted or over-serves; the new curve drops those and rises on a factor buyers want more of and on one nobody offers yet. Below, the four ERRC "
             "questions and their effect on cost and value.",
-    # ---- 6.5 case: Luckin against Starbucks in China
-    lc_t="Strategy canvas: coffee chains in China (illustrative scores 0–5)",
-    lc_f=["Price", "Seats: the\nthird place", "Store size\nand rent", "Barista\nservice", "Coffee\nquality", "Pickup and\ndelivery",
-          "Ordering by\napp, coupons", "New\nflavours"],
-    lc_a=["reduce", "eliminate", "reduce", "reduce", "keep", "raise", "create", "raise"],
-    lc_sb="Starbucks: the third-place curve", lc_lk="Luckin: the app-only curve",
-    lc_desc="Description: strategy canvas of Starbucks and Luckin Coffee in China with illustrative scores; Starbucks is high on price, seats, store size and "
-            "barista service; Luckin is low there and high on pickup and delivery, app ordering with coupons and new flavours; coffee quality is similar.",
-    le_t="ERRC: Luckin's four actions against Starbucks",
-    le_cells=[("Eliminate", "red", "the café to stay in: seats, the third place; cash and counter orders"),
-              ("Raise", "green", "convenience: pickup in minutes, delivery, stores near offices"),
-              ("Reduce", "orange", "price, through app coupons; store size and rent; barista work"),
-              ("Create", "blue", "ordering only by app, with personal coupons; a stream of new drinks")],
-    le_cost="cost ↓", le_val="buyer value ↑",
-    le_who="New demand: office workers for whom Starbucks was too dear or too slow",
-    le_wt="Cost per cup (€, illustrative)",
-    le_bars=["Starbucks", "eliminate:\nthe café", "reduce:\nbaristas", "create:\napp, delivery", "Luckin"],
-    le_box="At **€2.60**, 26% below Starbucks: margin **€0.50** (19%) against €0.70 (20%), on a cost 25% lower",
-    le_desc="Description: left, Luckin's ERRC grid against Starbucks; right, an illustrative waterfall of cost per cup from Starbucks' 2.80 euros: "
-            "eliminating the café saves 0.50, reducing barista work 0.30, and the app and delivery add 0.10, giving 2.10; at a price of 2.60 the margin is 0.50.",
     # ---- 6.6 life cycle: framework
     lf_names=["Emerging", "Growth", "Maturity", "Decline"], lf_sales="industry\nsales", lf_time="time →", lf_strat="Strategy",
     lf_feats=["high start-up costs, slow demand, uncertain technology and standards, high risk",
@@ -790,24 +576,6 @@ W["en"].update(
              ("Harvest or sell?", "grey", "present value of the cash still to come against the offer today (5.4.1)")],
     dm_desc="Description: the decline matrix, industry structure (favourable or unfavourable decline) against the company's strengths to stay, giving "
             "leadership or niche, harvest, and quick divestment; right, the signs of a favourable and an unfavourable decline and the harvest-or-sell test.",
-    # ---- 6.6 case: Starbucks through the cycle
-    sl_years=["1971–1987", "1987–2007", "US, from 2008", "some formats"], sl_sales="coffee-shop\nsales (US)",
-    sl_facts=["specialty coffee is a niche; Starbucks sells beans in Seattle (1971); Schultz brings the Milan espresso bar and buys it (1987)",
-              "builds the brand and the stores: listed in 1992, about 15,000 stores by 2007, outside North America from 1996",
-              "about 600 US stores closed (2008); the experience restored; growth sought in China, in coffee for home, in the app",
-              "not coffee shops but one format: mall tea shops; Teavana bought in 2012, its stores closed from 2017"],
-    sl_fit_t="What fitted the stage",
-    sl_fits=["create the category: the Italian coffee bar, adapted for the US", "grow the brand and the capacity faster than rivals",
-             "defend the premium, then redirect: abroad and new channels", "exit early from the declining format (next slide)"],
-    sl_desc="Description: the life-cycle curve of US coffee-shop sales with Starbucks' history under each stage: emerging 1971 to 1987, growth 1987 to 2007, "
-            "maturity in the US from 2008, and decline in one format, mall tea shops; under each, the strategy that fitted the stage.",
-    td_t="Teavana's mall stores in the decline matrix",
-    td_pill="Teavana stores, 2017",
-    td_side=[("Industry: unfavourable decline", "red", "mall traffic kept falling as shopping moved online: a permanent fall, not a recession"),
-             ("Strengths to stay: lacking", "orange", "Starbucks' edge is cafés and coffee, not selling loose tea in shopping malls"),
-             ("Decision: quick divestment", "blue", "close all the Teavana stores early; keep the brand for the teas sold in its cafés and in supermarkets")],
-    td_desc="Description: the decline matrix with Teavana's mall stores placed in the quick-divestment cell, unfavourable decline and no strengths to stay; "
-            "right, the case evidence for each axis and the decision.",
 )
 
 W["es"].update(
@@ -823,26 +591,6 @@ W["es"].update(
     cv_desc="Descripción: un lienzo estratégico esquemático con seis factores puntuados de 0 a 5; la curva del sector es alta en precio y en los factores "
             "que da por hechos o sobreatiende; la curva nueva los abandona y sube en un factor que el cliente quiere más y en otro que nadie ofrece aún. "
             "Debajo, las cuatro preguntas ERRC y su efecto en el coste y el valor.",
-    lc_t="Lienzo estratégico: cadenas de café en China (notas ilustrativas 0–5)",
-    lc_f=["Precio", "Asientos: el\ntercer lugar", "Tamaño de la\ntienda, alquiler", "Servicio\ndel barista", "Calidad\ndel café", "Recogida y\nreparto",
-          "Pedido por\napp, cupones", "Sabores\nnuevos"],
-    lc_a=["reducir", "eliminar", "reducir", "reducir", "mantener", "incrementar", "crear", "incrementar"],
-    lc_sb="Starbucks: la curva del tercer lugar", lc_lk="Luckin: la curva solo app",
-    lc_desc="Descripción: lienzo estratégico de Starbucks y Luckin Coffee en China con notas ilustrativas; Starbucks puntúa alto en precio, asientos, tamaño "
-            "de tienda y servicio del barista; Luckin puntúa bajo ahí y alto en recogida y reparto, pedido por app con cupones y sabores nuevos; la calidad del café es similar.",
-    le_t="ERRC: las cuatro acciones de Luckin frente a Starbucks",
-    le_cells=[("Eliminar", "red", "la cafetería para quedarse: asientos, el tercer lugar; el efectivo y el pedido en barra"),
-              ("Incrementar", "green", "la comodidad: recogida en minutos, reparto, tiendas junto a las oficinas"),
-              ("Reducir", "orange", "el precio, con cupones en la app; el tamaño de tienda y el alquiler; el trabajo del barista"),
-              ("Crear", "blue", "el pedido solo por app, con cupones personales; un flujo de bebidas nuevas")],
-    le_cost="coste ↓", le_val="valor para el cliente ↑",
-    le_who="Demanda nueva: oficinistas para quienes Starbucks era demasiado caro o lento",
-    le_wt="Coste por taza (€, ilustrativo)",
-    le_bars=["Starbucks", "eliminar:\nla cafetería", "reducir:\nbaristas", "crear: app,\nreparto", "Luckin"],
-    le_box="A **2,60 €**, un 26% menos que Starbucks: margen de **0,50 €** (19%) frente a 0,70 € (20%), con un coste un 25% menor",
-    le_desc="Descripción: a la izquierda, la matriz ERRC de Luckin frente a Starbucks; a la derecha, una cascada ilustrativa del coste por taza desde los "
-            "2,80 euros de Starbucks: eliminar la cafetería ahorra 0,50, reducir el trabajo del barista 0,30, y la app y el reparto suman 0,10, hasta 2,10; "
-            "a un precio de 2,60 el margen es 0,50.",
     lf_names=["Emergente", "Crecimiento", "Madurez", "Declive"], lf_sales="ventas del\nsector", lf_time="tiempo →", lf_strat="Estrategia",
     lf_feats=["costes de arranque altos, demanda lenta, tecnología y estándares inciertos, riesgo alto",
               "las ventas crecen deprisa; llegan rivales, pero hay sitio para todos; el momento de construir marca",
@@ -865,24 +613,6 @@ W["es"].update(
              ("¿Cosechar o vender?", "grey", "valor actual de la caja que aún queda frente a la oferta de hoy (5.4.1)")],
     dm_desc="Descripción: la matriz del declive, estructura del sector (declive favorable o desfavorable) frente a las fortalezas de la empresa para quedarse, "
             "que da liderazgo o nicho, cosecha y desinversión rápida; a la derecha, las señales de un declive favorable y de uno desfavorable y la prueba de cosechar o vender.",
-    sl_years=["1971–1987", "1987–2007", "EE. UU., desde 2008", "algunos formatos"], sl_sales="ventas de\ncafeterías (EE. UU.)",
-    sl_facts=["el café de especialidad es un nicho; Starbucks vende café en grano en Seattle (1971); Schultz trae el bar de espresso de Milán y la compra (1987)",
-              "construye la marca y las tiendas: sale a bolsa en 1992, unas 15.000 tiendas en 2007, fuera de Norteamérica desde 1996",
-              "cierra unas 600 tiendas en EE. UU. (2008); recupera la experiencia; busca crecer en China, en el café para casa, en la app",
-              "no las cafeterías sino un formato: tiendas de té en centros comerciales; compra Teavana en 2012 y cierra sus tiendas desde 2017"],
-    sl_fit_t="Lo que encajaba",
-    sl_fits=["crear la categoría: el bar de café italiano, adaptado a EE. UU.", "hacer crecer la marca y la capacidad más deprisa que los rivales",
-             "defender el sobreprecio y después reorientarse: exterior y canales nuevos", "salir pronto del formato en declive (diapositiva siguiente)"],
-    sl_desc="Descripción: la curva del ciclo de vida de las ventas de cafeterías en EE. UU. con la historia de Starbucks bajo cada etapa: emergente de 1971 a "
-            "1987, crecimiento de 1987 a 2007, madurez en EE. UU. desde 2008 y declive en un formato, las tiendas de té en centros comerciales; debajo, la "
-            "estrategia que encajaba en cada etapa.",
-    td_t="Las tiendas de Teavana en la matriz del declive",
-    td_pill="tiendas Teavana, 2017",
-    td_side=[("Sector: declive desfavorable", "red", "cada vez menos gente en los centros comerciales, con las compras pasando a internet: una caída permanente, no una recesión"),
-             ("Fortalezas para quedarse: ninguna", "orange", "la ventaja de Starbucks está en las cafeterías y el café, no en vender té a granel en centros comerciales"),
-             ("Decisión: desinversión rápida", "blue", "cerrar pronto todas las tiendas Teavana y conservar la marca para los tés de sus cafeterías y de los supermercados")],
-    td_desc="Descripción: la matriz del declive con las tiendas de Teavana en la celda de desinversión rápida, declive desfavorable y sin fortalezas para "
-            "quedarse; a la derecha, la evidencia del caso para cada eje y la decisión.",
 )
 
 
@@ -928,54 +658,6 @@ def fig_canvas(L):
         s.box(x, 236, 146, 64, q, title=t, tone=tone, size=10, title_size=11)
         s.text(x + 73, 314, e, size=10, bold=True, color=tone)
     s.text(320, 334, w["cv_sum"], size=10, color="fg", bold=True)
-    return s.render()
-
-
-def ex_canvas(L):
-    """Case: Starbucks' and Luckin's value curves in China; Luckin diverges where Starbucks invests most."""
-    w = W[L]
-    s = Svg(640, 276, w["lc_desc"])
-    s.text(330, 16, w["lc_t"], size=11, bold=True)
-    s.line(64, 36, 88, 36, color="red", sw=2, dash="6 4")
-    s.text(94, 40, w["lc_sb"], size=10, color="red", anchor="start", bold=True)
-    s.line(380, 36, 404, 36, color="blue", sw=2.6)
-    s.text(410, 40, w["lc_lk"], size=10, color="blue", anchor="start", bold=True)
-    _canvas(s, w, w["lc_f"], w["lc_a"], [([4.5, 5, 4.5, 4, 4, 1.5, 2.5, 2.5], "red", "6 4", 2, False),
-                                         ([2, 0.5, 1, 1.5, 3.5, 5, 5, 4.5], "blue", None, 2.6, True)], 52, 628, 202, 28)
-    return s.render()
-
-
-def ex_errc(L):
-    """Case: Luckin's ERRC grid against Starbucks and the cost per cup it gives (illustrative, from the pilot's split of Starbucks' cost)."""
-    w = W[L]
-    s = Svg(640, 330, w["le_desc"])
-    s.text(170, 16, w["le_t"], size=11, bold=True)
-    for i, (t, tone, d) in enumerate(w["le_cells"]):
-        x, y = 20 + (i % 2) * 156, 28 + (i // 2) * 98
-        s.box(x, y, 150, 92, d, title=t, tone=tone, size=10, title_size=11)
-    s.text(95, 238, w["le_cost"], size=10.5, bold=True, color="orange")
-    s.text(251, 238, w["le_val"], size=10.5, bold=True, color="green")
-    s.box(20, 250, 306, 44, w["le_who"], tone="grey", size=10)
-    s.text(490, 16, w["le_wt"], size=11, bold=True)
-    base, k = 218, 60
-    bars = [(2.80, "tot", "purple"), (-0.50, "d", "red"), (-0.30, "d", "orange"), (0.10, "d", "blue"), (2.10, "tot", "blue")]
-    lvl = 0
-    for i, ((v, kind, c), lab) in enumerate(zip(bars, w["le_bars"])):
-        x = 350 + i * 56
-        a, b = (0, v) if kind == "tot" else (lvl, lvl + v)
-        lvl = b
-        top, bot = base - max(a, b) * k, base - min(a, b) * k
-        if kind == "tot":
-            s.rect(x, top, 42, bot - top, fill=c, stroke=c, rx=2, opacity=0.85)
-            s.text(x + 21, top - 6, money(L, v), size=10.5, bold=True, color=c)
-        else:
-            s.rect(x, top, 42, bot - top, fill=c + "_s", stroke=c, rx=2)
-            s.text(x + 21, top - 6, money(L, v, sign=True), size=10, bold=True, color=c)
-        if i < len(bars) - 1:
-            s.line(x + 42, base - lvl * k, x + 56, base - lvl * k, color="muted", sw=1, dash="2 2")
-        s.text(x + 21, base + 14, lab, size=9.5, color="fg", bold=kind == "tot")
-    s.line(344, base, 630, base, color="muted")
-    s.box(344, 262, 286, 54, w["le_box"], tone="blue", size=10)
     return s.render()
 
 
@@ -1026,31 +708,508 @@ def fig_decline_fw(L):
     return s.render()
 
 
-def ex_cycle(L):
-    """Case: Starbucks' history on the life-cycle curve; facts and the strategy that fitted each stage."""
+# ====================================================================== case slides that show the case in another visual form
+# (the framework figure of each step stays the only drawing in the framework's own layout)
+W["en"].update(
+    # ---- 6.1 placing the case: a two-question tree
+    tr_root="How does it win buyers?", tr_h=["1. Source of the advantage", "2. Scope", "Who sits there"],
+    tr_src=["Lower cost", "Uniqueness", "Neither"],
+    tr_scope=[("Whole market", "cost leadership"), ("One segment", "cost focus"), ("Whole market", "differentiation"),
+              ("One segment", "differentiation focus")],
+    tr_leaves=[("McCafé", "espresso drinks at fast-food prices, on machines in restaurants it already runs"),
+               ("Supermarket capsules", "the cheapest decent cup, for people who drink coffee at home"),
+               ("Starbucks", "the third place, beans it roasts itself, baristas, a premium price"),
+               ("Specialty roasters", "single-origin beans and slow brewing for connoisseurs")],
+    tr_mid=("Mid-market chains: stuck in the middle", "an average price for an ordinary experience: no cost gap and no premium"),
+    tr_desc="Description: a tree that places each coffee player with two questions. Lower cost and the whole market: McCafé, cost leadership. "
+            "Lower cost and one segment: supermarket capsules, cost focus. Uniqueness and the whole market: Starbucks, differentiation. Uniqueness "
+            "and one segment: specialty roasters, differentiation focus. Neither: mid-market chains, stuck in the middle.",
+    # ---- 6.1 two levers: gaps against the average café
+    gp_t="Price and unit cost against the average café (€ per cup)",
+    gp_rows=[("McCafé", "lever: cost"), ("Starbucks", "lever: price"), ("Mid-market chain", "no lever")],
+    gp_price="price", gp_cost="unit cost", gp_zero="average café", gp_mh="Margin per cup",
+    gp_m="%s against %s", gp_f="price gap − cost gap",
+    gp_desc="Description: for each player, two bars measured from the average café (price 2.50, unit cost 2.10 euros): McCafé's price is 0.20 lower "
+            "and its cost 0.40 lower, so its margin is 0.20 higher; Starbucks' price is 1.00 higher and its cost 0.70 higher, margin 0.30 higher; the "
+            "mid-market chain's price is the same and its cost 0.20 higher, margin 0.20 lower.",
+    # ---- 6.2 uniqueness drivers: the buyer's line of sight
+    si_t="Starbucks' cup: what the buyer sees, and what runs out of sight",
+    si_up="In sight: where Starbucks spends (uniqueness drivers)",
+    si_spend=[("the coffee", "only arabica, bought under its own sourcing rules and roasted to its recipe"),
+              ("the store", "company-run cafés in busy places: the third place"),
+              ("the barista", "trained baristas make each drink to order")],
+    si_sum=("= %s a cup", "paid by a %s premium over McCafé's plain cup"),
+    si_line="the buyer's line of sight",
+    si_down="Out of sight: where it saves (cost drivers)",
+    si_save=[("Inbound logistics", "buys at scale, often on long-term contracts"), ("Operations", "large roasting plants supply all the stores"),
+             ("Outbound logistics", "stores clustered in each city share deliveries"),
+             ("Marketing", "little paid advertising: the store and the cup do that job")],
+    si_rule="Spend where the buyer looks, save where the buyer does not",
+    si_desc="Description: a line of sight splits Starbucks' activities in two. Above it, where the buyer sees the uniqueness, the extra cost per cup over "
+            "McCafé's plain cup: 0.20 euros for the coffee, 0.50 for the store, 0.40 for the barista, 1.10 in all, paid by a 1.20 premium. Below it, "
+            "run for cost: buying at scale, large roasting plants, shared deliveries, little paid advertising.",
+    # ---- 6.3 the five forces pressing on the premium
+    pf_core=("Starbucks' premium", "+%s a cup over McCafé"), pf_shield="loyalty",
+    pf_forces=[("New entrants", "a global brand and thousands of prime stores take years and capital to match", "g"),
+               ("Suppliers", "arabica from many farms and traders; the margin absorbs bean price rises", "g"),
+               ("Buyers", "millions of single buyers, loyal through habit and the Rewards app", "g"),
+               ("Rivals", "Dunkin' and McCafé added espresso drinks at lower prices: the visible product copied", "r"),
+               ("Substitutes", "capsule and pod machines at home; Starbucks answered with its own, VIA and K-Cups", "r")],
+    pf_held="held back", pf_thru="got through",
+    pf_leg=[("green", "held back by loyalty"), ("red", "reached the premium")],
+    pf_desc="Description: Starbucks' premium in the centre, ringed by buyer loyalty, with the five forces around it. New entrants, suppliers and "
+            "buyers are stopped at the ring; rivals that copied the espresso drinks and home substitutes such as capsules break through to the premium.",
+    # ---- 6.4 price against value, player by player
+    db_t="Price index and perceived value index (average café = 100)",
+    db_price="price", db_value="perceived value", db_avg="market average",
+    db_rows=[(2, "McCafé", 92, 95, "Route 2", "similar value, a lower price"),
+             (8, "Mid-market chain", 100, 90, "Route 8", "the same price, less value"),
+             (4, "Starbucks", 140, 150, "Route 4", "more value, a higher price"),
+             (5, "Specialty roasters", 180, 200, "Route 5", "much more value, for one niche")],
+    db_desc="Description: for four coffee players, a dot for the price index and a dot for the perceived value index, average café = 100. McCafé 92 "
+            "and 95, route 2; mid-market chain 100 and 90, route 8; Starbucks 140 and 150, route 4; specialty roasters 180 and 200, route 5. Green "
+            "links: more value than price; red: less.",
+    # ---- 6.5 the canvas as gaps
+    dv_t="Luckin's score minus Starbucks' on each factor (illustrative, 0 to 5)",
+    dv_sb="Starbucks", dv_less="Luckin invests less", dv_more="Luckin invests more",
+    dv_rows=[("Seats: the third place", 5, 0.5, "eliminate"), ("Store size and rent", 4.5, 1, "reduce"), ("Price", 4.5, 2, "reduce"),
+             ("Barista service", 4, 1.5, "reduce"), ("Coffee quality", 4, 3.5, "keep"), ("New flavours", 2.5, 4.5, "raise"),
+             ("Ordering by app, coupons", 2.5, 5, "create"), ("Pickup and delivery", 1.5, 5, "raise")],
+    dv_desc="Description: for eight factors, Starbucks' score on the left and the gap between Luckin's score and Starbucks' as a bar. Luckin is far "
+            "below on seats, store size, price and barista service, where Starbucks scores highest, about level on coffee quality, and far above on "
+            "new flavours, app ordering and pickup and delivery.",
+    # ---- 6.5 ERRC as a cost bridge
+    br_t="Cost per cup, from Starbucks' café to Luckin's app (€, illustrative)",
+    br_rows=[("Starbucks' cup", "the third-place café: seats, large stores, baristas", "tot", "purple"),
+             ("Eliminate", "the café to stay in: seats, the third place; cash and counter orders", "d", "red"),
+             ("Reduce", "store size and rent; barista work", "d", "orange"),
+             ("Raise and create", "pickup in minutes, delivery, app-only ordering, new drinks", "d", "green"),
+             ("Luckin's cup", "a cost 25% lower", "tot", "blue")],
+    br_box="At **%s**, 26%% below Starbucks' %s, Luckin keeps **%s** a cup (19%%) against Starbucks' %s (20%%): new demand from office workers "
+           "who found Starbucks too dear or too slow",
+    br_desc="Description: a horizontal bridge of cost per cup: Starbucks 2.80 euros; eliminating the café saves 0.50; reducing stores and barista work "
+            "saves 0.30; raising and creating convenience, the app and delivery adds 0.10; Luckin 2.10, 25 percent lower. At a price of 2.60 Luckin "
+            "keeps 0.50 a cup.",
+    # ---- 6.6 Starbucks' moves through the stages
+    tl_t="Starbucks, 1971 to 2017: the move that fitted each stage", tl_fit="What fitted",
+    tl_stages=[("Emerging", "blue", "create the category: the Italian coffee bar"),
+               ("Growth", "green", "build the brand and the stores faster than rivals"),
+               ("Maturity (US)", "orange", "defend the premium, then redirect: abroad, home, the app"),
+               ("Decline: one format", "red", "leave the declining format early")],
+    tl_rows=[(0, "1971", "a seller of coffee beans in Seattle"),
+             (1, "1987", "Schultz buys it and turns it into a chain of espresso cafés"),
+             (1, "1992", "listed on the stock market"),
+             (1, "1996", "first stores outside North America"),
+             (1, "2007", "about 15,000 stores; Schultz warns the experience is diluted"),
+             (2, "2008", "about 600 US stores closed; baristas retrained"),
+             (2, "2008 on", "growth sought in China, in coffee for home, in the app"),
+             (3, "2012 to 2017", "buys Teavana for $620m, then closes its mall stores")],
+    tl_desc="Description: a timeline of Starbucks from 1971 to 2017 grouped by stage: emerging, a seller of beans in Seattle; growth, from Schultz's "
+            "espresso cafés in 1987 to about 15,000 stores in 2007; maturity in the US from 2008, stores closed and growth sought in China, at home "
+            "and in the app; decline in one format, Teavana's mall stores. Right, the move that fitted each stage.",
+    # ---- 6.6 Teavana: one business, two answers
+    fk_root=("Teavana", "a tea retailer Starbucks bought in 2012 for $620 million"),
+    fk_a=("Its mall stores", [("Industry: unfavourable decline", "mall traffic falling for good, not a recession", "red"),
+                              ("Strengths to stay: lacking", "Starbucks' edge is cafés, not loose tea in malls", "orange")],
+          ("Quick divestment", "all the stores closed from 2017, early", "solid_red")),
+    fk_b=("Its tea brand", [("Fits the cafés", "teas sold with the drinks in every Starbucks", "green"),
+                            ("Fits the shelves", "packaged teas sold in supermarkets", "green")],
+          ("Kept", "the brand lives on where Starbucks is strong", "solid_green")),
+    fk_note="The decline matrix judges each business or format, not the whole company",
+    fk_desc="Description: Teavana splits in two. Its mall stores face an unfavourable decline, mall traffic falling for good, and Starbucks lacks the "
+            "strengths to stay, so they are divested quickly, closed from 2017. Its tea brand fits Starbucks' cafés and supermarket shelves, so it is kept.",
+)
+
+W["es"].update(
+    tr_root="¿Cómo gana clientes?", tr_h=["1. Fuente de la ventaja", "2. Ámbito", "Quién está ahí"],
+    tr_src=["Coste más bajo", "Singularidad", "Ninguna"],
+    tr_scope=[("Todo el mercado", "liderazgo en costes"), ("Un segmento", "enfoque en costes"), ("Todo el mercado", "diferenciación"),
+              ("Un segmento", "enfoque en diferenciación")],
+    tr_leaves=[("McCafé", "espresso a precio de comida rápida, con máquinas en restaurantes que ya tiene"),
+               ("Cápsulas de supermercado", "la taza decente más barata, para quien toma el café en casa"),
+               ("Starbucks", "el tercer lugar, café que tuesta ella misma, baristas, un precio superior"),
+               ("Tostadores de especialidad", "granos de origen único y métodos lentos para entendidos")],
+    tr_mid=("Cadenas intermedias: a mitad de camino", "precio medio por una experiencia corriente: ni ventaja de coste ni sobreprecio"),
+    tr_desc="Descripción: un árbol que sitúa a cada competidor del café con dos preguntas. Coste más bajo y todo el mercado: McCafé, liderazgo en "
+            "costes. Coste más bajo y un segmento: las cápsulas de supermercado, enfoque en costes. Singularidad y todo el mercado: Starbucks, "
+            "diferenciación. Singularidad y un segmento: los tostadores de especialidad, enfoque en diferenciación. Ninguna: las cadenas intermedias, "
+            "a mitad de camino.",
+    gp_t="Precio y coste unitario frente a la cafetería media (€ por taza)",
+    gp_rows=[("McCafé", "palanca: coste"), ("Starbucks", "palanca: precio"), ("Cadena intermedia", "sin palanca")],
+    gp_price="precio", gp_cost="coste unitario", gp_zero="cafetería media", gp_mh="Margen por taza",
+    gp_m="%s frente a %s", gp_f="dif. de precio − dif. de coste",
+    gp_desc="Descripción: para cada competidor, dos barras medidas desde la cafetería media (precio 2,50 y coste unitario 2,10 euros): McCafé tiene "
+            "un precio 0,20 menor y un coste 0,40 menor, así que su margen es 0,20 mayor; Starbucks, un precio 1,00 mayor y un coste 0,70 mayor, "
+            "margen 0,30 mayor; la cadena intermedia, el mismo precio y un coste 0,20 mayor, margen 0,20 menor.",
+    si_t="La taza de Starbucks: lo que ve el cliente y lo que queda fuera de su vista",
+    si_up="A la vista: donde Starbucks gasta (inductores de singularidad)",
+    si_spend=[("el café", "solo arábica, comprado con sus propias normas y tostado con su receta"),
+              ("la tienda", "cafeterías propias en zonas de paso: el tercer lugar"),
+              ("el barista", "baristas formados preparan cada bebida al momento")],
+    si_sum=("= %s por taza", "lo paga un sobreprecio de %s sobre la taza básica de McCafé"),
+    si_line="la línea de visión del cliente",
+    si_down="Fuera de la vista: donde ahorra (inductores de coste)",
+    si_save=[("Logística interna", "compra a escala, a menudo con contratos a largo plazo"), ("Operaciones", "grandes plantas de tueste para todas las tiendas"),
+             ("Logística externa", "tiendas agrupadas en cada ciudad que comparten entregas"),
+             ("Marketing", "poca publicidad pagada: la tienda y el vaso hacen ese trabajo")],
+    si_rule="Gastar donde el cliente mira, ahorrar donde no mira",
+    si_desc="Descripción: una línea de visión divide en dos las actividades de Starbucks. Arriba, donde el cliente ve la singularidad, el coste extra por "
+            "taza sobre la taza básica de McCafé: 0,20 euros del café, 0,50 de la tienda, 0,40 del barista, 1,10 en total, que paga un sobreprecio de "
+            "1,20. Abajo, gestionado para el coste: compras a escala, grandes plantas de tueste, entregas compartidas, poca publicidad pagada.",
+    pf_core=("El sobreprecio de Starbucks", "+%s por taza sobre McCafé"), pf_shield="fidelidad",
+    pf_forces=[("Nuevos entrantes", "una marca global y miles de tiendas en las mejores zonas exigen años y capital para igualarlas", "g"),
+               ("Proveedores", "arábica de muchas fincas y comerciantes; el margen absorbe las subidas del grano", "g"),
+               ("Clientes", "millones de clientes individuales, fieles por costumbre y por la app Rewards", "g"),
+               ("Rivales", "Dunkin' y McCafé añadieron espresso más barato: copiaron el producto visible", "r"),
+               ("Sustitutivos", "máquinas de cápsulas en casa; Starbucks respondió con las suyas, VIA y K-Cup", "r")],
+    pf_held="contenidos", pf_thru="lo atraviesan",
+    pf_leg=[("green", "contenidas por la fidelidad"), ("red", "llegan al sobreprecio")],
+    pf_desc="Descripción: el sobreprecio de Starbucks en el centro, rodeado por la fidelidad de sus clientes, con las cinco fuerzas alrededor. Los "
+            "nuevos entrantes, los proveedores y los clientes se detienen en el anillo; los rivales que copiaron el espresso y los sustitutivos para "
+            "casa, como las cápsulas, lo atraviesan y llegan al sobreprecio.",
+    db_t="Índice de precio e índice de valor percibido (cafetería media = 100)",
+    db_price="precio", db_value="valor percibido", db_avg="media del mercado",
+    db_rows=[(2, "McCafé", 92, 95, "Ruta 2", "valor similar, precio menor"),
+             (8, "Cadena intermedia", 100, 90, "Ruta 8", "el mismo precio, menos valor"),
+             (4, "Starbucks", 140, 150, "Ruta 4", "más valor, precio mayor"),
+             (5, "Tostadores de especialidad", 180, 200, "Ruta 5", "mucho más valor, para un nicho")],
+    db_desc="Descripción: para cuatro competidores del café, un punto para el índice de precio y otro para el de valor percibido, cafetería media = "
+            "100. McCafé 92 y 95, ruta 2; cadena intermedia 100 y 90, ruta 8; Starbucks 140 y 150, ruta 4; tostadores de especialidad 180 y 200, "
+            "ruta 5. Enlace verde: más valor que precio; rojo: menos.",
+    dv_t="Nota de Luckin menos nota de Starbucks en cada factor (ilustrativo, 0 a 5)",
+    dv_sb="Starbucks", dv_less="Luckin invierte menos", dv_more="Luckin invierte más",
+    dv_rows=[("Asientos: el tercer lugar", 5, 0.5, "eliminar"), ("Tamaño de tienda, alquiler", 4.5, 1, "reducir"), ("Precio", 4.5, 2, "reducir"),
+             ("Servicio del barista", 4, 1.5, "reducir"), ("Calidad del café", 4, 3.5, "mantener"), ("Sabores nuevos", 2.5, 4.5, "incrementar"),
+             ("Pedido por app, cupones", 2.5, 5, "crear"), ("Recogida y reparto", 1.5, 5, "incrementar")],
+    dv_desc="Descripción: para ocho factores, la nota de Starbucks a la izquierda y la diferencia entre la nota de Luckin y la de Starbucks como barra. "
+            "Luckin queda muy por debajo en asientos, tamaño de tienda, precio y servicio del barista, donde Starbucks puntúa más alto, casi igual en "
+            "calidad del café, y muy por encima en sabores nuevos, pedido por app y recogida y reparto.",
+    br_t="Coste por taza, de la cafetería de Starbucks a la app de Luckin (€, ilustrativo)",
+    br_rows=[("Taza de Starbucks", "la cafetería tercer lugar: asientos, tiendas grandes, baristas", "tot", "purple"),
+             ("Eliminar", "la cafetería para quedarse: asientos, el tercer lugar; efectivo y pedido en barra", "d", "red"),
+             ("Reducir", "tamaño de tienda y alquiler; trabajo del barista", "d", "orange"),
+             ("Incrementar y crear", "recogida en minutos, reparto, pedido solo por app, bebidas nuevas", "d", "green"),
+             ("Taza de Luckin", "un coste un 25% menor", "tot", "blue")],
+    br_box="A **%s**, un 26%% menos que los %s de Starbucks, Luckin gana **%s** por taza (19%%) frente a %s (20%%): demanda nueva de oficinistas "
+           "para quienes Starbucks era demasiado caro o lento",
+    br_desc="Descripción: un puente horizontal del coste por taza: Starbucks 2,80 euros; eliminar la cafetería ahorra 0,50; reducir tiendas y trabajo "
+            "del barista ahorra 0,30; incrementar y crear comodidad, la app y el reparto suma 0,10; Luckin 2,10, un 25 por ciento menos. A un precio "
+            "de 2,60, Luckin gana 0,50 por taza.",
+    tl_t="Starbucks, de 1971 a 2017: el movimiento que encajaba en cada etapa", tl_fit="Lo que encajaba",
+    tl_stages=[("Emergente", "blue", "crear la categoría: el bar de café italiano"),
+               ("Crecimiento", "green", "construir la marca y las tiendas más deprisa que los rivales"),
+               ("Madurez (EE. UU.)", "orange", "defender el sobreprecio y reorientarse: exterior, casa, la app"),
+               ("Declive: un formato", "red", "salir pronto del formato en declive")],
+    tl_rows=[(0, "1971", "vende café en grano en Seattle"),
+             (1, "1987", "Schultz la compra y la convierte en una cadena de cafeterías"),
+             (1, "1992", "sale a bolsa"),
+             (1, "1996", "primeras tiendas fuera de Norteamérica"),
+             (1, "2007", "unas 15.000 tiendas; Schultz avisa de que la experiencia se diluye"),
+             (2, "2008", "cierra unas 600 tiendas en EE. UU.; vuelve a formar a los baristas"),
+             (2, "desde 2008", "busca crecer en China, en el café para casa, en la app"),
+             (3, "2012 a 2017", "compra Teavana por 620 millones de dólares y cierra sus tiendas")],
+    tl_desc="Descripción: una línea de tiempo de Starbucks de 1971 a 2017 agrupada por etapas: emergente, vende café en grano en Seattle; "
+            "crecimiento, de las cafeterías de espresso de Schultz en 1987 a unas 15.000 tiendas en 2007; madurez en EE. UU. desde 2008, cierre de "
+            "tiendas y crecimiento buscado en China, en casa y en la app; declive de un formato, las tiendas de Teavana. A la derecha, el movimiento "
+            "que encajaba en cada etapa.",
+    fk_root=("Teavana", "cadena de tiendas de té que Starbucks compró en 2012 por 620 millones de dólares"),
+    fk_a=("Sus tiendas en centros comerciales", [("Sector: declive desfavorable", "cada vez menos gente en los centros comerciales, para siempre", "red"),
+                                              ("Fortalezas: ninguna", "la ventaja de Starbucks son las cafeterías, no el té a granel", "orange")],
+          ("Desinversión rápida", "cierra todas las tiendas desde 2017, pronto", "solid_red")),
+    fk_b=("Su marca de té", [("Encaja en las cafeterías", "tés vendidos con las bebidas en cada Starbucks", "green"),
+                             ("Encaja en los lineales", "tés envasados en los supermercados", "green")],
+          ("Se queda", "la marca vive donde Starbucks es fuerte", "solid_green")),
+    fk_note="La matriz del declive juzga cada negocio o formato, no la empresa entera",
+    fk_desc="Descripción: Teavana se divide en dos. Sus tiendas en centros comerciales sufren un declive desfavorable, con cada vez menos visitantes "
+            "para siempre, y Starbucks no tiene fortalezas para quedarse, así que se desinvierte deprisa: cierran desde 2017. Su marca de té encaja en "
+            "las cafeterías y en los lineales del supermercado, así que se queda.",
+)
+
+
+def _elbow(s, x1, y1, x2, y2, color="muted", sw=1.3):
+    xm = (x1 + x2) / 2
+    s.path("M%.1f,%.1f H%.1f V%.1f H%.1f" % (x1, y1, xm, y2, x2 - 2), color=color, sw=sw, head="end")
+
+
+def ex_tree(L):
+    """Case: two questions (source of the advantage, then scope) place each coffee player; Starbucks' path in purple."""
     w = W[L]
-    s = Svg(640, 338, w["sl_desc"])
-    xs = [20, 169, 318, 467, 610]
-    _life_curve(s, w["sl_sales"], (28, 86))
-    for i, nm in enumerate(w["lf_names"]):
-        cx = (xs[i] + xs[i + 1] - 6) / 2 + 3
-        s.text(cx, 22, nm, size=12, bold=True)
-        s.text(cx, 36, w["sl_years"][i], size=10, color="muted")
-    s.text(616, 144, w["lf_time"], size=10, color="muted", anchor="end")
-    for i in range(4):
-        x = xs[i]
-        s.box(x, 152, 143, 98, w["sl_facts"][i], tone="orange", size=9.5)
-        s.box(x, 258, 143, 76, w["sl_fits"][i], title=w["sl_fit_t"], tone="blue", size=9.5, title_size=10)
+    s = Svg(640, 330, w["tr_desc"])
+    for x, h in zip((170, 309, 514), w["tr_h"]):
+        s.text(x, 16, h, size=10.5, bold=True, color="muted")
+    ys = [52, 112, 182, 242]                       # leaves and scope nodes
+    ysrc = [(ys[0] + ys[1]) / 2, (ys[2] + ys[3]) / 2, 302]
+    yroot = 182
+    s.box(12, yroot - 30, 92, 60, w["tr_root"], tone="grey", bold=True, size=10.5)
+    tones = ["blue", "purple", "red"]
+    for i, (lab, y) in enumerate(zip(w["tr_src"], ysrc)):
+        hi = i == 1
+        _elbow(s, 104, yroot, 122, y, color="purple" if hi else "muted", sw=2 if hi else 1.3)
+        s.box(122, y - 17, 96, 34, lab, tone=tones[i], bold=True, size=10.5, dash=i == 2, sw=2 if hi else 1.2)
+    for j, ((sc, strat), y) in enumerate(zip(w["tr_scope"], ys)):
+        src_y = ysrc[j // 2]
+        hi = j == 2
+        tone = "blue" if j < 2 else "purple"
+        _elbow(s, 218, src_y, 236, y, color="purple" if hi else "muted", sw=2 if hi else 1.3)
+        s.box(236, y - 22, 146, 44, strat, title=sc, tone=tone, size=9.5, title_size=10.5, sw=2 if hi else 1.2)
+        s.arrow(382, y, 398, y, color="purple" if hi else "muted", sw=2 if hi else 1.3)
+        t, d = w["tr_leaves"][j]
+        s.box(400, y - 27, 228, 54, d, title=t, tone="white", size=9.5, title_size=11, align="start", pad=12, sw=2.2 if hi else 1.2)
+        if hi:
+            s.rect(400, y - 27, 228, 54, fill="none", stroke="purple", rx=7, sw=2.2)
+    t, d = w["tr_mid"]
+    s.arrow(218, ysrc[2], 234, ysrc[2], color="red", sw=1.3, dash=True)
+    s.box(236, ysrc[2] - 22, 392, 44, d, title=t, tone="red", size=9.5, title_size=10.5, align="start", pad=10)
     return s.render()
 
 
-def ex_decline(L):
-    """Case: Teavana's mall stores placed in the decline matrix, with the evidence for each axis and the decision."""
+def ex_gaps(L):
+    """Case: the two levers as gaps from the average café; McCafé's lever is its cost, Starbucks' its price, the mid-market chain has none."""
     w = W[L]
-    s = Svg(640, 304, w["td_desc"])
-    s.text(270, 20, w["td_t"], size=11.5, bold=True)
-    _decline_matrix(s, w, 130, 32, 290, 200, [["", ""], ["", ""]], size=10.5)
-    s.pill(130 + 290 * 0.75 + 1, 32 + 200 - 32, w["td_pill"], tone="solid_red", size=10, anchor="middle", h=20)
-    for i, (t, tone, d) in enumerate(w["td_side"]):
-        s.box(440, 32 + i * 90, 190, 84, d, title=t, tone=tone, size=10, title_size=10.5)
+    s = Svg(640, 292, w["gp_desc"])
+    s.text(20, 18, w["gp_t"], size=11, bold=True, anchor="start")
+    z, k = 272, 130
+    data = [(-0.20, -0.40, 0.60, "blue", "cost"), (1.00, 0.70, 0.70, "purple", "price"), (0.00, 0.20, 0.20, "red", None)]
+    y0, rs = 50, 74
+    s.line(z, y0 - 6, z, y0 + 3 * rs - 14, color="fg", sw=1.2)
+    for v in (-0.50, 0.50, 1.00):
+        x = z + v * k
+        s.line(x, y0 - 6, x, y0 + 3 * rs - 14, color="light", sw=1, dash="3 3")
+    for v in (-0.50, 0.00, 0.50, 1.00):
+        s.text(z + v * k, y0 + 3 * rs - 2, money(L, v, sign=True) if v else "0", size=9.5, color="muted")
+    s.text(z, y0 + 3 * rs + 14, w["gp_zero"] + " (" + money(L, 2.50) + " / " + money(L, 2.10) + ")", size=9.5, color="muted")
+    s.text(566, 28, w["gp_mh"], size=10.5, bold=True)
+    s.text(566, 42, w["gp_f"], size=9, color="muted")
+    for i, ((name, lever), (dp, dc, m, tone, lv)) in enumerate(zip(w["gp_rows"], data)):
+        y = y0 + i * rs
+        s.text(20, y + 16, name, size=11, bold=True, anchor="start")
+        s.pill(20, y + 26, lever, tone=tone, size=9.5, h=17)
+        for j, (v, kind, c) in enumerate([(dp, "price", "purple"), (dc, "cost", "blue")]):
+            by = y + 4 + j * 24
+            strong = lv == kind
+            if abs(v) > 0.001:
+                x1, x2 = sorted((z, z + v * k))
+                s.rect(x1, by, x2 - x1, 18, fill=c if strong else c + "_s", stroke=c, rx=2, opacity=0.85 if strong else None)
+            else:
+                s.line(z, by, z, by + 18, color=c, sw=3)
+            lab = w["gp_price"] if kind == "price" else w["gp_cost"]
+            txt = (money(L, v, sign=True) if abs(v) > 0.001 else money(L, 0)) + "  " + lab
+            if v < 0:
+                s.text(z + v * k - 5, by + 13, txt, size=9.5, anchor="end", color=c, bold=strong)
+            else:
+                s.text(z + max(v, 0) * k + 6, by + 13, txt, size=9.5, anchor="start", color=c, bold=strong)
+        d = m - 0.40
+        c = "green" if d > 0 else "red"
+        s.text(566, y + 24, money(L, m), size=15, bold=True, color=c)
+        s.text(566, y + 40, w["gp_m"] % (money(L, d, sign=True), money(L, 0.40)), size=9.5, color=c, bold=True)
+    return s.render()
+
+
+def ex_sight(L):
+    """Case: uniqueness drivers in sight (the extra cost per cup), cost drivers out of sight, split by the buyer's line of sight."""
+    w = W[L]
+    s = Svg(640, 322, w["si_desc"])
+    s.text(320, 16, w["si_t"], size=11, bold=True)
+    s.text(20, 38, w["si_up"], size=10.5, bold=True, color="purple", anchor="start")
+    for i, ((t, d), v) in enumerate(zip(w["si_spend"], (0.20, 0.50, 0.40))):
+        s.box(20 + i * 152, 46, 144, 66, d, title=money(L, v, sign=True) + " " + t, tone="purple", size=9.5, title_size=11)
+    s.box(476, 46, 144, 66, w["si_sum"][1] % money(L, 1.20), title=w["si_sum"][0] % money(L, 1.10), tone="solid_orange", size=9.5, title_size=12)
+    s.path("M10,136 C60,128 110,144 160,136 C210,128 260,144 310,136 C360,128 410,144 460,136 C510,128 560,144 630,136 L630,292 L10,292 Z",
+           color="blue_s", fill="blue_s", sw=0)
+    s.line(14, 126, 626, 126, color="muted", sw=1.2, dash="6 4")
+    s.text(626, 121, w["si_line"], size=9.5, color="muted", anchor="end", italic=True)
+    s.text(20, 160, w["si_down"], size=10.5, bold=True, color="blue", anchor="start")
+    for i, (t, d) in enumerate(w["si_save"]):
+        x = 20 + i * 152
+        s.rect(x, 170, 144, 72, fill="white", stroke="blue", rx=7)
+        s.box(x, 170, 144, 72, d, title=t, tone="none", size=9.5, title_size=10.5)
+    s.text(320, 272, w["si_rule"], size=11, bold=True, color="fg")
+    return s.render()
+
+
+def ex_pressure(L):
+    """Case: the five forces against Starbucks' premium; loyalty stops entrants, suppliers and buyers, rivals and substitutes get through."""
+    w = W[L]
+    s = Svg(640, 338, w["pf_desc"])
+    cx, cy = 320, 165
+    ring = (cx - 98, cy - 46, 196, 92)
+    core = (cx - 82, cy - 27, 164, 54)
+    s.rect(*ring, fill="purple_s", stroke="purple", rx=22, sw=1.6, dash="6 4", opacity=0.35)
+    s.text(ring[0] + 14, ring[1] + 13, w["pf_shield"], size=9.5, bold=True, italic=True, color="purple", anchor="start")
+    t, d = w["pf_core"]
+    s.box(*core, d % money(L, 1.20), title=t, tone="purple", size=10, title_size=10.5)
+    boxes = [(10, 6, 200, 72), (220, 6, 200, 72), (430, 6, 200, 72), (10, 246, 222, 72), (408, 246, 222, 72)]
+    order = [1, 0, 2, 3, 4]          # suppliers left, entrants centre, buyers right on top; rivals and substitutes below
+    for (name, fact, v), k in zip(w["pf_forces"], order):
+        x, y, bw, bh = boxes[k]
+        held = v == "g"
+        s.box(x, y, bw, bh, fact, title=name + ": " + (w["pf_held"] if held else w["pf_thru"]), tone="green" if held else "red",
+              size=9.5, title_size=10.5)
+        tx = {0: cx - 70, 1: cx, 2: cx + 70, 3: cx - 50, 4: cx + 50}[k]
+        if held:
+            sx, sy = x + bw / 2 + (tx - cx) * 0.6, y + bh
+            ex, ey = tx, ring[1] - 4
+            s.line(sx, sy, ex, ey, color="green", sw=2)
+            ux, uy = ex - sx, ey - sy
+            n = math.hypot(ux, uy) or 1
+            ux, uy = ux / n, uy / n
+            s.line(ex - uy * 10, ey + ux * 10, ex + uy * 10, ey - ux * 10, color="green", sw=3.2)
+        else:
+            sx, sy = x + bw / 2, y
+            s.arrow(sx, sy, tx, core[1] + core[3] + 2, color="red", sw=2.4)
+    s.legend(222, 333, w["pf_leg"], size=9.5)
+    return s.render()
+
+
+def _edge_box(x, y, bw, bh, tx, ty):
+    """Point on the border of the box (x, y, bw, bh) on the way from its centre to (tx, ty)."""
+    cx, cy = x + bw / 2, y + bh / 2
+    dx, dy = tx - cx, ty - cy
+    if dx == 0 and dy == 0:
+        return cx, cy
+    t = min((bw / 2) / abs(dx) if dx else 1e9, (bh / 2) / abs(dy) if dy else 1e9)
+    return cx + dx * t, cy + dy * t
+
+
+def ex_dumbbell(L):
+    """Case: each coffee player's price index against its perceived value index; the gap and its direction give the route."""
+    w = W[L]
+    s = Svg(640, 286, w["db_desc"])
+    s.text(20, 18, w["db_t"], size=11, bold=True, anchor="start")
+    s.circle(28, 36, 5, tone="white", stroke="fg", sw=1.6)
+    s.text(38, 40, w["db_price"], size=9.5, color="muted", anchor="start")
+    s.circle(100, 36, 5, tone="solid_dark")
+    s.text(110, 40, w["db_value"], size=9.5, color="muted", anchor="start")
+    lo, hi, X0, X1 = 70, 210, 206, 460
+    px = lambda v: X0 + (v - lo) / (hi - lo) * (X1 - X0)
+    top, rs = 62, 50
+    bot = top + 4 * rs - 14
+    s.line(px(100), top - 10, px(100), bot, color="fg", sw=1, dash="5 3")
+    for v in (70, 100, 140, 180, 210):
+        s.line(px(v), bot, px(v), bot + 4, color="muted")
+        s.text(px(v), bot + 16, str(v), size=9.5, color="muted")
+    s.text(px(100), bot + 30, w["db_avg"], size=9.5, color="muted")
+    s.line(X0, bot, X1, bot, color="muted")
+    for i, (n, name, p, v, route, read) in enumerate(w["db_rows"]):
+        y = top + i * rs + 12
+        tone = _tone_of(n)
+        _dot(s, 30, y, 11, tone, str(n), 10.5)
+        s.text(48, y + 4, name, size=10.5, bold=True, anchor="start")
+        s.line(X0, y, X1, y, color="light", sw=1)
+        c = "green" if v > p else "red"
+        s.arrow(px(p) + (6 if v > p else -6), y, px(v) + (-7 if v > p else 7), y, color=c, sw=2.4)
+        s.circle(px(p), y, 5.5, tone="white", stroke="fg", sw=1.6)
+        s.circle(px(v), y, 5.5, tone="solid_dark")
+        s.text(px(p), y + 17, str(p), size=9, color="muted")
+        s.text(px(v), y - 10, str(v), size=9, bold=True, color=c)
+        s.text(476, y - 2, route, size=10.5, bold=True, color=tone, anchor="start")
+        s.text(476, y + 12, read, size=9.5, color="fg", anchor="start")
+    return s.render()
+
+
+def ex_divergence(L):
+    """Case: the strategy canvas read as gaps; Luckin falls furthest below Starbucks where Starbucks scores highest."""
+    w = W[L]
+    s = Svg(640, 314, w["dv_desc"])
+    s.text(20, 18, w["dv_t"], size=11, bold=True, anchor="start")
+    acol = {"reduce": "orange", "reducir": "orange", "eliminate": "red", "eliminar": "red", "raise": "green", "incrementar": "green",
+            "create": "blue", "crear": "blue", "keep": "grey", "mantener": "grey"}
+    z, k, y0, rh = 404, 32, 52, 30
+    s.text(208, y0 - 10, w["dv_sb"], size=9.5, bold=True, color="muted")
+    s.line(z, y0 - 8, z, y0 + 8 * rh, color="fg", sw=1.2)
+    for i, (f, sb, lk, a) in enumerate(w["dv_rows"]):
+        y = y0 + i * rh
+        s.text(170, y + 14, f, size=10, anchor="end", bold=True)
+        s.rect(180, y + 5, 60, 14, fill="light", stroke="light", rx=2)
+        s.rect(180, y + 5, sb * 12, 14, fill="muted", stroke="muted", rx=2, opacity=0.6)
+        s.text(244, y + 15, num(L, sb, 1 if sb % 1 else 0), size=9, color="muted", anchor="start")
+        d = lk - sb
+        c = acol[a]
+        x1, x2 = sorted((z, z + d * k))
+        if c == "grey":
+            s.rect(x1, y + 3, max(x2 - x1, 2), 18, fill="grey", stroke="muted", rx=2)
+        else:
+            s.rect(x1, y + 3, x2 - x1, 18, fill=c + "_s", stroke=c, rx=2)
+        vt = num(L, d, 1 if d % 1 else 0)
+        vt = ("+" + vt) if d > 0 else vt
+        if d <= -2:
+            s.text(x1 + 5, y + 16, vt, size=9.5, bold=True, color=c, anchor="start")
+        elif d < 0:
+            s.text(x1 - 5, y + 16, vt, size=9.5, bold=True, color=c if c != "grey" else "muted", anchor="end")
+        else:
+            s.text(x2 + 5, y + 16, vt, size=9.5, bold=True, color=c, anchor="start")
+        s.pill(630, y + 3, a, tone=c if c != "grey" else "grey", size=9, h=17, anchor="end")
+    s.text(z - 8, y0 + 8 * rh + 16, "← " + w["dv_less"], size=9.5, bold=True, color="red", anchor="end")
+    s.text(z + 8, y0 + 8 * rh + 16, w["dv_more"] + " →", size=9.5, bold=True, color="green", anchor="start")
+    return s.render()
+
+
+def ex_bridge(L):
+    """Case: ERRC as a horizontal bridge of cost per cup from Starbucks' café to Luckin's app; then price and margin."""
+    w = W[L]
+    s = Svg(640, 314, w["br_desc"])
+    s.text(20, 18, w["br_t"], size=11, bold=True, anchor="start")
+    x0, k, y0, rh = 150, 72, 34, 44
+    spans = [(0, 2.80), (2.30, 2.80), (2.00, 2.30), (2.00, 2.10), (0, 2.10)]
+    shown = [2.80, -0.50, -0.30, 0.10, 2.10]
+    ends = [2.80, 2.30, 2.00, 2.10]          # the running cost after each row, joined to the next row by a dotted line
+    for i, ((lab, d, kind, c), (a, b), v) in enumerate(zip(w["br_rows"], spans, shown)):
+        y = y0 + i * rh
+        s.text(20, y + 22, lab, size=10.5, bold=True, color=c if kind == "d" else "fg", anchor="start")
+        xa, xb = x0 + a * k, x0 + b * k
+        if kind == "tot":
+            s.rect(xa, y + 8, xb - xa, 22, fill=c, stroke=c, rx=2, opacity=0.85)
+            s.text(xb - 6, y + 23, money(L, v), size=10.5, bold=True, color="white", anchor="end")
+        else:
+            s.rect(xa, y + 8, xb - xa, 22, fill=c + "_s", stroke=c, rx=2)
+            s.text(xa - 5 if v < 0 else xb + 5, y + 23, money(L, v, sign=True), size=10, bold=True, color=c, anchor="end" if v < 0 else "start")
+        if i < len(ends):
+            lx = x0 + ends[i] * k
+            s.line(lx, y + 30, lx, y + rh + 8, color="muted", sw=1, dash="2 2")
+        for j, ln in enumerate(wrap(d, 252, 9.5)[:2]):
+            s.text(372, y + 15 + j * 12, ln, size=9.5, color="fg", anchor="start")
+    s.line(x0, y0 + 2, x0, y0 + 5 * rh - 4, color="muted")
+    s.box(20, 258, 610, 46, w["br_box"] % (money(L, 2.60), money(L, 3.50), money(L, 0.50), money(L, 0.70)), tone="blue", size=10, pad=12)
+    return s.render()
+
+
+def ex_timeline(L):
+    """Case: Starbucks' moves from 1971 to 2017 as a timeline grouped by stage, with the move that fitted each stage."""
+    w = W[L]
+    rows = w["tl_rows"]
+    s = Svg(640, 322, w["tl_desc"])
+    s.text(20, 16, w["tl_t"], size=11, bold=True, anchor="start")
+    s.text(536, 16, w["tl_fit"], size=10.5, bold=True, color="muted")
+    y0, rh = 28, 36
+    s.line(146, y0 + rh / 2, 146, y0 + (len(rows) - 0.5) * rh, color="line", sw=2)
+    for st, (name, tone, fit) in enumerate(w["tl_stages"]):
+        idx = [i for i, r in enumerate(rows) if r[0] == st]
+        ya, yb = y0 + idx[0] * rh + 3, y0 + (idx[-1] + 1) * rh - 3
+        s.box(14, ya, 116, yb - ya, name, tone=tone, bold=True, size=10.5)
+        s.box(446, ya, 182, yb - ya, fit, tone=tone, size=9.5)
+    for i, (st, yr, txt) in enumerate(rows):
+        y = y0 + i * rh + rh / 2
+        tone = w["tl_stages"][st][1]
+        s.circle(146, y, 5.5, tone="solid_" + tone if tone != "purple" else "solid_blue")
+        s.text(160, y + 4, yr, size=10.5, bold=True, color=tone, anchor="start")
+        s.box(232, y - 15, 204, 30, txt, tone="none", size=9.5, align="start", pad=0)
+    return s.render()
+
+
+def ex_fork(L):
+    """Case: Teavana split in two; the mall stores fail both tests of the decline matrix and are closed, the tea brand fits and is kept."""
+    w = W[L]
+    s = Svg(640, 290, w["fk_desc"])
+    t, d = w["fk_root"]
+    s.box(12, 104, 118, 78, d, title=t, tone="grey", size=9.5, title_size=12)
+    for (name, tests, (rt, rd, rtone)), yc in ((w["fk_a"], 70), (w["fk_b"], 214)):
+        _elbow(s, 130, 143, 146, yc, color="muted", sw=1.4)
+        s.box(146, yc - 28, 112, 56, name, tone="white", bold=True, size=10.5)
+        for j, (tt, td, tone) in enumerate(tests):
+            ty = yc - 58 + j * 60
+            s.box(282, ty, 172, 54, td, title=tt, tone=tone, size=9.5, title_size=10, align="start", pad=8)
+            _elbow(s, 258, yc, 282, ty + 27, color="muted", sw=1.2)
+            _elbow(s, 454, ty + 27, 478, yc, color="muted", sw=1.2)
+        s.box(478, yc - 32, 150, 64, rd, title=rt, tone=rtone, size=9.5, title_size=12)
+    s.text(320, 284, w["fk_note"], size=10.5, bold=True, color="fg")
     return s.render()

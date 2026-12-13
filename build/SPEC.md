@@ -10,7 +10,7 @@ from the author's Deep Learning study page; you only write content.
 
 ## Language and tone
 
-- **English**, plain and direct, short sentences. The reader is an engineering master's student with a consulting background.
+- **English**, plain and direct, short sentences. The reader is an engineering master's student.
 - The course slides and the exam are in **Spanish**: the first time a tool or key term appears in a unit, give the Spanish course
   name in brackets, e.g. "value chain (cadena de valor)", "five forces (5 fuerzas)", "implementation (implantación)".
 - Numbers in English style: `12.4`, `1,400`, `9.8%`, money as `€184m` (or `€2.3bn`, `€450k`).
@@ -59,9 +59,10 @@ Rules for theory:
   chart with the lines and the crossing labelled). No decorative figures, no copies of slide images, no generic clip art.
 - Each chapter's **mini** diagram (200×110) is drawn new and compact; it is not a shrunken copy of the main figure. Font 9–10.5.
 - Main figures: `Svg(640, H, "aria label")`, font sizes 10–13, H usually 240–400.
-- Merge the author's consulting framework with the course: where his frameworks add numbers or structure (profit tree, market
+- Merge the author's frameworks with the course: where they add numbers or structure (profit tree, market
   sizing, M&A synergies, industry drivers), use them; where the course adds a tool (PESTEL, VRIO, 7S…), teach the tool and show
-  how it is applied to a case.
+  how it is applied to a case. Never say on the page where the map, a framework or a method comes from: call it "the case map"
+  or name the course tool.
 - Each `how` should include **how to use it in the exam answer**: which case question triggers it, what a good answer says, with
   numbers.
 - Use the Termoibérica class case and the course cases (El Bulli, McDonald's, Inditex, Starbucks, Disney, Netflix, Ikea, Glovo,
@@ -134,7 +135,7 @@ Rules for cases:
 
 | Unit | Title | Chapters (step id) |
 |---|---|---|
-| 1 | The exam case: map and method | process `u1-process`, levels `u1-levels`, framework→tools `u1-tree`, exhibits `u1-exhibits`, answer `u1-answer` |
+| 1 | The exam case: map and method | process `u1-process`, levels `u1-levels`, exhibits `u1-exhibits`, answer `u1-answer` |
 | 2 | Purpose and starting point: mission, stakeholders and lean startup (M1, El Bulli) | mission/vision/values/purpose `u2-mvv`; objectives SMART and OKR `u2-objectives`; stakeholder map (Mitchell: power, legitimacy, urgency; plus power–interest grid) `u2-stakeholders`; value creation and firm–industry fit `u2-value`; Lean Startup: build–measure–learn, MVP, pivot, innovation types `u2-lean`; Business Model Canvas and Lean Canvas `u2-bmc` |
 | 3 | The environment: PESTEL, five forces and the Diamond (M2, McDonald's) | general vs specific environment `u3-environments`; PESTEL and strategic profile `u3-pestel`; five forces with their drivers `u3-five-forces`; Porter's Diamond and clusters `u3-diamond`; strategic groups and competitive intelligence `u3-groups`; market sizing top-down and bottom-up `u3-sizing` |
 | 4 | Inside the company: SWOT, value chain, VRIO and portfolios (M3, Inditex) | SWOT and cross-SWOT `u4-swot`; value chain `u4-value-chain`; resources, capabilities and VRIO `u4-vrio`; benchmarking `u4-benchmarking`; BCG matrix `u4-bcg`; McKinsey/GE matrix `u4-ge`; ADL matrix `u4-adl` |
@@ -145,7 +146,7 @@ Rules for cases:
 | 9 | Going abroad: international strategy (M9, Amazon in emerging markets) | motives and risks `u9-motives`; internationalisation matrix (global integration vs local responsiveness, 4 strategies) `u9-matrix`; entry modes `u9-entry`; CAGE distance `u9-cage`; ADDING `u9-adding`; regional vs global, RATs and CATs `u9-regional` |
 | 10 | Making it happen: implementation and control (M10, Mapfre in Latin America) | formulation × implementation matrix `u10-matrix`; McKinsey 7S `u10-7s`; structure follows strategy `u10-structure`; change: Lewin and resistance `u10-change`; leadership and governance `u10-leadership`; planning and control systems, responsibility centres `u10-control`; Balanced Scorecard and strategy map `u10-bsc` |
 | 11 | Industries: what drives each sector (author's Industrias sheet) | airlines `u11-airlines`; logistics `u11-logistics`; banking and payments `u11-banking`; insurance `u11-insurance`; energy `u11-energy`; automotive `u11-automotive`; pharma `u11-pharma`; retail, fashion and restaurants `u11-retail`; media, platforms and press `u11-media`; industrial B2B manufacturing `u11-industrial`; construction, real estate and public sector `u11-construction` |
-| 12 | Case templates: one structure per type of case (author's Casos Consultoría sheet) | market entry `u12-market-entry`; M&A `u12-ma`; raising profitability `u12-profitability`; growth strategy `u12-growth`; comparing business models `u12-business-models`; supply chain and operations (OEE) `u12-operations`; launching a product or startup `u12-launch`; a plan that is not delivering `u12-turnaround` |
+| 12 | Case templates: one structure per type of case (the author's case-types sheet) | market entry `u12-market-entry`; M&A `u12-ma`; raising profitability `u12-profitability`; growth strategy `u12-growth`; comparing business models `u12-business-models`; supply chain and operations (OEE) `u12-operations`; launching a product or startup `u12-launch`; a plan that is not delivering `u12-turnaround` |
 
 Course cases (`build/cases/course.py`, written by the lead): `qz-c01` Termoibérica, `qz-c02` McDonald's, `qz-c03` El Bulli, `qz-c04` theory questions.
 
@@ -153,6 +154,6 @@ Course cases (`build/cases/course.py`, written by the lead): `qz-c01` Termoibér
 
 - Text extracts of the course decks (one `.txt` per deck), including the teacher's study sheet with the scope per module and the
   Termoibérica class case.
-- The author's consulting frameworks: an XMind map (sheets: factors, consulting case types, industries), the MegaFramework PDF and
+- The author's own frameworks: an XMind map (sheets: factors, case types, industries), the MegaFramework PDF and
   the industries summary PDF. Their content is in `build/framework/*.txt`.
 - The original slides (PDF), kept in the course folder.

@@ -224,7 +224,7 @@ function practice(next){
   document.getElementById('qz-exit').click();
  });
 
- add('final simulation, part 1', 2500, function(){
+ add('final simulation, the case', 2500, function(){
   bt('key').click();
   var lf=document.querySelector('nav.land .lc-qz .lc-fin'); if(!lf) F('practice: the landing card has no final-simulation link');
   else { lf.click(); if(!document.body.classList.contains('view-quiz')||!document.body.classList.contains('pq-final')) F('practice: the landing link did not open the final simulation'); }
@@ -233,29 +233,22 @@ function practice(next){
   if(!fs.querySelector('.fs-start')) F('practice: no start button for the final simulation');
   if(!document.getElementById('qz-toc-final')) F('practice: no final simulation link in the sidebar');
   P.runsBefore=runs().length; P.histBefore=localStorage.getItem('codeq-v2-hist');
-  if(!FN.start({mins1:0.05, mins2:0.02})){ F('practice: the final simulation did not start'); return false; }
+  if(!FN.start({mins2:0.02})){ F('practice: the final simulation did not start'); return false; }
   var s=B.state(), f=FN.state(); P.fcs=f.cs;
-  if(!s.run||s.run.sim!==1||s.run.n!==10||s.run.mode!=='exam') F('practice: part 1 is not a 10-question exam: '+JSON.stringify(s.run));
-  var p1=s.run.keys.map(art);
-  if(p1.some(function(a){ return a.dataset.kind==='open' || a.dataset.test===f.cs; })) F('practice: part 1 has open questions or questions of the part 2 case');
-  R.info.part1SheetQuestions=p1.filter(function(a){return /^qz-sheet\|/.test(a.dataset.key);}).length;
+  if(!s.run||s.run.sim!==2||s.run.mode!=='exam'){ F('practice: the simulation is not one timed case in exam mode: '+JSON.stringify(s.run)); return false; }
   if(vis(document.getElementById('qz-back'))) F('practice: back button visible in the simulation');
   if(vis(shown()[0].querySelector('.qhelp'))) F('practice: help visible in the simulation');
-  if([].some.call(sec.querySelectorAll('.test-head'),vis)) F('practice: case heads visible in part 1');
-  p1.slice(0,2).forEach(function(a,i){ B.show(i); a.querySelector('ol.opts li.ok').click(); });
-  document.getElementById('qz-submit').click();
-  s=B.state(); if(!s.run||s.run.sim!==2){ F('practice: part 2 did not follow part 1'); return false; }
   if(localStorage.getItem('codeq-v2-hist')!==P.histBefore) F('practice: the history changed before the simulation ended');
-  var p2=s.run.keys.map(art); if(p2.some(function(a){return a.dataset.test!==f.cs;})) F('practice: part 2 is not the chosen case');
-  if(!vis(document.getElementById(f.cs))) F('practice: the case statement is hidden in part 2');
-  if(document.getElementById('qz-timer').hidden) F('practice: part 2 has no timer');
+  var p2=s.run.keys.map(art); if(p2.some(function(a){return a.dataset.test!==f.cs;})) F('practice: the simulation is not the chosen case');
+  if(!vis(document.getElementById(f.cs))) F('practice: the case statement is hidden in the simulation');
+  if(document.getElementById('qz-timer').hidden) F('practice: the simulation has no timer');
   var o=p2.filter(function(a){return a.dataset.kind==='open';})[0]; P.fopen=o;
   if(o){ B.show(p2.indexOf(o)); var ta=o.querySelector('textarea'); ta.value='PROBE SIM ANSWER'; ta.dispatchEvent(new Event('input')); }
  });
 
  add('final simulation, mark', 0, function(){
   var s=B.state();
-  if(P.fopen){ if(!s.run||!s.run.marking){ F('practice: the part 2 timer did not end the part with self-marking '+JSON.stringify(s.run)); return false; }
+  if(P.fopen){ if(!s.run||!s.run.marking){ F('practice: the timer did not end the case with self-marking '+JSON.stringify(s.run)); return false; }
     P.fopen.querySelector('.qmark button[data-r="1"]').click(); document.getElementById('qz-submit').click(); }
   var f=FN.state(); if(f.running||!f.last){ F('practice: the simulation did not finish'); return false; }
   R.info.finalMark=f.last.g;

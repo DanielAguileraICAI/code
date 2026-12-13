@@ -339,7 +339,7 @@ CHAPTERS = [
                  "premium for it. Uniqueness always costs something, better inputs, service, brand, so the test is not that the price is high but "
                  "that the premium exceeds the extra cost of being unique. Because loyal buyers have fewer real alternatives, differentiation also "
                  "softens rivalry and buyer power, which is how it protects the margin."),
-                ("Focus", "Focus applies one of the two logics to a single segment, niche or region that broad rivals serve badly because their offer "
+                ("Cost focus and differentiation focus", "Focus applies one of the two logics to a single segment, niche or region that broad rivals serve badly because their offer "
                  "is built for the average buyer. It is not a third source of profit: inside the niche the firm still needs a lower cost (cost focus) "
                  "or a uniqueness worth paying for (differentiation focus). Its strength is the fit with one segment, and its weakness is size: if the "
                  "niche shrinks or a broad rival adapts to it, the advantage goes."),
@@ -359,19 +359,19 @@ CHAPTERS = [
                 "cutting its own prices: it sold a cheaper second brand, Seattle's Best, through Burger King and Subway, and in 2008 it closed its US "
                 "stores for an afternoon to retrain its baristas. The euros per cup below are illustrative, chosen to make each point of the theory visible."]),
             figs=[
-                dict(case=True, t="Placing the case on the grid: Starbucks is the broad differentiator of the coffee market", fig=B.ex_grid("en"),
-                     cap="The coffee market on Porter's grid: positions read from the case, not market shares.",
-                     side=["Starbucks wins on uniqueness across the mass market, not in a niche; the mid-market chains match neither McCafé's cost nor Starbucks' premium."]),
-                dict(case=True, t="Two levers: McCafé wins with its cost, Starbucks with its price", fig=B.ex_levers("en"),
-                     cap="Price, unit cost and margin per cup for the four players (illustrative euros).",
-                     side=["McCafé earns with the grey part, €0.40 below the average cost; Starbucks with the height, €1.00 above the average price. The mid-market chain has neither gap."]),
-                dict(case=True, t="Cost leadership: McCafé charges less than the average café and still earns more", fig=B.ex_cost("en"),
+                dict(case=True, t="Generic strategies: Starbucks is coffee's broad differentiator", fig=B.ex_tree("en"),
+                     cap="Two questions, the source of the advantage and then the scope, place each player of the coffee market; positions read from the case, not market shares.",
+                     side=["Starbucks answers uniqueness and the whole market. The mid-market chains answer neither, so they have no cost gap and no premium to fall back on."]),
+                dict(case=True, t="Two levers: McCafé wins with its cost, Starbucks with its price", fig=B.ex_gaps("en"),
+                     cap="Each player's price and unit cost measured from the average café's €2.50 and €2.10 (illustrative euros); the solid bar is the lever that pays.",
+                     side=["McCafé's extra margin comes from its cost, €0.40 below the average; Starbucks' from its price, €1.00 above it. The mid-market chain only adds cost."]),
+                dict(case=True, t="Cost leadership: McCafé charges less than the average café, earns more", fig=B.ex_cost("en"),
                      cap="Where McCafé's €0.40 cost gap per cup comes from (illustrative split).",
                      side=["Each saving is a cost driver of the value chain (6.2.1). A cost 19% below the average pays for a price 8% below it and still leaves more margin."]),
-                dict(case=True, t="Differentiation: Starbucks' premium (+€1.20) is larger than what its uniqueness costs (+€1.10)", fig=B.ex_premium("en"),
+                dict(case=True, t="Differentiation: a €1.20 premium over a €1.10 cost of uniqueness", fig=B.ex_premium("en"),
                      cap="One cup at McCafé and at Starbucks: the extra cost of each source of uniqueness against the premium (illustrative).",
                      side=["The premium over the cost leader must exceed the extra cost of uniqueness. The cushion is thin, so Starbucks defends the experience, not the price."]),
-                dict(case=True, t="Stuck in the middle: a 12% price cut sinks the mid-market chain, not McCafé or Starbucks", fig=B.ex_price_war("en"),
+                dict(case=True, t="Stuck in the middle: a 12% price cut sinks only the mid-market chain", fig=B.ex_price_war("en"),
                      cap="Margins per cup when McCafé and supermarket capsules force a 12% price cut (worked example 1 of this unit uses the same figures).",
                      side=["The leader's cost gap and the differentiator's loyal buyers absorb the cut; the chain in the middle has neither (buyer power, 3.3.1)."]),
             ],
@@ -448,13 +448,13 @@ CHAPTERS = [
                      cap="Our firm at 10,000 units and a rival at 40,000 on the same 80% curve (worked example 3): each doubling of output cuts unit cost by 20%.",
                      side=["Each step right doubles cumulative output and cuts unit cost by 20%; the rival with four times our volume is already 36% "
                            "cheaper (worked example 3)."]),
-                dict(case=True, t="Uniqueness drivers: Starbucks adds €1.10 a cup in beans, stores and baristas, and saves where buyers do not look",
-                     fig=B.ex_chain("en"),
-                     cap="Starbucks' five primary activities: where it controls cost (blue) and where it builds uniqueness (purple), with the extra cost "
-                         "per cup of 6.1.1 (illustrative).",
-                     side=["The premium is built where the customer sees it, the cup, the store, the barista; buying, roasting and advertising are run "
-                           "for cost, out of sight."]),
-                dict(case=True, t="Linkages: automatic machines cut Starbucks' cost but hid the barista, a saving that can cost more than it saves",
+                dict(case=True, t="Uniqueness drivers: Starbucks spends where buyers look, saves out of sight",
+                     fig=B.ex_sight("en"),
+                     cap="Starbucks' activities split by what the buyer can see: the extra cost per cup over McCafé's plain cup above the line, the "
+                         "savings below it (illustrative euros).",
+                     side=["The €1.10 of uniqueness sits in the coffee, the store and the barista, which the buyer meets every visit; buying, roasting, "
+                           "deliveries and advertising are run for cost."]),
+                dict(case=True, t="Linkages: automatic machines cut cost but hid the barista",
                      fig=B.ex_linkage("en"),
                      cap="One change in operations with two opposite effects, from Howard Schultz's 2007 memo; the calculation is illustrative.",
                      side=["A saving the buyer can see is tested like a price rise: at a margin of €0.80 instead of €0.70, losing more than one cup in "
@@ -523,12 +523,12 @@ CHAPTERS = [
                 "contrast, have rarely squeezed it: the brand and the store network are hard to match, millions of individual customers have little "
                 "power, and the margin absorbs rises in the price of arabica. The euros per cup are illustrative and the same as in 6.1.1."]),
             figs=[
-                dict(case=True, t="Differentiation against the five forces: Starbucks holds back entrants, buyers and suppliers; rivals and substitutes "
-                                  "press on its premium", fig=B.ex_forces("en"),
-                     cap="The five forces applied to Starbucks' differentiation, with a fact from the case and a verdict for each force.",
-                     side=["The two orange rows are where buyers found most of the value for less: imitation and substitutes, the two risks a "
-                           "differentiator must watch."]),
-                dict(case=True, t="Risk of imitation: if copies shrink Starbucks' premium below €1.10, it earns less per cup than McCafé",
+                dict(case=True, t="Differentiation defends through loyalty: rivals and substitutes got through",
+                     fig=B.ex_pressure("en"),
+                     cap="The five forces pressing on Starbucks' premium, each with a fact from the case: loyalty stops three of them at the ring.",
+                     side=["Rivals and substitutes got through because they gave buyers most of the value for less: imitation and substitutes, "
+                           "the two risks a differentiator must watch."]),
+                dict(case=True, t="Risks of differentiation: below a €1.10 premium, McCafé earns more a cup",
                      fig=B.ex_imitation("en"),
                      cap="Starbucks' margin per cup against the premium it can charge over McCafé, with the per-cup figures of 6.1.1 (illustrative).",
                      side=["Each 10 cents of premium lost is a seventh of Starbucks' margin. That is why it answered McCafé by retraining baristas, "
@@ -598,13 +598,13 @@ CHAPTERS = [
                 "the gap at a lower price, and in the recession Starbucks' US comparable sales fell. Prices come from 6.1.1, with the average café's "
                 "€2.50 as 100; the perceived-value scores are illustrative."]),
             figs=[
-                dict(case=True, t="Placing the case on the clock: Starbucks takes route 4, McCafé route 2, and the mid-market chains slide to route 8",
-                     fig=B.ex_clock("en"),
-                     cap="The coffee market on Bowman's clock, read from the buyer's side: the same players as in 6.1.1, each on the route the case suggests.",
-                     side=["The same players as on Porter's grid, seen by the buyer: each is a direction away from the average cup, and only the "
-                           "mid-market chains point into the shaded quarter."]),
-                dict(case=True, t="Value for money: Starbucks' ratio fell from 1.07 to 0.93 as its experience was diluted, a drift from route 4 "
-                                  "towards route 6", fig=B.ex_vfm("en"),
+                dict(case=True, t="Price and value: Starbucks gives more than it charges, mid-market less",
+                     fig=B.ex_dumbbell("en"),
+                     cap="Each player's price index and perceived value index, with the average café at 100; prices from the cups of the first chapter, "
+                         "value scores illustrative.",
+                     side=["Where the value dot sits right of the price dot, buyers get more than they pay for. The mid-market chain charges the "
+                           "average price for less: route 8."]),
+                dict(case=True, t="Failure routes: Starbucks' value for money fell from 1.07 to 0.93", fig=B.ex_vfm("en"),
                      cap="Price and perceived-value indices with the average café at 100; prices from 6.1.1, value scores illustrative (worked "
                          "example 4 uses the same method).",
                      side=["The price index did not move, the value index did: a differentiator can drift into the failure zone without touching "
@@ -668,14 +668,14 @@ CHAPTERS = [
                 "2023 its sales there overtook Starbucks'. The road was not smooth: in 2020 it admitted that part of its reported sales had been "
                 "fabricated and was delisted from Nasdaq. The canvas scores and the euros per cup are illustrative; the Starbucks cup is the one of 6.1.1."]),
             figs=[
-                dict(case=True, t="Strategy canvas: Luckin's curve diverges from Starbucks' exactly where Starbucks invests most, the café and the barista",
-                     fig=B.ex_canvas("en"),
-                     cap="Illustrative scores for Starbucks and Luckin Coffee in China on the factors coffee chains compete on.",
-                     side=["Luckin scores low where Starbucks spends most, seats, large stores and baristas, and high where Starbucks did little: "
+                dict(case=True, t="Strategy canvas: Luckin diverges where Starbucks invests most",
+                     fig=B.ex_divergence("en"),
+                     cap="The canvas read as gaps: Luckin's illustrative score minus Starbucks' on each factor, sorted, with Starbucks' own score on the left.",
+                     side=["The deepest cuts sit where Starbucks scores highest, seats, large stores and baristas; the gains where it did little: "
                            "the app, pickup and delivery."]),
-                dict(case=True, t="ERRC: what Luckin eliminated and reduced pays for what it raised and created, at a cost per cup 25% lower",
-                     fig=B.ex_errc("en"),
-                     cap="Luckin's four actions and an illustrative cost per cup built from the split of Starbucks' cost in 6.1.1.",
+                dict(case=True, t="ERRC: dropping the café pays for the app, at a cost per cup 25% lower",
+                     fig=B.ex_bridge("en"),
+                     cap="Luckin's four actions as a bridge of cost per cup from Starbucks' €2.80 (illustrative, from the split of Starbucks' cost per cup).",
                      side=["The cost side is the proof: a curve that only cuts the price with coupons, below cost, is a price war, not value "
                            "innovation; Luckin lost money in its first years."]),
             ],
@@ -749,16 +749,16 @@ CHAPTERS = [
                      cap="A fictional maker of printed road maps losing 25% of sales a year to navigation apps, with a €9m offer on the table (worked example 6).",
                      side=["Place the firm in the matrix first, then let the numbers confirm the cell: €8.6m of discounted harvest cash is less than "
                            "the €9m offer."]),
-                dict(case=True, t="The life cycle in the case: Starbucks built the brand in growth and redirected once the US market matured in 2008",
-                     fig=B.ex_cycle("en"),
-                     cap="US coffee-shop sales through the four stages, with Starbucks' history under each and the strategy that fitted it.",
+                dict(case=True, t="Growth and maturity: Starbucks built the brand, then redirected in 2008",
+                     fig=B.ex_timeline("en"),
+                     cap="Starbucks' moves from 1971 to 2017, grouped by the stage of the US coffee-shop industry, with the move that fitted each stage.",
                      side=["Each stage asked for a different move: create the category, then grow faster than rivals, then defend the premium and "
                            "look for growth elsewhere."]),
-                dict(case=True, t="Decline matrix: Teavana's mall stores sat in the quick-divestment cell, so Starbucks closed them and kept the tea",
-                     fig=B.ex_decline("en"),
-                     cap="Teavana's tea shops in the decline matrix, with the evidence from the case for each axis.",
-                     side=["The matrix gives the cell and the case confirms it: a format losing its customers for good, with no edge for Starbucks, "
-                           "closes early; the part that fits the cafés stays."]),
+                dict(case=True, t="Decline: quick divestment for Teavana's mall stores, the tea kept",
+                     fig=B.ex_fork("en"),
+                     cap="Teavana split into its mall stores and its tea brand, each tested on the two axes of the decline matrix with the evidence from the case.",
+                     side=["A format losing its customers for good, with no edge for Starbucks, closes early; the part that fits the cafés stays. "
+                           "The matrix judges each business, not the firm."]),
             ],
             trap="Maturity is not decline, and a recession is not decline either: decline is a permanent fall in demand caused by substitutes, new "
                  "needs or demographics. Starbucks' 2008 slump was a mature market in a recession, not a declining industry; Teavana's mall stores "

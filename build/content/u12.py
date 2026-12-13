@@ -1,5 +1,5 @@
-"""Unit 12: case templates, one structure per type of case (the author's "Casos Consultoría" sheet and mega-framework,
-merged with the CODE tools)."""
+"""Unit 12: case templates, one structure per type of case (the "Case types" branch of the case map, merged with the
+CODE tools)."""
 from svg import Svg
 import bilingual.u12 as B
 
@@ -8,8 +8,8 @@ TITLE = "Case templates: one structure per type of case"
 SHORT = "Case templates"
 
 INTRO = [
-    "This unit turns your consulting case frameworks (the “Casos Consultoría” sheet and the mega-framework) into one template per type "
-    "of case, with the CODE tool on each branch. The exam never says “this is an M&amp;A case”; the board's dilemma does: “should we buy "
+    "This unit gives one template per type of case, with the CODE tool on each branch; the same plans make up the “Case types” "
+    "branch of the map. The exam never says “this is an M&amp;A case”; the board's dilemma does: “should we buy "
     "the distributor?”, “why are margins falling?”, “the plan is not delivering”. Recognise the type, draw the tree, fill each branch with "
     "a tool and a number.",
     "Every template has the same parts: an <b>issue tree</b> (árbol de problemas) whose branches do not overlap and together cover the "
@@ -237,10 +237,6 @@ CHAPTERS = [
                 "market, although from 2017 app-based rivals such as Luckin Coffee competed hard on price. Prices, costs and store counts in the "
                 "economics slides are illustrative, chosen to make each point of the template visible."]),
             figs=[
-                dict(case=True, t="The template filled in: Starbucks enters through partners, region by region", fig=B.ex_entry_tree("en"),
-                     cap="Each branch of the template answered with the facts of Starbucks' entry into China, and the decision they lead to.",
-                     side=["The first three branches say enter; the economics and mode branches say how: big cities first, partners first, own "
-                           "stores once a region has the volume."]),
                 dict(case=True, t="Can we win there? CAGE: three high distances, each with its own answer", fig=B.ex_entry_cage("en"),
                      cap="The four CAGE distances between the US and China in 1999, and how Starbucks answered each.",
                      side=["Distance did not stop the entry; it shaped it. Each high distance became an adaptation of the store or a partner (9.4.1)."]),
@@ -252,6 +248,11 @@ CHAPTERS = [
                      cap="Starbucks' profit from one region through a partner or with its own stores, by number of stores (illustrative).",
                      side=["The mode trade-off of 9.3.1: a partner has no regional fixed costs, own stores keep twice the margin. Buying out "
                            "East China at 1,300 stores followed it."]),
+                dict(case=True, t="What could stop it? A 12% price war wipes out a mature store's profit", fig=B.ex_entry_risk("en"),
+                     cap="One mature store's yearly profit under three shocks of 10%, and the size of each shock that takes it to zero "
+                         "(illustrative figures, as in the break-even slide).",
+                     side=["The stress test of the risk branch: a price cut removes margin on every drink, so it hurts most; app-based "
+                           "rivals such as Luckin attacked on price from 2017."]),
             ],
             trap="Do not answer “yes, the market is big”. China was huge in 1999, but the case turned on the share Starbucks could win store by "
                  "store and on the mode that let it carry the fixed costs: a big market with a high break-even share is a bad entry.",
@@ -307,7 +308,7 @@ CHAPTERS = [
                  "shareholders; a price above it destroys value for the buyer however good the strategy is. The premium therefore has a hard "
                  "ceiling, and a bidding war is the moment it is usually crossed: the winner's curse is paying more than the synergies are worth "
                  "because a rival bid."),
-                ("The risks after signing, and the decision", "Most deals fail after signing, not at it. Regulators can block the deal or demand disposals; the "
+                ("Risks after signing, and the decision", "Most deals fail after signing, not at it. Regulators can block the deal or demand disposals; the "
                  "funding can strain the buyer's balance sheet; integration is where synergies are won or lost, because two cultures, structures "
                  "and systems must become one (7S, 10.2.1) and the change must be managed (Lewin, 10.4.1); rivals and customers react too (3.3.1). "
                  "The decision follows the rule: buy only below the walk-away price, with a plan for who integrates what, and treat revenue "
@@ -325,14 +326,15 @@ CHAPTERS = [
                 "approval Disney had to sell Fox's 22 regional sports networks, and it announced about $2bn a year of cost savings. The discount "
                 "rate and the integration cost in the price slide are illustrative."]),
             figs=[
-                dict(case=True, t="The template filled in: Disney had to buy, but paid close to the limit", fig=B.ex_ma_tree("en"),
-                     cap="Each branch of the template answered with the facts of Disney's purchase of 21st Century Fox, and the decision.",
-                     side=["A strong rationale and rich assets made buying right; the bidding war with Comcast pushed the price close to the "
-                           "walk-away line."]),
                 dict(case=True, t="Why buy? Building or licensing could not fill Disney+ by 2019", fig=B.ex_ma_modes("en"),
                      cap="Build, ally or buy compared for Disney's goal: a large library for its own streaming service.",
                      side=["The test of 7.4.1: speed and control mattered more than cost, and a target existed; licensing was closing as each "
                            "studio kept its titles."]),
+                dict(case=True, t="Which synergies? $2bn a year of cost cuts is worth about $20bn today", fig=B.ex_ma_syn("en"),
+                     cap="Disney's announced cost savings taken to present value (tax and discount rate as in the price slide), and the "
+                         "revenue synergies set apart by how certain they were.",
+                     side=["Cost synergies come from overlaps and are fairly certain; revenue synergies are larger but slower, so a careful "
+                           "buyer prices the first and treats the second as upside."]),
                 dict(case=True, t="What is the most we can pay? About $70bn: Disney paid $1.1bn above", fig=B.ex_ma_price("en"),
                      cap="A value bridge for Fox: the first agreed price, plus cost synergies at present value, minus integration (discount rate "
                          "and integration cost illustrative).",
@@ -413,10 +415,11 @@ CHAPTERS = [
                 "seats and raised profit by 66%, to €867m. Its bids for Aer Lingus had been blocked by the European Commission in 2007 and 2013. "
                 "Profit per passenger is computed from the reported totals."]),
             figs=[
-                dict(case=True, t="The template filled in: Ryanair's fall was its own, and in revenue", fig=B.ex_profit_tree("en"),
-                     cap="Each branch of the template answered with the facts of Ryanair's profit fall of 2013–2014, and the decision.",
-                     side=["Rivals thrived, so the cause was inside; passengers grew, so the node that moved was the fare; the levers had to keep "
-                           "the cost lead."]),
+                dict(case=True, t="Us or the industry? easyJet's profit rose 22% as Ryanair's fell 8%", fig=B.ex_profit_peer("en"),
+                     cap="Profit change of Ryanair and of its closest rival, easyJet, in their 2014 financial years (reported; Ryanair after "
+                         "tax, year to March; easyJet before tax, year to September).",
+                     side=["The first branch of the template: a close rival in the same market thrived, so the cause was inside Ryanair and "
+                           "the answer had to be a company fix."]),
                 dict(case=True, t="Which revenue driver fell? Profit per passenger, not passengers", fig=B.ex_profit_pax("en"),
                      cap="Ryanair's profit split into passengers × profit per passenger, years to March 2013 to 2015 (from reported totals).",
                      side=["The profit tree on two nodes: passengers rose 3% while profit per passenger fell 11%, so the cure had to work on "
@@ -496,10 +499,6 @@ CHAPTERS = [
                 "earned a gross margin of about two-thirds, roughly double that of its hardware. Services revenue reached $53.8bn in fiscal 2020. "
                 "The momentum rate and the size and probability of each option are illustrative."]),
             figs=[
-                dict(case=True, t="The template filled in: Apple grows services from its installed base", fig=B.ex_growth_tree("en"),
-                     cap="Each branch of the template answered with the facts of Apple's services push, and the decision.",
-                     side=["The gap was large, but the base was the capability: 1.5 billion devices made selling more to existing users the "
-                           "largest and safest option."]),
                 dict(case=True, t="How big is the growth gap? About $13bn above momentum by 2020", fig=B.ex_growth_gap("en"),
                      cap="Apple's services revenue from fiscal 2016 to the 2020 goal: momentum, then risk-weighted options (illustrative), and "
                          "the reported result.",
@@ -509,6 +508,11 @@ CHAPTERS = [
                      cap="Apple's services options on Ansoff's matrix, each sized and weighted by its probability (illustrative).",
                      side=["The safest box, penetration, carries the largest weight; diversification was not needed to close the gap, so it "
                            "stays empty (7.1.1)."]),
+                dict(case=True, t="Which businesses get the money? Services: 20% of sales, 34% of gross profit", fig=B.ex_growth_fund("en"),
+                     cap="Apple's net sales and gross profit by segment in fiscal 2020, and the yearly growth of the iPhone and of services "
+                         "from fiscal 2016 (reported).",
+                     side=["The portfolio logic of BCG: fund the fast-growing, high-margin business; the flat iPhone, still the largest, is "
+                           "the cash cow and the base that services sell to."]),
                 dict(case=True, t="How do we grow? Buy for speed, ally for licences, build for control", fig=B.ex_growth_modes("en"),
                      cap="Apple's new services and the mode each one came by.",
                      side=["Each mode filled a different gap: Beats gave Apple Music a running start, Goldman Sachs a banking licence, its own "
@@ -581,10 +585,6 @@ CHAPTERS = [
                 "as income that used to arrive at once began to arrive month by month. From 2015 revenue grew fast, reaching $7.3bn in fiscal "
                 "2017. The upgrade pattern, the margin and the churn rates in the lifetime-value slides are illustrative."]),
             figs=[
-                dict(case=True, t="The template filled in: subscription wins if designers stay", fig=B.ex_bm_tree("en"),
-                     cap="Each branch of the template answered with Adobe's choice between licences and subscriptions, and the decision.",
-                     side=["The per-customer branches favour the subscription because churn is low; the risk branch shows its price, a dip in "
-                           "revenue Adobe had to fund."]),
                 dict(case=True, t="What is a customer worth? More by subscription, while churn stays low", fig=B.ex_bm_ltv("en"),
                      cap="Lifetime value of one customer under each model at two churn rates (illustrative).",
                      side=["LTV = contribution / churn: at 10% the subscriber is worth 1.6 times the licence buyer, at 20% slightly less; the "
@@ -594,6 +594,11 @@ CHAPTERS = [
                          "2011 to 2017.",
                      side=["The transition risk in numbers: revenue fell 8% in fiscal 2013 while the base switched, then rose 80% in four years "
                            "as subscribers accumulated."]),
+                dict(case=True, t="Which fits how we compete? Daily use and lock-in favour subscription", fig=B.ex_bm_fit("en"),
+                     cap="Four conditions under which a subscription beats a one-off sale, and where Adobe's design software stood on "
+                         "each (positions judged from the case).",
+                     side=["A product used daily, costly to leave and improved all the time suits a subscription; Adobe met all four, so the "
+                           "risk lay in churn and in the dip."]),
             ],
             trap="Do not compare the price of a licence with one month of subscription. Compare what a customer is worth over its life under "
                  "each model, and test it at a higher churn: the subscription is only better while customers stay.",
@@ -662,10 +667,10 @@ CHAPTERS = [
                 "5,000 Model 3s; output rose from 9,766 cars in the first quarter of 2018 to 53,239 in the third, when delivering the cars became "
                 "the next bottleneck. The OEE rates in the slides are illustrative."]),
             figs=[
-                dict(case=True, t="The template filled in: the bottleneck was Tesla's own assembly line", fig=B.ex_ops_tree("en"),
-                     cap="Each stage of the template answered with the facts of the Model 3 ramp, and the decision.",
-                     side=["Demand was not the problem: the flow stopped in production and then moved to distribution, because a bottleneck "
-                           "moves once it is relieved."]),
+                dict(case=True, t="How much demand must we serve? 325,000 reservations: supply was the limit", fig=B.ex_ops_demand("en"),
+                     cap="Model 3 reservations in the first week against cars built per quarter and per week, 2017 to 2018 (reported).",
+                     side=["A backlog this large says the market is waiting for the factory: the constraint is supply, so the case moves on "
+                           "to where production loses capacity."]),
                 dict(case=True, t="Where does production lose capacity? An OEE near 42% hid half the line", fig=B.ex_ops_oee("en"),
                      cap="An OEE cascade for the Model 3 line in spring 2018 (illustrative rates).",
                      side=["Stops, slow robot cycles and rework each take a share; raising the performance rate alone would add 600 cars a week "
@@ -745,13 +750,15 @@ CHAPTERS = [
                 "from about 100,000 in 2008 to around 4 million in early 2010. When it listed in 2018 it had over 500 million registered users, "
                 "about 11 million of them paying, and $1.1bn of revenue in 2017. The thresholds of the test are illustrative."]),
             figs=[
-                dict(case=True, t="The template filled in: a real problem, a cheap test, a viral channel", fig=B.ex_launch_tree("en"),
-                     cap="Each branch of the template answered with the facts of Dropbox's launch, and the decision.",
-                     side=["Only one branch said no, paid search ads; the decision changed the channel, not the product."]),
                 dict(case=True, t="Is the market big enough? Plan on the payers: about 2% of users", fig=B.ex_launch_som("en"),
                      cap="Dropbox's users, payers and revenue at its 2018 listing.",
                      side=["The TAM looked like everyone with a computer; the share that paid was about 11 million people, so break-even and "
                            "LTV are computed per payer."]),
+                dict(case=True, t="Why would customers pick us? Nothing to carry, sync with no effort", fig=B.ex_launch_edge("en"),
+                     cap="Dropbox against the ways people moved files in 2008, a USB stick and emailing files to themselves, factor by "
+                         "factor (scores illustrative).",
+                     side=["The edge over substitutes, read with ERRC: Dropbox competed on uniqueness, removing the work of carrying and "
+                           "syncing, and a free tier made trying it cost nothing."]),
                 dict(case=True, t="How do we reach first customers? Ads cost more than a customer paid", fig=B.ex_launch_cac("en"),
                      cap="Cost to win one paying customer through paid search and through referrals, against the yearly price.",
                      side=["A CAC of 2.4 to 3.9 years of revenue sinks a freemium product; a referral that costs a little storage makes users "
@@ -795,7 +802,7 @@ CHAPTERS = [
             cap="The turnaround template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
                 ("Locating the gap", "A turnaround starts by locating the problem: actual against plan, unit by unit, product by product, "
-                 "country by country, as the exhibits show it (1.4.1). Attainment = actual / plan and the margin of each unit usually reveal that "
+                 "country by country, as the exhibits show it (1.3.1). Attainment = actual / plan and the margin of each unit usually reveal that "
                  "the gap is concentrated, in a few countries, the newest stores or one product line. Locating it prevents the commonest mistake, "
                  "treating the whole company for a disease that sits in one part of it."),
                 ("Wrong strategy or wrong execution", "The formulation × implementation matrix (10.1.1) crosses the quality of the strategy "
@@ -811,7 +818,7 @@ CHAPTERS = [
                  "(10.7.1) turn the turnaround into five to eight KPIs, each with a target and a date, mixing leading indicators such as customer "
                  "traffic, satisfaction or staff turnover with lagging ones such as margin and profit. An exit rule, the level at which a unit or "
                  "a project is closed, keeps the plan honest."),
-                ("The decision: the CEO's proposal", "The integrating answer is a proposal in the voice of the chief executive: the diagnosis in "
+                ("The CEO's proposal", "The integrating answer is a proposal in the voice of the chief executive: the diagnosis in "
                  "one sentence, the quadrant, three decisions with dates (what changes, what is repaired, what is closed), a revised target with "
                  "its arithmetic, and the KPIs. The rule behind it: separate strategy from execution before deciding, change what does not fit, "
                  "repair what is badly run, exit what cannot be saved, and tie each decision to a KPI."),
@@ -828,10 +835,6 @@ CHAPTERS = [
                 "gathered about 10,000 store managers in New Orleans. Net earnings fell from $673m in fiscal 2007 to $316m in fiscal 2008, then "
                 "reached a record $946m in fiscal 2010."]),
             figs=[
-                dict(case=True, t="The template filled in: a sound strategy, a plan too fast, execution diluted", fig=B.ex_turn_tree("en"),
-                     cap="Each branch of the template answered with the facts of Starbucks in 2007 to 2010, and the decision.",
-                     side=["The position still fitted the market; the plan outran it and the execution diluted the experience: keep the "
-                           "strategy, cut the plan, repair the stores."]),
                 dict(case=True, t="Where is the gap? In the newest US stores, as earnings halved", fig=B.ex_turn_gap("en"),
                      cap="Starbucks' net earnings and store count, fiscal 2006 to 2010 (reported, rounded).",
                      side=["Stores grew by a third while earnings fell 44%: each store earned less, and most stores closed in 2008 were among "
@@ -840,10 +843,15 @@ CHAPTERS = [
                      cap="The 7S applied to Starbucks in 2007, with the evidence for each S.",
                      side=["Systems, shared values and skills were the weak links and the growth goal strained the rest: the trouble quadrant "
                            "of 10.1.1."]),
-                dict(case=True, t="What do we fix, and how will the board know? A KPI per decision", fig=B.ex_turn_fix("en"),
+                dict(case=True, t="How will the board know? A KPI for each decision of 2008", fig=B.ex_turn_fix("en"),
                      cap="Starbucks' decisions of 2008 sorted by the cause they treat, with the KPI that tracks each.",
                      side=["Each decision answers one cause and has its own indicator, with traffic and comparable sales watched before profit "
                            "(10.6.1)."]),
+                dict(case=True, t="What does the CEO propose? Keep the strategy, repair, close the weakest", fig=B.ex_turn_plan("en"),
+                     cap="Starbucks' 2008 decisions laid out as the chief executive's proposal: what changes, what is repaired, what is "
+                         "closed, when, and the result.",
+                     side=["The integrating answer: a one-line diagnosis, then dated decisions sorted into change, repair and exit; "
+                           "Starbucks kept its strategy and fixed the rest."]),
             ],
             trap="Do not change the strategy when the execution failed. Starbucks did not stop being a premium coffee experience: it repaired the "
                  "stores, slowed the plan and closed the units that could not be saved, and the record profit of 2010 came from the same strategy.",

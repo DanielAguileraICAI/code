@@ -167,17 +167,17 @@ CHAPTERS = [
                  "la mejor o la líder, no orienta nada. La visión es un destino, no una descripción del presente, y confundirla con la misión es el "
                  "error más frecuente en una respuesta de examen."),
                 ("Misión", "La misión es la razón de ser de hoy, y una buena misión nombra tres elementos: qué hace la empresa, para quién (los clientes "
-                 "o necesidades que atiende) y sobre qué ventaja gana, es decir, los recursos y capacidades que la unidad 4 pone a prueba con el VRIO "
-                 "(4.3.1). También debe hablar a los grupos de interés clave (2.3.1). Una misión que nombra un resultado en lugar de una actividad, o "
+                 "o necesidades que atiende) y sobre qué ventaja gana, es decir, los recursos y capacidades que pone a prueba el VRIO. "
+                 "También debe hablar a los grupos de interés clave. Una misión que nombra un resultado en lugar de una actividad, o "
                  "que podría ser de cualquier rival, no supera la prueba. Tampoco está grabada en piedra: debe cambiar cuando cambian las condiciones "
                  "competitivas."),
                 ("Valores", "Los valores son los pocos principios que guían el comportamiento cuando ninguna regla dice qué hacer, y a través de ellos la "
-                 "cultura decide cómo se ejecuta de verdad la estrategia; las 7S los revisan como valores compartidos (10.2.1). Una lista de virtudes no "
+                 "cultura decide cómo se ejecuta de verdad la estrategia; las 7S los revisan como valores compartidos. Una lista de virtudes no "
                  "es un conjunto de valores: un valor es real solo cuando explica decisiones, a ser posible decisiones que le cuestan algo a la empresa. "
                  "Un valor que ninguna decisión refleja es decoración, y uno que contradice la misión avisa de que chocarán en la primera elección difícil."),
                 ("Objetivos estratégicos", "Los objetivos traducen la misión en lo que se va a medir: el indicador, la cifra y la fecha. Pueden ser "
                  "financieros o no, deben ser exigentes y se convierten en la referencia de los incentivos y del control, por eso necesitan la prueba "
-                 "SMART (2.2.1). La condición clave aquí es la trazabilidad: cada objetivo debe servir a un elemento de la misión, o la organización "
+                 "SMART. La condición clave aquí es la trazabilidad: cada objetivo debe servir a un elemento de la misión, o la organización "
                  "acabará esforzándose por resultados que nadie eligió."),
                 ("Coherencia", "La jerarquía funciona como una cadena, así que la prueba de verdad es la coherencia. Hacia abajo, comprueba que cada nivel "
                  "concreta el de arriba; hacia arriba, que cada objetivo y cada decisión del caso remontan a la misión. Un hueco en cualquier punto ya es "
@@ -196,18 +196,18 @@ CHAPTERS = [
                 "de 2011 cerró como restaurante para convertirse en una fundación dedicada a la creatividad. El Bulli nunca publicó sus declaraciones "
                 "en esta forma: los niveles de abajo están redactados a partir de los hechos del caso, como los redactaría una respuesta de examen."]),
             figs=[
-                dict(case=True, t="La jerarquía de objetivos: en El Bulli todos los niveles apuntan a la creatividad, no a los cubiertos", fig=B.ex_mvv_chain("es"),
-                     cap="Los cuatro niveles de El Bulli redactados a partir del caso, cada uno con la prueba que lo respalda.",
-                     side=["Propósito, misión, valores y objetivos nombran la creatividad, y los objetivos cuentan platos nuevos, no comensales: eso hace coherente la cadena."]),
-                dict(case=True, t="Misión: «el mejor restaurante del mundo» falla en los tres elementos, y el caso los aporta", fig=B.ex_mission("es"),
+                dict(case=True, t="Propósito y visión: crear antes que crecer, 1 plaza por 250 peticiones", fig=B.ex_mvv_purpose("es"),
+                     cap="El propósito de El Bulli redactado a partir del caso, y cuatro cosas que persigue un restaurante normal y que descarta.",
+                     side=["Un propósito se gana su sitio cuando descarta algo: el de El Bulli renunciaba a la demanda, al calendario completo, a un menú estable y a ganar dinero con el comedor."]),
+                dict(case=True, t="Misión: «el mejor restaurante del mundo» falla en los tres elementos", fig=B.ex_mission("es"),
                      cap="Una misión candidata tentadora revisada elemento a elemento y reformulada con hechos del caso.",
                      side=["«El mejor del mundo» es un ranking que otorgaron las guías, así que como mucho es una visión; la reformulación nombra la actividad, los clientes y la ventaja creativa."]),
-                dict(case=True, t="Valores: «la creatividad antes que el cliente» se demuestra con una decisión que le cuesta a El Bulli medio año", fig=B.ex_values("es"),
+                dict(case=True, t="Valores: «la creatividad antes que el cliente» le costó medio año", fig=B.ex_values("es"),
                      cap="Dos valores de El Bulli con la decisión que explica cada uno, lo que cuesta y lo que compra (los cubiertos de más son ilustrativos).",
                      side=["Un valor merece el nombre cuando cuesta algo: cerrar medio año renuncia a cubiertos, y publicar cada técnica deja que los rivales la copien."]),
-                dict(case=True, t="Coherencia en el tiempo: en 2011 El Bulli mantuvo su propósito y sus valores y reescribió su misión", fig=B.ex_mvv_2011("es"),
-                     cap="Los cuatro niveles antes y después de que el restaurante se convirtiera en fundación.",
-                     side=["Cuando el restaurante dejó de cubrir sus costes (2.4.1), cambiaron la misión y los objetivos; el propósito y los valores son lo que se mantuvo."]),
+                dict(case=True, t="Misión: en 2011 El Bulli la reescribió y mantuvo propósito y valores", fig=B.ex_mvv_2011("es"),
+                     cap="Una línea de tiempo cortada por el día en que cerró el restaurante: lo que cruzó la fecha y lo que se reescribió.",
+                     side=["Cuando el restaurante dejó de cubrir sus costes, cambiaron la misión y los objetivos; el propósito y los valores son lo que se mantuvo."]),
             ],
             trap="No confundas visión y misión: la visión es el destino; la misión, la razón de ser de hoy (qué, para quién, sobre qué ventaja). Y la "
                  "misión no es permanente: debe cambiar cuando cambian las condiciones, como cambió la de El Bulli en 2011.",
@@ -235,10 +235,10 @@ CHAPTERS = [
             side=["Tres letras se comprueban leyendo la meta; alcanzable y relevante (en naranja) exigen análisis. La cascada baja un objetivo plurianual a resultados clave trimestrales."],
             cap="Las letras SMART con la prueba de cada una, y los niveles desde el objetivo estratégico hasta las tareas, dibujados sin empresa.",
             pts=[
-                ("Objetivos estratégicos", "Los objetivos están en la base de la jerarquía de objetivos (2.1.1): convierten la misión en cifras y fechas. "
+                ("Objetivos estratégicos", "Los objetivos están en la base de la jerarquía de objetivos: convierten la misión en cifras y fechas. "
                  "Pueden ser financieros, como la facturación o el margen, o no, como la cuota de mercado, la calidad o las personas, y deben exigir a la "
-                 "organización en lugar de describir lo que haría de todos modos. Además se convierten en la referencia de los incentivos y del control "
-                 "(10.6.1), lo que les da un poder que la misión no tiene: la gente persigue aquello por lo que se la mide."),
+                 "organización en lugar de describir lo que haría de todos modos. Además se convierten en la referencia de los incentivos y del control, "
+                 "lo que les da un poder que la misión no tiene: la gente persigue aquello por lo que se la mide."),
                 ("La prueba SMART", "Específico significa una variable y un ámbito; medible, una unidad y una fuente; y temporal, una fecha y otra para "
                  "la revisión. Esas tres se comprueban leyendo el enunciado. Alcanzable y relevante no: alcanzable exige cuentas, el crecimiento que "
                  "implica la meta frente al histórico y la capacidad, y relevante exige remontar el objetivo hasta un elemento de la misión. Alcanzable "
@@ -249,12 +249,12 @@ CHAPTERS = [
                  "diapositivas del curso contrastan también SMART con los objetivos FAST: frecuentes, ambiciosos, específicos y transparentes."),
                 ("Resultados clave, iniciativas y KPI", "Tres cosas se confunden a menudo. Un resultado clave es un logro que demuestra que se cumple el "
                  "objetivo; una iniciativa es el trabajo que se hace para mover un resultado clave y simplemente está hecha o no; un KPI es un indicador "
-                 "que se vigila siempre, con o sin meta, y que el cuadro de mando integral (Balanced Scorecard) enlaza en un mapa estratégico (10.7.1). "
+                 "que se vigila siempre, con o sin meta, y que el cuadro de mando integral (Balanced Scorecard) enlaza en un mapa estratégico. "
                  "Escribir tareas como resultados clave es el error clásico: un equipo puede terminar todas las tareas sin mover ningún resultado."),
                 ("Lo que se mide es lo que se hace", "Como las recompensas siguen a los objetivos, una sola cifra invita a cumplirla a costa de todo lo "
                  "que deja fuera: volumen a costa del margen, rapidez a costa de la calidad. La defensa es un conjunto de resultados clave que se "
                  "protegen entre sí, de modo que ninguna cifra pueda alcanzarse sacrificando otra, con incentivos ligados al conjunto y no a un solo "
-                 "número. Aquí se unen los objetivos con los sistemas de control de la unidad 10 (10.6.1)."),
+                 "número. Aquí se unen los objetivos con los sistemas de control de la empresa."),
             ],
             how=["Pasa las cinco letras a cada meta del caso y calcula siempre la A con las cifras del caso: el crecimiento que exige la meta frente a "
                  "lo que la empresa ha conseguido. Después reformula la meta para que la supere y añade los resultados clave e indicadores que la impulsarán."],
@@ -267,16 +267,16 @@ CHAPTERS = [
                 "Iberia (192 M€) y, para México, un margen operativo del −8,5%, 35 instaladores certificados, 4,8 reclamaciones por 100 equipos y un "
                 "plazo de entrega de seis semanas; el crecimiento del 2% para Iberia es un supuesto."]),
             figs=[
-                dict(case=True, t="SMART: «30% de la facturación fuera en 2027» cumple cuatro letras y falla la A", fig=B.ex_smart("es"),
-                     cap="La meta del consejo revisada letra a letra, junto a una reformulación que cumple las cinco.",
-                     side=["Específico, medible, relevante y temporal se leen en el enunciado; solo las cuentas de la diapositiva siguiente muestran que la meta está fuera de alcance."]),
-                dict(case=True, t="Alcanzable: la meta de 2027 exige multiplicar por cuatro las ventas fuera en un año", fig=B.ex_achievable("es"),
+                dict(case=True, t="SMART: «30% fuera en 2027» cumple cuatro letras y falla la A", fig=B.ex_smart("es"),
+                     cap="La meta del consejo escrita, con las palabras que cumplen cada letra, y una reformulación que cumple las cinco.",
+                     side=["Específico, medible y temporal están en las palabras, relevante en la misión; solo las cuentas de la diapositiva siguiente muestran que la meta está fuera de alcance."]),
+                dict(case=True, t="Alcanzable: la meta de 2027 exige cuadruplicar las ventas fuera", fig=B.ex_achievable("es"),
                      cap="Datos, las cuentas de la A y la reformulación al 15% a finales de 2028.",
                      side=["El peso del 70% de Iberia fija el total, así que fuera hay que llegar a 84 M€; el 15% en 2028 exige un +30% anual, exigente pero posible si México deja de perder dinero."]),
-                dict(case=True, t="OKR: «ganar la confianza del instalador mexicano» puntúa 0,73 en tres resultados clave", fig=B.ex_okr("es"),
-                     cap="La cascada desde el objetivo reformulado hasta un OKR trimestral para México, con cada resultado clave puntuado (resultados ilustrativos).",
+                dict(case=True, t="OKR: «ganar la confianza del instalador mexicano» puntúa 0,73", fig=B.ex_okr("es"),
+                     cap="Cada resultado clave como una pista de su inicio a su meta, el punto alcanzado y la puntuación media (resultados ilustrativos).",
                      side=["Cada puntuación es (alcanzado − inicio) / (meta − inicio); una media de 0,73 es buena exigencia. El curso de Monterrey es una iniciativa y no puntúa."]),
-                dict(case=True, t="Lo que se mide es lo que se hace: un bonus solo por unidades llevó a México a vender con descuentos del 30%", fig=B.ex_incentives("es"),
+                dict(case=True, t="Resultados clave: una sola cifra hundió el margen; cuatro se protegen", fig=B.ex_incentives("es"),
                      cap="A la izquierda, las metas y el bonus tal como los describe el caso, y sus efectos; a la derecha, un conjunto propuesto de resultados clave que se protegen entre sí.",
                      side=["Una cifra se cumplió a costa del margen y del servicio; con margen, instaladores y reclamaciones junto a las ventas, ningún resultado se compra sacrificando otro."]),
             ],
@@ -308,11 +308,11 @@ CHAPTERS = [
                 ("Quiénes son los grupos de interés", "Un grupo de interés es cualquier grupo cuyos fines dependen de la empresa o que puede influir en "
                  "los fines de la empresa: dentro, accionistas, directivos y trabajadores; fuera, clientes, proveedores, prestamistas, el Estado, la "
                  "comunidad y la sociedad. Sus fines solo coinciden en parte, así que en la práctica la empresa es una coalición cuya dirección se "
-                 "negocia. La misión (2.1.1) debe hablar a los grupos clave, y una estrategia que ignora a uno poderoso se lo encontrará en la "
-                 "implantación, casi siempre como resistencia al cambio (10.4.1)."),
+                 "negocia. La misión debe hablar a los grupos clave, y una estrategia que ignora a uno poderoso se lo encontrará en la "
+                 "implantación, casi siempre como resistencia al cambio."),
                 ("Poder", "El poder es la capacidad de imponer la propia voluntad a la empresa, mediante la propiedad, el control de un recurso escaso, la "
                  "ley o la capacidad de bloquear. Es el atributo que resuelve los conflictos: cuando los fines chocan, gana el grupo con más poder, y por "
-                 "eso las cinco fuerzas (3.3.1) hablan del poder de clientes y proveedores. El poder no es fijo: un grupo que se organiza, encuentra "
+                 "eso las cinco fuerzas hablan del poder de clientes y proveedores. El poder no es fijo: un grupo que se organiza, encuentra "
                  "alternativas o gana una palanca lo adquiere, y el que pierde su palanca queda al margen."),
                 ("Legitimidad", "La legitimidad es la percepción de que la reclamación de un grupo es apropiada, por un contrato, un derecho, un motivo "
                  "moral o el riesgo que asume. Un grupo legítimo sin poder puede ser desoído, pero ignorarlo daña la reputación y puede dar poder a otros "
@@ -341,13 +341,13 @@ CHAPTERS = [
                 "cocinas de todas partes copiaban sus técnicas. Cuando el restaurante cerró en 2011 para convertirse en fundación, los mismos grupos se "
                 "encontraron en otra situación. Las puntuaciones de poder e interés de abajo, de 1 a 5, son juicios ilustrativos sacados del caso."]),
             figs=[
-                dict(case=True, t="Los tres atributos: los propietarios de El Bulli son definitivos; sus comensales, solo discrecionales", fig=B.ex_stk_classes("es"),
-                     cap="Siete grupos de El Bulli situados en los tres círculos, con el motivo de cada clase.",
-                     side=["Los comensales tenían una reclamación legítima pero ni poder ni urgencia: con dos millones de peticiones para 8.000 plazas, cualquiera era sustituible."]),
-                dict(case=True, t="Matriz poder-interés: a los propietarios y al equipo creativo se les gestiona de cerca, y el poder decidió el calendario", fig=B.ex_stk_grid("es"),
-                     cap="Los siete grupos situados con puntuaciones ilustrativas de 1 a 5, con la acción para cada uno.",
+                dict(case=True, t="Siete clases: los dueños son definitivos; los comensales, discrecionales", fig=B.ex_stk_classes("es"),
+                     cap="Siete grupos de El Bulli ordenados por cuántos atributos tienen, con el motivo de cada clase.",
+                     side=["Los comensales tenían una reclamación legítima pero ni poder ni urgencia: con unas 250 peticiones por plaza, cualquiera era sustituible."]),
+                dict(case=True, t="Matriz poder-interés: el poder de los propietarios decidió el calendario", fig=B.ex_stk_power("es"),
+                     cap="El poder y el interés de cada grupo con puntuaciones ilustrativas de 1 a 5, y la acción que se deriva.",
                      side=["El conflicto del calendario es la matriz en acción: los comensales querían más fechas, los propietarios eligieron seis meses de creación y ganó el grupo con más poder."]),
-                dict(case=True, t="La urgencia va y viene: el cambio de 2011 deja fuera a los comensales y vuelve definitivos a los patrocinadores", fig=B.ex_stk_2011("es"),
+                dict(case=True, t="Urgencia: en 2011 los comensales salen y los patrocinadores son definitivos", fig=B.ex_stk_2011("es"),
                      cap="Cuatro grupos antes y después de que el restaurante se convirtiera en fundación, con la nueva acción para cada uno.",
                      side=["Las clases se movieron porque se movió la situación: sin comedor los comensales no tienen reclamación, y las empresas que financian la fundación ganan urgencia."]),
             ],
@@ -383,8 +383,8 @@ CHAPTERS = [
                  "siempre quién lo captura."),
                 ("Valor capturado", "El precio y el coste reparten el valor creado en tres partes: el cliente se queda la disposición a pagar menos el "
                  "precio, la empresa se queda el precio menos el coste y los proveedores reciben el coste menos su propio mínimo. Quién se lleva más "
-                 "depende del poder de negociación, las fuerzas de 3.3.1: los clientes poderosos bajan el precio y los proveedores poderosos suben el "
-                 "coste. Las estrategias genéricas (6.1.1) son las dos formas de ensanchar la parte de la empresa: subir la disposición a pagar o bajar "
+                 "depende del poder de negociación, como en las cinco fuerzas: los clientes poderosos bajan el precio y los proveedores poderosos suben el "
+                 "coste. Las estrategias genéricas son las dos formas de ensanchar la parte de la empresa: subir la disposición a pagar o bajar "
                  "el coste."),
                 ("Beneficio económico", "El beneficio contable no basta, porque el capital inmovilizado en el negocio tiene un coste: la rentabilidad que "
                  "sus dueños podrían obtener en otra parte con un riesgo parecido. El beneficio económico es el beneficio después de impuestos menos el "
@@ -394,8 +394,7 @@ CHAPTERS = [
                 ("Encaje empresa-sector", "Los objetivos y valores, los recursos y capacidades y la estructura y sistemas de la empresa deben encajar con "
                  "los clientes, competidores y proveedores de su sector. El encaje es lo que convierte el valor creado en valor que la empresa puede "
                  "conservar en el tiempo: una empresa construida para un entorno pierde su ventaja cuando el entorno cambia o cuando sus propios "
-                 "objetivos se alejan de él. Un desajuste es un diagnóstico, y el remedio es cambiar la empresa o llevarla adonde encaje, como trata la "
-                 "unidad 10 para la estructura (10.3.1)."),
+                 "objetivos se alejan de él. Un desajuste es un diagnóstico, y el remedio es cambiar la empresa o llevarla adonde encaje."),
             ],
             how=["En un caso, pon cifras al value stick, disposición a pagar, precio, coste y mínimo del proveedor, y di quién se queda qué. Después "
                  "calcula el beneficio económico con el capital y su coste, y cierra con el encaje: ¿casa la organización de la empresa con su sector y, "
@@ -407,14 +406,14 @@ CHAPTERS = [
                 "y se convirtió en fundación. Los euros de abajo son ilustrativos, elegidos para que se vea cada punto de la teoría: una disposición a "
                 "pagar de 1.000 €, un precio de 250 € y un coste de 300 € por comensal, un mínimo del proveedor de 200 € y 5 M€ de capital al 8%."]),
             figs=[
-                dict(case=True, t="Valor creado y capturado: El Bulli creaba unos 800 € por comensal y los comensales se lo quedaban todo", fig=B.ex_val_stick("es"),
-                     cap="El value stick de un comensal (euros ilustrativos).",
+                dict(case=True, t="Valor capturado: El Bulli creaba 800 € por comensal y se quedaba −50 €", fig=B.ex_val_split("es"),
+                     cap="El valor que crea un comensal, repartido entre comensales, proveedores y El Bulli (euros ilustrativos).",
                      side=["El precio estaba por debajo del coste, así que la parte de la empresa era negativa: El Bulli perdía 50 € por comensal y los comensales se quedaban 750 € del valor creado."]),
-                dict(case=True, t="Beneficio económico: a 250 € por comensal el restaurante destruía valor; 350 € habrían pagado su capital", fig=B.ex_val_econ("es"),
+                dict(case=True, t="Beneficio económico: −0,8 M€ por temporada a 250 €; 350 € cubren el capital", fig=B.ex_val_econ("es"),
                      cap="Los ingresos de una temporada frente a los costes operativos y el cargo por capital, al precio real y al precio que remunera el capital (ilustrativo).",
                      side=["A 250 € el beneficio económico es de −0,8 M€ por temporada; a 350 € los ingresos cubren costes y capital. Los comensales pagarían mucho más: la pérdida era una elección."]),
-                dict(case=True, t="Encaje empresa-sector: El Bulli encajaba con sus comensales y sus objetivos creativos, no con sus propias cuentas", fig=B.ex_val_fit("es"),
-                     cap="Los tres grupos del sector frente a los tres elementos de la empresa, con el desajuste que llevó a 2011.",
+                dict(case=True, t="Encaje empresa-sector: todo encajaba salvo el dinero, y El Bulli se movió", fig=B.ex_val_fit("es"),
+                     cap="El Bulli frente a su sector, el único desajuste y las dos salidas posibles.",
                      side=["El encaje funcionaba en todo salvo en el dinero; el cambio de 2011 reconstruyó la empresa en torno a la creatividad, donde encajaban sus objetivos y recursos."]),
             ],
             trap="No confundas valor creado con beneficio: una empresa puede crear mucho valor y no quedarse con nada, como El Bulli. Y un "
@@ -458,7 +457,7 @@ CHAPTERS = [
                  "pivota. Un pivote es un cambio estructurado de un bloque del modelo de negocio, como el segmento de clientes, el canal, el modelo de "
                  "ingresos o el producto, manteniendo la visión. No es empezar de nuevo: lo aprendido se queda, y solo se sustituye la hipótesis que falló."),
                 ("Innovación", "La innovación puede ser de producto, de proceso o de gestión, e incremental o radical. La innovación de producto domina "
-                 "al principio del ciclo de vida de un sector y la de proceso más tarde, cuando ya existe un diseño dominante (6.6.1). El Lean Startup "
+                 "al principio del ciclo de vida de un sector y la de proceso más tarde, cuando ya existe un diseño dominante. El Lean Startup "
                  "es un método para gestionar la innovación de producto y de modelo de negocio en condiciones de incertidumbre, y también lo usan las "
                  "empresas establecidas para negocios nuevos que su planificación habitual no sabe evaluar."),
                 ("Financiar la búsqueda", "La financiación sigue a las pruebas. En la primera etapa, los fundadores, la familia y los amigos, las "
@@ -478,16 +477,16 @@ CHAPTERS = [
                 "pasaron de 100.000 en septiembre de 2008 a 4 millones en enero de 2010, y la empresa salió a bolsa en el Nasdaq en 2018. Las cifras "
                 "proceden de las charlas públicas de Houston; los umbrales de las diapositivas son ilustrativos."]),
             figs=[
-                dict(case=True, t="El ciclo y el MVP: Dropbox probó la demanda con un vídeo antes de construir el producto", fig=B.ex_lean_loop("es"),
-                     cap="La primera vuelta del ciclo de Dropbox, de la hipótesis a la decisión, y la lista de espera frente a un umbral ilustrativo.",
+                dict(case=True, t="Producto mínimo viable: Dropbox probó la demanda con un vídeo", fig=B.ex_lean_mvp("es"),
+                     cap="Lo que Dropbox aún no construyó, lo que construyó en su lugar, lo que eso probaba y la lista de espera frente a un umbral ilustrativo.",
                      side=["El vídeo era un MVP porque probaba la hipótesis de valor sin construir la parte cara; 75.000 altas superaban cualquier umbral razonable."]),
-                dict(case=True, t="Medir y pivotar: los anuncios costaban 233–388 $ por cliente para un producto de 99 $, y Dropbox cambió de canal", fig=B.ex_lean_channel("es"),
+                dict(case=True, t="Medir: los anuncios costaban 233–388 $ por cliente para un producto de 99 $", fig=B.ex_lean_channel("es"),
                      cap="El coste de adquirir un cliente con anuncios en buscadores frente a un año de ingresos de un cliente de pago.",
                      side=["El coste por cliente es una métrica accionable: recuperarlo en 2,4 a 3,9 años no superaba el umbral, así que se cambió la hipótesis de crecimiento, no el producto."]),
-                dict(case=True, t="Perseverar: la recomendación con premio para las dos partes subió las altas un 60%, y los usuarios pasaron de 100.000 a 4 millones", fig=B.ex_lean_referral("es"),
+                dict(case=True, t="Pivotar o perseverar: la recomendación subió las altas un 60% y se escaló", fig=B.ex_lean_referral("es"),
                      cap="Los usuarios registrados antes y después del programa de recomendación, con el razonamiento de la decisión.",
                      side=["El nuevo canal superó la prueba, así que Dropbox perseveró y lo escaló: el espacio gratis le cuesta poco y quien comparte archivos atrae a otros."]),
-                dict(case=True, t="Financiar la búsqueda: cada etapa de la financiación de Dropbox llegó después de una prueba", fig=B.ex_lean_funding("es"),
+                dict(case=True, t="Financiar la búsqueda: cada ronda de Dropbox llegó tras una prueba", fig=B.ex_lean_funding("es"),
                      cap="La financiación de Dropbox por etapas, tal como las define la asignatura: quién pagó y qué se había demostrado.",
                      side=["El dinero creció al bajar la incertidumbre: una aceleradora para la idea, una semilla y una primera ronda con la demanda demostrada, y luego rondas mayores y la bolsa."]),
             ],
@@ -523,7 +522,7 @@ CHAPTERS = [
                  "sí y cada uno necesita su propia propuesta."),
                 ("El lado de la eficiencia", "La mitad izquierda enumera lo que hace falta para entregar la propuesta: las actividades clave que la "
                  "empresa debe hacer bien, los recursos clave que necesita, los socios clave que suministran o hacen parte del trabajo y la estructura de "
-                 "costes que resulta. Aquí se aplican la cadena de valor (4.2.1) y la prueba VRIO (4.3.1): las actividades y recursos escasos y "
+                 "costes que resulta. Aquí se aplican la cadena de valor y la prueba VRIO: las actividades y recursos escasos y "
                  "difíciles de copiar son donde vive la ventaja del modelo."),
                 ("Leer el lienzo", "El lienzo se lee como un sistema, no como nueve listas: las fuentes de ingresos deben superar la estructura de costes, "
                  "y cada bloque debe apoyar la propuesta de valor. Su uso principal en un caso es la comparación: escribe dos modelos uno al lado del "
@@ -532,7 +531,7 @@ CHAPTERS = [
                 ("El Lean Canvas", "El Lean Canvas de Ash Maurya mantiene los segmentos, la propuesta de valor (como propuesta única de valor), los "
                  "canales, los costes y los ingresos, y cambia cuatro bloques para una startup que aún no conoce su modelo: el problema sustituye a los "
                  "socios clave, la solución a las actividades clave, las métricas clave a los recursos clave y la ventaja injusta a la relación con "
-                 "clientes. Cada bloque es una hipótesis que se prueba con el ciclo de 2.5.1, y «ninguna todavía» es una respuesta honesta para la "
+                 "clientes. Cada bloque es una hipótesis que se prueba con el ciclo crear-medir-aprender, y «ninguna todavía» es una respuesta honesta para la "
                  "ventaja injusta al principio."),
             ],
             how=["En un caso, llena los nueve bloques con hechos del caso y di después qué bloques sostienen la ventaja y cómo cubren los ingresos los "
@@ -546,17 +545,17 @@ CHAPTERS = [
                 "tasas varían por mercado y la empresa ha ido pasando muchos anuncios a una tarifa única que paga el anfitrión. Los lienzos de abajo "
                 "están redactados a partir de esta historia pública, no sacados de documentos de Airbnb."]),
             figs=[
-                dict(case=True, t="Los nueve bloques: Airbnb gestiona un negocio de alojamiento sin ser dueña de una sola habitación", fig=B.ex_bmc_airbnb("es"),
-                     cap="El lienzo de Airbnb, redactado a partir de información pública.",
-                     side=["Los anfitriones aparecen dos veces, como socio clave que aporta las habitaciones y como segmento que paga una tarifa: la marca de una plataforma de dos lados."]),
-                dict(case=True, t="Comparar dos modelos: Airbnb y una cadena hotelera difieren en cuatro bloques, y esos bloques explican su crecimiento", fig=B.ex_bmc_compare("es"),
+                dict(case=True, t="El lado del valor: Airbnb sirve a dos segmentos que se necesitan", fig=B.ex_bmc_platform("es"),
+                     cap="El lado del valor de Airbnb a partir de información pública: dos segmentos, cada uno con su propuesta, unidos a través de la plataforma.",
+                     side=["Huéspedes y anfitriones son clientes, cada uno con su propia propuesta, y cada lado acude porque está el otro: la marca de una plataforma de dos lados."]),
+                dict(case=True, t="El lado de la eficiencia: un hotel construye; Airbnb suma anfitriones", fig=B.ex_bmc_compare("es"),
                      cap="Una cadena hotelera típica y Airbnb, bloque a bloque; solo se escriben los bloques que difieren.",
                      side=["Las dos venden noches a viajeros; la diferencia está en la eficiencia, donde una plataforma sustituye a los edificios y la capacidad crece dando de alta anfitriones."]),
-                dict(case=True, t="Fuentes de ingresos: de los 114 € que paga un huésped por una noche de 100 €, Airbnb se queda 17 € sin ser dueña de la habitación", fig=B.ex_bmc_take("es"),
+                dict(case=True, t="Fuentes de ingresos: Airbnb se queda 17 € de los 114 € que paga el huésped", fig=B.ex_bmc_take("es"),
                      cap="Una reserva con el modelo de tarifa dividida (tasas ilustrativas).",
                      side=["Los ingresos crecen con las reservas, no con las habitaciones, y los costes apenas crecen con ellas: así encajan las fuentes de ingresos con la estructura de costes."]),
-                dict(case=True, t="El Lean Canvas: AirBed & Breakfast en 2008, cada bloque una hipótesis y todavía sin ventaja injusta", fig=B.ex_bmc_lean("es"),
-                     cap="Un Lean Canvas de la startup de 2008, redactado a partir de su historia pública.",
+                dict(case=True, t="El Lean Canvas: el problema, el bloque más arriesgado de AirBed & Breakfast", fig=B.ex_bmc_lean("es"),
+                     cap="Los cuatro bloques que incorpora el Lean Canvas, tal como podría haberlos escrito la startup en 2008, ordenados por riesgo.",
                      side=["El bloque más arriesgado era el problema: ¿pagarían unos desconocidos por dormir en casa de alguien? La red de anfitriones y reseñas fue la ventaja injusta solo después."]),
             ],
             trap="El lienzo describe un modelo, no demuestra que funcione: comprueba que los ingresos cubren los costes y que los bloques se apoyan "
@@ -620,5 +619,5 @@ EXS = [
      "menús (que no cubrían costes) a patrocinios, alianzas, libros y exposiciones. <b>Actividades clave</b>: de cocinar el menú de una temporada "
      "a investigar, catalogar y comunicar la creatividad. <b>Estructura de costes</b>: sin costes de servicio del restaurante; en su lugar, costes "
      "de investigación y de contenidos.</p><p>Sin cambios: los recursos clave (el equipo creativo y la reputación) y el valor de la creatividad "
-     "primero. El cambio es un nuevo ajuste entre fines y estructura (2.4.1).</p>"),
+     "primero. El cambio es un nuevo ajuste entre fines y estructura.</p>"),
 ]

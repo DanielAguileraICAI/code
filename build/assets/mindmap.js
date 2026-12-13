@@ -1,4 +1,4 @@
-/* Framework view: two zoomable mind maps in an XMind-like style, "by case question" and "by unit".
+/* Framework view: three zoomable mind maps in an XMind-like style: case analysis, by unit, and the tool schemas.
    Scroll or pinch to zoom, drag to move, click a node (or its knob) to open it, click a picture for its theory step.
    A node with a picture shows it after its children, with a bracket that gathers them, once the node is open. */
 (function () {
@@ -38,7 +38,7 @@
   // a slide: its drawing, its title (or the step's) and its side notes; id = a step (its first slide) or a slide's own id
   function figOf(id) {
     if (id in figCache) return figCache[id];
-    var el = document.getElementById(id), fig = !el ? null : el.tagName === 'FIGURE' ? el : el.querySelector('figure');
+    var el = document.getElementById(id), fig = !el ? null : el.tagName === 'FIGURE' ? el : (el.querySelector('figure:not(.glance)') || el.querySelector('figure'));
     var f = fig && fig.querySelector('svg'), out = null;
     if (f) {
       var vb = (f.getAttribute('viewBox') || '0 0 640 300').split(/\s+/).map(Number), suf = '-fw@@';
@@ -73,13 +73,24 @@
     var ids = n.d > 0 ? (n.gs || (n.g ? [n.g] : [])) : [], items = [], y = 0, W = 0;
     ids.forEach(function (id) {
       var f = figOf(id); if (!f) return;
-      var w = PICW, h = w * f.h / f.w; if (h > PICH) { h = PICH; w = h * f.w / f.h; }
+      var big = !/-f\d+$/.test(id) || /-f1$/.test(id);  // the framework itself (a step's main figure) is drawn larger
+      var PW = big ? PICW * 1.3 : PICW, PH = big ? PICH * 1.3 : PICH;
+      var w = PW, h = w * f.h / f.w; if (h > PH) { h = PH; w = h * f.w / f.h; }
       var sw = f.side.length ? 170 : 0, sl = [];
       f.side.forEach(function (x) { lines(x, 10.5, 400, sw - 10).forEach(function (l, j) { sl.push([l, j === 0]); }); });
       var tl = f.title ? lines(f.title, 12.5, 700, w + (sw ? sw + 14 : 0)) : [], th = tl.length * 16 + (tl.length ? 6 : 0);
       var it = {f: f, y: y, w: w, h: h, sw: sw, sl: sl, tl: tl, th: th, W: w + (sw ? sw + 14 : 0), H: th + Math.max(h, sl.length * 14 + sl.filter(function (z) { return z[1]; }).length * 5)};
-      items.push(it); y += it.H + 18; W = Math.max(W, it.W);
+      it.x = W; it.y = 0; items.push(it); W += it.W + 30; y = Math.max(y, it.H + 18);
     });
+    if (W) W -= 30;
+    // slides sit in one row, the framework first; loose notes: a column of cards after them, gathered by the same bracket, never a branch
+    var nx = W ? W + 24 : 0, ny = 0, NW = 236;
+    (n.d > 0 ? n.ln || [] : []).forEach(function (z) {
+      var tl = lines(z.t, 12, 700, NW - 20), nl = z.n ? lines(z.n, 10.5, 400, NW - 20) : [];
+      var it = {ln: true, x: nx, y: ny, W: NW, tl: tl, nl: nl, H: 20 + tl.length * 15 + (nl.length ? 4 + nl.length * 13.5 : 0)};
+      items.push(it); ny += it.H + 12;
+    });
+    if (ny) { W = nx + NW; y = Math.max(y, ny - 12 + 18); }
     if (items.length) n.pic = {w: W, h: y - 18, items: items};
   }
 
@@ -166,7 +177,15 @@
         }
         var o2 = '<g class="pcs" style="transform:translate(' + f1(t.x) + 'px,' + f1(t.y) + 'px)">';
         t.items.forEach(function (it, ii) {
-          var g = '<g class="pc" data-i="' + n.i + '" data-k="' + ii + '" transform="translate(' + (L ? f1(t.w - it.W) : 0) + ',' + f1(it.y) + ')">' +
+          var gx = L ? t.w - it.x - it.W : it.x;
+          if (it.ln) {
+            var q = '<g class="pc ln" data-i="' + n.i + '" data-k="' + ii + '" transform="translate(' + f1(gx) + ',' + f1(it.y) + ')">' +
+              '<rect class="lnb" width="' + f1(it.W) + '" height="' + f1(it.H) + '" rx="8" fill="' + tint(n.pc, 0.1) + '" stroke="' + n.pc + '" stroke-width="1" stroke-dasharray="4 3"/>';
+            it.tl.forEach(function (l, j) { q += '<text class="pt" x="10" y="' + f1(22 + j * 15) + '" font-size="12" font-weight="700" fill="#17202e">' + esc(l) + '</text>'; });
+            it.nl.forEach(function (l, j) { q += '<text class="ps" x="10" y="' + f1(22 + it.tl.length * 15 + 2 + j * 13.5) + '" font-size="10.5" fill="#3c4656">' + esc(l) + '</text>'; });
+            o2 += q + '</g>'; return;
+          }
+          var g = '<g class="pc" data-i="' + n.i + '" data-k="' + ii + '" transform="translate(' + f1(gx) + ',' + f1(it.y) + ')">' +
             '<rect class="hb" width="' + f1(it.W) + '" height="' + f1(it.H) + '" fill="#fff" fill-opacity="0"/>';
           it.tl.forEach(function (l, j) { g += '<text class="pt" x="0" y="' + (12 + j * 16) + '" font-size="12.5" font-weight="700" fill="#17202e">' + esc(l) + '</text>'; });
           g += '<g transform="translate(0,' + f1(it.th) + ')"><rect class="ph" width="' + f1(it.w) + '" height="' + f1(it.h) + '" rx="8" fill="' + tint(n.pc, 0.2) + '"/>' +
@@ -391,6 +410,7 @@
 
   // ---- render when the view is first opened
   MAPS.case = build(json('fw-data'), 'case'); var ud = json('fw-data-unit'); if (ud) MAPS.unit = build(ud, 'unit');
+  var td = json('fw-data-tools'); if (td && td.k && td.k.length) MAPS.tools = build(td, 'tools');
   function ensure() {
     if (rendered || !stage.clientWidth) return; rendered = true;
     var pick = 'case'; try { pick = localStorage.getItem('codeMap') || 'case'; } catch (e) {}
@@ -408,6 +428,6 @@
     search: function (s) { q.value = s; search(true); }, toggle: function (i) { toggle(M.N[i]); }, show: function (i) { showPanel(M.N[i]); },
     go: function (i) { var h = goable(M.N[i]); if (h) goTo(h); return h; },
     hover: function (i, pic) { var el = vp.querySelector((pic ? '.pc' : '.fn') + '[data-i="' + i + '"]'); if (el) showGo(el); return goBtn.hidden ? null : goBtn.getAttribute('href'); },
-    open: function (i, z) { var n = M.N[i]; touched = true; clearTimeout(introT); openPath(n); n.cl = false; layout(M); draw(null); if (n.pic) { var t = n.pic, kk = z || 0.8; camTo(kk, stage.clientWidth / 2 - (t.x + t.w / 2 - 150) * kk, stage.clientHeight / 2 - (t.y + t.h / 2) * kk, 1); } return n.pic ? n.pic.items.length : 0; },
+    open: function (i, z) { var n = M.N[i]; touched = true; clearTimeout(introT); openPath(n); n.cl = false; layout(M); draw(null); if (n.pic) { var t = n.pic, kk = z || 0.8; camTo(kk, stage.clientWidth / 2 - (t.x + t.w / 2 - 150) * kk, stage.clientHeight / 2 - (t.y + t.h / 2) * kk, 1); } return n.pic ? n.pic.items.filter(function (it) { return !it.ln; }).length : 0; },
     all: function () { M.N.forEach(function (n) { n.cl = false; }); layout(M); draw(null); }, quiet: function () { touched = true; clearTimeout(introT); }};
 })();

@@ -33,25 +33,20 @@ W = {
                    "Local products", "products and tariffs designed country by country, such as farm insurance sold in Brazil's bank branches"),
                   ("Money", "local currencies and inflation: results in euros move with the peso and the real",
                    "Local results", "growth reported in local currency as well as in euros")],
-            verdict="**Strategic fit**: a multidomestic industry (9.2.1) met with a multidomestic strategy. On top, what the group keeps the "
+            verdict="**Strategic fit**: a multidomestic industry met with a multidomestic strategy. On top, what the group keeps the "
                     "same everywhere: one brand, one set of values, group rules for solvency and risk."),
         dg=dict(
-            desc="Description: the formulation by implementation matrix with two illustrative country units of Mapfre, both with a combined ratio "
-                 "of 105 percent. Country A sits in trouble: a strategy that fits, poor pricing and claims. Country B sits in failure: no channel "
-                 "of its own and poor execution. The remedies are opposite.",
-            t="Same loss, two cells",
-            titles=[["Success", "Rescue or ruin"], ["Trouble", "Failure"]],
-            xt=["Appropriate", "Inappropriate"], yt=["Excellent", "Poor"], xl="Strategy as formulated", yl="Strategy as implemented",
-            a_t="Country A: combined ratio 105%",
-            a="**Strategy: fits.** Motor insurance through a strong agent network, a top-three share.\n"
-              "**Execution: poor.** Tariffs not updated for repair-cost inflation; claims paid in 25 days.\n"
-              "**Remedy:** fix the execution, keep the strategy.",
-            b_t="Country B: combined ratio 105%",
-            b="**Strategy: does not fit.** A small share and no channel of its own where banks sell most policies.\n"
-              "**Execution: poor too.** Agents leave; a backlog of claims.\n"
-              "**Remedy:** decide the strategy first: a bank partner, or exit.",
-            foot1="Same combined ratio, opposite remedies:", foot2="judge each axis with its own evidence.",
-            ill="A and B are illustrative country units"),
+            desc="Description: two illustrative Mapfre country units, both with a combined ratio of 105 percent, drawn as waterfalls. Country A, "
+                 "whose strategy fits, falls to 97 percent once its tariffs are repriced and claims are paid in 10 days: trouble. Country B, with "
+                 "no channel of its own, only falls to 103 percent after clearing its claims backlog and keeping its agents: failure.",
+            a_t="Country A: the strategy fits", a_e="motor through a strong agent network, a top-three share",
+            b_t="Country B: the strategy does not fit", b_e="a small share, no channel where banks sell most policies",
+            a=[("today", 105), ("tariffs\nrepriced", -6), ("claims in\n10 days", -2), ("execution\nfixed", 97)],
+            b=[("today", 105), ("backlog\ncleared", -1), ("agents\nkept", -1), ("execution\nfixed", 103)],
+            a_v="**Trouble**: fixing the execution alone takes it below 100%. Keep the strategy; reprice and speed up claims.",
+            b_v="**Failure**: still above 100% with the execution fixed. Decide the strategy first: a bank partner, or exit.",
+            be="100%: break-even; above it, an underwriting loss",
+            ill="Illustrative units and points; bars start at 90%"),
         s7=dict(
             desc="Description: the McKinsey 7S as a hexagon around shared values: three hard S (strategy, structure, systems) and three soft S "
                  "(style, staff, skills), every one linked to every other, each with its definition in a callout.",
@@ -66,17 +61,19 @@ W = {
                   "Values": "the core beliefs that hold the other six together"},
             hard="hard S", soft="soft S"),
         s7c=dict(
-            desc="Description: the 7S hexagon filled with Mapfre in Latin America: strategy, structure, style, staff, skills and shared values in "
-                 "green, aligned with local adaptation under one brand; systems in orange, the S to watch because it must serve the group and "
-                 "each country at once.",
-            ev={"Strategy": "adapt to each country under one brand; a bank channel where banks sell insurance",
-                "Structure": "regional areas (Brazil, LatAm North, LatAm South) over locally licensed country companies",
-                "Systems": "group rules for solvency, risk and reporting; local products, tariffs and commissions; euro results move with currencies",
-                "Style": "prudent and long term: a foundation owns about 70% of the shares",
-                "Staff": "local teams kept from the insurers it bought, under group policies",
-                "Skills": "underwriting and claims, agent networks, running a bank alliance",
-                "Values": "solvency, integrity, service and innovation, among its stated values"},
-            ok="aligned with the strategy", watch="the S to watch (a judgement)"),
+            desc="Description: Mapfre's other six S as arrows towards its strategy, adapting to each country under one brand. Structure, style, "
+                 "staff, skills and shared values point straight at it; systems pull two ways, towards KPIs set in Madrid and towards the local "
+                 "market.",
+            h="Each S at Mapfre, with its evidence",
+            tgt_t="Strategy", tgt="adapt to each country under one brand, within group rules",
+            rows=[("Structure", "hard", "regional areas over locally licensed country companies"),
+                  ("Systems", "hard", "group rules for solvency, risk and reporting; local tariffs and agents' commissions"),
+                  ("Style", "soft", "prudent and long term: a foundation owns about 70%"),
+                  ("Staff", "soft", "local teams kept from the insurers it bought"),
+                  ("Skills", "soft", "underwriting, claims, agent networks, running a bank alliance"),
+                  ("Shared values", "soft", "solvency, integrity, service and innovation, under one brand")],
+            two=("KPIs set in Madrid", "local market"),
+            ok="pulls towards the strategy", watch="pulls two ways: the S to watch (a judgement)"),
         sp=dict(
             desc="Description: a table of the seven S at Mapfre: what the group sets for all countries, what each country adapts, and a verdict. "
                  "Six S are aligned; systems are the S to watch, with two masters.",
@@ -109,30 +106,27 @@ W = {
             serves="each product division serves every country", own="each country: own range, price and plant",
             ycost="Pressure for cost reduction", xloc="Pressure for local adaptation"),
         sc=dict(
-            desc="Description: Mapfre's growth path and the structure that followed each step: a mutual in Spain with a functional structure; "
-                 "related diversification into business units; expansion into Latin America with territorial and regional areas; country "
-                 "companies licensed locally. Result: business units crossed with regional areas.",
-            s_h="Mapfre's strategy", t_h="Structure that followed",
-            rows=[("Grow in Spain as a mutual insurer, founded in 1933", "Functional", "one company in one country, organised by function"),
-                  ("Related diversification: life, reinsurance, assistance, global risks", "Business units",
-                   "Insurance, Reinsurance, Assistance and Global Risks, each run across countries"),
-                  ("International expansion: Latin America from the 1980s, mostly by buying local insurers", "Territorial and regional areas",
-                   "Iberia, LatAm, International; LatAm split into Brazil, LatAm North and LatAm South"),
-                  ("Adapt to each country: insurance is licensed and sold locally", "Country companies",
-                   "a locally licensed insurer per country, with its own management and board")],
-            res="**Result**: business units × regional areas, a matrix kept light: the insurance unit is organised along the regions "
-                "(annual reports, 2018–2020)."),
+            desc="Description: Mapfre's growth in four steps on a timeline, each adding a layer of structure: a head office organised by "
+                 "function for the mutual founded in 1933; business units for the related lines; country companies, each licensed locally, for "
+                 "the insurers bought in Latin America from the 1980s; regional areas grouping them, as in the 2018 to 2020 annual reports.",
+            when=["1933", "growing in Spain", "from the 1980s", "2018–2020"],
+            steps=["A mutual insurer in Spain", "Related lines: life, reinsurance, assistance, risks",
+                   "Latin America, mostly by buying local insurers", "A group in many countries, run by region"],
+            layers=["Head office organised by function", "Business units, one per line of business", "Regional areas: Brazil, LatAm North and South",
+                    "Country companies, each licensed locally"],
+            new="layer added at that step", old="layers kept from before",
+            res="**Result** in the 2018–2020 annual reports: business units × regional areas over country companies, a matrix kept light"),
         sq=dict(
-            desc="Description: the internationalisation matrix with Mapfre's Latin American business placed in the multidomestic cell, near the "
-                 "border with transnational, and the evidence for each axis: high pressure for local adaptation, medium pressure for cost reduction.",
-            q=[("Global", "product divisions"), ("Transnational", "matrix"), ("International", "international division"),
-               ("Multidomestic", "country companies")],
-            dot="Mapfre LatAm",
-            e=[("Local adaptation: high", "local regulators and capital rules; agents, brokers and banks; local risks and products", "orange"),
-               ("Cost reduction: medium", "scale matters in reinsurance, IT and capital, which the group shares across countries", "blue"),
-               ("Structure that follows", "country companies run by regions, plus group functions that share scale: a step towards "
-                "transnational", "green")],
-            ycost="Pressure for cost reduction", xloc="Pressure for local adaptation"),
+            desc="Description: two gauges for Mapfre's business in Latin America. Pressure for local adaptation is high: local licences and capital "
+                 "rules, agents, brokers and banks, local risks. Pressure for cost reduction is medium: scale in reinsurance, IT and capital. "
+                 "Result: a multidomestic strategy run through country companies, with group functions that share scale.",
+            lo="low", hi="high",
+            g=[("Pressure for local adaptation", "high", 0.86, "orange", ["local licences and capital rules", "agents, brokers and banks",
+                                                                        "local risks and products"]),
+               ("Pressure for cost reduction", "medium", 0.5, "blue", ["scale in reinsurance", "shared IT systems", "capital pooled by the group"])],
+            s_t="Multidomestic strategy", s="adapt to each country",
+            t_t="Structure that follows", t="country companies under regional areas, plus group functions that share scale in reinsurance, IT "
+                                            "and capital: a step towards transnational, without a full matrix"),
         ch=dict(
             desc="Description: Lewin's three phases, unfreeze, change and refreeze; individual, group and organisational resistance pushing back; "
                  "five tactics that reduce resistance.",
@@ -196,28 +190,30 @@ W = {
             u_t="Each unit decides", u="what customers see: products, prices, channels, local hiring",
             foot="Governance = roles + reporting lines + decision rights + how the board controls"),
         gc=dict(
-            desc="Description: Mapfre's governance as a chart: Fundación MAPFRE with about 70 percent and other shareholders with about 30 percent; "
-                 "the board of MAPFRE S.A.; the group executive in Madrid; the LatAm territorial area; three regional areas; country companies, "
-                 "with BB MAPFRE run with Banco do Brasil. Right: what the group decides, what each country decides, and what is decided with the bank.",
-            fm="Fundación MAPFRE", fm_t="about 70% of the shares, through Cartera MAPFRE",
-            oth="Other shareholders", oth_t="about 30%, listed in Madrid",
-            board="MAPFRE S.A. board, with independent directors", exe="Group executive and corporate areas, Madrid",
-            latam="LATAM territorial area", regs=["Brazil", "LatAm North", "LatAm South"],
-            ctry=["MAPFRE Brasil; BB MAPFRE with Banco do Brasil", "Mexico, Central America, Dominican Rep.", "Argentina, Chile, Colombia, Peru…"],
-            each="each country company: own board, own supervisor",
-            g_t="The group decides", g="brand and values; capital and risk appetite; reinsurance; entering, buying or leaving a country",
-            c_t="Each country decides", c="products and tariffs within the group's risk rules; agents and channels; claims service; local hiring",
-            p_t="Decided with the partner", p="life, farm and home insurance sold in Banco do Brasil's branches"),
+            desc="Description: Mapfre's governance. Top: the owners, Fundación MAPFRE with about 70 percent through Cartera MAPFRE and listed "
+                 "shareholders with about 30 percent, and the reporting line from the board of MAPFRE S.A. to the country companies. Below: who "
+                 "decides what, from the decisions the group keeps, through those shared with the bank partner in Brazil, to those each country takes.",
+            own_t="Who owns it", fm="Fundación MAPFRE, through Cartera MAPFRE: about 70%", oth="listed in Madrid: about 30%",
+            line_t="Who reports to whom",
+            line=["MAPFRE S.A. board, with independent directors", "Group executive in Madrid",
+                  "Regional areas: Brazil, LatAm North, LatAm South", "Country companies: own board, own supervisor"],
+            dec_t="Who decides what",
+            g_t="The group decides", g=["brand and values", "capital and risk appetite", "reinsurance", "entering, buying or leaving a country"],
+            p_t="Shared with the partner", p="life, farm and home cover sold in Banco do Brasil's branches",
+            c_t="Each country decides", c=["products and tariffs, within risk rules", "agents and channels", "claims service", "local hiring"],
+            note="A reading of the case, not Mapfre's internal rulebook"),
         sl=dict(
-            desc="Description: three illustrative country situations inside one group, each with the strategic direction, the leadership style "
-                 "it needs and the sources of power the leader must use: a growing bank channel, a mature motor book, a currency and inflation crisis.",
-            cols=[("Growth", "a bank channel selling life, farm and home cover through branches, as in Brazil", "Entrepreneur",
-                   "innovative, takes risks: opens a channel and new products", "expert (bancassurance) and referent, to win the bank's staff"),
-                  ("Harvest or stable growth", "a mature motor book in a large market with many rivals", "Professional",
-                   "team player, cautious: small, steady gains in pricing and claims", "legitimate and information: the data on each risk"),
-                  ("Survival", "a currency and inflation crisis, as Argentina has lived: reprice often, protect the capital", "Visionary",
-                   "strong, analytical, demanding, flexible with resources", "legitimate and reward, backed by the group for hard calls")],
-            pw="Power: ", foot="One group, three country situations: three leader profiles, not one."),
+            desc="Description: three illustrative Mapfre country businesses placed by market growth and by the health of their results: a growing "
+                 "bank channel, a mature motor book and a currency and inflation crisis. Each label gives the strategic direction, the leader it "
+                 "needs and the power that leader must use.",
+            x="Market growth", y="Results: crisis to healthy", ill="positions are illustrative",
+            pts=[("Growth → entrepreneur", "a bank channel selling life, farm and home cover in branches. Power: expert and referent",
+                   0.86, 0.82, "green", (388, 78)),
+                  ("Harvest → professional", "a mature motor book with many rivals: small, steady gains. Power: legitimate and information",
+                   0.14, 0.82, "blue", (74, 78)),
+                  ("Survival → visionary", "a currency and inflation crisis: reprice often, protect capital. Power: legitimate and reward",
+                   0.44, 0.17, "red", (334, 178))],
+            foot="One group, three country businesses: three leader profiles, not one."),
         rc=dict(
             desc="Description: five responsibility centres from discretionary expense to investment centre, what each manager controls (costs, "
                  "revenue, capital), what each is measured on and a typical unit of each kind.",
@@ -245,16 +241,18 @@ W = {
             pit=[("Wrong measure", "easy to count, not what matters"), ("Wrong level", "too high to be credible, or too easy"),
                  ("Internal competition", "rankings that stop units sharing")]),
         rcc=dict(
-            desc="Description: the five responsibility centres applied to Mapfre, with illustrative units: corporate areas in Madrid, a claims "
-                 "centre, an agency office, a line of business in a country, and each country company as an investment centre measured on "
-                 "the return on its local capital.",
-            h=["Responsibility centre", "costs", "revenue", "capital", "Measured on", "Mapfre unit (illustrative)"],
-            rows=[("Discretionary expense centre", [0.5, 0, 0], "budget growth against plan", "corporate areas in Madrid: legal, HR, communication"),
-                  ("Cost centre", [1, 0, 0], "cost per claim, days to pay", "a claims-handling centre in a country"),
-                  ("Revenue centre", [0, 1, 0], "premiums written against target", "an agency office selling at the group's tariffs"),
-                  ("Profit centre", [1, 1, 0], "combined ratio, underwriting result", "a line of business in a country, such as motor"),
-                  ("Investment centre", [1, 1, 1], "return on its local capital", "each country company: holds its own capital")],
-            auto="more autonomy", foot="A country company sets its tariffs and holds its own capital: an investment centre."),
+            desc="Description: the units of an illustrative Mapfre country company nested by what each manager controls. The country company, "
+                 "an investment centre measured on the return on its local capital, contains a line of business such as motor, a profit centre, "
+                 "which contains an agency office, a revenue centre; a claims-handling centre is a cost centre. Corporate areas in Madrid, "
+                 "outside, are a discretionary expense centre.",
+            hq_t="Corporate areas in Madrid: discretionary expense centre",
+            hq="legal, HR, communication: output hard to measure → budget against plan",
+            co_t="Country company: investment centre",
+            co="controls costs, revenue and its own local capital → return on that capital",
+            lob_t="Line of business, such as motor: profit centre", lob="controls prices and costs → combined ratio, underwriting result",
+            ag_t="Agency office: revenue centre", ag="controls its sales, at tariffs set above it → premiums written against target",
+            cl_t="Claims-handling centre: cost centre", cl="controls the cost of handling claims → cost per claim, days to pay",
+            note="The wider the box, the more its manager controls, and the wider the measure."),
         bn=dict(
             desc="Description: two options for an illustrative motor book of 100 million euros of premiums with a combined ratio of 95 percent: "
                  "same prices and 5 percent more policies earn 5.25 million; a 10 percent price cut with 20 percent more policies loses 6.0 "
@@ -297,7 +295,7 @@ W = {
                  "processes (price each risk right, advise well, pay claims fast), customers (keep good customers, customers recommend us) and "
                  "financial results (underwriting profit, return on local capital), with targets and cause-and-effect arrows.",
             t="Strategy map: an illustrative Mapfre country company",
-            bands=["Financial", "Customer", "Internal\nprocesses", "Learning\nand growth"],
+            bands=["Financial", "Customer", "Internal processes", "Learning and growth"],
             o=dict(f0=("Underwriting profit", "combined ratio 96% → 94%"), f2=("Return on local capital", "ROE 11.3% → 15%"),
                    c1=("Keep good customers", "policy retention 80% → 85%"), c2=("Customers recommend us", "NPS +20 → +30"),
                    p0=("Price each risk right", "motor tariffs updated every quarter"), p1=("Advise well", "policies per customer 1.3 → 1.5"),
@@ -347,25 +345,21 @@ W = {
                    "Productos locales", "productos y tarifas diseñados país por país, como el seguro agrario vendido en las oficinas del banco en Brasil"),
                   ("Dinero", "monedas e inflación locales: el resultado en euros se mueve con el peso y el real",
                    "Resultados locales", "crecimiento publicado en moneda local además de en euros")],
-            verdict="**Ajuste estratégico**: un sector multidoméstico (9.2.1) con una estrategia multidoméstica. Por encima, lo que el grupo "
+            verdict="**Ajuste estratégico**: un sector multidoméstico con una estrategia multidoméstica. Por encima, lo que el grupo "
                     "mantiene igual: una marca, unos valores, reglas de grupo de solvencia y riesgo."),
         dg=dict(
-            desc="Descripción: la matriz formulación × implantación con dos unidades de país ilustrativas de Mapfre, ambas con un ratio combinado "
-                 "del 105 por ciento. El país A está en problema: una estrategia que encaja, tarifas y siniestros mal gestionados. El país B está en "
-                 "fracaso: sin canal propio y con mala ejecución. Los remedios son opuestos.",
-            t="La misma pérdida, dos celdas",
-            titles=[["Éxito", "Rescate o ruina"], ["Problema", "Fracaso"]],
-            xt=["Apropiada", "Inapropiada"], yt=["Excelente", "Deficiente"], xl="Estrategia formulada", yl="Estrategia implantada",
-            a_t="País A: ratio combinado del 105%",
-            a="**Estrategia: encaja.** Seguro de autos con una red de agentes fuerte, entre los tres primeros.\n"
-              "**Ejecución: deficiente.** Tarifas sin actualizar ante el alza del coste de las reparaciones; siniestros pagados en 25 días.\n"
-              "**Remedio:** arreglar la ejecución, mantener la estrategia.",
-            b_t="País B: ratio combinado del 105%",
-            b="**Estrategia: no encaja.** Cuota pequeña y sin canal propio donde los bancos venden la mayoría de las pólizas.\n"
-              "**Ejecución: también deficiente.** Se van agentes; siniestros atascados.\n"
-              "**Remedio:** decidir antes la estrategia: un banco socio, o salir.",
-            foot1="Mismo ratio combinado, remedios opuestos:", foot2="cada eje se juzga con su propia evidencia.",
-            ill="A y B son unidades de país ilustrativas"),
+            desc="Descripción: dos unidades de país ilustrativas de Mapfre, ambas con un ratio combinado del 105 por ciento, dibujadas como "
+                 "cascadas. El país A, cuya estrategia encaja, baja al 97 por ciento al revisar sus tarifas y pagar los siniestros en 10 días: "
+                 "problema. El país B, sin canal propio, solo baja al 103 por ciento tras resolver su atasco de siniestros y retener a sus "
+                 "agentes: fracaso.",
+            a_t="País A: la estrategia encaja", a_e="autos con una red de agentes fuerte, entre los tres primeros",
+            b_t="País B: la estrategia no encaja", b_e="cuota pequeña, sin canal donde los bancos venden casi todo",
+            a=[("hoy", 105), ("tarifas\nrevisadas", -6), ("siniestros\nen 10 días", -2), ("ejecución\narreglada", 97)],
+            b=[("hoy", 105), ("atasco\nresuelto", -1), ("agentes\nretenidos", -1), ("ejecución\narreglada", 103)],
+            a_v="**Problema**: arreglar solo la ejecución lo baja del 100%. Mantener la estrategia; revisar tarifas y acelerar siniestros.",
+            b_v="**Fracaso**: sigue por encima del 100% con la ejecución arreglada. Decidir antes la estrategia: un banco socio, o salir.",
+            be="100%: equilibrio; por encima, pérdida técnica",
+            ill="Unidades y puntos ilustrativos; las barras empiezan en el 90%"),
         s7=dict(
             desc="Descripción: las 7S de McKinsey como un hexágono alrededor de los valores compartidos: tres S duras (estrategia, estructura, "
                  "sistemas) y tres blandas (estilo, personal, habilidades), cada una unida a todas las demás y con su definición en una nota.",
@@ -380,17 +374,19 @@ W = {
                   "Values": "las creencias centrales que mantienen unidas a las otras seis"},
             hard="S duras", soft="S blandas"),
         s7c=dict(
-            desc="Descripción: el hexágono de las 7S con Mapfre en Latinoamérica: estrategia, estructura, estilo, personal, habilidades y valores "
-                 "compartidos en verde, alineados con la adaptación local bajo una sola marca; los sistemas en naranja, la S que vigilar porque debe "
-                 "servir a la vez al grupo y a cada país.",
-            ev={"Strategy": "adaptarse a cada país con una sola marca; canal bancario donde los bancos venden seguros",
-                "Structure": "áreas regionales (Brasil, LatAm Norte, LatAm Sur) sobre compañías de país autorizadas localmente",
-                "Systems": "reglas de grupo de solvencia, riesgo e información; productos, tarifas y comisiones locales; el resultado en euros se mueve con las monedas",
-                "Style": "prudente y de largo plazo: una fundación tiene cerca del 70% de las acciones",
-                "Staff": "equipos locales de las aseguradoras que compró, con políticas de grupo",
-                "Skills": "suscripción y siniestros, redes de agentes, gestionar una alianza bancaria",
-                "Values": "solvencia, integridad, servicio e innovación, entre sus valores declarados"},
-            ok="alineada con la estrategia", watch="la S que vigilar (un juicio)"),
+            desc="Descripción: las otras seis S de Mapfre como flechas hacia su estrategia, adaptarse a cada país con una sola marca. Estructura, "
+                 "estilo, personal, habilidades y valores compartidos apuntan directamente a ella; los sistemas tiran hacia dos lados, hacia los "
+                 "KPI fijados en Madrid y hacia el mercado local.",
+            h="Cada S en Mapfre, con su evidencia",
+            tgt_t="Estrategia", tgt="adaptarse a cada país con una sola marca, dentro de las reglas del grupo",
+            rows=[("Estructura", "hard", "áreas regionales sobre compañías de país autorizadas localmente"),
+                  ("Sistemas", "hard", "reglas de grupo de solvencia, riesgo e información; tarifas y comisiones locales"),
+                  ("Estilo", "soft", "prudente y de largo plazo: una fundación tiene cerca del 70%"),
+                  ("Personal", "soft", "equipos locales de las aseguradoras que compró"),
+                  ("Habilidades", "soft", "suscripción, siniestros, redes de agentes, gestionar una alianza bancaria"),
+                  ("Valores compartidos", "soft", "solvencia, integridad, servicio e innovación, con una sola marca")],
+            two=("KPI fijados en Madrid", "mercado local"),
+            ok="tira hacia la estrategia", watch="tira hacia dos lados: la S que vigilar (un juicio)"),
         sp=dict(
             desc="Descripción: una tabla de las siete S en Mapfre: lo que fija el grupo para todos los países, lo que adapta cada país y un veredicto. "
                  "Seis S están alineadas; los sistemas son la S que vigilar, con dos amos.",
@@ -424,30 +420,29 @@ W = {
             serves="cada división de producto atiende a todos los países", own="cada país: su gama, su precio y su planta",
             ycost="Presión por reducir costes", xloc="Presión por adaptación local"),
         sc=dict(
-            desc="Descripción: el camino de crecimiento de Mapfre y la estructura que siguió a cada paso: una mutua en España con estructura "
-                 "funcional; diversificación relacionada en unidades de negocio; expansión por Latinoamérica con áreas territoriales y regionales; "
-                 "compañías de país autorizadas localmente. Resultado: unidades de negocio cruzadas con áreas regionales.",
-            s_h="La estrategia de Mapfre", t_h="La estructura que siguió",
-            rows=[("Crecer en España como mutua de seguros, fundada en 1933", "Funcional", "una compañía en un país, organizada por funciones"),
-                  ("Diversificación relacionada: vida, reaseguro, asistencia, riesgos globales", "Unidades de negocio",
-                   "Seguros, Reaseguro, Asistencia y Riesgos Globales, cada una dirigida para todos los países"),
-                  ("Expansión internacional: Latinoamérica desde los años ochenta, sobre todo comprando aseguradoras locales",
-                   "Áreas territoriales y regionales", "Iberia, LatAm, Internacional; LatAm dividida en Brasil, LatAm Norte y LatAm Sur"),
-                  ("Adaptarse a cada país: el seguro se autoriza y se vende en local", "Compañías de país",
-                   "una aseguradora autorizada en cada país, con su dirección y su consejo")],
-            res="**Resultado**: unidades de negocio × áreas regionales, una matriz ligera: la unidad de seguros se organiza según las regiones "
-                "(informes anuales, 2018–2020)."),
+            desc="Descripción: el crecimiento de Mapfre en cuatro etapas sobre una línea de tiempo, cada una añadiendo una capa de estructura: una "
+                 "sede organizada por funciones para la mutua fundada en 1933; unidades de negocio para los ramos relacionados; compañías de país, "
+                 "cada una autorizada en local, para las aseguradoras compradas en Latinoamérica desde los ochenta; áreas regionales que las "
+                 "agrupan, como en los informes anuales de 2018 a 2020.",
+            when=["1933", "creciendo en España", "desde los ochenta", "2018–2020"],
+            steps=["Una mutua de seguros en España", "Ramos relacionados: vida, reaseguro, asistencia, riesgos",
+                   "Latinoamérica, sobre todo comprando aseguradoras locales", "Un grupo en muchos países, dirigido por regiones"],
+            layers=["Sede organizada por funciones", "Unidades de negocio, una por ramo", "Áreas regionales: Brasil, LatAm Norte y Sur",
+                    "Compañías de país, cada una autorizada en local"],
+            new="capa añadida en esa etapa", old="capas que ya estaban",
+            res="**Resultado** en los informes anuales de 2018–2020: unidades de negocio × áreas regionales sobre compañías de país, una matriz ligera"),
         sq=dict(
-            desc="Descripción: la matriz de internacionalización con el negocio latinoamericano de Mapfre en la celda multidoméstica, cerca del "
-                 "límite con la transnacional, y la evidencia de cada eje: presión alta por adaptación local, presión media por reducir costes.",
-            q=[("Global", "divisiones de producto"), ("Transnacional", "matriz"), ("Internacional", "división internacional"),
-               ("Multidoméstica", "compañías de país")],
-            dot="Mapfre LatAm",
-            e=[("Adaptación local: alta", "supervisores y reglas de capital locales; agentes, corredores y bancos; riesgos y productos locales", "orange"),
-               ("Reducción de costes: media", "la escala importa en el reaseguro, la informática y el capital, que el grupo comparte entre países", "blue"),
-               ("Estructura que la sigue", "compañías de país dirigidas por regiones, más funciones de grupo que comparten escala: un paso hacia "
-                "lo transnacional", "green")],
-            ycost="Presión por reducir costes", xloc="Presión por adaptación local"),
+            desc="Descripción: dos indicadores para el negocio de Mapfre en Latinoamérica. La presión por adaptación local es alta: licencias y "
+                 "reglas de capital locales, agentes, corredores y bancos, riesgos locales. La presión por reducir costes es media: escala en el "
+                 "reaseguro, la informática y el capital. Resultado: una estrategia multidoméstica con compañías de país y funciones de grupo que "
+                 "comparten escala.",
+            lo="baja", hi="alta",
+            g=[("Presión por adaptación local", "alta", 0.86, "orange", ["licencias y reglas de capital locales", "agentes, corredores y bancos",
+                                                                       "riesgos y productos locales"]),
+               ("Presión por reducir costes", "media", 0.5, "blue", ["escala en el reaseguro", "informática compartida", "capital común del grupo"])],
+            s_t="Estrategia multidoméstica", s="adaptarse a cada país",
+            t_t="Estructura que la sigue", t="compañías de país bajo áreas regionales, más funciones de grupo que comparten escala en reaseguro, "
+                                             "informática y capital: un paso hacia lo transnacional, sin una matriz completa"),
         ch=dict(
             desc="Descripción: las tres fases de Lewin, descongelación, cambio y recongelación; la resistencia individual, de grupo y organizativa "
                  "frenando; cinco tácticas que reducen la resistencia.",
@@ -512,30 +507,32 @@ W = {
             u_t="Decide cada unidad", u="lo que ve el cliente: productos, precios, canales, contratación local",
             foot="Gobierno = roles + líneas de dependencia + derechos de decisión + cómo controla el consejo"),
         gc=dict(
-            desc="Descripción: el gobierno de Mapfre como organigrama: Fundación MAPFRE con cerca del 70 por ciento y otros accionistas con cerca "
-                 "del 30; el consejo de MAPFRE S.A.; la dirección del grupo en Madrid; el área territorial LatAm; tres áreas regionales; las "
-                 "compañías de país, con BB MAPFRE gestionada con Banco do Brasil. A la derecha: qué decide el grupo, qué decide cada país y qué "
-                 "se decide con el banco.",
-            fm="Fundación MAPFRE", fm_t="cerca del 70% de las acciones, a través de Cartera MAPFRE",
-            oth="Otros accionistas", oth_t="cerca del 30%, cotiza en Madrid",
-            board="Consejo de MAPFRE S.A., con consejeros independientes", exe="Dirección del grupo y áreas corporativas, Madrid",
-            latam="Área territorial LATAM", regs=["Brasil", "LatAm Norte", "LatAm Sur"],
-            ctry=["MAPFRE Brasil; BB MAPFRE con Banco do Brasil", "México, Centroamérica, Rep. Dominicana", "Argentina, Chile, Colombia, Perú…"],
-            each="cada compañía de país: su consejo, su supervisor",
-            g_t="Decide el grupo", g="marca y valores; capital y apetito de riesgo; reaseguro; entrar, comprar o salir de un país",
-            c_t="Decide cada país", c="productos y tarifas dentro de las reglas de riesgo del grupo; agentes y canales; servicio de siniestros; contratación local",
-            p_t="Se decide con el socio", p="los seguros de vida, agrarios y de hogar vendidos en las oficinas de Banco do Brasil"),
+            desc="Descripción: el gobierno de Mapfre. Arriba, los propietarios, Fundación MAPFRE con cerca del 70 por ciento a través de Cartera "
+                 "MAPFRE y accionistas en bolsa con cerca del 30, y la línea de dependencia del consejo de MAPFRE S.A. a las compañías de país. "
+                 "Abajo, quién decide qué: de lo que se queda el grupo, pasando por lo que comparte con el banco socio en Brasil, a lo que decide "
+                 "cada país.",
+            own_t="De quién es", fm="Fundación MAPFRE, a través de Cartera MAPFRE: cerca del 70%", oth="en bolsa en Madrid: cerca del 30%",
+            line_t="Quién depende de quién",
+            line=["Consejo de MAPFRE S.A., con independientes", "Dirección del grupo en Madrid",
+                  "Áreas regionales: Brasil, LatAm Norte, LatAm Sur", "Compañías de país: su consejo, su supervisor"],
+            dec_t="Quién decide qué",
+            g_t="Decide el grupo", g=["marca y valores", "capital y apetito de riesgo", "reaseguro", "entrar, comprar o salir de un país"],
+            p_t="Con el socio", p="vida, agrarios y hogar vendidos en las oficinas de Banco do Brasil",
+            c_t="Decide cada país", c=["productos y tarifas, con reglas de riesgo", "agentes y canales", "servicio de siniestros",
+                                       "contratación local"],
+            note="Una lectura del caso, no el reglamento interno de Mapfre"),
         sl=dict(
-            desc="Descripción: tres situaciones de país ilustrativas dentro de un mismo grupo, cada una con su dirección estratégica, el estilo de "
-                 "liderazgo que necesita y las fuentes de poder que debe usar el líder: un canal bancario en crecimiento, una cartera madura de "
-                 "autos y una crisis de moneda e inflación.",
-            cols=[("Crecimiento", "un canal bancario que vende seguros de vida, agrarios y de hogar en oficinas, como en Brasil", "Emprendedor",
-                   "innovador, asume riesgos: abre un canal y productos nuevos", "experto (bancaseguros) y referente, para ganarse al personal del banco"),
-                  ("Cosecha o crecimiento estable", "una cartera madura de autos en un mercado grande con muchos rivales", "Profesional",
-                   "trabaja en equipo, prudente: mejoras pequeñas y constantes en tarifas y siniestros", "legítimo y de información: los datos de cada riesgo"),
-                  ("Supervivencia", "una crisis de moneda e inflación, como la que ha vivido Argentina: retarificar a menudo, proteger el capital",
-                   "Visionario", "fuerte, analítico, exigente, flexible con los recursos", "legítimo y de recompensa, con el respaldo del grupo para decisiones duras")],
-            pw="Poder: ", foot="Un grupo, tres situaciones de país: tres perfiles de líder, no uno."),
+            desc="Descripción: tres negocios de país ilustrativos de Mapfre situados según el crecimiento del mercado y la salud de sus resultados: "
+                 "un canal bancario que crece, una cartera madura de autos y una crisis de moneda e inflación. Cada etiqueta da la dirección "
+                 "estratégica, el líder que necesita y el poder que ese líder debe usar.",
+            x="Crecimiento del mercado", y="Resultados: de crisis a sanos", ill="posiciones ilustrativas",
+            pts=[("Crecimiento → emprendedor", "un canal bancario que vende vida, agrarios y hogar en oficinas. Poder: experto y referente",
+                   0.86, 0.82, "green", (388, 78)),
+                  ("Cosecha → profesional", "una cartera madura de autos con muchos rivales: mejoras pequeñas y constantes. Poder: legítimo y de "
+                   "información", 0.14, 0.82, "blue", (74, 78)),
+                  ("Supervivencia → visionario", "una crisis de moneda e inflación: retarificar a menudo, proteger el capital. Poder: legítimo y de "
+                   "recompensa", 0.44, 0.17, "red", (334, 178))],
+            foot="Un grupo, tres negocios de país: tres perfiles de líder, no uno."),
         rc=dict(
             desc="Descripción: cinco centros de responsabilidad, del gasto discrecional al centro de inversión: qué controla cada responsable "
                  "(costes, ingresos, capital), por qué se mide cada uno y una unidad típica de cada tipo.",
@@ -563,16 +560,18 @@ W = {
             pit=[("Medida inadecuada", "fácil de contar, no lo que importa"), ("Nivel inadecuado", "demasiado alto para ser creíble, o demasiado fácil"),
                  ("Competencia interna", "rankings que frenan el compartir")]),
         rcc=dict(
-            desc="Descripción: los cinco centros de responsabilidad aplicados a Mapfre, con unidades ilustrativas: áreas corporativas en Madrid, un "
-                 "centro de siniestros, una oficina de agencia, un ramo en un país y cada compañía de país como centro de inversión medido por la "
-                 "rentabilidad de su capital local.",
-            h=["Centro de responsabilidad", "costes", "ingresos", "capital", "Se mide por", "Unidad de Mapfre (ilustrativa)"],
-            rows=[("Centro de gasto discrecional", [0.5, 0, 0], "crecimiento del presupuesto frente al plan", "áreas corporativas en Madrid: jurídico, RR. HH., comunicación"),
-                  ("Centro de costes", [1, 0, 0], "coste por siniestro, días hasta pagar", "un centro de tramitación de siniestros en un país"),
-                  ("Centro de ingresos", [0, 1, 0], "primas emitidas frente al objetivo", "una oficina de agencia que vende con las tarifas del grupo"),
-                  ("Centro de beneficios", [1, 1, 0], "ratio combinado, resultado técnico", "un ramo en un país, como autos"),
-                  ("Centro de inversión", [1, 1, 1], "rentabilidad de su capital local", "cada compañía de país: mantiene su propio capital")],
-            auto="más autonomía", foot="Una compañía de país fija sus tarifas y mantiene su propio capital: un centro de inversión."),
+            desc="Descripción: las unidades de una compañía de país ilustrativa de Mapfre, unas dentro de otras según lo que controla cada "
+                 "responsable. La compañía de país, centro de inversión medido por la rentabilidad de su capital local, contiene un ramo como "
+                 "autos, centro de beneficios, que contiene una oficina de agencia, centro de ingresos; un centro de siniestros es un centro de "
+                 "costes. Fuera, las áreas corporativas en Madrid son un centro de gasto discrecional.",
+            hq_t="Áreas corporativas en Madrid: centro de gasto discrecional",
+            hq="jurídico, RR. HH., comunicación: resultado difícil de medir → presupuesto frente al plan",
+            co_t="Compañía de país: centro de inversión",
+            co="controla costes, ingresos y su propio capital local → rentabilidad de ese capital",
+            lob_t="Ramo, como autos: centro de beneficios", lob="controla precios y costes → ratio combinado, resultado técnico",
+            ag_t="Oficina de agencia: centro de ingresos", ag="controla sus ventas, con tarifas fijadas desde arriba → primas emitidas frente al objetivo",
+            cl_t="Centro de siniestros: centro de costes", cl="controla el coste de tramitar siniestros → coste por siniestro, días hasta pagar",
+            note="Cuanto más ancho el recuadro, más controla su responsable y más amplia es su medida."),
         bn=dict(
             desc="Descripción: dos opciones para una cartera de autos ilustrativa de 100 millones de euros de primas con un ratio combinado del 95 "
                  "por ciento: mismos precios y un 5 por ciento más de pólizas ganan 5,25 millones; bajar precios un 10 por ciento con un 20 por "
@@ -617,12 +616,12 @@ W = {
                  "(retener a los buenos clientes, que nos recomienden) y resultados financieros (beneficio técnico, rentabilidad del capital "
                  "local), con metas y flechas de causa y efecto.",
             t="Mapa estratégico: una compañía de país de Mapfre (ilustrativo)",
-            bands=["Financiera", "Clientes", "Procesos\ninternos", "Aprendizaje\ny crecimiento"],
+            bands=["Financiera", "Clientes", "Procesos internos", "Aprendizaje y crecimiento"],
             o=dict(f0=("Beneficio técnico", "ratio combinado 96% → 94%"), f2=("Rentabilidad del capital", "ROE local 11,3% → 15%"),
                    c1=("Retener buenos clientes", "retención de pólizas 80% → 85%"), c2=("Que nos recomienden", "NPS +20 → +30"),
                    p0=("Tarificar bien cada riesgo", "tarifas de autos revisadas cada trimestre"), p1=("Asesorar bien", "pólizas por cliente 1,3 → 1,5"),
                    p2=("Pagar rápido", "días hasta pagar un siniestro 20 → 10"),
-                   l0=("Datos de tarificación", "historial de siniestros en una sola base"), l1=("Agentes formados", "formados 60% → 90%"),
+                   l0=("Datos de tarificación", "historial de siniestros unificado"), l1=("Agentes formados", "formados 60% → 90%"),
                    l2=("Siniestros digitales", "declarados por app 20% → 50%"))),
         bb=dict(
             desc="Descripción: cada indicador del cuadro de mando ilustrativo calculado: el ratio combinado del 96 por ciento como 68 más 28, el "
@@ -759,20 +758,40 @@ def ex_fit(L):
 
 
 def ex_diagnose(L):
-    """Case: two illustrative Mapfre countries with the same combined ratio in different cells of the matrix."""
+    """Case: two illustrative Mapfre countries with the same 105% combined ratio as waterfalls: fixing the execution takes A below
+    100% (trouble) but leaves B above it (failure)."""
     w = W[L]["dg"]
-    s = Svg(640, 320, w["desc"])
-    s.text(200, 18, w["t"], size=11.5, bold=True)
-    X, Y, GW, GH = 96, 32, 226, 200
-    _matrix(s, w, X, Y, GW, GH, [["", ""], ["", ""]])
-    for cx, lab, col in ((96 + 56, "A", "#b8460f"), (96 + 56 + 115, "B", "#b03a3a")):
-        s.circle(cx, 210, 11, fill=col, stroke=col)
-        s.text(cx, 214, lab, size=11, bold=True, color="white")
-    s.text(200, 296, w["foot1"], size=10, color="fg", bold=True)
-    s.text(200, 310, w["foot2"], size=10, color="fg", bold=True)
-    s.box(338, 26, 294, 132, w["a"], title=w["a_t"], tone="orange", size=10, align="start", pad=24)
-    s.box(338, 166, 294, 132, w["b"], title=w["b_t"], tone="red", size=10, align="start", pad=24)
-    s.text(632, 314, w["ill"], size=9.5, color="muted", anchor="end", italic=True)
+    s = Svg(640, 324, w["desc"])
+
+    def Y(v):
+        return 216 - (v - 90) * 9.5
+
+    for x0, key, tone in ((8, "a", "orange"), (336, "b", "red")):
+        s.text(x0, 18, w[key + "_t"], size=11.5, bold=True, color=tone, anchor="start")
+        s.text(x0, 34, w[key + "_e"], size=10, color="muted", anchor="start")
+        level = None
+        for k, (lab, v) in enumerate(w[key]):
+            bx = x0 + 16 + k * 72
+            if k == 0 or k == len(w[key]) - 1:
+                top, bot = Y(v), Y(90)
+                fill = C["red"] if v > 100 else C["green"]
+                s.rect(bx, top, 56, bot - top, fill=fill, stroke=fill, rx=2, opacity=0.85)
+                s.text(bx + 28, top - 6, "%d%%" % v, size=11, bold=True, color="red" if v > 100 else "green")
+                level = v
+            else:
+                a, b = level, level + v
+                s.rect(bx, Y(a), 56, Y(b) - Y(a), fill=C["green"], stroke=C["green"], rx=2, opacity=0.55)
+                s.text(bx + 28, Y(b) + 13, ("%d" % v).replace("-", "−"), size=10.5, bold=True, color="green")
+                level = b
+            if k < len(w[key]) - 1:
+                s.line(bx + 56, Y(level), bx + 72, Y(level), color="muted", sw=1, dash="2 2")
+            s.text(bx + 28, 230, lab, size=9.5, color="fg")
+        s.line(x0, Y(100), x0 + 296, Y(100), color="fg", sw=1.2, dash="5 3")
+        s.line(x0 + 8, Y(90), x0 + 296, Y(90), color="muted", sw=1)
+        s.box(x0, 252, 296, 56, w[key + "_v"], tone=tone, size=10, align="start", pad=9)
+    s.line(8, 316, 30, 316, color="fg", sw=1.2, dash="5 3")
+    s.text(36, 319.5, w["be"], size=9.5, color="fg", anchor="start")
+    s.text(632, 319.5, w["ill"], size=9.5, color="muted", anchor="end", italic=True)
     return s.render()
 
 
@@ -791,15 +810,25 @@ def fig_7s(L):
 
 
 def ex_7s(L):
-    """Case: the hexagon filled with Mapfre's evidence; systems is the S to watch."""
-    w = dict(W[L]["s7c"], names=W[L]["s7"]["names"])
-    s = Svg(640, 340, w["desc"])
-    pos = _hex(s, w)
-    s.circle(320, 184, 40, tone="purple", text=w["names"]["Values"], size=10, bold=True, sw=1.6)
-    tones = {k: "green" for k in HEX + ["Values"]}
-    tones["Systems"] = "orange"
-    _callouts(s, pos, w["ev"], w["names"], tones, big={"top": 76, "mid": 112, "bot": 64})
-    s.legend(196, 334, [("green", w["ok"]), ("orange", w["watch"])], size=10)
+    """Case: each S of Mapfre as an arrow towards its strategy; five point straight at it, systems pull two ways."""
+    w = W[L]["s7c"]
+    s = Svg(640, 326, w["desc"])
+    s.text(8, 16, w["h"], size=10.5, bold=True, color="muted", anchor="start")
+    s.box(502, 26, 130, 262, w["tgt"], title=w["tgt_t"], tone="solid_blue", size=10.5, title_size=12)
+    for i, (name, kind, ev) in enumerate(w["rows"]):
+        y = 26 + i * 45
+        cy = y + 19
+        watch = i == 1
+        s.box(8, y, 100, 38, name, tone="blue" if kind == "hard" else "purple", size=10.5, bold=True, pad=4)
+        s.box(114, y, 252, 38, ev, tone="orange" if watch else "white", size=10, align="start", pad=8,
+              sw=1.8 if watch else 1.2)
+        if watch:
+            s.arrow(374, cy, 490, cy, color="orange", sw=2.4, head="both")
+            s.text(374, cy - 6, w["two"][0], size=9.5, color="orange", bold=True, anchor="start")
+            s.text(490, cy + 14, w["two"][1], size=9.5, color="orange", bold=True, anchor="end")
+        else:
+            s.arrow(370, cy, 498, cy, color="green", sw=2.4)
+    s.legend(8, 312, [("green", w["ok"]), ("orange", w["watch"])], size=10)
     return s.render()
 
 
@@ -901,43 +930,51 @@ def fig_intl(L):
     return s.render()
 
 
+COLS = [[0], [0, 1], [0, 1, 3], [0, 1, 2, 3]]   # layers present after each step, top to bottom
+NEW = [0, 1, 3, 2]                               # the layer each step added
+
+
 def ex_structure_path(L):
-    """Case: Mapfre's growth steps and the structure that followed each one, in the rows of Chandler's figure."""
+    """Case: Mapfre's growth on a timeline; each step adds a layer of structure to the ones before (a staircase of stacks)."""
     w = W[L]["sc"]
-    s = Svg(640, 336, w["desc"])
-    s.text(152, 18, w["s_h"], size=11, bold=True, color="orange")
-    s.text(478, 18, w["t_h"], size=11, bold=True, color="blue")
-    for i, (stg, tit, txt) in enumerate(w["rows"]):
-        y = 28 + i * 64
-        s.box(8, y, 292, 56, stg, tone="orange", size=10.5, bold=True)
-        s.arrow(301, y + 28, 322, y + 28, color="blue", sw=1.5)
-        s.box(324, y, 308, 56, txt, title=tit, tone="blue", size=10, title_size=10.5)
-        if i:
-            s.arrow(154, y - 7, 154, y - 1, color="muted", sw=1.2)
-    s.box(8, 288, 624, 42, w["res"], tone="green", size=10.5, pad=18)
+    s = Svg(640, 326, w["desc"])
+    s.arrow(8, 34, 632, 34, color="muted", sw=1.3)
+    for k in range(4):
+        x0 = 8 + k * 158
+        cx = x0 + 75
+        s.circle(cx, 34, 5, fill=C["orange"], stroke=C["orange"])
+        s.text(cx, 24, w["when"][k], size=10.5, bold=True, color="orange")
+        s.box(x0, 46, 150, 50, w["steps"][k], tone="orange", size=10)
+        s.arrow(cx, 97, cx, 110, color="muted", sw=1.3)
+        # the layers in reporting order (head office on top); the one this step added is solid
+        for j, li in enumerate(COLS[k]):
+            y = 112 + j * 38
+            s.box(x0, y, 150, 34, w["layers"][li], tone="solid_blue" if li == NEW[k] else "grey", size=9.5, pad=6, bold=li == NEW[k])
+    s.legend(8, 276, [("solid_blue", w["new"]), ("grey", w["old"])], size=10)
+    s.box(8, 284, 624, 38, w["res"], tone="green", size=10.5, pad=12)
     return s.render()
 
 
 def ex_structure_quad(L):
-    """Case: Mapfre's Latin American business on the internationalisation matrix, with the evidence for each axis."""
+    """Case: the two pressures behind Mapfre's international strategy in Latin America as gauges, then the structure that follows."""
     w = W[L]["sq"]
-    s = Svg(640, 318, w["desc"])
-    X0, Y0, Wd, Hd = 96, 26, 300, 246
-    qs = _quads(s, X0, Y0, Wd, Hd, w["q"])
-    qx, qy, qw, qh = qs[3]
-    s.rect(qx, qy, qw, qh, fill="orange_s", stroke="orange", rx=6, sw=1.6)
-    s.text(qx + 10, qy + 17, w["q"][3][0], size=11, anchor="start", bold=True, color="orange")
-    s.text(qx + 10, qy + 31, w["q"][3][1], size=9.5, anchor="start", color="muted")
-    dx, dy = qx + qw * 0.72, qy + 66
-    s.circle(dx, dy, 9, fill=C["orange"], stroke="white", sw=1.5)
-    s.text(dx, dy + 24, w["dot"], size=10.5, bold=True, color="orange")
-    s.arrow(dx + 4, dy - 10, dx + 18, qy - 30, color="green", dash="3 3", sw=1.3)
-    s.arrow(80, Y0 + Hd, 80, Y0, color="muted", sw=1.2)
-    s.vtext(66, Y0 + Hd / 2, w["ycost"], size=10.5)
-    s.arrow(X0, Y0 + Hd + 14, X0 + Wd, Y0 + Hd + 14, color="muted", sw=1.2)
-    s.text(X0 + Wd / 2, Y0 + Hd + 30, w["xloc"], size=10.5, bold=True)
-    for k, (t, d, tone) in enumerate(w["e"]):
-        s.box(412, 26 + k * 92, 220, 82, d, title=t, tone=tone, size=10, sw=2 if k == 2 else 1.2)
+    s = Svg(640, 296, w["desc"])
+    for i, (t, val, p, tone, chips) in enumerate(w["g"]):
+        y0 = 8 + i * 86
+        s.text(44, y0 + 12, t, size=11.5, bold=True, color=tone, anchor="start")
+        s.text(596, y0 + 12, val, size=11.5, bold=True, color=tone, anchor="end")
+        s.rect(44, y0 + 20, 552, 14, fill="grey", stroke="line", rx=7, sw=1)
+        s.rect(44, y0 + 20, 552 * p, 14, fill=C[tone], stroke=C[tone], rx=7, sw=1, opacity=0.8)
+        s.line(320, y0 + 17, 320, y0 + 37, color="muted", sw=1, dash="2 2")
+        s.circle(44 + 552 * p, y0 + 27, 9, fill=C[tone], stroke="white", sw=2)
+        s.text(38, y0 + 31, w["lo"], size=9.5, color="muted", anchor="end")
+        s.text(602, y0 + 31, w["hi"], size=9.5, color="muted", anchor="start")
+        x = 44
+        for c in chips:
+            x += s.pill(x, y0 + 44, c, tone=tone, size=10, bold=False) + 8
+    s.box(8, 192, 196, 96, w["s"], title=w["s_t"], tone="solid_orange", size=10.5, title_size=12)
+    s.arrow(206, 240, 230, 240, color="fg", sw=1.6)
+    s.box(232, 192, 400, 96, w["t"], title=w["t_t"], tone="green", size=10.5, title_size=11.5, pad=14)
     return s.render()
 
 
@@ -1067,44 +1104,50 @@ def fig_gov(L):
 
 
 def ex_gov(L):
-    """Case: Mapfre's governance chart and the decision rights between the group, each country and the bank partner."""
+    """Case: Mapfre's owners and reporting line in one strip each, then a spectrum of decision rights from the group, through the bank
+    partner, to each country."""
     w = W[L]["gc"]
-    s = Svg(640, 340, w["desc"])
-    s.box(8, 8, 184, 46, w["fm_t"], title=w["fm"], tone="purple", size=10)
-    s.box(200, 8, 176, 46, w["oth_t"], title=w["oth"], tone="grey", size=10)
-    s.arrow(100, 55, 160, 79, color="muted", sw=1.2)
-    s.arrow(288, 55, 228, 79, color="muted", sw=1.2)
-    s.box(40, 80, 296, 32, w["board"], tone="grey", size=10.5, bold=True)
-    s.line(188, 112, 188, 122, color="muted")
-    s.box(40, 122, 296, 32, w["exe"], tone="blue", size=10.5)
-    s.line(188, 154, 188, 164, color="muted")
-    s.box(78, 164, 220, 28, w["latam"], tone="blue", size=10.5, bold=True)
-    s.line(188, 192, 188, 200, color="muted")
-    s.line(67, 200, 315, 200, color="muted")
-    for k in range(3):
-        x = 8 + k * 124
-        s.line(x + 59, 200, x + 59, 208, color="muted")
-        s.box(x, 208, 118, 26, w["regs"][k], tone="blue", size=10.5, bold=True)
-        s.line(x + 59, 234, x + 59, 242, color="muted")
-        s.box(x, 242, 118, 58, w["ctry"][k], tone="orange" if k == 0 else "grey", size=10)
-    s.text(188, 318, w["each"], size=10, color="muted", italic=True)
-    s.box(392, 8, 240, 100, w["g"], title=w["g_t"], tone="blue", size=10)
-    s.box(392, 116, 240, 112, w["c"], title=w["c_t"], tone="green", size=10)
-    s.box(392, 236, 240, 64, w["p"], title=w["p_t"], tone="orange", size=10)
+    s = Svg(640, 330, w["desc"])
+    s.text(8, 15, w["own_t"], size=10.5, bold=True, color="muted", anchor="start")
+    s.box(8, 22, 435, 28, w["fm"], tone="purple", size=10, bold=True, rx=5, pad=4)
+    s.box(447, 22, 185, 28, w["oth"], tone="grey", size=10, rx=5, pad=4)
+    s.text(8, 70, w["line_t"], size=10.5, bold=True, color="muted", anchor="start")
+    for k, t in enumerate(w["line"]):
+        x = 8 + k * 159.33
+        s.box(x, 77, 146, 36, t, tone="blue", size=9.5, rx=5, pad=8)
+        if k:
+            s.arrow(x - 12, 95, x - 2, 95, color="blue", sw=1.4)
+    s.text(320, 136, w["dec_t"], size=11.5, bold=True)
+    s.arrow(8, 146, 632, 146, color="muted", sw=1.4, head="both")
+    zones = [(8, 228, "blue", w["g_t"], w["g"]), (246, 148, "orange", w["p_t"], [w["p"]]), (404, 228, "green", w["c_t"], w["c"])]
+    for x, wd, tone, t, items in zones:
+        s.text(x + wd / 2, 166, t, size=11, bold=True, color=tone)
+        if len(items) == 1:
+            s.box(x, 174, wd, 84, items[0], tone=tone, size=10, pad=8)
+        else:
+            for j, it in enumerate(items):
+                s.box(x, 174 + j * 33, wd, 28, it, tone=tone, size=10, rx=5, pad=4)
+    s.text(320, 322, w["note"], size=9.5, color="muted", italic=True)
     return s.render()
 
 
 def ex_styles(L):
-    """Case: three illustrative country situations in one group, the style each needs and the power the leader uses."""
+    """Case: three illustrative Mapfre country businesses placed by market growth and health of results, each labelled with the
+    strategic direction, the leader it needs and the power that leader uses."""
     w = W[L]["sl"]
     s = Svg(640, 322, w["desc"])
-    for k, (d, sit, st, tr, pw) in enumerate(w["cols"]):
-        x = 8 + k * 212
-        s.box(x, 10, 200, 92, sit, title=d, tone="orange", size=10)
-        s.arrow(x + 100, 103, x + 100, 119, color="fg", sw=1.3)
-        s.box(x, 120, 200, 82, tr, title=st, tone="blue", size=10)
-        s.arrow(x + 100, 203, x + 100, 219, color="fg", sw=1.3)
-        s.box(x, 220, 200, 72, w["pw"] + pw, tone="purple", size=10)
+    X0, X1, Y0, Y1 = 60, 628, 12, 266
+    s.line(X0 + (X1 - X0) / 2, Y0, X0 + (X1 - X0) / 2, Y1, color="light", sw=1, dash="4 3")
+    s.line(X0, (Y0 + Y1) / 2, X1, (Y0 + Y1) / 2, color="light", sw=1, dash="4 3")
+    s.arrow(X0, Y1, X1, Y1, color="muted", sw=1.3)
+    s.arrow(X0, Y1, X0, Y0, color="muted", sw=1.3)
+    s.text((X0 + X1) / 2, Y1 + 17, w["x"], size=10.5, bold=True)
+    s.vtext(44, (Y0 + Y1) / 2, w["y"], size=10.5)
+    s.text(X1, Y1 + 17, w["ill"], size=9.5, color="muted", anchor="end", italic=True)
+    for t, d, fx, fy, tone, (bx, by) in w["pts"]:
+        px, py = X0 + fx * (X1 - X0), Y1 - fy * (Y1 - Y0)
+        s.circle(px, py, 11, tone="solid_" + tone, sw=2)
+        s.box(bx, by, 232, 74, d, title=t, tone=tone, size=10, title_size=11, align="start", pad=9)
     s.text(320, 312, w["foot"], size=10.5, color="green", bold=True)
     return s.render()
 
@@ -1152,10 +1195,19 @@ def fig_control_styles(L):
 
 
 def ex_centres(L):
-    """Case: the five responsibility centres with an illustrative Mapfre unit for each."""
+    """Case: the units of an illustrative Mapfre country company nested by what each manager controls, each with its centre and measure."""
     w = W[L]["rcc"]
-    s = Svg(640, 340, w["desc"])
-    _centres(s, w, case=True)
+    s = Svg(640, 300, w["desc"])
+    s.box(8, 8, 624, 44, w["hq"], title=w["hq_t"], tone="grey", size=10, align="start", pad=10, dash=True)
+    s.rect(8, 62, 624, 204, fill="green_s", stroke="green", rx=8, sw=2.2)
+    s.text(22, 82, w["co_t"], size=11.5, bold=True, color="green", anchor="start")
+    s.text(22, 98, w["co"], size=10, anchor="start")
+    s.rect(22, 110, 380, 144, fill="blue_s", stroke="blue", rx=7, sw=1.6)
+    s.text(34, 129, w["lob_t"], size=10.5, bold=True, color="blue", anchor="start")
+    s.text(34, 145, w["lob"], size=10, anchor="start")
+    s.box(36, 160, 352, 80, w["ag"], title=w["ag_t"], tone="orange", size=10, align="start", pad=14)
+    s.box(414, 110, 204, 144, w["cl"], title=w["cl_t"], tone="purple", size=10, align="start", pad=10)
+    s.text(320, 290, w["note"], size=10.5, bold=True, color="green")
     return s.render()
 
 
@@ -1232,22 +1284,21 @@ def ex_bsc_map(L):
     w = W[L]["bm"]
     o = w["o"]
     s = Svg(640, 340, w["desc"])
-    s.text(372, 14, w["t"], size=11.5, bold=True)
+    s.text(320, 14, w["t"], size=11.5, bold=True)
     tones = ["green", "orange", "blue", "purple"]
     BY = [22, 102, 182, 262]
     for k, (t, y) in enumerate(zip(w["bands"], BY)):
-        s.box(8, y + 4, 104, 66, t, tone=tones[k], size=10.5, bold=True)
-        if k:
-            s.line(118, y - 3, 632, y - 3, color="line", sw=1, dash="4 3")
-    SX = [124, 297, 470]
-    Wd, H = 154, 50
+        s.rect(8, y, 624, 74, fill=tones[k] + "_s", stroke="none", rx=6, opacity=0.55)
+        s.text(16, y + 13, t, size=10, bold=True, color=tones[k], anchor="start")
+    SX = [14, 236, 458]
+    Wd, H = 168, 50
 
     def obj(slot, band, key, wd=Wd):
-        x, y = SX[slot], BY[band] + 12
+        x, y = SX[slot], BY[band] + 19
         t, kpi = o[key]
-        s.box(x, y, wd, H, kpi, title=t, tone="white", size=10, title_size=10.5)
+        s.box(x, y, wd, H, kpi, title=t, tone=tones[band], size=10, title_size=10.5)
 
-    obj(0, 0, "f0", wd=327)
+    obj(0, 0, "f0", wd=Wd + 222)
     obj(2, 0, "f2")
     obj(1, 1, "c1")
     obj(2, 1, "c2")
@@ -1259,16 +1310,18 @@ def ex_bsc_map(L):
     obj(2, 3, "l2")
 
     def up(x, b1, b2):
-        s.arrow(x, BY[b1] + 12, x, BY[b2] + 12 + H + 1, color="fg", sw=1.4)
+        s.arrow(x, BY[b1] + 19, x, BY[b2] + 19 + H + 1, color="fg", sw=1.4)
 
-    for sl in range(3):
-        up(SX[sl] + 77, 3, 2)
-    up(SX[0] + 77, 2, 0)
-    up(SX[1] + 77, 2, 1)
-    up(SX[2] + 77, 2, 1)
-    up(SX[1] + 77, 1, 0)
-    s.arrow(SX[2] - 1, BY[1] + 37, SX[1] + Wd + 1, BY[1] + 37, color="fg", sw=1.4)
-    s.arrow(SX[0] + 328, BY[0] + 37, SX[2] - 1, BY[0] + 37, color="fg", sw=1.4)
+    # slot 0 arrows run right of centre so they clear the lane labels
+    up(SX[0] + 148, 3, 2)
+    for sl in (1, 2):
+        up(SX[sl] + Wd / 2, 3, 2)
+    up(SX[0] + 148, 2, 0)
+    up(SX[1] + Wd / 2, 2, 1)
+    up(SX[2] + Wd / 2, 2, 1)
+    up(SX[1] + Wd / 2, 1, 0)
+    s.arrow(SX[2] - 1, BY[1] + 44, SX[1] + Wd + 1, BY[1] + 44, color="fg", sw=1.4)
+    s.arrow(SX[0] + Wd + 223, BY[0] + 44, SX[2] - 1, BY[0] + 44, color="fg", sw=1.4)
     return s.render()
 
 

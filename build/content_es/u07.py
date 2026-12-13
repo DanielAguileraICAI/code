@@ -26,8 +26,8 @@ INTRO = [
     "Shanghái) con fórmulas de entrada distintas, grandes adquisiciones (Pixar, Marvel, Lucasfilm, 21st Century Fox) e integración hacia delante "
     "en el streaming con Disney+.",
     "En el examen responde a «¿cómo debe crecer la empresa?», «¿debe comprar a su proveedor?», «¿crear, aliarse o comprar?», «¿es buena idea esta "
-    "adquisición y cuánto hay que pagar?» y «¿qué hacer con la división que pierde dinero?». Tu marco de consultoría para fusiones y adquisiciones "
-    "(sinergias, valor independiente, riesgos) encaja aquí y añade los números.",
+    "adquisición y cuánto hay que pagar?» y «¿qué hacer con la división que pierde dinero?». La plantilla de caso de fusiones y adquisiciones de la "
+    "unidad 12 (sinergias, valor independiente, riesgos) se apoya en esta unidad y añade los números.",
 ]
 
 KEYWORDS = [
@@ -44,11 +44,11 @@ KEYWORDS = [
 SM_BIG = dict(
     title="Cómo responder a «¿cómo debe crecer?»",
     sm=[
-        "<b>Dirección</b>: sitúa cada opción en la matriz de Ansoff y mide qué parte de la brecha de crecimiento cubre (7.1.1).",
-        "<b>Límites</b>: fabricar o comprar comparando costes de transacción y de administración (7.2.1); antes la diversificación relacionada que la no relacionada (7.3.1).",
-        "<b>Método</b>: crear, aliarse o comprar, según velocidad, control, coste, riesgo de integración y reversibilidad (7.4.1).",
-        "<b>Si se compra</b>: prima por debajo de las sinergias netas; enumera los riesgos; control al 50% y al 80% (7.5.1).",
-        "<b>Qué dejar</b>: reestructura activos, capital o gestión, o abandona mediante venta, cosecha o liquidación (7.6.1).",
+        "<b>Dirección</b>: sitúa cada opción en la matriz de Ansoff y mide qué parte de la brecha de crecimiento cubre.",
+        "<b>Límites</b>: fabricar o comprar comparando costes de transacción y de administración; antes la diversificación relacionada que la no relacionada.",
+        "<b>Método</b>: crear, aliarse o comprar, según velocidad, control, coste, riesgo de integración y reversibilidad.",
+        "<b>Si se compra</b>: prima por debajo de las sinergias netas; enumera los riesgos; control al 50% y al 80%.",
+        "<b>Qué dejar</b>: reestructura activos, capital o gestión, o abandona mediante venta, cosecha o liquidación.",
     ],
     rule="Dónde crecer → dónde poner el límite de la empresa → crear, aliarse o comprar → cuánto vale.",
 )
@@ -148,31 +148,31 @@ CHAPTERS = [
                 ("Dos preguntas, cuatro direcciones", "Toda opción de crecimiento responde a dos preguntas: ¿vende la empresa un producto que ya "
                  "fabrica o uno nuevo, y a clientes que ya atiende o a otros nuevos? Las respuestas dan cuatro direcciones, numeradas según lo que "
                  "se alejan del negocio actual. La matriz dice dónde crecer, no cómo: el mismo movimiento puede hacerse con medios propios, con un "
-                 "socio o comprando (7.4.1), y el método nunca cambia la celda."),
+                 "socio o comprando, y el método nunca cambia la celda."),
                 ("Penetración en el mercado", "La penetración vende más de los mismos productos en el mismo mercado: gana a quien nunca compró la "
                  "categoría, quita clientes a los rivales, aumenta cuánto y con qué frecuencia compra cada cliente o compra a un rival para quedarse "
                  "con su clientela. Es la celda de menos riesgo porque usa lo que la empresa ya sabe hacer, pero la limita el tamaño del mercado: en "
-                 "un mercado maduro (6.6.1) cada punto de cuota se le quita a un rival que responde."),
+                 "un mercado maduro cada punto de cuota se le quita a un rival que responde."),
                 ("Desarrollo de productos", "El desarrollo de productos ofrece productos nuevos o mejorados a los clientes que la empresa ya "
                  "atiende, mediante innovación o una gama más amplia. Reutiliza la marca, el canal y el conocimiento del cliente, así que su riesgo "
                  "está en el propio producto: la empresa debe dominar una tecnología o un proceso nuevos, y el producto nuevo puede canibalizar al "
                  "antiguo en lugar de sumarse a él."),
                 ("Desarrollo de mercados", "El desarrollo de mercados lleva los productos actuales a segmentos, usos, canales o países nuevos. El "
                  "producto está probado, así que el riesgo está en el mercado: clientes, normas y rivales distintos que la empresa aprende a "
-                 "conocer con un coste. Salir al exterior es el caso más grande y añade la distancia de 9.4.1 (CAGE); un país nuevo con el mismo "
+                 "conocer con un coste. Salir al exterior es el caso más grande y añade la distancia CAGE; un país nuevo con el mismo "
                  "producto es desarrollo de mercados, no diversificación."),
                 ("Diversificación", "La diversificación ofrece productos nuevos a mercados nuevos, así que la empresa debe aprender ambas cosas a la "
                  "vez y es donde menos puede reutilizar. Por eso es la celda de más riesgo y la que con más frecuencia se aborda comprando. Que cree "
                  "valor depende de si el negocio nuevo comparte recursos con los antiguos (relacionada) o solo un centro corporativo (no "
-                 "relacionada), el tema de 7.3.1."),
+                 "relacionada)."),
                 ("La brecha de crecimiento", "La brecha de crecimiento compara el objetivo con el punto al que llegará la empresa: objetivo − hoy − "
                  "lo que aporta cada celda de expansión. Cada opción se mide con los datos del caso y se cuentan primero las más baratas y seguras; "
                  "lo que falta debe venir de la diversificación, de una adquisición o de un objetivo menor. La opción que cubre la brecha se juzga "
-                 "después por su rentabilidad, no por los ingresos que añade, porque crecer comprando a cualquier precio destruye valor (7.5.1)."),
+                 "después por su rentabilidad, no por los ingresos que añade, porque crecer comprando a cualquier precio destruye valor."),
             ],
             how=["En un caso, sitúa cada opción en una celda, mide lo que aporta con los datos de los anexos y súmalo desde hoy. Recomienda primero "
                  "las celdas de menos riesgo, muestra la brecha que queda y di cómo debería hacerse el movimiento más arriesgado (crear, aliarse o "
-                 "comprar, 7.4.1)."],
+                 "comprar)."],
             case=dict(name="The Walt Disney Company", ctx=[
                 "Disney nació en 1923 como estudio de animación; Mickey Mouse apareció en 1928 y Blancanieves, su primer largometraje, en 1937. "
                 "Abrió Disneyland en California en 1955 y Walt Disney World en Florida en 1971, y desde esas películas y esos parques ha crecido "
@@ -182,20 +182,20 @@ CHAPTERS = [
                 "21st Century Fox. Los movimientos y las fechas de abajo son reales; el índice de crecimiento de la diapositiva de la brecha es "
                 "ilustrativo."]),
             figs=[
-                dict(case=True, t="Las cuatro direcciones: el crecimiento de Disney desde 1955 llena todas las celdas de Ansoff", fig=B.ex_ansoff_grid("es"),
-                     cap="Un movimiento real de Disney en cada celda, con su fecha.",
+                dict(case=True, t="Las cuatro celdas: Disney ha crecido en todas desde 1971", fig=B.ex_ansoff_timeline("es"),
+                     cap="Los movimientos de Disney en una línea de tiempo, una franja por celda de la matriz de Ansoff, con sus fechas.",
                      side=["Cada paso conserva algo que Disney ya tenía: los mismos parques y visitantes, las mismas familias, la misma fórmula de "
                            "parque o los personajes de un negocio nuevo."]),
-                dict(case=True, t="El riesgo crece de la celda 1 a la 4: cuanto más lejos de sus parques, más tuvo que aprender Disney",
+                dict(case=True, t="De la celda 1 a la 4: lejos de sus parques, Disney tuvo más que aprender",
                      fig=B.ex_ansoff_risk("es"),
                      cap="Qué reutilizó cada movimiento, qué tuvo que aprender Disney y el riesgo que conllevó.",
                      side=["La parte verde se encoge y la naranja crece de izquierda a derecha: el riesgo sigue a la parte de capacidades nuevas, "
                            "no al tamaño del movimiento."]),
-                dict(case=True, t="La brecha de crecimiento: cuando sus celdas no crecían lo bastante rápido, Disney compró casi toda 21st Century Fox (2019)",
+                dict(case=True, t="La brecha de crecimiento: Disney la cerró comprando casi toda Fox",
                      fig=B.ex_ansoff_gap("es"),
-                     cap="Un puente de crecimiento ilustrativo para Disney (índice, hoy = 100) y la operación real que cubrió la brecha.",
+                     cap="Hasta dónde llevan a Disney sus propias celdas frente a la meta (índice ilustrativo, hoy = 100) y la operación real que cerró la brecha.",
                      side=["El índice es ilustrativo; la lógica es la del curso: cuenta antes las celdas más baratas y juzga lo que cubre la brecha "
-                           "por su rentabilidad, no por sus ingresos (7.5.1)."]),
+                           "por su rentabilidad, no por sus ingresos."]),
             ],
             trap="Ansoff dice <b>dónde</b> crecer, no <b>cómo</b>: el mismo desarrollo de mercados puede ser orgánico, una alianza o una adquisición. "
                  "Y un país nuevo con el mismo producto es desarrollo de mercados, no diversificación.",
@@ -222,7 +222,7 @@ CHAPTERS = [
                            "precio o coste y coste oculto; gana la más baja."],
             cap="La integración vertical y la regla de fabricar o comprar, dibujadas sin cifras: el caso de abajo muestra hacia dónde se movió una empresa real y por qué.",
             pts=[
-                ("Hacia atrás y hacia delante", "Todo producto recorre un sistema de valor (4.2.1): proveedores, la empresa, distribuidores y "
+                ("Hacia atrás y hacia delante", "Todo producto recorre un sistema de valor: proveedores, la empresa, distribuidores y "
                  "clientes finales. Integrarse hacia atrás lleva dentro una actividad del proveedor, para asegurar un insumo o su calidad; "
                  "integrarse hacia delante asume la distribución o la venta, para acercarse al cliente y quedarse con ese margen. En ambos casos la "
                  "pregunta es la misma: ¿vale más esta actividad gestionada por la empresa que comprada en el mercado?"),
@@ -238,11 +238,11 @@ CHAPTERS = [
                 ("La regla de decisión", "Compara los dos costes completos: precio de mercado más costes de transacción frente a coste propio más "
                  "costes de administración. Se compra cuando Ct &lt; Cadm y se fabrica cuando Ct &gt; Cadm. Un insumo estándar con muchos "
                  "proveedores se compra, porque la competencia mantiene bajos el precio y los Ct; un insumo específico con pocos proveedores se "
-                 "fabrica, porque los Ct se disparan. Con volúmenes, el punto muerto (5.2.1) muestra dónde se cruzan las dos rectas de coste."),
+                 "fabrica, porque los Ct se disparan. Con volúmenes, el punto muerto muestra dónde se cruzan las dos rectas de coste."),
                 ("La parte estratégica y las opciones intermedias", "La comparación de costes no es toda la respuesta: integrarse puede proteger una "
-                 "fuente de ventaja (6.2.1), como un insumo escaso o la relación con el cliente, o limitarse a inmovilizar capital. Entre el mercado "
+                 "fuente de ventaja, como un insumo escaso o la relación con el cliente, o limitarse a inmovilizar capital. Entre el mercado "
                  "y la jerarquía hay formas intermedias: los contratos a largo plazo, las licencias y las participaciones minoritarias conservan "
-                 "parte del control sin poseer toda la actividad (7.4.1)."),
+                 "parte del control sin poseer toda la actividad."),
             ],
             how=["En un caso, enumera los costes de transacción con pruebas del caso (pocos proveedores, activos específicos, conflictos, retrasos en "
                  "las entregas), estima los dos costes completos con las cifras de los anexos y decide. Después añade la parte estratégica: ¿poseer "
@@ -258,18 +258,18 @@ CHAPTERS = [
                 dict(t="El cálculo: fabricar o comprar 50.000 bisagras", fig=B.calc_hinges("es"),
                      cap="Ejemplo resuelto 1 de esta unidad: el coste completo de comprar frente al de fabricar, y el volumen en el que se igualan.",
                      side=["Cada coste completo es el precio o el coste propio más su coste oculto; las dos rectas se cruzan hacia las 27.800 "
-                           "bisagras, el punto muerto de 5.2.1."]),
-                dict(case=True, t="Hacia atrás y hacia delante: Disney compró a sus proveedores de contenido y se quedó con el camino hasta el espectador",
+                           "bisagras, el punto muerto."]),
+                dict(case=True, t="Hacia atrás y hacia delante: Disney compró estudios y llegó al espectador",
                      fig=B.ex_integ_chain("es"),
                      cap="El sistema de valor de Disney: lo que posee, lo que cede con licencia y lo que deja al mercado.",
                      side=["Disney posee los eslabones donde se crean y se muestran sus personajes, y cede con licencia los que otros hacen más "
                            "barato, como las fábricas de juguetes."]),
-                dict(case=True, t="Costes de transacción: Pixar puntuaba alto en los tres factores y la fabricación de juguetes, bajo",
+                dict(case=True, t="Costes de transacción: altos para Pixar, bajos para los juguetes",
                      fig=B.ex_integ_drivers("es"),
                      cap="Los tres factores de los costes de transacción, y el coste de administración, para las películas de Pixar y para los juguetes.",
                      side=["Especificidad, incertidumbre y frecuencia altas encarecían el contrato con Pixar, y Disney compró; los juguetes son "
                            "trabajo estándar para muchos fabricantes: licencia."]),
-                dict(case=True, t="Integración hacia delante: Disney dejó de ceder sus estrenos a Netflix y lanzó Disney+ (2019)",
+                dict(case=True, t="Hacia delante: Disney pasó sus estrenos de Netflix a Disney+ (2019)",
                      fig=B.ex_integ_forward("es"),
                      cap="Ceder los estrenos a una plataforma frente a tener un servicio propio: lo que aporta y lo que cuesta cada opción.",
                      side=["La licencia traía caja sin invertir, pero el espectador y los datos se quedaban en Netflix; Disney juzgó ese coste "
@@ -303,19 +303,19 @@ CHAPTERS = [
             cap="La diversificación relacionada y la no relacionada y la prueba que comparten, dibujadas sin cifras: el caso de abajo muestra un grupo construido sobre un recurso.",
             pts=[
                 ("La prueba: 1 + 1 &gt; 2", "Un grupo diversificado solo tiene sentido si cada negocio vale más dentro que fuera, y Porter lo "
-                 "convierte en tres pruebas. El sector nuevo debe ser atractivo (las cinco fuerzas, 3.3.1); el coste de entrar no debe comerse el "
-                 "beneficio futuro, que es donde falla una prima de adquisición alta (7.5.1); y el negocio debe estar mejor dentro del grupo, "
+                 "convierte en tres pruebas. El sector nuevo debe ser atractivo (las cinco fuerzas); el coste de entrar no debe comerse el "
+                 "beneficio futuro, que es donde falla una prima de adquisición alta; y el negocio debe estar mejor dentro del grupo, "
                  "gracias a una sinergia a la que se pueda dar nombre y número."),
                 ("Diversificación relacionada", "Los negocios relacionados comparten recursos y actividades: una marca, una tecnología, un canal o "
                  "una competencia. Compartir da economías de alcance, un mismo recurso al servicio de varios negocios con un coste total menor, y "
-                 "poder de mercado: negociación conjunta, subvenciones cruzadas entre negocios y la opción de integrarse verticalmente (7.2.1). El "
+                 "poder de mercado: negociación conjunta, subvenciones cruzadas entre negocios y la opción de integrarse verticalmente. El "
                  "riesgo es sobrestimar el vínculo: compartir clientes o un nombre no es sinergia si no cambia costes o ingresos."),
-                ("Diversificación no relacionada: lo que aporta el centro", "Sin operaciones compartidas, la oficina corporativa debe aportar el "
+                ("Diversificación no relacionada", "Sin operaciones compartidas, la oficina corporativa debe aportar el "
                  "valor por sí misma, con tres papeles. Como matriz (parenting) aporta funciones centrales competentes y saber hacer directivo; "
-                 "como reestructuradora compra negocios y sanea sus activos, su capital y su gestión (7.6.1); como gestora de la cartera mueve la "
+                 "como reestructuradora compra negocios y sanea sus activos, su capital y su gestión; como gestora de la cartera mueve la "
                  "caja entre ellos. Si no hace nada de esto mejor que los propios negocios o el mercado de capitales, el grupo vale menos que sus "
                  "partes, y por eso los conglomerados suelen cotizar con descuento."),
-                ("Gestión de la cartera", "El papel de gestora de la cartera usa la matriz BCG (4.5.1): las vacas lecheras, con mucha cuota en "
+                ("Gestión de la cartera", "El papel de gestora de la cartera usa la matriz BCG: las vacas lecheras, con mucha cuota en "
                  "mercados lentos, financian a las estrellas y a los dilemas que merece la pena apoyar, y los perros se arreglan o se venden. El "
                  "centro solo aporta valor si reparte esa caja mejor de lo que lo harían los inversores comprando ellos mismos las acciones; si no, "
                  "los accionistas podrían diversificar por su cuenta, sin coste."),
@@ -335,17 +335,17 @@ CHAPTERS = [
                 "alimentarlo. El centro del grupo actúa además como gestor de la cartera y mueve caja de los parques y de los canales de "
                 "televisión para financiar las pérdidas del streaming."]),
             figs=[
-                dict(case=True, t="Diversificación relacionada: un mismo fondo de personajes alimenta todos los negocios de Disney, como muestra Frozen (2013)",
+                dict(case=True, t="Diversificación relacionada: Frozen alimentó seis negocios de Disney",
                      fig=B.ex_div_related("es"),
-                     cap="Los personajes como recurso compartido, y el recorrido de una película por el grupo.",
+                     cap="El recorrido de Frozen por los negocios de Disney de 2013 a 2020, una franja por negocio.",
                      side=["Cada negocio reutiliza un personaje que las películas ya han pagado, y eso son economías de alcance; el tamaño de "
                            "Disney en licencias y parques añade poder de mercado."]),
-                dict(case=True, t="Tres pruebas: Marvel (2009) pasó la del atractivo y la de estar mejor dentro; el precio era la prueba a vigilar",
+                dict(case=True, t="La prueba: Marvel superó el atractivo y estar mejor dentro; ojo al precio",
                      fig=B.ex_div_tests("es"),
                      cap="Las tres pruebas de Porter aplicadas a la compra de Marvel por Disney, con las pruebas de que estaba mejor dentro.",
                      side=["Lo que vino después confirma la prueba de estar mejor dentro: los personajes de Marvel ganaron más en Disney, en cine, "
                            "parques y Disney+, que Marvel por su cuenta."]),
-                dict(case=True, t="Gestión de la cartera: el centro de Disney movió caja de los parques y la televisión para cubrir las pérdidas del streaming",
+                dict(case=True, t="Gestión de la cartera: parques y TV pagaron las pérdidas del streaming",
                      fig=B.ex_div_portfolio("es"),
                      cap="Los principales negocios de Disney en la matriz BCG (posiciones leídas del caso, no datos de mercado) y la caja que movió el centro.",
                      side=["Los parques son la vaca lechera y Disney+ el dilema; el centro solo aporta valor si financia la apuesta del streaming "
@@ -387,14 +387,14 @@ CHAPTERS = [
                  "control, beneficios que se reparten y saber hacer que se escapa hacia un futuro rival. El curso distingue siete tipos, de vínculo "
                  "más laxo a más estrecho: contrato a largo plazo, franquicia, licencia, subcontratación, spin-off, consorcio y empresa mixta (joint "
                  "venture), con la UTE como versión temporal."),
-                ("Comprar: fusiones y adquisiciones", "Comprar es el método más rápido y da el control total por encima de la mitad de las acciones "
-                 "(7.5.1), junto con recursos que no se podrían crear a tiempo. Sus costes llegan el primer día: una prima, a menudo superior al "
+                ("Comprar: fusiones y adquisiciones", "Comprar es el método más rápido y da el control total por encima de la mitad de las acciones, "
+                 "junto con recursos que no se podrían crear a tiempo. Sus costes llegan el primer día: una prima, a menudo superior al "
                  "30%, y un riesgo de integración que está detrás de la mayoría de las operaciones fallidas. Encaja cuando la velocidad importa y "
                  "la empresa comprada tiene algo único, siempre que el precio quede por debajo del valor que aporta."),
                 ("Los cinco criterios", "Velocidad, control, coste y capital, riesgo de integración y reversibilidad rara vez apuntan en la misma "
                  "dirección, así que la elección es un compromiso: comprar es rápido pero caro y difícil de deshacer, crear da control pero es "
-                 "lento, y aliarse queda en medio. Pon números a las opciones cuando el caso lo permita, con el VAN (5.4.1), y después pondera los "
-                 "criterios que el caso subraya. El mismo compromiso vuelve cuando una empresa elige cómo entrar en un país (9.3.1)."),
+                 "lento, y aliarse queda en medio. Pon números a las opciones cuando el caso lo permita, con el VAN, y después pondera los "
+                 "criterios que el caso subraya. El mismo compromiso vuelve cuando una empresa elige cómo entrar en un país."),
             ],
             how=["En un caso, nombra las opciones, puntúalas en los cinco criterios con las pruebas del caso, valóralas cuando los anexos lo permitan "
                  "y recomienda una con el criterio que la decide. Si es una alianza, nombra el tipo con precisión."],
@@ -408,18 +408,18 @@ CHAPTERS = [
             figs=[
                 dict(t="El cálculo: crear, aliarse o comprar para PagoYa", fig=B.calc_pagoya("es"),
                      cap="Ejemplo resuelto 3 de esta unidad: los tres métodos valorados con el VAN, beneficios perpetuos al 10%.",
-                     side=["Una perpetuidad vale beneficio / tipo un año antes del primer pago; descuéntala a hoy y resta lo que pagas (5.4.1)."]),
-                dict(case=True, t="Los cinco criterios: Disney creó en casa, se alió en China y compró Marvel, cada vez por el criterio que importaba",
-                     fig=B.ex_modes_criteria("es"),
-                     cap="Tres elecciones reales de Disney puntuadas en los cinco criterios.",
+                     side=["Una perpetuidad vale beneficio / tipo un año antes del primer pago; descuéntala a hoy y resta lo que pagas."]),
+                dict(case=True, t="Crear, aliarse o comprar: Disney ganó un criterio y cedió otro cada vez",
+                     fig=B.ex_modes_tradeoff("es"),
+                     cap="Tres elecciones reales de Disney, cada una entre el criterio que cedió y el que la decidió.",
                      side=["Cada elección renunció a algo: el parque de Florida tardó años, Shanghái comparte el control con un socio estatal y "
                            "Marvel costó una prima; cada una ganó en lo decisivo."]),
-                dict(case=True, t="Control frente a compromiso: Disney entró en cada mercado de parques con una fórmula distinta",
+                dict(case=True, t="Aliarse: fuera, Disney eligió una fórmula distinta para cada parque",
                      fig=B.ex_modes_parks("es"),
                      cap="Los parques de Disney en una línea de tiempo, coloreados según el método de entrada.",
                      side=["La celda de Ansoff es la misma; cambia quién invierte, quién controla y quién se queda el beneficio, desde una licencia "
                            "sin capital de Disney hasta la propiedad total."]),
-                dict(case=True, t="Siete tipos de alianza: Disney cede con licencia lo que un socio sabe gestionar y comparte una empresa cuando la inversión es grande",
+                dict(case=True, t="Siete tipos de alianza: Disney licencia lo pequeño y comparte lo grande",
                      fig=B.ex_modes_alliances("es"),
                      cap="Los siete tipos de alianza del curso, de más laxa a más estrecha, con el uso que hace Disney de cada uno.",
                      side=["Disney usa los dos extremos de la escala: licencias y contratos si un socio puede hacer el trabajo, empresas mixtas si "
@@ -458,7 +458,7 @@ CHAPTERS = [
                  "curso son la velocidad, recursos que el comprador no tiene, las sinergias, la concentración de un sector y la entrada en "
                  "segmentos nuevos."),
                 ("Valor independiente", "El puente parte de lo que vale la empresa comprada por sí sola: su mercado y su fase, sus competidores y "
-                 "sustitutivos, su cuota y sus resultados recientes, valorados como cualquier inversión con los flujos de caja de 5.4.1. Si cotiza, "
+                 "sustitutivos, su cuota y sus resultados recientes, valorados como cualquier inversión con sus flujos de caja descontados. Si cotiza, "
                  "la cotización es la primera referencia. Lo que la empresa podría lograr sin este comprador va aquí y no entre las sinergias, o el "
                  "comprador paga dos veces por el mismo valor."),
                 ("Sinergias y costes de integración", "Las sinergias son el valor extra que solo se crea porque las dos empresas se unen. Las de "
@@ -474,7 +474,7 @@ CHAPTERS = [
                  "errores al estimar flujos o sinergias; los legales, las autoridades de competencia y los permisos, que pueden obligar a vender o "
                  "bloquear la operación; los rivales pueden pujar contra el comprador o copiar las sinergias; y los de integración están en las "
                  "operaciones, la cultura y la tecnología, donde sistemas y líderes que chocan hacen perder a las personas por las que se pagó."),
-                ("Control según la participación y defensas", "Lo que controla el comprador depende de su participación: por debajo del 50%, una "
+                ("Control por participación y defensas", "Lo que controla el comprador depende de su participación: por debajo del 50%, una "
                  "minoría con influencia pero sin mando; del 50% al 80%, control mayoritario que gestiona y consolida la empresa; por encima del "
                  "80%, control absoluto. La empresa objetivo puede resistirse a una oferta hostil con defensas, el chantaje (greenmail: recomprar "
                  "con prima las acciones del tiburón), los blindajes (grandes indemnizaciones a los directivos despedidos) o las píldoras venenosas "
@@ -490,26 +490,26 @@ CHAPTERS = [
                 "una. Su mayor operación fue 21st Century Fox: Disney acordó en diciembre de 2017 comprar la mayor parte de los activos de cine, "
                 "televisión e internacionales de Fox, Comcast presentó en junio de 2018 una oferta mayor en efectivo, Disney subió la suya a "
                 "71.300 M$ en efectivo y acciones y Comcast se retiró; la operación se cerró en marzo de 2019. Con ella llegó la mayoría de Hulu, "
-                "que Disney llevó después al 100%. Los precios son los publicados; las alturas de las barras del puente de Pixar son ilustrativas."]),
+                "que Disney llevó después al 100%. Los precios son los publicados."]),
             figs=[
-                dict(case=True, t="Sinergias: Pixar valía más dentro de Disney que sola, por los parques, los productos y una Disney Animation renovada",
+                dict(case=True, t="Sinergias: Disney pagó Pixar en 2006; las sinergias llegaron durante años",
                      fig=B.ex_ma_pixar("es"),
-                     cap="El puente de sinergias de Pixar (2006): fuentes reales de sinergia, alturas de barra ilustrativas.",
+                     cap="El precio que pagó Disney por Pixar en 2006 y las sinergias que llegaron después, en una línea de tiempo.",
                      side=["La operación se cita como un éxito porque lo que Disney obtuvo en parques, productos y con los líderes de Pixar en "
                            "Disney Animation valió más que la prima pagada."]),
-                dict(case=True, t="La prima: una guerra de ofertas con Comcast subió el precio de Fox de unos 52.400 M$ a 71.300 M$",
+                dict(case=True, t="La prima: la puja con Comcast subió Fox de 52.400 M$ a 71.300 M$",
                      fig=B.ex_ma_fox_price("es"),
                      cap="Las tres ofertas por 21st Century Fox (2017–2018) y lo que el precio extra supuso para la regla del valor.",
                      side=["La guerra de ofertas añadió unos 19.000 M$ al precio y ninguna sinergia: a un 10% ilustrativo, eso solo igualaba las "
                            "sinergias de costes que anunció Disney."]),
-                dict(case=True, t="Riesgos: la compra de Fox tocó las casillas legal, financiera y de competidores de la lista",
+                dict(case=True, t="Riesgos: la compra de Fox tocó las casillas legal, financiera y de rivales",
                      fig=B.ex_ma_fox_risks("es"),
                      cap="La lista de comprobación de fusiones y adquisiciones llena con la compra de Fox: las sinergias que esperaba Disney y los riesgos que trajo.",
                      side=["Los reguladores obligaron a vender las 22 cadenas deportivas regionales de Fox y la oferta de Comcast fijó el precio: "
                            "dos riesgos con coste antes de las sinergias."]),
-                dict(case=True, t="Control según la participación: la parte de Disney en Hulu pasó de cerca del 30% al 100% en catorce años",
+                dict(case=True, t="Control por participación: Disney pasó del 30% al 100% de Hulu",
                      fig=B.ex_ma_hulu("es"),
-                     cap="La participación de Disney en Hulu sobre la franja de control, de minoritaria a absoluta.",
+                     cap="La participación de Disney en Hulu a lo largo del tiempo, frente a los umbrales de control del 50% y el 80%.",
                      side=["Como socio minoritario Disney debía ponerse de acuerdo con estudios rivales; con la mayoría en 2019 gestionó Hulu, y "
                            "con el 100% pudo integrarlo en Disney+ sin nadie más."]),
             ],
@@ -543,21 +543,21 @@ CHAPTERS = [
                  "depende de la causa. El curso cita la gestión ineficiente, un crecimiento por encima de la capacidad de la empresa, una "
                  "estrategia competitiva equivocada, los costes altos, los rivales nuevos y una caída estructural de la demanda. Las cuatro "
                  "primeras suelen poder arreglarse dentro; las dos últimas cambian el propio sector y a menudo piden una salida, como en la fase "
-                 "de declive del ciclo de vida (6.6.1)."),
+                 "de declive del ciclo de vida."),
                 ("Reestructurar activos y capital", "La reestructuración de activos vende o cierra los activos improductivos y recorta la base de "
                  "costes, para que el negocio conserve solo lo que gana su coste de capital. La de capital cambia la mezcla de deuda y fondos "
                  "propios: más fondos propios cuando la deuda pesa demasiado, más deuda cuando un negocio sólido puede soportarla. Ambas reparan las "
                  "cifras pero no la razón por la que fallaron, así que no bastan si la causa era la estrategia o el mercado."),
                 ("Reestructurar la gestión", "La reestructuración de la gestión cambia el equipo directivo, la estructura y las líneas de reporte: "
                  "quién controla cada presupuesto y quién responde de cada resultado. Es el remedio cuando la causa es una gestión ineficiente o una "
-                 "estructura que ya no encaja con la estrategia, la idea de que la estructura sigue a la estrategia (10.3.1). Es también el cambio "
-                 "más difícil, porque mueve poder y puestos de trabajo, y necesita la gestión del cambio de 10.4.1."),
+                 "estructura que ya no encaja con la estrategia, la idea de que la estructura sigue a la estrategia. Es también el cambio "
+                 "más difícil, porque mueve poder y puestos de trabajo, y necesita una buena gestión del cambio."),
                 ("Salir: venta, cosecha o liquidación", "La venta pasa el negocio a quien lo valora más: otra empresa, el público mediante una "
                  "oferta pública de venta (OPV) o sus directivos en una compra por la dirección. La cosecha deja de invertir, fija precios para "
                  "sacar el máximo de caja y deja que el negocio encoja antes de cerrarlo. La liquidación vende los activos uno a uno. La cosecha no "
                  "rescata nada: saca la caja durante la caída y puede acelerar el declive."),
                 ("Elegir el mayor valor", "Las salidas se comparan como valores en la misma fecha: el precio de venta hoy, el valor actual de la caja "
-                 "de la cosecha (5.4.1) y lo que se obtiene por los activos. Elige el mayor, pero revisa las estimaciones cuando dos estén cerca, "
+                 "de la cosecha y lo que se obtiene por los activos. Elige el mayor, pero revisa las estimaciones cuando dos estén cerca, "
                  "porque la oferta de un comprador es segura y la caja de la cosecha no, y comprueba qué da la unidad al resto del grupo: clientes "
                  "compartidos, capacidad o una marca pueden irse con ella."),
             ],
@@ -577,17 +577,17 @@ CHAPTERS = [
                      cap="Ejemplo resuelto 6 de esta unidad: descuenta la caja de la cosecha año a año y compárala con la oferta y con el valor de los activos.",
                      side=["La caja de cada año se divide por 1,1 elevado a su año: 7,27 + 4,96 + 4,51 = 16,7, algo menos que la oferta de 18 M€, "
                            "así que vender gana por poco."]),
-                dict(case=True, t="Primero, el diagnóstico: cada problema de Disney después de 2020 pedía un remedio distinto",
+                dict(case=True, t="Diagnosticar la causa: cada problema de Disney tras 2020 tuvo su remedio",
                      fig=B.ex_restr_diag("es"),
                      cap="Cinco causas de la lista del curso, las pruebas en el caso de Disney y el remedio que eligió.",
                      side=["Crecimiento desbordado, gestión y costes se arreglaron dentro; el declive de la televisión y los derechos perdidos en "
                            "la India llevaron a la cosecha y a salir en parte."]),
-                dict(case=True, t="Reestructurar la gestión: en 2023 Disney devolvió los presupuestos a quienes hacen los contenidos",
+                dict(case=True, t="Reestructurar la gestión: en 2023 el presupuesto volvió a los creativos",
                      fig=B.ex_restr_mgmt("es"),
                      cap="La estructura de Disney antes y después de la reorganización de 2023.",
                      side=["En 2020 una unidad de distribución aparte decidía adónde iba cada contenido y con qué presupuesto; desde 2023 los "
                            "líderes de cada segmento controlan ambas cosas."]),
-                dict(case=True, t="Salir: Disney vendió lo que otros valoraban más, cerró Blue Sky y explota sus canales de televisión para sacar caja",
+                dict(case=True, t="Salir: Disney usó las tres vías, una venta, una cosecha y un cierre",
                      fig=B.ex_restr_exits("es"),
                      cap="Las salidas de Disney ordenadas por los tres tipos del curso; leer los canales de televisión como una cosecha es una interpretación del caso.",
                      side=["Cada salida sigue la regla del valor: venta cuando un comprador valoraba la unidad más que Disney, cierre cuando no "

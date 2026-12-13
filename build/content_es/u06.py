@@ -350,7 +350,7 @@ CHAPTERS = [
                  "sobreprecio por ello. La singularidad siempre cuesta algo, mejores insumos, servicio, marca, así que la prueba no es que el precio sea alto "
                  "sino que el sobreprecio supere el coste extra de ser único. Como los clientes fieles tienen menos alternativas reales, la diferenciación "
                  "también suaviza la rivalidad y el poder del cliente: así protege el margen."),
-                ("Enfoque", "El enfoque aplica una de las dos lógicas a un solo segmento, nicho o región que los rivales generalistas atienden mal, porque "
+                ("Enfoque en costes y enfoque en diferenciación", "El enfoque aplica una de las dos lógicas a un solo segmento, nicho o región que los rivales generalistas atienden mal, porque "
                  "su oferta está pensada para el cliente medio. No es una tercera fuente de beneficio: dentro del nicho la empresa sigue necesitando un "
                  "coste más bajo (enfoque en costes) o una singularidad por la que valga la pena pagar (enfoque en diferenciación). Su fuerza es el ajuste "
                  "con un segmento y su debilidad, el tamaño: si el nicho se reduce o un rival generalista se adapta a él, la ventaja desaparece."),
@@ -371,19 +371,19 @@ CHAPTERS = [
                 "través de Burger King y Subway, y en 2008 cerró sus tiendas de EE. UU. una tarde para volver a formar a sus baristas. Los euros por taza de "
                 "las diapositivas son ilustrativos, elegidos para que se vea cada punto de la teoría."]),
             figs=[
-                dict(case=True, t="El caso en la matriz: Starbucks es el diferenciador amplio del mercado del café", fig=B.ex_grid("es"),
-                     cap="El mercado del café en la matriz de Porter: posiciones leídas del caso, no cuotas de mercado.",
-                     side=["Starbucks gana por singularidad en todo el mercado, no en un nicho; las cadenas intermedias no igualan ni el coste de McCafé ni el sobreprecio de Starbucks."]),
-                dict(case=True, t="Dos palancas: McCafé gana con su coste y Starbucks con su precio", fig=B.ex_levers("es"),
-                     cap="Precio, coste unitario y margen por taza de los cuatro competidores (euros ilustrativos).",
-                     side=["McCafé gana con la parte gris, 0,40 € bajo el coste medio; Starbucks con la altura, 1,00 € sobre el precio medio. La cadena intermedia no tiene ninguna de las dos."]),
-                dict(case=True, t="Liderazgo en costes: McCafé cobra menos que la cafetería media y aun así gana más", fig=B.ex_cost("es"),
+                dict(case=True, t="Estrategias genéricas: Starbucks es el diferenciador amplio del café", fig=B.ex_tree("es"),
+                     cap="Dos preguntas, la fuente de la ventaja y después el ámbito, sitúan a cada competidor del mercado del café; posiciones leídas del caso, no cuotas de mercado.",
+                     side=["Starbucks responde singularidad y todo el mercado. Las cadenas intermedias no responden ninguna de las dos: no tienen ventaja de coste ni sobreprecio en que apoyarse."]),
+                dict(case=True, t="Dos palancas: McCafé gana con su coste y Starbucks con su precio", fig=B.ex_gaps("es"),
+                     cap="Precio y coste unitario de cada competidor medidos desde los 2,50 € y 2,10 € de la cafetería media (euros ilustrativos); la barra sólida es la palanca que paga.",
+                     side=["El margen extra de McCafé sale de su coste, 0,40 € bajo la media; el de Starbucks, de su precio, 1,00 € sobre ella. La cadena intermedia solo añade coste."]),
+                dict(case=True, t="Liderazgo en costes: McCafé cobra menos que la media y gana más", fig=B.ex_cost("es"),
                      cap="De dónde sale la ventaja de coste de McCafé, 0,40 € por taza (reparto ilustrativo).",
                      side=["Cada ahorro es un inductor de coste de la cadena de valor (6.2.1). Un coste un 19% inferior a la media paga un precio un 8% inferior y aún deja más margen."]),
-                dict(case=True, t="Diferenciación: el sobreprecio de Starbucks (+1,20 €) supera lo que le cuesta su singularidad (+1,10 €)", fig=B.ex_premium("es"),
+                dict(case=True, t="Diferenciación: 1,20 € de sobreprecio frente a 1,10 € de singularidad", fig=B.ex_premium("es"),
                      cap="Una taza en McCafé y en Starbucks: el coste extra de cada fuente de singularidad frente al sobreprecio (ilustrativo).",
                      side=["El sobreprecio frente al líder en costes debe superar el coste extra de ser único. El colchón es fino: Starbucks defiende la experiencia, no el precio."]),
-                dict(case=True, t="A mitad de camino: un recorte del 12% hunde a la cadena intermedia, no a McCafé ni a Starbucks", fig=B.ex_price_war("es"),
+                dict(case=True, t="A mitad de camino: un recorte del 12% solo hunde a la cadena intermedia", fig=B.ex_price_war("es"),
                      cap="Márgenes por taza cuando McCafé y las cápsulas de supermercado fuerzan un recorte del 12% (el ejemplo resuelto 1 de esta unidad usa las mismas cifras).",
                      side=["El coste del líder y los clientes fieles del diferenciador absorben el recorte; la cadena intermedia no tiene ninguno (poder del cliente, 3.3.1)."]),
             ],
@@ -467,14 +467,13 @@ CHAPTERS = [
                      cap="Nuestra empresa con 10.000 unidades y un rival con 40.000 en la misma curva del 80% (ejemplo resuelto 3): cada duplicación de la producción baja el coste unitario un 20%.",
                      side=["Cada paso a la derecha duplica la producción acumulada y baja el coste un 20%; el rival, con cuatro veces nuestro "
                            "volumen, ya es un 36% más barato."]),
-                dict(case=True, t="Inductores de singularidad: Starbucks añade 1,10 € por taza en café, tiendas y baristas, y ahorra donde el cliente no mira",
-                     fig=B.ex_chain("es"),
-                     cap="Las cinco actividades primarias de Starbucks: dónde controla el coste (azul) y dónde construye la singularidad (morado), con "
-                         "el coste extra por taza de 6.1.1 (ilustrativo).",
-                     side=["El sobreprecio se construye donde el cliente lo ve, el vaso, la tienda, el barista; las compras, el tueste y la publicidad "
-                           "se gestionan para el coste, fuera de su vista."]),
-                dict(case=True, t="Interrelaciones: las cafeteras automáticas bajaron el coste de Starbucks pero taparon al barista, un ahorro que "
-                                  "puede costar más de lo que ahorra", fig=B.ex_linkage("es"),
+                dict(case=True, t="Inductores de singularidad: Starbucks gasta donde mira el cliente",
+                     fig=B.ex_sight("es"),
+                     cap="Las actividades de Starbucks divididas por lo que ve el cliente: el coste extra por taza sobre la taza básica de McCafé encima de "
+                         "la línea, los ahorros debajo (euros ilustrativos).",
+                     side=["Los 1,10 € de singularidad están en el café, la tienda y el barista, que el cliente ve en cada visita; compras, tueste, "
+                           "entregas y publicidad van al coste."]),
+                dict(case=True, t="Interrelaciones: las cafeteras ahorran coste pero tapan al barista", fig=B.ex_linkage("es"),
                      cap="Un cambio en operaciones con dos efectos opuestos, según el memorando de Howard Schultz de 2007; el cálculo es ilustrativo.",
                      side=["Un ahorro que el cliente ve se evalúa como una subida de precio: con un margen de 0,80 € en lugar de 0,70 €, perder más "
                            "de una taza de cada ocho deja menos beneficio."]),
@@ -508,17 +507,17 @@ CHAPTERS = [
             cap="Cómo defienden el margen el liderazgo en costes, la diferenciación y el enfoque frente a cada fuerza (celdas blancas), y sus riesgos "
                 "típicos (fila roja).",
             pts=[
-                ("El liderazgo en costes se defiende con el precio", "El líder en costes puede fijar su precio en un nivel en el que los rivales dejan "
+                ("Liderazgo en costes: defensa por precio", "El líder en costes puede fijar su precio en un nivel en el que los rivales dejan "
                  "de ganar dinero y él sigue teniendo margen, así que una guerra de precios hace daño primero a los demás. Los clientes solo pueden "
                  "bajar su precio hasta el coste del siguiente rival más eficiente, lo que deja intacta su ventaja; la escala y la experiencia son una "
                  "barrera de coste que los entrantes deben superar antes de ganar nada; y un coste bajo deja margen para absorber una subida de los "
                  "insumos. Los sustitutivos atraen menos porque su precio ya es bajo. Todas estas defensas duran exactamente lo que dure la diferencia de coste."),
-                ("La diferenciación se defiende con la fidelidad", "Los clientes que valoran algo único tienen menos alternativas reales y comparan "
+                ("Diferenciación: defensa por fidelidad", "Los clientes que valoran algo único tienen menos alternativas reales y comparan "
                  "menos los precios, lo que suaviza a la vez la rivalidad y el poder del cliente. La fidelidad a la marca es una barrera que los "
                  "entrantes tienen que pagar para superar, y el margen más alto deja espacio para absorber una subida de un proveedor o para "
                  "trasladarla al precio. La defensa vive en la percepción del cliente: solo aguanta mientras el cliente ve la diferencia, y por eso un "
                  "diferenciador atacado defiende la experiencia en lugar de bajar el precio."),
-                ("El enfoque se defiende con el ajuste", "Una empresa enfocada atiende a un segmento mejor que los rivales generalistas porque toda su "
+                ("Enfoque: defensa por ajuste", "Una empresa enfocada atiende a un segmento mejor que los rivales generalistas porque toda su "
                  "cadena de valor está pensada para ese cliente. Dentro del nicho toma prestada una de las dos defensas, un coste más bajo o una "
                  "singularidad que el segmento paga, y su conocimiento especializado disuade a los entrantes. Su punto débil es el tamaño: con poco "
                  "volumen compra peor a los proveedores, así que el margen tiene que salir del ajuste, no de la escala."),
@@ -547,12 +546,12 @@ CHAPTERS = [
                 "apretado: la marca y la red de tiendas son difíciles de igualar, millones de clientes individuales tienen poco poder y el margen "
                 "absorbe las subidas del precio del arábica. Los euros por taza son ilustrativos y los mismos que en 6.1.1."]),
             figs=[
-                dict(case=True, t="La diferenciación frente a las cinco fuerzas: Starbucks contiene a entrantes, clientes y proveedores; rivales y "
-                                  "sustitutivos presionan su sobreprecio", fig=B.ex_forces("es"),
-                     cap="Las cinco fuerzas aplicadas a la diferenciación de Starbucks, con un hecho del caso y un veredicto para cada fuerza.",
-                     side=["Las dos filas naranjas son donde el cliente encontró casi todo el valor por menos: la imitación y los sustitutivos, los "
-                           "dos riesgos que un diferenciador debe vigilar."]),
-                dict(case=True, t="Riesgo de imitación: si las copias bajan el sobreprecio de Starbucks por debajo de 1,10 €, gana menos por taza que McCafé",
+                dict(case=True, t="Diferenciación: defensa por fidelidad; rivales y sustitutivos la atraviesan",
+                     fig=B.ex_pressure("es"),
+                     cap="Las cinco fuerzas presionando el sobreprecio de Starbucks, cada una con un hecho del caso: la fidelidad detiene a tres en el anillo.",
+                     side=["Rivales y sustitutivos pasaron porque daban casi todo el valor por menos: la imitación y los sustitutivos, los dos "
+                           "riesgos que un diferenciador debe vigilar."]),
+                dict(case=True, t="Riesgos de la diferenciación: con menos de 1,10 €, McCafé gana más por taza",
                      fig=B.ex_imitation("es"),
                      cap="El margen por taza de Starbucks frente al sobreprecio que puede cobrar sobre McCafé, con las cifras por taza de 6.1.1 (ilustrativas).",
                      side=["Cada 10 céntimos de sobreprecio perdidos son una séptima parte del margen de Starbucks. Por eso respondió a McCafé "
@@ -625,14 +624,13 @@ CHAPTERS = [
                 "de Starbucks en EE. UU. Los precios salen de 6.1.1, con los 2,50 € de la cafetería media como 100; las notas de valor percibido son "
                 "ilustrativas."]),
             figs=[
-                dict(case=True, t="El caso en el reloj: Starbucks va por la ruta 4, McCafé por la 2 y las cadenas intermedias se deslizan a la 8",
-                     fig=B.ex_clock("es"),
-                     cap="El mercado del café en el reloj de Bowman, leído desde el cliente: los mismos competidores que en 6.1.1, cada uno en la ruta "
-                         "que sugiere el caso.",
-                     side=["Los competidores de la matriz de Porter, vistos por el cliente: cada uno es una dirección desde la taza media; "
-                           "solo las cadenas intermedias apuntan al cuarto sombreado."]),
-                dict(case=True, t="Relación valor-precio: la de Starbucks cayó de 1,07 a 0,93 al diluirse su experiencia, una deriva de la ruta 4 "
-                                  "hacia la 6", fig=B.ex_vfm("es"),
+                dict(case=True, t="Precio y valor: Starbucks da más de lo que cobra, la intermedia menos",
+                     fig=B.ex_dumbbell("es"),
+                     cap="Índice de precio e índice de valor percibido de cada competidor, con la cafetería media en 100; precios de las tazas del primer "
+                         "capítulo, notas de valor ilustrativas.",
+                     side=["Si el punto de valor queda a la derecha del de precio, el cliente recibe más de lo que paga. La cadena intermedia cobra el "
+                           "precio medio por menos: ruta 8."]),
+                dict(case=True, t="Rutas de fracaso: la relación valor-precio de Starbucks cayó de 1,07 a 0,93", fig=B.ex_vfm("es"),
                      cap="Índices de precio y de valor percibido con la cafetería media en 100; precios de 6.1.1, notas de valor ilustrativas (el "
                          "ejemplo resuelto 4 usa el mismo método).",
                      side=["El índice de precio no se movió; el de valor, sí: un diferenciador puede caer en la zona de fracaso sin tocar su precio, y "
@@ -700,14 +698,14 @@ CHAPTERS = [
                 "fácil: en 2020 reconoció que parte de las ventas que había comunicado eran inventadas y fue excluida de cotización en el Nasdaq. Las "
                 "notas del lienzo y los euros por taza son ilustrativos; la taza de Starbucks es la de 6.1.1."]),
             figs=[
-                dict(case=True, t="Lienzo estratégico: la curva de Luckin se separa de la de Starbucks justo donde Starbucks más invierte, la "
-                                  "cafetería y el barista", fig=B.ex_canvas("es"),
-                     cap="Notas ilustrativas de Starbucks y de Luckin Coffee en China en los factores en los que compiten las cadenas de café.",
-                     side=["Luckin puntúa bajo donde Starbucks más gasta, asientos, tiendas grandes y baristas, y alto donde Starbucks hacía poco: la "
-                           "app, la recogida y el reparto."]),
-                dict(case=True, t="ERRC: lo que Luckin eliminó y redujo paga lo que incrementó y creó, con un coste por taza un 25% menor",
-                     fig=B.ex_errc("es"),
-                     cap="Las cuatro acciones de Luckin y un coste por taza ilustrativo construido con el reparto del coste de Starbucks de 6.1.1.",
+                dict(case=True, t="Lienzo estratégico: Luckin se separa donde Starbucks más invierte",
+                     fig=B.ex_divergence("es"),
+                     cap="El lienzo leído como diferencias: la nota ilustrativa de Luckin menos la de Starbucks en cada factor, ordenadas, con la nota de Starbucks a la izquierda.",
+                     side=["Los mayores recortes están donde Starbucks puntúa más alto, asientos, tiendas grandes y baristas; las ganancias, donde "
+                           "hacía poco: la app, la recogida y el reparto."]),
+                dict(case=True, t="ERRC: quitar la cafetería paga la app, con un coste por taza un 25% menor",
+                     fig=B.ex_bridge("es"),
+                     cap="Las cuatro acciones de Luckin como un puente del coste por taza desde los 2,80 € de Starbucks (ilustrativo, a partir del reparto del coste por taza de Starbucks).",
                      side=["La prueba está en el coste: bajar el precio con cupones por debajo del coste es una guerra de precios, "
                            "no innovación en valor; Luckin perdió dinero en sus primeros años."]),
             ],
@@ -784,17 +782,16 @@ CHAPTERS = [
                      cap="Un fabricante ficticio de mapas de carreteras impresos que pierde un 25% de ventas al año frente a las apps de navegación, con una oferta de 9 M€ sobre la mesa (ejemplo resuelto 6).",
                      side=["Primero se sitúa a la empresa en la matriz y después las cifras confirman la celda: 8,6\u00a0M€ de caja de cosecha descontada "
                            "son menos que la oferta de 9\u00a0M€."]),
-                dict(case=True, t="El ciclo de vida en el caso: Starbucks construyó la marca en el crecimiento y se reorientó cuando el mercado de "
-                                  "EE. UU. maduró en 2008", fig=B.ex_cycle("es"),
-                     cap="Ventas de cafeterías en EE. UU. a lo largo de las cuatro etapas, con la historia de Starbucks bajo cada una y la estrategia "
-                         "que encajaba.",
+                dict(case=True, t="Crecimiento y madurez: Starbucks construyó la marca y se reorientó en 2008",
+                     fig=B.ex_timeline("es"),
+                     cap="Los movimientos de Starbucks de 1971 a 2017, agrupados por la etapa del sector de las cafeterías en EE. UU., con el movimiento que encajaba en cada una.",
                      side=["Cada etapa pedía un movimiento distinto: crear la categoría, crecer más deprisa que los rivales y, después, defender el "
                            "sobreprecio y buscar crecimiento fuera."]),
-                dict(case=True, t="Matriz del declive: las tiendas de Teavana estaban en la celda de desinversión rápida, así que Starbucks las cerró y "
-                                  "se quedó con el té", fig=B.ex_decline("es"),
-                     cap="Las tiendas de té de Teavana en la matriz del declive, con la evidencia del caso para cada eje.",
-                     side=["La matriz da la celda y el caso la confirma: un formato que pierde clientes para siempre, sin ventaja propia, se "
-                           "cierra pronto; lo que encaja en las cafeterías se queda."]),
+                dict(case=True, t="Declive: desinversión rápida en las tiendas de Teavana, el té se queda",
+                     fig=B.ex_fork("es"),
+                     cap="Teavana dividida en sus tiendas de centros comerciales y su marca de té, cada parte evaluada en los dos ejes de la matriz del declive con la evidencia del caso.",
+                     side=["Un formato que pierde clientes para siempre, sin ventaja propia, se cierra pronto; lo que encaja en las cafeterías se queda. "
+                           "La matriz juzga cada negocio, no la empresa."]),
             ],
             trap="La madurez no es declive, y una recesión tampoco: el declive es una caída permanente de la demanda causada por sustitutivos, nuevas "
                  "necesidades o la demografía. El bache de Starbucks en 2008 fue un mercado maduro en recesión, no un sector en declive; el declive "

@@ -14,8 +14,8 @@ INTRO = [
     "characters (films, parks, consumer products, TV, streaming), market development abroad (Tokyo, Paris, Hong Kong, Shanghai) with different "
     "entry formulas, large acquisitions (Pixar, Marvel, Lucasfilm, 21st Century Fox) and forward integration into streaming with Disney+.",
     "In the exam it answers “how should the company grow?”, “should it buy its supplier?”, “build, ally or buy?”, “is this acquisition a good "
-    "idea and how much should it pay?” and “what should it do with the loss-making division?”. Your consulting M&A framework (synergies, "
-    "standalone value, risks) fits here and adds the numbers.",
+    "idea and how much should it pay?” and “what should it do with the loss-making division?”. The M&A case template in Unit 12 (synergies, "
+    "standalone value, risks) builds on this unit and adds the numbers.",
 ]
 
 KEYWORDS = [
@@ -32,11 +32,11 @@ KEYWORDS = [
 SM_BIG = dict(
     title="Answering “how should it grow?”",
     sm=[
-        "<b>Direction</b>: place each option in the Ansoff matrix and size the growth gap each one closes (7.1.1).",
-        "<b>Boundaries</b>: make or buy by comparing transaction and administration costs (7.2.1); related before unrelated diversification (7.3.1).",
-        "<b>Method</b>: build, ally or buy, by speed, control, cost, integration risk and reversibility (7.4.1).",
-        "<b>If buying</b>: premium below net synergies; list the risks; control at 50% and 80% (7.5.1).",
-        "<b>What to drop</b>: fix assets, capital or management, or exit by sale, harvest or liquidation (7.6.1).",
+        "<b>Direction</b>: place each option in the Ansoff matrix and size the growth gap each one closes.",
+        "<b>Boundaries</b>: make or buy by comparing transaction and administration costs; related before unrelated diversification.",
+        "<b>Method</b>: build, ally or buy, by speed, control, cost, integration risk and reversibility.",
+        "<b>If buying</b>: premium below net synergies; list the risks; control at 50% and 80%.",
+        "<b>What to drop</b>: fix assets, capital or management, or exit by sale, harvest or liquidation.",
     ],
     rule="Where to grow → where to draw the firm's boundary → build, ally or buy → what it is worth.",
 )
@@ -135,29 +135,29 @@ CHAPTERS = [
             pts=[
                 ("Two questions, four directions", "Every growth option answers two questions: does the firm sell a product it already makes or a new "
                  "one, and to customers it already serves or to new ones? The answers give four directions, numbered by how far they move from "
-                 "today's business. The matrix says where to grow, not how: the same move can be built, done with a partner or bought (7.4.1), and "
+                 "today's business. The matrix says where to grow, not how: the same move can be built, done with a partner or bought, and "
                  "the method never changes the cell."),
                 ("Market penetration", "Penetration sells more of the same products in the same market: it wins people who never bought the "
                  "category, takes customers from rivals, raises how much and how often each customer buys, or buys a rival to take over its "
                  "customers. It is the least risky cell because it uses what the firm already knows, but the size of the market limits it: in a "
-                 "mature market (6.6.1) each extra point of share is taken from a rival who fights back."),
+                 "mature market each extra point of share is taken from a rival who fights back."),
                 ("Product development", "Product development offers new or improved products to the customers the firm already serves, through "
                  "innovation or a wider range. It reuses the brand, the channel and the knowledge of the customer, so its risk lies in the product "
                  "itself: the firm must master a new technology or process, and the new product can cannibalise the old one instead of adding to it."),
                 ("Market development", "Market development takes today's products to new segments, new uses, new channels or new countries. The "
                  "product is proven, so the risk lies in the market: different customers, rules and rivals that the firm learns about at a cost. "
-                 "Going abroad is the largest case and adds the distance of 9.4.1 (CAGE); a new country with the same product is market "
+                 "Going abroad is the largest case and adds the CAGE distance; a new country with the same product is market "
                  "development, not diversification."),
                 ("Diversification", "Diversification offers new products to new markets, so the firm must learn both at once and has the least to "
                  "reuse. That is why it is the riskiest cell and the one most often entered by acquisition. Whether it creates value depends on "
-                 "whether the new business shares resources with the old ones (related) or only a corporate office (unrelated), the subject of 7.3.1."),
+                 "whether the new business shares resources with the old ones (related) or only a corporate office (unrelated)."),
                 ("The growth gap", "The growth gap compares the target with where the firm will land: target − today − what each expansion cell "
                  "adds. Each option is sized with the case data and the cheaper, safer ones are counted first; what remains must come from "
                  "diversification, from an acquisition or from a lower target. The option that fills the gap is then judged on its return, not "
-                 "on the revenue it adds, because growth bought at any price destroys value (7.5.1)."),
+                 "on the revenue it adds, because growth bought at any price destroys value."),
             ],
             how=["In a case, place every option in a cell, size what each brings with the exhibit data and add them up from today. Recommend the "
-                 "lowest-risk cells first, show the gap that remains and say how the riskiest move should be done (build, ally or buy, 7.4.1)."],
+                 "lowest-risk cells first, show the gap that remains and say how the riskiest move should be done (build, ally or buy)."],
             case=dict(name="The Walt Disney Company", ctx=[
                 "Disney began in 1923 as an animation studio; Mickey Mouse appeared in 1928 and Snow White, its first feature film, in 1937. It "
                 "opened Disneyland in California in 1955 and Walt Disney World in Florida in 1971, and from those films and parks it has grown in "
@@ -166,19 +166,19 @@ CHAPTERS = [
                 "not enough, it bought: Pixar, Marvel, Lucasfilm and, in 2019, most of 21st Century Fox. The moves and dates below are real; the "
                 "growth index in the gap slide is illustrative."]),
             figs=[
-                dict(case=True, t="The four directions: Disney's growth since 1955 fills every cell of Ansoff's matrix", fig=B.ex_ansoff_grid("en"),
-                     cap="One real Disney move in each cell, with its date.",
+                dict(case=True, t="The four cells: Disney has grown in every one since 1971", fig=B.ex_ansoff_timeline("en"),
+                     cap="Disney's moves on a timeline, one lane per cell of Ansoff's matrix, with their dates.",
                      side=["Each move keeps one thing Disney already had: the same parks and guests, the same families, the same park formula, or "
                            "the characters behind a new business."]),
-                dict(case=True, t="Risk rises from cell 1 to cell 4: the further from its parks, the more Disney had to learn", fig=B.ex_ansoff_risk("en"),
+                dict(case=True, t="Cell 1 to cell 4: the further from its parks, the more Disney had to learn", fig=B.ex_ansoff_risk("en"),
                      cap="What each move reused, what Disney had to learn and the risk that came with it.",
                      side=["The green part shrinks and the orange part grows from left to right: the risk follows the share of new capabilities, "
                            "not the size of the move."]),
-                dict(case=True, t="The growth gap: when its own cells could not grow fast enough, Disney bought most of 21st Century Fox (2019)",
+                dict(case=True, t="The growth gap: Disney bought most of 21st Century Fox to close it",
                      fig=B.ex_ansoff_gap("en"),
-                     cap="An illustrative growth bridge for Disney (index, today = 100) and the real deal that filled the gap.",
+                     cap="How far Disney's own cells take it against the target (illustrative index, today = 100), and the real deal that closed the gap.",
                      side=["The index is illustrative; the logic is the course's: count the cheaper cells first, then judge the gap-filler on its "
-                           "return, not its revenue (7.5.1)."]),
+                           "return, not its revenue."]),
             ],
             trap="Ansoff says <b>where</b> to grow, not <b>how</b>: the same market development can be organic, an alliance or an acquisition. And a "
                  "new country with the same product is market development, not diversification.",
@@ -205,7 +205,7 @@ CHAPTERS = [
                   "hidden cost, and the lower bar wins."],
             cap="Vertical integration and the make-or-buy rule, drawn without figures: the case below shows which way a real firm moved and why.",
             pts=[
-                ("Backward and forward", "Every product passes through a value system (4.2.1): suppliers, the firm, distributors and final customers. "
+                ("Backward and forward", "Every product passes through a value system: suppliers, the firm, distributors and final customers. "
                  "Integrating backward brings a supplier's activity inside, to secure an input or its quality; integrating forward takes over "
                  "distribution or the sale, to get closer to the customer and capture that margin. Either way the question is the same: is this "
                  "activity worth more run by the firm than bought from the market?"),
@@ -219,12 +219,12 @@ CHAPTERS = [
                  "input more cheaply than the firm could."),
                 ("The decision rule", "Compare the two full costs: market price plus transaction costs against own cost plus administration costs. "
                  "Buy when Ct &lt; Cadm and make when Ct &gt; Cadm. A standard input with many suppliers is bought, because competition keeps both "
-                 "the price and Ct low; a specific input with few suppliers is made, because Ct jumps. With volumes, the break-even (5.2.1) shows "
+                 "the price and Ct low; a specific input with few suppliers is made, because Ct jumps. With volumes, the break-even shows "
                  "where the two cost lines cross."),
                 ("Strategic side and in-between options", "The cost comparison is not the whole answer: integration can protect a source of "
-                 "advantage (6.2.1), such as a scarce input or the relationship with the customer, or it can simply tie up capital. Between market "
+                 "advantage, such as a scarce input or the relationship with the customer, or it can simply tie up capital. Between market "
                  "and hierarchy there are intermediate forms: long-term contracts, licences and minority stakes keep part of the control without "
-                 "owning the whole activity (7.4.1)."),
+                 "owning the whole activity."),
             ],
             how=["In a case, list the transaction costs with evidence from the case (few suppliers, specific assets, disputes, late deliveries), "
                  "estimate both full costs with the exhibit numbers and decide. Then add the strategic side: does owning the activity protect the "
@@ -239,17 +239,17 @@ CHAPTERS = [
             figs=[
                 dict(t="The calculation: make or buy 50,000 hinges", fig=B.calc_hinges("en"),
                      cap="Worked example 1 of this unit: the full cost of buying against the full cost of making, and the volume at which they are equal.",
-                     side=["Each full cost is the price or own cost plus its hidden cost; the two lines cross near 27,800 hinges, the break-even of 5.2.1."]),
-                dict(case=True, t="Backward and forward: Disney bought its content suppliers and took over the way to the viewer",
+                     side=["Each full cost is the price or own cost plus its hidden cost; the two lines cross near 27,800 hinges, the break-even point."]),
+                dict(case=True, t="Backward and forward: Disney bought its studios and its way to viewers",
                      fig=B.ex_integ_chain("en"),
                      cap="Disney's value system: what it owns, what it licenses and what it leaves to the market.",
                      side=["Disney owns the links where its characters are made and shown, and licenses the ones others run more cheaply, such as "
                            "toy factories."]),
-                dict(case=True, t="Transaction costs: Pixar scored high on all three drivers, toy making low on all three", fig=B.ex_integ_drivers("en"),
+                dict(case=True, t="Transaction costs: high for Pixar's films, low for toy making", fig=B.ex_integ_drivers("en"),
                      cap="The three drivers of transaction costs, and administration cost, for Pixar's films and for toy making.",
                      side=["High specificity, uncertainty and frequency made the Pixar contract costly to run, so Disney bought; toys are standard "
                            "work for many makers, so it licenses."]),
-                dict(case=True, t="Forward integration: Disney stopped licensing new films to Netflix and launched Disney+ (2019)",
+                dict(case=True, t="Forward: Disney took its new films from Netflix to Disney+ (2019)",
                      fig=B.ex_integ_forward("en"),
                      cap="Licensing new films to a streamer against running its own service: what each side gives and costs.",
                      side=["The licence brought cash without investment, but the viewer and the data stayed with Netflix; Disney judged that "
@@ -282,19 +282,19 @@ CHAPTERS = [
             cap="Related and unrelated diversification and the test they share, drawn without figures: the case below shows a group built on one resource.",
             pts=[
                 ("The test: 1 + 1 &gt; 2", "A diversified group only makes sense if each business is worth more inside it than alone, and Porter "
-                 "turns that into three tests. The new industry must be attractive (the five forces, 3.3.1); the cost of entering must not swallow "
-                 "the future profit, which is where a high acquisition premium fails (7.5.1); and the business must be better off inside the group, "
+                 "turns that into three tests. The new industry must be attractive (the five forces); the cost of entering must not swallow "
+                 "the future profit, which is where a high acquisition premium fails; and the business must be better off inside the group, "
                  "through a synergy that can be named and given a number."),
                 ("Related diversification", "Related businesses share resources and activities: a brand, a technology, a channel or a competence. "
                  "Sharing gives economies of scope, one resource serving several businesses at a lower total cost, and market power: joint "
-                 "bargaining, cross-subsidies between businesses and the option to integrate vertically (7.2.1). The risk is overestimating the "
+                 "bargaining, cross-subsidies between businesses and the option to integrate vertically. The risk is overestimating the "
                  "link: shared customers or a shared name are not synergy unless they change cost or revenue."),
-                ("Unrelated diversification: what the parent adds", "Without shared operations the corporate office must add the value itself, in "
+                ("Unrelated diversification", "Without shared operations the corporate office must add the value itself, in "
                  "three roles. As a parent it provides competent central functions and management know-how; as a restructurer it buys businesses "
-                 "and fixes their assets, capital and management (7.6.1); as a portfolio manager it moves cash between them. If it does none of "
+                 "and fixes their assets, capital and management; as a portfolio manager it moves cash between them. If it does none of "
                  "this better than the businesses or the capital market could alone, the group is worth less than its parts, which is why "
                  "conglomerates often trade at a discount."),
-                ("Portfolio management", "The portfolio role uses the BCG matrix (4.5.1): cash cows with a high share of slow markets fund the stars "
+                ("Portfolio management", "The portfolio role uses the BCG matrix: cash cows with a high share of slow markets fund the stars "
                  "and the question marks worth backing, and the dogs are fixed or sold. The parent adds value only if it allocates that cash better "
                  "than investors would by buying the shares themselves; otherwise shareholders could diversify on their own, at no cost."),
                 ("Managerial motives", "Diversification is sometimes chosen for the managers rather than the shareholders: growth for its own sake, "
@@ -311,17 +311,17 @@ CHAPTERS = [
                 "in 2009 for about $4bn in cash and shares, was bought to feed it. The group's centre also acts as a portfolio manager, moving "
                 "cash from the parks and the television channels to fund the losses of streaming."]),
             figs=[
-                dict(case=True, t="Related diversification: one pool of characters feeds every Disney business, as Frozen (2013) shows",
+                dict(case=True, t="Related diversification: one Frozen film fed six Disney businesses",
                      fig=B.ex_div_related("en"),
-                     cap="The characters as the shared resource, and one film's path through the group.",
+                     cap="Frozen's path through Disney's businesses from 2013 to 2020, one lane per business.",
                      side=["Each business reuses a character the films have already paid for, which is economies of scope; Disney's size in "
                            "licensing and parks adds market power."]),
-                dict(case=True, t="Three tests: Marvel (2009) passed attractiveness and better-off; the price was the test to watch",
+                dict(case=True, t="The test: Marvel passed attractiveness and better-off; watch the price",
                      fig=B.ex_div_tests("en"),
                      cap="Porter's three tests applied to Disney's purchase of Marvel, with the evidence for the better-off test.",
                      side=["The better-off test is proven by what came later: Marvel's characters earned more inside Disney, in films, parks and "
                            "Disney+, than Marvel could earn alone."]),
-                dict(case=True, t="Portfolio management: Disney's centre moved cash from parks and TV to fund streaming's losses",
+                dict(case=True, t="Portfolio management: Disney's parks and TV paid for streaming's losses",
                      fig=B.ex_div_portfolio("en"),
                      cap="Disney's main businesses on the BCG matrix (positions read from the case, not market data) and the cash the centre moved.",
                      side=["The parks are the cash cow and Disney+ the question mark; the centre adds value only if it funds the streaming bet "
@@ -362,14 +362,14 @@ CHAPTERS = [
                  "brings complementary strengths that are hard to copy and both trust each other; it fails through conflicts over control, profits "
                  "shared away and know-how that leaks to a future rival. The course lists seven types, from looser to tighter ties: long-term "
                  "contract, franchise, licence, subcontracting, spin-off, consortium and joint venture (the Spanish UTE is a temporary one)."),
-                ("Buy: mergers and acquisitions", "Buying is the fastest method and gives full control above half of the shares (7.5.1), along with "
+                ("Buy: mergers and acquisitions", "Buying is the fastest method and gives full control above half of the shares, along with "
                  "resources that could not be built in time. Its costs come on day one: a premium, often above 30%, and an integration risk that "
                  "sits behind most failed deals. It fits when speed matters and the target holds something unique, provided the price stays below "
                  "the value it adds."),
                 ("The five criteria", "Speed, control, cost and capital, integration risk and reversibility rarely point the same way, so the choice "
                  "is a trade-off: buying is fast but costly and hard to undo, building is controlled but slow, and allying sits in between. Put "
-                 "numbers on the options when the case allows it, with NPV (5.4.1), then weigh the criteria the case stresses. The same trade-off "
-                 "returns when a firm chooses how to enter a country (9.3.1)."),
+                 "numbers on the options when the case allows it, with NPV, then weigh the criteria the case stresses. The same trade-off "
+                 "returns when a firm chooses how to enter a country."),
             ],
             how=["In a case, name the options, rate them on the five criteria with the case evidence, value them when the exhibits allow, and "
                  "recommend one with the criterion that decided it. If it is an alliance, name the type precisely."],
@@ -383,17 +383,17 @@ CHAPTERS = [
             figs=[
                 dict(t="The calculation: build, ally or buy for PagoYa", fig=B.calc_pagoya("en"),
                      cap="Worked example 3 of this unit: the three methods valued with NPV, profits as perpetuities at 10%.",
-                     side=["A perpetuity is worth profit / rate one year before the first payment; discount it to today and subtract what you pay (5.4.1)."]),
-                dict(case=True, t="The five criteria: Disney built at home, allied in China and bought Marvel, each for the criterion that mattered",
-                     fig=B.ex_modes_criteria("en"),
-                     cap="Three real Disney choices rated on the five criteria.",
+                     side=["A perpetuity is worth profit / rate one year before the first payment; discount it to today and subtract what you pay."]),
+                dict(case=True, t="Build, ally or buy: each Disney choice won one criterion, gave up another",
+                     fig=B.ex_modes_tradeoff("en"),
+                     cap="Three real Disney choices, each between the criterion it gave up and the one that decided it.",
                      side=["Each choice gave something up: the Florida park took years, Shanghai shares control with a state partner, Marvel cost a "
                            "premium; each won on what mattered."]),
-                dict(case=True, t="Control against commitment: Disney entered each park market with a different formula", fig=B.ex_modes_parks("en"),
+                dict(case=True, t="Ally: abroad, Disney chose a different formula for every park", fig=B.ex_modes_parks("en"),
                      cap="Disney's parks on a timeline, coloured by the method of entry.",
                      side=["The Ansoff cell is the same each time; what changes is who invests, who controls and who takes the profit, from a "
                            "licence with no Disney capital to full ownership."]),
-                dict(case=True, t="Seven types of alliance: Disney licenses what a partner can run, and shares a company when the investment is large",
+                dict(case=True, t="Seven types of alliance: Disney licenses small bets and shares large ones",
                      fig=B.ex_modes_alliances("en"),
                      cap="The seven alliance types of the course, from looser to tighter, with Disney's use of each.",
                      side=["Disney uses both ends of the ladder: licences and contracts when a partner can do the work, joint ventures when a "
@@ -430,7 +430,7 @@ CHAPTERS = [
                  "target the instrument is a takeover bid (OPA) to all shareholders. The motives the course gives are speed, resources the buyer "
                  "lacks, synergies, consolidating an industry and entering new segments."),
                 ("Standalone value", "The bridge starts from what the target is worth on its own: its market and stage, its competitors and "
-                 "substitutes, its share and recent results, valued like any investment with the cash flows of 5.4.1. For a listed target the "
+                 "substitutes, its share and recent results, valued like any investment, with its discounted cash flows. For a listed target the "
                  "share price is the first reference. Whatever the target could achieve without this buyer belongs here, not among the synergies, "
                  "or the buyer pays twice for the same value."),
                 ("Synergies and integration costs", "Synergies are the extra value created only because the two firms are combined. Cost "
@@ -460,24 +460,23 @@ CHAPTERS = [
                 "Pixar in 2006 for about $7.4bn in shares, Marvel in 2009 and Lucasfilm in 2012 for about $4bn each. Its largest deal was 21st "
                 "Century Fox: Disney agreed to buy most of Fox's film, television and international assets in December 2017, Comcast made a "
                 "higher cash offer in June 2018, Disney raised its bid to $71.3bn in cash and shares, and Comcast withdrew; the deal closed in "
-                "March 2019. It brought a majority of Hulu, which Disney later took to 100%. Deal prices are as reported; the bar heights of the "
-                "Pixar bridge are illustrative."]),
+                "March 2019. It brought a majority of Hulu, which Disney later took to 100%. Deal prices are as reported."]),
             figs=[
-                dict(case=True, t="Synergies: Pixar was worth more inside Disney than alone, through parks, products and a revived Disney Animation",
+                dict(case=True, t="Synergies: Disney paid for Pixar in 2006; the synergies came for years",
                      fig=B.ex_ma_pixar("en"),
-                     cap="The synergy bridge for Pixar (2006): real sources of synergy, illustrative bar heights.",
+                     cap="The price Disney paid for Pixar in 2006 and the synergies that followed it, on a timeline.",
                      side=["The deal is cited as a success because what Disney drew from it in parks, products and Pixar's leaders at Disney "
                            "Animation was worth more than the premium it paid."]),
-                dict(case=True, t="Premium: a bidding war with Comcast raised the price of Fox from about $52bn to $71bn", fig=B.ex_ma_fox_price("en"),
+                dict(case=True, t="Premium: the bidding war with Comcast lifted Fox from $52bn to $71bn", fig=B.ex_ma_fox_price("en"),
                      cap="The three bids for 21st Century Fox (2017–2018) and what the extra price meant for the value rule.",
                      side=["The bidding war added about $19bn to the price and no synergy: at an illustrative 10%, that alone matched the cost "
                            "synergies Disney announced."]),
-                dict(case=True, t="Risks: the Fox deal hit the legal, financial and competitor boxes of the checklist", fig=B.ex_ma_fox_risks("en"),
+                dict(case=True, t="Risks: the Fox deal hit the legal, financial and competitor boxes", fig=B.ex_ma_fox_risks("en"),
                      cap="The M&amp;A checklist filled with the Fox deal: the synergies Disney expected and the risks that came with them.",
                      side=["Regulators made Disney sell Fox's 22 regional sports networks, and Comcast's rival bid set the price: two risks that "
                            "cost money before any synergy arrived."]),
-                dict(case=True, t="Control by stake: Disney's share of Hulu went from about 30% to 100% in fourteen years", fig=B.ex_ma_hulu("en"),
-                     cap="Disney's stake in Hulu on the control strip, from minority to absolute control.",
+                dict(case=True, t="Control by stake: Disney's Hulu stake rose from 30% to 100% (2009–2023)", fig=B.ex_ma_hulu("en"),
+                     cap="Disney's stake in Hulu over time, against the 50% and 80% control thresholds.",
                      side=["As a minority owner Disney had to agree with rival studios; with the majority in 2019 it ran Hulu, and at 100% it "
                            "could fold Hulu into Disney+ on its own."]),
             ],
@@ -510,21 +509,21 @@ CHAPTERS = [
                 ("Diagnose the cause", "The triggers are losses or a business with no synergies with the rest of the group, but the remedy depends "
                  "on the cause. The course lists inefficient management, growth beyond the firm's capacity, the wrong competitive strategy, high "
                  "costs, new rivals and a structural fall in demand. The first four can usually be fixed inside the firm; the last two change the "
-                 "industry itself and often call for an exit, as in the decline stage of the life cycle (6.6.1)."),
+                 "industry itself and often call for an exit, as in the decline stage of the life cycle."),
                 ("Restructure assets and capital", "Asset restructuring sells or closes unproductive assets and cuts the cost base, so that the "
                  "business keeps only what earns its cost of capital. Capital restructuring changes the mix of debt and equity: more equity when the "
                  "debt has become too heavy, more debt when a solid business can carry it. Both repair the numbers but not the reason they went "
                  "wrong, so they fail if the cause was the strategy or the market."),
                 ("Restructure management", "Management restructuring changes the top team, the structure and the reporting lines: who controls "
                  "which budget and who answers for which result. It is the remedy when the cause is inefficient management or a structure that no "
-                 "longer fits the strategy, the idea that structure follows strategy (10.3.1). It is also the hardest change to carry out, because "
-                 "it moves power and jobs, so it needs the change management of 10.4.1."),
+                 "longer fits the strategy, the idea that structure follows strategy. It is also the hardest change to carry out, because "
+                 "it moves power and jobs, so it needs careful change management."),
                 ("Exit: sale, harvest or liquidation", "A sale passes the business to someone who values it more: another company, the public "
                  "through an offering (OPV) or its managers in a buyout. Harvest stops investing, prices to maximise cash and lets the business "
                  "shrink before closing it. Liquidation sells the assets one by one. Harvest does not rescue anything: it takes the cash on the way "
                  "down and can speed up the decline."),
                 ("Pick the highest value", "The exits are compared as values at the same date: the sale price today, the present value of the "
-                 "harvest cash (5.4.1) and what the assets fetch. Choose the highest, but test the estimates when two are close, since a buyer's "
+                 "harvest cash and what the assets fetch. Choose the highest, but test the estimates when two are close, since a buyer's "
                  "offer is certain and harvest cash is not, and check what the unit gives the rest of the group: shared customers, capacity or a "
                  "brand can leave with it."),
             ],
@@ -543,16 +542,16 @@ CHAPTERS = [
                      cap="Worked example 6 of this unit: discount the harvest cash year by year and compare it with the offer and the asset value.",
                      side=["Each year's cash is divided by 1.1 to the power of its year: 7.27 + 4.96 + 4.51 = 16.7, just below the €18m offer, so "
                            "selling wins by a small margin."]),
-                dict(case=True, t="Diagnose first: each of Disney's problems after 2020 called for a different remedy", fig=B.ex_restr_diag("en"),
+                dict(case=True, t="Diagnose the cause: each Disney problem after 2020 had its own remedy", fig=B.ex_restr_diag("en"),
                      cap="Five causes from the course's list, the evidence in Disney's case and the remedy it chose.",
                      side=["Overstretched growth, management and costs were fixed inside; the structural fall in TV demand and the lost Indian "
                            "rights led to harvest and a partial exit."]),
-                dict(case=True, t="Management restructuring: in 2023 Disney gave budgets back to the people who make the content",
+                dict(case=True, t="Restructure management: in 2023 Disney gave budgets back to creators",
                      fig=B.ex_restr_mgmt("en"),
                      cap="Disney's structure before and after the 2023 reorganisation.",
                      side=["In 2020 a separate distribution unit decided where content went and with what budget; from 2023 each segment's "
                            "leaders controlled both again."]),
-                dict(case=True, t="Exit: Disney sold what others valued more, closed Blue Sky and runs its TV channels for cash",
+                dict(case=True, t="Exit: Disney used all three, a sale, a harvest and a closure",
                      fig=B.ex_restr_exits("en"),
                      cap="Disney's exits sorted by the course's three types; reading the TV channels as a harvest is an interpretation of the case.",
                      side=["Each exit follows the value rule: a sale where a buyer valued the unit more than Disney did, a closure where neither a "

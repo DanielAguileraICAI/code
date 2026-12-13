@@ -37,17 +37,6 @@ W = {
         pt_foot="Compare each node with last year, the plan or a rival; follow the branch that moved; price its lever",
         pt_desc="Description: the profit tree. Profit splits into revenue and costs; revenue into customers, frequency and average ticket; costs "
                 "into variable and fixed. On the right, the levers that act on each leaf.",
-        ct_hl="Year 1 → year 2 (illustrative €)", ct_hr="Effect on profit",
-        ct_nodes=[("Profit", "€28.0m → €19.0m\n= revenue − costs"), ("Revenue", "€288m → €270m\n= customers × visits × ticket"),
-                  ("Costs", "€260m → €251m\n= variable + fixed")],
-        ct_leaves=[("Customers", "2.0m → 2.0m"), ("Visits per customer", "30 → 27 a year (−10%)"), ("Average ticket", "€4.80 → €5.00 (+4%)"),
-                   ("Variable costs", "€1.50 a visit: €90m → €81m"), ("Fixed costs", "stores, staff, overheads: €170m")],
-        ct_right=["no change", "−6m visits × €3.30 of contribution = **−€19.8m**", "54m visits × €0.20 more = **+€10.8m**",
-                  "the €9m saved is already inside the visits effect", "no change"],
-        ct_foot="−€19.8m + €10.8m = −€9.0m: the higher ticket offset only half of what the lost visits cost",
-        ct_desc="Description: Starbucks' profit tree, illustrative euros, year 1 to year 2. Profit falls from 28.0 to 19.0 million; customers and "
-                "fixed costs do not move; visits per customer fall from 30 to 27 a year, costing 19.8 million; the ticket rises from 4.80 to 5.00 "
-                "euros, adding 10.8 million.",
         br_unit="€ million", br_cols=["Year 1", "Year 2", "change"],
         br_rows=[("Visits (million)", "2.0m customers × 30, then × 27"), ("Revenue", "visits × €4.80, then × €5.00"),
                  ("Variable costs", "visits × €1.50"), ("Fixed costs", "stores, staff, overheads"), ("Profit", "revenue − variable − fixed")],
@@ -73,14 +62,6 @@ W = {
                   ("Margin of safety", "(expected − break-even) ÷ expected, which equals 1 ÷ DOL")],
         bf_desc="Description: a break-even chart without figures. Revenue starts at zero, total cost starts at the fixed costs; they cross at the "
                 "break-even volume, with a loss to the left and a profit to the right; the gap to the expected volume is the margin of safety.",
-        bc_rev="Revenue: €5.00 a visit", bc_tc="Total cost", bc_fc="Fixed €511k", bc_loss="loss", bc_be=("Break-even", "400 a day; €730k"),
-        bc_prof="€127,750", bc_mos="margin of safety 20%", bc_x="Visits per day", bc_y="€ thousand a year",
-        bc_boxes=[("Contribution", "€5.00 − €1.50 = **€3.50** a visit (70% of the ticket)"),
-                  ("Break-even volume", "€511k / €3.50 = 146,000 visits a year = **400 a day**"),
-                  ("Break-even revenue", "€511k / 0.70 = **€730k** a year"),
-                  ("Expected: 500 visits a day", "(182,500 − 146,000) × €3.50 = **€127,750** of profit; margin of safety (500 − 400) / 500 = **20%**")],
-        bc_desc="Description: break-even chart for a new Starbucks store, illustrative euros: fixed costs of 511 thousand a year, revenue and "
-                "total cost crossing at 400 visits a day (730 thousand euros), and 127,750 euros of profit at the expected 500 visits a day.",
         dc_t="One visit: what is left to cover the fixed costs", dc_bars=["Today\n€5.00", "−10%\n€4.50"], dc_var="var. €1.50",
         dc_con="contribution %s", dc_t2="Visits a day needed", dc_groups=["Break-even", "Keep €127,750"], dc_leg=["at €5.00", "at €4.50"],
         dc_rows=[("New contribution", "€4.50 − €1.50 = **€3.00** (was €3.50)"), ("New break-even", "€511k / €3.00 = 170,333 = **467 a day**"),
@@ -104,47 +85,18 @@ W = {
         fy_foot="Comparable transactions −22%, average ticket +10%: the traffic fell, the store costs stayed",
         fy_desc="Description: Starbucks' reported figures. Revenue fell from 26.5 to 23.5 billion dollars between fiscal 2019 and 2020, 11.3 percent; "
                 "operating income fell from 4.08 to 1.56 billion, 61.7 percent; the implied degree of operating leverage is about 5.5.",
-        sd_t="The store's P&L (€ thousand a year)",
-        sd_bars=[("500 a day\nsales 913", ["variable 274", "fixed 511", "EBIT 128"]), ("450 a day (−10%)\nsales 821", ["variable 246", "fixed 511", "EBIT 64"])],
-        sd_rows=[("Contribution", "182,500 visits × €3.50 = **€638,750**"), ("EBIT", "€638,750 − €511,000 = **€127,750**"),
-                 ("DOL", "638,750 / 127,750 = **5.0**"), ("Visits −10%", "EBIT moves 5 × −10% = **−50%**: €63,875"),
-                 ("Cushion", "EBIT = 0 after a fall of 1 / 5 = **20%**")],
-        sd_box="= the store's margin of safety (5.2.1): DOL = 1 / margin of safety",
-        sd_desc="Description: the store's P&L at 500 visits a day, sales 913, variable 274, fixed 511, EBIT 128 thousand euros, and after a 10 percent "
-                "fall in visits, EBIT 64: a DOL of 5 halves the profit.",
         dv_x="Visits per day", dv_y="DOL", dv_be="break-even 400", dv_pt="%d: DOL %d", dv_t="The store: €3.50 a visit, €511k fixed",
         dv_h=["Visits a day", "EBIT (€)", "DOL"], dv_rows=[(420, "25,550", "21"), (450, "63,875", "9"), (500, "127,750", "5"), (600, "255,500", "3"),
                                                         (800, "511,000", "2")],
         dv_box="DOL = visits / (visits − 400): fragile just above break-even, calm far above it. Always say at which volume you computed it.",
         dv_desc="Description: the store's DOL against its visits a day: 21 at 420, 9 at 450, 5 at 500, 3 at 600 and 2 at 800; it explodes near "
                 "the break-even of 400.",
-        ls_own="own store: €3.50 a visit, €511k fixed", ls_lic="licensed: €0.70 a visit, no fixed costs", ls_x="Visits per day",
-        ls_y="profit (€ thousand a year)", ls_cross="same profit: €127,750", ls_be="break-even 400",
-        ls_rows=[("Own store", "break-even **400 a day**; DOL 5 at 500"), ("Licensed store", "€0.70 × 182,500 = **€127,750**; DOL **1**"),
-                 ("Visits −10%", "own **−50%**, licensed **−10%**"), ("Visits +20%", "own **+100%**, licensed **+20%**")],
-        ls_box="48% of Starbucks' 40,199 stores were licensed at the end of fiscal 2024: the partner carries the store's fixed costs.",
-        ls_desc="Description: Starbucks' profit from one site against visits a day: its own store loses money below 400 visits and earns 3.50 euros "
-                "a visit above; a licensed store earns 0.70 euros a visit with no fixed costs; both earn 127,750 euros at 500 visits a day.",
         # ---------------------------------------------------------------- NPV
         nf_leg=["cash flow", "value today", "cumulative cash"], nf_year="year %d", nf_inv="investment", nf_disc="÷ (1 + r) each year",
         nf_pay="payback", nf_t2="NPV against the discount rate", nf_npv="NPV at the\ncost of capital", nf_irr="IRR: NPV = 0",
         nf_x="Discount rate", nf_y="NPV", nf_f=[("NPV = Σ CF", ""), ("t", "sub"), (" ÷ (1 + r)", ""), ("t", "sup"), (" − I", ""), ("0", "sub")],
         nf_desc="Description: left, an investment followed by five yearly cash flows, each shown next to its smaller value today, and cumulative "
                 "cash crossing zero at the payback; right, NPV falling as the discount rate rises, positive at the cost of capital and zero at the IRR.",
-        nv_leg=["cash flow (€m)", "value today at 10%", "cumulative"], nv_year="year %d", nv_today="today:", nv_cum="cumulative +8.5",
-        nv_pay="payback\n2.9 years",
-        nv_rows=[("Discount factors at 10%", "0.909, 0.826, 0.751, 0.683, 0.621"), ("Values today", "2.73 + 2.89 + 3.01 + 2.73 + 2.48 = **13.84**"),
-                 ("NPV", "13.84 − 10 = **+€3.84m**: it creates value"), ("Payback", "−7, −3.5, +0.5: 2 + 3.5 / 4 = **2.9 years**")],
-        nv_box="So: invest. The line repays its €10m during year 3 and adds €3.84m of value at 10%.",
-        nv_desc="Description: cash flows of a 10 million euro roasting line, 3, 3.5 and then 4 million a year, their value today at 10 percent, "
-                "cumulative cash crossing zero at 2.9 years, and the NPV of 3.84 million.",
-        ir_t="NPV of the roasting line at each discount rate (€m)", ir_x="Discount rate", ir_p10="€3.84m at 10%", ir_p14="€2.47m at 14%",
-        ir_irr="IRR 23.3%",
-        ir_rows=[("Try higher rates", "NPV at 20% = **+0.78**; at 25% = **−0.36**"), ("Interpolate", "20% + 5% × 0.78 / 1.14 = **23.4%**"),
-                 ("Exact IRR", "**23.3%** > 10% cost of capital: **accept**"), ("A riskier rate", "at 14% NPV is still **€2.47m**"),
-                 ("Cushion", "cash can fall 3.84 / 13.84 = **28%**")],
-        ir_desc="Description: NPV of the roasting line against the discount rate: 3.84 million at 10 percent, 2.47 at 14, 0.78 at 20 and minus 0.36 "
-                "at 25 percent; it crosses zero at the IRR of 23.3 percent.",
         pb_leg=["A: discount campaign, 3 + 3", "B: faster service, 1 + 2 + 3 + 3 + 3"], pb_y="cumulative cash (€m)", pb_year="year %d",
         pb_a="A: payback 1.7 years", pb_b="B: payback 2.7 years",
         pb_rows=[("Payback", "A: 1 + 2 / 3 = **1.7**; B: 2 + 2 / 3 = **2.7 years**"), ("NPV of A at 10%", "2.73 + 2.48 − 5 = **€0.2m**"),
@@ -161,14 +113,6 @@ W = {
         uf_box="CAC = acquisition spend ÷ new customers, welcome discounts and free products included",
         uf_desc="Description: left, a cohort of new customers shrinking each month by the churn rate, with the area under the curve equal to the "
                 "average life, 1 divided by churn; right, monthly margin times life gives the lifetime value, set against the acquisition cost.",
-        rw_t="Cohort of 1,000 new Rewards members, 5% lapse a month", rw_y="Members still active", rw_x="Months since joining",
-        rw_p12="540 left after a year", rw_p24="292 after\ntwo years", rw_area="area under the curve = average life", rw_area2="= 1 / 5% = 20 months",
-        rw_m=("Monthly margin", "3 visits × €3.00 = **€9**"), rw_l=("Average life", "1 / 5% = **20 months**"),
-        rw_ltv=("Lifetime value (LTV)", "€9 × 20 = **€180**"), rw_ratio="LTV / CAC = 180 / 60 = **3.0**",
-        rw_pay="CAC paid back in 60 / 9 = **6.7 months**",
-        rw_box="€3.00 a visit = €5.00 ticket − €1.50 of variable cost − €0.50 of free drinks and stars",
-        rw_desc="Description: a cohort of 1,000 new Starbucks Rewards members, illustrative, losing 5 percent a month: 540 left after a year, 292 after "
-                "two; a margin of 9 euros a month for 20 months gives an LTV of 180 euros against a CAC of 60.",
         ul_top="Base: 3 visits × €3.00 = €9 of margin a month; 5% lapse a month; CAC €60", ul_head="LTV / CAC", ul_bar="bar: 3",
         ul_rows=[("Base", "LTV = 9 / 0.05 = €180; 180 / 60"), ("Cut churn from 5% to 4%", "LTV = 9 / 0.04 = €225; 225 / 60"),
                  ("Raise the price 10% (€5.50)", "margin 3 × €3.50 = €10.50; LTV €210; 210 / 60"), ("Cut CAC to €50", "LTV stays €180; 180 / 50"),
@@ -186,28 +130,92 @@ W = {
         kf_desc="Description: left, the P&L as a waterfall from revenue to net income, each subtotal over revenue being a margin; right top, DuPont: "
                 "ROE equals net margin times asset turnover times leverage; right bottom, OEE as planned time shrinking with availability, performance "
                 "and quality.",
-        sp_t="Starbucks' P&L, fiscal 2024 ($bn, as reported)",
-        sp_lab=["Revenue", "Product and\ndistribution", "After\nproduct\ncosts", "Store\noperating", "G&A and\nother, net", "EBITDA", "D&A",
-                "Operating\nincome", "Interest\nand tax", "Net\nincome"],
-        sp_margin="margin", sp_box="EBITDA of $6.9bn against $2.8bn of capital expenditure: EBITDA leaves out the cash that stores and roasting plants absorb.",
-        sp_desc="Description: Starbucks' fiscal 2024 P&L in billions of dollars: revenue 36.2, product and distribution costs 11.2, store operating "
-                "expenses 15.3, other costs 2.8, EBITDA 6.9 (19 percent), depreciation 1.5, operating income 5.4 (15.0 percent), interest and tax "
-                "1.6, net income 3.8 (10.4 percent).",
-        du_t="DuPont, Starbucks fiscal 2024 ($bn, as reported)", du_roe=("ROE", "3.76 / −7.45 = −50%: meaningless"),
-        du_f=[("Net margin", "10.4%", "3.76 / 36.18"), ("Asset turnover", "1.15×", "36.18 / 31.34"), ("Leverage", "−4.2×", "31.34 / −7.45")],
-        du_roa="ROA = 10.4% × 1.15 = **12.0%**\n3.76 / 31.34",
-        du_b1="Equity is −$7.45bn: buybacks and dividends, partly paid with debt, exceeded the profits the company kept.",
-        du_b2="With negative equity ROE flips sign and says nothing about the business: read ROA, margin × turnover.",
-        du_desc="Description: DuPont with Starbucks' fiscal 2024 figures: net margin 10.4 percent times asset turnover 1.15 gives an ROA of 12.0 "
-                "percent; equity is negative, minus 7.45 billion dollars, so leverage is minus 4.2 and ROE, minus 50 percent, is meaningless.",
-        oe_t="One roasting line: where the planned time goes (illustrative)",
-        oe_rows=[("Planned time", "100%", ""), ("Running", "× 90% availability", "breakdowns, changeovers"),
-                 ("At rated speed", "× 85% performance", "slow roasts, short stops"), ("Good coffee", "73.4% = OEE", "batches off profile")],
-        oe_pts="−%s pts",
-        oe_l1="OEE = 0.90 × 0.85 × 0.96 = 73.4%: a line rated at 10,000 tonnes a year roasts 7,344 tonnes of good coffee.",
-        oe_l2="At 80% OEE it would roast 8,000 tonnes (+656, +9%) without the €10m line.",
-        oe_desc="Description: OEE of one roasting line: 90 percent availability, 85 percent performance and 96 percent quality leave 73.4 percent of "
-                "the planned time as good coffee.",
+        # ---------------------------------------------------------------- case slides that do not repeat the framework's layout
+        rc_t="Change from year 1 to year 2 (illustrative)", rc_cols=["change"],
+        rc_g=["Revenue side: a market problem", "Cost side: an operations problem"],
+        rc_rows=[("Customers", "2.0m → 2.0m", "no change"), ("Visits per customer", "30 → 27 a year", "the leaf that moved"),
+                 ("Average ticket", "€4.80 → €5.00", "price rises"), ("= Revenue", "€288m → €270m", "0.90 × 1.04 = 0.94"),
+                 ("Variable costs", "€90m → €81m", "fell with the visits"), ("Fixed costs", "€170m → €170m", "no change"),
+                 ("Profit", "€28.0m → €19.0m", "−€9.0m")],
+        rc_foot="No cost rose and no customer left: the drop sits on the revenue side, in the visits",
+        rc_desc="Description: Starbucks' profit drivers in an illustrative market, change from year 1 to year 2: customers unchanged, visits per "
+                "customer minus 10 percent, average ticket plus 4 percent, revenue minus 6 percent; variable costs fell 10 percent with the visits, "
+                "fixed costs did not move; profit fell 32 percent, from 28.0 to 19.0 million euros.",
+        sf_t="One day at the new store (illustrative)",
+        sf_sub="€5.00 a visit: €1.50 of variable cost, €3.50 of contribution; €511k of fixed costs a year = €1,400 a day",
+        sf_a="visits 1 to 400: 400 × €3.50 = €1,400, the day's fixed costs", sf_b="401 to 500\n+€350 a day",
+        sf_mos="margin of safety: 100 ÷ 500 = 20%", sf_be="break-even: €511k ÷ €3.50 = 146,000 visits a year = 400 a day",
+        sf_days=[("A slow day: 380 visits", "380 × €3.50 − €1,400 = **−€70**"), ("Break-even: 400 visits", "400 × €3.50 − €1,400 = **€0**"),
+                 ("Expected: 500 visits", "**+€350** a day = **€127,750** a year")],
+        sf_foot="The store can lose one visit in five before it loses money",
+        sf_desc="Description: one day at an illustrative new Starbucks store as a strip of 500 visits: the first 400 visits, at 3.50 euros of "
+                "contribution each, pay the 1,400 euros of daily fixed costs; the last 100 earn 350 euros a day, a margin of safety of 20 percent. "
+                "A day of 380 visits loses 70 euros.",
+        ss_t="The new store's EBIT if its visits move (€ thousand a year)",
+        ss_x=["400 a day", "450", "500", "550", "600"], ss_base="today",
+        ss_foot="Each 10% of visits moves EBIT 50%; at −20% it is gone",
+        ss_c=("Contribution", "182,500 visits × €3.50 = €638,750"), ss_e=("EBIT", "€638,750 − €511,000 = €127,750"),
+        ss_d=("DOL = 5", "1% of visits = 5% of EBIT"),
+        ss_desc="Description: EBIT of the illustrative store at 400, 450, 500, 550 and 600 visits a day: 0, 63.9, 127.8, 191.6 and 255.5 thousand "
+                "euros, minus 100, minus 50, base, plus 50 and plus 100 percent; contribution of 638,750 euros over EBIT of 127,750 gives a DOL of 5.",
+        lr_t="Starbucks' profit from one site if visits move ±20% (€ thousand a year)", lr_mid="500 a day: €127.75k either way",
+        lr_rows=[("Own store", "€3.50 a visit, €511k fixed", "DOL 5: swings ±100%"), ("Licensed", "€0.70 a visit, no fixed costs", "DOL 1: swings ±20%")],
+        lr_lo="−20%%: %s", lr_hi="+20%%: %s",
+        lr_box="48% of Starbucks' 40,199 stores were licensed at the end of fiscal 2024: the partner carries the store's fixed costs.",
+        lr_desc="Description: Starbucks' profit from one illustrative site when visits move 20 percent either way: as its own store, from 0 to 255.5 "
+                "thousand euros; licensed at 0.70 euros a visit, from 102.2 to 153.3 thousand; both earn 127,750 euros at 500 visits a day.",
+        nw_t="The roasting line, from cash to NPV (€m, at 10%)",
+        nw_lab=["cash in,\nyears 1–5", "cost of\nwaiting", "worth\ntoday", "invest-\nment", "NPV"],
+        nw_rows=[("Cash in", "3 + 3.5 + 4 + 4 + 4 = **€18.5m**"), ("The cost of waiting", "year 1 is worth 91% today, year 5 **62%**"),
+                 ("Worth today", "2.73 + 2.89 + 3.01 + 2.73 + 2.48 = **13.84**"), ("NPV", "13.84 − 10 = **+€3.84m**: invest"),
+                 ("Payback", "cumulative −7, −3.5, +0.5: **2.9 years**")],
+        nw_foot="€8.5m more cash than it costs, but €3.84m of value today",
+        nw_desc="Description: a bridge from the cash an illustrative 10 million euro roasting line brings to its NPV: 18.5 million of cash in years 1 "
+                "to 5, minus 4.66 million for waiting at 10 percent, gives 13.84 million today; minus the 10 million investment leaves an NPV of 3.84 million.",
+        ru_t="The roasting line: how much can go wrong before NPV turns negative?",
+        ru_rate=dict(name="Discount rate", sub="NPV at each rate", lg="cost of capital 10%: NPV €3.84m", lc="IRR 23.3%: NPV €0",
+                     band="13 points of room", bad="NPV < 0"),
+        ru_cash=dict(name="Cash flows", sub="share of the forecast", lg="forecast: NPV €3.84m", lc="72%: NPV €0",
+                     band="28% of room", bad="NPV < 0"),
+        ru_l1="Find the IRR: NPV is +0.78 at 20% and −0.36 at 25%, so 20% + 5% × 0.78 ÷ 1.14 = 23.4% (exact 23.3%).",
+        ru_l2="At a riskier 14% the NPV is still €2.47m: the decision holds.",
+        ru_desc="Description: two rulers for the illustrative roasting line. The discount rate can rise from the 10 percent cost of capital to the "
+                "23.3 percent IRR before NPV reaches zero, 13 points of room; the cash flows can fall to 72 percent of the forecast, 28 percent of room.",
+        md_t="One new Rewards member over an average life of 20 months (1 ÷ 5%)",
+        md_sub="3 visits a month × 20 months = 60 visits × €5.00 = €300 spent (illustrative)",
+        md_segs=[("product cost €90", 90), ("stars\n€30", 30), ("CAC €60", 60), ("value created €120", 120)],
+        md_ltv="LTV = €3.00 of margin × 60 visits = €180", md_lost="never margin: €1.50 of cost + €0.50 of stars a visit",
+        md_tiles=[("LTV ÷ CAC", "180 ÷ 60 = **3.0**"), ("CAC payback", "60 ÷ €9 a month = **6.7 months**"),
+                  ("Average life", "1 ÷ 5% a month = **20 months**")],
+        md_foot="Each new member returns three times what winning them cost: right on the bar of 3",
+        md_foot2="An LTV built on revenue would say €300 and hide the €120 that never becomes margin",
+        md_desc="Description: one illustrative Starbucks Rewards member spends 300 euros over an average life of 20 months: 90 euros of product cost, "
+                "30 of stars, 60 of acquisition cost and 120 of value created; the LTV is 180 euros, three times the 60 euro CAC, paid back in 6.7 months.",
+        dl_t="Where each dollar of Starbucks' sales went, fiscal 2024 (as reported)",
+        dl_segs=["product and distribution 31¢", "store operating expenses 42¢", "other 8¢", "D&A 4¢", "int., tax 5¢", "net 10¢"],
+        dl_nest=[("gross margin 69%", 31), ("EBITDA margin 19%", 81), ("operating margin 15.0%", 85), ("net margin 10.4%", 90)],
+        dl_foot="The biggest step is the stores: 42 cents of each dollar, mostly staff and occupancy",
+        dl_foot2="Revenue $36.18bn; operating income $5.41bn; EBITDA $6.92bn (operating income + D&A); net income $3.76bn.",
+        dl_desc="Description: each dollar of Starbucks' fiscal 2024 revenue split into product and distribution costs 31 cents, store operating "
+                "expenses 42, other operating costs 8, depreciation and amortisation 4, interest and tax 5 and net income 10; below, the margins as "
+                "what is left: gross 69 percent, EBITDA 19, operating 15.0 and net 10.4.",
+        bs_t="Starbucks' balance sheet, end of fiscal 2024 ($bn, as reported)",
+        bs_assets="assets\n31.3", bs_liab="liabilities\n38.8", bs_eq="equity\n−7.4", bs_x=["what it owns", "how it is financed"],
+        bs_roe=("ROE = net income ÷ equity", "3.76 ÷ −7.45 = **−50%**: a sign flipped by the balance sheet, not a loss"),
+        bs_roa=("ROA = net income ÷ assets", "3.76 ÷ 31.34 = **12.0%** = 10.4% net margin × 1.15 asset turnover"),
+        bs_why="Liabilities exceed assets because buybacks and dividends, partly paid with debt, exceeded the profits the company kept.",
+        bs_desc="Description: Starbucks' balance sheet at the end of fiscal 2024: assets of 31.3 billion dollars, liabilities of 38.8 billion and "
+                "equity of minus 7.4 billion; ROE, 3.76 over minus 7.45, is minus 50 percent and meaningless; ROA, 3.76 over 31.34, is 12.0 percent.",
+        ol_t="One roasting line rated at 10,000 tonnes a year (illustrative)",
+        ol_big="7,344 t", ol_big2="of good coffee: OEE 73.4%", ol_big3="= 90% availability", ol_big4="× 85% performance", ol_big5="× 96% quality",
+        ol_head="2,656 tonnes lost a year, by cause",
+        ol_cols=[("slow running", "slow roasts,\nshort stops"), ("stops", "breakdowns,\nchangeovers"), ("defects", "batches off\nprofile")],
+        ol_back=("656 t", "→ 80% OEE"),
+        ol_foot="Recovering half the slow-running loss reaches 80% OEE: +656 t (+9%) without the €10m line",
+        ol_foot2="Lost: 10% of 10,000 t to stops, then 15% of the 9,000 t left to slow running, then 4% of 7,650 t to defects.",
+        ol_desc="Description: an illustrative roasting line rated at 10,000 tonnes a year roasts 7,344 tonnes of good coffee, an OEE of 73.4 percent; "
+                "the 2,656 tonnes lost are 1,350 to slow running, 1,000 to stops and 306 to defects; recovering 656 tonnes of the slow-running loss "
+                "reaches 80 percent.",
     ),
     "es": dict(
         pt_hl="Cada nodo se divide en el siguiente", pt_hr="Palancas de cada hoja",
@@ -220,17 +228,6 @@ W = {
         pt_foot="Compara cada nodo con el año anterior, el plan o un rival; sigue la rama que se movió; ponle precio a su palanca",
         pt_desc="Descripción: el árbol de rentabilidad. El beneficio se divide en ingresos y costes; los ingresos en clientes, frecuencia y ticket "
                 "medio; los costes en variables y fijos. A la derecha, las palancas que actúan sobre cada hoja.",
-        ct_hl="Año 1 → año 2 (€, ilustrativo)", ct_hr="Efecto en el beneficio",
-        ct_nodes=[("Beneficio", "28,0 M€ → 19,0 M€\n= ingresos − costes"), ("Ingresos", "288 M€ → 270 M€\n= clientes × visitas × ticket"),
-                  ("Costes", "260 M€ → 251 M€\n= variables + fijos")],
-        ct_leaves=[("Clientes", "2,0 M → 2,0 M"), ("Visitas por cliente", "30 → 27 al año (−10%)"), ("Ticket medio", "4,80 € → 5,00 € (+4%)"),
-                   ("Costes variables", "1,50 € por visita: 90 → 81 M€"), ("Costes fijos", "tiendas, plantilla, estructura: 170 M€")],
-        ct_right=["sin cambios", "−6 M visitas × 3,30 € de contribución = **−19,8 M€**", "54 M visitas × 0,20 € más = **+10,8 M€**",
-                  "los 9 M€ ahorrados ya están dentro del efecto visitas", "sin cambios"],
-        ct_foot="−19,8 M€ + 10,8 M€ = −9,0 M€: el ticket más alto solo compensó la mitad de lo que costaron las visitas perdidas",
-        ct_desc="Descripción: el árbol de rentabilidad de Starbucks, euros ilustrativos, del año 1 al año 2. El beneficio baja de 28,0 a 19,0 millones; "
-                "clientes y costes fijos no se mueven; las visitas por cliente bajan de 30 a 27 al año, lo que cuesta 19,8 millones; el ticket sube de "
-                "4,80 a 5,00 euros, lo que suma 10,8 millones.",
         br_unit="millones de €", br_cols=["Año 1", "Año 2", "variación"],
         br_rows=[("Visitas (millones)", "2,0 M de clientes × 30, después × 27"), ("Ingresos", "visitas × 4,80 €, después × 5,00 €"),
                  ("Costes variables", "visitas × 1,50 €"), ("Costes fijos", "tiendas, plantilla, estructura"), ("Beneficio", "ingresos − variables − fijos")],
@@ -255,14 +252,6 @@ W = {
                   ("Margen de seguridad", "(previsto − punto muerto) ÷ previsto, que es igual a 1 ÷ GAO")],
         bf_desc="Descripción: un gráfico de punto muerto sin cifras. Los ingresos empiezan en cero y el coste total en los costes fijos; se cruzan en el "
                 "volumen de punto muerto, con pérdida a la izquierda y beneficio a la derecha; la distancia hasta el volumen previsto es el margen de seguridad.",
-        bc_rev="Ingresos: 5,00 € por visita", bc_tc="Coste total", bc_fc="Fijos 511.000 €", bc_loss="pérdida", bc_be=("Punto muerto", "400 al día; 730.000 €"),
-        bc_prof="127.750 €", bc_mos="margen de seguridad 20%", bc_x="Visitas al día", bc_y="miles de € al año",
-        bc_boxes=[("Contribución", "5,00 € − 1,50 € = **3,50 €** por visita (70% del ticket)"),
-                  ("Punto muerto en volumen", "511.000 € / 3,50 € = 146.000 visitas al año = **400 al día**"),
-                  ("Punto muerto en ingresos", "511.000 € / 0,70 = **730.000 €** al año"),
-                  ("Previsto: 500 visitas al día", "(182.500 − 146.000) × 3,50 € = **127.750 €** de beneficio; margen de seguridad (500 − 400) / 500 = **20%**")],
-        bc_desc="Descripción: gráfico del punto muerto de una tienda nueva de Starbucks, euros ilustrativos: costes fijos de 511.000 euros al año, "
-                "ingresos y coste total que se cruzan en 400 visitas al día (730.000 euros) y 127.750 euros de beneficio con las 500 visitas diarias previstas.",
         dc_t="Una visita: lo que queda para cubrir los costes fijos", dc_bars=["Hoy\n5,00 €", "−10%\n4,50 €"], dc_var="var. 1,50 €",
         dc_con="contribución %s", dc_t2="Visitas al día necesarias", dc_groups=["Punto muerto", "Mantener 127.750 €"], dc_leg=["a 5,00 €", "a 4,50 €"],
         dc_rows=[("Nueva contribución", "4,50 € − 1,50 € = **3,00 €** (antes 3,50 €)"), ("Nuevo punto muerto", "511.000 / 3,00 = 170.333 = **467 al día**"),
@@ -287,48 +276,18 @@ W = {
         fy_desc="Descripción: cifras publicadas de Starbucks. Los ingresos bajaron de 26,5 a 23,5 mil millones de dólares entre los ejercicios 2019 y "
                 "2020, un 11,3 por ciento; el resultado de explotación bajó de 4,08 a 1,56 mil millones, un 61,7 por ciento; el GAO implícito es de "
                 "en torno a 5,5.",
-        sd_t="Cuenta de resultados de la tienda (miles de € al año)",
-        sd_bars=[("500 al día\nventas 913", ["variables 274", "fijos 511", "EBIT 128"]), ("450 al día (−10%)\nventas 821", ["variables 246", "fijos 511", "EBIT 64"])],
-        sd_rows=[("Contribución", "182.500 visitas × 3,50 € = **638.750 €**"), ("EBIT", "638.750 € − 511.000 € = **127.750 €**"),
-                 ("GAO", "638.750 / 127.750 = **5,0**"), ("Visitas −10%", "el EBIT varía 5 × −10% = **−50%**: 63.875 €"),
-                 ("Colchón", "EBIT = 0 tras una caída de 1 / 5 = **20%**")],
-        sd_box="= margen de seguridad (5.2.1): GAO = 1 / margen de seguridad",
-        sd_desc="Descripción: la cuenta de resultados de la tienda con 500 visitas al día, ventas 913, variables 274, fijos 511 y EBIT 128 miles de "
-                "euros, y tras una caída de las visitas del 10 por ciento, EBIT 64: un GAO de 5 reduce el beneficio a la mitad.",
         dv_x="Visitas al día", dv_y="GAO", dv_be="punto muerto 400", dv_pt="%d: GAO %d", dv_t="La tienda: 3,50 € por visita, 511.000 € fijos",
         dv_h=["Visitas al día", "EBIT (€)", "GAO"], dv_rows=[(420, "25.550", "21"), (450, "63.875", "9"), (500, "127.750", "5"), (600, "255.500", "3"),
                                                          (800, "511.000", "2")],
         dv_box="GAO = visitas / (visitas − 400): frágil justo por encima del punto muerto, tranquilo muy por encima. Di siempre con qué volumen se calculó.",
         dv_desc="Descripción: el GAO de la tienda frente a sus visitas al día: 21 con 420, 9 con 450, 5 con 500, 3 con 600 y 2 con 800; se dispara "
                 "cerca del punto muerto de 400.",
-        ls_own="tienda propia: 3,50 € por visita, 511.000 € fijos", ls_lic="con licencia: 0,70 € por visita, sin fijos", ls_x="Visitas al día",
-        ls_y="beneficio (miles de € al año)", ls_cross="mismo beneficio: 127.750 €", ls_be="punto muerto 400",
-        ls_rows=[("Tienda propia", "punto muerto **400 al día**; GAO 5 con 500"), ("Tienda con licencia", "0,70 € × 182.500 = **127.750 €**; GAO **1**"),
-                 ("Visitas −10%", "propia **−50%**, con licencia **−10%**"), ("Visitas +20%", "propia **+100%**, con licencia **+20%**")],
-        ls_box="El 48% de las 40.199 tiendas de Starbucks eran con licencia al cierre del ejercicio 2024: el socio asume los costes fijos de la tienda.",
-        ls_desc="Descripción: el beneficio de Starbucks en un local frente a las visitas al día: la tienda propia pierde dinero por debajo de 400 "
-                "visitas y gana 3,50 euros por visita por encima; una tienda con licencia gana 0,70 euros por visita sin costes fijos; las dos ganan "
-                "127.750 euros con 500 visitas al día.",
         nf_leg=["flujo de caja", "valor hoy", "caja acumulada"], nf_year="año %d", nf_inv="inversión", nf_disc="÷ (1 + r) cada año",
         nf_pay="recuperación", nf_t2="VAN frente a la tasa de descuento", nf_npv="VAN al coste\nde capital", nf_irr="TIR: VAN = 0",
         nf_x="Tasa de descuento", nf_y="VAN", nf_f=[("VAN = Σ FC", ""), ("t", "sub"), (" ÷ (1 + r)", ""), ("t", "sup"), (" − I", ""), ("0", "sub")],
         nf_desc="Descripción: a la izquierda, una inversión seguida de cinco flujos de caja anuales, cada uno junto a su valor hoy, más pequeño, y la "
                 "caja acumulada que cruza el cero en el plazo de recuperación; a la derecha, el VAN baja al subir la tasa de descuento, es positivo al "
                 "coste de capital y cero en la TIR.",
-        nv_leg=["flujo de caja (M€)", "valor hoy al 10%", "acumulado"], nv_year="año %d", nv_today="hoy:", nv_cum="acumulado +8,5",
-        nv_pay="recuperación\n2,9 años",
-        nv_rows=[("Factores de descuento al 10%", "0,909; 0,826; 0,751; 0,683; 0,621"), ("Valores hoy", "2,73 + 2,89 + 3,01 + 2,73 + 2,48 = **13,84**"),
-                 ("VAN", "13,84 − 10 = **+3,84 M€**: crea valor"), ("Recuperación", "−7; −3,5; +0,5: 2 + 3,5 / 4 = **2,9 años**")],
-        nv_box="Por tanto: invertir. La línea devuelve sus 10 M€ durante el año 3 y añade 3,84 M€ de valor al 10%.",
-        nv_desc="Descripción: flujos de caja de una línea de tueste de 10 millones de euros, 3, 3,5 y después 4 millones al año, su valor hoy al 10 por "
-                "ciento, la caja acumulada que cruza el cero a los 2,9 años y el VAN de 3,84 millones.",
-        ir_t="VAN de la línea de tueste a cada tasa de descuento (M€)", ir_x="Tasa de descuento", ir_p10="3,84 M€ al 10%", ir_p14="2,47 M€ al 14%",
-        ir_irr="TIR 23,3%",
-        ir_rows=[("Probar tasas más altas", "VAN al 20% = **+0,78**; al 25% = **−0,36**"), ("Interpolar", "20% + 5% × 0,78 / 1,14 = **23,4%**"),
-                 ("TIR exacta", "**23,3%** > 10% de coste de capital: **aceptar**"), ("Una tasa más arriesgada", "al 14% el VAN sigue en **2,47 M€**"),
-                 ("Colchón", "la caja puede caer 3,84 / 13,84 = **28%**")],
-        ir_desc="Descripción: VAN de la línea de tueste frente a la tasa de descuento: 3,84 millones al 10 por ciento, 2,47 al 14, 0,78 al 20 y menos "
-                "0,36 al 25 por ciento; cruza el cero en la TIR del 23,3 por ciento.",
         pb_leg=["A: campaña de descuentos, 3 + 3", "B: servicio más rápido, 1 + 2 + 3 + 3 + 3"], pb_y="caja acumulada (M€)", pb_year="año %d",
         pb_a="A: recuperación 1,7 años", pb_b="B: recuperación 2,7 años",
         pb_rows=[("Plazo de recuperación", "A: 1 + 2 / 3 = **1,7**; B: 2 + 2 / 3 = **2,7 años**"), ("VAN de A al 10%", "2,73 + 2,48 − 5 = **0,2 M€**"),
@@ -345,14 +304,6 @@ W = {
         uf_desc="Descripción: a la izquierda, una cohorte de clientes nuevos que se reduce cada mes según la tasa de abandono, con el área bajo la curva "
                 "igual a la vida media, 1 dividido por el abandono; a la derecha, margen mensual por vida da el valor del cliente, que se compara con el "
                 "coste de captarlo.",
-        rw_t="Cohorte de 1.000 socios: un 5% deja de estar activo al mes", rw_y="Socios que siguen activos", rw_x="Meses desde el alta",
-        rw_p12="quedan 540 al cabo de un año", rw_p24="292 al cabo\nde dos años", rw_area="área bajo la curva = vida media", rw_area2="= 1 / 5% = 20 meses",
-        rw_m=("Margen mensual", "3 × 3,00 € = **9 €**"), rw_l=("Vida media", "1 / 5% = **20 meses**"),
-        rw_ltv=("Valor del cliente (LTV)", "9 € × 20 = **180 €**"), rw_ratio="LTV / CAC = 180 / 60 = **3,0**",
-        rw_pay="CAC recuperado en 60 / 9 = **6,7 meses**",
-        rw_box="3,00 € por visita = 5,00 € de ticket − 1,50 € de coste variable − 0,50 € de bebidas gratis y estrellas",
-        rw_desc="Descripción: una cohorte de 1.000 socios nuevos de Starbucks Rewards, ilustrativa, que pierde un 5 por ciento al mes: quedan 540 al cabo de "
-                "un año y 292 al cabo de dos; un margen de 9 euros al mes durante 20 meses da un LTV de 180 euros frente a un CAC de 60.",
         ul_top="Base: 3 visitas × 3,00 € = 9 € de margen al mes; un 5% deja de estar activo cada mes; CAC 60 €", ul_head="LTV / CAC", ul_bar="listón: 3",
         ul_rows=[("Base", "LTV = 9 / 0,05 = 180 €; 180 / 60"), ("Bajar el abandono del 5% al 4%", "LTV = 9 / 0,04 = 225 €; 225 / 60"),
                  ("Subir el precio un 10% (5,50 €)", "margen 3 × 3,50 € = 10,50 €; LTV 210 €; 210 / 60"), ("Bajar el CAC a 50 €", "el LTV se queda en 180 €; 180 / 50"),
@@ -369,29 +320,96 @@ W = {
         kf_desc="Descripción: a la izquierda, la cuenta de resultados en cascada de los ingresos al beneficio neto, donde cada subtotal sobre los ingresos "
                 "es un margen; arriba a la derecha, DuPont: el ROE es margen neto por rotación de activos por apalancamiento; abajo a la derecha, el OEE "
                 "como el tiempo planificado que se reduce con la disponibilidad, el rendimiento y la calidad.",
-        sp_t="Cuenta de resultados de Starbucks, ejercicio 2024 (miles de M$, publicada)",
-        sp_lab=["Ingresos", "Producto y\ndistribución", "Tras el\ncoste de\nproducto", "Gastos de\ntienda", "Generales\ny otros,\nnetos", "EBITDA",
-                "Amortiz.", "Resultado\nde explot.", "Intereses\ne impuestos", "Beneficio\nneto"],
-        sp_margin="margen", sp_box="EBITDA de 6,9 mil M$ frente a 2,8 mil M$ de inversión (capex): el EBITDA deja fuera la caja que absorben las tiendas y las plantas de tueste.",
-        sp_desc="Descripción: la cuenta de resultados de Starbucks del ejercicio 2024 en miles de millones de dólares: ingresos 36,2; coste de producto y "
-                "distribución 11,2; gastos de tienda 15,3; otros costes 2,8; EBITDA 6,9 (19 por ciento); amortizaciones 1,5; resultado de explotación 5,4 "
-                "(15,0 por ciento); intereses e impuestos 1,6; beneficio neto 3,8 (10,4 por ciento).",
-        du_t="DuPont, Starbucks ejercicio 2024 (miles de M$, publicado)", du_roe=("ROE", "3,76 / −7,45 = −50%: no significa nada"),
-        du_f=[("Margen neto", "10,4%", "3,76 / 36,18"), ("Rotación de activos", "1,15×", "36,18 / 31,34"), ("Apalanca-\nmiento", "−4,2×", "31,34 / −7,45")],
-        du_roa="ROA = 10,4% × 1,15 = **12,0%**\n3,76 / 31,34",
-        du_b1="Los fondos propios son −7,45 mil M$: las recompras y los dividendos, pagados en parte con deuda, superaron el beneficio que la empresa retuvo.",
-        du_b2="Con fondos propios negativos el ROE cambia de signo y no dice nada del negocio: hay que leer el ROA, margen × rotación.",
-        du_desc="Descripción: DuPont con las cifras de Starbucks del ejercicio 2024: un margen neto del 10,4 por ciento por una rotación de activos de 1,15 "
-                "da un ROA del 12,0 por ciento; los fondos propios son negativos, menos 7,45 mil millones de dólares, así que el apalancamiento es menos "
-                "4,2 y el ROE, menos 50 por ciento, no significa nada.",
-        oe_t="Una línea de tueste: adónde va el tiempo planificado (ilustrativo)",
-        oe_rows=[("Tiempo planificado", "100%", ""), ("En marcha", "× 90% disponibilidad", "averías, cambios de formato"),
-                 ("A velocidad nominal", "× 85% rendimiento", "tuestes lentos, microparadas"), ("Café bueno", "73,4% = OEE", "lotes fuera de perfil")],
-        oe_pts="−%s ptos",
-        oe_l1="OEE = 0,90 × 0,85 × 0,96 = 73,4%: una línea de 10.000 toneladas nominales al año tuesta 7.344 toneladas de café bueno.",
-        oe_l2="Con un OEE del 80% tostaría 8.000 toneladas (+656, +9%) sin la línea de 10 M€.",
-        oe_desc="Descripción: OEE de una línea de tueste: un 90 por ciento de disponibilidad, un 85 por ciento de rendimiento y un 96 por ciento de calidad "
-                "dejan un 73,4 por ciento del tiempo planificado como café bueno.",
+        # ---------------------------------------------------------------- diapositivas del caso que no repiten el dibujo del marco
+        rc_t="Variación del año 1 al año 2 (ilustrativo)", rc_cols=["variación"],
+        rc_g=["Lado de los ingresos: un problema de mercado", "Lado de los costes: un problema de operaciones"],
+        rc_rows=[("Clientes", "2,0 M → 2,0 M", "sin cambios"), ("Visitas por cliente", "30 → 27 al año", "la hoja que se movió"),
+                 ("Ticket medio", "4,80 € → 5,00 €", "subidas de precio"), ("= Ingresos", "288 M€ → 270 M€", "0,90 × 1,04 = 0,94"),
+                 ("Costes variables", "90 M€ → 81 M€", "bajaron con las visitas"), ("Costes fijos", "170 M€ → 170 M€", "sin cambios"),
+                 ("Beneficio", "28,0 M€ → 19,0 M€", "−9,0 M€")],
+        rc_foot="Ningún coste subió y ningún cliente se fue: la caída está en los ingresos, en las visitas",
+        rc_desc="Descripción: los factores del beneficio de Starbucks en un mercado ilustrativo, variación del año 1 al año 2: clientes sin cambios, "
+                "visitas por cliente menos 10 por ciento, ticket medio más 4 por ciento, ingresos menos 6 por ciento; los costes variables bajaron un "
+                "10 por ciento con las visitas y los fijos no se movieron; el beneficio cayó un 32 por ciento, de 28,0 a 19,0 millones de euros.",
+        sf_t="Un día en la tienda nueva (ilustrativo)",
+        sf_sub="5,00 € por visita: 1,50 € de coste variable, 3,50 € de contribución; 511.000 € de fijos al año = 1.400 € al día",
+        sf_a="visitas 1 a 400: 400 × 3,50 € = 1.400 €, los costes fijos del día", sf_b="401 a 500\n+350 € al día",
+        sf_mos="margen de seguridad: 100 ÷ 500 = 20%", sf_be="punto muerto: 511.000 € ÷ 3,50 € = 146.000 visitas al año = 400 al día",
+        sf_days=[("Un día flojo: 380 visitas", "380 × 3,50 € − 1.400 € = **−70 €**"), ("Punto muerto: 400 visitas", "400 × 3,50 € − 1.400 € = **0 €**"),
+                 ("Lo previsto: 500 visitas", "**+350 €** al día = **127.750 €** al año")],
+        sf_foot="La tienda puede perder una visita de cada cinco antes de perder dinero",
+        sf_desc="Descripción: un día en una tienda nueva ilustrativa de Starbucks como una franja de 500 visitas: las 400 primeras, con 3,50 euros de "
+                "contribución cada una, pagan los 1.400 euros de costes fijos del día; las 100 últimas ganan 350 euros al día, un margen de seguridad "
+                "del 20 por ciento. Un día de 380 visitas pierde 70 euros.",
+        ss_t="EBIT de la tienda nueva si se mueven sus visitas (miles de € al año)",
+        ss_x=["400 al día", "450", "500", "550", "600"], ss_base="hoy",
+        ss_foot="Cada 10% de visitas mueve el EBIT un 50%; con −20% desaparece",
+        ss_c=("Contribución", "182.500 visitas × 3,50 € = 638.750 €"), ss_e=("EBIT", "638.750 € − 511.000 € = 127.750 €"),
+        ss_d=("GAO = 5", "1% de visitas = 5% de EBIT"),
+        ss_desc="Descripción: EBIT de la tienda ilustrativa con 400, 450, 500, 550 y 600 visitas al día: 0; 63,9; 127,8; 191,6 y 255,5 miles de "
+                "euros, menos 100, menos 50, base, más 50 y más 100 por ciento; una contribución de 638.750 euros sobre un EBIT de 127.750 da un GAO de 5.",
+        lr_t="Beneficio de Starbucks en un local si las visitas se mueven ±20% (miles de € al año)", lr_mid="500 al día: 127,75 mil € en los dos",
+        lr_rows=[("Tienda propia", "3,50 € por visita, 511.000 € fijos", "GAO 5: oscila ±100%"), ("Con licencia", "0,70 € por visita, sin fijos", "GAO 1: oscila ±20%")],
+        lr_lo="−20%%: %s", lr_hi="+20%%: %s",
+        lr_box="El 48% de las 40.199 tiendas de Starbucks eran con licencia al cierre del ejercicio 2024: el socio asume los costes fijos de la tienda.",
+        lr_desc="Descripción: el beneficio de Starbucks en un local ilustrativo cuando las visitas se mueven un 20 por ciento arriba o abajo: como "
+                "tienda propia, de 0 a 255,5 miles de euros; con licencia a 0,70 euros por visita, de 102,2 a 153,3 miles; los dos ganan 127.750 euros "
+                "con 500 visitas al día.",
+        nw_t="La línea de tueste, de la caja al VAN (M€, al 10%)",
+        nw_lab=["caja,\naños 1–5", "coste de\nesperar", "vale\nhoy", "inver-\nsión", "VAN"],
+        nw_rows=[("Caja que entra", "3 + 3,5 + 4 + 4 + 4 = **18,5 M€**"), ("El coste de esperar", "el año 1 vale hoy un 91%, el año 5 un **62%**"),
+                 ("Vale hoy", "2,73 + 2,89 + 3,01 + 2,73 + 2,48 = **13,84**"), ("VAN", "13,84 − 10 = **+3,84 M€**: invertir"),
+                 ("Plazo de recuperación", "acumulado −7; −3,5; +0,5: **2,9 años**")],
+        nw_foot="8,5 M€ de caja más de lo que cuesta, pero 3,84 M€ de valor hoy",
+        nw_desc="Descripción: un puente desde la caja que aporta una línea de tueste ilustrativa de 10 millones de euros hasta su VAN: 18,5 millones "
+                "de caja en los años 1 a 5, menos 4,66 millones por esperar al 10 por ciento, dan 13,84 millones hoy; menos la inversión de 10 millones "
+                "queda un VAN de 3,84 millones.",
+        ru_t="La línea de tueste: ¿cuánto puede ir mal antes de que el VAN sea negativo?",
+        ru_rate=dict(name="Tasa de descuento", sub="VAN a cada tasa", lg="coste de capital 10%: VAN 3,84 M€", lc="TIR 23,3%: VAN 0 €",
+                     band="13 puntos de margen", bad="VAN < 0"),
+        ru_cash=dict(name="Flujos de caja", sub="parte de la previsión", lg="previsión: VAN 3,84 M€", lc="72%: VAN 0 €",
+                     band="28% de margen", bad="VAN < 0"),
+        ru_l1="Encontrar la TIR: el VAN es +0,78 al 20% y −0,36 al 25%, así que 20% + 5% × 0,78 ÷ 1,14 = 23,4% (exacta 23,3%).",
+        ru_l2="Con un 14% más arriesgado el VAN sigue siendo 2,47 M€: la decisión aguanta.",
+        ru_desc="Descripción: dos reglas para la línea de tueste ilustrativa. La tasa de descuento puede subir del 10 por ciento del coste de capital "
+                "al 23,3 por ciento de la TIR antes de que el VAN llegue a cero, 13 puntos de margen; los flujos pueden caer hasta el 72 por ciento de "
+                "la previsión, un 28 por ciento de margen.",
+        md_t="Un socio nuevo de Rewards durante una vida media de 20 meses (1 ÷ 5%)",
+        md_sub="3 visitas al mes × 20 meses = 60 visitas × 5,00 € = 300 € gastados (ilustrativo)",
+        md_segs=[("coste de producto 90 €", 90), ("estrellas\n30 €", 30), ("CAC 60 €", 60), ("valor creado 120 €", 120)],
+        md_ltv="LTV = 3,00 € de margen × 60 visitas = 180 €", md_lost="nunca es margen: 1,50 € de coste + 0,50 € de estrellas por visita",
+        md_tiles=[("LTV ÷ CAC", "180 ÷ 60 = **3,0**"), ("Recuperación del CAC", "60 ÷ 9 € al mes = **6,7 meses**"),
+                  ("Vida media", "1 ÷ 5% al mes = **20 meses**")],
+        md_foot="Cada socio nuevo devuelve tres veces lo que costó captarlo: justo en el listón de 3",
+        md_foot2="Un LTV hecho con ingresos diría 300 € y escondería los 120 € que nunca son margen",
+        md_desc="Descripción: un socio ilustrativo de Starbucks Rewards gasta 300 euros en una vida media de 20 meses: 90 euros de coste de producto, "
+                "30 de estrellas, 60 de coste de captación y 120 de valor creado; el LTV es de 180 euros, tres veces el CAC de 60, recuperado en 6,7 meses.",
+        dl_t="Adónde fue cada dólar de ventas de Starbucks, ejercicio 2024 (publicado)",
+        dl_segs=["producto y distribución 31 cts.", "gastos de las tiendas 42 cts.", "otros 8", "amort. 4", "int., imp. 5", "neto 10"],
+        dl_nest=[("margen bruto 69%", 31), ("margen EBITDA 19%", 81), ("margen de explotación 15,0%", 85), ("margen neto 10,4%", 90)],
+        dl_foot="El escalón mayor son las tiendas: 42 céntimos de cada dólar, sobre todo plantilla y locales",
+        dl_foot2="Ingresos 36,18 mil M$; resultado de explotación 5,41; EBITDA 6,92 (explotación + amort.); beneficio neto 3,76.",
+        dl_desc="Descripción: cada dólar de ingresos de Starbucks del ejercicio 2024 dividido en coste de producto y distribución 31 céntimos, gastos "
+                "de las tiendas 42, otros gastos de explotación 8, amortizaciones 4, intereses e impuestos 5 y beneficio neto 10; debajo, los márgenes "
+                "como lo que queda: bruto 69 por ciento, EBITDA 19, de explotación 15,0 y neto 10,4.",
+        bs_t="Balance de Starbucks, cierre del ejercicio 2024 (miles de M$, publicado)",
+        bs_assets="activos\n31,3", bs_liab="pasivos\n38,8", bs_eq="fondos propios\n−7,4", bs_x=["lo que tiene", "cómo se financia"],
+        bs_roe=("ROE = beneficio neto ÷ fondos propios", "3,76 ÷ −7,45 = **−50%**: un signo que cambia el balance, no una pérdida"),
+        bs_roa=("ROA = beneficio neto ÷ activos", "3,76 ÷ 31,34 = **12,0%** = 10,4% de margen neto × 1,15 de rotación de activos"),
+        bs_why="Los pasivos superan a los activos porque las recompras y los dividendos, pagados en parte con deuda, superaron el beneficio retenido.",
+        bs_desc="Descripción: el balance de Starbucks al cierre del ejercicio 2024: activos de 31,3 mil millones de dólares, pasivos de 38,8 mil "
+                "millones y fondos propios de menos 7,4 mil millones; el ROE, 3,76 entre menos 7,45, es menos 50 por ciento y no significa nada; el "
+                "ROA, 3,76 entre 31,34, es 12,0 por ciento.",
+        ol_t="Una línea de tueste de 10.000 toneladas nominales al año (ilustrativo)",
+        ol_big="7.344 t", ol_big2="de café bueno: OEE 73,4%", ol_big3="= 90% disponibilidad", ol_big4="× 85% rendimiento", ol_big5="× 96% calidad",
+        ol_head="2.656 toneladas perdidas al año, por causa",
+        ol_cols=[("marcha lenta", "tuestes lentos,\nmicroparadas"), ("paradas", "averías, cambios\nde formato"), ("defectos", "lotes fuera\nde perfil")],
+        ol_back=("656 t", "→ OEE 80%"),
+        ol_foot="Recuperar la mitad de la pérdida por marcha lenta lleva al 80%: +656 t (+9%) sin la línea de 10 M€",
+        ol_foot2="Se pierde un 10% de 10.000 t en paradas, un 15% de las 9.000 t restantes en marcha lenta y un 4% de 7.650 t en defectos.",
+        ol_desc="Descripción: una línea de tueste ilustrativa de 10.000 toneladas nominales al año tuesta 7.344 toneladas de café bueno, un OEE del "
+                "73,4 por ciento; las 2.656 toneladas perdidas son 1.350 por marcha lenta, 1.000 por paradas y 306 por defectos; recuperar 656 "
+                "toneladas de la marcha lenta lleva al 80 por ciento.",
     ),
 }
 
@@ -470,11 +488,49 @@ def fig_tree_frame(L):
     return s.render()
 
 
-def ex_tree(L):
-    """Case: Starbucks' tree with illustrative figures; visits fell, the ticket rose."""
+def ex_rev_costs(L):
+    """Case: the first split of the tree as a change on the year, driver by driver: the drop sits on the revenue side, in the visits."""
     w = W[L]
-    s = Svg(640, 334, w["ct_desc"])
-    _tree(s, w["ct_nodes"], w["ct_leaves"], w["ct_right"], w["ct_hl"], w["ct_hr"], w["ct_foot"], hot={1: "red", 2: "green"})
+    s = Svg(640, 318, w["rc_desc"])
+    s.text(20, 20, w["rc_t"], size=11, bold=True, anchor="start")
+    Z, K = 476, 3.8
+    s.text(Z, 36, w["rc_cols"][0], size=10, color="muted", bold=True)
+    rows = [("h", w["rc_g"][0], None, None, "blue"),
+            ("r", w["rc_rows"][0], 0, "grey", None), ("r", w["rc_rows"][1], -10, "red", None), ("r", w["rc_rows"][2], 4.17, "green", None),
+            ("t", w["rc_rows"][3], -6.25, "red", None),
+            ("h", w["rc_g"][1], None, None, "muted"),
+            ("r", w["rc_rows"][4], -10, "muted", None), ("r", w["rc_rows"][5], 0, "grey", None),
+            ("p", w["rc_rows"][6], -32.1, "red", None)]
+    y = 44
+    for kind, item, v, c, hc in rows:
+        if kind == "h":
+            y += 0 if y < 50 else 12
+            s.text(20, y + 4, item, size=10.5, bold=True, color=hc, anchor="start")
+            y += 20
+            continue
+        lab, vals, note = item
+        if kind == "p":
+            y += 6
+            s.rect(14, y - 2, 612, 28, fill="orange_s", stroke="orange", rx=4)
+        elif kind == "t":
+            s.line(20, y - 2, 620, y - 2, color="line", sw=1)
+        s.text(20, y + 15, lab, size=10.5, bold=True, anchor="start", color="orange" if kind == "p" else "fg")
+        s.text(190, y + 15, vals, size=10.5, anchor="start", color="muted")
+        if v:
+            x2 = Z + v * K
+            s.rect(min(Z, x2), y + 4, abs(v * K), 16, fill=c, stroke=c, rx=2, opacity=0.85)
+        pc = ("+" if v > 0 else "") + ("%d%%" % round(v) if v else "0%")
+        pc = pc.replace("-", "−")
+        if v < 0:
+            s.text(Z + v * K - 5, y + 16, pc, size=10.5, bold=True, anchor="end", color=c if c != "muted" else "fg")
+        else:
+            s.text(Z + max(v * K, 0) + 5, y + 16, pc, size=10.5, bold=True, anchor="start", color=c if c == "green" else "muted")
+        nx = Z + (max(v * K, 0) + 40 if v >= 0 else 10)
+        s.text(max(nx, Z + 10) if v < 0 else nx, y + 16, note, size=10, anchor="start",
+               color={"red": "red", "green": "green"}.get(c, "muted"), bold=kind in ("p", "t"))
+        y += 26
+    s.line(Z, 42, Z, y - 2, color="fg", sw=1)
+    s.text(320, 308, w["rc_foot"], size=10.5, bold=True, color="orange")
     return s.render()
 
 
@@ -577,49 +633,31 @@ def fig_be_frame(L):
     return s.render()
 
 
-def ex_be_chart(L):
-    """Case: the new store's break-even chart and calculation."""
+def ex_store_day(L):
+    """Case: one day at the new store as a strip of 500 visits: the first 400 pay the fixed costs, the last 100 are the margin of safety."""
     w = W[L]
-    s = Svg(640, 330, w["bc_desc"])
-    X0, X1, Y0, Y1 = 70, 410, 270, 36
-    qx = lambda q: X0 + q * (X1 - X0) / 800
-    vy = lambda v: Y0 - v * (Y0 - Y1) / 1500
-    rev = lambda q: q * 365 * 5.0 / 1000
-    tc = lambda q: 511 + q * 365 * 1.5 / 1000
-    s.polygon([(qx(0), vy(0)), (qx(0), vy(511)), (qx(400), vy(rev(400)))], fill="red_s", stroke="none", sw=0)
-    s.polygon([(qx(400), vy(rev(400))), (qx(800), vy(rev(800))), (qx(800), vy(tc(800)))], fill="green_s", stroke="none", sw=0)
-    for v in (500, 1000, 1500):
-        s.line(X0, vy(v), X1, vy(v), color="light", sw=1)
-    s.line(X0, Y0, X1, Y0, color="muted")
-    s.line(X0, Y1, X0, Y0, color="muted")
-    for q in (0, 200, 400, 600, 800):
-        s.text(qx(q), Y0 + 14, "%d" % q, size=10, color="muted")
-    for v in (0, 500, 1000, 1500):
-        s.text(X0 - 6, vy(v) + 4, nf(L, v), size=10, color="muted", anchor="end")
-    s.text(X1, Y0 + 50, w["bc_x"], size=10.5, bold=True, anchor="end")
-    s.vtext(22, (Y0 + Y1) / 2, w["bc_y"], size=10.5)
-    s.line(qx(0), vy(511), qx(800), vy(511), color="blue", sw=1.4, dash="6 4")
-    s.line(qx(0), vy(tc(0)), qx(800), vy(tc(800)), color="red", sw=2)
-    s.line(qx(0), vy(0), qx(800), vy(rev(800)), color="green", sw=2)
-    s.text(qx(560) - 6, vy(rev(560)) - 10, w["bc_rev"], size=10.5, color="green", bold=True, anchor="end")
-    s.text(X1 - 4, vy(tc(800)) - 8, w["bc_tc"], size=10.5, color="red", bold=True, anchor="end")
-    s.text(X1 - 4, vy(511) + 16, w["bc_fc"], size=10.5, color="blue", bold=True, anchor="end")
-    s.text(qx(130), vy(400) + 4, w["bc_loss"], size=10.5, color="red", bold=True)
-    bx, by_ = qx(400), vy(rev(400))
-    s.circle(bx, by_, 5, tone="solid_dark")
-    s.text(bx - 10, by_ - 26, w["bc_be"][0], size=10.5, bold=True, anchor="end")
-    s.text(bx - 10, by_ - 13, w["bc_be"][1], size=10.5, anchor="end")
-    ex = qx(500)
-    s.line(ex, Y0, ex, vy(rev(500)), color="fg", sw=1, dash="3 3")
-    s.arrow(ex, vy(tc(500)) - 1, ex, vy(rev(500)) + 1, color="green", head="both", sw=1.6)
-    s.text(ex + 6, vy(tc(500)) + 15, w["bc_prof"], size=10.5, color="green", bold=True, anchor="start")
-    s.arrow(bx, Y0 + 22, ex, Y0 + 22, color="fg", head="both", sw=1.2)
-    s.text(ex + 6, Y0 + 26, w["bc_mos"], size=10, bold=True, anchor="start")
-    RX, RW = 432, 198
-    y = 28
-    for (t, b), h, tone in zip(w["bc_boxes"], (50, 64, 50, 82), ("blue", "blue", "blue", "green")):
-        s.box(RX, y, RW, h, b, title=t, tone=tone, size=10.5, title_size=11)
-        y += h + 9
+    s = Svg(640, 286, w["sf_desc"])
+    s.text(20, 20, w["sf_t"], size=11, bold=True, anchor="start")
+    s.text(20, 38, w["sf_sub"], size=10, color="muted", anchor="start")
+    X0, X1, Y, H = 30, 610, 84, 46
+    vx = lambda v: X0 + v * (X1 - X0) / 500
+    s.rect(vx(0), Y, vx(400) - vx(0), H, fill="blue_s", stroke="blue", rx=4)
+    s.text((vx(0) + vx(400)) / 2, Y + H / 2, w["sf_a"], size=10.5, bold=True, color="blue", valign="middle")
+    s.rect(vx(400), Y, vx(500) - vx(400), H, fill="green", stroke="green", rx=4, opacity=0.85)
+    s.text((vx(400) + vx(500)) / 2, Y + H / 2, w["sf_b"], size=10.5, bold=True, color="white", valign="middle")
+    s.line(vx(400), Y - 10, vx(500), Y - 10, color="green", sw=1.4)
+    for x in (vx(400), vx(500)):
+        s.line(x, Y - 14, x, Y - 6, color="green", sw=1.4)
+    s.text(vx(500), Y - 18, w["sf_mos"], size=10.5, bold=True, color="green", anchor="end")
+    s.line(X0, Y + H + 8, X1, Y + H + 8, color="muted")
+    for v in range(0, 501, 100):
+        s.line(vx(v), Y + H + 4, vx(v), Y + H + 12, color="muted")
+        s.text(vx(v), Y + H + 25, nf(L, v), size=10, color="muted")
+    s.line(vx(400), Y - 4, vx(400), Y + H + 12, color="fg", sw=1.2, dash="3 3")
+    s.text(vx(400) + 4, Y + H + 44, w["sf_be"], size=10.5, bold=True, anchor="end")
+    for i, ((t, b), tone) in enumerate(zip(w["sf_days"], ("red", "grey", "green"))):
+        s.box(20 + i * 204, 196, 192, 54, b, title=t, tone=tone, size=10.5, title_size=11)
+    s.text(320, 276, w["sf_foot"], size=10.5, bold=True, color="green")
     return s.render()
 
 
@@ -720,23 +758,32 @@ def ex_fy2020(L):
     return s.render()
 
 
-def ex_store_dol(L):
-    """Case: the new store's P&L at 500 and 450 visits a day; DOL 5."""
+def ex_store_sens(L):
+    """Case: the store's EBIT when visits move ±10% and ±20%: each 10% of visits moves EBIT 50%, and −20% wipes it out."""
     w = W[L]
-    s = Svg(640, 284, w["sd_desc"])
-    s.text(160, 20, w["sd_t"], size=11, bold=True)
-    base, k = 232, 0.2
-    data = [(46, (273.75, 511, 127.75)), (196, (246.375, 511, 63.875))]
-    for (x, vals), (lab, segs) in zip(data, w["sd_bars"]):
-        y = base
-        for v, t, (f, st) in zip(vals, segs, (("orange_s", "orange"), ("blue_s", "blue"), ("green", "green"))):
-            h = v * k
-            s.rect(x, y - h, 62, h, fill=f, stroke=st, rx=0, opacity=0.85 if f == "green" else None)
-            s.text(x + 70, y - h / 2 + 4, t, size=10, bold=True, anchor="start", color="green" if f == "green" else "fg")
-            y -= h
-        s.text(x + 31, base + 14, lab, size=10, color="muted")
-    rows(s, 350, 26, 280, w["sd_rows"], rh=40, tone="blue")
-    s.box(350, 230, 280, 44, w["sd_box"], tone="green", size=10.5, pad=14)
+    s = Svg(640, 296, w["ss_desc"])
+    s.text(20, 20, w["ss_t"], size=11, bold=True, anchor="start")
+    base, k = 214, 0.56
+    vals = [(-20, 0.0), (-10, 63.875), (0, 127.75), (10, 191.625), (20, 255.5)]
+    for i, (p, e) in enumerate(vals):
+        cx = 62 + i * 88
+        c = "blue" if p == 0 else ("red" if p < 0 else "green")
+        if e:
+            s.rect(cx - 27, base - e * k, 54, e * k, fill=c, stroke=c, rx=2, opacity=0.85)
+        else:
+            s.line(cx - 27, base, cx + 27, base, color="red", sw=3)
+        s.text(cx, base - e * k - 6, nf(L, e, 1), size=10.5, bold=True, color="fg")
+        s.text(cx, base + 15, w["ss_x"][i], size=10, color="muted")
+        chg = "%+d%%" % (p * 5) if p else w["ss_base"]
+        s.text(cx, base + 31, chg.replace("-", "−"), size=10.5, bold=True, color=c)
+    s.line(24, base, 450, base, color="muted")
+    s.text(237, 276, w["ss_foot"], size=10.5, bold=True, color="blue")
+    RX = 478
+    s.box(RX, 40, 152, 46, w["ss_c"][1], title=w["ss_c"][0], tone="green", size=10.5, title_size=11)
+    s.text(RX + 76, 104, "÷", size=15, bold=True)
+    s.box(RX, 112, 152, 46, w["ss_e"][1], title=w["ss_e"][0], tone="blue", size=10.5, title_size=11)
+    s.text(RX + 76, 176, "=", size=15, bold=True)
+    s.box(RX, 184, 152, 56, w["ss_d"][1], title=w["ss_d"][0], tone="solid_blue", size=10.5, title_size=12.5)
     return s.render()
 
 
@@ -778,34 +825,32 @@ def ex_dol_curve(L):
     return s.render()
 
 
-def ex_licensed(L):
-    """Case: own store against licensed store, profit against visits a day; same profit at 500, DOL 5 against 1."""
+def ex_lic_range(L):
+    """Case: Starbucks' profit from one site when visits move ±20%, as a range: own store €0 to €255.5k, licensed €102.2k to €153.3k."""
     w = W[L]
-    s = Svg(640, 300, w["ls_desc"])
-    X0, X1, Y0, Y1 = 60, 330, 250, 64
-    qx = lambda q: X0 + q / 800 * (X1 - X0)
-    py = lambda v: Y0 - (v + 550) / 1100 * (Y0 - Y1)
-    s.line(X0, 20, X0 + 22, 20, color="blue", sw=2.4)
-    s.text(X0 + 28, 24, w["ls_own"], size=10, color="blue", bold=True, anchor="start")
-    s.line(X0, 38, X0 + 22, 38, color="orange", sw=2.4)
-    s.text(X0 + 28, 42, w["ls_lic"], size=10, color="orange", bold=True, anchor="start")
-    for v in (-500, 0, 500):
-        s.line(X0, py(v), X1, py(v), color="muted" if v == 0 else "light", sw=1, dash="4 3" if v == 0 else False)
-        s.text(X0 - 6, py(v) + 4, nf(L, v, 0, True) if v else "0", size=10, color="muted", anchor="end")
-    s.line(X0, Y0, X1, Y0, color="muted")
-    s.line(X0, Y1, X0, Y0, color="muted")
-    for q in (0, 200, 400, 600, 800):
-        s.text(qx(q), Y0 + 14, "%d" % q, size=10, color="muted")
-    s.text((X0 + X1) / 2, Y0 + 32, w["ls_x"], size=10.5, bold=True)
-    s.vtext(18, (Y0 + Y1) / 2, w["ls_y"], size=10.5)
-    s.line(qx(0), py(-511), qx(800), py(511), color="blue", sw=2.2)
-    s.line(qx(0), py(0), qx(800), py(204.4), color="orange", sw=2.2)
-    s.circle(qx(400), py(0), 4.5, tone="solid_dark")
-    s.text(qx(400) + 6, py(0) + 16, w["ls_be"], size=10, bold=True, anchor="start")
-    s.circle(qx(500), py(127.75), 4.5, tone="solid_green")
-    s.text(qx(500) - 8, py(127.75) - 10, w["ls_cross"], size=10, bold=True, color="green", anchor="end")
-    rows(s, 356, 26, 274, w["ls_rows"], rh=42, tone="blue")
-    s.box(356, 200, 274, 56, w["ls_box"], tone="grey", size=10)
+    s = Svg(640, 262, w["lr_desc"])
+    s.text(20, 20, w["lr_t"], size=11, bold=True, anchor="start")
+    X0, X1 = 196, 614
+    vx = lambda v: X0 + v * (X1 - X0) / 280
+    mid = vx(127.75)
+    s.line(mid, 50, mid, 172, color="fg", sw=1.2, dash="3 3")
+    s.text(mid, 44, w["lr_mid"], size=10, bold=True)
+    for i, ((name, sub, dol), (lo, hi), c) in enumerate(zip(w["lr_rows"], ((0, 255.5), (102.2, 153.3)), ("blue", "orange"))):
+        y = 66 + i * 56
+        s.text(20, y + 12, name, size=11, bold=True, color=c, anchor="start")
+        s.text(20, y + 27, sub, size=10, color="muted", anchor="start")
+        s.text(20, y + 42, dol, size=10, bold=True, color=c, anchor="start")
+        s.rect(vx(lo), y + 6, vx(hi) - vx(lo), 24, fill=c + "_s", stroke=c, rx=4, sw=1.6)
+        s.circle(mid, y + 18, 5, tone="solid_dark")
+        s.text(vx(lo), y + 44, w["lr_lo"] % (nf(L, lo, 1) if lo else "0"), size=10, color="red", bold=True,
+               anchor="start" if lo == 0 else "end")
+        s.text(vx(hi), y + 44, w["lr_hi"] % nf(L, hi, 1), size=10, color="green", bold=True,
+               anchor="end" if hi > 200 else "start")
+    s.line(X0, 180, X1, 180, color="muted")
+    for v in range(0, 251, 50):
+        s.line(vx(v), 176, vx(v), 184, color="muted")
+        s.text(vx(v), 196, nf(L, v), size=10, color="muted")
+    s.box(20, 208, 610, 44, w["lr_box"], tone="grey", size=10.5)
     return s.render()
 
 
@@ -865,77 +910,67 @@ def fig_npv_frame(L):
     return s.render()
 
 
-def ex_npv_flows(L):
-    """Case: the €10m roasting line, cash flows, value today, cumulative cash, NPV and payback."""
+def ex_npv_bridge(L):
+    """Case: from the cash the roasting line brings to its NPV, as a bridge: €18.5m of cash, minus the cost of waiting, minus the €10m."""
     w = W[L]
-    s = Svg(640, 300, w["nv_desc"])
-    Z, K = 152, 10.5
-    cy = lambda v: Z - v * K
-    xs = [64 + i * 50 for i in range(6)]
-    s.line(44, Z, 344, Z, color="muted")
-    for v in (-10, -5, 5, 10):
-        if v != -10:  # the bar itself is labelled −10; the tick would collide with "year 0"
-            s.text(38, cy(v) + 4, nf(L, v), size=10, color="muted", anchor="end")
-    s.text(38, Z + 4, "0", size=10, color="muted", anchor="end")
-    s.text(38, 297, w["nv_today"], size=9.5, color="blue", anchor="end")
-    for i, c in enumerate(CF):
-        pv = c / 1.1 ** i
-        x = xs[i]
-        if i == 0:
-            s.rect(x - 12, Z, 24, -c * K, fill="red", stroke="red", rx=2, opacity=0.85)
-            s.text(x, Z + 16, "−10", size=10, bold=True, color="white")
-        else:
-            s.rect(x - 19, cy(c), 18, c * K, fill="blue", stroke="blue", rx=2, opacity=0.85)
-            s.rect(x + 1, cy(pv), 18, pv * K, fill="blue_s", stroke="blue", rx=2, dash="3 2")
-            s.text(x - 10, cy(c) + 12, nf(L, c, 1), size=9, bold=True, color="white")
-        s.text(x, 282, w["nv_year"] % i, size=10, color="muted")
-        s.text(x, 297, "−10" if i == 0 else nf(L, pv, 2), size=9.5, color="blue")
-    cum, pts = 0, []
-    for i, c in enumerate(CF):
-        cum += c
-        pts.append((xs[i] + 25, cy(cum)))
-    s.path("M" + " L".join("%.1f,%.1f" % p for p in pts), color="white", sw=6)
-    s.path("M" + " L".join("%.1f,%.1f" % p for p in pts), color="orange", sw=2)
-    for x, y in pts:
-        s.circle(x, y, 3.2, tone="solid_orange")
-    s.text(pts[5][0] - 8, pts[5][1] - 4, w["nv_cum"], size=10, color="orange", bold=True, anchor="end")
-    pbx = xs[2] + 25 + 0.875 * 50
-    s.circle(pbx, Z, 4.5, tone="solid_dark")
-    s.arrow(pbx + 36, Z + 46, pbx + 5, Z + 5, color="fg", sw=1.2)
-    s.text(pbx + 38, Z + 56, w["nv_pay"], size=10.5, bold=True, anchor="start")
-    s.legend(48, 22, [("solid_blue", w["nv_leg"][0]), ("blue", w["nv_leg"][1]), ("orange", w["nv_leg"][2])], size=10)
-    rows(s, 364, 30, 266, w["nv_rows"], rh=44, tone="blue", size=10.5)
-    s.box(364, 214, 266, 50, w["nv_box"], tone="green", size=10.5)
+    s = Svg(640, 282, w["nw_desc"])
+    s.text(20, 20, w["nw_t"], size=11, bold=True, anchor="start")
+    base, k, step, bw, x0 = 214, 8.6, 66, 46, 30
+    items = [(18.5, "tot", "blue"), (-4.66, "d", "red"), (13.84, "tot", "blue"), (-10.0, "d", "red"), (3.84, "tot", "green")]
+    level = 0
+    for i, ((v, kind, c), lab) in enumerate(zip(items, w["nw_lab"])):
+        x = x0 + i * step
+        a, b = (0, v) if kind == "tot" else (level, level + v)
+        level = b
+        top, bot = base - max(a, b) * k, base - min(a, b) * k
+        s.rect(x, top, bw, bot - top, fill=c, stroke=c, rx=2, opacity=0.85 if kind == "tot" else 0.35)
+        s.text(x + bw / 2, top - 5, nf(L, v, 2, kind != "tot"), size=10.5, bold=True, color="fg" if kind == "tot" else c)
+        s.text(x + bw / 2, base + 14, lab, size=9.5, color="muted")
+        if i < len(items) - 1:
+            s.line(x + bw, base - level * k, x + step, base - level * k, color="muted", sw=1, dash="2 2")
+    s.line(x0 - 6, base, x0 + 4 * step + bw + 6, base, color="muted")
+    rows(s, 372, 28, 258, w["nw_rows"], rh=42, tone="blue", size=10.5)
+    s.text(320, 272, w["nw_foot"], size=10.5, bold=True, color="green")
     return s.render()
 
 
-def ex_irr(L):
-    """Case: NPV of the roasting line against the discount rate; IRR 23.3%."""
+def ex_irr_rulers(L):
+    """Case: the roasting line's room for error on two rulers: the rate can rise from 10% to the 23.3% IRR, the cash can fall 28%."""
     w = W[L]
-    s = Svg(640, 290, w["ir_desc"])
-    X0, X1, Y0, Y1 = 56, 336, 236, 40
-    rx = lambda r: X0 + r / 0.30 * (X1 - X0)
-    ny = lambda v: Y0 - (v + 2) / 11 * (Y0 - Y1)
-    s.text((X0 + X1) / 2, 20, w["ir_t"], size=11, bold=True)
-    for v in (0, 3, 6, 9):
-        s.line(X0, ny(v), X1, ny(v), color="muted" if v == 0 else "light", sw=1, dash="4 3" if v == 0 else False)
-        s.text(X0 - 6, ny(v) + 4, "%d" % v, size=10, color="muted", anchor="end")
-    s.line(X0, Y0, X1, Y0, color="muted")
-    s.line(X0, Y1, X0, Y0, color="muted")
-    for r in (0, 10, 20, 30):
-        s.text(rx(r / 100), Y0 + 14, "%d%%" % r, size=10, color="muted")
-    s.text((X0 + X1) / 2, Y0 + 32, w["ir_x"], size=10.5, bold=True)
-    p = [(rx(k / 200), ny(npv(k / 200))) for k in range(0, 61)]
-    s.path("M" + " L".join("%.1f,%.1f" % q for q in p), color="blue", sw=2.2)
-    s.line(rx(0.20), ny(npv(0.20)), rx(0.25), ny(npv(0.25)), color="red", sw=1, dash="3 3")
-    for r, tone in [(0.10, "solid_green"), (0.14, "solid_blue"), (0.20, "solid_dark"), (0.25, "solid_dark")]:
-        s.circle(rx(r), ny(npv(r)), 4, tone=tone)
-    s.text(rx(0.10) + 8, ny(npv(0.10)) - 8, w["ir_p10"], size=10.5, color="green", bold=True, anchor="start")
-    s.text(rx(0.14) + 8, ny(npv(0.14)) - 6, w["ir_p14"], size=10, color="blue", bold=True, anchor="start")
-    irr = 0.2332
-    s.circle(rx(irr), ny(0), 4.5, tone="solid_red")
-    s.text(rx(irr) - 6, ny(0) + 20, w["ir_irr"], size=10.5, color="red", bold=True, anchor="end")
-    rows(s, 360, 24, 270, w["ir_rows"], rh=50, tone="green", size=10.5)
+    s = Svg(640, 272, w["ru_desc"])
+    s.text(20, 20, w["ru_t"], size=11, bold=True, anchor="start")
+    X0, X1 = 160, 610
+
+    def ruler(y, lo, hi, ticks, fmt, ok, bad, name, sub, good, cut, lg, lc, band, low_bad):
+        vx = lambda v: X0 + (v - lo) / (hi - lo) * (X1 - X0)
+        s.text(20, y + 4, name, size=11, bold=True, anchor="start")
+        s.text(20, y + 20, sub, size=10, color="muted", anchor="start")
+        a, b = sorted((vx(good), vx(cut)))
+        s.rect(a, y - 8, b - a, 16, fill="green_s", stroke="green", rx=3)
+        s.text((a + b) / 2, y + 4, band, size=10, bold=True, color="green")
+        if low_bad:
+            s.rect(X0, y - 8, vx(cut) - X0, 16, fill="red_s", stroke="red", rx=3)
+            s.text((X0 + vx(cut)) / 2, y + 4, bad, size=10, bold=True, color="red")
+        else:
+            s.rect(vx(cut), y - 8, X1 - vx(cut), 16, fill="red_s", stroke="red", rx=3)
+            s.text((vx(cut) + X1) / 2, y + 4, bad, size=10, bold=True, color="red")
+        for t in ticks:
+            s.line(vx(t), y + 10, vx(t), y + 15, color="muted")
+            s.text(vx(t), y + 27, fmt(t), size=10, color="muted")
+        s.circle(vx(good), y, 5.5, tone="solid_green")
+        s.circle(vx(cut), y, 5.5, tone="solid_red")
+        s.text(vx(good), y - 16, lg, size=10, bold=True, color="green", anchor="end" if vx(good) > vx(cut) else "middle")
+        s.text(vx(cut), y - 16, lc, size=10, bold=True, color="red", anchor="start" if vx(good) > vx(cut) else "middle")
+        return vx
+
+    pct = lambda t: ("%d%%" % t)
+    r = w["ru_rate"]
+    ruler(78, 0, 30, range(0, 31, 5), pct, None, r["bad"], r["name"], r["sub"], 10, 23.3, r["lg"], r["lc"], r["band"], False)
+    c = w["ru_cash"]
+    ruler(160, 50, 110, range(50, 111, 10), pct, None, c["bad"], c["name"], c["sub"], 100, 72.25, c["lg"], c["lc"], c["band"], True)
+    s.line(20, 206, 620, 206, color="light", sw=1)
+    s.text(20, 228, w["ru_l1"], size=10.5, anchor="start")
+    s.text(20, 250, w["ru_l2"], size=10.5, anchor="start")
     return s.render()
 
 
@@ -1016,39 +1051,32 @@ def fig_ue_frame(L):
     return s.render()
 
 
-def ex_rewards(L):
-    """Case: a cohort of 1,000 new Rewards members and the LTV / CAC of one member."""
+def ex_member(L):
+    """Case: one Rewards member over an average life, as a bar of what they spend: product cost, stars, CAC and the value left."""
     w = W[L]
-    s = Svg(640, 316, w["rw_desc"])
-    X0, X1, Y0, Y1 = 60, 330, 270, 60
-    tx, ny = _cohort(s, X0, X1, Y0, Y1, True)
-    for t in (0, 12, 24, 36):
-        s.text(tx(t), Y0 + 14, "%d" % t, size=10, color="muted")
-    for n in (0, 500, 1000):
-        s.text(X0 - 6, ny(n) + 4, nf(L, n), size=10, color="muted", anchor="end")
-    s.text((X0 + X1) / 2, 302, w["rw_x"], size=10.5, bold=True)
-    s.vtext(20, 165, w["rw_y"], size=10.5)
-    s.text((X0 + X1) / 2 + 10, 30, w["rw_t"], size=10.5 if L == "es" else 11, bold=True)
-    for t, lab, dy in [(12, w["rw_p12"], -10), (24, w["rw_p24"], -22)]:
-        x, y = tx(t), ny(1000 * 0.95 ** t)
-        s.circle(x, y, 3.5, tone="solid_blue")
-        s.text(x + 5, y + dy, lab, size=10, bold=True, anchor="start")
-    s.text(72, 236, w["rw_area"], size=10, color="blue", bold=True, anchor="start")
-    s.text(72, 251, w["rw_area2"], size=10, color="blue", bold=True, anchor="start")
-    s.box(372, 22, 124, 48, w["rw_m"][1], title=w["rw_m"][0], tone="blue", size=10.5, title_size=11)
-    s.box(506, 22, 124, 48, w["rw_l"][1], title=w["rw_l"][0], tone="blue", size=10.5, title_size=11)
-    s.arrow(434, 71, 434, 93, color="blue", sw=1.4)
-    s.arrow(568, 71, 568, 93, color="blue", sw=1.4)
-    s.text(501, 87, "×", size=13, bold=True, color="blue")
-    s.box(410, 94, 182, 44, w["rw_ltv"][1], title=w["rw_ltv"][0], tone="green", size=10.5, title_size=11)
-    for i, (lab, v, c) in enumerate([("CAC", 60, "red"), ("LTV", 180, "green")]):
-        y = 152 + i * 26
-        s.text(410, y + 13, lab, size=10.5, bold=True, anchor="end")
-        s.rect(416, y, v, 18, fill=c, stroke=c, rx=3, opacity=0.85)
-        s.text(416 + v + 5, y + 13, (nf(L, v) + " €") if L == "es" else "€%d" % v, size=10.5, bold=True, anchor="start")
-    s.text(372, 220, w["rw_ratio"], size=10.5, anchor="start")
-    s.text(372, 238, w["rw_pay"], size=10.5, anchor="start")
-    s.box(372, 250, 258, 48, w["rw_box"], tone="grey", size=10)
+    s = Svg(640, 284, w["md_desc"])
+    s.text(20, 20, w["md_t"], size=11, bold=True, anchor="start")
+    s.text(20, 38, w["md_sub"], size=10, color="muted", anchor="start")
+    X0, Y, H, K = 20, 82, 42, 2.0
+    x = X0
+    for (lab, v), (f, st, tc) in zip(w["md_segs"], (("red_s", "red", "red"), ("orange_s", "orange", "orange"), ("red", "red", "white"), ("green", "green", "white"))):
+        s.rect(x, Y, v * K, H, fill=f, stroke=st, rx=3, opacity=0.85 if tc == "white" else None)
+        s.text(x + v * K / 2, Y + H / 2, lab, size=10.5, bold=True, color=tc, valign="middle")
+        x += v * K
+    a, b = X0 + 120 * K, X0 + 300 * K
+    s.line(a, Y - 10, b, Y - 10, color="green", sw=1.4)
+    for xx in (a, b):
+        s.line(xx, Y - 14, xx, Y - 6, color="green", sw=1.4)
+    s.text((a + b) / 2, Y - 18, w["md_ltv"], size=10.5, bold=True, color="green")
+    a, b = X0, X0 + 120 * K
+    s.line(a, Y + H + 10, b, Y + H + 10, color="red", sw=1.4)
+    for xx in (a, b):
+        s.line(xx, Y + H + 6, xx, Y + H + 14, color="red", sw=1.4)
+    s.text(a, Y + H + 28, w["md_lost"], size=10, bold=True, color="red", anchor="start")
+    for i, ((t, bdy), tone) in enumerate(zip(w["md_tiles"], ("green", "blue", "blue"))):
+        s.box(20 + i * 204, 166, 192, 54, bdy, title=t, tone=tone, size=10.5, title_size=11)
+    s.text(320, 248, w["md_foot"], size=10.5, bold=True, color="green")
+    s.text(320, 270, w["md_foot2"], size=10, color="muted")
     return s.render()
 
 
@@ -1123,76 +1151,78 @@ def fig_kpi_frame(L):
     return s.render()
 
 
-def ex_sbux_pl(L):
-    """Case, reported figures: Starbucks' fiscal 2024 P&L as a waterfall, with the margins."""
+def ex_dollar(L):
+    """Case, reported figures: where each dollar of Starbucks' fiscal 2024 sales went, and the margins as what is left at each step."""
     w = W[L]
-    s = Svg(640, 300, w["sp_desc"])
-    s.text(20, 20, w["sp_t"], size=11.5, bold=True, anchor="start")
-    items = [(36.18, "tot", "36.2"), (-11.18, "neg", "−11.2"), (25.00, "tot", "25.0"), (-15.29, "neg", "−15.3"), (-2.79, "neg", "−2.8"),
-             (6.92, "tot", "6.9"), (-1.51, "neg", "−1.5"), (5.41, "tot", "5.4"), (-1.65, "neg", "−1.6"), (3.76, "tot", "3.8")]
-    margins = {2: "69%", 5: "19%", 7: "15.0%", 9: "10.4%"}
-    base, k, X0, step, bw = 226, 5.0, 26, 60, 40
-    level = 0
-    for i, ((v, kind, txt), lab) in enumerate(zip(items, w["sp_lab"])):
-        x = X0 + i * step
-        a, b = (0, v) if kind == "tot" else (level, level + v)
-        level = b
-        top, bot = base - max(a, b) * k, base - min(a, b) * k
-        f, st = ("blue", "blue") if kind == "tot" else ("red_s", "red")
-        s.rect(x, top, bw, bot - top, fill=f, stroke=st, rx=2, opacity=0.85 if kind == "tot" else None)
-        s.text(x + bw / 2, top - 5, txt.replace(".", ",") if L == "es" else txt, size=10, bold=True, color="fg" if kind == "tot" else "red")
-        s.text(x + bw / 2, base + 13, lab, size=9, color="muted")
-        if i == 3:
-            s.text(x + bw / 2, (top + bot) / 2 + 4, "42%", size=10, bold=True, color="red")
-        if i < len(items) - 1:
-            s.line(x + bw, base - level * k, x + step, base - level * k, color="muted", sw=1, dash="2 2")
-        if i in margins:
-            m = margins[i]
-            s.text(x + bw / 2, 290, m.replace(".", ",") if L == "es" else m, size=10.5, bold=True, color="green")
-    s.line(X0 - 4, base, X0 + 9 * step + bw + 4, base, color="muted")
-    s.text(X0 + bw / 2, 290, w["sp_margin"], size=10, color="green", italic=True)
-    s.box(300, 34, 330, 54, w["sp_box"], tone="grey", size=10)
+    s = Svg(640, 282, w["dl_desc"])
+    s.text(20, 20, w["dl_t"], size=11, bold=True, anchor="start")
+    X0, Y, H, K = 20, 36, 48, 6.0
+    segs = [(31, "red_s", "red", "red"), (42, "red", "red", "white"), (8, "red_s", "red", "red"), (4, "red_s", "red", "red"),
+            (5, "red_s", "red", "red"), (10, "green", "green", "white")]
+    x = X0
+    for i, ((v, f, st, tc), lab) in enumerate(zip(segs, w["dl_segs"])):
+        s.rect(x, Y, v * K, H, fill=f, stroke=st, rx=2, opacity=0.85 if tc == "white" else None)
+        if i in (0, 1, 5):
+            s.text(x + v * K / 2, Y + H / 2, lab, size=10.5 if i != 5 else 10, bold=True, color=tc, valign="middle")
+        else:
+            s.text(x + v * K / 2, Y + H + 14 + (12 if i == 3 else 0), lab, size=9.5, bold=True, color="red")
+        x += v * K
+    for j, ((lab, start), c) in enumerate(zip(w["dl_nest"], ("blue", "blue", "blue", "green"))):
+        y = 124 + j * 26
+        xs = X0 + start * K
+        s.rect(xs, y, X0 + 100 * K - xs, 18, fill=c + "_s", stroke=c, rx=3)
+        s.text(xs - 6, y + 13, lab, size=10.5, bold=True, color=c, anchor="end")
+        s.line(xs, Y + H + (0 if j == 0 else 30), xs, y, color=c, sw=0.8, dash="2 2")
+    s.text(20, 246, w["dl_foot"], size=10.5, bold=True, color="red", anchor="start")
+    s.text(20, 266, w["dl_foot2"], size=10, color="muted", anchor="start")
     return s.render()
 
 
-def ex_sbux_dupont(L):
-    """Case, reported figures: DuPont for Starbucks fiscal 2024; negative equity makes ROE meaningless, ROA is 12%."""
+def ex_balance(L):
+    """Case, reported figures: Starbucks' balance sheet at the end of fiscal 2024; liabilities exceed assets, so ROE is meaningless and ROA reads."""
     w = W[L]
-    s = Svg(640, 244, w["du_desc"])
-    s.text(200, 18, w["du_t"], size=11.5, bold=True)
-    s.box(90, 28, 220, 46, w["du_roe"][1], title=w["du_roe"][0], tone="red", size=10, title_size=12)
-    for j, (t, v, f) in enumerate(w["du_f"]):
-        x = 20 + j * 126
-        s.line(200, 74, x + 56, 104, color="muted")
-        s.box(x, 104, 112, 66, v + "\n" + f, title=t, tone="red" if j == 2 else "blue", size=11, title_size=10, pad=4, bold=True)
-        if j:
-            s.text(x - 7, 142, "×", size=13, bold=True)
-    s.box(20, 184, 238, 46, w["du_roa"], tone="green", size=10.5)
-    s.box(396, 40, 234, 82, w["du_b1"], tone="grey", size=10, pad=14)
-    s.box(396, 134, 234, 82, w["du_b2"], tone="green", size=10, pad=14)
+    s = Svg(640, 286, w["bs_desc"])
+    s.text(20, 20, w["bs_t"], size=11, bold=True, anchor="start")
+    Z, k = 214, 4.3
+    s.rect(50, Z - 31.34 * k, 96, 31.34 * k, fill="blue", stroke="blue", rx=2, opacity=0.85)
+    s.text(98, Z - 31.34 * k / 2, w["bs_assets"], size=10.5, bold=True, color="white", valign="middle")
+    s.rect(186, Z - 38.79 * k, 96, 38.79 * k, fill="orange_s", stroke="orange", rx=2)
+    s.text(234, Z - 38.79 * k / 2, w["bs_liab"], size=10.5, bold=True, color="orange", valign="middle")
+    s.rect(186, Z, 96, 7.45 * k, fill="red", stroke="red", rx=2, opacity=0.85)
+    s.text(234, Z + 7.45 * k / 2, w["bs_eq"], size=10, bold=True, color="white", valign="middle", lh=1.1)
+    s.line(30, Z, 300, Z, color="fg", sw=1.2)
+    s.line(146, Z - 31.34 * k, 186, Z - 31.34 * k, color="muted", sw=1, dash="3 3")
+    s.text(98, Z + 18, w["bs_x"][0], size=10, color="muted")
+    s.text(234, Z + 52, w["bs_x"][1], size=10, color="muted")
+    s.box(330, 34, 300, 70, w["bs_roe"][1], title=w["bs_roe"][0], tone="red", size=10.5, title_size=11.5)
+    s.box(330, 114, 300, 70, w["bs_roa"][1], title=w["bs_roa"][0], tone="green", size=10.5, title_size=11.5)
+    s.box(330, 194, 300, 58, w["bs_why"], tone="grey", size=10)
     return s.render()
 
 
-def ex_oee(L):
-    """Case: OEE of one roasting line, 73.4%; reaching 80% adds 9% of output without the new line."""
+def ex_oee_losses(L):
+    """Case: the roasting line's lost tonnes ranked by cause; recovering half the slow-running loss reaches 80% OEE."""
     w = W[L]
-    s = Svg(640, 240, w["oe_desc"])
-    s.text(320, 18, w["oe_t"], size=11.5, bold=True)
-    BX, BW = 168, 300
-    data = [(1.0, 0, "grey"), (0.90, 0.10, "blue"), (0.765, 0.135, "blue"), (0.7344, 0.0306, "green")]
-    for i, ((lab, inside, why), (keep, loss, c)) in enumerate(zip(w["oe_rows"], data)):
-        y = 32 + i * 40
-        s.text(BX - 8, y + 19, lab, size=10.5, bold=True, anchor="end")
-        if c == "grey":
-            s.rect(BX, y, BW, 28, fill="light", stroke="line", rx=3)
-            s.text(BX + BW / 2, y + 18, inside, size=10.5, bold=True)
-            continue
-        s.rect(BX, y, BW * keep, 28, fill=c, stroke=c, rx=3, opacity=0.85)
-        s.rect(BX + BW * keep, y, BW * loss, 28, fill="red_s", stroke="red", rx=0, dash="3 2")
-        s.text(BX + 10, y + 18, inside, size=10.5, bold=True, color="white", anchor="start")
-        pts = ("%.1f" % (loss * 100)).replace(".0", "")
-        s.text(BX + BW + 10, y + 12, w["oe_pts"] % (pts.replace(".", ",") if L == "es" else pts), size=10, bold=True, color="red", anchor="start")
-        s.text(BX + BW + 10, y + 25, why, size=10, color="muted", anchor="start")
-    s.text(320, 206, w["oe_l1"], size=10.5)
-    s.text(320, 226, w["oe_l2"], size=10.5, bold=True, color="green")
+    s = Svg(640, 290, w["ol_desc"])
+    s.text(20, 20, w["ol_t"], size=11, bold=True, anchor="start")
+    s.box(20, 40, 176, 150, "", tone="green")
+    s.text(108, 82, w["ol_big"], size=24, bold=True, color="green")
+    s.text(108, 110, w["ol_big2"], size=10.5, bold=True, color="green")
+    s.text(108, 132, w["ol_big3"], size=10, color="muted")
+    s.text(108, 150, w["ol_big4"], size=10, color="muted")
+    s.text(108, 168, w["ol_big5"], size=10, color="muted")
+    base, k = 196, 0.104
+    s.text(470, 44, w["ol_head"], size=10.5, bold=True, color="red")
+    for i, ((lab, why), v) in enumerate(zip(w["ol_cols"], (1350, 1000, 306))):
+        cx = 290 + i * 128
+        s.rect(cx - 36, base - v * k, 72, v * k, fill="red_s", stroke="red", rx=2)
+        s.text(cx, base - v * k - 6, nf(L, v) + " t", size=10.5, bold=True, color="red")
+        s.text(cx, base + 15, lab, size=10.5, bold=True)
+        s.text(cx, base + 29, why, size=9.5, color="muted")
+        if i == 0:
+            s.rect(cx - 36, base - 656 * k, 72, 656 * k, fill="green", stroke="green", rx=2, opacity=0.85)
+            s.text(cx, base - 656 * k / 2, w["ol_back"][0] + "\n" + w["ol_back"][1], size=10, bold=True, color="white", valign="middle")
+    s.line(224, base, 620, base, color="muted")
+    s.text(320, 262, w["ol_foot"], size=10.5, bold=True, color="green")
+    s.text(320, 280, w["ol_foot2"], size=10, color="muted")
     return s.render()

@@ -8,31 +8,33 @@
       Benchmark every number | against rivals, the industry average or the plan
       Two or three branches, with data | case numbers beat six branches named without data
       Conclusion first | then arguments (tool, data, implication), then what to do
-    Market entry | should we enter market Y, and how? Starbucks in China @u12-market-entry @u12-market-entry-f2
-      The market: size, growth and rules | the prize: size, growth and the rules of the game
-        Size | market value = units × price, top-down or bottom-up (3.6.1)
-        Growth and life cycle | young markets must be taught to buy; mature ones are contested (6.6.1)
-        Rules of the game | PESTEL factors as opportunities or threats, each with its effect (3.2.1)
-      The competition and its reaction | how much of the market's value the players keep
-        Five forces | strong locals, buyer power and substitutes cut a newcomer's margin (3.3.1)
-        Strategic group | which group we join and how high its mobility barriers are (3.5.1)
+    Market entry | should we enter market Y, and how? Starbucks in China @u12-market-entry %flow
+      The market: size, growth and rules | is the market attractive? its value, its growth, the rules of the game
+        Size | market value = units × price, top-down or bottom-up
+        Growth and life cycle | young markets must be taught to buy; mature ones are contested
+        Rules of the game | PESTEL factors as opportunities or threats, each with its effect
+      The competition and its reaction | who competes, and how will they react? the margin a newcomer keeps
+        Five forces | strong locals, buyer power and substitutes cut a newcomer's margin
+        Strategic group | which group we join and how high its mobility barriers are
         Rivals' reaction | a first-year price war changes every number of the economics
-      Fit: what travels and what is missing | what travels, what we lack, how far it is @u12-market-entry-f3
-        VRIO abroad | which resources still give an advantage there (4.3.1)
-        CAGE distance | cultural, administrative, geographic, economic (9.4.1)
+      Fit: what travels and what is missing | can we win there? what travels, what we lack, how far it is @u12-market-entry-f2
+        VRIO abroad | which resources still give an advantage there
+        CAGE distance | cultural, administrative, geographic, economic
         Close each gap | adapt, partner or build: one answer per distance
-      The economics: the break-even share | break-even share against the share we can win @u12-market-entry-f4
-        Break-even share | fixed costs / unit contribution / market units (5.2.1)
-        Time | payback and NPV: entries lose money in their first years (5.4.1)
+      The economics: the break-even share | does it pay? the share we need against the share we can win @u12-market-entry-f3
+        Break-even share | fixed costs / unit contribution / market units
+        Time | payback and NPV: entries lose money in their first years
         Benchmark | compare with a proven unit, not with hope
-      The entry mode | each step up adds control and margin, but also fixed costs and risk @u12-market-entry-f5
-        The modes | export, licence, franchise, joint venture, acquisition, own subsidiary (9.3.1)
+      The entry mode | which way in? more control and margin, but more fixed costs and risk @u12-market-entry-f4
+        The modes | export, licence, franchise, joint venture, acquisition, own subsidiary
         The mode changes the economics | a partner lowers the break-even share and the profit at volume
-        Sequence | ally where knowledge or permission is missing, own once the volume pays (7.4.1)
-      The risks and the decision | risks tested on the numbers, then the rule
-        Risks | country rules, rising barriers, rivals' reaction; SWOT as a summary (4.1.1)
-        Stress test | payback at half the planned share
-        Decision | enter if the share we can win beats the break-even share of a mode we can carry; pilot if thin
+        Sequence | ally where knowledge or permission is missing, own once the volume pays
+      The risks and the decision | what could stop it? risks tried on the numbers, then the rule @u12-market-entry-f5
+        Risks | country rules, rising barriers, rivals' reaction; SWOT only as a summary
+        Stress test | the payback at half the planned share, profit under a price war
+        Decision | enter if the share we can win beats the break-even share of a mode we can carry
+      ~ A fixed order | each branch feeds the next: a market we cannot win, or an entry that does not pay, is worth nothing
+      ~ In the exam | draw the six branches first; two answered with case numbers and a decision beat six named without data
     Going abroad | should we go international, where, and how?
       Why go abroad? | motives: market, efficiency, resources, knowledge
       Where to go? | CAGE distance per country, size and growth of each market
@@ -42,147 +44,154 @@
       Does it add value? | ADDING scorecard: margin, not just volume
       Decision: which countries, which way? | regional before global, one KPI per country
       What could go wrong abroad? | political, currency and cultural risk; one pilot country
-    M&A: buying a company | should we buy Y, and at what price? Disney and Fox @u12-ma @u12-ma-f2
-      Buy, build or ally | the dearest of three routes to a capability @u12-ma-f3
-        Build, ally or buy | buy for speed when a target exists; ally if partial; build for control (7.4.1)
-        The goal | more of the same market, a new market or a new product (Ansoff, 7.1.1)
+    M&A: buying a company | should we buy Y, and at what price? Disney and Fox @u12-ma %flow
+      Buy, build or ally | why buy, not build or ally? the dearest of three routes to a capability @u12-ma-f2
+        Build, ally or buy | buy for speed when a target exists; ally if partial; build for control
+        The goal | more of the same market, a new market or a new product, in Ansoff's terms
         The benchmark | what building it would cost and how long it would take
-      The standalone value | the floor of the negotiation
-        Its market and businesses | five forces (3.3.1), BCG and GE (4.5.1, 4.6.1)
+      The standalone value | what is it worth on its own? the floor of the negotiation
+        Its market and businesses | five forces, BCG and GE, its cash flows
         Estimate | EBITDA × the sector's multiple, or the share price before any bid
         Premium | everything paid above it must come from synergies
-      The synergies | extra value from combining the two firms
-        Cost synergies | overlaps in the value chain: fairly certain and quick (4.2.1)
+      The synergies | which synergies? the extra value of combining the two firms @u12-ma-f3
+        Cost synergies | overlaps in the value chain: fairly certain and quick
         Revenue synergies | cross-selling, channels, bundles: larger, slower, less certain
-        Present value | yearly amount after tax / discount rate (7.5.1)
-      The walk-away price | the walk-away price closes the bridge @u12-ma-f4
-        Walk-away price | standalone + PV of synergies − integration costs
+        Present value | yearly amount after tax / discount rate
+      The walk-away price | what is the most we can pay? the ceiling the premium must not cross @u12-ma-f4
+        The bridge | standalone + PV of synergies − integration costs
         Below it | the synergies are shared between both sets of shareholders
         Winner's curse | a bidding war pushes the price above what the synergies are worth
-      The risks after signing, and the decision | most deals fail after signing @u12-ma-f5
+      Risks after signing, and the decision | what could break it? most deals fail after signing @u12-ma-f5
         Regulators and funding | blocked deals, forced disposals, a strained balance sheet
-        Integration | two cultures and systems made one (7S, 10.2.1; Lewin, 10.4.1)
+        Integration | two cultures and systems made one: 7S and a Lewin change plan
         Decision | buy only below the walk-away price, with a plan for who integrates what
-    Increase profitability | profits are falling: why, and how to fix it? Ryanair 2013–2015 @u12-profitability @u12-profitability-f2
-      Us or the whole industry | one comparison of margins and shares decides
-        Industry cause | entrant, substitute, buyer power, maturity: a strategic answer (3.3.1, 6.6.1)
-        Company cause | rivals earn well while we do not: benchmark the gap (4.4.1)
-      The revenue driver that fell | revenue = customers × frequency × spend @u12-profitability-f3
-        Profit tree | each driver's change multiplied out to its € effect (5.1.1)
+      ~ Two questions apart | whether to buy comes before how much: a good strategy can still be a bad deal
+      ~ In the exam | answer why buy first, build the value bridge from the exhibits, then name the risks that would erase the synergies
+    Increase profitability | profits are falling: why, and how to fix it? Ryanair 2013–2015 @u12-profitability %flow
+      Us or the whole industry | is it us or the industry? one comparison with rivals' profits decides @u12-profitability-f2
+        Industry cause | entrant, substitute, buyer power, maturity: a strategic answer
+        Company cause | rivals earn well while we do not: benchmark the gap
+      The revenue driver that fell | which revenue driver fell? customers × frequency × spend @u12-profitability-f3
+        Profit tree | each driver's change multiplied out to its € effect
         Different nodes, different causes | fewer customers: attraction; lower price: positioning or buyer power
         Profit bridge | last year's profit to this year's, driver by driver
-      The cost drivers and operating leverage | variable per unit, fixed in total @u12-profitability-f4
-        Cost drivers | input prices, scale, capacity use, wages (4.2.1, 6.2.1)
-        Operating leverage | DOL = contribution / profit: high fixed costs amplify any change (5.3.1)
-      Levers that fit the strategy | levers on the node that moved, consistent with how we compete @u12-profitability-f5
-        Cost leader | protect the cost gap; remove irritants that cost little (6.1.1)
+      The cost drivers and operating leverage | which cost driver rose? variable per unit, fixed in total @u12-profitability-f4
+        Cost drivers | input prices, scale, capacity use, wages
+        Operating leverage | DOL = contribution / profit: high fixed costs amplify any change
+      Levers that fit the strategy | which levers fit? act on the node that moved, the way we compete @u12-profitability-f5
+        Cost leader | protect the cost gap; remove irritants that cost little
         Differentiator | protect what buyers pay for; cut only where they do not notice
-        Price cut test | volume needed = margin / (margin − cut) − 1; Bowman's warning (6.4.1)
-      Buying scale, and the decision | when the cause is structural
-        Merge for scale | the M&A template (12.2.1): cost synergies against the profit gap
+        Price cut test | volume needed = margin / (margin − cut) − 1; Bowman's warning
+      Buying scale, and the decision | can we buy scale? only when the cause is structural
+        Merge for scale | the M&A template: cost synergies against the profit gap
         Decision | two or three levers on the node that moved, each with its € effect and a KPI
-        Never | cut costs to cure a revenue problem
-    Growth strategy | how do we grow from €A to €B? Apple's services 2016–2020 @u12-growth @u12-growth-f2
-      The growth gap | target − momentum @u12-growth-f3
-        SMART target | a number and a date (2.2.1)
+      ~ Diagnose before prescribing | rule out the industry, find the node that moved, and only then choose the levers
+    Growth strategy | how do we grow from €A to €B? Apple's services 2016–2020 @u12-growth %flow
+      The growth gap | how big is the gap? the target minus where momentum leads @u12-growth-f2
+        SMART target | a number and a date
         Momentum | base × (1 + g)ⁿ with the markets' growth
         The gap | the size of the problem the strategy must solve
-      Where to grow: Ansoff | Ansoff's four boxes, risk rising away from the core @u12-growth-f4
-        Penetration and market development | same products: more to current customers, or to new ones (7.1.1)
+      Where to grow: Ansoff | where can we grow? four boxes, risk rising away from the core @u12-growth-f3
+        Penetration and market development | same products: more to current customers, or to new ones
         Product development and diversification | new products for current customers, or both new
-        Size and weight | € if it works (3.6.1) × a probability that falls with distance
-      Funding the best-placed businesses | the best position in the most attractive markets
-        BCG | market growth × relative share (4.5.1)
-        McKinsey/GE | market attractiveness × competitive strength (4.6.1)
+        Size and weight | € if it works × a probability that falls with distance
+      Funding the best-placed businesses | which businesses get the money? the best position in the best markets @u12-growth-f4
+        BCG | market growth × relative share
+        McKinsey/GE | market attractiveness × competitive strength
         Verdict per unit | invest, hold, harvest or divest: cash moves from harvest to growth
-      How to grow: build, ally or buy | organic, alliance or acquisition @u12-growth-f5
+      How to grow: build, ally or buy | how do we grow? organic, alliance or acquisition @u12-growth-f5
         Build | control and lower cost, but slow
-        Buy | fast, but expensive and risky (7.4.1)
-        Ally | shares speed and control; abroad, the entry modes of 9.3.1
-      Feasibility and the decision | feasibility, then the rule
-        Feasibility | capabilities (VRIO, 4.3.1), parenting fit (7.3.1), NPV of each option (5.4.1)
+        Buy | fast, but expensive and risky
+        Ally | shares speed and control; abroad, the entry modes
+      Feasibility and the decision | can we do it? capabilities, parenting fit, funding
+        Feasibility | the capabilities each option needs, what the centre adds, its NPV
         Decision | add risk-weighted options, safest first, until they cover the gap
         Plan B | for the largest option; diversify only with a capability link
-    Comparison of business models | model A or model B? Adobe's switch to subscription @u12-business-models @u12-business-models-f2
-      How each model makes money | who pays, for what, how often
-        Describe each model | Canvas (2.6.1) or the digital business model grid (8.1.1)
+      ~ In the exam | compute momentum and the gap first: a target without the gap arithmetic is only a wish
+    Comparison of business models | model A or model B? Adobe's switch to subscription @u12-business-models %flow
+      How each model makes money | how does each make money? who pays, for what, how often
+        Describe each model | the Business Model Canvas or the digital business model grid
         Revenue per customer per year | a large sum once, or a smaller one every period
-      What each model costs | acquisition, service and platform
-        Unit economics | CAC and contribution per customer per year (5.5.1)
-        Cost structure | high fixed costs: profitable when large, fragile when small (5.3.1)
-      What a customer is worth | LTV = yearly contribution / churn @u12-business-models-f3
+      What each model costs | what does each cost? acquisition, service and platform
+        Unit economics | CAC and contribution per customer per year
+        Cost structure | high fixed costs: profitable when large, fragile when small
+      What a customer is worth | what is a customer worth? LTV = yearly contribution / churn @u12-business-models-f2
         LTV/CAC | about 3 or more is healthy; below 1 each customer destroys value
         Churn | the key assumption: double the churn, half the LTV
         Stress test | repeat the comparison at a higher churn
-      Scale and the risks of switching | scale and the cost of switching @u12-business-models-f4
-        Break-even customers | fixed costs / contribution per customer (5.2.1)
+      Scale and the risks of switching | how big, how risky? the break-even base and the transition dip @u12-business-models-f3
+        Break-even customers | fixed costs / contribution per customer
         Transition dip | revenue that arrived at once now arrives over years
-        Platform risks | critical mass, another platform's rules, rivals taking customers (8.2.1)
-      Fit with the strategy, and the decision | strategy, resources, switching costs
-        Fit | subscription: used often, high switching costs, kept improving (6.1.1, 4.3.1)
+        Platform risks | critical mass, another platform's rules, rivals taking customers
+      Fit with the strategy, and the decision | which fits how we compete? use, switching costs, resources @u12-business-models-f4
+        Fit | subscription: used often, high switching costs, kept improving
         Decision | the better LTV/CAC the company can fund through the transition, after stressing churn
-    Supply chain and operations | how do we cut costs or serve better? Tesla's Model 3 ramp @u12-operations @u12-operations-f2
-      The demand to serve | units, peaks and backlog
-        Demand per period | from the profit tree or sized (5.1.1, 3.6.1)
+      ~ Per customer | the models differ in what one customer pays, costs and is worth over its life: compare them there
+    Supply chain and operations | how do we cut costs or serve better? Tesla's Model 3 ramp @u12-operations %flow
+      The demand to serve | how much demand must we serve? units, peaks and backlog @u12-operations-f2
+        Demand per period | from the profit tree, or sized
         Peaks | a plant sized for the average fails at every peak
         Backlog | the sign that the constraint is supply, not the market
-      Supply: buying better | the first stage of the flow
-        Supplier power | few suppliers of a critical input hold margin and timing (3.3.1)
-        Make or buy | in-house when specific, uncertain and frequent (7.2.1)
+      Supply: buying better | can we buy better? the first stage of the flow
+        Supplier power | few suppliers of a critical input hold margin and timing
+        Make or buy | in-house when specific, uncertain and frequent
         Weight of each input | a few inputs carry most of the cost of sales
-      Production: where capacity is lost | OEE = availability × performance × quality @u12-operations-f3
+      Production: where capacity is lost | where does production lose capacity? OEE = A × P × Q @u12-operations-f3
         Availability | stops, breakdowns, changeovers
         Performance | cycles slower than designed
-        Quality | scrap and rework; each loss a cost driver with its own fix (4.2.1)
-      Distribution: reaching the customer | storage, transport, last mile
-        Own or outsource | transaction costs decide (7.2.1)
+        Quality | scrap and rework; each loss a cost driver with its own fix
+      Distribution: reaching the customer | how do goods reach the customer? storage, transport, last mile
+        Own or outsource | transaction costs decide
         Numbers | cost per delivery, days of stock, share damaged
         Next bottleneck | distribution often stops the flow once production is fixed
-      Service, and the decision | what the customer sees, then the rule @u12-operations-f4
-        Service KPIs | lead time, fill rate, defects, claims (BSC, 10.7.1)
+      Service, and the decision | is service good enough? what the customer sees, then the rule @u12-operations-f4
+        Service KPIs | lead time, fill rate, defects, claims
         Decision | relieve the bottleneck and raise the OEE before buying capacity
-        Then invest | the fastest form available, NPV tested (5.4.1); watch the next stage
-    Launching a product or startup | should we launch X, and how? Dropbox @u12-launch @u12-launch-f2
-      The problem and who has it | a launch starts from a problem, not a product
-        Lean Canvas | problem, segment and today's solution at the top (2.6.1)
+        Then invest | the fastest form available, NPV tested; watch the next stage
+      ~ The bottleneck | the stage that limits the whole flow: extra capacity anywhere else is wasted
+    Launching a product or startup | should we launch X, and how? Dropbox @u12-launch %flow
+      The problem and who has it | who has the problem? a launch starts from a problem, not a product
+        Lean Canvas | problem, segment and today's solution at the top
         Evidence | share of interviews naming the problem; willingness to pay
         The real competitor | the way customers solve it today
-      Market size: TAM, SAM, SOM | TAM, SAM, SOM @u12-launch-f3
-        TAM and SAM | everyone who could use it; the part the model can serve (3.6.1)
+      Market size: TAM, SAM, SOM | is the market big enough? plan on the share we can win @u12-launch-f2
+        TAM and SAM | everyone who could use it; the part the model can serve
         SOM | the share we can win: the only one that pays the bills
         Paying share | with few payers, plan on the payers
-      The edge over substitutes | the edge against today's substitutes
-        ERRC | eliminate, reduce, raise, create against substitutes (6.5.1)
-        Price or uniqueness | the generic strategy of the new offer (6.1.1)
-      The unit economics | what one customer brings and costs
-        CAC, contribution, LTV | per customer, per year (5.5.1)
-        Break-even customers and runway | fixed costs / contribution; months of cash (5.2.1)
+      The edge over substitutes | why would customers pick us? the edge against today's fixes @u12-launch-f3
+        ERRC | eliminate, reduce, raise, create against the substitutes
+        Price or uniqueness | the generic strategy of the new offer
+      The unit economics | do the unit economics work? what one customer brings and costs
+        CAC, contribution, LTV | per customer, per year
+        Break-even customers and runway | fixed costs / contribution; months of cash
         Freemium | compute per paying customer: free users only cost
-      Reaching the first customers | first segment, channel, CAC per channel @u12-launch-f4
-        Early adopters | the segment that feels the problem most (2.6.1)
+      Reaching the first customers | how do we reach the first customers? segment, channel, CAC @u12-launch-f4
+        Early adopters | the segment that feels the problem most
         Channel test | a CAC above what customers pay over their life cannot scale
-        Partners | lend their customers and lower the CAC
-      A cheap test, and the decision | the riskiest assumption first @u12-launch-f5
-        MVP | the smallest thing that tests the assumption (2.5.1)
+        Partners | they lend their customers and lower the CAC
+      A cheap test, and the decision | how do we test it cheaply? the riskiest assumption first @u12-launch-f5
+        MVP | the smallest thing that tests the assumption
         Thresholds set before | persevere, iterate or pivot
-        Decision | launch at scale when the SOM clears break-even and the MVP clears its threshold
-    A plan that is not delivering | why is the plan failing, and what now? Starbucks 2007–2010 @u12-turnaround @u12-turnaround-f2
-      Locating the gap | actual against plan, unit by unit @u12-turnaround-f3
-        Attainment | actual / plan and margin by unit (1.4.1)
+        Decision | launch at scale when the SOM clears break-even and the MVP its threshold
+      ~ Untested assumptions | the risk is not in the figures but in what nobody has tested: the problem, the payers, the channel
+    A plan that is not delivering | why is the plan failing, and what now? Starbucks 2007–2010 @u12-turnaround %flow
+      Locating the gap | where is the gap? actual against plan, unit by unit @u12-turnaround-f2
+        Attainment | actual / plan and margin by unit
         Concentrated | a few countries, the newest stores, one product line
         Why it matters | do not treat the whole company for a disease in one part
-      Wrong strategy or wrong execution | the formulation × implementation matrix (10.1.1) @u12-turnaround-f4
+      Wrong strategy or wrong execution | strategy or execution? the formulation × implementation matrix @u12-turnaround-f3
         Quadrants | success, trouble, rescue or ruin, failure
-        Test the strategy | does the position still fit the market? (3.3.1)
-        Test the execution | 7S (10.2.1) and structure (10.3.1)
-      What to fix: change, repair or exit | depends on the quadrant @u12-turnaround-f5
+        Test the strategy | does the position still fit the market?
+        Test the execution | the 7S and the structure
+      What to fix: change, repair or exit | what do we fix? it depends on the quadrant
         Change | a wrong strategy
-        Repair | a good strategy badly executed: Lewin's plan on the weak S (10.4.1)
-        Exit | units that cannot be saved: cost of leaving against cost of staying (7.6.1)
-      How the board will know | every decision needs a measure
-        KPIs | five to eight, each with a target and a date (10.6.1, 10.7.1)
+        Repair | a good strategy badly executed: Lewin's plan on the weak S
+        Exit | units that cannot be saved: cost of leaving against cost of staying
+      How the board will know | how will the board know? every decision needs a measure @u12-turnaround-f4
+        KPIs | five to eight, each with a target and a date
         Leading and lagging | traffic, satisfaction, turnover before margin and profit
         Exit rule | the level at which a unit or a project is closed
-      The decision: the CEO's proposal | the integrating answer
+      The CEO's proposal | what does the CEO propose? the integrating answer @u12-turnaround-f5
         Contents | diagnosis, quadrant, three dated decisions, revised target, KPIs
         Rule | change what does not fit, repair what is badly run, exit what cannot be saved
+      ~ Separate before deciding | a wrong strategy is changed, a good one badly run is repaired, a lost unit is closed

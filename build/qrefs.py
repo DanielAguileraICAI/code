@@ -7,7 +7,7 @@ untouched:
 1. an explicit ``step`` field on the question, if a writer adds one later;
 2. the ordered topic rules below (first match wins);
 3. otherwise the best word match of topic and stem against the steps of the case's units (then of every unit);
-4. otherwise the answer pyramid (1.5), which teaches how to write any case answer.
+4. otherwise the answer pyramid (1.4), which teaches how to write any case answer.
 """
 import re
 

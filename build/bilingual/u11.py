@@ -117,14 +117,16 @@ W_AIR = {
         y_r=[("Revenue per passenger", "€46 fare + €24 extras = **€70**"), ("Share of the extras", "24 / 70 = **34%** of revenue"),
              ("A year", "× about 200m passengers ≈ **€14bn**")],
         y_note="The fare is what buyers compare on search sites; the extras are bought later, one by one, out of the comparison.",
-        b_desc="Description: two bars of 100 seats. A typical airline: 82.5 seats pay the costs, 3.5 make the profit, 14 fly empty. Ryanair: about 81 "
-               "pay the costs, 12 make the profit, 7 fly empty.",
-        b_t="100 seats on the plane: who pays for what",
-        b_typ="Typical airline\n(the framework)", b_ryr="Ryanair",
-        b_pay="seats that pay the costs", b_prof="profit", b_empty="empty",
-        b_be="break-even", b_act="sold",
-        b_r=[("Cost per seat flown", "≈ **€57** (slide 1)"), ("Revenue per passenger", "≈ **€70** (slide 2)"),
-             ("Break-even load factor", "57 / 70 ≈ **81%**; sold ≈ 93%"), ("Cushion", "**12 points**, against 3.5 typical")],
+        b_desc="Description: break-even load factor as the fuel price rises from 0 to plus 40 percent. The framework's typical airline starts at "
+               "82.5 percent and passes the 86 percent it sells at about plus 17 percent; Ryanair starts at about 81 percent and passes the 93 percent "
+               "it sells only at about plus 30 percent.",
+        b_t="Break-even load factor as the fuel price rises (illustrative)",
+        b_x="fuel price change", b_typ="typical", b_ryr="Ryanair", b_sold="sold",
+        b_r=[("Cushion today", "3.5 points typical, **12** at Ryanair", "blue"),
+             ("Fuel +20%: typical airline", "break-even **86.6%**, above 86% sold", "red"),
+             ("Fuel +20%: Ryanair", "break-even **89%**, below 93% sold", "green"),
+             ("Breaking point", "typical **+17%**, Ryanair **+30%**", "blue")],
+        b_note="Fuel is 47% of Ryanair's cost, so its line climbs faster, but it starts 12 points lower.",
     ),
     "es": dict(
         c_desc="Descripción: coste de un asiento en un vuelo de corto radio. Una aerolínea de red gasta 95 euros, 27 de ellos en combustible; Ryanair 57, "
@@ -145,14 +147,16 @@ W_AIR = {
         y_r=[("Ingreso por pasajero", "46 € de tarifa + 24 € de extras = **70 €**"), ("Peso de los extras", "24 / 70 = **34%** del ingreso"),
              ("En un año", "× unos 200 M de pasajeros ≈ **14 mil M€**")],
         y_note="La tarifa es lo que se compara en los buscadores; los extras se compran después, uno a uno, fuera de la comparación.",
-        b_desc="Descripción: dos barras de 100 asientos. Una aerolínea típica: 82,5 asientos pagan los costes, 3,5 dan el beneficio y 14 vuelan vacíos. "
-               "Ryanair: unos 81 pagan los costes, 12 dan el beneficio y 7 vuelan vacíos.",
-        b_t="100 asientos del avión: quién paga qué",
-        b_typ="Aerolínea típica\n(el marco)", b_ryr="Ryanair",
-        b_pay="asientos que pagan los costes", b_prof="beneficio", b_empty="vacíos",
-        b_be="equilibrio", b_act="vendidos",
-        b_r=[("Coste por asiento volado", "≈ **57 €** (diapositiva 1)"), ("Ingreso por pasajero", "≈ **70 €** (diapositiva 2)"),
-             ("Ocupación de equilibrio", "57 / 70 ≈ **81%**; vendida ≈ 93%"), ("Colchón", "**12 puntos**, frente a 3,5 típicos")],
+        b_desc="Descripción: ocupación de equilibrio a medida que el precio del combustible sube de 0 a más 40 por ciento. La aerolínea típica del "
+               "marco parte del 82,5 por ciento y supera el 86 por ciento que vende con un alza de un 17 por ciento; Ryanair parte de cerca del 81 "
+               "por ciento y solo supera el 93 por ciento que vende con un alza de un 30 por ciento.",
+        b_t="Ocupación de equilibrio cuando sube el combustible (ilustrativo)",
+        b_x="variación del precio del combustible", b_typ="típica", b_ryr="Ryanair", b_sold="vende",
+        b_r=[("Colchón hoy", "3,5 puntos la típica, **12** Ryanair", "blue"),
+             ("Combustible +20%: la típica", "equilibrio **86,6%**, sobre el 86%", "red"),
+             ("Combustible +20%: Ryanair", "equilibrio **89%**, bajo el 93%", "green"),
+             ("Punto de ruptura", "la típica **+17%**, Ryanair **+30%**", "blue")],
+        b_note="El combustible es el 47% del coste de Ryanair: su línea sube más rápido, pero parte 12 puntos más abajo.",
     ),
 }
 
@@ -213,27 +217,44 @@ def air_yield(L):
 
 
 def air_be(L):
-    """Ryanair: 100 seats split into seats that pay the costs, profit and empty, against the typical airline of the framework."""
+    """Ryanair: a sensitivity line, break-even load factor against a rise in the fuel price, for the framework's typical airline
+    (CASK 6.6 c, fuel 25% of it, yield 8.0 c, 86% sold) and for Ryanair (€57 a seat, €27 of fuel, €70 a passenger, 93% sold)."""
     w = W_AIR[L]
     s = Svg(640, 300, w["b_desc"])
     s.text(20, 18, w["b_t"], size=11.5, bold=True, anchor="start")
-    x0, wb = 125, 495
-    for j, (lab, be, act) in enumerate([(w["b_typ"], 82.5, 86), (w["b_ryr"], 81, 93)]):
-        y = 50 + j * 62
-        s.text(x0 - 10, y + 15, lab, size=10, bold=j == 1, anchor="end", valign="middle")
-        hseg(s, x0, y, wb, 30, [(w["b_pay"], be, C["blue"] if j else "#8d99ab"), ("", act - be, C["green"]), ("", 100 - act, C["light"])],
-             size=10, total=100)
-        xb, xa = x0 + wb * be / 100, x0 + wb * act / 100
-        bes = n(L, be, 1 if be % 1 else 0)
-        s.text(xb - 3, y - 6, "%s %s%%" % (w["b_be"], bes), size=9.5, anchor="end", bold=True)
-        s.text(x0 + wb, y - 6, "%s %s%%" % (w["b_act"], n(L, act)), size=9.5, anchor="end", color="green", bold=True)
-        s.line(xa, y - 3, xa, y + 33, color="green", sw=1.4, dash=True)
-        s.text(x0 + wb * (act + 100) / 200, y + 19, n(L, 100 - act), size=10, color="muted")
-        s.text((xb + xa) / 2, y + 46, n(L, act - be, 1 if (act - be) % 1 else 0), size=10, color="green", bold=True)
-        s.line(xb, y - 2, xb, y + 32, color="fg", sw=1.4)
-    s.legend(x0, 184, [("blue", w["b_pay"]), ("green", w["b_prof"]), ("grey", w["b_empty"])], size=10)
-    it = [x + (("blue",) if i < 3 else ("green",)) for i, x in enumerate(w["b_r"])]
-    nrows(s, 20, 206, 600, it, rh=44, cols=2, size=10.5)
+    x0, x1, yb, yt = 62, 336, 250, 48          # plot: fuel +0% to +40%, load factor 78% to 98%
+
+    def X(f):
+        return x0 + (x1 - x0) * f / 0.40
+
+    def Y(v):
+        return yb - (yb - yt) * (v - 78) / 20.0
+    for v in (80, 85, 90, 95):
+        s.line(x0, Y(v), x1, Y(v), color="light", sw=1)
+        s.text(x0 - 6, Y(v) + 4, "%d%%" % v, size=9.5, color="muted", anchor="end")
+    for f in (0, 0.1, 0.2, 0.3, 0.4):
+        s.text(X(f), yb + 15, "0" if not f else "+%d%%" % round(f * 100), size=9.5, color="muted")
+    s.line(x0, yb, x1, yb, color="muted")
+    s.text((x0 + x1) / 2, yb + 31, w["b_x"] + " →", size=10, color="muted")
+    grey = "#8d99ab"
+    lines = [(w["b_typ"], grey, lambda f: (6.6 + 1.65 * f) / 8.0 * 100, 86, 0.17),
+             (w["b_ryr"], C["blue"], lambda f: (57 + 27 * f) / 70.0 * 100, 93, 0.30)]
+    for lab, c, be, sold, cross in lines:
+        s.line(x0, Y(sold), x1, Y(sold), color=c, sw=1.3, dash=True)
+        pts = " L".join("%.1f,%.1f" % (X(f / 100.0), Y(be(f / 100.0))) for f in range(0, 41, 2))
+        s.path("M" + pts, color=c, sw=2.6)
+        s.circle(X(0), Y(be(0)), 3.5, fill=c, stroke=c)
+        s.circle(X(cross), Y(sold), 5, fill="white", stroke=C["red"], sw=2)
+        s.text(X(cross) + 7, Y(sold) + 15, "+%d%%" % round(cross * 100), size=10, color="red", bold=True, anchor="start")
+        # right of the plot: the name at the end of each line and the load factor it sells on its dashed line
+        s.text(x1 + 5, Y(be(0.4)) + 4, lab, size=9.5, color=c, anchor="start", bold=True)
+        s.text(x1 + 5, Y(sold) + 4, "%s %d%%" % (w["b_sold"], sold), size=9.5, color=c, anchor="start")
+    # where each one starts today
+    s.text(x0 - 6, Y(82.5) + 4, n(L, 82.5, 1) + "%", size=9.5, color=grey, anchor="end", bold=True)
+    s.text(X(0) + 8, Y(81.4) + 15, "81%", size=9.5, color="blue", anchor="start", bold=True)
+    nrows(s, 420, 42, 210, w["b_r"], rh=50, size=10)
+    for i, ln in enumerate(wrap(w["b_note"], 200, 10)):
+        s.text(420, 248 + i * 14, ln, size=10, color="muted", anchor="start")
     return s.render()
 
 
@@ -243,20 +264,24 @@ def air_be(L):
 # (van, driver, share of the delivery station) plus €0.30 per parcel.
 W_LOG = {
     "en": dict(
-        m_desc="Description: the five legs of a parcel's journey with their typical share of the delivery cost, and who runs each leg for Amazon: "
-               "sellers and hired carriers bring stock in; its own trailers, planes and hired hauliers do the line haul; its own sort centres "
-               "and fulfilment centres; its own delivery stations with partner firms driving Amazon vans, and lockers, for the last mile.",
-        m_t="A parcel's journey: who runs each leg for Amazon",
-        m_st=[("First mile", "10%", "sellers and hired carriers bring stock in", "mostly bought"),
-              ("Line haul", "20%", "own trailers and Amazon Air, plus hired hauliers", "own + bought"),
-              ("Sorting hub", "15%", "own sort centres", "own"),
-              ("Warehouse", "10%", "own fulfilment centres: store, pick, pack", "own"),
-              ("Last mile", "45%", "own delivery stations, partner firms drive Amazon vans, lockers", "own network")],
-        m_share="share of the delivery cost (typical)",
-        m_brace="run by Amazon: about 70% of the cost of a delivery",
-        m_r=[("Integrate", "the legs that set speed and cost: **70%** of the cost"),
-             ("Keep it flexible", "drivers through partner firms, hauliers at peaks"),
-             ("Why (7.2.1)", "specific to its promise, critical, **huge** volume")],
+        m_desc="Description: a timeline of Amazon's moves into its own delivery network. 2013: carriers miss Christmas deliveries at the peak. "
+               "2014: its own sort centres. 2016: its own trailers and Amazon Air cargo planes. 2018: Delivery Service Partners, small firms that "
+               "drive Amazon vans on its routes. 2019: 100,000 electric vans ordered from Rivian. 2023: the US network split into regions. Under "
+               "each move, the five legs of a parcel's journey and which ones Amazon runs itself: by 2018 the warehouse, the sorting and the last "
+               "mile, about 70 percent of the typical cost of a delivery, plus part of the line haul.",
+        m_t="Amazon's moves into its own delivery network",
+        m_ev=[("2013", "Christmas peak", "carriers miss deliveries", "red"),
+              ("2014", "Sort centres", "it sorts its own parcels", "blue"),
+              ("2016", "Trailers, Amazon Air", "own line haul; peaks still bought", "purple"),
+              ("2018", "Delivery partners", "small firms drive Amazon vans", "blue"),
+              ("2019", "Rivian vans", "100,000 electric vans ordered", "green"),
+              ("2023", "Regional network", "US split into regions: shorter trips", "blue")],
+        m_pct=["10%", "25%", "25% +", "70% +", "70% +", "70% +"],
+        m_sq="Each square, left to right: first mile, line haul, sorting, warehouse, last mile",
+        m_key=[("solid_blue", "run by Amazon"), ("blue", "own + bought"), ("white", "bought")],
+        m_pl="share of the typical delivery cost run in-house (+ = part of the line haul)",
+        m_r=[("Integrate", "warehouse, sorting, last mile: ≈ **70%** of the cost"),
+             ("Keep it flexible", "partner firms drive; first mile and peaks bought")],
         d_desc="Description: cost per parcel on one delivery route that costs 300 euros a day plus 30 cents a parcel. A scattered route with "
                "120 parcels costs 2.80 euros a parcel, a denser route with 200 parcels 1.80, and a route with locker stops and 300 parcels 1.30.",
         d_t="Cost per parcel on one delivery route (€, illustrative)",
@@ -266,21 +291,25 @@ W_LOG = {
              ("Denser route", "120 → 300 parcels: **€2.80 → €1.30**"), ("Amazon's levers", "regional network, lockers, volume")],
     ),
     "es": dict(
-        m_desc="Descripción: las cinco etapas del recorrido de un paquete con su parte típica del coste de la entrega, y quién hace cada etapa para "
-               "Amazon: los vendedores y transportistas contratados traen el stock; sus propios remolques, aviones y transportistas contratados "
-               "hacen el largo recorrido; sus propios centros de clasificación y de distribución; sus propias estaciones de reparto, con empresas "
-               "colaboradoras que conducen furgonetas de Amazon, y taquillas, para la última milla.",
-        m_t="El recorrido de un paquete: quién hace cada etapa para Amazon",
-        m_st=[("Primera milla", "10%", "vendedores y transportistas contratados traen el stock", "sobre todo compra"),
-              ("Largo recorrido", "20%", "remolques propios y Amazon Air, más transportistas", "propio + compra"),
-              ("Clasificación", "15%", "centros de clasificación propios", "propio"),
-              ("Almacén", "10%", "centros de distribución propios: guardar, preparar, embalar", "propio"),
-              ("Última milla", "45%", "estaciones propias, furgonetas de Amazon con colaboradores, taquillas", "red propia")],
-        m_share="parte del coste de la entrega (típica)",
-        m_brace="en manos de Amazon: cerca del 70% del coste de una entrega",
-        m_r=[("Integrar", "las etapas que fijan rapidez y coste: el **70%** del coste"),
-             ("Mantener flexibilidad", "conductores de empresas colaboradoras, picos"),
-             ("Por qué (7.2.1)", "específicas de su promesa, críticas, volumen **enorme**")],
+        m_desc="Descripción: cronología de los pasos de Amazon hacia su propia red de reparto. 2013: los transportistas no entregan a tiempo en el "
+               "pico de Navidad. 2014: sus propios centros de clasificación. 2016: sus propios remolques y los aviones de carga de Amazon Air. 2018: "
+               "empresas colaboradoras de reparto, pymes que conducen furgonetas de Amazon en sus rutas. 2019: 100.000 furgonetas eléctricas "
+               "encargadas a Rivian. 2023: la red de EE. UU. dividida en regiones. Bajo cada paso, las cinco etapas del recorrido de un paquete y "
+               "cuáles hace Amazon: desde 2018 el almacén, la clasificación y la última milla, cerca del 70 por ciento del coste típico de una "
+               "entrega, más parte del largo recorrido.",
+        m_t="Los pasos de Amazon hacia su propia red de reparto",
+        m_ev=[("2013", "Pico de Navidad", "los transportistas no llegan", "red"),
+              ("2014", "Clasificación propia", "clasifica sus propios paquetes", "blue"),
+              ("2016", "Remolques, Amazon Air", "largo recorrido propio; los picos, comprados", "purple"),
+              ("2018", "Empresas de reparto", "pymes conducen furgonetas de Amazon", "blue"),
+              ("2019", "Furgonetas Rivian", "100.000 eléctricas encargadas", "green"),
+              ("2023", "Red regional", "EE. UU. en regiones: viajes más cortos", "blue")],
+        m_pct=["10%", "25%", "25% +", "70% +", "70% +", "70% +"],
+        m_sq="Cada cuadro, de izquierda a derecha: primera milla, largo recorrido, clasificación, almacén, última milla",
+        m_key=[("solid_blue", "lo hace Amazon"), ("blue", "propio + comprado"), ("white", "comprado")],
+        m_pl="parte del coste típico de una entrega hecha en casa (+ = parte del largo recorrido)",
+        m_r=[("Integrar", "almacén, clasificación, última milla: ≈ **70%** del coste"),
+             ("Mantener flexibilidad", "conducen socios; primera milla y picos, comprados")],
         d_desc="Descripción: coste por paquete en una ruta de reparto que cuesta 300 euros al día más 30 céntimos por paquete. Una ruta dispersa con "
                "120 paquetes cuesta 2,80 euros por paquete, una más densa con 200 paquetes 1,80 y una ruta con paradas en taquillas y 300 paquetes 1,30.",
         d_t="Coste por paquete en una ruta de reparto (€, ilustrativo)",
@@ -292,25 +321,45 @@ W_LOG = {
 }
 
 
+LOG_LEGS = [  # who runs each leg after each move: first mile, line haul, sorting, warehouse, last mile (2 own, 1 own + bought, 0 bought)
+    [0, 0, 0, 2, 0], [0, 0, 2, 2, 0], [0, 1, 2, 2, 0], [0, 1, 2, 2, 2], [0, 1, 2, 2, 2], [0, 1, 2, 2, 2]]
+
+
+def _leg_sq(s, x, y, state, k=14):
+    """One leg as a small square: solid (run by Amazon), half (own + bought) or empty (bought)."""
+    if state == 2:
+        s.rect(x, y, k, k, fill=C["blue"], stroke=C["blue"], rx=2)
+    elif state == 1:
+        s.rect(x, y, k, k, fill=C["blue_s"], stroke=C["blue"], rx=2)
+        s.polygon([(x, y + k), (x + k, y), (x + k, y + k)], fill=C["blue"], stroke=C["blue"], sw=0.6)
+    else:
+        s.rect(x, y, k, k, fill="white", stroke=C["line"], rx=2)
+
+
 def lg_make(L):
-    """Amazon: make or buy along the five legs of a parcel's journey (the framework's stages and cost shares)."""
+    """Amazon: a timeline of its moves into its own delivery network, with the legs of a parcel's journey it runs after each move."""
     w = W_LOG[L]
-    s = Svg(640, 340, w["m_desc"])
+    s = Svg(640, 300, w["m_desc"])
     s.text(20, 18, w["m_t"], size=11.5, bold=True, anchor="start")
-    tone = {0: "orange", 1: "purple", 2: "blue", 3: "blue", 4: "blue"}
-    bw, gap, x0 = 112, 10, 20
-    for i, (st, sh, txt, tag) in enumerate(w["m_st"]):
-        x = x0 + i * (bw + gap)
-        s.box(x, 28, bw, 34, sh, tone="solid_" + ("orange" if i == 0 else "blue" if i > 1 else "dark"), size=10.5, title=st, bold=True)
-        if i:
-            s.arrow(x - gap + 1, 45, x - 1, 45, color="muted", sw=1.2)
-        s.box(x, 68, bw, 78, txt, tone=tone[i], size=9.5, title=tag, title_size=10)
-    s.text(x0, 164, w["m_share"], size=9.5, color="muted", anchor="start")
-    shares = [10, 20, 15, 10, 45]
-    hseg(s, x0, 170, 600, 18, [("%d%%" % v, v, C["orange"] if i == 0 else C["purple"] if i == 1 else C["blue"]) for i, v in enumerate(shares)],
-         size=9.5)
-    brace(s, x0 + 600 * 0.30, 620, 191, w["m_brace"], color="blue", size=10)
-    nrows(s, 20, 224, 600, w["m_r"], rh=38, size=10)
+    bw, gap, x0 = 94, 7.2, 20
+    xs = [x0 + i * (bw + gap) for i in range(6)]
+    s.line(x0, 52, x0 + 6 * bw + 5 * gap, 52, color="muted", sw=1.6)
+    for i, ((yr, t, b, tone), x) in enumerate(zip(w["m_ev"], xs)):
+        cx = x + bw / 2
+        s.text(cx, 42, yr, size=12, bold=True, color=tone)
+        s.circle(cx, 52, 5, fill=C[tone], stroke=C[tone])
+        s.box(x, 64, bw, 80, b, title=t, tone=tone, size=9.5, title_size=10.5)
+        for j, st in enumerate(LOG_LEGS[i]):
+            _leg_sq(s, x + 6 + j * 17, 154, st)
+        s.text(cx, 186, w["m_pct"][i], size=10.5, bold=True, color="blue" if i >= 3 else "fg")
+    s.text(x0, 206, w["m_pl"], size=9.5, color="muted", anchor="start")
+    s.text(x0, 222, w["m_sq"], size=9.5, color="muted", anchor="start")
+    kx = x0
+    for tone, lab in w["m_key"]:
+        _leg_sq(s, kx, 230, {"solid_blue": 2, "blue": 1, "white": 0}[tone], k=11)
+        s.text(kx + 15, 240, lab, size=9.5, color="muted", anchor="start")
+        kx += 15 + text_width(lab, 9.5) + 16
+    nrows(s, 20, 256, 600, w["m_r"], rh=40, cols=2, size=10)
     return s.render()
 
 
@@ -344,13 +393,16 @@ W_BNK = {
         r_cols=["profit\nbefore", "loans\n4.5% → 3.8%", "deposits\n1.0% → 0.7%", "profit\nafter"],
         r_r=[("NII before", "40,000 × 4.5% − 36,000 × 1.0% = **€1,440m**"), ("NII after", "40,000 × 3.8% − 36,000 × 0.7% = **€1,268m**"),
              ("Profit", "€700m → €528m: **−25%**"), ("Cost-to-income", "50% → **54.7%**, same costs")],
-        h_desc="Description: a waterfall per 100 euros of BBVA's revenue, approximate: net interest income 71, fees 22, other 7, revenue 100; "
-               "operating costs minus 40, credit losses and provisions minus 18, profit before tax 42.",
-        h_t="BBVA: from €100 of revenue to profit before tax (approximate)",
-        h_cols=["NII", "fees", "other", "revenue", "costs", "credit\nlosses", "profit"],
-        h_r=[("Cost-to-income", "40 / 100 = **40%**, typical 50%"), ("Cost of risk", "**18** of every €100"),
-             ("Profit before tax", "**42**, typical 35")],
-        h_typ="typical 35",
+        h_desc="Description: BBVA's cost-to-income ratio, about 40 percent, against about 50 percent at a typical retail bank, and three things "
+               "that keep it low: most retail sales made in the app and on the web, branches closed in Spain as customers moved to the app, and "
+               "Mexico's wide spreads that lift revenue over the cost base. Ten points less are 10 euros more profit per 100 euros of revenue.",
+        h_t="BBVA's cost-to-income and what keeps it low (approximate)",
+        h_dr=[("Digital sales", "most retail sales made in the app and on the web"),
+              ("Fewer branches", "closures in Spain as customers moved to the app"),
+              ("Mexico's revenue", "wide spreads lift revenue over the cost base")],
+        h_big="≈ 40%", h_bigl="cost-to-income", h_typn="≈ 50%", h_typl="typical\nretail bank",
+        h_cmp="Operating costs per €100 of revenue", h_bars=["BBVA", "typical bank"],
+        h_gain="+€10 of profit\nper €100 of revenue",
         m_desc="Description: per 100 euros of loans, illustrative. Spain: interest 4.0, of which deposits 1.0, costs 1.2, credit losses 0.3, profit 1.5. "
                "Mexico: interest 13.0, of which deposits 5.0, costs 2.8, credit losses 3.0, profit 2.2.",
         m_t="Per €100 of loans a year (€, illustrative)",
@@ -367,13 +419,17 @@ W_BNK = {
         r_r=[("Margen de intereses antes", "40.000 × 4,5% − 36.000 × 1,0% = **1.440 M€**"),
              ("Margen de intereses después", "40.000 × 3,8% − 36.000 × 0,7% = **1.268 M€**"),
              ("Beneficio", "700 M€ → 528 M€: **−25%**"), ("Ratio de eficiencia", "50% → **54,7%**, mismos costes")],
-        h_desc="Descripción: cascada por cada 100 euros de ingresos de BBVA, aproximada: margen de intereses 71, comisiones 22, otros 7, ingresos "
-               "100; costes operativos menos 40, pérdidas crediticias y provisiones menos 18, beneficio antes de impuestos 42.",
-        h_t="BBVA: de 100 € de ingresos al beneficio antes de impuestos (aprox.)",
-        h_cols=["margen de\nintereses", "comisiones", "otros", "ingresos", "costes", "pérdidas\ncrediticias", "beneficio"],
-        h_r=[("Ratio de eficiencia", "40 / 100 = **40%**, típico 50%"), ("Coste del riesgo", "**18** de cada 100 €"),
-             ("Beneficio antes de impuestos", "**42**, típico 35")],
-        h_typ="típico 35",
+        h_desc="Descripción: el ratio de eficiencia de BBVA, cerca del 40 por ciento, frente a cerca del 50 por ciento en un banco minorista típico, "
+               "y tres cosas que lo mantienen bajo: la mayoría de las ventas minoristas se hacen en la app y la web, se cerraron oficinas en España "
+               "al pasar los clientes a la app, y los amplios diferenciales de México suben los ingresos sobre la misma base de costes. Diez puntos "
+               "menos son 10 euros más de beneficio por cada 100 euros de ingresos.",
+        h_t="El ratio de eficiencia de BBVA y lo que lo mantiene bajo (aprox.)",
+        h_dr=[("Ventas digitales", "la mayoría de las ventas minoristas, en la app y la web"),
+              ("Menos oficinas", "cierres en España al pasar los clientes a la app"),
+              ("Ingresos de México", "diferenciales amplios suben los ingresos sobre los costes")],
+        h_big="≈ 40%", h_bigl="ratio de eficiencia", h_typn="≈ 50%", h_typl="banco minorista\ntípico",
+        h_cmp="Costes operativos por cada 100 € de ingresos", h_bars=["BBVA", "banco típico"],
+        h_gain="+10 € de beneficio\npor cada 100 € de ingresos",
         m_desc="Descripción: por cada 100 euros de préstamos, ilustrativo. España: intereses 4,0, de los que depósitos 1,0, costes 1,2, pérdidas "
                "crediticias 0,3 y beneficio 1,5. México: intereses 13,0, de los que depósitos 5,0, costes 2,8, pérdidas crediticias 3,0 y beneficio 2,2.",
         m_t="Por cada 100 € de préstamos al año (€, ilustrativo)",
@@ -409,32 +465,31 @@ def bk_rates(L):
 
 
 def bk_hundred(L):
-    """BBVA: the framework's €100-of-revenue waterfall with BBVA's approximate shares, against the typical retail bank."""
+    """BBVA: one big number, its cost-to-income ratio, with the three drivers that keep it low, and against the typical retail bank."""
     w = W_BNK[L]
     s = Svg(640, 300, w["h_desc"])
     s.text(20, 18, w["h_t"], size=11.5, bold=True, anchor="start")
-    base, k, bw = 240, 1.8, 40
-    xs = [26 + i * 54 for i in range(7)]
-    steps = [(0, 71, C["blue"], "71"), (71, 93, C["blue"], "+22"), (93, 100, C["blue"], "+7"), (0, 100, C["fg"], "100"),
-             (60, 100, C["red"], "−40"), (42, 60, C["red"], "−18"), (0, 42, C["green"], "42")]
-    for i, (lo, hi, c, lab) in enumerate(steps):
-        x = xs[i]
-        s.rect(x, base - hi * k, bw, (hi - lo) * k, fill=c, stroke=c, rx=2, opacity=0.9)
-        s.text(x + bw / 2, base - hi * k - 6, lab, size=10.5, bold=True, color="red" if c == C["red"] else "green" if c == C["green"] else "fg")
-        s.text(x + bw / 2, base + 14, w["h_cols"][i], size=9, color="muted")
-        if i < 6:
-            lvl = hi if i < 4 else lo
-            s.line(x + bw, base - lvl * k, xs[i + 1], base - lvl * k, color="muted", dash=True, sw=1)
-    y35 = base - 35 * k
-    s.line(xs[6] - 8, y35, xs[6] + bw + 8, y35, color="orange", sw=1.6, dash=True)
-    s.text(xs[6] - 11, y35 + 4, w["h_typ"], size=9.5, color="orange", anchor="end", bold=True)
-    s.line(20, base, 400, base, color="muted")
-    for i, (h, f) in enumerate(w["h_r"]):
-        yy = 46 + i * 56
-        s.circle(474, yy + 8, 9, tone="solid_" + ("blue" if i < 2 else "green"), text=str(i + 1), size=10, bold=True)
-        for j, ln in enumerate(wrap(h, 125, 10, True)):
-            s.text(490, yy + 12 + j * 13, ln, size=10, bold=True, color="blue" if i < 2 else "green", anchor="start")
-        s.text(490, yy + 12 + 13 * len(wrap(h, 125, 10, True)) + 3, f, size=10, anchor="start")
+    bx, by, bw_, bh = 330, 58, 150, 112          # the big number
+    for i, (t, b) in enumerate(w["h_dr"]):
+        y = 32 + i * 56
+        s.box(20, y, 236, 48, b, title=t, tone="blue", size=10, title_size=10.5)
+        s.arrow(258, y + 24, bx - 4, by + 28 + i * 28, color="blue", sw=1.4)
+    s.rect(bx, by, bw_, bh, fill=C["blue"], stroke=C["blue"], rx=10)
+    s.text(bx + bw_ / 2, by + 58, w["h_big"], size=38, bold=True, color="white")
+    s.text(bx + bw_ / 2, by + 86, w["h_bigl"], size=12, bold=True, color="white")
+    s.text(560, by + 52, w["h_typn"], size=24, bold=True, color="muted")
+    s.text(560, by + 74, w["h_typl"], size=10, color="muted")
+    s.text(500, by + 58, "vs", size=11, color="muted")
+    # the comparison: operating costs per €100 of revenue
+    s.text(20, 214, w["h_cmp"], size=10.5, bold=True, anchor="start")
+    x0, k = 120, 7.0
+    for j, (lab, v, c) in enumerate([(w["h_bars"][0], 40, C["blue"]), (w["h_bars"][1], 50, "#8d99ab")]):
+        y = 224 + j * 28
+        s.text(x0 - 8, y + 14, lab, size=10, bold=j == 0, anchor="end")
+        s.rect(x0, y, v * k, 20, fill=c, stroke=c, rx=2, opacity=0.9)
+        s.text(x0 + v * k - 6, y + 14, eur(L, v), size=10.5, bold=True, anchor="end", color="white")
+    s.rect(x0 + 40 * k, 224, 10 * k, 20, fill=C["green_s"], stroke=C["green"], rx=2, dash=True)
+    s.text(x0 + 50 * k + 12, 248, w["h_gain"], size=10, bold=True, color="green", anchor="start", valign="middle")
     return s.render()
 
 
@@ -471,15 +526,15 @@ def bk_mexico(L):
 # reinsurance €80m, staff, IT and administration €144m, a float of €1,200m earning 3%.
 W_INS = {
     "en": dict(
-        c_desc="Description: where 800 million euros of premiums go in an illustrative Mapfre non-life book: claims 536 (67 percent), commissions to "
-               "agents and brokers and reinsurance 80 (10 percent), staff, IT and administration 144 (18 percent), underwriting result 40 (5 percent). "
-               "Combined ratio 95 percent.",
-        c_t="€800m of premiums in an illustrative Mapfre non-life book (€m)",
-        c_seg=["claims €536m", "€80m", "€144m", "€40m"],
-        c_leg=["claims", "commissions, reinsurance", "staff, IT, admin", "underwriting result"],
-        c_loss="loss ratio 67%", c_exp="expense ratio 28%", c_comb="combined ratio 95%",
-        c_r=[("Loss ratio", "536 / 800 = **67%**"), ("Expense ratio", "(80 + 144) / 800 = **28%**"),
-             ("Combined ratio", "67% + 28% = **95%**"), ("Underwriting result", "100% − 95% = **€40m**")],
+        c_desc="Description: the combined ratio of the illustrative Mapfre book quarter by quarter. Claim costs rise 8 percent over a year while "
+               "premiums stay at last year's price, so the combined ratio climbs from 95 to about 100 percent; premiums then rise 6 percent as "
+               "policies renew and bring it back to about 95 percent.",
+        c_t="Combined ratio of the illustrative book, quarter by quarter (%)",
+        c_q="Q%d", c_up="claim costs +8% in a year", c_down="premiums +6% at renewal", c_zone="underwriting loss",
+        c_r=[("Claims first", "repair costs +8%: loss ratio 67% → **72%**", "red"),
+             ("Premiums later", "repriced only at renewal: **a year's lag**", "orange"),
+             ("Worst quarter", "combined ratio **100.4%**: no profit", "red"),
+             ("After +6% at renewal", "back to **94.7%**", "green")],
         f_desc="Description: two bars for the same illustrative Mapfre book. Revenue 836 million euros: premiums 800 and investment income 36, "
                "4 percent. Profit 76 million: underwriting 40 and investment income on the float 36, 47 percent.",
         f_t="The same book: revenue and profit, split (€m)",
@@ -496,15 +551,15 @@ W_INS = {
         p_cr="combined", p_uw="underwriting",
     ),
     "es": dict(
-        c_desc="Descripción: a dónde van 800 millones de euros de primas en una cartera de no vida ilustrativa de Mapfre: siniestros 536 (67 por "
-               "ciento), comisiones de agentes y corredores y reaseguro 80 (10 por ciento), plantilla, sistemas y administración 144 (18 por ciento), "
-               "resultado técnico 40 (5 por ciento). Ratio combinado del 95 por ciento.",
-        c_t="800 M€ de primas en una cartera de no vida ilustrativa de Mapfre (M€)",
-        c_seg=["siniestros 536 M€", "80 M€", "144 M€", "40 M€"],
-        c_leg=["siniestros", "comisiones, reaseguro", "plantilla, sistemas", "resultado técnico"],
-        c_loss="siniestralidad 67%", c_exp="ratio de gastos 28%", c_comb="ratio combinado 95%",
-        c_r=[("Siniestralidad", "536 / 800 = **67%**"), ("Ratio de gastos", "(80 + 144) / 800 = **28%**"),
-             ("Ratio combinado", "67% + 28% = **95%**"), ("Resultado técnico", "100% − 95% = **40 M€**")],
+        c_desc="Descripción: el ratio combinado de la cartera ilustrativa de Mapfre, trimestre a trimestre. El coste de los siniestros sube un 8 "
+               "por ciento en un año mientras las primas siguen al precio del año anterior, así que el ratio combinado sube del 95 a cerca del 100 "
+               "por ciento; después las primas suben un 6 por ciento al renovarse las pólizas y lo devuelven a cerca del 95 por ciento.",
+        c_t="Ratio combinado de la cartera ilustrativa, trimestre a trimestre (%)",
+        c_q="T%d", c_up="siniestros +8% en un año", c_down="primas +6% al renovar", c_zone="pérdida técnica",
+        c_r=[("Primero los siniestros", "reparaciones +8%: siniestralidad **72%**", "red"),
+             ("Después las primas", "se revisan al renovar: **un año de retraso**", "orange"),
+             ("Peor trimestre", "ratio combinado **100,4%**: sin beneficio", "red"),
+             ("Tras el +6% al renovar", "vuelve al **94,7%**", "green")],
         f_desc="Descripción: dos barras de la misma cartera ilustrativa de Mapfre. Ingresos de 836 millones de euros: primas 800 e ingresos "
                "financieros 36, un 4 por ciento. Beneficio de 76 millones: resultado técnico 40 e ingresos financieros del float 36, un 47 por ciento.",
         f_t="La misma cartera: ingresos y beneficio, desglosados (M€)",
@@ -525,19 +580,43 @@ W_INS = {
 
 
 def ins_ratio(L):
-    """Mapfre: where €800m of premiums go, read as loss ratio + expense ratio = combined ratio (worked example 2, illustrative)."""
+    """Mapfre: the combined ratio quarter by quarter when claim costs rise 8% in a year and premiums are repriced only at renewal,
+    then rise 6% (worked example 2's book: claims 67, costs 28 per 100 of premium; costs held flat)."""
     w = W_INS[L]
     s = Svg(640, 300, w["c_desc"])
     s.text(20, 18, w["c_t"], size=11.5, bold=True, anchor="start")
-    x0, wb = 20, 600
-    cols = [C["red"], C["orange"], C["blue"], C["green"]]
-    e = hseg(s, x0, 62, wb, 36, [(lab, v, c) for lab, v, c in zip(w["c_seg"], [536, 80, 144, 40], cols)], size=10.5)
-    brace(s, e[0], e[1], 58, w["c_loss"], color="red", up=True)
-    brace(s, e[1], e[3], 58, w["c_exp"], color="blue", up=True)
-    brace(s, e[0], e[3], 102, w["c_comb"], color="fg")
-    s.text(e[4], 116, "5%", size=10.5, bold=True, color="green", anchor="end")
-    s.legend(20, 148, [(t, lab) for t, lab in zip(["red", "orange", "blue", "green"], w["c_leg"])], size=9.5, gap=12)
-    nrows(s, 20, 170, 600, [(a, b, "green" if i == 3 else "blue") for i, (a, b) in enumerate(w["c_r"])], rh=60, cols=2, size=10.5)
+    claims = [1.00, 1.02, 1.04, 1.06, 1.08, 1.08, 1.08, 1.08]
+    prem = [1.00, 1.00, 1.00, 1.00, 1.00, 1.02, 1.04, 1.06]
+    cr = [(0.67 * c + 0.28) / p * 100 for c, p in zip(claims, prem)]
+    x0, x1, yb, yt = 58, 358, 230, 44           # 8 quarters; 92% to 102%
+
+    def X(i):
+        return x0 + (x1 - x0) * i / 7.0
+
+    def Y(v):
+        return yb - (yb - yt) * (v - 92) / 10.0
+    s.rect(x0, yt, x1 - x0, Y(100) - yt, fill=C["red_s"], stroke="none", rx=0)
+    s.text(x1 - 4, yt + 14, w["c_zone"], size=9.5, color="red", anchor="end", bold=True)
+    for v in (92, 94, 96, 98, 100, 102):
+        s.line(x0, Y(v), x1, Y(v), color="red" if v == 100 else "light", sw=1.4 if v == 100 else 1, dash=v == 100)
+        s.text(x0 - 6, Y(v) + 4, "%d%%" % v, size=9.5, color="red" if v == 100 else "muted", anchor="end", bold=v == 100)
+    s.line(x0, yb, x1, yb, color="muted")
+    for i in range(8):
+        s.text(X(i), yb + 15, w["c_q"] % (i + 1), size=9.5, color="muted")
+    s.path("M" + " L".join("%.1f,%.1f" % (X(i), Y(v)) for i, v in enumerate(cr)), color=C["blue"], sw=2.6)
+    for i, v in enumerate(cr):
+        hi = v > 100
+        s.circle(X(i), Y(v), 4.5 if hi else 3.5, fill=C["red"] if hi else C["blue"], stroke=C["red"] if hi else C["blue"])
+        if i in (0, 4, 7):
+            dx, anc = {0: (6, "start"), 4: (0, "middle"), 7: (-6, "end")}[i]
+            s.text(X(i) + dx, Y(v) - 10 if i == 4 else Y(v) + 17, n(L, v, 1) + "%", size=10, bold=True, anchor=anc,
+                   color="red" if hi else "blue")
+    # the two phases under the axis
+    s.arrow(X(0), yb + 32, X(4), yb + 32, color="red", sw=1.6)
+    s.text((X(0) + X(4)) / 2, yb + 48, w["c_up"], size=9.5, color="red", bold=True)
+    s.arrow(X(4), yb + 32, X(7), yb + 32, color="green", sw=1.6)
+    s.text((X(4) + X(7)) / 2, yb + 48, w["c_down"], size=9.5, color="green", bold=True)
+    nrows(s, 385, 42, 240, w["c_r"], rh=54, size=10)
     return s.render()
 
 
@@ -1058,7 +1137,7 @@ W_PHA = {
         g_bars=[("Sales losing exclusivity, 2025–2030", 17, "red", "−17"), ("Seagen: risk-adjusted 2030 sales", 10, "green", "+10 or more"),
                 ("Left for launches and other deals", 7, "orange", "≈ 7")],
         g_r=[("Price paid for Seagen", "about **$43bn** (2023)"), ("Risk-adjusted sales", "probability of success × sales"),
-             ("Why buy, not build", "a pipeline now, not in ten years"), ("So", "the gap is filled by **buying** (7.5.1)", "green")],
+             ("Why buy, not build", "a pipeline now, not in ten years"), ("So", "the gap is filled by **buying**", "green")],
     ),
     "es": dict(
         f_desc="Descripción: la cronología de un fármaco desde el descubrimiento (3 a 6 años), la fase preclínica (1 a 2) y tres fases clínicas (6 a 8) "
@@ -1092,7 +1171,7 @@ W_PHA = {
         g_bars=[("Ventas que pierden la exclusividad, 2025–2030", 17, "red", "−17"), ("Seagen: ventas de 2030 ajustadas por riesgo", 10, "green",
                  "+10 o más"), ("Lo que queda para lanzamientos y otras compras", 7, "orange", "≈ 7")],
         g_r=[("Precio pagado por Seagen", "unos **43.000 M$** (2023)"), ("Ventas ajustadas por riesgo", "probabilidad de éxito × ventas"),
-             ("Por qué comprar y no crear", "una cartera hoy, no dentro de diez años"), ("Por tanto", "el hueco se llena **comprando** (7.5.1)", "green")],
+             ("Por qué comprar y no crear", "una cartera hoy, no dentro de diez años"), ("Por tanto", "el hueco se llena **comprando**", "green")],
     ),
 }
 
@@ -1217,24 +1296,25 @@ W_RET = {
         f_models=[("Own stores", "the chain keeps the whole store margin and carries the rent, staff and stock risk"),
                   ("Franchise", "the franchisor earns a royalty on sales plus rent or fees; the franchisee runs the store and its risk"),
                   ("Marketplace", "the platform sells other sellers' goods for a commission and logistics fees, with no stock of its own")],
-        t_desc="Description: one Mercadona store through the sales tree, illustrative: 3,000 visitors a day, 95 percent buy, 2,850 buyers, an average "
-               "ticket of 27 euros, about 77,000 euros a day; about 24 million euros a store a year and about 38 billion for 1,600 stores.",
-        t_t="One Mercadona store through the sales tree (illustrative)",
-        t_box=[("Footfall", "3,000 visitors a day"), ("Conversion", "≈ 95% buy"), ("Buyers", "≈ 2,850 a day"), ("Ticket", "≈ €27 average"),
-               ("Sales", "≈ €77,000 a day")],
-        t_year="× about 310 days (Monday to Saturday) ≈ €24m a store; × about 1,600 stores ≈ €38bn a year",
-        t_r=[("Footfall: the weekly shop, close to home", "neighbourhood stores, the same visit every week", "blue"),
-             ("Conversion ≈ 95%: almost every visitor buys", "a fashion store converts about 20%: its lever, not this one", "orange"),
-             ("Ticket: the whole basket in one store", "fresh food and own brands in every aisle; online for big baskets", "blue")],
-        t_note="Growth comes from more visits, bigger baskets and more stores, not from converting the people who already come in.",
-        e_desc="Description: where 100 euros of Mercadona's sales go, illustrative: 74 for the goods sold, 12 staff, 5 stores and energy, 5.50 logistics "
-               "and other costs, 3.50 profit. Right, profit on the stock: 3.5 percent turned about 20 times a year against 12 percent turned 4 times "
-               "in a fashion chain.",
-        e_t="Mercadona: where €100 of sales go, and why a thin margin pays (illustrative)",
-        e_lab=["€74 goods sold (gross margin €26)", "€12 staff", "€5 stores, energy", "€5.50 logistics, other", "€3.50 profit"],
+        t_desc="Description: a fashion store and a Mercadona store as funnels, illustrative. Fashion: 1,000 visitors a day, 20 percent buy, 200 "
+               "buyers at 30 euros, 6,000 euros a day; one more point of conversion adds 300 euros, 5 percent. Mercadona: 3,000 visitors, 95 percent "
+               "buy, 2,850 buyers at 27 euros, about 77,000 euros a day; one more point of conversion adds about 810 euros, 1 percent, with 5 points "
+               "left. Mercadona grows on visits, the basket and new stores.",
+        t_t="Visitors, buyers and sales a day in two formats (illustrative)",
+        t_fmt=[("A fashion store", 1000, 0.20, 30, "orange"), ("A Mercadona store", 3000, 0.95, 27, "blue")],
+        t_vis="%s visitors", t_buy="%s buyers (%s%%)", t_lost="%s leave without buying", t_sales="× %s ticket = **%s** a day",
+        t_lev=[("Its lever: conversion", "+1 point = +€300 a day: **+5%**"),
+               ("Its levers: visits and the basket", "+1 point of conversion = +€810: **+1%**")],
+        t_note="Almost everyone who walks into Mercadona buys: it grows with the weekly visit, the basket and new stores.",
+        t_year="× about 310 days × about 1,600 stores ≈ €38bn a year",
+        e_desc="Description: profit a year on 100 euros of stock drawn as the area of a rectangle: the margin per 100 euros of sales (height) times "
+               "the stock turns a year (width). A fashion chain: 12 euros × 4 turns = 48 euros, a tall, narrow rectangle. Mercadona: 3.50 euros × 20 "
+               "turns = 70 euros, a flat, wide one.",
+        e_t="Profit a year on €100 of stock = margin × turns (illustrative)",
+        e_x="stock turns a year →", e_y="↑ margin per €100 of sales (€)", e_fash="fashion", e_merc="Mercadona",
         e_r=[("Profit per €100 of sales", "Mercadona ≈ **€3.50**; a fashion chain ≈ €12", "blue"),
              ("Stock turns a year", "Mercadona ≈ **20**; a fashion chain ≈ 4", "blue"),
-             ("Profit a year per €100 of stock", "20 × 3.5 ≈ **€70**; fashion 4 × 12 ≈ €48", "green"),
+             ("Profit a year per €100 of stock", "the area: **€70** against €48", "green"),
              ("And the cash", "shoppers pay before suppliers are paid", "green")],
         d_desc="Description: three choices of Mercadona and the costs they remove: everyday low prices without promotions give steady demand, less "
                "waste and no promotion leaflets; own brands from long-term suppliers remove brand advertising and give suppliers secure volume; a "
@@ -1247,7 +1327,7 @@ W_RET = {
               "no brand advertising in the price; suppliers invest beside it because the volume is secure",
               "more sales per item: faster stock turns, simpler stores and logistics, buying in bigger lots"],
         d_res=("Lower cost per €100", "funds low prices, which bring the weekly shop back: more visits and bigger baskets"),
-        d_note="Cost leadership (6.1.1) built activity by activity in the value chain (4.2.1): each choice removes a cost the shopper does not value.",
+        d_note="Cost leadership built activity by activity in the value chain: each choice removes a cost the shopper does not value.",
     ),
     "es": dict(
         f_desc="Descripción: a la izquierda, el árbol de ventas de una tienda: ventas por tienda igual a afluencia por conversión por ticket medio, por "
@@ -1264,25 +1344,25 @@ W_RET = {
         f_models=[("Tiendas propias", "la cadena se queda todo el margen de la tienda y asume el riesgo de alquiler, personal y stock"),
                   ("Franquicia", "el franquiciador cobra un royalty sobre las ventas más alquiler o cuotas; el franquiciado gestiona la tienda y su riesgo"),
                   ("Marketplace", "la plataforma vende productos de otros a cambio de una comisión y tarifas logísticas, sin stock propio")],
-        t_desc="Descripción: una tienda de Mercadona por el árbol de ventas, ilustrativo: 3.000 visitantes al día, compra el 95 por ciento, 2.850 "
-               "compradores, un ticket medio de 27 euros, unos 77.000 euros al día; unos 24 millones de euros por tienda al año y unos 38.000 millones "
-               "con 1.600 tiendas.",
-        t_t="Una tienda de Mercadona por el árbol de ventas (ilustrativo)",
-        t_box=[("Afluencia", "3.000 visitas al día"), ("Conversión", "≈ 95% compra"), ("Compradores", "≈ 2.850 al día"),
-               ("Ticket", "≈ 27 € de media"), ("Ventas", "≈ 77.000 € al día")],
-        t_year="× unos 310 días (de lunes a sábado) ≈ 24 M€ por tienda; × unas 1.600 tiendas ≈ 38 mil M€ al año",
-        t_r=[("Afluencia: la compra semanal, cerca de casa", "supermercados de barrio, la misma visita cada semana", "blue"),
-             ("Conversión ≈ 95%: casi todo visitante compra", "una tienda de moda convierte cerca del 20%: es su palanca, no esta", "orange"),
-             ("Ticket: la cesta entera en una sola tienda", "fresco y marcas propias en cada pasillo; online para cestas grandes", "blue")],
-        t_note="Crece con más visitas, cestas más grandes y más tiendas, no convirtiendo a quien ya entra.",
-        e_desc="Descripción: a dónde van 100 euros de ventas de Mercadona, ilustrativo: 74 de la mercancía vendida, 12 de personal, 5 de tiendas y "
-               "energía, 5,50 de logística y otros costes, 3,50 de beneficio. A la derecha, el beneficio sobre el stock: un 3,5 por ciento que rota "
-               "unas 20 veces al año frente a un 12 por ciento que rota 4 veces en una cadena de moda.",
-        e_t="Mercadona: a dónde van 100 € de ventas y por qué un margen fino rinde (ilustrativo)",
-        e_lab=["74 € mercancía vendida (margen bruto 26 €)", "12 € personal", "5 € tiendas, energía", "5,50 € logística, otros", "3,50 € beneficio"],
-        e_r=[("Beneficio por 100 € de ventas", "Mercadona ≈ **3,50 €**; una cadena de moda ≈ 12 €", "blue"),
-             ("Rotaciones del stock al año", "Mercadona ≈ **20**; una cadena de moda ≈ 4", "blue"),
-             ("Beneficio anual por 100 € de stock", "20 × 3,5 ≈ **70 €**; moda 4 × 12 ≈ 48 €", "green"),
+        t_desc="Descripción: una tienda de moda y una tienda de Mercadona como embudos, ilustrativo. Moda: 1.000 visitas al día, compra el 20 por "
+               "ciento, 200 compradores a 30 euros, 6.000 euros al día; un punto más de conversión suma 300 euros, un 5 por ciento. Mercadona: 3.000 "
+               "visitas, compra el 95 por ciento, 2.850 compradores a 27 euros, unos 77.000 euros al día; un punto más de conversión suma unos 810 "
+               "euros, un 1 por ciento, y solo quedan 5 puntos. Mercadona crece con visitas, cesta y tiendas nuevas.",
+        t_t="Visitas, compradores y ventas al día en dos formatos (ilustrativo)",
+        t_fmt=[("Una tienda de moda", 1000, 0.20, 30, "orange"), ("Una tienda de Mercadona", 3000, 0.95, 27, "blue")],
+        t_vis="%s visitas", t_buy="%s compran (%s%%)", t_lost="%s se van sin comprar", t_sales="× %s de ticket = **%s** al día",
+        t_lev=[("Su palanca: la conversión", "+1 punto = +300 € al día: **+5%**"),
+               ("Sus palancas: visitas y cesta", "+1 punto de conversión = +810 €: **+1%**")],
+        t_note="Casi todo el que entra en Mercadona compra: crece con la visita semanal, la cesta y las tiendas nuevas.",
+        t_year="× unos 310 días × unas 1.600 tiendas ≈ 38 mil M€ al año",
+        e_desc="Descripción: el beneficio anual sobre 100 euros de stock dibujado como el área de un rectángulo: el margen por cada 100 euros de "
+               "ventas (altura) por las rotaciones del stock al año (anchura). Una cadena de moda: 12 euros × 4 rotaciones = 48 euros, un rectángulo "
+               "alto y estrecho. Mercadona: 3,50 euros × 20 rotaciones = 70 euros, uno bajo y ancho.",
+        e_t="Beneficio anual sobre 100 € de stock = margen × rotaciones (ilustrativo)",
+        e_x="rotaciones del stock al año →", e_y="↑ margen por cada 100 € de ventas (€)", e_fash="moda", e_merc="Mercadona",
+        e_r=[("Beneficio por 100 € de ventas", "Mercadona ≈ **3,50 €**; moda ≈ 12 €", "blue"),
+             ("Rotaciones del stock al año", "Mercadona ≈ **20**; moda ≈ 4", "blue"),
+             ("Beneficio anual por 100 € de stock", "el área: **70 €** frente a 48 €", "green"),
              ("Y la caja", "el cliente paga antes de que cobre el proveedor", "green")],
         d_desc="Descripción: tres decisiones de Mercadona y los costes que eliminan: precios siempre bajos sin promociones dan una demanda estable, menos "
                "mermas y ningún folleto; las marcas propias de proveedores a largo plazo eliminan la publicidad de marca y aseguran el volumen al "
@@ -1296,7 +1376,7 @@ W_RET = {
               "sin publicidad de marca en el precio; el proveedor invierte a su lado porque tiene el volumen asegurado",
               "más ventas por artículo: rotación más rápida, tiendas y logística más simples, compras en lotes mayores"],
         d_res=("Menor coste por 100 €", "paga precios bajos, que traen de vuelta la compra semanal: más visitas y cestas mayores"),
-        d_note="Liderazgo en costes (6.1.1) construido actividad a actividad en la cadena de valor (4.2.1): cada decisión quita un coste que el cliente no valora.",
+        d_note="Liderazgo en costes construido actividad a actividad en la cadena de valor: cada decisión quita un coste que el cliente no valora.",
     ),
 }
 
@@ -1343,41 +1423,65 @@ def rt_frame(L):
 
 
 def rt_tree(L):
-    """Mercadona: one store through the sales tree, then the chain's year; the levers are visits and ticket, not conversion."""
+    """Mercadona against a fashion store: two funnels from visitors to buyers to sales a day, and what one more point of conversion
+    is worth in each (illustrative)."""
     w = W_RET[L]
-    s = Svg(640, 300, w["t_desc"])
+    s = Svg(640, 276, w["t_desc"])
     s.text(20, 18, w["t_t"], size=11.5, bold=True, anchor="start")
-    bw, gap = 104, 20
-    ops = ["×", "=", "×", "="]
-    for i, (t, b) in enumerate(w["t_box"]):
-        x = 20 + i * (bw + gap)
-        tone = "solid_blue" if i == 4 else ("grey" if i == 2 else ("purple" if i == 1 else "blue"))
-        s.box(x, 32, bw, 52, b, title=t, tone=tone, size=10, title_size=10.5)
-        if i < 4:
-            s.text(x + bw + gap / 2, 58, ops[i], size=14, bold=True, color="blue", valign="middle")
-    s.text(620, 104, w["t_year"], size=10, color="muted", anchor="end")
-    nrows(s, 20, 128, 600, w["t_r"], rh=44, size=10.5)
-    for i, ln in enumerate(wrap(w["t_note"], 560, 10.5, True)):
-        s.text(20, 274 + i * 15, ln, size=10.5, color="fg", anchor="start", bold=True)
+    for j, ((name, vis, conv, tk, tone), (lt, lb)) in enumerate(zip(w["t_fmt"], w["t_lev"])):
+        x0, W = 20 + j * 310, 290
+        cx = x0 + W / 2
+        c = C[tone]
+        s.text(x0, 42, name, size=11, bold=True, color=tone, anchor="start")
+        s.rect(x0, 50, W, 26, fill="#8d99ab", stroke="#8d99ab", rx=3)
+        s.text(cx, 63, w["t_vis"] % n(L, vis), size=10.5, bold=True, color="white", valign="middle")
+        bw = W * conv
+        s.polygon([(x0, 76), (x0 + W, 76), (cx + bw / 2, 104), (cx - bw / 2, 104)], fill=C["light"], stroke="none")
+        s.rect(cx - bw / 2, 104, bw, 26, fill=c, stroke=c, rx=3)
+        buy = w["t_buy"] % (n(L, vis * conv), n(L, conv * 100))
+        if text_width(buy, 10.5, True) + 10 < bw:
+            s.text(cx, 117, buy, size=10.5, bold=True, color="white", valign="middle")
+        else:
+            s.text(cx + bw / 2 + 8, 117, buy, size=10.5, bold=True, color=tone, anchor="start", valign="middle")
+        lost = w["t_lost"] % n(L, vis * (1 - conv))
+        s.text(x0 + W - 4, 90, lost, size=9.5, color="red", anchor="end", bold=True, valign="middle")
+        s.text(cx, 152, w["t_sales"] % (eur(L, tk), eur(L, round(vis * conv * tk, -3) if j else vis * conv * tk)), size=10.5)
+        s.box(x0, 164, W, 50, lb, title=lt, tone=tone, size=10, title_size=10.5)
+    for i, ln in enumerate(wrap(w["t_note"], 600, 10.5, True)):
+        s.text(20, 240 + i * 15, ln, size=10.5, bold=True, anchor="start")
+    s.text(620, 264, w["t_year"], size=10, color="muted", anchor="end")
     return s.render()
 
 
 def rt_euro(L):
-    """Mercadona: where €100 of sales go (illustrative) and profit on the stock, margin × turns, against a fashion chain."""
+    """Mercadona against a fashion chain: profit a year on €100 of stock as the area of margin (height) × stock turns (width)."""
     w = W_RET[L]
     s = Svg(640, 300, w["e_desc"])
     s.text(20, 18, w["e_t"], size=11.5, bold=True, anchor="start")
-    base, k, x, bw = 282, 2.3, 40, 64
-    vals = [74, 12, 5, 5.5, 3.5]
-    tops = vstack(s, x, base, bw, k, [(v, c, None) for v, c in zip(vals, RET_COLS)])
-    mids = [t + v * k / 2 for t, v in zip(tops, vals)]
-    s.text(x + bw / 2, mids[0] + 4, "74", size=11, bold=True, color="white")
-    s.text(x + bw / 2, mids[1] + 4, "12", size=10, bold=True, color="white")
-    ly = [mids[0], mids[1], 84, 66, 48]
-    for i, (lab, m, yy) in enumerate(zip(w["e_lab"], mids, ly)):
-        s.line(x + bw + 2, m, x + bw + 12, yy, color="muted", sw=1)
-        s.text(x + bw + 15, yy + 4, lab, size=10, anchor="start", bold=i == 4, color="green" if i == 4 else "fg")
-    nrows(s, 330, 44, 290, w["e_r"], rh=58, size=10)
+    x0, yb, kx, ky = 56, 250, 13.6, 13.4         # 0–22 turns, 0–14 € of margin
+
+    def X(t):
+        return x0 + t * kx
+
+    def Y(m):
+        return yb - m * ky
+    s.rect(X(0), Y(3.5), 20 * kx, 3.5 * ky, fill=C["green"], stroke=C["green"], rx=0, opacity=0.8)
+    s.rect(X(0), Y(12), 4 * kx, 12 * ky, fill=C["orange"], stroke=C["orange"], rx=0, opacity=0.7)
+    s.line(x0, yb, X(22), yb, color="muted")
+    s.line(x0, yb, x0, Y(14), color="muted")
+    for t in (4, 10, 20):
+        s.line(X(t), yb, X(t), yb + 4, color="muted")
+        s.text(X(t), yb + 15, str(t), size=9.5, color="muted")
+    for m, lab in ((3.5, n(L, 3.5, 2)), (12, "12")):
+        s.line(x0 - 4, Y(m), x0, Y(m), color="muted")
+        s.text(x0 - 6, Y(m) + 4, lab, size=9.5, color="muted", anchor="end")
+    s.text(X(22), yb + 31, w["e_x"], size=10, color="muted", anchor="end")
+    s.text(x0 - 30, Y(14) - 6, w["e_y"], size=10, color="muted", anchor="start")
+    s.text(X(2), Y(9.6), w["e_fash"], size=10, bold=True, color="white")
+    s.text(X(2), Y(8.2), "12 × 4", size=10.5, bold=True, color="white")
+    s.text(X(2), Y(6.8), "= " + eur(L, 48), size=11, bold=True, color="white")
+    s.text(X(12.5), Y(1.75) + 4, "%s: %s × 20 = %s" % (w["e_merc"], n(L, 3.5, 2), eur(L, 70)), size=10.5, bold=True, color="white")
+    nrows(s, 362, 44, 262, w["e_r"], rh=56, size=10)
     return s.render()
 
 
@@ -1519,18 +1623,17 @@ W_IND = {
         f_leg1="5 = logistics and warranty; plant = overheads and depreciation; 4 = R&D;",
         f_leg2="sales = sales, marketing and the installer programme",
         f_kpi="KPIs: lead time, warranty claims per 100 units, certified installers, plant OEE, service revenue",
-        # case: the value system filled with Termoibérica
-        c_desc="Description: Termoibérica's value system: compressors and heat exchangers bought in Asia and Europe, the Paterna plant, professional "
-               "distributors, 1,400 certified installers who choose and fit the brand, and homeowners and builders who rarely know it; Asian groups "
-               "about 20 percent cheaper and EU renovation subsidies. Below, four facts from the case.",
-        c_t="Termoibérica's value system (the class case, 2023)",
-        c_boxes=[("Suppliers", "compressors, exchangers: Asia, Europe"), ("Paterna plant", "920 staff; assembly, quality, R&D"),
-                 ("Distributors", "professional wholesalers"), ("1,400 installers", "certified, trained, loyal: they choose"),
-                 ("Homes, builders", "comfort and the bill; hardly know the brand")],
-        c_rival="Asian groups: prices ≈ 20% lower", c_subs="EU renovation subsidies",
-        c_loop1="training, certification, points programme", c_loop2="warranty, spare parts, service",
-        c_r=[("Through the channel", "**92%** of sales via installers, distributors"), ("Share of Iberia", "**23%** of the market"),
-             ("Sales and margin", "**€184m**, operating margin **9.8%**"), ("The moat", "**1,400** installers rivals cannot copy fast")],
+        # case: one big number, who chooses the brand, and what keeps the installers loyal
+        c_desc="Description: 92 percent of Termoibérica's sales go through installers and professional distributors, who choose the brand; the "
+               "other 8 percent go through other channels. Four things keep its 1,400 certified installers recommending it: training and "
+               "certification, a points programme, service with spare parts and short lead times, and a reliable product designed for the "
+               "Mediterranean climate. Result in 2023: 23 percent of the Iberian market, 184 million euros of sales and a 9.8 percent operating margin.",
+        c_t="Who chooses the brand at Termoibérica (the class case, 2023)",
+        c_big="92%", c_bigl="of sales go through\ninstallers and distributors", c_via="via the channel", c_other="other 8%",
+        c_why="What keeps 1,400 installers recommending it",
+        c_dr=[("Training and certification", "the company trains and certifies them"), ("Points programme", "rewards their loyalty"),
+              ("Service", "spare parts, warranty, short lead times"), ("A product they trust", "reliable, built for the Mediterranean climate")],
+        c_res="Result: 23% of the Iberian market, €184m of sales, 9.8% operating margin, while homeowners hardly know the brand",
         # case: matching the price
         p_desc="Description: worked example 5. A heat pump at 4,000 euros with 2,800 of variable cost leaves 1,200 of contribution; at 3,200 it leaves 400. "
                "Earning today's 48 million euros would then take 120,000 units instead of 40,000.",
@@ -1564,17 +1667,17 @@ W_IND = {
         f_leg1="personal = mano de obra directa; 5 = logística y garantías; planta = gastos generales y amortización;",
         f_leg2="4 = I+D; ventas = ventas, marketing y el programa de instaladores",
         f_kpi="KPI: plazo de entrega, reclamaciones por 100 equipos, instaladores certificados, OEE, ingresos de servicio",
-        c_desc="Descripción: el sistema de valor de Termoibérica: compresores e intercambiadores comprados en Asia y Europa, la planta de Paterna, los "
-               "distribuidores profesionales, 1.400 instaladores certificados que eligen e instalan la marca y los hogares y promotores que rara vez la "
-               "conocen; grupos asiáticos cerca de un 20 por ciento más baratos y subvenciones europeas a la rehabilitación. Debajo, cuatro datos del caso.",
-        c_t="El sistema de valor de Termoibérica (el caso de clase, 2023)",
-        c_boxes=[("Proveedores", "compresores, intercambiadores: Asia, Europa"), ("Planta de Paterna", "920 empleados; montaje, calidad, I+D"),
-                 ("Distribuidores", "mayoristas profesionales"), ("1.400 instaladores", "certificados, formados, fieles: eligen ellos"),
-                 ("Hogares, promotores", "confort y factura; apenas conocen la marca")],
-        c_rival="grupos asiáticos: precios ≈ 20% más bajos", c_subs="subvenciones europeas",
-        c_loop1="formación, certificación, programa de puntos", c_loop2="garantía, recambios, servicio",
-        c_r=[("A través del canal", "el **92%** de las ventas"), ("Cuota en Iberia", "el **23%** del mercado"),
-             ("Ventas y margen", "**184 M€**, margen operativo del **9,8%**"), ("La barrera", "**1.400** instaladores difíciles de copiar")],
+        c_desc="Descripción: el 92 por ciento de las ventas de Termoibérica pasa por instaladores y distribuidores profesionales, que eligen la "
+               "marca; el otro 8 por ciento va por otros canales. Cuatro cosas hacen que sus 1.400 instaladores certificados la recomienden: la "
+               "formación y la certificación, un programa de puntos, el servicio con recambios y plazos cortos, y un producto fiable diseñado para el "
+               "clima mediterráneo. Resultado en 2023: el 23 por ciento del mercado ibérico, 184 millones de euros de ventas y un margen operativo "
+               "del 9,8 por ciento.",
+        c_t="Quién elige la marca en Termoibérica (el caso de clase, 2023)",
+        c_big="92%", c_bigl="de las ventas pasa por\ninstaladores y distribuidores", c_via="por el canal", c_other="otros 8%",
+        c_why="Qué hace que 1.400 instaladores la recomienden",
+        c_dr=[("Formación y certificación", "la empresa los forma y certifica"), ("Programa de puntos", "premia su fidelidad"),
+              ("Servicio", "recambios, garantía, plazos cortos"), ("Un producto de confianza", "fiable, pensado para el clima mediterráneo")],
+        c_res="Resultado: 23% del mercado ibérico, 184 M€ de ventas y 9,8% de margen operativo, aunque los hogares apenas conocen la marca",
         p_desc="Descripción: ejemplo resuelto 5. Una bomba de calor a 4.000 euros con 2.800 de coste variable deja 1.200 de contribución; a 3.200 deja 400. "
                "Ganar los 48 millones de euros de hoy exigiría entonces 120.000 equipos en lugar de 40.000.",
         p_t="Una bomba de calor, hoy y al precio de los rivales (€, ejemplo resuelto 5)",
@@ -1639,13 +1742,20 @@ def ind_frame(L):
 
 
 def ind_chain(L):
-    """Case: the value system filled with Termoibérica's facts."""
+    """Case: one big number, 92% of Termoibérica's sales chosen by a professional, with the four things that keep its installers loyal."""
     w = W_IND[L]
-    s = Svg(640, 300, w["c_desc"])
+    s = Svg(640, 272, w["c_desc"])
     s.text(10, 16, w["c_t"], size=11.5, bold=True, anchor="start")
-    yb = _ind_system(s, w["c_boxes"], w["c_rival"], w["c_subs"], w["c_loop1"], w["c_loop2"])
-    it = [x + (("orange",) if i in (0, 3) else ("blue",)) for i, x in enumerate(w["c_r"])]
-    nrows(s, 10, yb + 22, 620, it, rh=42, cols=2, size=10.5)
+    s.text(125, 92, w["c_big"], size=56, bold=True, color="orange")
+    s.text(125, 116, w["c_bigl"], size=10.5, color="fg")
+    e = hseg(s, 20, 156, 210, 22, [(w["c_via"], 92, C["orange"]), ("", 8, "#8d99ab")], size=10)
+    s.text(230, 194, w["c_other"], size=9.5, color="muted", anchor="end")
+    s.text(268, 42, w["c_why"], size=11, bold=True, anchor="start")
+    for i, (t, b) in enumerate(w["c_dr"]):
+        x, y = 268 + (i % 2) * 182, 52 + (i // 2) * 70
+        s.box(x, y, 172, 60, b, title=t, tone="blue", size=10, title_size=10.5)
+    s.arrow(264, 117, 236, 117, color="blue", sw=1.6)
+    s.box(10, 212, 620, 44, w["c_res"], tone="green", size=10.5, bold=True)
     return s.render()
 
 
@@ -1749,7 +1859,7 @@ W_CON = {
         x_rows=["as budgeted:\ncost €96.5m", "cost +2%:\n€98.4m", "cost +4%:\n€100.4m"],
         x_r=[("Price fixed at signing", "**€100m** for the whole works", "blue"), ("Budgeted cost", "€96.5m: margin **€3.5m (3.5%)**", "blue"),
              ("Cost +4%", "+€3.9m: margin **−€0.4m**", "red"), ("Who pays the overrun", "the **contractor**, not the client", "orange")],
-        x_note="Protections: contingency in the bid, price-revision clauses, joint ventures that share the risk (7.4.1).",
+        x_note="Protections: contingency in the bid, price-revision clauses, joint ventures that share the risk.",
         t_desc="Description: illustrative cash flows of a toll-road concession: minus 25 million euros a year in years 1 to 4 to build it, then tolls of 6 "
                "million in year 5 growing 3 percent a year to year 40. IRR about 7 percent and NPV at 6 percent about plus 15 million; with 20 percent "
                "less traffic, IRR about 5.6 percent and NPV about minus 5 million.",
@@ -1791,7 +1901,7 @@ W_CON = {
         x_rows=["según presupuesto:\ncoste 96,5 M€", "coste +2%:\n98,4 M€", "coste +4%:\n100,4 M€"],
         x_r=[("Precio cerrado al firmar", "**100 M€** por toda la obra", "blue"), ("Coste presupuestado", "96,5 M€: margen **3,5 M€ (3,5%)**", "blue"),
              ("Coste +4%", "+3,9 M€: margen **−0,4 M€**", "red"), ("Quién paga el sobrecoste", "la **constructora**, no el cliente", "orange")],
-        x_note="Protecciones: imprevistos en la oferta, cláusulas de revisión de precios, uniones temporales que reparten el riesgo (7.4.1).",
+        x_note="Protecciones: imprevistos en la oferta, cláusulas de revisión de precios, uniones temporales que reparten el riesgo.",
         t_desc="Descripción: flujos de caja ilustrativos de una concesión de autopista: menos 25 millones de euros al año entre los años 1 y 4 para "
                "construirla y después peajes de 6 millones en el año 5 que crecen un 3 por ciento al año hasta el año 40. TIR de cerca del 7 por ciento "
                "y VAN al 6 por ciento de unos más 15 millones; con un 20 por ciento menos de tráfico, TIR de cerca del 5,6 por ciento y VAN de unos menos 5 millones.",
@@ -1844,8 +1954,9 @@ def con_frame(L):
             x1 = 8 + i * (bw + gap) - gap
             s.arrow(x1 + 1, 277, x1 + gap - 2, 277, color="fg", sw=1.3, label=w["pub_lk"][i - 1], lsize=9.5)
     a, b = 8 + 3 * (bw + gap) + bw / 2, 8 + bw / 2
-    s.path("M%s,305 C%s,330 %s,330 %s,305" % (a, a, b, b), color="blue", sw=1.3, head="end", dash="4 3")
-    s.text(320, 332, w["pub_back"], size=9.5, color="blue")
+    # the loop back: down from the result, along under the chain, up into the objective
+    s.path("M%s,305 V312 Q%s,316 %s,316 H%s Q%s,316 %s,312 V307" % (a, a, a - 4, b + 4, b, b), color="blue", sw=1.3, head="end", dash="4 3")
+    s.text((a + b) / 2, 330, w["pub_back"], size=9.5, color="blue")
     return s.render()
 
 

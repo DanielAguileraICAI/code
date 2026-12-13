@@ -2,7 +2,7 @@
 Cases: El Bulli (2.1, 2.3, 2.4), Termoibérica, the course's fictional class case (2.2), Dropbox (2.5), Airbnb (2.6).
 El Bulli's euros per diner are illustrative and shared by 2.4: willingness to pay 1,000, price 250, cost 300, suppliers' floor 200,
 8,000 diners a season, €5m of capital at 8%."""
-from svg import Svg, C, TONES
+from svg import Svg, C, TONES, text_width, wrap
 from bilingual.common import money, num, pct, rows
 
 
@@ -50,22 +50,28 @@ W["en"].update(
     mv_q=["Why do we matter, and where do we want to be in ten years?", "What do we do, for whom, and on what advantage do we win?",
           "How do we act when no rule says what to do?", "What will we achieve, how much, and by when?"],
     mv_t=["Inspiring and long term, yet it rules some options out", "Names all three elements; could not belong to a rival",
-          "Few, and proved by decisions that cost something", "SMART (2.2.1), and traceable to the mission"],
+          "Few, and proved by decisions that cost something", "SMART, and traceable to the mission"],
     mv_axis="specific, short term   ↔   general, long term",
     mv_foot="Read down: each level makes the one above concrete. Read up: every objective traces back to the mission.",
     mv_desc="Description: the hierarchy of goals in four levels, purpose and vision, mission, values and strategic objectives, with the question each "
             "level answers and the test it must pass, from general and long term at the top to specific and short term at the bottom.",
-    # case: the chain
-    mc_h=["Level", "El Bulli, drafted from the case", "Evidence in the case"],
-    mc_b=["Push the limits of cooking through creativity, and be the reference laboratory of culinary innovation",
-          "Invent new dishes and techniques and serve them as a tasting menu to diners who travel for a unique experience",
-          "Creativity before customers; freedom; rigour; generosity in sharing",
-          "Measured by creative output: new dishes created and catalogued every season"],
-    mc_e=["Best restaurant in the world five times; techniques copied everywhere", "A new menu every season; about 2 million requests for 8,000 seats",
-          "Closed half the year to create; techniques published in catalogues", "1,846 dishes catalogued by 2011; covers stayed near 8,000"],
-    mc_foot="Every level points to creativity, not to covers: the chain is coherent.",
-    mc_desc="Description: El Bulli's hierarchy of goals drafted from the case: purpose and vision about creativity, a mission about inventing dishes for "
-            "diners who travel, values led by creativity first, and objectives measured by new dishes, each with the evidence from the case.",
+    # case: what the purpose rules out
+    pp_head=("Purpose and vision, drafted from the case",
+             "Push the limits of cooking through creativity, and be the reference laboratory of culinary innovation"),
+    pp_lt="Demand against seats, one season",
+    pp_big="1 seat for every 250 requests",
+    pp_sub="about 8,000 seats for about 2 million requests",
+    pp_leg=["a seat", "a request turned away"],
+    pp_rt="What the purpose rules out",
+    pp_out=[("✗  Serving the demand", "about 8,000 diners a season, and no more"),
+            ("✗  Opening all year", "about six months closed, creating in Barcelona"),
+            ("✗  A stable menu", "a new menu every season: 1,846 dishes by 2011"),
+            ("✗  Profit from the dining room", "it lost money; books and consulting paid")],
+    pp_keep=("✓  What it keeps", "creativity as the engine of cooking"),
+    pp_foot="“Be the best restaurant” rules out nothing; this purpose gives up four things a restaurant normally pursues.",
+    pp_desc="Description: El Bulli's purpose and vision drafted from the case; a grid of 250 dots with one filled shows one seat for every 250 "
+            "requests; beside it, the four things the purpose rules out, serving the demand, opening all year, a stable menu and profit from the "
+            "dining room, and what it keeps, creativity.",
     # case: the mission
     ms_cand="A candidate mission:  “To be the best restaurant in the world”",
     ms_bad=[("What it does ✗", "a ranking, not an activity: it says nothing of what El Bulli does"),
@@ -91,16 +97,16 @@ W["en"].update(
     va_desc="Description: two El Bulli values, creativity before customers and generosity in sharing, each followed by the decision it explains, what "
             "that decision costs and what it buys.",
     # case: 2011
-    ch_h=["Level", "Restaurant, to 2011", "Foundation, from 2011"],
+    ch_h=["Restaurant, to 2011", "Foundation, from 2011"], ch_date="30 July 2011",
     ch_rows=[("Purpose and vision", "Kept: creativity as the engine of cooking", None),
              ("Mission", "Invent dishes and serve them to about 8,000 diners a season",
               "Research creativity and share it with chefs, companies and the public"),
              ("Values", "Kept: creativity first; generosity in sharing", None),
              ("Objectives", "A new menu every season",
               "Research, archives and exhibitions; since 2023 the elBulli1846 museum-laboratory on the old site")],
-    ch_why="Why: the restaurant did not pay its way (2.4.1). The mission changed with the conditions; the purpose and the values are what stayed.",
-    ch_desc="Description: El Bulli's four levels before and after 2011: purpose, vision and values kept; mission and objectives rewritten when the "
-            "restaurant became a foundation.",
+    ch_why="Why: the restaurant did not pay its way. The mission changed with the conditions; the purpose and the values are what stayed.",
+    ch_desc="Description: a timeline cut by 30 July 2011: the purpose and vision and the values run across the date unchanged; the mission and the "
+            "objectives of the restaurant are rewritten for the foundation.",
 )
 W["es"].update(
     mv_h=["Nivel", "La pregunta que responde", "La prueba que debe superar"],
@@ -109,21 +115,27 @@ W["es"].update(
     mv_q=["¿Por qué importamos y dónde queremos estar dentro de diez años?", "¿Qué hacemos, para quién y sobre qué ventaja ganamos?",
           "¿Cómo actuamos cuando ninguna regla dice qué hacer?", "¿Qué lograremos, cuánto y para cuándo?"],
     mv_t=["Inspira y mira lejos, pero descarta opciones", "Nombra los tres elementos; no podría ser de un rival",
-          "Pocos, y demostrados con decisiones que cuestan algo", "SMART (2.2.1) y vinculados a la misión"],
+          "Pocos, y demostrados con decisiones que cuestan algo", "SMART y vinculados a la misión"],
     mv_axis="específico, corto plazo   ↔   general, largo plazo",
     mv_foot="Hacia abajo, cada nivel concreta el de arriba. Hacia arriba, todo objetivo remonta a la misión.",
     mv_desc="Descripción: la jerarquía de objetivos en cuatro niveles, propósito y visión, misión, valores y objetivos estratégicos, con la pregunta "
             "que responde cada nivel y la prueba que debe superar, de lo general y a largo plazo arriba a lo específico y a corto plazo abajo.",
-    mc_h=["Nivel", "El Bulli, redactado a partir del caso", "Pruebas en el caso"],
-    mc_b=["Llevar la cocina al límite con la creatividad y ser el laboratorio de referencia de la innovación culinaria",
-          "Inventar platos y técnicas nuevos y servirlos como menú degustación a comensales que viajan en busca de una experiencia única",
-          "La creatividad antes que el cliente; libertad; rigor; generosidad al compartir",
-          "Medidos por la producción creativa: platos nuevos creados y catalogados cada temporada"],
-    mc_e=["Mejor restaurante del mundo cinco veces; técnicas copiadas en todas partes", "Un menú nuevo cada temporada; unos 2 millones de peticiones para 8.000 plazas",
-          "Cerraba medio año para crear; publicaba sus técnicas en catálogos", "1.846 platos catalogados en 2011; los cubiertos, cerca de 8.000"],
-    mc_foot="Todos los niveles apuntan a la creatividad, no a los cubiertos: la cadena es coherente.",
-    mc_desc="Descripción: la jerarquía de objetivos de El Bulli redactada a partir del caso: propósito y visión sobre la creatividad, una misión sobre "
-            "inventar platos para comensales que viajan, valores encabezados por la creatividad y objetivos medidos en platos nuevos, cada uno con su prueba en el caso.",
+    pp_head=("Propósito y visión, redactados a partir del caso",
+             "Llevar la cocina al límite con la creatividad y ser el laboratorio de referencia de la innovación culinaria"),
+    pp_lt="Demanda frente a plazas, una temporada",
+    pp_big="1 plaza por cada 250 peticiones",
+    pp_sub="unas 8.000 plazas para unos 2 millones de peticiones",
+    pp_leg=["una plaza", "una petición rechazada"],
+    pp_rt="Lo que el propósito descarta",
+    pp_out=[("✗  Atender la demanda", "unos 8.000 comensales por temporada, y no más"),
+            ("✗  Abrir todo el año", "unos seis meses cerrado, creando en Barcelona"),
+            ("✗  Un menú estable", "un menú nuevo cada temporada: 1.846 platos en 2011"),
+            ("✗  Ganar dinero con el comedor", "perdía dinero; pagaban libros y consultoría")],
+    pp_keep=("✓  Lo que mantiene", "la creatividad como motor de la cocina"),
+    pp_foot="«Ser el mejor restaurante» no descarta nada; este propósito renuncia a cuatro cosas de un restaurante normal.",
+    pp_desc="Descripción: el propósito y la visión de El Bulli redactados a partir del caso; una cuadrícula de 250 puntos con uno relleno muestra una "
+            "plaza por cada 250 peticiones; al lado, las cuatro cosas que descarta el propósito, atender la demanda, abrir todo el año, un menú "
+            "estable y ganar dinero con el comedor, y lo que mantiene, la creatividad.",
     ms_cand="Una misión candidata:  «Ser el mejor restaurante del mundo»",
     ms_bad=[("Qué hace ✗", "un ranking, no una actividad: no dice qué hace El Bulli"),
             ("Para quién ✗", "no nombra al cliente: ¿comensales, cocineros, el mundo?"),
@@ -146,16 +158,16 @@ W["es"].update(
     va_foot="Cada valor obliga a una elección que le cuesta algo a El Bulli: por eso es un valor y no decoración.",
     va_desc="Descripción: dos valores de El Bulli, la creatividad antes que el cliente y la generosidad al compartir, cada uno seguido de la decisión "
             "que explica, lo que cuesta esa decisión y lo que compra.",
-    ch_h=["Nivel", "Restaurante, hasta 2011", "Fundación, desde 2011"],
+    ch_h=["Restaurante, hasta 2011", "Fundación, desde 2011"], ch_date="30 de julio de 2011",
     ch_rows=[("Propósito y visión", "Se mantiene: la creatividad como motor de la cocina", None),
              ("Misión", "Inventar platos y servirlos a unos 8.000 comensales por temporada",
               "Investigar la creatividad y compartirla con cocineros, empresas y el público"),
              ("Valores", "Se mantienen: la creatividad primero; generosidad al compartir", None),
              ("Objetivos", "Un menú nuevo cada temporada",
               "Investigación, archivo y exposiciones; desde 2023, el museo-laboratorio elBulli1846 en el antiguo local")],
-    ch_why="Por qué: el restaurante no cubría sus costes (2.4.1). La misión cambió con las condiciones; el propósito y los valores son lo que se quedó.",
-    ch_desc="Descripción: los cuatro niveles de El Bulli antes y después de 2011: propósito, visión y valores se mantienen; la misión y los objetivos se "
-            "reescriben cuando el restaurante se convierte en fundación.",
+    ch_why="Por qué: el restaurante no cubría sus costes. La misión cambió con las condiciones; el propósito y los valores son lo que se quedó.",
+    ch_desc="Descripción: una línea de tiempo cortada por el 30 de julio de 2011: el propósito y la visión y los valores la cruzan sin cambios; la "
+            "misión y los objetivos del restaurante se reescriben para la fundación.",
 )
 
 _LV_TONES = ["solid_blue", "blue", "purple", "green"]
@@ -187,21 +199,35 @@ def fig_mvv_frame(L):
     return s.render()
 
 
-def ex_mvv_chain(L):
-    """Case: El Bulli's hierarchy of goals drafted from the case, with the evidence for each level."""
+def ex_mvv_purpose(L):
+    """Case: what El Bulli's purpose rules out: one seat for every 250 requests (a dot grid), and four things a restaurant normally pursues."""
     w = W[L]
-    s = Svg(640, 318, w["mc_desc"])
-    for x, t in zip((115, 330, 545), w["mc_h"]):
-        s.text(x, 18, t, size=11, bold=True, color="orange" if x == 330 else "muted")
-    for i in range(4):
-        y = 28 + i * 66
-        s.box(40, y, 150, 58, "", title=w["mv_lv"][i][0], tone=_LV_TONES[i], size=10, title_size=11.5)
-        s.box(206, y, 250, 58, w["mc_b"][i], tone="orange", size=10.5)
-        s.box(472, y, 148, 58, w["mc_e"][i], tone="grey", size=9.5)
-        s.arrow(191, y + 29, 204, y + 29, color="muted", sw=1.2)
-        s.arrow(457, y + 29, 470, y + 29, color="muted", sw=1.2)
-    _ladder(s, 22, 30, 256)
-    s.text(330, 308, w["mc_foot"], size=10.5, color="green", bold=True)
+    s = Svg(640, 318, w["pp_desc"])
+    s.box(20, 8, 600, 50, w["pp_head"][1], title=w["pp_head"][0], tone="solid_blue", size=10.5, title_size=10.5, pad=12)
+    # left: 250 dots, one of them a seat
+    s.text(160, 82, w["pp_lt"], size=11, bold=True)
+    pitch, x0, y0 = 10.4, 35, 96
+    for r in range(10):
+        for c in range(25):
+            fill = C["green"] if (r, c) == (0, 0) else C["light"]
+            s.raw('<circle cx="%.1f" cy="%.1f" r="3.5" fill="%s"/>' % (x0 + c * pitch, y0 + r * pitch, fill))
+    s.raw('<circle cx="%.1f" cy="%.1f" r="7" fill="none" stroke="%s" stroke-width="1.5"/>' % (x0, y0, C["green"]))
+    s.text(160, 222, w["pp_big"], size=16, bold=True, color="green")
+    s.text(160, 240, w["pp_sub"], size=10, color="muted")
+    a, b = w["pp_leg"]
+    lx = 160 - (26 + text_width(a, 10) + 22 + text_width(b, 10)) / 2
+    s.raw('<circle cx="%.1f" cy="262" r="4" fill="%s"/>' % (lx + 4, C["green"]))
+    s.text(lx + 13, 266, a, size=10, color="muted", anchor="start")
+    lx2 = lx + 13 + text_width(a, 10) + 22
+    s.raw('<circle cx="%.1f" cy="262" r="4" fill="%s"/>' % (lx2, C["light"]))
+    s.text(lx2 + 9, 266, b, size=10, color="muted", anchor="start")
+    for j, ln in enumerate(wrap(w["pp_foot"], 280, 10)):
+        s.text(20, 288 + 13 * j, ln, size=10, color="muted", italic=True, anchor="start")
+    # right: what it rules out, and what it keeps
+    s.text(470, 82, w["pp_rt"], size=11, bold=True, color="red")
+    for i, (t, n) in enumerate(w["pp_out"]):
+        s.box(320, 90 + i * 46, 300, 40, n, title=t, tone="red", size=10, title_size=10.5, align="start", pad=10)
+    s.box(320, 274, 300, 40, w["pp_keep"][1], title=w["pp_keep"][0], tone="green", size=10, title_size=10.5, align="start", pad=10)
     return s.render()
 
 
@@ -245,19 +271,25 @@ def ex_values(L):
 def ex_mvv_2011(L):
     """Case: the hierarchy before and after 2011; purpose and values kept, mission and objectives rewritten."""
     w = W[L]
-    s = Svg(640, 300, w["ch_desc"])
-    for x, t, c in zip((90, 278, 512), w["ch_h"], ("muted", "muted", "orange")):
-        s.text(x, 18, t, size=11, bold=True, color=c)
+    s = Svg(640, 340, w["ch_desc"])
+    mid = 330
+    s.text(170, 18, w["ch_h"][0], size=11, bold=True, color="muted")
+    s.text(490, 18, w["ch_h"][1], size=11, bold=True, color="orange")
+    s.line(mid, 34, mid, 290, color="orange", sw=1.6, dash="5 4")
+    s.pill(mid, 24, w["ch_date"], tone="solid_orange", size=9.5, anchor="middle", h=18, pad=7)
+    lcol = {0: "blue", 1: "blue", 2: "purple", 3: "green"}
     for i, (lv, before, after) in enumerate(w["ch_rows"]):
-        y = 28 + i * 58
-        s.box(20, y, 140, 50, "", title=lv, tone=_LV_TONES[i], size=10, title_size=11)
+        y = (56, 116, 184, 244)[i]
+        s.text(20, y - 6, lv, size=10.5, bold=True, color=lcol[i], anchor="start")
         if after:
-            s.box(168, y, 220, 50, before, tone="white", size=10.5)
-            s.arrow(390, y + 25, 404, y + 25, color="orange", sw=1.4)
-            s.box(406, y, 214, 50, after, tone="orange", size=10)
+            s.box(20, y, 290, 42, before, tone="white", size=10)
+            s.arrow(312, y + 21, 348, y + 21, color="orange", sw=1.5)
+            s.box(350, y, 270, 42, after, tone="orange", size=10)
         else:
-            s.box(168, y, 452, 50, before, tone="grey", size=10.5, bold=True)
-    s.box(20, 262, 600, 36, w["ch_why"], tone="blue", size=10, pad=22)
+            s.rect(20, y, 600, 34, fill="grey", stroke="line", rx=17)
+            s.text(320, y + 21, before, size=10.5, bold=True)
+            s.arrow(560, y + 17, 612, y + 17, color="muted", sw=1.4)
+    s.box(20, 298, 600, 38, w["ch_why"], tone="blue", size=10, pad=22)
     return s.render()
 
 
@@ -275,20 +307,21 @@ W["en"].update(
            ("Key results (2 to 5)", "from a start value to a target; each scored from 0 to 1", "green"),
            ("Initiatives", "tasks: done or not done, never scored", "grey")],
     ok_f="Score = (reached − start) / (target − start). An average of 0.6–0.7 is a good stretch; 1.0 every quarter means too easy",
-    ok_kpi="A KPI is watched all the time, with or without a target (10.7.1)",
+    ok_kpi="A KPI is watched all the time, with or without a target",
     of_desc="Description: left, the five SMART letters with the test for each, achievable and relevant marked as needing analysis; right, the OKR "
             "cascade from a strategic objective to an OKR objective, its key results and the initiatives, with the scoring formula.",
-    # case: SMART check
-    sc_h=["As written: 30% abroad by 2027", "Rewritten: 15% abroad by end-2028"],
-    sc_rows=[("S", "Specific", "revenue outside Spain and Portugal", True, "same scope", True),
-             ("M", "Measurable", "a share of revenue, in %", True, "15%, that is about €35m", True),
-             ("A", "Achievable", "needs €84m abroad against €21m today: ×4.0 in a year", False,
-              "needs +30% a year from €21m: a stretch, but possible", True),
-             ("R", "Relevant", "serves the goal of growing abroad", True, "growth with margin: Mexico at break-even first", True),
-             ("T", "Time-bound", "end of 2027", True, "end of 2028, reviewed every quarter", True)],
-    sc_foot="Four letters are read in the wording; only the arithmetic shows that the A fails.",
-    sc_desc="Description: Termoibérica's target of 30 percent of revenue abroad by 2027 checked letter by letter: it passes specific, measurable, "
-            "relevant and time-bound and fails achievable; the rewrite, 15 percent by the end of 2028, passes all five.",
+    # case: the target annotated
+    sa_lab="The target as written (December 2022)",
+    sa_seg=[("Earn ", None), ("30% of revenue", "M"), (" ", None), ("outside Iberia", "S"), (" ", None), ("by 2027", "T")],
+    sa_note={"S": "one variable, one scope", "M": "a unit: a share of revenue", "T": "a date: the end of 2027"},
+    sa_R=("Relevant ✓", "it serves the board's goal of growing abroad"),
+    sa_A=("Achievable ✗", "€84m abroad against €21m today: ×4.0 in one year"),
+    sa_rw_lab="The rewrite passes all five",
+    sa_rw="Earn 15% of revenue outside Iberia by end-2028, with Mexico at break-even first",
+    sa_rw_note="A: about €35m abroad, +30% a year from €21m, a stretch but possible; reviewed every quarter",
+    sa_foot="Three letters can be read in the words, R in the mission; only the arithmetic shows that the A fails.",
+    sa_desc="Description: Termoibérica's target written out, with the words that make it specific, measurable and time-bound underlined, "
+            "relevant marked as passing and achievable as failing, ×4.0 in one year; below, the rewrite to 15 percent by the end of 2028 that passes all five.",
     # case: the calculation
     tc_in="Inputs: Iberia sells €192m (Exhibit 1), assumed to grow 2% a year; abroad sells €21.0m in 2026; target: 30% outside Iberia by 2027",
     tc_steps=["Iberia in 2027 = 192 × 1.02 = **€195.8m**", "Iberia must be 70% of the total: 195.8 / 0.7 = **€279.8m**",
@@ -298,17 +331,19 @@ W["en"].update(
     tc_bt="Sales abroad needed (€m)", tc_bars=["today", "2028 at 15%", "2027 at 30%"], tc_foot="×4.0 in one year fails the A",
     tc_desc="Description: step-by-step check of the target of 30 percent of revenue abroad by 2027: it needs 84.0 million euros abroad, four times "
             "today's 21.0; the rewrite of 15 percent by 2028 needs 35.3 million, about 30 percent growth a year.",
-    # case: OKR
-    oc_lv=[("Strategic objective", "15% of revenue abroad by end-2028", "solid_blue"),
-           ("OKR objective, next quarter", "Win the trust of Mexican installers", "blue"),
-           ("Initiative (not scored)", "A certification course in Monterrey", "grey")],
-    oc_kr="Key results, scored at quarter end",
-    oc_krs=[("KR1  Certified installers 35 → 200", "reached 167:  132 / 165", 0.8),
-            ("KR2  Claims per 100 units 4.8 → 2.0", "reached 3.4:  1.4 / 2.8", 0.5),
-            ("KR3  Lead time 6 → 2 weeks", "reached 2.4 weeks:  3.6 / 4", 0.9)],
-    oc_avg="Average (0.8 + 0.5 + 0.9) / 3 = **0.73**: a good stretch. Start values from Exhibit 1; the results are illustrative",
-    oc_desc="Description: Termoibérica's OKR cascade: the strategic objective of 15 percent abroad by 2028, the quarterly objective of winning the trust "
-            "of Mexican installers, an initiative, and three key results scored 0.8, 0.5 and 0.9, average 0.73.",
+    # case: OKR scored
+    ok2_obj=("Objective for Mexico, next quarter", "Win the trust of Mexican installers"),
+    ok2_up="It serves the strategic objective: 15% of revenue abroad by end-2028",
+    ok2_krs=[("KR1  Certified installers", 35, 200, 167, "35", "200", "167"),
+             ("KR2  Claims per 100 units", 4.8, 2.0, 3.4, "4.8", "2.0", "3.4"),
+             ("KR3  Lead time in weeks", 6, 2, 2.4, "6", "2", "2.4")],
+    ok2_st="start", ok2_tg="target",
+    ok2_avg="average score", ok2_sum="(0.8 + 0.5 + 0.9) / 3",
+    ok2_band="0.6–0.7: a good stretch", ok2_easy="1.0 every quarter: too easy",
+    ok2_init="Initiative, not scored: a certification course in Monterrey, done or not done",
+    ok2_foot="Start values from Exhibit 1; the results reached are illustrative.",
+    ok2_desc="Description: Termoibérica's quarterly OKR for Mexico: three key results drawn as tracks from start to target, reached at 0.8, 0.5 "
+             "and 0.9 of the way; the average, 0.73, sits just above the 0.6 to 0.7 band of a good stretch; the certification course is an initiative, not scored.",
     # case: incentives
     in_l="As set in the case: one number", in_r="A set that protects itself (proposal)",
     in_target="Target in units sold; 80% of each manager's bonus on volume",
@@ -335,19 +370,20 @@ W["es"].update(
            ("Resultados clave (2 a 5)", "de un inicio a una meta; cada uno puntúa de 0 a 1", "green"),
            ("Iniciativas", "tareas: hechas o no hechas, nunca puntúan", "grey")],
     ok_f="Puntuación = (alcanzado − inicio) / (meta − inicio). Una media de 0,6–0,7 es buena exigencia; 1,0 cada trimestre, demasiado fácil",
-    ok_kpi="Un KPI se vigila siempre, con o sin meta (10.7.1)",
+    ok_kpi="Un KPI se vigila siempre, con o sin meta",
     of_desc="Descripción: a la izquierda, las cinco letras SMART con la prueba de cada una, alcanzable y relevante marcadas porque exigen análisis; a la "
             "derecha, la cascada OKR del objetivo estratégico al objetivo OKR, sus resultados clave y las iniciativas, con la fórmula de puntuación.",
-    sc_h=["Tal como está: 30% fuera en 2027", "Reformulada: 15% fuera a finales de 2028"],
-    sc_rows=[("S", "Específico", "facturación fuera de España y Portugal", True, "mismo ámbito", True),
-             ("M", "Medible", "un peso sobre la facturación, en %", True, "15%, es decir, unos 35 M€", True),
-             ("A", "Alcanzable", "exige 84 M€ fuera frente a 21 M€ hoy: ×4,0 en un año", False,
-              "exige +30% al año desde 21 M€: exigente pero posible", True),
-             ("R", "Relevante", "sirve al objetivo de crecer fuera", True, "crecer con margen: México, antes en punto muerto", True),
-             ("T", "Temporal", "finales de 2027", True, "finales de 2028, revisado cada trimestre", True)],
-    sc_foot="Cuatro letras se leen en el enunciado; solo las cuentas muestran que la A falla.",
-    sc_desc="Descripción: la meta de Termoibérica, el 30 por ciento de la facturación fuera en 2027, revisada letra a letra: cumple específico, medible, "
-            "relevante y temporal y falla alcanzable; la reformulación, 15 por ciento a finales de 2028, cumple las cinco.",
+    sa_lab="La meta tal como está (diciembre de 2022)",
+    sa_seg=[("Obtener el ", None), ("30% de la facturación", "M"), (" ", None), ("fuera de Iberia", "S"), (" ", None), ("en 2027", "T")],
+    sa_note={"S": "una variable, un ámbito", "M": "una unidad: un peso sobre la facturación", "T": "una fecha: finales de 2027"},
+    sa_R=("Relevante ✓", "sirve al objetivo del consejo de crecer fuera"),
+    sa_A=("Alcanzable ✗", "84 M€ fuera frente a 21 M€ hoy: ×4,0 en un año"),
+    sa_rw_lab="La reformulación cumple las cinco",
+    sa_rw="Obtener el 15% de la facturación fuera de Iberia a finales de 2028, con México antes en punto muerto",
+    sa_rw_note="A: unos 35 M€ fuera, +30% al año desde 21 M€, exigente pero posible; revisada cada trimestre",
+    sa_foot="Tres letras se leen en las palabras y la R en la misión; solo las cuentas muestran que la A falla.",
+    sa_desc="Descripción: la meta de Termoibérica escrita, con subrayadas las palabras que la hacen específica, medible y temporal, relevante "
+            "marcada como cumplida y alcanzable como fallida, ×4,0 en un año; debajo, la reformulación al 15 por ciento a finales de 2028 que cumple las cinco.",
     tc_in="Datos: Iberia vende 192 M€ (Anexo 1), con un crecimiento supuesto del 2% anual; fuera vende 21,0 M€ en 2026; meta: 30% fuera de Iberia en 2027",
     tc_steps=["Iberia en 2027 = 192 × 1,02 = **195,8 M€**", "Iberia debe ser el 70% del total: 195,8 / 0,7 = **279,8 M€**",
               "Fuera = 279,8 − 195,8 = **84,0 M€**, es decir, 84,0 / 21,0 = **×4,0** en un año",
@@ -356,16 +392,18 @@ W["es"].update(
     tc_bt="Ventas fuera necesarias (M€)", tc_bars=["hoy", "2028 al 15%", "2027 al 30%"], tc_foot="×4,0 en un año: falla la A",
     tc_desc="Descripción: comprobación paso a paso de la meta del 30 por ciento de la facturación fuera en 2027: exige 84,0 millones de euros fuera, cuatro "
             "veces los 21,0 de hoy; la reformulación del 15 por ciento en 2028 exige 35,3 millones, en torno a un 30 por ciento de crecimiento al año.",
-    oc_lv=[("Objetivo estratégico", "15% de la facturación fuera a finales de 2028", "solid_blue"),
-           ("Objetivo OKR, próximo trimestre", "Ganar la confianza del instalador mexicano", "blue"),
-           ("Iniciativa (no puntúa)", "Un curso de certificación en Monterrey", "grey")],
-    oc_kr="Resultados clave, puntuados al cierre del trimestre",
-    oc_krs=[("RC1  Instaladores certificados 35 → 200", "alcanzado 167:  132 / 165", 0.8),
-            ("RC2  Reclamaciones por 100 equipos 4,8 → 2,0", "alcanzado 3,4:  1,4 / 2,8", 0.5),
-            ("RC3  Plazo de entrega 6 → 2 semanas", "alcanzado 2,4 sem.:  3,6 / 4", 0.9)],
-    oc_avg="Media (0,8 + 0,5 + 0,9) / 3 = **0,73**: buena exigencia. Valores iniciales del Anexo 1; los resultados son ilustrativos",
-    oc_desc="Descripción: la cascada OKR de Termoibérica: el objetivo estratégico del 15 por ciento fuera en 2028, el objetivo trimestral de ganar la "
-            "confianza del instalador mexicano, una iniciativa y tres resultados clave puntuados 0,8, 0,5 y 0,9, media 0,73.",
+    ok2_obj=("Objetivo para México, próximo trimestre", "Ganar la confianza del instalador mexicano"),
+    ok2_up="Sirve al objetivo estratégico: 15% de la facturación fuera a finales de 2028",
+    ok2_krs=[("RC1  Instaladores certificados", 35, 200, 167, "35", "200", "167"),
+             ("RC2  Reclamaciones por 100 equipos", 4.8, 2.0, 3.4, "4,8", "2,0", "3,4"),
+             ("RC3  Plazo de entrega en semanas", 6, 2, 2.4, "6", "2", "2,4")],
+    ok2_st="inicio", ok2_tg="meta",
+    ok2_avg="puntuación media", ok2_sum="(0,8 + 0,5 + 0,9) / 3",
+    ok2_band="0,6–0,7: buena exigencia", ok2_easy="1,0 cada trimestre: demasiado fácil",
+    ok2_init="Iniciativa, no puntúa: un curso de certificación en Monterrey, hecho o no hecho",
+    ok2_foot="Valores iniciales del Anexo 1; los resultados alcanzados son ilustrativos.",
+    ok2_desc="Descripción: el OKR trimestral de Termoibérica para México: tres resultados clave dibujados como pistas del inicio a la meta, "
+             "recorridas en 0,8, 0,5 y 0,9; la media, 0,73, queda justo por encima de la franja de 0,6 a 0,7 de buena exigencia; el curso de certificación es una iniciativa y no puntúa.",
     in_l="Tal como estaba en el caso: una sola cifra", in_r="Un conjunto que se protege solo (propuesta)",
     in_target="Meta en unidades vendidas; el 80% del bonus de cada director, ligado al volumen",
     in_eff=["México vendió con descuentos del 30% para cumplir la cifra: margen operativo −8,5%",
@@ -410,20 +448,36 @@ def fig_obj_frame(L):
 
 
 def ex_smart(L):
-    """Case: the target as written and as rewritten, letter by letter."""
+    """Case: the target written out, the words that pass S, M and T underlined, R passing and A failing; then the rewrite."""
     w = W[L]
-    s = Svg(640, 314, w["sc_desc"])
-    s.text(254, 18, w["sc_h"][0], size=11, bold=True, color="orange")
-    s.text(500, 18, w["sc_h"][1], size=11, bold=True, color="green")
-    for i, (l, name, a, oka, b, okb) in enumerate(w["sc_rows"]):
-        y = 28 + i * 52
-        s.circle(32, y + 22, 12, tone="solid_blue" if oka else "solid_red", text=l, size=12, bold=True)
-        s.text(50, y + 26, name, size=10.5, bold=True, anchor="start")
-        s.box(138, y, 232, 44, a, tone="white" if oka else "red", size=10, align="start", pad=16)
-        s.text(380, y + 27, "✓" if oka else "✗", size=15, bold=True, color="green" if oka else "red")
-        s.box(394, y, 212, 44, b, tone="green" if not oka else "white", size=10, align="start", pad=16)
-        s.text(618, y + 27, "✓", size=15, bold=True, color="green")
-    s.text(320, 302, w["sc_foot"], size=10.5, color="muted", italic=True)
+    s = Svg(640, 318, w["sa_desc"])
+    s.text(320, 16, w["sa_lab"], size=11, bold=True, color="orange")
+    s.rect(20, 24, 600, 46, fill="white", stroke="line", rx=7)
+    fs = 16
+    tw = sum(text_width(seg, fs, True) for seg, _ in w["sa_seg"])
+    x = 320 - tw / 2
+    marks = []
+    for seg, letter in w["sa_seg"]:
+        sw_ = text_width(seg, fs, True)
+        s.text(x, 53, seg, size=fs, bold=True, anchor="start", color="blue" if letter else "fg")
+        if letter:
+            s.line(x, 59, x + sw_, 59, color="blue", sw=2.4)
+            marks.append((x + sw_ / 2, letter))
+        x += sw_
+    for (sx, letter), cx in zip(marks, (150, 320, 490)):
+        s.line(sx, 60, cx, 86, color="blue", sw=1.2)
+        s.circle(cx, 98, 12, tone="solid_blue", text=letter, size=12, bold=True)
+        s.text(cx + 17, 103, "✓", size=13, bold=True, color="green", anchor="start")
+        for j, ln in enumerate(wrap(w["sa_note"][letter], 150, 9.5)):
+            s.text(cx, 125 + 12 * j, ln, size=9.5, color="muted")
+    for k, ((t_, n), tone, letter) in enumerate(((w["sa_R"], "green", "R"), (w["sa_A"], "red", "A"))):
+        bx = 20 + k * 310
+        s.box(bx, 152, 290, 52, n, title=t_, tone=tone, size=10, title_size=11, align="start", pad=44)
+        s.circle(bx + 22, 178, 12, tone="solid_blue" if tone == "green" else "solid_red", text=letter, size=12, bold=True)
+    s.text(320, 224, w["sa_rw_lab"], size=11, bold=True, color="green")
+    s.box(20, 232, 600, 34, w["sa_rw"], tone="green", size=11, bold=True, pad=12)
+    s.text(320, 284, w["sa_rw_note"], size=10, color="green")
+    s.text(320, 308, w["sa_foot"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -456,27 +510,43 @@ def ex_achievable(L):
 
 
 def ex_okr(L):
-    """Case: Termoibérica's cascade and the OKR for Mexico, scored."""
+    """Case: the quarter's OKR for Mexico, each key result a track from start to target with the point reached, and the average score."""
     w = W[L]
-    s = Svg(640, 274, w["oc_desc"])
-    ys = [10, 92, 174]
-    for i, ((t, sub, tone), y) in enumerate(zip(w["oc_lv"], ys)):
-        s.box(20, y, 200, 62, sub, title=t, tone=tone, size=10.5, title_size=10.5, pad=10)
-    s.arrow(120, 73, 120, 91, color="fg", sw=1.3)
-    s.arrow(221, 123, 238, 123, color="blue", sw=1.3)
-    s.arrow(221, 205, 238, 190, color="muted", sw=1.2, dash=True)
-    rx = 240
-    s.text(rx + 190, 20, w["oc_kr"], size=11, bold=True)
-    for i, (t, r, sc) in enumerate(w["oc_krs"]):
-        y = 30 + i * 60
-        s.rect(rx, y, 380, 52, fill="white", stroke="line", rx=6)
-        s.text(rx + 10, y + 16, t, size=10.5, bold=True, anchor="start")
-        s.rect(rx + 10, y + 23, 250, 11, fill="grey", stroke="light", rx=3)
+    s = Svg(640, 314, w["ok2_desc"])
+    s.box(20, 8, 410, 42, w["ok2_obj"][1], title=w["ok2_obj"][0], tone="blue", size=11, title_size=10, pad=10, bold=True)
+    s.text(20, 66, w["ok2_up"], size=9.5, color="muted", anchor="start", italic=True)
+    x0, tl = 30, 330
+    scores = []
+    for i, (lab, st, tg, rc, st_t, tg_t, rc_t) in enumerate(w["ok2_krs"]):
+        y = 112 + i * 60
+        sc = (rc - st) / (tg - st)
+        scores.append(round(sc, 1))
         col = C["green"] if sc >= 0.7 else C["orange"]
-        s.rect(rx + 10, y + 23, 250 * sc, 11, fill=col, stroke=col, rx=3, opacity=0.85)
-        s.text(rx + 270, y + 33, num(L, sc, 1), size=12, bold=True, anchor="start", color=col)
-        s.text(rx + 10, y + 46, r, size=10, color="muted", anchor="start")
-    s.box(rx, 214, 380, 50, w["oc_avg"], tone="blue", size=10.5, pad=14)
+        s.text(20, y - 22, lab, size=10.5, bold=True, anchor="start")
+        s.rect(x0, y - 4, tl, 8, fill=C["light"], stroke=C["light"], rx=4)
+        s.rect(x0, y - 4, tl * sc, 8, fill=col, stroke=col, rx=4, opacity=0.9)
+        s.raw('<circle cx="%.1f" cy="%.1f" r="6.5" fill="#ffffff" stroke="%s" stroke-width="2"/>' % (x0 + tl * sc, y, col))
+        s.text(x0 + tl * sc, y - 10, rc_t, size=10, bold=True, color=col)
+        s.text(x0, y + 18, "%s %s" % (w["ok2_st"], st_t), size=9.5, color="muted", anchor="start")
+        s.text(x0 + tl, y + 18, "%s %s" % (w["ok2_tg"], tg_t), size=9.5, color="muted", anchor="end")
+        s.text(x0 + tl + 18, y + 5, num(L, sc, 1), size=15, bold=True, color=col, anchor="start")
+    avg = sum(scores) / len(scores)
+    cx = 548
+    s.rect(466, 8, 154, 236, fill="grey", stroke="line", rx=8)
+    s.text(cx, 40, w["ok2_sum"], size=10, color="muted")
+    s.text(cx, 84, num(L, avg, 2), size=34, bold=True, color="green")
+    s.text(cx, 104, w["ok2_avg"], size=10.5, bold=True, color="green")
+    sx, sw_ = 484, 128
+    s.rect(sx, 140, sw_, 10, fill=C["white"], stroke=C["line"], rx=5)
+    s.rect(sx + 0.6 * sw_, 140, 0.1 * sw_, 10, fill=C["green_s"], stroke=C["green"], rx=0)
+    s.polygon([(sx + avg * sw_ - 6, 130), (sx + avg * sw_ + 6, 130), (sx + avg * sw_, 138)], fill=C["green"], stroke=C["green"])
+    s.text(sx, 164, "0", size=9.5, color="muted")
+    s.text(sx + sw_, 164, "1", size=9.5, color="muted")
+    for j, ln in enumerate(wrap(w["ok2_band"], 140, 9.5) + wrap(w["ok2_easy"], 140, 9.5)):
+        s.text(cx, 190 + 13 * j, ln, size=9.5, color="muted")
+    s.box(20, 266, 410, 28, w["ok2_init"], tone="dashed", size=10, pad=8)
+    for j, ln in enumerate(wrap(w["ok2_foot"], 150, 9)):
+        s.text(cx, 268 + 12 * j, ln, size=9, color="muted", italic=True)
     return s.render()
 
 
@@ -516,28 +586,29 @@ W["en"].update(
     pi_q=["Keep satisfied", "Manage closely", "Monitor", "Keep informed"], pi_hi="high", pi_lo="low", pi_int="interest →", pi_pow="power →",
     sf_desc="Description: left, three overlapping circles, power, legitimacy and urgency, with seven numbered classes; top right, the classes grouped as "
             "definitive, expectant and latent; bottom right, the power-interest grid with its four actions.",
-    # case: classes
-    sk_h=["Group", "P L U", "Class"],
+    # case: classes as an attention ladder
+    sk_tiers=[("Definitive", "all three: attend first", "solid_green"), ("Expectant", "two attributes", "solid_orange"),
+              ("Latent", "one attribute", "solid_dark")],
     sk_g=[("A", "Owners (Adrià and Soler)", (1, 1, 1), "Definitive", "they decide what El Bulli is and when it opens"),
-          ("B", "Creative team", (1, 1, 0), "Dominant", "the advantage lives in them, and they could leave"),
-          ("C", "Critics and guides", (1, 1, 0), "Dominant", "their rankings fill or empty the reservations book"),
-          ("D", "Corporate clients", (1, 1, 0), "Dominant", "they pay for the books and consulting that fund it all"),
+          ("B", "Creative team", (1, 1, 0), "Dominant", "they hold the advantage, and could leave"),
+          ("C", "Critics and guides", (1, 1, 0), "Dominant", "their rankings fill or empty the book"),
+          ("D", "Corporate clients", (1, 1, 0), "Dominant", "they pay for the books and consulting"),
           ("E", "Trainee cooks", (0, 1, 1), "Dependent", "they need the place and the learning now"),
-          ("F", "Diners", (0, 1, 0), "Discretionary", "2 million requests, 8,000 seats: each is replaceable"),
-          ("G", "Imitators worldwide", (1, 0, 0), "Dormant", "they can copy the dishes but have no claim")],
-    sk_empty="Classes 3 and 5 are empty: not every class has a member.",
-    sk_desc="Description: the three attribute circles with El Bulli's groups placed by letter: the owners definitive; the creative team, critics and "
-            "corporate clients dominant; trainee cooks dependent; diners discretionary; imitators dormant; and the list of groups with the reason for each.",
-    # case: grid
-    sg_axis_i="Interest in El Bulli (1–5)", sg_axis_p="Power over El Bulli (1–5)",
-    sg_h=["Group", "P", "I", "Action"],
+          ("F", "Diners", (0, 1, 0), "Discretionary", "250 requests per seat: each is replaceable"),
+          ("G", "Imitators worldwide", (1, 0, 0), "Dormant", "they copy the dishes but have no claim")],
+    sk_empty="Two classes are empty: dangerous (power and urgency) and demanding (urgency only).",
+    sk_desc="Description: El Bulli's seven groups ranked in three tiers by the attributes they hold: the owners definitive; the creative team, "
+            "critics and corporate clients dominant and trainee cooks dependent; diners discretionary and imitators dormant; two classes empty.",
+    # case: power and interest as bars
+    sg_h=["power over El Bulli", "interest in El Bulli", "action"],
     sg_names={"A": "Owners", "B": "Creative team", "C": "Critics and guides", "D": "Corporate clients", "E": "Trainee cooks", "F": "Diners",
               "G": "Imitators"},
     sg_act={"A": "manage closely", "B": "manage closely", "C": "keep satisfied", "D": "keep satisfied", "E": "keep informed", "F": "keep informed",
             "G": "monitor"},
-    sg_conf="The calendar conflict: diners (F) wanted more dates; the owners (A) chose six months of creation. Power settled it.",
-    sg_desc="Description: power-interest grid with El Bulli's seven groups placed by scores from 1 to 5, the action for each quadrant, and a note on the "
-            "conflict over the calendar, settled in favour of the owners.",
+    sg_hi="3 or more = high",
+    sg_conf="The calendar conflict: the diners (power 1) wanted more dates; the owners (power 5) chose six months of creation. Power settled it.",
+    sg_desc="Description: El Bulli's seven groups as rows, power drawn to the left and interest to the right on illustrative scores from 1 to 5, "
+            "the action that follows for each, and the calendar conflict between diners and owners, settled by power.",
     # case: 2011 moves
     mo_h=["Group", "Restaurant, to 2011", "Foundation, from 2011", "New action"],
     mo_rows=[("Diners", (0, 1, 0), "Discretionary", (0, 0, 0), "None: no restaurant, no claim", "keep the public informed: exhibitions, books"),
@@ -560,27 +631,28 @@ W["es"].update(
     pi_pow="poder →",
     sf_desc="Descripción: a la izquierda, tres círculos superpuestos, poder, legitimidad y urgencia, con siete clases numeradas; arriba a la derecha, las "
             "clases agrupadas en definitivo, expectantes y latentes; abajo a la derecha, la matriz poder-interés con sus cuatro acciones.",
-    sk_h=["Grupo", "P L U", "Clase"],
+    sk_tiers=[("Definitivo", "los tres: atenderlo primero", "solid_green"), ("Expectantes", "dos atributos", "solid_orange"),
+              ("Latentes", "un atributo", "solid_dark")],
     sk_g=[("A", "Propietarios (Adrià y Soler)", (1, 1, 1), "Definitivo", "deciden qué es El Bulli y cuándo abre"),
-          ("B", "Equipo creativo", (1, 1, 0), "Dominante", "la ventaja vive en ellos, y podrían irse"),
-          ("C", "Críticos y guías", (1, 1, 0), "Dominante", "sus rankings llenan o vacían el libro de reservas"),
-          ("D", "Empresas clientes", (1, 1, 0), "Dominante", "pagan los libros y la consultoría que lo financian"),
+          ("B", "Equipo creativo", (1, 1, 0), "Dominante", "la ventaja vive en ellos; podrían irse"),
+          ("C", "Críticos y guías", (1, 1, 0), "Dominante", "sus rankings llenan o vacían el libro"),
+          ("D", "Empresas clientes", (1, 1, 0), "Dominante", "pagan los libros y la consultoría"),
           ("E", "Cocineros en prácticas", (0, 1, 1), "Dependiente", "necesitan la plaza y el aprendizaje ya"),
-          ("F", "Comensales", (0, 1, 0), "Discrecional", "2 millones de peticiones, 8.000 plazas: sustituibles"),
-          ("G", "Imitadores en todo el mundo", (1, 0, 0), "Durmiente", "pueden copiar los platos, pero no reclamar nada")],
-    sk_empty="Las clases 3 y 5 están vacías: no toda clase tiene miembros.",
-    sk_desc="Descripción: los tres círculos de atributos con los grupos de El Bulli situados por letra: los propietarios, definitivos; el equipo creativo, "
-            "los críticos y las empresas clientes, dominantes; los cocineros en prácticas, dependientes; los comensales, discrecionales; los imitadores, "
-            "durmientes; y la lista de grupos con el motivo de cada uno.",
-    sg_axis_i="Interés en El Bulli (1–5)", sg_axis_p="Poder sobre El Bulli (1–5)",
-    sg_h=["Grupo", "P", "I", "Acción"],
+          ("F", "Comensales", (0, 1, 0), "Discrecional", "250 peticiones por plaza: sustituibles"),
+          ("G", "Imitadores en el mundo", (1, 0, 0), "Durmiente", "copian los platos, pero no reclaman nada")],
+    sk_empty="Dos clases están vacías: peligroso (poder y urgencia) y exigente (solo urgencia).",
+    sk_desc="Descripción: los siete grupos de El Bulli ordenados en tres escalones según los atributos que tienen: los propietarios, definitivos; "
+            "el equipo creativo, los críticos y las empresas clientes, dominantes, y los cocineros en prácticas, dependientes; los comensales, "
+            "discrecionales, y los imitadores, durmientes; dos clases vacías.",
+    sg_h=["poder sobre El Bulli", "interés en El Bulli", "acción"],
     sg_names={"A": "Propietarios", "B": "Equipo creativo", "C": "Críticos y guías", "D": "Empresas clientes", "E": "En prácticas",
               "F": "Comensales", "G": "Imitadores"},
     sg_act={"A": "gestionar de cerca", "B": "gestionar de cerca", "C": "mantener satisfecho", "D": "mantener satisfecho", "E": "mantener informado",
             "F": "mantener informado", "G": "vigilar"},
-    sg_conf="El conflicto del calendario: los comensales (F) querían más fechas; los propietarios (A) eligieron seis meses de creación. Lo resolvió el poder.",
-    sg_desc="Descripción: matriz poder-interés con los siete grupos de El Bulli situados según puntuaciones de 1 a 5, la acción de cada cuadrante y una "
-            "nota sobre el conflicto del calendario, resuelto a favor de los propietarios.",
+    sg_hi="3 o más = alto",
+    sg_conf="El conflicto del calendario: los comensales (poder 1) querían más fechas; los propietarios (poder 5) eligieron seis meses de creación. Lo resolvió el poder.",
+    sg_desc="Descripción: los siete grupos de El Bulli en filas, el poder hacia la izquierda y el interés hacia la derecha con puntuaciones "
+            "ilustrativas de 1 a 5, la acción que se deriva para cada uno y el conflicto del calendario entre comensales y propietarios, resuelto por el poder.",
     mo_h=["Grupo", "Restaurante, hasta 2011", "Fundación, desde 2011", "Nueva acción"],
     mo_rows=[("Comensales", (0, 1, 0), "Discrecional", (0, 0, 0), "Ninguna: sin restaurante, sin reclamación", "informar al público: exposiciones, libros"),
              ("Críticos y guías", (1, 1, 0), "Dominante", (1, 0, 0), "Durmiente: ya no hay mesa que juzgar", "vigilar"),
@@ -637,79 +709,65 @@ def fig_stk_frame(L):
 
 
 def ex_stk_classes(L):
-    """Case: El Bulli's groups placed in the three circles and listed with the reason for each class."""
+    """Case: El Bulli's groups ranked in three tiers, definitive, expectant and latent, each card with its attributes, class and reason."""
     w = W[L]
-    s = Svg(640, 330, w["sk_desc"])
-    P, Lg, U, r = (92, 118), (176, 118), (134, 190), 66
-    _venn(s, *P, r, "blue")
-    _venn(s, *Lg, r, "green")
-    _venn(s, *U, r, "orange")
-    s.text(48, 38, w["st_P"], size=11, bold=True, color="blue")
-    s.text(222, 38, w["st_L"], size=11, bold=True, color="green")
-    s.text(134, 278, w["st_U"], size=11, bold=True, color="orange")
-    spots = [("G", 58, 108, "grey"), ("F", 210, 108, "grey"), ("—", 134, 232, "white"), ("B C D", 134, 88, "orange"),
-             ("—", 104, 168, "white"), ("E", 164, 168, "orange"), ("A", 134, 140, "solid_green")]
-    for t, x, y, tone in spots:
-        s.pill(x, y - 9, t, tone=tone, size=10, anchor="middle", h=18)
-    s.text(20, 318, w["sk_empty"], size=10, color="muted", anchor="start", italic=True)
-    rx = 290
-    s.text(rx + 8, 18, w["sk_h"][0], size=10, bold=True, color="muted", anchor="start")
-    s.text(rx + 214, 18, w["sk_h"][1], size=10, bold=True, color="muted")
-    s.text(rx + 256, 18, w["sk_h"][2], size=10, bold=True, color="muted", anchor="start")
-    cls_tone = {7: "green", 2: "orange", 1: "muted"}
-    for i, (k, name, attrs, cls, why) in enumerate(w["sk_g"]):
-        y = 26 + i * 40
-        s.rect(rx, y, 330, 36, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
-        s.circle(rx + 13, y + 18, 9, tone="solid_green" if k == "A" else "solid_dark", text=k, size=10, bold=True)
-        s.text(rx + 28, y + 15, name, size=10.5, bold=True, anchor="start")
-        s.text(rx + 28, y + 30, why, size=9.5, color="muted", anchor="start")
-        _chips(s, rx + 197, y + 13, (_PLU[L], attrs), r=7, gap=17, size=8.5)
-        n = sum(attrs)
-        s.text(rx + 256, y + 17, cls, size=10, bold=True, anchor="start", color={3: "green", 2: "orange", 1: "muted"}[n])
+    s = Svg(640, 322, w["sk_desc"])
+    by = {3: [], 2: [], 1: []}
+    for g in w["sk_g"]:
+        by[sum(g[2])].append(g)
+    cls_col = {3: "green", 2: "orange", 1: "muted"}
+    y = 8
+    for n, (tier, sub, tone) in zip((3, 2, 1), w["sk_tiers"]):
+        gs = by[n]
+        ncol = 1 if len(gs) == 1 else 2
+        nrow = (len(gs) + ncol - 1) // ncol
+        ch, gap = 62, 8
+        th = nrow * ch + (nrow - 1) * gap
+        s.box(20, y, 128, th, sub, title=tier, tone=tone, size=9.5, title_size=11.5, pad=8)
+        cw = (462 - (ncol - 1) * 8) / ncol
+        for k, (key, name, attrs, cls, why) in enumerate(gs):
+            cx, cy = 158 + (k % ncol) * (cw + 8), y + (k // ncol) * (ch + gap)
+            s.rect(cx, cy, cw, ch, fill="white", stroke="line", rx=7)
+            s.circle(cx + 15, cy + 16, 9, tone="solid_green" if n == 3 else "solid_dark", text=key, size=10, bold=True)
+            s.text(cx + 30, cy + 20, name, size=10.5, bold=True, anchor="start")
+            _chips(s, cx + cw - 46, cy + 16, (_PLU[L], attrs), r=7, gap=16, size=8.5)
+            s.text(cx + 30, cy + 37, cls, size=10, bold=True, anchor="start", color=cls_col[n])
+            s.text(cx + 30, cy + 52, why, size=9.5, color="muted", anchor="start")
+        y += th + 10
+    s.text(20, y + 12, w["sk_empty"], size=10, color="muted", italic=True, anchor="start")
     return s.render()
 
 
-def ex_stk_grid(L):
-    """Case: El Bulli's groups on the power-interest grid, with the action for each and the calendar conflict."""
+def ex_stk_power(L):
+    """Case: each El Bulli group as a row, power to the left and interest to the right (1 to 5), the action that follows, and the conflict."""
     w = W[L]
-    s = Svg(640, 300, w["sg_desc"])
-    x0, y0, gw, gh = 62, 14, 280, 236
-    hw_, hh = gw / 2, gh / 2
-    quads = [(0, 0, w["pi_q"][0], "blue"), (1, 0, w["pi_q"][1], "green"), (0, 1, w["pi_q"][2], "grey"), (1, 1, w["pi_q"][3], "orange")]
-    for cx, cy, t, tone in quads:
-        f, st, _ = TONES[tone]
-        s.rect(x0 + cx * hw_, y0 + cy * hh, hw_ - 2, hh - 2, fill=f, stroke=st, rx=6)
-        if (cx, cy) == (1, 1):  # bottom-right corner, clear of the F -> A arrow
-            s.text(x0 + gw - 10, y0 + gh - 10, t, size=10.5, bold=True, anchor="end", color=st)
-        else:
-            s.text(x0 + cx * hw_ + 8, y0 + cy * hh + 16, t, size=10.5, bold=True, anchor="start", color=st if tone != "grey" else "muted")
-    s.arrow(x0, y0 + gh + 14, x0 + gw, y0 + gh + 14, color="muted", sw=1.2)
-    s.text(x0 + gw / 2, y0 + gh + 30, w["sg_axis_i"], size=11, bold=True)
-    s.arrow(x0 - 16, y0 + gh, x0 - 16, y0, color="muted", sw=1.2)
-    s.vtext(x0 - 26, y0 + gh / 2, w["sg_axis_p"], size=11)
-    pts = [("A", 4.8, 4.7), ("B", 4.1, 4.2), ("C", 4, 2.2), ("D", 4.4, 1.2), ("E", 1.6, 4.4), ("F", 1.4, 3.4), ("G", 2.2, 1.4)]
-
-    def pos(pw, it):
-        return x0 + (it - 0.5) / 5 * gw, y0 + gh - (pw - 0.5) / 5 * gh
-    for k, pw, it in pts:
-        x, y = pos(pw, it)
-        s.circle(x, y, 10, tone="solid_green" if k == "A" else "solid_dark", text=k, size=10.5, bold=True)
-    fx, fy = pos(1.4, 3.4)
-    ax, ay = pos(4.8, 4.7)
-    s.arrow(fx + 6, fy - 10, ax - 6, ay + 12, color="red", sw=1.3, dash=True)
-    rx = 372
-    hx = [rx, rx + 128, rx + 146, rx + 158]
-    for x, t, a in zip(hx, w["sg_h"], ("start", "middle", "middle", "start")):
-        s.text(x, 20, t, size=10.5, bold=True, color="muted", anchor=a)
+    s = Svg(640, 314, w["sg_desc"])
+    pts = [("A", 5, 5), ("B", 4, 4), ("C", 4, 2), ("D", 4, 1), ("G", 2, 1), ("E", 2, 4), ("F", 1, 3)]
+    zl, zr, u = 168, 312, 25
+    s.text(zl - 2.5 * u, 18, w["sg_h"][0], size=10.5, bold=True, color="blue")
+    s.text(zr + 2.5 * u, 18, w["sg_h"][1], size=10.5, bold=True, color="green")
+    s.text(500, 18, w["sg_h"][2], size=10.5, bold=True, color="muted", anchor="start")
+    tone = {"manage closely": "green", "keep satisfied": "blue", "keep informed": "orange", "monitor": "grey",
+            "gestionar de cerca": "green", "mantener satisfecho": "blue", "mantener informado": "orange", "vigilar": "grey"}
+    y0, ph = 30, 30
+    yb = y0 + len(pts) * ph
+    s.rect(zl - 5.2 * u, y0 - 6, 2.7 * u, yb - y0 + 4, fill=C["blue_s"], stroke="none", rx=4, opacity=0.7)
+    s.rect(zr + 2.5 * u, y0 - 6, 2.7 * u, yb - y0 + 4, fill=C["green_s"], stroke="none", rx=4, opacity=0.9)
     for i, (k, pw, it) in enumerate(pts):
-        y = 28 + i * 29
-        s.rect(rx - 4, y, 264, 25, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=4)
-        s.circle(rx + 8, y + 12.5, 8, tone="solid_green" if k == "A" else "solid_dark", text=k, size=9.5, bold=True)
-        s.text(rx + 21, y + 16.5, w["sg_names"][k], size=10, anchor="start")
-        s.text(rx + 128, y + 16.5, "%d" % round(pw), size=10.5, bold=True)
-        s.text(rx + 146, y + 16.5, "%d" % round(it), size=10.5, bold=True)
-        s.text(rx + 158, y + 16.5, w["sg_act"][k], size=9, anchor="start", color="muted")
-    s.box(rx - 4, 238, 264, 56, w["sg_conf"], tone="red", size=10)
+        y = y0 + i * ph
+        if k in ("A", "F"):
+            s.rect(14, y - 3, 612, ph - 2, fill="none", stroke="red", rx=6, dash="4 3")
+        s.rect(zl - pw * u, y + 3, pw * u, 18, fill=C["blue"], stroke=C["blue"], rx=3, opacity=0.85)
+        s.text(zl - pw * u - 6, y + 16, str(pw), size=10.5, bold=True, color="blue", anchor="end")
+        s.circle((zl + zr) / 2 - 52, y + 12, 8, tone="solid_green" if k == "A" else "solid_dark", text=k, size=9.5, bold=True)
+        s.text((zl + zr) / 2 - 40, y + 16, w["sg_names"][k], size=10, anchor="start")
+        s.rect(zr, y + 3, it * u, 18, fill=C["green"], stroke=C["green"], rx=3, opacity=0.85)
+        s.text(zr + it * u + 6, y + 16, str(it), size=10.5, bold=True, color="green", anchor="start")
+        a = w["sg_act"][k]
+        s.pill(500, y + 3, a, tone=tone[a], size=9.5, h=18, pad=7)
+    s.text(zl - 3.85 * u, yb + 12, w["sg_hi"], size=9, color="blue")
+    s.text(zr + 3.85 * u, yb + 12, w["sg_hi"], size=9, color="green")
+    s.box(20, yb + 24, 600, 44, w["sg_conf"], tone="red", size=10.5, pad=14)
     return s.render()
 
 
@@ -757,16 +815,16 @@ W["en"].update(
     vf_desc="Description: left, the value stick from willingness to pay down to the suppliers' floor, cut by price and cost into what the customer, the "
             "firm and the supplier keep, with the forces that move each line; top right, profit after tax against the capital charge; bottom right, the "
             "industry's customers, competitors and suppliers matched with the firm's goals, resources and structure.",
-    # case: stick
-    vk_t="One diner at El Bulli (illustrative €)",
-    vk_lab=["Willingness to pay", "Cost", "Price", "Suppliers' floor"],
-    vk_dk="diners keep", vk_sp="suppliers get", vk_loss="El Bulli loses €50:\nprice below cost",
-    vk_r=[("Value created", "1,000 − 200 = **€800** a diner"), ("Diners keep", "1,000 − 250 = **€750**"),
-          ("Suppliers get", "300 − 200 = **€100**"), ("El Bulli keeps", "250 − 300 = **−€50**"),
-          ("So", "it created value and **captured none**")],
-    vk_foot="Willingness to pay inferred from about 2 million requests for 8,000 seats; all € illustrative.",
-    vk_desc="Description: value stick for one diner at El Bulli, illustrative: willingness to pay 1,000 euros, cost 300, price 250, suppliers' floor 200. "
-            "Diners keep 750, suppliers 100, and El Bulli loses 50 because the price is below the cost.",
+    # case: who keeps the value created
+    vp_t="Who keeps the value one diner creates (illustrative €)",
+    vp_big=("€800 created", "willingness to pay €1,000 − suppliers' floor €200"),
+    vp_why=("Why El Bulli's slice is negative", "the price, €250, was below the cost, €300, while diners would have paid €1,000"),
+    vp_bars=[("Diners", 750, "blue", "willingness to pay − price: 1,000 − 250"), ("Suppliers", 100, "orange", "cost − their floor: 300 − 200"),
+             ("El Bulli", -50, "red", "price − cost: 250 − 300")],
+    vp_sum="750 + 100 − 50 = 800: the diners keep 94% of the value El Bulli creates",
+    vp_foot="Willingness to pay inferred from about 2 million requests for 8,000 seats; all € illustrative.",
+    vp_desc="Description: the 800 euros of value one El Bulli diner creates, split as bars from zero: diners keep 750, suppliers get 100 and "
+            "El Bulli loses 50 because its price of 250 is below its cost of 300; all euros illustrative.",
     # case: economic profit
     ve_t="One season at El Bulli (€m, illustrative, before tax)",
     ve_g=["At €250 a diner", "At €350 a diner"], ve_rev="revenue", ve_cost="costs + capital charge",
@@ -777,20 +835,16 @@ W["en"].update(
     ve_foot="Could it be a business? Yes, at €350, far below the €1,000 diners would pay. Should it be? That is the fit question.",
     ve_desc="Description: one illustrative season: revenue of 2.0 million euros against operating costs of 2.4 million and a capital charge of 0.4 million, "
             "an economic profit of minus 0.8 million; at 350 euros a diner revenue of 2.8 million would cover costs and capital.",
-    # case: fit
-    vt_i="The industry: haute cuisine", vt_f="The firm: El Bulli",
-    vt_ind=[("Customers", "gastronomes who travel for a unique meal: about 2 million requests for 8,000 seats"),
-            ("Competitors", "a handful of avant-garde restaurants chasing the same guides and critics"),
-            ("Suppliers", "top local produce and fish; no supplier can hold it to ransom")],
-    vt_firm=[("Goals and values", "creativity first; a new menu every season"),
-             ("Resources and capabilities", "the creative team, the Barcelona workshop, the chef's reputation"),
-             ("Structure and systems", "open about six months a year; the rest spent creating")],
-    vt_ok=["demand far above capacity", "innovation sets the pace", "quality secured"],
-    vt_bad="✗ the economics: each diner cost more than the menu brought in",
-    vt_box="Misfit: the restaurant lived off books, talks and consulting. 2011: it closes as a restaurant and becomes a foundation, a firm "
-           "built around the creativity rather than the dining room.",
-    vt_desc="Description: firm-industry fit for El Bulli: the industry's customers, competitors and suppliers on the left, the firm's goals, resources and "
-            "structure on the right, joined by fit arrows; the economics did not fit and led to the 2011 change.",
+    # case: fit check and the two ways out
+    vf2_t="The firm against its industry, before 2011",
+    vf2_tiles=[("Customers ✓", "demand far above capacity", "green"), ("Competitors ✓", "innovation sets the pace", "green"),
+               ("Suppliers ✓", "top produce, quality secured", "green"), ("The economics ✗", "each diner cost more than the menu brought in", "red")],
+    vf2_diag="A misfit is a diagnosis: two ways out",
+    vf2_opt=[("✗  Change the firm", "charge €350 or more and open all year (illustrative): against its creative goals", "dashed", "not chosen"),
+             ("✓  Move it to where it fits", "a foundation for creativity, funded by partners, books and exhibitions", "green", "chosen in 2011")],
+    vf2_foot="The goals, the team and the reputation fitted; only the dining room as a business did not, so the dining room went.",
+    vf2_desc="Description: El Bulli checked against its industry before 2011: customers, competitors and suppliers fit, the economics do not; "
+             "the misfit leads to two ways out, changing the firm by raising prices and opening all year, not chosen, or moving it to a foundation, chosen in 2011.",
 )
 W["es"].update(
     vs_t="El value stick",
@@ -805,15 +859,15 @@ W["es"].update(
     vf_desc="Descripción: a la izquierda, el value stick desde la disposición a pagar hasta el mínimo del proveedor, cortado por el precio y el coste en lo que "
             "se quedan el cliente, la empresa y el proveedor, con las fuerzas que mueven cada línea; arriba a la derecha, el beneficio después de impuestos "
             "frente al cargo por capital; abajo a la derecha, los clientes, competidores y proveedores del sector frente a los objetivos, recursos y estructura de la empresa.",
-    vk_t="Un comensal en El Bulli (€, ilustrativo)",
-    vk_lab=["Disposición a pagar", "Coste", "Precio", "Mínimo del proveedor"],
-    vk_dk="los comensales\nse quedan", vk_sp="los proveedores\nreciben", vk_loss="El Bulli pierde 50 €:\nprecio por debajo del coste",
-    vk_r=[("Valor creado", "1.000 − 200 = **800 €** por comensal"), ("Los comensales se quedan", "1.000 − 250 = **750 €**"),
-          ("Los proveedores reciben", "300 − 200 = **100 €**"), ("El Bulli se queda", "250 − 300 = **−50 €**"),
-          ("Por tanto", "creaba valor y **no capturaba nada**")],
-    vk_foot="DAP deducida de unos 2 millones de peticiones para 8.000 plazas; todos los € son ilustrativos.",
-    vk_desc="Descripción: value stick de un comensal en El Bulli, ilustrativo: disposición a pagar 1.000 euros, coste 300, precio 250, mínimo del proveedor 200. "
-            "Los comensales se quedan 750, los proveedores 100 y El Bulli pierde 50 porque el precio está por debajo del coste.",
+    vp_t="Quién se queda el valor que crea un comensal (€ ilustrativos)",
+    vp_big=("800 € creados", "disposición a pagar 1.000 € − mínimo del proveedor 200 €"),
+    vp_why=("Por qué la parte de El Bulli es negativa", "el precio, 250 €, estaba por debajo del coste, 300 €, y los comensales habrían pagado 1.000 €"),
+    vp_bars=[("Comensales", 750, "blue", "disposición a pagar − precio: 1.000 − 250"), ("Proveedores", 100, "orange", "coste − su mínimo: 300 − 200"),
+             ("El Bulli", -50, "red", "precio − coste: 250 − 300")],
+    vp_sum="750 + 100 − 50 = 800: los comensales se quedan el 94% del valor que crea El Bulli",
+    vp_foot="DAP deducida de unos 2 millones de peticiones para 8.000 plazas; todos los € son ilustrativos.",
+    vp_desc="Descripción: los 800 euros de valor que crea un comensal de El Bulli, repartidos en barras desde cero: los comensales se quedan 750, "
+            "los proveedores reciben 100 y El Bulli pierde 50 porque su precio de 250 está por debajo de su coste de 300; euros ilustrativos.",
     ve_t="Una temporada en El Bulli (M€, ilustrativo, antes de impuestos)",
     ve_g=["A 250 € por comensal", "A 350 € por comensal"], ve_rev="ingresos", ve_cost="costes + cargo por capital",
     ve_leg=[("blue", "ingresos"), ("orange", "costes operativos"), ("red", "cargo por capital")],
@@ -823,19 +877,15 @@ W["es"].update(
     ve_foot="¿Podría ser un negocio? Sí, a 350 €, muy por debajo de los 1.000 € que pagarían. ¿Debería serlo? Es la pregunta del encaje.",
     ve_desc="Descripción: una temporada ilustrativa: ingresos de 2,0 millones de euros frente a costes operativos de 2,4 millones y un cargo por capital de 0,4 "
             "millones, un beneficio económico de menos 0,8 millones; a 350 euros por comensal, unos ingresos de 2,8 millones cubrirían costes y capital.",
-    vt_i="El sector: la alta cocina", vt_f="La empresa: El Bulli",
-    vt_ind=[("Clientes", "gastrónomos que viajan por una comida única: unos 2 millones de peticiones para 8.000 plazas"),
-            ("Competidores", "un puñado de restaurantes de vanguardia que persiguen las mismas guías y críticos"),
-            ("Proveedores", "el mejor producto y pescado locales; ningún proveedor puede chantajearlo")],
-    vt_firm=[("Objetivos y valores", "la creatividad primero; un menú nuevo cada temporada"),
-             ("Recursos y capacidades", "el equipo creativo, el taller de Barcelona, la reputación del chef"),
-             ("Estructura y sistemas", "abierto unos seis meses al año; el resto, a crear")],
-    vt_ok=["demanda muy superior a la oferta", "la innovación marca el ritmo", "calidad asegurada"],
-    vt_bad="✗ las cuentas: cada comensal costaba más de lo que pagaba el menú",
-    vt_box="Desajuste: el restaurante vivía de libros, conferencias y consultoría. 2011: cierra como restaurante y se convierte en fundación, una "
-           "empresa construida en torno a la creatividad y no al comedor.",
-    vt_desc="Descripción: encaje empresa-sector de El Bulli: los clientes, competidores y proveedores del sector a la izquierda, los objetivos, recursos y "
-            "estructura de la empresa a la derecha, unidos por flechas de encaje; las cuentas no encajaban y llevaron al cambio de 2011.",
+    vf2_t="La empresa frente a su sector, antes de 2011",
+    vf2_tiles=[("Clientes ✓", "demanda muy superior a la oferta", "green"), ("Competidores ✓", "la innovación marca el ritmo", "green"),
+               ("Proveedores ✓", "el mejor producto, calidad asegurada", "green"), ("Las cuentas ✗", "cada comensal costaba más de lo que pagaba el menú", "red")],
+    vf2_diag="Un desajuste es un diagnóstico: dos salidas",
+    vf2_opt=[("✗  Cambiar la empresa", "cobrar 350 € o más y abrir todo el año (ilustrativo): contra sus objetivos creativos", "dashed", "descartada"),
+             ("✓  Llevarla adonde encaja", "una fundación para la creatividad, financiada por socios, libros y exposiciones", "green", "elegida en 2011")],
+    vf2_foot="Los objetivos, el equipo y la reputación encajaban; solo el comedor como negocio no, y el comedor se fue.",
+    vf2_desc="Descripción: El Bulli frente a su sector antes de 2011: clientes, competidores y proveedores encajan, las cuentas no; el desajuste "
+             "abre dos salidas, cambiar la empresa subiendo precios y abriendo todo el año, descartada, o llevarla a una fundación, elegida en 2011.",
 )
 
 
@@ -886,27 +936,27 @@ def fig_val_frame(L):
     return s.render()
 
 
-def ex_val_stick(L):
-    """Case: one diner at El Bulli on the value stick; price below cost, diners keep the value."""
+def ex_val_split(L):
+    """Case: the €800 one diner creates, split as bars from zero: diners +750, suppliers +100, El Bulli −50."""
     w = W[L]
-    s = Svg(640, 334, w["vk_desc"])
-    s.text(200, 16, w["vk_t"], size=11, bold=True)
-    y = lambda v: 300 - (v - 200) * 0.30
-    bx, bw = 162, 78
-    s.rect(bx, y(1000), bw, y(250) - y(1000), fill=C["blue_s"], stroke=C["blue"], rx=0)
-    s.rect(bx, y(300), bw, y(200) - y(300), fill=C["orange_s"], stroke=C["orange"], rx=0)
-    s.rect(bx, y(300), bw, y(250) - y(300), fill=C["red"], stroke=C["red"], rx=0, opacity=0.85)
-    s.rect(bx, y(200), bw, 18, fill="grey", stroke="line", rx=0)
-    for v, lab, dy in zip((1000, 300, 250, 200), w["vk_lab"], (4, -3, 4, 13)):
-        s.line(bx - 6, y(v), bx + bw, y(v), color="fg", sw=1.2)
-        s.text(bx - 9, y(v) + dy, "%s  %s" % (lab, eur(L, v)), size=10, anchor="end")
-    s.text(bx + bw / 2, (y(1000) + y(300)) / 2 - 10, w["vk_dk"], size=9.5, color="blue", bold=True, valign="middle")
-    s.text(bx + bw / 2, (y(1000) + y(300)) / 2 + 20, eur(L, 750), size=12, color="blue", bold=True, valign="middle")
-    s.text(bx + bw + 8, y(200) + 4, w["vk_sp"].replace("\n", " ") + " " + eur(L, 100), size=9, color="orange", bold=True, anchor="start")
-    s.arrow(bx + bw + 30, y(275) - 24, bx + bw + 2, y(275), color="red", sw=1.2)
-    s.text(bx + bw + 8, y(275) - 44, w["vk_loss"], size=9, color="red", bold=True, anchor="start")
-    rows(s, 396, 28, 230, w["vk_r"], rh=46, tone="blue", size=10)
-    s.text(20, 330, w["vk_foot"], size=9.5, color="muted", anchor="start", italic=True)
+    s = Svg(640, 322, w["vp_desc"])
+    s.text(20, 18, w["vp_t"], size=11, bold=True, anchor="start")
+    s.box(20, 28, 190, 64, w["vp_big"][1], title=w["vp_big"][0], tone="solid_blue", size=9.5, title_size=17, pad=10)
+    s.box(226, 28, 394, 64, w["vp_why"][1], title=w["vp_why"][0], tone="red", size=10, title_size=10.5, pad=12)
+    x0, k = 210, 0.48
+    for i, (lab, v, tone, f) in enumerate(w["vp_bars"]):
+        y = 120 + i * 54
+        s.text(24, y + 18, lab, size=11, bold=True, anchor="start", color=tone)
+        if v >= 0:
+            s.rect(x0, y, v * k, 26, fill=C[tone], stroke=C[tone], rx=3, opacity=0.85)
+            s.text(x0 + v * k + 8, y + 18, eur(L, v), size=12, bold=True, color=tone, anchor="start")
+        else:
+            s.rect(x0 + v * k, y, -v * k, 26, fill=C[tone], stroke=C[tone], rx=3, opacity=0.9)
+            s.text(x0 + v * k - 8, y + 18, eur(L, v), size=12, bold=True, color=tone, anchor="end")
+        s.text(x0 + 6, y + 41, f, size=9.5, color="muted", anchor="start")
+    s.line(x0, 112, x0, 272, color="fg", sw=1.4)
+    s.text(320, 296, w["vp_sum"], size=10.5, bold=True, color="blue")
+    s.text(320, 314, w["vp_foot"], size=9.5, color="muted", italic=True)
     return s.render()
 
 
@@ -935,19 +985,22 @@ def ex_val_econ(L):
 
 
 def ex_val_fit(L):
-    """Case: El Bulli's firm-industry fit before 2011, and the misfit that led to the change."""
+    """Case: El Bulli's fit checked block by block, the one misfit, and the two ways out of it."""
     w = W[L]
-    s = Svg(640, 322, w["vt_desc"])
-    s.box(20, 10, 194, 30, w["vt_i"], tone="solid_dark", size=11, bold=True)
-    s.box(426, 10, 194, 30, w["vt_f"], tone="solid_blue", size=11, bold=True)
-    for i in range(3):
-        y = 50 + i * 70
-        s.box(20, y, 194, 62, w["vt_ind"][i][1], title=w["vt_ind"][i][0], tone="grey", size=10, title_size=11)
-        s.box(426, y, 194, 62, w["vt_firm"][i][1], title=w["vt_firm"][i][0], tone="blue", size=10, title_size=11)
-        s.arrow(218, y + 38, 422, y + 38, color="green", sw=1.5, head="both")
-        s.text(320, y + 29, "✓ " + w["vt_ok"][i], size=10, color="green", bold=True)
-    s.text(320, 264, w["vt_bad"], size=10.5, color="red", bold=True)
-    s.box(20, 271, 600, 44, w["vt_box"], tone="red", size=10.5, pad=18)
+    s = Svg(640, 300, w["vf2_desc"])
+    s.text(20, 16, w["vf2_t"], size=11, bold=True, anchor="start")
+    tw = (600 - 3 * 10) / 4
+    for i, (t_, n, tone) in enumerate(w["vf2_tiles"]):
+        s.box(20 + i * (tw + 10), 26, tw, 64, n, title=t_, tone=tone, size=10, title_size=11, pad=8)
+    rx = 20 + 3 * (tw + 10) + tw / 2
+    s.box(190, 112, 260, 30, w["vf2_diag"], tone="solid_dark", size=10.5, bold=True, pad=8)
+    s.path("M%.1f,91 L%.1f,127 L452,127" % (rx, rx), color="red", sw=1.5, head="end")
+    for j, (t_, n, tone, tag) in enumerate(w["vf2_opt"]):
+        bx = 30 + j * 310
+        s.box(bx, 172, 270, 70, n, title=t_, tone=tone, size=10, title_size=11, pad=12)
+        s.arrow(320 + (-60 if j == 0 else 60), 143, bx + 135, 171, color="green" if j else "muted", sw=1.4, dash=j == 0)
+        s.pill(bx + 135, 236, tag, tone="solid_green" if j else "white", size=9.5, anchor="middle", h=18, pad=8)
+    s.text(320, 286, w["vf2_foot"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -961,17 +1014,20 @@ W["en"].update(
     lf_it="Types of innovation", lf_cols=["Incremental", "Radical"],
     lf_rows=[("Product", "better features", "a new category"), ("Process", "less waste, shorter cycles", "a new way to make or deliver"),
              ("Management", "new routines", "a new way to run the firm")],
-    lf_lc="product early → process late in the life cycle (6.6.1)",
+    lf_lc="product early → process late in the life cycle",
     lf_desc="Description: left, the build-measure-learn loop through ideas, build, product, measure, data and learn; top right, the decision: a result "
             "that beats the threshold set beforehand means persevere, otherwise pivot; bottom right, innovation by what changes and by how much.",
-    # case: loop
-    dl_nodes=[("Hypothesis", "people want their files synced on every computer"), ("MVP", "a short video of the product working"),
-              ("Shown", "to a site of tech early adopters"), ("Metric", "sign-ups to the beta waiting list"),
-              ("Result", "5,000 → 75,000 overnight"), ("Decision", "persevere: build the sync engine")],
+    # case: the MVP against the product
+    lm_skip=("Not built yet: the product", "reliable sync on every computer, hard and slow to build"),
+    lm_mvp=("Built instead: the MVP", "a short video of the product working, shown to a site of tech early adopters"),
+    lm_arrow="far cheaper",
+    lm_hyp=("It tests the value hypothesis", "do people want their files synced on every computer?"),
+    lm_met=("Metric", "sign-ups to the beta waiting list, against a threshold set before"),
+    lm_x="×15 overnight",
     dl_bt="Beta waiting list", dl_before="before", dl_after="after the video", dl_thr="threshold (illustrative): double the list",
     dl_ok="Persevere: the value hypothesis holds before the hard part is built",
-    dl_desc="Description: Dropbox's first turn of the loop: the hypothesis, a short video as the MVP, sign-ups to the beta waiting list as the metric, "
-            "a jump from 5,000 to 75,000, and the decision to persevere; right, the two list sizes against an illustrative threshold.",
+    dl_desc="Description: left, what Dropbox did not build, reliable sync, and what it built instead, a short video, which tests the value "
+            "hypothesis with sign-ups to the beta waiting list as the metric; right, the list jumping from 5,000 to 75,000 against an illustrative threshold.",
     # case: channel
     dc_t="Search ads, measured (US $)", dc_cac="cost to win\none customer", dc_rev="revenue from one\npayer in a year",
     dc_thr="threshold (illustrative): CAC ≤ first-year revenue",
@@ -1003,16 +1059,19 @@ W["es"].update(
     lf_it="Tipos de innovación", lf_cols=["Incremental", "Radical"],
     lf_rows=[("Producto", "mejores prestaciones", "una categoría nueva"), ("Proceso", "menos desperdicio y ciclos cortos", "otra forma de fabricar o entregar"),
              ("Gestión", "rutinas nuevas", "otra forma de dirigir la empresa")],
-    lf_lc="producto al principio → proceso al final del ciclo de vida (6.6.1)",
+    lf_lc="producto al principio → proceso al final del ciclo de vida",
     lf_desc="Descripción: a la izquierda, el ciclo crear-medir-aprender por ideas, crear, producto, medir, datos y aprender; arriba a la derecha, la decisión: "
             "un resultado que supera el umbral fijado antes significa perseverar y, si no, pivotar; abajo a la derecha, la innovación según qué cambia y cuánto.",
-    dl_nodes=[("Hipótesis", "la gente quiere sus archivos sincronizados en cada ordenador"), ("MVP", "un vídeo corto del producto funcionando"),
-              ("Mostrado", "en una web de entusiastas de la tecnología"), ("Métrica", "altas en la lista de espera de la beta"),
-              ("Resultado", "5.000 → 75.000 en una noche"), ("Decisión", "perseverar: construir el motor de sincronización")],
+    lm_skip=("Sin construir todavía: el producto", "una sincronización fiable en cada ordenador, difícil y lenta de construir"),
+    lm_mvp=("Construido en su lugar: el MVP", "un vídeo corto del producto funcionando, mostrado en una web de entusiastas de la tecnología"),
+    lm_arrow="mucho más barato",
+    lm_hyp=("Prueba la hipótesis de valor", "¿quiere la gente sus archivos sincronizados en cada ordenador?"),
+    lm_met=("Métrica", "altas en la lista de espera de la beta, frente a un umbral fijado antes"),
+    lm_x="×15 en una noche",
     dl_bt="Lista de espera de la beta", dl_before="antes", dl_after="tras el vídeo", dl_thr="umbral (ilustrativo): duplicar la lista",
     dl_ok="Perseverar: la hipótesis de valor se cumple antes de construir la parte difícil",
-    dl_desc="Descripción: la primera vuelta del ciclo en Dropbox: la hipótesis, un vídeo corto como MVP, las altas en la lista de espera de la beta como "
-            "métrica, un salto de 5.000 a 75.000 y la decisión de perseverar; a la derecha, los dos tamaños de la lista frente a un umbral ilustrativo.",
+    dl_desc="Descripción: a la izquierda, lo que Dropbox no construyó, una sincronización fiable, y lo que construyó en su lugar, un vídeo corto, "
+            "que prueba la hipótesis de valor con las altas en la lista de espera como métrica; a la derecha, la lista saltando de 5.000 a 75.000 frente a un umbral ilustrativo.",
     dc_t="Anuncios en buscadores, medidos (US $)", dc_cac="coste de ganar\nun cliente", dc_rev="ingreso de un cliente\nde pago en un año",
     dc_thr="umbral (ilustrativo): CAC ≤ ingreso del primer año",
     dc_r=[("Métrica", "coste de adquisición de cliente (CAC)"), ("Resultado", "**233–388 $** por cliente, producto de 99 $"),
@@ -1087,30 +1146,37 @@ def fig_lean_frame(L):
     return s.render()
 
 
-def ex_lean_loop(L):
-    """Case: Dropbox's first turn of the loop, the video MVP, and the waiting list against a threshold."""
+def ex_lean_mvp(L):
+    """Case: the product Dropbox did not build yet, the video it built instead, what the video tested, and the waiting list against a threshold."""
     w = W[L]
-    s = Svg(640, 324, w["dl_desc"])
-    _loop(s, w["dl_nodes"], T_=36, B_=284, M1=118, M2=202, bh=56, size=9, pad=10)
-    rx = 356
-    s.text(488, 18, w["dl_bt"], size=11, bold=True)
-    base, k = 226, 0.0024
+    s = Svg(640, 320, w["dl_desc"])
+    s.box(20, 8, 140, 110, w["lm_skip"][1], title=w["lm_skip"][0], tone="dashed", size=10, title_size=10.5, pad=10)
+    s.box(190, 8, 150, 110, w["lm_mvp"][1], title=w["lm_mvp"][0], tone="green", size=10, title_size=10.5, pad=10)
+    s.arrow(162, 63, 188, 63, color="green", sw=1.5)
+    s.text(175, 132, w["lm_arrow"], size=9.5, color="green", bold=True)
+    s.arrow(265, 119, 265, 141, color="blue", sw=1.5)
+    s.box(20, 142, 320, 52, w["lm_hyp"][1], title=w["lm_hyp"][0], tone="blue", size=10.5, title_size=11, pad=12)
+    s.arrow(180, 195, 180, 207, color="muted", sw=1.3)
+    s.box(20, 208, 320, 50, w["lm_met"][1], title=w["lm_met"][0], tone="grey", size=10, title_size=10.5, pad=10)
+    s.box(20, 268, 320, 44, w["dl_ok"], tone="solid_green", size=10.5, bold=True, pad=12)
+    rx = 368
+    s.text(488, 18, w["dl_bt"] + ": " + w["lm_x"], size=11, bold=True, color="green")
+    base, k = 236, 0.0026
     for j, (lab, v, c) in enumerate([(w["dl_before"], 5000, "light"), (w["dl_after"], 75000, "green")]):
         x = rx + 14 + j * 66
         fill = C[c]
         s.rect(x, base - v * k, 50, v * k, fill=fill, stroke=C["line"] if c == "light" else fill, rx=2, opacity=0.85 if c == "green" else None)
         if j:
-            s.text(x + 25, base - v * k - 6, grp(L, v), size=11, bold=True, color="green")
+            s.text(x + 25, base - v * k - 6, grp(L, v), size=12, bold=True, color="green")
         else:
-            s.text(x - 4, base - 2, grp(L, v), size=10.5, bold=True, anchor="end")
+            s.text(x - 4, base - 2, grp(L, v), size=11, bold=True, anchor="end")
         s.text(x + 25, base + 15, lab, size=10, color="muted")
     yt = base - 10000 * k
-    s.line(rx - 6, yt, rx + 136, yt, color="red", dash="4 3", sw=1.3)
+    s.line(rx + 4, yt, rx + 136, yt, color="red", dash="4 3", sw=1.3)
     thr = w["dl_thr"].split(": ")
     s.text(rx + 142, yt - 9, thr[0] + ":", size=9.5, color="red", anchor="start")
     s.text(rx + 142, yt + 3, thr[1], size=9.5, color="red", anchor="start")
-    s.line(rx - 6, base, rx + 136, base, color="muted")
-    s.box(rx, 254, 264, 56, w["dl_ok"], tone="green", size=10.5, pad=12)
+    s.line(rx + 4, base, rx + 136, base, color="muted")
     return s.render()
 
 
@@ -1197,20 +1263,21 @@ W["en"].update(
     bm_leg="orange tag: the block the Lean Canvas swaps for a startup that is still searching",
     bf_desc="Description: the nine blocks of the Business Model Canvas, each with the question it answers: the efficiency side on the left, the value side "
             "on the right, costs and revenue at the bottom; orange tags mark the four blocks the Lean Canvas replaces.",
-    # case: Airbnb canvas
-    ab_b={"kp": ("Key partners", "**Hosts**, who bring the homes; payment firms; insurers for host protection"),
-          "ka": ("Key activities", "Running the platform; trust and safety: two-way reviews, ID checks, payment released after check-in"),
-          "kr": ("Key resources", "The platform and its data; the brand; millions of listings and reviews"),
-          "vp": ("Value proposition", "Guests: a home or room with a local, often more space for the money. Hosts: income from space they already "
-                 "have, with payment and protection handled"),
-          "cr": ("Relationships", "Self-service; two-way reviews; support for hosts"),
-          "ch": ("Channels", "Website and app; search and word of mouth"),
-          "cs": ("Customer segments", "Guests: leisure travellers, families, groups. **Hosts**: people with a spare room or home, property managers"),
-          "cost": ("Cost structure", "Technology and staff, marketing, customer support, insurance, payment fees: no property"),
-          "rev": ("Revenue streams", "A service fee on each booking: for years about 3% from the host and around 14% from the guest")},
-    ab_link="hosts appear twice: a key partner that supplies the rooms and a segment that pays a fee",
-    ab_desc="Description: Airbnb's Business Model Canvas from public information: hosts as key partners and as a customer segment, the platform as key "
-            "resource, a value proposition for guests and for hosts, and revenue from a service fee on each booking; no property among its costs.",
+    # case: the value side as a two-sided platform
+    pl_ab=("Airbnb", "owns no rooms"),
+    pl_seg="Customer segment", pl_prop="Value proposition",
+    pl_g=("Guests", "leisure travellers, families, groups"),
+    pl_gp="a home or room with a local, often more space for the money",
+    pl_h=("Hosts", "people with a spare room or home; property managers"),
+    pl_hp="income from space they already have, with payment and protection handled",
+    pl_ar=["book and pay", "a room", "list rooms", "payouts"],
+    pl_rev="two-way reviews",
+    pl_t3="The other three blocks of the value side",
+    pl_blocks=[("Channels", "website and app; search; word of mouth"), ("Relationships", "self-service; two-way reviews; support for hosts"),
+               ("Revenue streams", "a fee on each booking, paid by both sides")],
+    pl_foot="Each side comes because the other is there: more hosts bring more guests, and more guests bring more hosts.",
+    pl_desc="Description: Airbnb's value side as a two-sided platform: guests and hosts, each a customer segment with its own value proposition, "
+            "joined through the platform by bookings, payments and two-way reviews; below, channels, relationships and revenue streams.",
     # case: compare
     cp_h=["Block", "A hotel chain", "Airbnb"],
     cp_rows=[("Key resources", "hotels it owns, leases or manages", "a platform; the rooms belong to the hosts"),
@@ -1230,20 +1297,16 @@ W["en"].update(
           ("So", "revenue grows with **bookings, not rooms**")],
     tk_desc="Description: one illustrative 100-euro night: the guest pays 114 euros, the host's price plus a guest fee of about 14 percent; the host "
             "receives 97 after a fee of about 3 percent; Airbnb keeps 17.",
-    # case: lean canvas
-    ln_b={"kp": ("Problem", "1 hotels full or dear during big events; 2 travellers want a cheap, local stay; 3 residents with space need cash. "
-                 "Today: hotels, couch-surfing, classified ads"),
-          "ka": ("Solution", "A website to list a spare bed or room and book it online"),
-          "kr": ("Key metrics", "Listings; nights booked; hosts who list again"),
-          "vp": ("Unique value proposition", "Stay with a local for less than a hotel, even when the city is full"),
-          "cr": ("Unfair advantage", "None yet: the honest answer. The network of hosts and reviews would become it"),
-          "ch": ("Channels", "Pages of big events and conferences; the press; word of mouth"),
-          "cs": ("Customer segments", "Visitors to sold-out events (early adopters); locals with a spare room"),
-          "cost": ("Cost structure", "Three founders, the website, trips to meet hosts: very low"),
-          "rev": ("Revenue streams", "A fee on each booking")},
-    ln_leg="orange: the four blocks that replace canvas blocks. Drafted from Airbnb's public story, not its own canvas",
-    ln_desc="Description: a Lean Canvas for AirBed and Breakfast in 2008, drafted from the public story: problem, solution, key metrics and an unfair "
-            "advantage that does not exist yet, plus segments, value proposition, channels, costs and revenue.",
+    # case: the Lean Canvas as ranked hypotheses
+    lr_h=["Swapped block", "What the 2008 Lean Canvas says", "Risk, riskiest first"],
+    lr_rows=[("Problem", "Would strangers pay to sleep in someone's home? Hotels are full or dear during big events", 4, "test first"),
+             ("Solution", "A website to list a spare bed or room and book it online", 3, ""),
+             ("Key metrics", "Listings, nights booked, hosts who list again", 2, ""),
+             ("Unfair advantage", "None yet, the honest answer: the network of hosts and reviews would become it", 1, "later")],
+    lr_kept="Kept from the canvas: customer segments, value proposition (made unique), channels, costs, revenue",
+    lr_foot="Risk is a judgement; drafted from Airbnb's public story, not from its own documents.",
+    lr_desc="Description: the four blocks the Lean Canvas swaps in, as AirBed and Breakfast might have written them in 2008, ranked by risk: "
+            "the problem first, then the solution, the key metrics, and an unfair advantage that did not exist yet; below, the five blocks kept from the canvas.",
 )
 W["es"].update(
     bm_l="← eficiencia: lo que hace falta", bm_r="valor: quién paga y por qué →",
@@ -1258,19 +1321,20 @@ W["es"].update(
     bm_leg="etiqueta naranja: el bloque que el Lean Canvas cambia para una startup que todavía busca su modelo",
     bf_desc="Descripción: los nueve bloques del lienzo de modelo de negocio, cada uno con la pregunta que responde: el lado de la eficiencia a la izquierda, "
             "el del valor a la derecha, costes e ingresos abajo; las etiquetas naranjas marcan los cuatro bloques que sustituye el Lean Canvas.",
-    ab_b={"kp": ("Socios clave", "**Anfitriones**, que aportan las viviendas; empresas de pagos; aseguradoras de la protección al anfitrión"),
-          "ka": ("Actividades clave", "Gestionar la plataforma; confianza y seguridad: reseñas, verificación, cobro liberado tras la llegada"),
-          "kr": ("Recursos clave", "La plataforma y sus datos; la marca; millones de anuncios y reseñas"),
-          "vp": ("Propuesta de valor", "Huéspedes: una casa o habitación con un vecino del lugar, a menudo más espacio por el dinero. Anfitriones: "
-                 "ingresos por un espacio que ya tienen, con el cobro y la protección resueltos"),
-          "cr": ("Relación", "Autoservicio; reseñas en los dos sentidos; soporte al anfitrión"),
-          "ch": ("Canales", "Web y app; buscadores y boca a boca"),
-          "cs": ("Segmentos de clientes", "Huéspedes: viajeros de ocio, familias, grupos. **Anfitriones**: particulares con una habitación o casa libre, gestores de viviendas"),
-          "cost": ("Estructura de costes", "Tecnología y plantilla, marketing, atención al cliente, seguros, comisiones de pago: ningún inmueble"),
-          "rev": ("Fuentes de ingresos", "Una tarifa de servicio por reserva: durante años, en torno al 3% al anfitrión y al 14% al huésped")},
-    ab_link="los anfitriones aparecen dos veces: socio clave que aporta las habitaciones y segmento que paga una tarifa",
-    ab_desc="Descripción: el lienzo de modelo de negocio de Airbnb a partir de información pública: los anfitriones como socio clave y como segmento, la "
-            "plataforma como recurso clave, una propuesta de valor para huéspedes y para anfitriones e ingresos por una tarifa en cada reserva; ningún inmueble entre sus costes.",
+    pl_ab=("Airbnb", "sin habitaciones propias"),
+    pl_seg="Segmento de clientes", pl_prop="Propuesta de valor",
+    pl_g=("Huéspedes", "viajeros de ocio, familias, grupos"),
+    pl_gp="una casa o habitación con un vecino del lugar, a menudo más espacio por el dinero",
+    pl_h=("Anfitriones", "particulares con una habitación o casa libre; gestores de viviendas"),
+    pl_hp="ingresos por un espacio que ya tienen, con el cobro y la protección resueltos",
+    pl_ar=["reservan y pagan", "una habitación", "anuncian", "cobran"],
+    pl_rev="reseñas en los dos sentidos",
+    pl_t3="Los otros tres bloques del lado del valor",
+    pl_blocks=[("Canales", "web y app; buscadores; boca a boca"), ("Relación", "autoservicio; reseñas en los dos sentidos; soporte al anfitrión"),
+               ("Fuentes de ingresos", "una tarifa por cada reserva, que pagan los dos lados")],
+    pl_foot="Cada lado acude porque está el otro: más anfitriones atraen más huéspedes, y más huéspedes atraen más anfitriones.",
+    pl_desc="Descripción: el lado del valor de Airbnb como plataforma de dos lados: huéspedes y anfitriones, cada uno un segmento con su propia "
+            "propuesta de valor, unidos a través de la plataforma por reservas, pagos y reseñas en los dos sentidos; debajo, canales, relación y fuentes de ingresos.",
     cp_h=["Bloque", "Una cadena hotelera", "Airbnb"],
     cp_rows=[("Recursos clave", "hoteles propios, arrendados o gestionados", "una plataforma; las habitaciones son de los anfitriones"),
              ("Actividades clave", "operar habitaciones: limpieza, recepción, mantenimiento", "operar un mercado: emparejar, confianza, pagos"),
@@ -1289,19 +1353,15 @@ W["es"].update(
           ("Por tanto", "ingresos ligados a **reservas, no a habitaciones**")],
     tk_desc="Descripción: una noche ilustrativa de 100 euros: el huésped paga 114 euros, el precio del anfitrión más una tarifa de en torno al 14 por ciento; "
             "el anfitrión recibe 97 tras una tarifa de en torno al 3 por ciento; Airbnb se queda 17.",
-    ln_b={"kp": ("Problema", "1 hoteles llenos o caros en los grandes eventos; 2 viajeros que quieren dormir barato y como un local; 3 vecinos con "
-                 "espacio libre que necesitan dinero. Hoy: hoteles, couchsurfing, anuncios clasificados"),
-          "ka": ("Solución", "Una web para anunciar una cama o habitación libre y reservarla en línea"),
-          "kr": ("Métricas clave", "Anuncios; noches reservadas; anfitriones que repiten"),
-          "vp": ("Propuesta única de valor", "Dormir en casa de un vecino del lugar por menos que un hotel, incluso con la ciudad llena"),
-          "cr": ("Ventaja injusta", "Ninguna todavía: la respuesta honesta. La red de anfitriones y reseñas llegaría a serlo"),
-          "ch": ("Canales", "Páginas de grandes eventos y congresos; la prensa; el boca a boca"),
-          "cs": ("Segmentos de clientes", "Visitantes de eventos con los hoteles llenos (primeros usuarios); vecinos con una habitación libre"),
-          "cost": ("Estructura de costes", "Tres fundadores, la web, viajes para conocer anfitriones: muy baja"),
-          "rev": ("Fuentes de ingresos", "Una tarifa por cada reserva")},
-    ln_leg="naranja: los cuatro bloques que sustituyen a los del lienzo. Redactado a partir de la historia pública de Airbnb",
-    ln_desc="Descripción: un Lean Canvas de AirBed and Breakfast en 2008, redactado a partir de la historia pública: problema, solución, métricas clave y una "
-            "ventaja injusta que aún no existe, más segmentos, propuesta de valor, canales, costes e ingresos.",
+    lr_h=["Bloque que cambia", "Lo que dice el Lean Canvas de 2008", "Riesgo, el mayor primero"],
+    lr_rows=[("Problema", "¿Pagarían unos desconocidos por dormir en casa de alguien? Los hoteles están llenos o caros en los grandes eventos", 4, "probar primero"),
+             ("Solución", "Una web para anunciar una cama o habitación libre y reservarla en línea", 3, ""),
+             ("Métricas clave", "Anuncios, noches reservadas, anfitriones que repiten", 2, ""),
+             ("Ventaja injusta", "Ninguna todavía, la respuesta honesta: la red de anfitriones y reseñas llegaría a serlo", 1, "después")],
+    lr_kept="Se mantienen del lienzo: segmentos de clientes, propuesta de valor (ahora única), canales, costes e ingresos",
+    lr_foot="El riesgo es un juicio; redactado a partir de la historia pública de Airbnb, no de sus documentos.",
+    lr_desc="Descripción: los cuatro bloques que incorpora el Lean Canvas, tal como AirBed and Breakfast podría haberlos escrito en 2008, ordenados "
+            "por riesgo: primero el problema, después la solución, las métricas clave y una ventaja injusta que aún no existía; debajo, los cinco bloques que se mantienen.",
 )
 
 
@@ -1338,20 +1398,42 @@ def fig_bmc_frame(L):
     return s.render()
 
 
-def ex_bmc_airbnb(L):
-    """Case: Airbnb on the canvas; hosts are a key partner and a customer segment at once."""
+def ex_bmc_platform(L):
+    """Case: Airbnb's value side as a two-sided platform: two segments, each with its proposition, joined through the platform."""
     w = W[L]
-    s = Svg(640, 340, w["ab_desc"])
-    s.text(20, 16, w["bm_l"], size=10.5, color="muted", bold=True, anchor="start")
-    s.text(620, 16, w["bm_r"], size=10.5, color="muted", bold=True, anchor="end")
-    lay = _canvas(s, 20, 26, 600, 286, w["ab_b"], size=9, pad=13, tones={"vp": "blue", "cost": "grey", "rev": "green"})
-    kx, ky, kw, kh = lay["kp"]
-    cx, cy, cw, ch = lay["cs"]
-    yb = 26 + 286 + 8
-    s.path("M%d,%d L%d,%d L%d,%d L%d,%d" % (kx - 9, ky + 26, kx - 9, yb, cx + cw + 9, yb, cx + cw + 9, cy + 26), color="green", sw=1.5, dash="5 3")
-    s.arrow(kx - 9, ky + 26, kx - 1, ky + 26, color="green", sw=1.5)
-    s.arrow(cx + cw + 9, cy + 26, cx + cw + 1, cy + 26, color="green", sw=1.5)
-    s.text(320, yb + 15, w["ab_link"], size=10, color="green", bold=True)
+    s = Svg(640, 314, w["pl_desc"])
+    cx, cy = 320, 104
+    for j, (seg, prop, tone) in enumerate(((w["pl_g"], w["pl_gp"], "blue"), (w["pl_h"], w["pl_hp"], "green"))):
+        bx = 20 if j == 0 else 440
+        s.text(bx + 90, 40, w["pl_seg"], size=9.5, bold=True, color="muted")
+        s.box(bx, 46, 180, 60, seg[1], title=seg[0], tone="solid_" + tone, size=10, title_size=12, pad=10)
+        s.box(bx, 114, 180, 76, prop, title=w["pl_prop"], tone=tone, size=10, title_size=10, pad=10)
+    s.circle(cx, cy, 42, tone="solid_dark")
+    s.text(cx, cy - 6, w["pl_ab"][0], size=13, bold=True, color="#ffffff")
+    for j, ln in enumerate(wrap(w["pl_ab"][1], 64, 8.5)):
+        s.text(cx, cy + 10 + 10 * j, ln, size=8.5, color="#ffffff")
+    ar = w["pl_ar"]
+
+    def lab(x, y, txt, col, up):
+        lines = wrap(txt, 70, 9, True)
+        y0 = y - 11 * (len(lines) - 1) if up else y
+        for j, ln in enumerate(lines):
+            s.text(x, y0 + 11 * j, ln, size=9, color=col, bold=True)
+    s.arrow(202, 80, 280, 92, color="blue", sw=1.5)
+    lab(240, 74, ar[0], "blue", True)
+    s.arrow(280, 118, 202, 136, color="blue", sw=1.5)
+    lab(240, 146, ar[1], "blue", False)
+    s.arrow(438, 80, 360, 92, color="green", sw=1.5)
+    lab(400, 74, ar[2], "green", True)
+    s.arrow(360, 118, 438, 136, color="green", sw=1.5)
+    lab(400, 146, ar[3], "green", False)
+    s.path("M115,28 Q320,-8 525,28", color="purple", sw=1.4, dash="5 3", head="both")
+    s.text(320, 30, w["pl_rev"], size=9.5, color="purple", bold=True)
+    s.text(320, 212, w["pl_t3"], size=10.5, bold=True, color="muted")
+    bw = (600 - 2 * 10) / 3
+    for i, (t_, n) in enumerate(w["pl_blocks"]):
+        s.box(20 + i * (bw + 10), 220, bw, 58, n, title=t_, tone="white" if i < 2 else "green", size=10, title_size=10.5, pad=10)
+    s.text(320, 302, w["pl_foot"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -1397,10 +1479,19 @@ def ex_bmc_take(L):
 
 
 def ex_bmc_lean(L):
-    """Case: AirBed & Breakfast in 2008 on the Lean Canvas, drafted from the public story."""
+    """Case: the four blocks the Lean Canvas swaps in for AirBed & Breakfast in 2008, ranked by risk, with the blocks kept below."""
     w = W[L]
-    s = Svg(640, 322, w["ln_desc"])
-    _canvas(s, 20, 8, 600, 290, w["ln_b"], size=9.5,
-            tones={"kp": "orange", "ka": "orange", "kr": "orange", "cr": "orange", "vp": "blue", "cost": "grey", "rev": "green"})
-    s.text(20, 316, w["ln_leg"], size=9.5, color="orange", anchor="start", italic=True)
+    s = Svg(640, 324, w["lr_desc"])
+    for x, t_, a in zip((20, 150, 470), w["lr_h"], ("start", "start", "start")):
+        s.text(x, 18, t_, size=10.5, bold=True, color="muted", anchor=a)
+    for i, (blk, txt, r, tag) in enumerate(w["lr_rows"]):
+        y = 28 + i * 58
+        s.box(20, y, 120, 50, blk, tone="solid_orange", size=10.5, bold=True, pad=6)
+        s.box(150, y, 306, 50, txt, tone="orange" if i == 0 else "white", size=10, align="start", pad=16)
+        s.rect(470, y + 18, 150, 14, fill=C["light"], stroke=C["light"], rx=7)
+        s.rect(470, y + 18, 150 * r / 4, 14, fill=C["red"], stroke=C["red"], rx=7, opacity=0.25 + 0.65 * r / 4)
+        if tag:
+            s.text(470, y + 46, tag, size=9.5, bold=True, color="red" if i == 0 else "muted", anchor="start")
+    s.box(20, 266, 600, 30, w["lr_kept"], tone="grey", size=10, pad=10)
+    s.text(320, 314, w["lr_foot"], size=9.5, color="muted", italic=True)
     return s.render()

@@ -204,15 +204,15 @@ CHAPTERS = [
                 "2022 el grupo salió de Rusia. Los elementos de abajo son hechos públicos; los cruces son opciones sacadas de ellos, no el plan "
                 "anunciado del grupo."]),
             figs=[
-                dict(case=True, t="Dentro y fuera: el DAFO de Inditex, un hecho por elemento, cada uno en su casilla", fig=B.ex_swot_items("es"),
+                dict(case=True, t="Dentro y fuera: el DAFO de Inditex, un hecho público por elemento", fig=B.ex_swot_items("es"),
                      cap="El DAFO de Inditex con hechos públicos: fortalezas y debilidades relativas a los rivales, oportunidades y amenazas del entorno.",
                      side=["La rapidez es una fortaleza porque los rivales planifican la temporada con meses de antelación; el crecimiento online es "
                            "una oportunidad porque Inditex no lo controla."]),
-                dict(case=True, t="Los cuatro cruces: cada opción de Inditex usa una casilla interna para responder a una externa",
+                dict(case=True, t="Los cuatro cruces: una fortaleza, la cadena rápida, sostiene FO y FA",
                      fig=B.ex_swot_cross("es"),
-                     cap="El DAFO cruzado de Inditex: una opción por cruce, cada una con la fortaleza o debilidad que usa y la tendencia a la que responde.",
-                     side=["FO y FA se apoyan en la misma fortaleza, la cadena rápida y controlada; DO y DA trabajan las dos debilidades, la "
-                           "dependencia de Zara y la imagen de moda rápida."]),
+                     cap="Las cuatro opciones de Inditex como mapa: cada una unida al hecho interno que usa y a la tendencia externa a la que responde.",
+                     side=["Una fortaleza, la cadena rápida y controlada, responde a una oportunidad y a una amenaza; las dos debilidades, la "
+                           "dependencia de Zara y la imagen, piden opciones propias."]),
             ],
             trap="No hay que poner hechos externos en las casillas internas ni al revés: «el mercado crece un 12% al año» es una oportunidad, nunca una "
                  "fortaleza, aunque la empresa se beneficie; «tenemos un 23% de cuota» es una fortaleza, no una oportunidad.",
@@ -276,23 +276,23 @@ CHAPTERS = [
                 "Fabricar cerca de España cuesta más que comprarlo todo en Asia, pero permite comprar por adelantado solo una parte de cada temporada "
                 "y vender más a precio completo. Los euros por prenda de abajo son ilustrativos, elegidos para que se vea cada punto de la teoría."]),
             figs=[
-                dict(case=True, t="Actividades primarias y de apoyo: las nueve actividades de Inditex, rellenadas con el caso",
+                dict(case=True, t="Actividades primarias y de apoyo: la rapidez nace en cuatro de nueve",
                      fig=B.ex_vc_chain("es"),
-                     cap="La cadena de valor de Inditex, cada actividad descrita con el caso, con la interrelación de las ventas en tienda hacia "
-                         "diseño y producción.",
-                     side=["Operaciones y logística externa son donde Inditex más se diferencia de sus rivales; el marketing es ligero porque las "
-                           "tiendas y el género nuevo hacen volver al cliente."]),
-                dict(case=True, t="Margen: fabricar cerca de España cuesta 1,20 € más por prenda y gana 3,00 € más en ventas a precio completo",
+                     cap="Las nueve actividades lado a lado, una cadena media típica que compra en Asia frente a Inditex, y cuánto difiere cada una "
+                         "(la cadena típica es ilustrativa).",
+                     side=["Inditex se aparta de una cadena típica en aprovisionamiento, RR. HH., operaciones y logística externa; en logística "
+                           "interna y servicio, apenas."]),
+                dict(case=True, t="Margen: fabricar cerca cuesta 1,20 € más por prenda y ahorra 3,00 €",
                      fig=B.ex_vc_margin("es"),
                      cap="Coste por prenda por actividad de una cadena media que compra en Asia y de Inditex, con un precio de catálogo de 30 € y el "
                          "resto no vendido rebajado un 40% (ilustrativo).",
                      side=["Inditex gasta más en operaciones y logística y menos en marketing; los 1,20 € extra ahorran 3,00 € de rebajas, así que el "
                            "margen sube 1,80 €."]),
-                dict(case=True, t="Interrelaciones: el ciclo de la tienda al diseño, no una actividad concreta, es la ventaja de Inditex",
+                dict(case=True, t="Interrelaciones: la ventaja es el ciclo tienda-diseño, no una actividad",
                      fig=B.ex_vc_links("es"),
                      cap="El ciclo que une tiendas, equipos de diseño, fábricas cercanas y centros logísticos de Inditex, frente a una cadena tradicional.",
                      side=["Los rivales tienen cada caja; les faltan datos de venta que lleguen a diseño y producción en días, y por eso el VRIO "
-                           "ve el ciclo difícil de imitar (4.3.1)."]),
+                           "ve el ciclo difícil de imitar."]),
             ],
             trap="No hay que mezclar los dos grupos. Formar al personal es RR. HH. (apoyo), no servicio; la gestión de equipajes en una aerolínea es una "
                  "actividad primaria (operaciones), mientras que la decisión de comprar o arrendar aviones es aprovisionamiento y el lobby es "
@@ -353,17 +353,17 @@ CHAPTERS = [
                 "han intentado después acelerar sus propias cadenas de suministro. Las respuestas VRIO de abajo son juicios a partir de hechos "
                 "públicos, no la valoración del propio grupo."]),
             figs=[
-                dict(case=True, t="Recursos y capacidades: Inditex combina recursos corrientes en una capacidad, la respuesta rápida",
+                dict(case=True, t="Recursos y capacidades: activos corrientes forman la respuesta rápida",
                      fig=B.ex_vrio_resources("es"),
                      cap="Los recursos tangibles e intangibles de Inditex, la capacidad que los combina y lo que consigue.",
                      side=["Un rival puede comprar o construir cada recurso de la izquierda; la capacidad del centro es la que da ventas a precio "
                            "completo y visitas frecuentes."]),
-                dict(case=True, t="La prueba VRIO: lo que los rivales pueden comprar da paridad; lo que costó décadas construir dura",
+                dict(case=True, t="La prueba VRIO: lo que se puede comprar da paridad; el sistema dura",
                      fig=B.ex_vrio_table("es"),
                      cap="La escalera VRIO aplicada a cuatro recursos de Inditex, parando en el primer no.",
                      side=["Las tiendas y el RFID son valiosos pero comunes; un diseño de éxito se copia en semanas; la marca y el sistema de "
                            "respuesta rápida superan las cuatro preguntas."]),
-                dict(case=True, t="Difícil de imitar: los rivales ven cada pieza del modelo de Inditex pero no pueden reconstruir el conjunto",
+                dict(case=True, t="Difícil de imitar: los rivales ven cada pieza pero no rehacen el conjunto",
                      fig=B.ex_vrio_inimit("es"),
                      cap="Por qué la combinación es difícil de imitar: tres fuentes de inimitabilidad y la organización que la aprovecha.",
                      side=["La dependencia de la trayectoria, la ambigüedad causal y la complejidad social protegen el sistema; la O se cumple porque "
@@ -422,16 +422,16 @@ CHAPTERS = [
                 "se usan para el plazo, el porcentaje a precio completo, la rotación del stock y el peso online de Inditex, son ilustrativos, "
                 "elegidos para que se vea cada punto de la teoría."]),
             figs=[
-                dict(case=True, t="Elegir el KPI y la referencia: una cadena de gama media mide cuatro KPI frente a Inditex", fig=B.ex_bm_kpis("es"),
+                dict(case=True, t="Elegir el KPI y la referencia: cuatro KPI frente a Inditex", fig=B.ex_bm_kpis("es"),
                      cap="Cuatro KPI de una cadena de gama media frente a Inditex, su referencia competitiva (cifras ilustrativas).",
                      side=["Las cuatro brechas apuntan al mismo lado pero no pesan igual: el plazo mueve a las demás, y las ventas a precio completo "
                            "son el KPI que se traduce en euros."]),
-                dict(case=True, t="Medir la brecha en euros: 25 puntos de ventas a precio completo valen 60 M€ al año", fig=B.ex_bm_value("es"),
+                dict(case=True, t="Medir la brecha en euros: 25 puntos a precio completo = 60 M€ al año", fig=B.ex_bm_value("es"),
                      cap="Ingresos de 600 M€ de stock a precio de catálogo, con el resto rebajado un 40%, al 60% de la cadena, a su objetivo del 70% "
                          "y al 85% de Inditex (ilustrativo).",
                      side=["Cada punto de ventas a precio completo vale 600 × 1% × 40% = 2,4 M€ al año: el objetivo de 10 puntos vale 24 M€ y la "
                            "brecha entera, 60 M€."]),
-                dict(case=True, t="Aprender cómo, después adaptar: la brecha nace del plazo, así que la cadena lo acorta donde la moda cambia más",
+                dict(case=True, t="Aprender cómo, después adaptar: bajar el plazo donde la moda cambia más",
                      fig=B.ex_bm_learn("es"),
                      cap="El mecanismo detrás de la brecha, para la cadena y para Inditex, y el objetivo adaptado.",
                      side=["Copiar las tiendas o los precios de Inditex dejaría la brecha abierta; acortar el plazo de la parte de la colección que más "
@@ -493,22 +493,22 @@ CHAPTERS = [
                 "2015: Bershka estrella, Zara y Stradivarius vacas lecheras, Massimo Dutti, Oysho y Zara Home dilemas, y Pull&Bear y Uterqüe perros. "
                 "Las ventas de abajo son aproximadas, y los rivales y los crecimientos son ilustrativos, fijados para reproducir esa posición."]),
             figs=[
-                dict(case=True, t="Cuota relativa y crecimiento del mercado: las cifras que sitúan cada marca de Inditex (ejercicio del curso, 2015)",
+                dict(case=True, t="Cuota relativa y crecimiento: las cifras que sitúan cada marca (2015)",
                      fig=B.ex_bcg_calc("es"),
                      cap="Cuota relativa y crecimiento del mercado de las ocho marcas de Inditex en 2015 (ventas aproximadas; rivales y crecimientos "
                          "ilustrativos).",
                      side=["Solo Zara, Bershka y Stradivarius lideran sus segmentos; el crecimiento del mercado, no el de la marca, separa estrellas "
                            "de vacas y dilemas de perros."]),
-                dict(case=True, t="Vacas lecheras: la caja de Zara financia el liderazgo de Bershka y los dilemas que Inditex elige",
+                dict(case=True, t="Vacas lecheras: Zara y Stradivarius suman el 71% y financian el resto",
                      fig=B.ex_bcg_plot("es"),
-                     cap="Las marcas de Inditex en la BCG, con círculos según las ventas y los flujos de caja que salen de Zara.",
-                     side=["Zara es cerca de dos tercios del grupo: la vaca es tan grande que puede financiar todos los dilemas, así que la decisión es "
-                           "dónde rinde más su caja."]),
-                dict(case=True, t="Perros: Inditex integró Uterqüe en Massimo Dutti; Pull&Bear muestra el límite de la matriz",
+                     cap="Peso de cada casilla BCG en las ventas de Inditex de 2015, marca a marca, y adónde va la caja de las vacas (ventas aproximadas).",
+                     side=["Zara sola es cerca de dos tercios del grupo: las vacas bastan para financiar la estrella y todos los dilemas, así que la "
+                           "decisión es dónde rinde más la caja."]),
+                dict(case=True, t="Perros: Uterqüe integrada en Massimo Dutti, Pull&Bear mantenida",
                      fig=B.ex_bcg_dog("es"),
                      cap="Los dos perros del ejercicio de 2015 y dos decisiones distintas.",
                      side=["La matriz señala a los perros, no decide: una marca muy pequeña se integró, una grande con clientes propios se mantuvo, y "
-                           "la GE (4.6.1) explica por qué."]),
+                           "la GE explica por qué."]),
             ],
             trap="La cuota relativa no es la cuota de mercado: una cuota del 15% es una cuota relativa de 1,5 si el siguiente rival tiene un 10%. Y el "
                  "eje del crecimiento es el crecimiento del mercado, no el de las ventas propias de la empresa.",
@@ -566,16 +566,17 @@ CHAPTERS = [
                 "partir de hechos públicos, fijados para reproducir la posición del curso; muestran cómo se construyen las notas, no la valoración "
                 "del propio grupo."]),
             figs=[
-                dict(case=True, t="Puntuación ponderada: Zara cae en la celda superior izquierda por sus factores, no por opinión",
+                dict(case=True, t="Puntuación ponderada: los factores, no una opinión, sitúan a Zara",
                      fig=B.ex_ge_score("es"),
                      cap="Las dos puntuaciones ponderadas de Zara, factor a factor (pesos y notas ilustrativos).",
                      side=["El tamaño, los márgenes y las barreras hacen atractivo el sector pese a la rivalidad intensa; la marca y la rapidez hacen "
                            "fuerte a Zara, que cae en invertir y crecer."]),
-                dict(case=True, t="Tres zonas: solo Zara está en la esquina de invertir y crecer (ejercicio del curso, 2010)", fig=B.ex_ge_plot("es"),
-                     cap="Las marcas de Inditex en la matriz GE según el ejercicio del curso de 2010 (notas ilustrativas).",
-                     side=["Casi todas las marcas están en el centro selectivo y reciben dinero solo con un fin, como crecer online o fuera; la fila "
-                           "inferior se cosecha o se replantea."]),
-                dict(case=True, t="La GE frente a la BCG: Pull&Bear es perro por crecimiento y cuota, pero una apuesta selectiva si cuentan márgenes y marca",
+                dict(case=True, t="Tres zonas: solo Zara recibe dinero para crecer; cinco marcas, selectivo", fig=B.ex_ge_plot("es"),
+                     cap="Las marcas de Inditex repartidas en las tres zonas según el ejercicio del curso de 2010, cada una con sus dos puntuaciones "
+                         "ponderadas (ilustrativas).",
+                     side=["Cinco de las ocho marcas son selectivas: reciben dinero solo con un fin, como crecer online o fuera; Oysho y Uterqüe se "
+                           "cosechan o se replantean."]),
+                dict(case=True, t="La GE frente a la BCG: Pull&Bear pasa de perro a apuesta selectiva",
                      fig=B.ex_ge_vs_bcg("es"),
                      cap="Pull&Bear en la BCG (ejercicio de 2015) y en la GE (notas ilustrativas).",
                      side=["La BCG solo ve 0,70 y 4%; la GE añade el tamaño y los márgenes del mercado y la marca, y lleva a Pull&Bear de cosechar a "
@@ -636,11 +637,12 @@ CHAPTERS = [
                 "joven. Uterqüe, una marca pequeña de complementos en un sector maduro, se integró en Massimo Dutti. Las etapas y posiciones de abajo "
                 "son juicios a partir de hechos públicos, no la valoración del propio grupo."]),
             figs=[
-                dict(case=True, t="Madurez × posición: los negocios de Inditex caen en las tres zonas", fig=B.ex_adl_plot("es"),
-                     cap="Cinco negocios de Inditex en la matriz ADL (etapas y posiciones son juicios a partir de hechos públicos).",
-                     side=["Zara y Oysho en deporte están en la zona I por razones distintas: Zara tiene una posición dominante, Oysho crece con un "
-                           "mercado que crece."]),
-                dict(case=True, t="Dos riesgos: la reventa lleva el riesgo del sector, Uterqüe llevaba el de la posición", fig=B.ex_adl_life("es"),
+                dict(case=True, t="Tres zonas: en los sectores maduros, solo la posición decide la zona", fig=B.ex_adl_plot("es"),
+                     cap="Tres negocios de Inditex en sectores maduros sobre una escalera de posiciones, y dos en sectores más jóvenes (etapas y "
+                         "posiciones son juicios a partir de hechos públicos).",
+                     side=["Zara, Zara Home y Uterqüe están en sectores maduros, así que solo su posición los reparte en las zonas I, II y III; el "
+                           "mercado que crece sube a Oysho a la zona I."]),
+                dict(case=True, t="Los dos riesgos: la reventa lleva el del sector, Uterqüe el de la posición", fig=B.ex_adl_life("es"),
                      cap="Los mismos negocios en el ciclo de vida del sector, con la posición, los riesgos y la zona de cada uno.",
                      side=["Zara Pre-Owned es joven y débil, así que es una prueba con plazo; Uterqüe tenía reglas conocidas pero una posición "
                            "marginal, y el grupo la retiró."]),

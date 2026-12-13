@@ -1,5 +1,5 @@
 """Unit 7, corporate strategy: the framework figures and the Disney case figures, in English (L="en") or Spanish (L="es").
-Deal values and dates are public figures, rounded. The growth-gap index and the bar heights of the Pixar bridge are illustrative.
+Deal values and dates are public figures, rounded. The growth-gap index is illustrative.
 The three calculation slides (hinges, PagoYa, harvest) belong to worked examples 1, 3 and 6 and keep their fictional firms."""
 from svg import Svg as _Svg, C
 
@@ -49,14 +49,16 @@ W = {
         gg_f="gap = target − today − (1 + 2 + 3)", gg_r="→ diversify, acquire or lower the target",
         af_desc="Description: left, Ansoff's matrix, existing or new products by existing or new markets, with risk rising from market "
                 "penetration to diversification; right, the growth gap: today's size plus what each expansion cell adds falls short of the target.",
-        ag_t="Disney's growth on Ansoff's matrix",
-        ag_cells=[["more visits and more spending per guest in the same parks: annual passes, on-site hotels, paid queue-skipping (Genie+, 2021)",
-                   "new films and series for the same families; stage shows on Broadway (from 1994); Disney+ (2019)"],
-                  ["the park formula abroad: Tokyo 1983, Paris 1992, Hong Kong 2005, Shanghai 2016; Disney+ country by country",
-                   "Disney Cruise Line (1998), related through the characters; ABC and ESPN (1996), further from them"]],
-        ag_desc="Description: Ansoff's matrix filled with Disney's moves: more spending per guest in its parks (penetration), new films, stage shows "
-                "and Disney+ (product development), parks in Tokyo, Paris, Hong Kong and Shanghai (market development), and Disney Cruise Line, "
-                "ABC and ESPN (diversification).",
+        at_t="Disney's moves on a timeline, one lane per cell",
+        at_lanes=[("1. Market penetration", "same product, same market", "green"), ("2. Product development", "new product, same customers", "blue"),
+                  ("3. Market development", "same product, new market", "blue"), ("4. Diversification", "new product, new market", "orange")],
+        at_ev=[(0, 1971, "hotels inside\nthe resort", "c"), (0, 2021, "Genie+\npaid queue-skip", "c"),
+               (1, 1994, "Broadway\nshows", "c"), (1, 2019, "Disney+", "c"),
+               (2, 1983, "Tokyo", "c"), (2, 1992, "Paris", "c"), (2, 2005, "Hong Kong", "c"), (2, 2016, "Shanghai", "c"),
+               (3, 1996, "ABC and ESPN", "l"), (3, 1998, "Disney Cruise Line", "r")],
+        at_desc="Description: a timeline from 1965 to 2025 with one lane per Ansoff cell: penetration, hotels inside Walt Disney World in 1971 "
+                "and Genie+ in 2021; product development, Broadway shows from 1994 and Disney+ in 2019; market development, parks in Tokyo 1983, "
+                "Paris 1992, Hong Kong 2005 and Shanghai 2016; diversification, ABC and ESPN in 1996 and Disney Cruise Line in 1998.",
         ar_t="What each move reused, and what Disney had to learn",
         ar_cols=[("1. Penetration", "Genie+, paid queue-skipping (2021)", "the same parks, guests, app and characters",
                   "a price for skipping the queue", "guests' goodwill if prices feel too high", "green"),
@@ -70,13 +72,15 @@ W = {
         ar_arrow="the share of new capabilities, and the risk, rise from cell 1 to cell 4",
         ar_desc="Description: four columns, one Disney move per Ansoff cell, Genie+, Disney+, Disneyland Paris and Disney Cruise Line; in each, a "
                 "green box of what the move reused and an orange box of what was new, which grows from left to right, and the risk it carried.",
-        gp_t="Growth gap (illustrative index, today = 100)",
-        gp_labs=["today", "1\nparks", "2\nDisney+", "3\nabroad", "gap", "target"],
-        gp_r=[("The three expansion cells", "100 + 6 + 10 + 6 = **122**"), ("The gap", "130 − 122 = **8** still missing"),
-              ("The filler (real)", "**21st Century Fox**, 2019, about %s"), ("What it brought", "films, series, Hulu majority, Star India"),
-              ("Then judge it", "on its return, not its revenue (7.5.1)")],
-        gp_desc="Description: an illustrative growth bridge for Disney, index 100 today, plus 6 from the parks, 10 from Disney+ and 6 from new "
-                "countries reaches 122 against a target of 130, a gap of 8; the real deal that filled it was the purchase of 21st Century Fox in 2019.",
+        gp_t="Disney's growth gap (illustrative index, today = 100)",
+        gp_rows=["Target", "Its own cells", "With Fox (2019)"],
+        gp_seg=["today 100", "parks", "Disney+", "abroad"], gp_gap="gap 8", gp_fox="Fox",
+        gp_r=[("The gap", "130 − 122 = **8** that its own cells cannot cover", "red"),
+              ("The filler (real)", "**21st Century Fox**, 2019, about %s: films, series, Hulu, Star India", "orange"),
+              ("Then judge it", "on its return, not on the revenue it adds", "blue")],
+        gp_desc="Description: three bars on an illustrative index: the target of 130; what Disney's own cells reach, 100 today plus 6 from the "
+                "parks, 10 from Disney+ and 6 from new countries, 122, leaving a gap of 8; and the same bar with 21st Century Fox, bought in 2019, "
+                "closing the gap.",
         # ---------------------------------------------------------------- 7.2 vertical integration
         if_t1="Along the value system", if_chain=["Suppliers", "The firm", "Distributors", "Customers"],
         if_back="backward", if_fwd="forward",
@@ -126,7 +130,7 @@ W = {
         fw_cost_t=("Transaction costs (Ct)", "Administration costs (Cadm)"),
         fw_cost=("Netflix owns the viewer and the data; its bargaining power grows at each renewal; a rival grows on Disney's films",
                  "technology bought (BAMTech, 2016–17), content and marketing spending, losses until 2024"),
-        fw_v="Disney judged the market's hidden costs higher: the relationship with the viewer is specific to its brands and a source of advantage (6.2.1).",
+        fw_v="Disney judged the market's hidden costs higher: the relationship with the viewer is specific to its brands and a source of competitive advantage.",
         fw_desc="Description: two columns, licensing new films to Netflix against Disney's own service Disney+, each with what Disney gets and "
                 "what it costs: transaction costs for the market route, administration costs for the in-house route.",
         # ---------------------------------------------------------------- 7.3 diversification
@@ -137,22 +141,23 @@ W = {
         df_power=("Market power", "joint bargaining, cross-subsidies, vertical integration"),
         df_office="Corporate office", df_ubiz=["Business X", "Business Y", "Business Z"],
         df_roles=[("Parenting", "central functions and management know-how"), ("Restructuring", "of the assets, capital and management it buys"),
-                  ("Portfolio", "moves cash from cows to stars and question marks (4.5.1)")],
-        df_test="**The test for both: 1 + 1 > 2.** Is the industry attractive (3.3.1)? Does entry cost less than the value it creates? "
+                  ("Portfolio", "moves cash from cows to stars and question marks")],
+        df_test="**The test for both: 1 + 1 > 2.** Is the industry attractive (five forces)? Does entry cost less than the value it creates? "
                 "Is the business better off inside the group?",
         df_desc="Description: left, related diversification: one shared resource linked sideways to three businesses, giving economies of scope "
                 "and market power; right, unrelated diversification: a corporate office linked down to three businesses, adding value through "
                 "parenting, restructuring and portfolio management; bottom, the 1 + 1 > 2 test and its three checks.",
-        fz_t="One pool of characters feeds every business",
-        fz_pool=("Characters and stories", "Disney, Pixar, Marvel, Star Wars"),
-        fz_biz=["Films", "Parks and cruises", "Consumer products", "Disney+ and TV", "Stage shows and games"],
-        fz_scope=("Economies of scope", "the same characters earn in every business; one film's marketing sells the rest"),
-        fz_power=("Market power", "a must-have brand: strong terms with cinemas, retailers and licensees"),
-        fz_t2="Frozen's path through the group",
-        fz_ev=[("2013", "Frozen: about $1.3bn at the box office"), ("2014", "Elsa dolls sell out in the shops"),
-               ("2016", "the Frozen Ever After ride opens at Epcot"), ("2018", "a musical on Broadway"), ("2019", "Frozen 2, then on Disney+")],
-        fz_desc="Description: left, Disney's characters and stories linked to films, parks and cruises, consumer products, Disney+ and TV, stage shows "
-                "and games; right, Frozen's path: the 2013 film, the dolls in 2014, a ride at Epcot in 2016, a Broadway musical in 2018, Frozen 2 in 2019.",
+        fz_t="One film, six businesses: Frozen's path through Disney",
+        fz_lanes=["Films", "Consumer products", "Television (ABC)", "Parks", "Stage", "Disney+"],
+        fz_ev=[(0, 2013, "Frozen: about $1.3bn at the box office"), (0, 2019, "Frozen II"),
+               (1, 2014, "Elsa dolls sell out in the shops"), (2, 2014, "Elsa and Anna join Once Upon a Time"),
+               (3, 2016, "the Frozen Ever After ride opens at Epcot"), (4, 2018, "a Frozen musical on Broadway"),
+               (5, 2020, "Frozen II on Disney+")],
+        fz_scope="**Economies of scope**: the film creates the character once; every other business reuses it at a small extra cost, "
+                 "and each one advertises the rest.",
+        fz_desc="Description: one lane per Disney business, 2013 to 2020: the film Frozen in 2013, Elsa dolls and a Once Upon a Time storyline "
+                "on ABC in 2014, the Frozen Ever After ride at Epcot in 2016, a Broadway musical in 2018, Frozen II in 2019 and on Disney+ in "
+                "2020; a dashed line follows the character from business to business.",
         mv_t="Porter's three tests applied to Marvel (2009)",
         mv_tests=[("1. Attractiveness", "Is the industry worth being in? Franchise films with famous characters, and few owners of such "
                    "libraries: Marvel's held more than 5,000.", "pass", "green"),
@@ -162,7 +167,7 @@ W = {
                    "character many times.", "pass", "green")],
         mv_ev="**Evidence that it was better off inside:** Avengers: Endgame (2019) took about $2.8bn at the box office; Avengers Campus "
               "opened in Disney's California park (2021); Marvel series on Disney+ from 2021.",
-        mv_n1="Tests 2 and 3 together are the M&A bridge (7.5.1): the premium must stay below the synergies.",
+        mv_n1="Tests 2 and 3 together are the M&A value rule: the premium must stay below the synergies.",
         mv_n2="Diversifying because the group has spare cash, or for prestige, fails test 3.",
         mv_desc="Description: Porter's three tests on Disney's purchase of Marvel in 2009: attractiveness passes, cost of entry is the test to "
                 "watch because of the price, better-off passes; below, the evidence from films, parks and Disney+.",
@@ -197,19 +202,18 @@ W = {
              "partner's half later.",
         pg_desc="Description: PagoYa entering Mexico: build costs 25 for 8 a year from year 4, NPV 35.1; a 50/50 joint venture costs 10 for 6 a "
                 "year from year 2, NPV 44.5; buying costs 70 for 10 a year from year 1, NPV 30.0. Discount rate 10%.",
-        mc_heads=[("Build", "Walt Disney World, Florida (1971)", "blue"), ("Ally", "Shanghai Disneyland (2016)", "purple"), ("Buy", "Marvel (2009)", "orange")],
-        mc_rows=[("Speed", [("years: land bought in the 1960s, opened in 1971", "red"), ("a state-owned partner opened the way in China", "orange"),
-                            ("more than 5,000 characters on day one", "green")]),
-                 ("Control", [("full: Disney designs and runs it all", "green"), ("shared: Disney owns 43% and runs the park", "orange"),
-                              ("full; Marvel Studios kept as its own unit", "green")]),
-                 ("Cost and capital", [("all Disney's, spread over years", "orange"), ("most of the capital from the partner", "green"),
-                                       ("about $4bn, a premium included", "red")]),
-                 ("Integration risk", [("none: one culture", "green"), ("partner and government relations", "orange"),
-                                       ("two cultures; Marvel kept its leaders", "orange")]),
-                 ("Reversibility", [("low: a park cannot move", "orange"), ("low once the park is built", "orange"), ("low: costly to sell again", "red")])],
-        mc_v="Each method won on the criterion that mattered most: control of the experience at home, a partner in China, speed for the characters.",
-        mc_desc="Description: three Disney moves rated on the five criteria: building Walt Disney World, allying for Shanghai Disneyland and buying "
-                "Marvel, with the case facts behind each rating.",
+        mt_t="What each Disney choice gave up, and what decided it",
+        mt_h=("What it gave up", "What decided it"),
+        mt_rows=[(("Build", "Walt Disney World, Florida (1971)", "blue"), ("Speed", "years: land bought in the 1960s, opened in 1971"),
+                  ("Control", "Disney designs and runs it all, hotels included")),
+                 (("Ally", "Shanghai Disneyland (2016)", "purple"), ("Control", "shared: Disney owns 43%, its partner the rest"),
+                  ("Cost and capital", "a state-owned partner put up most of the capital and opened the way in China")),
+                 (("Buy", "Marvel (2009)", "orange"), ("Cost and capital", "about $4bn, a premium included"),
+                  ("Speed", "more than 5,000 characters on day one"))],
+        mt_v="No method won on every criterion: each choice gave one up to win the one the case needed.",
+        mt_desc="Description: three Disney choices, each between what it gave up and what decided it: building Walt Disney World gave up speed "
+                "for control; allying for Shanghai Disneyland gave up control for the partner's capital and access; buying Marvel paid a premium "
+                "for speed.",
         pk_events=[("US parks (1955, 1971)", "built in-house"), ("Tokyo 1983", "licence: a Japanese firm owns it and pays royalties"),
                    ("Paris 1992", "opened with outside shareholders"), ("Hong Kong 2005", "joint venture with the Hong Kong government"),
                    ("Shanghai 2016", "joint venture with a Shanghai state group"), ("Paris 2017", "Disney buys out the others: wholly owned")],
@@ -241,13 +245,17 @@ W = {
         maf_desc="Description: the synergy bridge without figures: the target's standalone value plus cost and revenue synergies minus integration "
                  "costs gives its value to the buyer, against a price equal to the standalone value plus a premium; right, the rules that follow; "
                  "bottom, control by stake: minority below 50%, majority from 50 to 80%, absolute above 80%.",
-        px_t="Pixar inside Disney (bar heights illustrative)",
-        px_labs=["Pixar\nalone", "+ parks,\nproducts", "+ talent", "−\nintegration", "= value\nto Disney", "price\n≈ %s"],
-        px_r=[("Parks and products", "Cars Land (2012), Toy Story Land (2018), toys"), ("Talent: Catmull and Lasseter", "also ran Disney Animation"),
-              ("What that brought", "Tangled (2010), Frozen (2013)"), ("Integration", "Pixar kept its campus, name and leaders"),
-              ("Verdict", "value to Disney **above the price**")],
-        px_desc="Description: the synergy bridge for Pixar with illustrative heights: Pixar alone, plus parks and products, plus talent, minus "
-                "integration, gives its value to Disney, above the price of about 7.4 billion dollars in shares.",
+        px_t="Pixar: the price on day one, the synergies for years after",
+        px_paid=("Paid on day one (2006)", "about %s in Disney shares"),
+        px_integ=("Integration kept light", "Pixar kept its campus, its name and its leaders"),
+        px_ev=[(2006, "2006: talent", "Catmull and Lasseter also take over Disney Animation", "blue", "up"),
+               (2013, "2013: the talent pays", "Frozen, from the revived Disney Animation: about $1.3bn", "blue", "up"),
+               (2012, "2012: parks", "Cars Land opens in Disney's California park", "green", "down"),
+               (2018, "2018: parks", "Toy Story Land opens in Florida", "green", "down")],
+        px_v="**Verdict**: the synergies kept coming long after the shares were paid; the deal is cited as worth more than its price.",
+        px_desc="Description: a timeline from 2006 to 2018: Disney paid about 7.4 billion dollars in shares for Pixar in 2006 and kept the "
+                "integration light; Catmull and Lasseter took over Disney Animation in 2006, which made Frozen in 2013; Cars Land opened in "
+                "California in 2012 and Toy Story Land in Florida in 2018.",
         fx_t="The bidding for 21st Century Fox ($bn)",
         fx_bids=[("Disney\nDec 2017", 52.4, "shares"), ("Comcast\nJun 2018", 65.0, "cash"), ("Disney\nJun 2018", 71.3, "cash and shares")],
         fx_note="Comcast withdrew in July 2018",
@@ -270,13 +278,13 @@ W = {
                 "go on top and the risks come off.",
         fr_desc="Description: the M&A checklist filled with the Fox deal: cost, growth and other synergies on the left; financial, legal, "
                 "competitor, operational, culture and technology risks on the right; the standalone value below.",
-        hu_t="Disney's stake in Hulu", hu_segs=["minority", "majority", "absolute"],
-        hu_ev=[("2009", "about 30%: one of several owners, alongside rival studios"),
-               ("2019", "60% with Fox's stake, 67% once AT&T's was bought back; Comcast hands over control"),
+        hu_t="Disney's stake in Hulu (%)", hu_bands=["minority", "majority", "absolute"],
+        hu_ev=[("2009", "about 30%: one owner among rival studios"),
+               ("2019", "60% with Fox's stake, 67% after AT&T's exit; Comcast hands over control"),
                ("2023", "100%: Disney buys Comcast's third, about %s")],
         hu_note="Each threshold changes what Disney decides alone: above 50% it runs Hulu and consolidates it; at 100% it needs no partner.",
-        hu_desc="Description: Disney's stake in Hulu on the control strip: about 30 percent in 2009, minority; 60 and then 67 percent in 2019, "
-                "majority; 100 percent in 2023 after buying Comcast's third.",
+        hu_desc="Description: a step chart of Disney's stake in Hulu from 2009 to 2023 against the minority, majority and absolute bands: about "
+                "30 percent from 2009, 60 and then 67 percent in 2019, 100 percent in 2023 after buying Comcast's third.",
         # ---------------------------------------------------------------- 7.6 restructuring
         rf_h=["1. Diagnose", "2. Fix it inside", "3. Or exit at the highest value"],
         rf_trig=("Triggers", "losses, or no synergies with the rest of the group"),
@@ -352,14 +360,16 @@ W = {
         af_desc="Descripción: a la izquierda, la matriz de Ansoff, productos existentes o nuevos por mercados existentes o nuevos, con el riesgo "
                 "creciendo de la penetración a la diversificación; a la derecha, la brecha de crecimiento: el tamaño actual más lo que aporta cada "
                 "celda de expansión se queda por debajo de la meta.",
-        ag_t="El crecimiento de Disney en la matriz de Ansoff",
-        ag_cells=[["más visitas y más gasto por visitante en los mismos parques: pases anuales, hoteles propios, pago por saltarse la cola (Genie+, 2021)",
-                   "nuevas películas y series para las mismas familias; musicales en Broadway (desde 1994); Disney+ (2019)"],
-                  ["la fórmula del parque en el extranjero: Tokio 1983, París 1992, Hong Kong 2005, Shanghái 2016; Disney+ país a país",
-                   "Disney Cruise Line (1998), relacionada a través de los personajes; ABC y ESPN (1996), más alejadas de ellos"]],
-        ag_desc="Descripción: la matriz de Ansoff con los movimientos de Disney: más gasto por visitante en sus parques (penetración); nuevas "
-                "películas, musicales y Disney+ (desarrollo de productos); parques en Tokio, París, Hong Kong y Shanghái (desarrollo de mercados); "
-                "y Disney Cruise Line, ABC y ESPN (diversificación).",
+        at_t="Los movimientos de Disney en el tiempo, una franja por celda",
+        at_lanes=[("1. Penetración en el mercado", "mismo producto y mercado", "green"), ("2. Desarrollo de productos", "producto nuevo, mismo cliente", "blue"),
+                  ("3. Desarrollo de mercados", "mismo producto, mercado nuevo", "blue"), ("4. Diversificación", "producto y mercado nuevos", "orange")],
+        at_ev=[(0, 1971, "hoteles dentro\ndel complejo", "c"), (0, 2021, "Genie+\ncola de pago", "c"),
+               (1, 1994, "musicales\nen Broadway", "c"), (1, 2019, "Disney+", "c"),
+               (2, 1983, "Tokio", "c"), (2, 1992, "París", "c"), (2, 2005, "Hong Kong", "c"), (2, 2016, "Shanghái", "c"),
+               (3, 1996, "ABC y ESPN", "l"), (3, 1998, "Disney Cruise Line", "r")],
+        at_desc="Descripción: una cronología de 1965 a 2025 con una franja por celda de Ansoff: penetración, hoteles dentro de Walt Disney World "
+                "en 1971 y Genie+ en 2021; desarrollo de productos, musicales en Broadway desde 1994 y Disney+ en 2019; desarrollo de mercados, "
+                "parques en Tokio 1983, París 1992, Hong Kong 2005 y Shanghái 2016; diversificación, ABC y ESPN en 1996 y Disney Cruise Line en 1998.",
         ar_t="Lo que reutilizó cada movimiento y lo que Disney tuvo que aprender",
         ar_cols=[("1. Penetración", "Genie+, pagar por saltarse la cola (2021)", "los mismos parques, visitantes, app y personajes",
                   "un precio por saltarse la cola", "la buena voluntad del visitante si el precio parece excesivo", "green"),
@@ -373,13 +383,15 @@ W = {
         ar_arrow="la parte de capacidades nuevas, y el riesgo, crecen de la celda 1 a la 4",
         ar_desc="Descripción: cuatro columnas, un movimiento de Disney por celda de Ansoff, Genie+, Disney+, Disneyland París y Disney Cruise Line; "
                 "en cada una, un recuadro verde con lo que reutilizó y uno naranja con lo nuevo, que crece de izquierda a derecha, y el riesgo que conllevó.",
-        gp_t="Brecha de crecimiento (índice ilustrativo, hoy = 100)",
-        gp_labs=["hoy", "1\nparques", "2\nDisney+", "3\nexterior", "brecha", "meta"],
-        gp_r=[("Las tres celdas de expansión", "100 + 6 + 10 + 6 = **122**"), ("La brecha", "130 − 122 = **8** sin cubrir"),
-              ("El relleno (real)", "**21st Century Fox**, 2019, unos %s"), ("Lo que aportó", "cine, series, Hulu y Star India"),
-              ("Después, juzgarlo", "por su rentabilidad, no por ingresos (7.5.1)")],
-        gp_desc="Descripción: un puente de crecimiento ilustrativo para Disney, índice 100 hoy, más 6 de los parques, 10 de Disney+ y 6 de los "
-                "países nuevos llega a 122 frente a una meta de 130, una brecha de 8; la operación real que la cubrió fue la compra de 21st Century Fox en 2019.",
+        gp_t="La brecha de crecimiento de Disney (índice ilustrativo, hoy = 100)",
+        gp_rows=["Meta", "Sus propias celdas", "Con Fox (2019)"],
+        gp_seg=["hoy 100", "parques", "Disney+", "exterior"], gp_gap="brecha 8", gp_fox="Fox",
+        gp_r=[("La brecha", "130 − 122 = **8** que sus celdas no cubren", "red"),
+              ("El relleno (real)", "**21st Century Fox**, 2019, unos %s: cine, series, Hulu, Star India", "orange"),
+              ("Después, juzgarlo", "por su rentabilidad, no por los ingresos que añade", "blue")],
+        gp_desc="Descripción: tres barras sobre un índice ilustrativo: la meta de 130; lo que alcanzan las celdas propias de Disney, 100 hoy más 6 "
+                "de los parques, 10 de Disney+ y 6 de los países nuevos, 122, con una brecha de 8; y la misma barra con 21st Century Fox, comprada "
+                "en 2019, que cierra la brecha.",
         # ---------------------------------------------------------------- 7.2 integración vertical
         if_t1="A lo largo del sistema de valor", if_chain=["Proveedores", "La empresa", "Distribuidores", "Clientes"],
         if_back="hacia atrás", if_fwd="hacia delante",
@@ -433,7 +445,7 @@ W = {
         fw_cost_t=("Costes de transacción (Ct)", "Costes de administración (Cadm)"),
         fw_cost=("Netflix se queda con el espectador y los datos; su poder de negociación crece en cada renovación; un rival crece con las películas de Disney",
                  "tecnología comprada (BAMTech, 2016–17), gasto en contenidos y marketing, pérdidas hasta 2024"),
-        fw_v="Disney juzgó más altos los costes ocultos del mercado: la relación con el espectador es específica de sus marcas y una fuente de ventaja (6.2.1).",
+        fw_v="Disney juzgó más altos los costes ocultos del mercado: la relación con el espectador es específica de sus marcas y una fuente de ventaja competitiva.",
         fw_desc="Descripción: dos columnas, licenciar los estrenos a Netflix frente al servicio propio Disney+, cada una con lo que obtiene Disney y lo "
                 "que le cuesta: costes de transacción por la vía del mercado, costes de administración por la vía interna.",
         # ---------------------------------------------------------------- 7.3 diversificación
@@ -444,23 +456,23 @@ W = {
         df_power=("Poder de mercado", "negociación conjunta, subvenciones cruzadas, integración vertical"),
         df_office="Oficina corporativa", df_ubiz=["Negocio X", "Negocio Y", "Negocio Z"],
         df_roles=[("Parenting", "funciones centrales y experiencia en gestión"), ("Reestruc-\nturación", "de los activos, el capital y la gestión de lo que compra"),
-                  ("Cartera", "lleva caja de las vacas lecheras a estrellas y dilemas (4.5.1)")],
-        df_test="**La prueba para ambas: 1 + 1 > 2.** ¿Es atractivo el sector (3.3.1)? ¿Cuesta entrar menos que el valor que se crea? "
+                  ("Cartera", "lleva caja de las vacas lecheras a estrellas y dilemas")],
+        df_test="**La prueba para ambas: 1 + 1 > 2.** ¿Es atractivo el sector (cinco fuerzas)? ¿Cuesta entrar menos que el valor que se crea? "
                 "¿Está el negocio mejor dentro del grupo?",
         df_desc="Descripción: a la izquierda, la diversificación relacionada: un recurso compartido unido de lado a tres negocios, que da economías de "
                 "alcance y poder de mercado; a la derecha, la no relacionada: una oficina corporativa unida hacia abajo a tres negocios, que aporta "
                 "valor con el parenting, la reestructuración y la gestión de la cartera; abajo, la prueba 1 + 1 > 2 y sus tres comprobaciones.",
-        fz_t="Un fondo de personajes alimenta todos los negocios",
-        fz_pool=("Personajes e historias", "Disney, Pixar, Marvel, Star Wars"),
-        fz_biz=["Cine", "Parques y cruceros", "Productos de consumo", "Disney+ y televisión", "Musicales y videojuegos"],
-        fz_scope=("Economías de alcance", "los mismos personajes ingresan en todos los negocios; el marketing de una película vende el resto"),
-        fz_power=("Poder de mercado", "una marca imprescindible: buenas condiciones con cines, tiendas y licenciatarios"),
-        fz_t2="El recorrido de Frozen por el grupo",
-        fz_ev=[("2013", "Frozen: unos 1.300\u00a0M$ en taquilla"), ("2014", "las muñecas de Elsa se agotan en las tiendas"),
-               ("2016", "abre la atracción Frozen Ever After en Epcot"), ("2018", "un musical en Broadway"), ("2019", "Frozen 2, y después en Disney+")],
-        fz_desc="Descripción: a la izquierda, los personajes e historias de Disney unidos al cine, los parques y cruceros, los productos de consumo, "
-                "Disney+ y la televisión, los musicales y los videojuegos; a la derecha, el recorrido de Frozen: la película de 2013, las muñecas en "
-                "2014, una atracción en Epcot en 2016, un musical en Broadway en 2018 y Frozen 2 en 2019.",
+        fz_t="Una película, seis negocios: el recorrido de Frozen por Disney",
+        fz_lanes=["Cine", "Productos de consumo", "Televisión (ABC)", "Parques", "Musicales", "Disney+"],
+        fz_ev=[(0, 2013, "Frozen: unos 1.300\u00a0M$ en taquilla"), (0, 2019, "Frozen II"),
+               (1, 2014, "las muñecas de Elsa se agotan en las tiendas"), (2, 2014, "Elsa y Anna llegan a Érase una vez"),
+               (3, 2016, "abre la atracción Frozen Ever After en Epcot"), (4, 2018, "un musical de Frozen en Broadway"),
+               (5, 2020, "Frozen II en Disney+")],
+        fz_scope="**Economías de alcance**: la película crea el personaje una vez; los demás negocios lo reutilizan con poco coste extra, "
+                 "y cada uno hace publicidad del resto.",
+        fz_desc="Descripción: una franja por negocio de Disney, de 2013 a 2020: la película Frozen en 2013, las muñecas de Elsa y una trama en la "
+                "serie Érase una vez de ABC en 2014, la atracción Frozen Ever After en Epcot en 2016, un musical en Broadway en 2018, Frozen II en "
+                "2019 y en Disney+ en 2020; una línea discontinua sigue al personaje de negocio en negocio.",
         mv_t="Las tres pruebas de Porter aplicadas a Marvel (2009)",
         mv_tests=[("1. Atractivo", "¿Merece la pena estar en el sector? Sagas de cine con personajes famosos y pocos dueños de bibliotecas "
                    "así: la de Marvel tenía más de 5.000.", "superada", "green"),
@@ -470,7 +482,7 @@ W = {
                    "personaje muchas veces.", "superada", "green")],
         mv_ev="**Pruebas de que está mejor dentro:** Vengadores: Endgame (2019) recaudó unos 2.800\u00a0M$ en taquilla; Avengers Campus abrió en "
               "el parque de Disney en California (2021); series de Marvel en Disney+ desde 2021.",
-        mv_n1="Las pruebas 2 y 3 juntas son el puente de 7.5.1: la prima debe quedar por debajo de las sinergias.",
+        mv_n1="Las pruebas 2 y 3 juntas son la regla del valor de las fusiones: la prima debe quedar por debajo de las sinergias.",
         mv_n2="Diversificar porque sobra caja, o por prestigio, no supera la prueba 3.",
         mv_desc="Descripción: las tres pruebas de Porter sobre la compra de Marvel por Disney en 2009: el atractivo se supera, el coste de entrada "
                 "es la prueba que vigilar por el precio y la de estar mejor se supera; debajo, las pruebas del cine, los parques y Disney+.",
@@ -506,19 +518,18 @@ W = {
              "mitad del socio para más adelante.",
         pg_desc="Descripción: PagoYa entra en México: crear cuesta 25 por 8 al año desde el año 4, VAN 35,1; una empresa mixta 50/50 cuesta 10 por 6 "
                 "al año desde el año 2, VAN 44,5; comprar cuesta 70 por 10 al año desde el año 1, VAN 30,0. Tasa de descuento del 10%.",
-        mc_heads=[("Crear", "Walt Disney World, Florida (1971)", "blue"), ("Aliarse", "Shanghai Disneyland (2016)", "purple"), ("Comprar", "Marvel (2009)", "orange")],
-        mc_rows=[("Velocidad", [("años: terrenos comprados en los sesenta, abrió en 1971", "red"), ("un socio estatal le abrió el camino en China", "orange"),
-                                ("más de 5.000 personajes desde el primer día", "green")]),
-                 ("Control", [("total: Disney lo diseña y gestiona todo", "green"), ("compartido: Disney tiene el 43% y gestiona el parque", "orange"),
-                              ("total; Marvel Studios sigue como unidad propia", "green")]),
-                 ("Coste y capital", [("todo de Disney, repartido en años", "orange"), ("la mayor parte del capital la pone el socio", "green"),
-                                      ("unos 4.000\u00a0M$, prima incluida", "red")]),
-                 ("Riesgo de integración", [("ninguno: una sola cultura", "green"), ("relación con el socio y el Gobierno", "orange"),
-                                            ("dos culturas; Marvel conservó a sus líderes", "orange")]),
-                 ("Reversibilidad", [("baja: un parque no se mueve", "orange"), ("baja una vez construido el parque", "orange"), ("baja: cuesta volver a vender", "red")])],
-        mc_v="Cada método ganó en el criterio que más pesaba: el control de la experiencia en casa, un socio en China, la velocidad para los personajes.",
-        mc_desc="Descripción: tres movimientos de Disney valorados en los cinco criterios: crear Walt Disney World, aliarse para Shanghai Disneyland y "
-                "comprar Marvel, con los hechos del caso detrás de cada valoración.",
+        mt_t="Lo que cedió cada elección de Disney y lo que la decidió",
+        mt_h=("Lo que cedió", "Lo que la decidió"),
+        mt_rows=[(("Crear", "Walt Disney World, Florida (1971)", "blue"), ("Velocidad", "años: terrenos comprados en los sesenta, abrió en 1971"),
+                  ("Control", "Disney lo diseña y gestiona todo, hoteles incluidos")),
+                 (("Aliarse", "Shanghai Disneyland (2016)", "purple"), ("Control", "compartido: Disney tiene el 43%, su socio el resto"),
+                  ("Coste y capital", "un socio estatal puso la mayor parte del capital y le abrió el camino en China")),
+                 (("Comprar", "Marvel (2009)", "orange"), ("Coste y capital", "unos 4.000\u00a0M$, prima incluida"),
+                  ("Velocidad", "más de 5.000 personajes desde el primer día"))],
+        mt_v="Ningún método ganó en todos los criterios: cada elección cedió uno para ganar el que el caso necesitaba.",
+        mt_desc="Descripción: tres elecciones de Disney, cada una entre lo que cedió y lo que la decidió: crear Walt Disney World cedió velocidad "
+                "a cambio de control; aliarse para Shanghai Disneyland cedió control a cambio del capital y el acceso del socio; comprar Marvel "
+                "pagó una prima a cambio de velocidad.",
         pk_events=[("Parques de EE. UU. (1955, 1971)", "construidos por Disney"), ("Tokio 1983", "licencia: una empresa japonesa es la dueña y paga royalties"),
                    ("París 1992", "abrió con accionistas externos"), ("Hong Kong 2005", "empresa mixta con el Gobierno de Hong Kong"),
                    ("Shanghái 2016", "empresa mixta con un grupo estatal de Shanghái"), ("París 2017", "Disney compra al resto: 100% propio")],
@@ -552,13 +563,17 @@ W = {
                  "ingresos menos los costes de integración da su valor para el comprador, frente a un precio igual al valor independiente más una "
                  "prima; a la derecha, las reglas que se derivan; abajo, el control según la participación: minoritario por debajo del 50%, "
                  "mayoritario del 50 al 80%, absoluto por encima del 80%.",
-        px_t="Pixar dentro de Disney (alturas ilustrativas)",
-        px_labs=["Pixar\nsola", "+ parques,\nproductos", "+ talento", "−\nintegración", "= valor\npara Disney", "precio\n≈ %s"],
-        px_r=[("Parques y productos", "Cars Land (2012), Toy Story Land (2018)"), ("Talento: Catmull y Lasseter", "dirigieron también Disney Animation"),
-              ("Lo que trajo", "Enredados (2010), Frozen (2013)"), ("Integración", "Pixar mantuvo campus, nombre y líderes"),
-              ("Veredicto", "valor para Disney **mayor que el precio**")],
-        px_desc="Descripción: el puente de sinergias de Pixar con alturas ilustrativas: Pixar sola, más parques y productos, más talento, menos la "
-                "integración, da su valor para Disney, por encima del precio de unos 7.400 millones de dólares en acciones.",
+        px_t="Pixar: el precio, el primer día; las sinergias, durante años",
+        px_paid=("Pagado el primer día (2006)", "unos %s en acciones de Disney"),
+        px_integ=("Integración ligera", "Pixar mantuvo su campus, su nombre y sus líderes"),
+        px_ev=[(2006, "2006: talento", "Catmull y Lasseter dirigen también Disney Animation", "blue", "up"),
+               (2013, "2013: el talento rinde", "Frozen, de la Disney Animation renovada: unos 1.300\u00a0M$", "blue", "up"),
+               (2012, "2012: parques", "abre Cars Land en el parque de Disney en California", "green", "down"),
+               (2018, "2018: parques", "abre Toy Story Land en Florida", "green", "down")],
+        px_v="**Veredicto**: las sinergias siguieron llegando mucho después de pagar las acciones; la operación se cita como una compra que valió más que su precio.",
+        px_desc="Descripción: una cronología de 2006 a 2018: Disney pagó unos 7.400 millones de dólares en acciones por Pixar en 2006 y mantuvo "
+                "una integración ligera; Catmull y Lasseter dirigieron también Disney Animation desde 2006, que hizo Frozen en 2013; Cars Land "
+                "abrió en California en 2012 y Toy Story Land en Florida en 2018.",
         fx_t="La puja por 21st Century Fox (M$)",
         fx_bids=[("Disney\ndic. 2017", 52.4, "acciones"), ("Comcast\njun. 2018", 65.0, "efectivo"), ("Disney\njun. 2018", 71.3, "efectivo y acciones")],
         fx_note="Comcast se retiró en julio de 2018",
@@ -582,13 +597,13 @@ W = {
                 "India; las sinergias se suman encima y los riesgos se restan.",
         fr_desc="Descripción: la lista de comprobación aplicada a la compra de Fox: sinergias de costes, de crecimiento y otras a la izquierda; "
                 "riesgos financieros, legales, de competidores, operativos, culturales y tecnológicos a la derecha; el valor independiente debajo.",
-        hu_t="La participación de Disney en Hulu", hu_segs=["minoritario", "mayoritario", "absoluto"],
+        hu_t="La participación de Disney en Hulu (%)", hu_bands=["minoritario", "mayoritario", "absoluto"],
         hu_ev=[("2009", "en torno al 30%: un dueño más, junto a estudios rivales"),
-               ("2019", "60% con la parte de Fox, 67% tras recomprarse la de AT&T; Comcast le cede el control"),
+               ("2019", "60% con la parte de Fox, 67% tras la salida de AT&T; Comcast le cede el control"),
                ("2023", "100%: Disney compra el tercio de Comcast, unos %s")],
         hu_note="Cada umbral cambia lo que Disney decide sola: por encima del 50% gestiona Hulu y lo consolida; con el 100% ya no necesita socio.",
-        hu_desc="Descripción: la participación de Disney en Hulu sobre la franja de control: en torno al 30% en 2009, minoritaria; 60% y después 67% en "
-                "2019, mayoritaria; 100% en 2023, tras comprar el tercio de Comcast.",
+        hu_desc="Descripción: un gráfico escalonado de la participación de Disney en Hulu de 2009 a 2023 frente a las franjas de control "
+                "minoritario, mayoritario y absoluto: en torno al 30% desde 2009, 60% y después 67% en 2019, 100% en 2023, tras comprar el tercio de Comcast.",
         # ---------------------------------------------------------------- 7.6 reestructuración
         rf_h=["1. Diagnosticar", "2. Arreglarlo por dentro", "3. O salir por el mayor valor"],
         rf_trig=("Detonantes", "pérdidas, o ninguna sinergia con el resto del grupo"),
@@ -689,15 +704,29 @@ def fig_ansoff_frame(L):
     return s.render()
 
 
-def ex_ansoff_grid(L):
-    """Case: Disney's moves in the four cells."""
+def ex_ansoff_timeline(L):
+    """Case: Disney's moves on a timeline, one lane per Ansoff cell (not the matrix again)."""
     w = W[L]
-    s = Svg(640, 300, w["ag_desc"])
-    s.text(370, 18, w["ag_t"], size=11.5, bold=True)
-    s.matrix(130, 32, 480, 210, 2, 2, w["ag_cells"], titles=w["af_titles"], tones=[["green", "blue"], ["blue", "orange"]], size=10.5,
-             xticks=w["af_x"], yticks=w["af_y"])
-    s.arrow(132, 276, 608, 276, color="orange", sw=1.3)
-    s.text(370, 293, w["af_risk"], size=10, color="orange", italic=True)
+    s = Svg(640, 290, w["at_desc"])
+    s.text(320, 16, w["at_t"], size=11.5, bold=True)
+    top, lh, x0, x1 = 28, 58, 164, 632
+
+    def px(yr):
+        return 176 + (yr - 1965) * 7.3
+    for i, (t, d, tone) in enumerate(w["at_lanes"]):
+        y = top + i * lh
+        s.rect(x0, y + 3, x1 - x0, lh - 6, fill=C[tone + "_s"], stroke=C[tone + "_s"], rx=5)
+        s.box(8, y + 3, 150, lh - 6, d, title=t, tone=tone, size=9, title_size=10, pad=5)
+    for yr in range(1970, 2030, 10):
+        s.line(px(yr), top, px(yr), top + 4 * lh, color="line", sw=0.8, dash="2 3")
+        s.text(px(yr), top + 4 * lh + 14, str(yr), size=9.5, color="muted")
+    for lane, yr, name, a in w["at_ev"]:
+        tone = w["at_lanes"][lane][2]
+        x, y = px(yr), top + lane * lh
+        anchor, tx = {"c": ("middle", x), "l": ("end", x + 5), "r": ("start", x - 5)}[a]
+        s.text(tx, y + 16, str(yr), size=10, bold=True, color=tone, anchor=anchor)
+        s.circle(x, y + 24, 4.5, tone="solid_" + tone)
+        s.text(tx, y + 39, name, size=9, color="fg", anchor=anchor, lh=1.2)
     return s.render()
 
 
@@ -721,24 +750,41 @@ def ex_ansoff_risk(L):
 
 
 def ex_ansoff_gap(L):
-    """Case: Disney's growth gap (illustrative index) and the deal that filled it."""
+    """Case: Disney's growth gap (illustrative index) as three bars against the target, and the deal that closed it."""
     w = W[L]
-    s = Svg(640, 300, w["gp_desc"])
-    s.text(176, 18, w["gp_t"], size=11, bold=True)
-    base, k = 236, 1.4
-    data = [(0, 100, "line", "100"), (100, 6, "green", "+6"), (106, 10, "blue", "+10"), (116, 6, "blue", "+6"), (122, 8, "red", "8"), (0, 130, "fg", "130")]
-    for i, (start, v, tone, t) in enumerate(data):
-        bx = 22 + i * 56
-        top = base - (start + v) * k
-        s.rect(bx, top, 38, v * k, fill=C[tone], stroke=C[tone], rx=2, opacity=0.5 if tone == "red" else 0.85, dash="3 2" if tone == "red" else False)
-        s.text(bx + 19, top - 5, t, size=10.5, bold=True, color="red" if tone == "red" else "fg")
-        s.text(bx + 19, base + 14, w["gp_labs"][i], size=10, color="red" if tone == "red" else "fg", bold=tone == "red")
-        if i < len(data) - 1:
-            s.line(bx + 38, top, bx + 56, top, color="muted", dash="2 2")
-    s.line(16, base, 340, base, color="muted")
-    r = list(w["gp_r"])
-    r[2] = (r[2][0], r[2][1] % usd(L, 71))
-    rows(s, 364, 30, 266, r, rh=46, size=10.5)
+    s = Svg(640, 290, w["gp_desc"])
+    s.text(320, 16, w["gp_t"], size=11.5, bold=True)
+    X0, v0, k = 140, 90, 10.4          # the axis starts at 90 (broken): small steps stay readable
+
+    def px(v):
+        return X0 + (v - v0) * k
+    for v in (100, 122, 130):
+        s.line(px(v), 28, px(v), 186, color="line", sw=0.8, dash="3 3")
+        s.text(px(v), 198, str(v), size=9.5, color="muted", bold=v == 130)
+    ys, hh = (32, 84, 146), (26, 30, 30)
+    for y, h, t in zip(ys, hh, w["gp_rows"]):
+        s.text(X0 - 10, y + h / 2 + 4, t, size=10.5, bold=True, anchor="end")
+    s.rect(X0, ys[0], px(130) - X0, hh[0], fill=C["fg"], stroke=C["fg"], rx=3)
+    s.text(px(130) + 8, ys[0] + 17, "130", size=11, bold=True, anchor="start")
+    segs = [(90, 100, "line", ""), (100, 106, "green", "+6"), (106, 116, "blue", "+10"), (116, 122, "blue", "+6")]
+    for row, y in ((1, ys[1]), (2, ys[2])):
+        for (a, b, tone, num), lab in zip(segs, w["gp_seg"]):
+            colr = C[tone]
+            s.rect(px(a), y, px(b) - px(a), 30, fill=colr, stroke="#ffffff", rx=2, sw=1.5, opacity=0.9 if row == 1 else 0.35)
+            if row == 1:
+                if num:
+                    s.text((px(a) + px(b)) / 2, y + 19, num, size=10.5, bold=True, color="#ffffff")
+                    s.text((px(a) + px(b)) / 2, y + 44, lab, size=9.5, color="muted")
+                else:
+                    s.text((px(a) + px(b)) / 2, y + 19, lab, size=10, bold=True)
+        s.line(X0 + 6, y - 3, X0 + 2, y + 33, color="#ffffff", sw=3)
+    s.rect(px(122), ys[1], px(130) - px(122), 30, fill=C["red_s"], stroke=C["red"], rx=2, dash="4 3")
+    s.text((px(122) + px(130)) / 2, ys[1] + 19, w["gp_gap"], size=10, bold=True, color="red")
+    s.rect(px(122), ys[2], px(130) - px(122), 30, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.95)
+    s.text((px(122) + px(130)) / 2, ys[2] + 19, w["gp_fox"], size=10.5, bold=True, color="#ffffff")
+    s.line(X0 + 6, ys[0] - 3, X0 + 2, ys[0] + 29, color="#ffffff", sw=3)
+    for i, (t, d, tone) in enumerate(w["gp_r"]):
+        s.box(14 + i * 206, 214, 200, 68, d % usd(L, 71) if "%s" in d else d, title=t, tone=tone, size=9.5, title_size=10.5, pad=8)
     return s.render()
 
 
@@ -921,24 +967,35 @@ def fig_div_frame(L):
 
 
 def ex_div_related(L):
-    """Case: Disney's characters feed every business; Frozen's path through the group."""
+    """Case: one film, Frozen, travelling through six Disney businesses year by year (economies of scope)."""
     w = W[L]
-    s = Svg(640, 304, w["fz_desc"])
-    s.text(167, 18, w["fz_t"], size=11, bold=True)
-    s.box(14, 32, 112, 176, w["fz_pool"][1], title=w["fz_pool"][0], tone="solid_blue", size=10, title_size=10.5)
-    for i, t in enumerate(w["fz_biz"]):
-        y = 32 + i * 36
-        s.box(170, y, 150, 28, t, tone="blue", size=10)
-        s.arrow(127, y + 14, 169, y + 14, color="blue", sw=1.2, head="both")
-    s.box(14, 220, 150, 76, w["fz_scope"][1], title=w["fz_scope"][0], tone="green", size=9.5, title_size=10.5)
-    s.box(170, 220, 150, 76, w["fz_power"][1], title=w["fz_power"][0], tone="green", size=9.5, title_size=10.5)
-    s.text(486, 18, w["fz_t2"], size=11, bold=True)
-    s.line(366, 44, 366, 268, color="blue", sw=2)
-    for i, (yr, t) in enumerate(w["fz_ev"]):
-        y = 50 + i * 54
-        s.circle(366, y, 6, tone="solid_blue")
-        s.text(380, y + 4, yr, size=10.5, bold=True, color="blue", anchor="start")
-        s.box(414, y - 14, 212, 36, t, tone="white", size=10, align="start", pad=7)
+    s = Svg(640, 300, w["fz_desc"])
+    s.text(320, 16, w["fz_t"], size=11.5, bold=True)
+    top, lh = 42, 34
+
+    def px(yr):
+        return 160 + (yr - 2013) * 50
+
+    def mid(i):
+        return top + i * lh + lh / 2
+    for i, t in enumerate(w["fz_lanes"]):
+        if i % 2 == 0:
+            s.rect(8, top + i * lh, 624, lh, fill="grey", stroke="grey", rx=4)
+        s.text(16, mid(i) + 4, t, size=10, bold=True, anchor="start")
+    for yr in range(2013, 2021):
+        s.line(px(yr), top, px(yr), top + 6 * lh, color="light", sw=0.8, dash="2 3")
+        s.text(px(yr), 35, str(yr), size=9.5, color="muted", bold=yr == 2013)
+    path = [(0, 2013), (1, 2014), (2, 2014), (3, 2016), (4, 2018), (5, 2020)]
+    d = "M%.1f,%.1f" % (px(2013), mid(0))
+    for lane, yr in path[1:]:
+        d += " V%.1f H%.1f" % (mid(lane), px(yr))
+    s.path(d, color="blue", sw=1.4, dash="4 3")
+    for lane, yr, t in w["fz_ev"]:
+        x = px(yr)
+        first = (lane, yr) == (0, 2013)
+        s.circle(x, mid(lane), 6.5 if first else 5, tone="solid_blue")
+        s.text(x + 10, mid(lane) + 3.5, t, size=10, anchor="start", bold=first)
+    s.box(8, 254, 624, 40, w["fz_scope"], tone="green", size=10, pad=14)
     return s.render()
 
 
@@ -1038,12 +1095,21 @@ def calc_pagoya(L):
     return s.render()
 
 
-def ex_modes_criteria(L):
-    """Case: Walt Disney World (build), Shanghai (ally) and Marvel (buy) on the five criteria."""
+def ex_modes_tradeoff(L):
+    """Case: three Disney choices, each set between the criterion it gave up and the one that decided it (not the criteria table)."""
     w = W[L]
-    s = Svg(640, 330, w["mc_desc"])
-    _criteria_table(s, w["mc_heads"], w["mc_rows"], [140, 302, 464], 158, 6, 42, 46)
-    s.box(14, 294, 608, 30, w["mc_v"], tone="grey", size=10, pad=14)
+    s = Svg(640, 296, w["mt_desc"])
+    s.text(320, 16, w["mt_t"], size=11.5, bold=True)
+    s.text(122, 40, w["mt_h"][0], size=10.5, bold=True, color="red")
+    s.text(518, 40, w["mt_h"][1], size=10.5, bold=True, color="green")
+    for i, ((m, mv, tone), (gc, gt), (wc, wt)) in enumerate(w["mt_rows"]):
+        y = 50 + i * 76
+        s.box(14, y, 216, 66, gt, title=gc, tone="red", size=9.5, title_size=10.5, pad=8)
+        s.box(252, y + 6, 136, 54, mv, title=m, tone=tone, size=9.5, title_size=12, pad=6)
+        s.box(410, y, 216, 66, wt, title=wc, tone="green", size=9.5, title_size=10.5, pad=8)
+        s.arrow(250, y + 33, 233, y + 33, color="red", sw=1.4)
+        s.arrow(390, y + 33, 407, y + 33, color="green", sw=1.4)
+    s.text(320, 288, w["mt_v"], size=10, color="muted", italic=True)
     return s.render()
 
 
@@ -1135,28 +1201,36 @@ def fig_ma_frame(L):
 
 
 def ex_ma_pixar(L):
-    """Case: the synergy bridge for Pixar (2006), real items and illustrative heights."""
+    """Case: Pixar (2006) on a timeline: the price paid on day one, the synergies arriving for years after (not the bridge again)."""
     w = W[L]
-    s = Svg(640, 270, w["px_desc"])
-    s.text(176, 18, w["px_t"], size=11, bold=True)
-    base = 226
-    bars = [(0, 100, "line"), (100, 36, "green"), (136, 30, "green"), (154, 12, "red"), (0, 154, "blue")]
-    for i, (start, v, tone) in enumerate(bars):
-        bx = 14 + i * 56
-        top = base - 166 if tone == "red" else base - (start + v)
-        s.rect(bx, top, 38, v, fill=C[tone], stroke=C[tone], rx=2, opacity=0.85)
-        s.text(bx + 19, base + 13, w["px_labs"][i], size=9, color="muted")
-        if i < 4:
-            lvl = base - 154 if tone == "red" else base - (start + v)
-            s.line(bx + 38, lvl, bx + 56, lvl, color="muted", dash="2 2")
-    px = 14 + 5 * 56
-    s.rect(px, base - 100, 38, 100, fill=C["line"], stroke=C["line"], rx=2)
-    s.rect(px, base - 132, 38, 32, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.9)
-    s.text(px + 19, base + 13, w["px_labs"][5] % usd(L, 7.4), size=9, color="muted")
-    s.line(14 + 4 * 56 + 38, base - 154, px + 38, base - 154, color="green", dash="3 2")
-    s.line(px + 19, base - 154, px + 19, base - 134, color="green", sw=1.6)
-    s.line(8, base, 334, base, color="muted")
-    rows(s, 350, 30, 280, w["px_r"], rh=44, tone="green", size=10)
+    s = Svg(640, 300, w["px_desc"])
+    s.text(320, 16, w["px_t"], size=11.5, bold=True)
+    t, d = w["px_paid"]
+    s.box(14, 32, 152, 84, d % usd(L, 7.4), title=t, tone="solid_orange", size=10, title_size=10.5, pad=8)
+    t, d = w["px_integ"]
+    s.box(14, 126, 152, 84, d, title=t, tone="grey", size=9.5, title_size=10.5, pad=8)
+    Y = 138
+
+    def px(yr):
+        return 192 + (yr - 2006) * 35
+    s.line(182, Y, 628, Y, color="muted", sw=1.4)
+    for yr in range(2006, 2019):
+        s.line(px(yr), Y - 3, px(yr), Y + 3, color="muted")
+        s.text(px(yr), Y + 15, str(yr), size=8.5, color="muted")
+    up = {2006: (180, 168), 2013: (372, 168)}
+    down = {2012: (322, 158), 2018: (488, 140)}
+    for yr, t, d, tone, side in w["px_ev"]:
+        x = px(yr)
+        s.circle(x, Y, 5, tone="solid_" + tone)
+        if side == "up":
+            bx, bw = up[yr]
+            s.box(bx, 32, bw, 70, d, title=t, tone=tone, size=9.5, title_size=10.5, pad=7)
+            s.line(x, 103, x, Y - 6, color=tone, dash="2 2")
+        else:
+            bx, bw = down[yr]
+            s.box(bx, 176, bw, 62, d, title=t, tone=tone, size=9.5, title_size=10.5, pad=7)
+            s.line(x, Y + 20, x, 175, color=tone, dash="2 2")
+    s.box(14, 252, 612, 40, w["px_v"], tone="green", size=10, pad=14)
     return s.render()
 
 
@@ -1198,30 +1272,40 @@ def ex_ma_fox_risks(L):
 
 
 def ex_ma_hulu(L):
-    """Case: Disney's stake in Hulu on the control strip."""
+    """Case: Disney's stake in Hulu over time, a step line across the minority, majority and absolute bands (not the strip again)."""
     w = W[L]
     s = Svg(640, 300, w["hu_desc"])
-    s.text(20, 20, w["hu_t"], size=11.5, bold=True, anchor="start")
-    x0, wd, y = 40, 560, 124
-    for (a, b), t, tone in zip([(0, 50), (50, 80), (80, 100)], w["hu_segs"], ["grey", "blue", "solid_blue"]):
-        s.box(x0 + wd * a / 100, y, wd * (b - a) / 100, 26, t, tone=tone, size=10.5, bold=True, rx=3)
+    s.text(20, 18, w["hu_t"], size=11.5, bold=True, anchor="start")
+    X0, X1 = 64, 612
+
+    def px(yr):
+        return X0 + (yr - 2008) * (X1 - X0) / 16
+
+    def py(v):
+        return 232 - 1.8 * v
+    for (a, b), t, fill, op, tc in zip([(0, 50), (50, 80), (80, 100)], w["hu_bands"], ["grey", "blue_s", "blue"], [None, None, 0.16],
+                                       ["muted", "blue", "blue"]):
+        s.rect(X0, py(b), X1 - X0, py(a) - py(b), fill=fill, stroke="#ffffff", rx=0, sw=0.5, opacity=op)
+        s.text(X0 + 8, py(b) + 14, t, size=10, bold=True, color=tc, anchor="start")
     for v in (0, 50, 80, 100):
-        s.text(x0 + wd * v / 100, y + 42, "%d%%" % v, size=10, color="muted")
-    ev = w["hu_ev"]
-    spots = [(30, 40, 196, "up"), (67, 196, 236, "down"), (100, 420, 210, "up")]
-    for (v, bx, bw, side), (yr, t) in zip(spots, ev):
-        x = x0 + wd * v / 100
-        t = t.replace("%s", usd(L, 8.6))
-        if side == "up":
-            s.box(bx, 34, bw, 62, t, title=yr, tone="orange", size=9.5, title_size=11, pad=6)
-            s.line(x, 97, x, y - 6, color="orange", dash="2 2")
-            s.circle(x, y, 5, tone="solid_orange")
-        else:
-            s.box(bx, 182, bw, 62, t, title=yr, tone="orange", size=9.5, title_size=11, pad=6)
-            s.line(x, y + 32, x, 181, color="orange", dash="2 2")
-            s.circle(x, y + 26, 5, tone="solid_orange")
-    s.circle(x0 + wd * 0.60, y + 26, 3.5, tone="solid_orange")
-    s.box(20, 256, 600, 38, w["hu_note"], tone="grey", size=10)
+        s.text(X0 - 6, py(v) + 3.5, "%d%%" % v, size=9.5, color="muted", anchor="end")
+    for yr in range(2009, 2024, 2):
+        s.text(px(yr), 247, str(yr), size=9.5, color="muted")
+    s.line(X0, py(0), X1, py(0), color="muted")
+    a, b, c = 2019.2, 2019.33, 2023.85
+    s.path("M%.1f,%.1f H%.1f V%.1f H%.1f V%.1f H%.1f V%.1f H%.1f" % (px(2009), py(30), px(a), py(60), px(b), py(67), px(c), py(100), X1),
+           color="orange", sw=2.6)
+    for yr, v in ((2009, 30), (a, 60), (b, 67), (c, 100)):
+        s.circle(px(yr), py(v), 4, tone="solid_orange")
+    (y1, t1), (y2, t2), (y3, t3) = w["hu_ev"]
+    s.box(84, 188, 336, 26, "**%s**: %s" % (y1, t1), tone="white", size=9.5, pad=6, align="start")
+    s.line(px(2009), py(30) + 4, px(2009), 187, color="orange", dash="2 2")
+    s.box(140, 92, 292, 44, "**%s**: %s" % (y2, t2), tone="white", size=9.5, pad=7, align="start")
+    s.line(433, 120, px(a) - 4, py(60) - 2, color="orange", dash="2 2")
+    t3 = "**%s**: %s" % (y3, t3.replace("%s", usd(L, 8.6)))
+    s.box(236, 57, 352, 26, t3, tone="white", size=9.5, pad=6, align="start")
+    s.line(589, 66, px(c) - 5, py(100) + 3, color="orange", dash="2 2")
+    s.box(20, 258, 600, 36, w["hu_note"], tone="grey", size=10)
     return s.render()
 
 

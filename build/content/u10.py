@@ -164,11 +164,9 @@ CHAPTERS = [
                  "And is the strategy as implemented excellent, were the structure, the systems and the people built to carry it out? Formulation is "
                  "the work of a few top managers, while implementation involves the whole organisation and needs management and leadership as well "
                  "as analysis, which is why the two can fail independently."),
-                ("Success and failure", "On the diagonal the two judgements agree. Success, an appropriate strategy well executed, is the only cell "
-                 "where growth, value or profit objectives are met as planned. Failure, an inappropriate strategy poorly executed, is the hardest cell "
-                 "to diagnose, because each problem hides the other: managers blame the execution for what is a strategic mistake, or rewrite a "
-                 "strategy that was never really tried. The way out is to fix the order: decide the strategy first, then align the organisation to it "
-                 "with the 7S (10.2.1)."),
+                ("Success", "Success is an appropriate strategy well executed: the strategy suits its market and the organisation delivers "
+                 "it, so on this cell of the diagonal the two judgements agree. It is the only cell where growth, value or profit objectives are met "
+                 "as planned."),
                 ("Trouble", "Trouble is a sound strategy poorly executed: the plan fits the market, but the organisation does not deliver it, because "
                  "key tasks are not assigned, incentives pull the other way or people lack the skills. Its danger is the wrong conclusion: the results "
                  "look like those of a bad strategy, so managers are tempted to drop a good plan instead of fixing its execution. The remedy is "
@@ -178,6 +176,10 @@ CHAPTERS = [
                  "strategy into a better emergent one; or it can ruin the firm faster, by pushing it efficiently further down the wrong road. Which of "
                  "the two happens depends on whether the organisation reads its results honestly, so this cell calls for strategy control (10.6.1): "
                  "checking whether the premises of the plan still hold."),
+                ("Failure", "Failure, an inappropriate strategy poorly executed, is the other end of the diagonal, where the two judgements "
+                 "agree again, and the hardest cell to diagnose, because each problem hides the other: managers blame the execution for what is a "
+                 "strategic mistake, or rewrite a strategy that was never really tried. The way out is to fix the order: decide the strategy first, "
+                 "then align the organisation to it with the 7S."),
                 ("Two fits", "Behind the two axes are the two fits every strategy needs. Strategic fit (ajuste estratégico) links the strategy with "
                  "the external context, the market, the rivals and the regulation, and is tested with the tools of Units 3 and 9. Organisational fit "
                  "(ajuste organizativo) links the strategy with the firm's structure, systems, people and culture, and is tested with the 7S. A "
@@ -202,16 +204,17 @@ CHAPTERS = [
                 "tell, when a country loses money, whether the strategy or its execution is at fault. The country figures in the slides are "
                 "illustrative."]),
             figs=[
-                dict(case=True, t="Strategic fit: insurance is regulated and sold country by country, and Mapfre's strategy is built to adapt to each country",
+                dict(case=True, t="Strategic fit: each market demand is local, and so is Mapfre's answer",
                      fig=B.ex_fit("en"),
                      cap="What the Latin American insurance market demands and Mapfre's answer to each demand, from public facts about the group.",
                      side=["Every demand of the market is local, and so is every answer; what stays common, the brand, the values and the risk rules, "
                            "is what a multidomestic group can share."]),
-                dict(case=True, t="Trouble or failure: two illustrative Mapfre countries with the same 105% combined ratio need opposite remedies",
+                dict(case=True, t="Trouble or failure: fixing execution clears A's loss but not B's",
                      fig=B.ex_diagnose("en"),
-                     cap="Two illustrative country units with the same loss, placed in the matrix with one piece of evidence for each axis.",
-                     side=["A combined ratio above 100% is an underwriting loss (11.4.1). The number is the same; the evidence on each axis decides the "
-                           "cell, and the cell decides the remedy."]),
+                     cap="Two illustrative Mapfre country units with the same 105% combined ratio, and what fixing the execution alone would do to "
+                         "each.",
+                     side=["Test the cell with numbers: if fixing the execution alone takes the ratio below 100%, the strategy works and the case is "
+                           "trouble; if not, it is failure."]),
             ],
             trap="Do not conclude “the strategy failed” from the results alone: weak results fit a bad strategy and a bad execution equally well. "
                  "Give evidence on both axes before you place the case, and place each unit separately: one country can be in trouble while another "
@@ -273,16 +276,17 @@ CHAPTERS = [
                 "which makes for a prudent, long-term style. The 7S question for the case is whether the seven pieces fit a strategy of local adaptation "
                 "under group standards. The verdicts in the slides are a judgement from public facts, not Mapfre's own assessment."]),
             figs=[
-                dict(case=True, t="The 7S at Mapfre: one brand and shared values hold together country companies that adapt to each market",
+                dict(case=True, t="The hard S: Mapfre's systems pull two ways; the other S pull one",
                      fig=B.ex_7s("en"),
-                     cap="Each S of Mapfre in Latin America with its evidence: green fits a strategy of local adaptation under one brand, orange is "
-                         "the S to watch.",
-                     side=["Six S line up with local adaptation; systems must serve the group and each country at once, so they are the S to watch."]),
-                dict(case=True, t="Judging each S: Mapfre standardises what builds trust and scale and adapts what customers see; systems serve two masters",
+                     cap="The other six S of Mapfre in Latin America as arrows towards its strategy, each with its evidence (a judgement from public "
+                         "facts).",
+                     side=["Five S point at local adaptation under one brand; systems carry group KPIs and local tariffs at once, so they can pull a "
+                           "country two ways."]),
+                dict(case=True, t="Judging each S: Mapfre's group sets trust and scale, countries the rest",
                      fig=B.ex_7s_split("en"),
                      cap="For each S, what the group sets for all countries, what each country adapts, and a verdict (a judgement from the case).",
                      side=["The weakest link: systems carry group rules and local tariffs at once, so a KPI set in Madrid can pull a country against "
-                           "its own market (10.6.1)."]),
+                           "its own market."]),
             ],
             trap="The 7S is not seven definitions. Each S must be judged against the strategy with case evidence, and the answer must end with a "
                  "verdict. Do not confuse <b>staff</b> (the people: profiles, hiring, numbers) with <b>skills</b> (what the organisation as a whole "
@@ -352,19 +356,18 @@ CHAPTERS = [
                 "has a locally licensed insurer with its own management and board, because insurance is licensed, supervised and sold country by "
                 "country."]),
             figs=[
-                dict(case=True, t="Structure follows strategy: each step of Mapfre's growth added the structure Chandler predicts, ending in business "
-                                  "units × regional areas",
+                dict(case=True, t="Structure follows strategy: each step of Mapfre's growth added a layer",
                      fig=B.ex_structure_path("en"),
-                     cap="Mapfre's growth path in the rows of Chandler's figure, from public facts and its 2018–2020 annual reports.",
-                     side=["Related lines became business units and the expansion abroad became regional areas: together they form a matrix, kept "
-                           "light because insurance is run country by country."]),
-                dict(case=True, t="Going abroad: high pressure for local adaptation puts Mapfre in the multidomestic cell, so its structure is built on "
-                                  "country companies",
+                     cap="Mapfre's growth steps on a timeline and the layer of structure each one added, from public facts and its 2018–2020 "
+                         "annual reports.",
+                     side=["Related lines became business units, the insurers bought abroad country companies, and regions grouped them: a light "
+                           "matrix, as insurance runs country by country."]),
+                dict(case=True, t="Going abroad: strong local pressure makes Mapfre a multidomestic group",
                      fig=B.ex_structure_quad("en"),
-                     cap="Mapfre's Latin American business on the internationalisation matrix, with the evidence for each axis and the structure "
-                         "that follows.",
-                     side=["The strategy is multidomestic and so is the structure; group functions that share reinsurance, IT and capital add a "
-                           "transnational touch without a full matrix."]),
+                     cap="The two pressures behind Mapfre's international strategy in Latin America, the evidence for each, and the structure that "
+                         "follows.",
+                     side=["High local pressure and medium cost pressure make the strategy multidomestic, and so is the structure; shared group "
+                           "functions add a transnational touch."]),
             ],
             trap="Do not recommend a matrix by reflex: it gives people two bosses and pays off only when product and country both matter. And a new "
                  "organisation chart is not an implementation plan: systems, people and style must follow it.",
@@ -424,13 +427,12 @@ CHAPTERS = [
                 "who lose autonomy; its agents and brokers, who can take their clients elsewhere; and its staff and routines. The slides apply Lewin to "
                 "an illustrative integration; the months, ratios and offers are not Mapfre's own."]),
             figs=[
-                dict(case=True, t="Unfreeze, change, refreeze: integrating an acquired insurer into Mapfre, from the gap to the new habits "
-                                  "(illustrative plan)",
+                dict(case=True, t="Unfreeze, change, refreeze: an acquired insurer goes from 104% to 96%",
                      fig=B.ex_change_plan("en"),
                      cap="Lewin's phases on a two-year calendar for an illustrative acquired insurer, with its combined ratio converging on the group's.",
                      side=["Unfreezing starts with the gap in numbers; the change moves brand, rules and systems; refreezing changes what people are "
                            "paid for, which keeps the ratio at 96%."]),
-                dict(case=True, t="Resistance and tactics: each group that loses something in the integration gets the tactic that fits it",
+                dict(case=True, t="Five tactics: each group that loses something gets its own tactic",
                      fig=B.ex_change_resist("en"),
                      cap="Four resisters to the integration, their level of resistance and what they fear, and the tactic and offer for each "
                          "(illustrative).",
@@ -503,18 +505,18 @@ CHAPTERS = [
                 "insurance sold in Banco do Brasil's branches is run jointly with the bank. The split of decision rights in the slide is a reading of "
                 "the case, not Mapfre's internal rulebook, and the country situations of the second slide are illustrative."]),
             figs=[
-                dict(case=True, t="Governance: a long-term majority owner, a group board, regions and country companies, and what each one decides",
+                dict(case=True, t="Governance: Mapfre's group keeps capital and brand, countries the market",
                      fig=B.ex_gov("en"),
-                     cap="Mapfre's governance from its owners to its country companies, with the decisions taken by the group, by each country and "
-                         "with the bank partner (a reading of the case).",
-                     side=["The group keeps what gives scale and trust: capital, risk, brand, entry and exit. Countries decide what customers see; the "
-                           "bank channel is shared."]),
-                dict(case=True, t="Style follows direction: one group needs different leaders for a growing bank channel, a mature motor book and an "
-                                  "inflation crisis",
+                     cap="Mapfre's owners and reporting line, and who decides what between the group, each country and the bank partner (a reading "
+                         "of the case).",
+                     side=["Decision rights run from the group to the countries: what gives scale and trust stays in Madrid, what customers see is "
+                           "local, and the bank channel is shared."]),
+                dict(case=True, t="Style follows direction: three Mapfre businesses need three leaders",
                      fig=B.ex_styles("en"),
-                     cap="Three illustrative country situations in Mapfre's Latin America, the leader each one needs and the power that leader must use.",
-                     side=["The group cannot appoint one profile everywhere: the right country leader depends on whether the business is growing, "
-                           "stable or fighting for survival."]),
+                     cap="Three illustrative Mapfre country businesses placed by market growth and health of results, with the leader and the power "
+                         "each one needs.",
+                     side=["Place each business first, then pick its leader: a growing bank channel needs an entrepreneur, a mature book a "
+                           "professional, a crisis a visionary."]),
             ],
             trap="“The problem is people” is half an answer: in the 7S, staff is one S out of seven, and new leaders under the same structure, "
                  "incentives and decision rights fall into the same trap. Leadership is not only the CEO either: a case asks about the board, the "
@@ -583,20 +585,18 @@ CHAPTERS = [
                 "buy with low prices, and how to judge a country whose currency falls against the euro, as the Argentine peso and the Brazilian real "
                 "have done in recent years. The units, books of policies and exchange rates in the slides are illustrative."]),
             figs=[
-                dict(case=True, t="Responsibility centres: a Mapfre country company sets its tariffs and holds its own capital, so it is an "
-                                  "investment centre",
+                dict(case=True, t="Responsibility centres: a Mapfre country company is an investment centre",
                      fig=B.ex_centres("en"),
-                     cap="The five responsibility centres with an illustrative Mapfre unit of each kind and the measure that fits it.",
-                     side=["The country company controls costs, revenue and its own capital, so it is measured on the return on that capital; a line "
-                           "of business inside it is a profit centre."]),
-                dict(case=True, t="What you measure is what you get: a bonus on premium growth rewards a 10% price cut that turns a €5m profit into a "
-                                  "€6m loss",
+                     cap="The units of an illustrative Mapfre country company, nested by what each manager controls, with the centre and the measure "
+                         "of each.",
+                     side=["The country company sets tariffs and holds its capital, so it answers for the return on that capital; the units inside "
+                           "it control less and are measured on less."]),
+                dict(case=True, t="What you measure is what you get: a premium bonus pays for a €6m loss",
                      fig=B.ex_bonus("en"),
                      cap="Two options for an illustrative motor book: the bonus on premium growth pays more for the one that loses money.",
-                     side=["Premiums fall per policy but claims follow the number of policies, so cheap growth pushes the combined ratio above 100% "
-                           "(11.4.1): measure the ratio, not volume."]),
-                dict(case=True, t="Measure what the manager controls: a 30% fall in the currency cuts the euro result by 30% though the country did "
-                                  "as planned",
+                     side=["Premiums fall per policy but claims follow the number of policies, so cheap growth pushes the combined ratio above 100%: "
+                           "measure the ratio, not volume."]),
+                dict(case=True, t="Responsibility centres: judge a country in local currency, not in euros",
                      fig=B.ex_fx("en"),
                      cap="An illustrative country company with the same result in local currency two years running and a currency that loses 30% "
                          "against the euro.",
@@ -665,15 +665,13 @@ CHAPTERS = [
                 "staff who sell the right products. The scorecard in the slides is an illustrative one for a Mapfre country company: its combined ratio "
                 "of 96% is the 68% + 28% of worked example 6, and the other figures are illustrative."]),
             figs=[
-                dict(case=True, t="Strategy map: in an illustrative Mapfre country company, trained agents and fast claims lead to retention and a "
-                                  "lower combined ratio",
+                dict(case=True, t="Strategy map: trained agents and fast claims lower the combined ratio",
                      fig=B.ex_bsc_map("en"),
                      cap="An illustrative strategy map for a Mapfre country company: each box is an objective with its indicator and target; the "
                          "arrows read “if this improves, then that improves”.",
                      side=["Read it bottom-up: pricing data, trained agents and digital claims drive the processes, the processes keep customers, and "
                            "retention and pricing lower the combined ratio."]),
-                dict(case=True, t="Targets with numbers: taking the combined ratio from 96% to 94% adds €10m and lifts the return on local capital "
-                                  "from 11.3% to 15%",
+                dict(case=True, t="Targets with numbers: two points of combined ratio add €10m of profit",
                      fig=B.ex_bsc_base("en"),
                      cap="Every indicator of the illustrative scorecard with today's value worked out, the target and the change it asks for.",
                      side=["Two points of combined ratio on €500m of premiums are €10m of underwriting profit; after a 25% tax that is 3.75 points of "

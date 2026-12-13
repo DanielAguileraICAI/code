@@ -3,7 +3,7 @@ Case: McDonald's in the US in 2015 (the course case) for the environment, PESTEL
 ceramic tile cluster for Porter's Diamond. Case numbers come from the case; scores and rounded shares are an analyst's judgement."""
 import math
 
-from svg import Svg, C, text_width
+from svg import Svg, C, text_width, wrap
 from bilingual.common import rows
 
 
@@ -39,22 +39,23 @@ W = {
                ("Monitoring", "track trends: hard = measurable facts, soft = probable events"),
                ("Competitive intelligence", "rivals' strengths, weaknesses and next moves")],
         ef_fc=("Forecasts and scenarios", "hard trends get a forecast, soft trends a scenario; both feed the O and T of the SWOT"),
-        # McDonald's two layers
-        el_desc="Description: two nested frames around McDonald's in 2015. The outer frame, the general environment, holds six PESTEL facts; the inner "
-                "frame, US quick-service restaurants, holds its rivals, entrants, substitutes, suppliers and buyers.",
-        el_g="General environment (PESTEL): trends that hit every US restaurant",
-        el_s="Specific environment (five forces): US quick-service restaurants",
-        el_pest=[("Political", "Russia shuts some outlets in a sanctions dispute"),
-                 ("Economic", "jobs recover; a strong dollar shrinks sales abroad (about 70% of revenue)"),
-                 ("Socio-cultural", "obesity concern; millennials want fresh, transparent food"),
-                 ("Technological", "apps, mobile payment, ordering tablets"),
-                 ("Ecological", "drought: beef prices soar, the smallest US herd since 1951"),
-                 ("Legal", "calorie counts on menus; wage and joint-employer disputes")],
-        el_riv=("McDonald's and its rivals", "Burger King, Wendy's, Taco Bell, Subway"),
-        el_ent=("Entrants: premium burgers", "Five Guys, Shake Shack"),
-        el_sub=("Substitutes", "fast casual, coffee shops, home cooking"),
-        el_sup=("Suppliers", "beef, chicken and potato processors; McDonald's buys at huge scale"),
-        el_buy=("Buyers", "families and young adults; they switch at no cost"),
+        # McDonald's 2014: one result, pressures from both layers
+        el_desc="Description: McDonald's 2014 results in the centre, net income down about 15% and the first fall in like-for-like sales since "
+                "2002; left, four pressures from the general environment that no firm controls; right, four from the industry, where McDonald's "
+                "can act; an arrow runs from each pressure to the result.",
+        el_g=("General environment", "no firm controls it: adapt"),
+        el_s=("Specific environment", "the industry: room to act"),
+        el_l=[("Strong dollar", "about 70% of revenue is earned abroad"),
+              ("Drought", "beef prices soar; the US herd at a 1951 low"),
+              ("Fresh-food trend", "millennials want food they can trust"),
+              ("Sanctions dispute", "Russia closes some restaurants")],
+        el_r=[("Fast casual", "+10.5% in 2014 against +6.1% for fast food"),
+              ("Premium burgers", "grew 10× faster than fast food, 2008–13"),
+              ("Burger King and Wendy's", "promotions; fresh, made-to-order food"),
+              ("Diners switch freely", "trying a rival costs nothing")],
+        el_c=("McDonald's, 2014", "−15%", "net income", "first fall in like-for-like sales since 2002"),
+        el_so="**So what**: the left column can only be absorbed and adapted to; the right column is where McDonald's can fight back, on "
+              "speed, food and price.",
         # impact chain
         ec_desc="Description: two impact chains for McDonald's. A hard trend, diners trading up, runs through fast-casual growth to a measured fall in "
                 "young visits; a soft trend, the push for a 15-dollar wage, ends in a scenario, not a forecast.",
@@ -82,16 +83,17 @@ W = {
         pf_steps=[("1 Fix the scope", "industry, region and time horizon"), ("2 Pick key variables", "1–2 per dimension that move revenue or cost"),
                   ("3 Score for this firm", "−2 to +2, each with evidence"), ("4 Read the extremes", "the strongest O and T go to the SWOT")],
         # McDonald's profile
-        pm_desc="Description: strategic profile of McDonald's US environment in 2015: eight factors scored from very negative to very positive "
-                "and joined into a profile; the sum is minus 3.",
-        pm_head="Factor: McDonald's in the US, 2015",
+        pm_desc="Description: McDonald's US environment in 2015 as a ladder of five levels, each case fact placed on its level: digital at very "
+                "positive, eating out at positive, the recovery at indifferent, four facts at negative (sanctions, the strong dollar, the drought, "
+                "menu and labour rules) and health at very negative; the net is minus 3.",
+        pm_head="McDonald's US, 2015: each case fact placed on its level",
+        pm_lv=[("MP", "+2"), ("P", "+1"), ("I", "0"), ("N", "−1"), ("MN", "−2")],
+        pm_ann={2: "strongest opportunity: ride it", 0: "neutral: adds nothing to the sum", -2: "strongest threat: answer it"},
         pm_rows=[("P", "Sanctions dispute: Russia shuts some outlets", -1), ("E", "Strong dollar: about 70% of revenue is abroad", -1),
-                 ("E", "Recovery: more spending, but diners trade up", 0), ("S", "Eating out keeps growing (passed groceries, 2015)", 1),
+                 ("E", "Recovery: more spending, but diners trade up", 0), ("S", "Eating out passed grocery spending in 2015", 1),
                  ("S", "Health concern; young diners want fresh food", -2), ("T", "Apps, mobile payment, ordering tablets", 2),
                  ("E", "Drought: beef prices soar, herd at a 1951 low", -1), ("L", "Calorie counts on menus; wage and labour rules", -1)],
-        pm_score="score",
-        pm_sum="Sum = −1 − 1 + 0 + 1 − 2 + 2 − 1 − 1 = **−3**: a hostile environment with one strong opportunity. Ride digital (+2) and answer "
-               "health (−2).",
+        pm_sum="Net = +2 + 1 + 0 − 1 − 1 − 1 − 1 − 2 = **−3**: five of the eight facts sit below zero, and the two extremes set the agenda.",
         # profile by dimension
         ps_desc="Description: the eight scores grouped by dimension as a diverging bar chart: political minus 1, economic minus 1, socio-cultural "
                 "minus 1, technological plus 2, ecological minus 1, legal minus 1; opportunities add to plus 3, threats to minus 6, net minus 3.",
@@ -124,21 +126,22 @@ W = {
                ("Control (monitoring)", "seguir tendencias: duras = hechos medibles; blandas = sucesos probables"),
                ("Inteligencia competitiva", "fortalezas, debilidades y próximos movimientos de los rivales")],
         ef_fc=("Previsiones y escenarios", "las tendencias duras dan una previsión; las blandas, un escenario; ambas alimentan las O y A del DAFO"),
-        el_desc="Descripción: dos marcos anidados en torno a McDonald's en 2015. El exterior, el entorno general, contiene seis hechos del PESTEL; el "
-                "interior, la restauración rápida de EE. UU., contiene sus rivales, entrantes, sustitutos, proveedores y clientes.",
-        el_g="Entorno general (PESTEL): tendencias que afectan a todo restaurante de EE. UU.",
-        el_s="Entorno específico (cinco fuerzas): restauración rápida en EE. UU.",
-        el_pest=[("Político", "Rusia cierra algunos locales en una disputa por sanciones"),
-                 ("Económico", "se recupera el empleo; el dólar fuerte encoge las ventas fuera (cerca del 70% de los ingresos)"),
-                 ("Sociocultural", "preocupación por la obesidad; los millennials quieren comida fresca y transparente"),
-                 ("Tecnológico", "apps, pago móvil, tabletas de pedido"),
-                 ("Ecológico", "sequía: se dispara el precio del vacuno, la cabaña más pequeña desde 1951"),
-                 ("Legal", "calorías en la carta; disputas salariales y de empleador conjunto")],
-        el_riv=("McDonald's y sus rivales", "Burger King, Wendy's, Taco Bell, Subway"),
-        el_ent=("Entrantes: hamburguesa gourmet", "Five Guys, Shake Shack"),
-        el_sub=("Sustitutos", "comida informal rápida, cafeterías, cocinar en casa"),
-        el_sup=("Proveedores", "procesadores de vacuno, pollo y patata; McDonald's compra a enorme escala"),
-        el_buy=("Clientes", "familias y jóvenes adultos; cambian sin coste"),
+        el_desc="Descripción: en el centro, los resultados de McDonald's en 2014, con el beneficio neto cerca de un 15% menor y la primera caída "
+                "de las ventas comparables desde 2002; a la izquierda, cuatro presiones del entorno general que ninguna empresa controla; a la "
+                "derecha, cuatro del sector, donde McDonald's puede actuar; una flecha va de cada presión al resultado.",
+        el_g=("Entorno general", "nadie lo controla: adaptarse"),
+        el_s=("Entorno específico", "el sector: margen para actuar"),
+        el_l=[("Dólar fuerte", "cerca del 70% de los ingresos viene de fuera"),
+              ("Sequía", "el vacuno se dispara; cabaña mínima desde 1951"),
+              ("Moda de la comida fresca", "los millennials quieren comida de confianza"),
+              ("Disputa por las sanciones", "Rusia cierra algunos restaurantes")],
+        el_r=[("Fast casual", "+10,5% en 2014 frente a +6,1% de la comida rápida"),
+              ("Hamburguesa gourmet", "creció 10 veces más que la comida rápida, 2008–13"),
+              ("Burger King y Wendy's", "promociones; comida fresca hecha al momento"),
+              ("El cliente cambia libremente", "probar a un rival no cuesta nada")],
+        el_c=("McDonald's, 2014", "−15%", "beneficio neto", "primera caída de las ventas comparables desde 2002"),
+        el_so="**Por tanto**: a la columna izquierda solo cabe adaptarse; la derecha es donde McDonald's puede contraatacar, en rapidez, "
+              "comida y precio.",
         ec_desc="Descripción: dos cadenas de impacto para McDonald's. Una tendencia dura, el cliente que sube de gama, pasa por el crecimiento de la "
                 "comida informal rápida hasta una caída medida de las visitas jóvenes; una tendencia blanda, la campaña por un salario de 15 dólares, "
                 "termina en un escenario, no en una previsión.",
@@ -164,16 +167,17 @@ W = {
         pf_sample="● un perfil de ejemplo: un punto por variable clave",
         pf_steps=[("1 Fija el ámbito", "sector, región y horizonte temporal"), ("2 Elige las variables", "1–2 por dimensión que muevan ingresos o costes"),
                   ("3 Puntúa para esta empresa", "de −2 a +2, cada una con evidencia"), ("4 Lee los extremos", "las O y A más fuertes van al DAFO")],
-        pm_desc="Descripción: perfil estratégico del entorno de McDonald's en EE. UU. en 2015: ocho factores puntuados de muy negativo a muy positivo "
-                "y unidos en un perfil; la suma es menos 3.",
-        pm_head="Factor: McDonald's en EE. UU., 2015",
-        pm_rows=[("P", "Sanciones: Rusia cierra algunos locales", -1), ("E", "Dólar fuerte: ~70% de los ingresos viene de fuera", -1),
+        pm_desc="Descripción: el entorno de McDonald's en EE. UU. en 2015 como una escalera de cinco niveles, con cada hecho del caso en su "
+                "nivel: lo digital en muy positivo, comer fuera en positivo, la recuperación en indiferente, cuatro hechos en negativo (sanciones, "
+                "dólar fuerte, sequía, normas de carta y laborales) y la salud en muy negativo; el neto es menos 3.",
+        pm_head="McDonald's en EE. UU., 2015: cada hecho del caso en su nivel",
+        pm_lv=[("MP", "+2"), ("P", "+1"), ("I", "0"), ("N", "−1"), ("MN", "−2")],
+        pm_ann={2: "oportunidad más fuerte: aprovecharla", 0: "neutro: no suma ni resta", -2: "amenaza más fuerte: responderla"},
+        pm_rows=[("P", "Sanciones: Rusia cierra algunos locales", -1), ("E", "Dólar fuerte: ~70% de ingresos viene de fuera", -1),
                  ("E", "Recuperación: más gasto, pero se sube de gama", 0), ("S", "Comer fuera crece (en 2015 superó al súper)", 1),
-                 ("S", "Salud y obesidad; los jóvenes piden comida fresca", -2), ("T", "Apps, pago móvil, tabletas de pedido", 2),
-                 ("E", "Sequía: vacuno disparado, cabaña mínima desde 1951", -1), ("L", "Calorías en la carta; normas salariales y laborales", -1)],
-        pm_score="nota",
-        pm_sum="Suma = −1 − 1 + 0 + 1 − 2 + 2 − 1 − 1 = **−3**: un entorno hostil con una oportunidad fuerte. Aprovecha lo digital (+2) y "
-               "responde a la salud (−2).",
+                 ("S", "Salud: los jóvenes piden comida fresca", -2), ("T", "Apps, pago móvil, tabletas de pedido", 2),
+                 ("E", "Sequía: vacuno caro, cabaña mínima desde 1951", -1), ("L", "Calorías en carta; normas de salario y empleo", -1)],
+        pm_sum="Neto = +2 + 1 + 0 − 1 − 1 − 1 − 1 − 2 = **−3**: cinco de los ocho hechos quedan bajo cero, y los dos extremos marcan la agenda.",
         ps_desc="Descripción: las ocho notas agrupadas por dimensión en un gráfico de barras divergentes: político menos 1, económico menos 1, "
                 "sociocultural menos 1, tecnológico más 2, ecológico menos 1, legal menos 1; las oportunidades suman más 3, las amenazas menos 6, neto menos 3.",
         ps_dim="Dimensión", ps_scores="Notas", ps_net="neto",
@@ -232,25 +236,32 @@ def fig_env_frame(L):
 
 
 def ex_env_layers(L):
-    """Case: McDonald's 2015 inside its two layers: six PESTEL facts outside, the US quick-service industry inside."""
+    """Case: McDonald's 2014 slump as one result fed from both layers: pressures it can only adapt to (general) and pressures it can
+    fight (the industry). Three columns and converging arrows, not the nested layers of the framework."""
     w = W[L]
     s = Svg(640, 330, w["el_desc"])
-    s.rect(6, 14, 628, 310, fill="blue_s", stroke="blue", rx=14)
-    s.pill(18, 5, w["el_g"], tone="blue", size=10, h=18)
-    for i, (t, d) in enumerate(w["el_pest"]):
-        x, y = 18 + (i % 3) * 204, 30 if i < 3 else 264
-        s.box(x, y, 196, 54, d, title=t, tone="white", size=9.5, title_size=10)
-    s.rect(18, 96, 604, 160, fill="orange_s", stroke="orange", rx=10)
-    s.pill(30, 87, w["el_s"], tone="orange", size=10, h=18)
-    s.box(215, 108, 210, 40, w["el_ent"][1], title=w["el_ent"][0], tone="white", size=9.5, title_size=10, pad=5)
-    s.box(215, 154, 210, 44, w["el_riv"][1], title=w["el_riv"][0], tone="solid_dark", size=10, title_size=10.5, pad=5)
-    s.box(215, 204, 210, 46, w["el_sub"][1], title=w["el_sub"][0], tone="white", size=9.5, title_size=10, pad=5)
-    s.box(30, 136, 168, 82, w["el_sup"][1], title=w["el_sup"][0], tone="white", size=9.5, title_size=10)
-    s.box(442, 136, 168, 82, w["el_buy"][1], title=w["el_buy"][0], tone="white", size=9.5, title_size=10)
-    s.arrow(199, 177, 213, 177, color="orange", sw=1.3)
-    s.arrow(441, 177, 427, 177, color="orange", sw=1.3)
-    s.arrow(320, 148.5, 320, 153, color="orange", sw=1.3)
-    s.arrow(320, 203.5, 320, 199, color="orange", sw=1.3)
+    for x, (t, sub), tone in ((105, w["el_g"], "blue"), (535, w["el_s"], "orange")):
+        s.text(x, 15, _fit(t, 11.5, 200, True), size=11.5, bold=True, color=tone)
+        s.text(x, 29, _fit(sub, 10, 200), size=10, color="muted", italic=True)
+    ys = []
+    for i, ((t, d), (t2, d2)) in enumerate(zip(w["el_l"], w["el_r"])):
+        y = 38 + i * 62
+        s.box(10, y, 190, 54, d, title=t, tone="blue", size=10, title_size=10.5, pad=6)
+        s.box(440, y, 190, 54, d2, title=t2, tone="orange", size=10, title_size=10.5, pad=6)
+        ys.append(y + 27)
+    bx, by, bw, bh = 238, 86, 164, 152
+    s.rect(bx, by, bw, bh, fill="fg", stroke="fg", rx=10)
+    t, big, lab, foot = w["el_c"]
+    s.text(320, by + 22, t, size=11, bold=True, color="#ffffff")
+    s.text(320, by + 70, big, size=36, bold=True, color="#ffffff")
+    s.text(320, by + 90, lab, size=11, color="#ffffff")
+    for j, ln in enumerate(wrap(foot, bw - 24, 10)):
+        s.text(320, by + 114 + j * 13, ln, size=10, color="light")
+    for i, y in enumerate(ys):
+        ty = by + 26 + i * 33
+        s.arrow(201, y, bx - 2, ty, color="blue", sw=1.4)
+        s.arrow(439, y, bx + bw + 2, ty, color="orange", sw=1.4)
+    s.box(10, 290, 620, 34, w["el_so"], tone="green", size=10.5, pad=14)
     return s.render()
 
 
@@ -310,27 +321,30 @@ def fig_pestel_frame(L):
 
 
 def ex_pestel_profile(L):
-    """Case: McDonald's US environment in 2015, eight factors scored and joined into a profile."""
+    """Case: McDonald's US environment in 2015, each case fact placed on its level of a five-step ladder (levels as rows, not the
+    framework's columns and zigzag), so the crowded threat side and the two extremes show at once."""
     w = W[L]
-    s = Svg(640, 330, w["pm_desc"])
-    xs = [368, 416, 464, 512, 560]
-    y0, rh = 56, 28
-    rws = w["pm_rows"]
-    _profile_grid(s, w, xs, y0, rh, len(rws), 12)
-    s.text(20, 26, w["pm_head"], size=11, bold=True, anchor="start", color="muted")
-    s.text(606, 29, w["pm_score"], size=10.5, color="muted", bold=True)
-    pts = []
-    for i, (l, f, sc) in enumerate(rws):
-        y = y0 + i * rh
-        s.line(20, y + rh - 3, 620, y + rh - 3, color="light", sw=1)
-        s.pill(20, y + 3, l, tone="solid_blue", size=10, pad=6)
-        s.text(48, y + 17, _fit(f, 10.5, 292), size=10.5, anchor="start")
-        pts.append((xs[sc + 2], y + 12))
-        s.text(606, y + 17, _sc(sc), size=11, bold=True, color="red" if sc < 0 else ("green" if sc > 0 else "muted"))
-    s.path("M" + " L".join("%s,%s" % p for p in pts), color="blue", sw=2)
-    for x, y in pts:
-        s.circle(x, y, 5.5, tone="solid_blue")
-    s.box(20, y0 + len(rws) * rh + 8, 600, 44, w["pm_sum"], tone="blue", size=10.5, pad=18)
+    s = Svg(640, 334, w["pm_desc"])
+    s.text(20, 17, w["pm_head"], size=11, bold=True, anchor="start", color="muted")
+    tints = {2: ("green_s", 1), 1: ("green_s", 0.5), 0: ("grey", 1), -1: ("red_s", 0.5), -2: ("red_s", 1)}
+    tcol = {2: "green", 1: "green", 0: "muted", -1: "red", -2: "red"}
+    y = 26
+    for (lab, val), v in zip(w["pm_lv"], (2, 1, 0, -1, -2)):
+        rs = [r for r in w["pm_rows"] if r[2] == v]
+        h = 8 + max(1, (len(rs) + 1) // 2) * 34
+        f, op = tints[v]
+        s.rect(20, y, 600, h, fill=f, stroke="white", rx=6, opacity=op)
+        s.text(46, y + h / 2 - 1, lab, size=12.5, bold=True, color=tcol[v])
+        s.text(46, y + h / 2 + 13, val, size=10, color="muted")
+        for k, (l, fact, _) in enumerate(rs):
+            cx, cy = 76 + (k % 2) * 274, y + 4 + (k // 2) * 34
+            s.rect(cx, cy, 268, 28, fill="white", stroke="line", rx=6)
+            s.pill(cx + 5, cy + 5, l, tone="solid_blue", size=10, pad=6)
+            s.text(cx + 30, cy + 18, _fit(fact, 10, 226), size=10, anchor="start")
+        if v in w["pm_ann"] and len(rs) == 1:
+            s.text(362, y + h / 2 + 4, _fit(w["pm_ann"][v], 10.5, 244, True), size=10.5, bold=True, italic=True, color=tcol[v], anchor="start")
+        y += h + 4
+    s.box(20, y + 2, 600, 38, w["pm_sum"], tone="blue", size=10.5, pad=14)
     return s.render()
 
 
@@ -421,19 +435,18 @@ W["en"].update(dict(
           "**Score each force** from 1 (weak, good for profit) to 5 (strong), with its driver and evidence",
           "**Conclude**: the stronger the forces, the less profit stays; the average rates the industry",
           "**Key success factors**: what a firm must master to earn money despite the forces"],
-    fc_desc="Description: the five forces of US quick-service restaurants in 2015 with case evidence: entrants 3, suppliers 2, buyers 4, substitutes 4 "
-            "and rivalry 4 out of 5; the average 3.4 means medium-low attractiveness.",
-    fc_lvl={1: "very low", 2: "low", 3: "medium", 4: "high", 5: "very high"},
-    fc_b=dict(ent="premium burgers (Five Guys, Shake Shack) grew 10× faster than fast food; scale, ads and sites still protect incumbents",
-              sub="fast casual (Chipotle, Panera) +10.5% against +6.1%; coffee shops sell food; home cooking",
-              sup="fragmented beef suppliers; McDonald's is the largest restaurant seller of chicken",
-              buy="diners switch at no cost; value-seekers watch prices while millennials trade up",
-              riv="saturated US market; Burger King's promotions, Wendy's made-to-order food, Taco Bell's launches"),
-    fc_names=dict(ent="Entrants", sub="Substitutes", sup="Suppliers", buy="Buyers", riv="Rivalry"),
-    fc_c=["**Industry**: US quick-service restaurants, 2015. 1 = weak force, 5 = strong",
-          "**Trend**: fast casual and apps widen the choice, so buyer power and substitutes rise",
-          "Average (3 + 2 + 4 + 4 + 4) / 5 = **3.4**: medium-low attractiveness",
-          "**Key success factors**: scale in buying and ads, sites, speed, food people trust"],
+    fc_desc="Description: the five forces of US quick-service restaurants in 2015 as bars from 1 to 5, strongest first: buyers 4, substitutes "
+            "4, rivalry 4, entrants 3, suppliers 2, each with its case driver; a dashed line marks the average, 3.4, a medium-low attractiveness; "
+            "below, the key success factors.",
+    fc_big=("3.4", "out of 5", "medium-low attractiveness", "the average of the five scores"),
+    fc_rows=[("Buyer power", 4, "diners switch at no cost; value-seekers watch prices"),
+             ("Threat of substitutes", 4, "fast casual +10.5% in 2014 against +6.1% for fast food"),
+             ("Rivalry among competitors", 4, "a saturated market; promotions and constant launches"),
+             ("Threat of new entrants", 3, "premium burgers grow; scale, ads and sites still protect"),
+             ("Supplier power", 2, "fragmented beef suppliers; McDonald's buys at scale")],
+    fc_avg="average 3.4",
+    fc_scale="1 = weak force, 5 = strong",
+    fc_ksf="**Key success factors**: scale in buying and advertising, the best sites, speed, and food people trust",
     sb_desc="Description: left, sales growth in 2014, fast casual 10.5 percent against 6.1 for fast food, and visits by 19 to 21-year-olds from 2011 "
             "to 2014, fast casual plus 2.3 percent and McDonald's minus 12.9; right, 2015 customer satisfaction out of 100: Chipotle 83, Panera 80, "
             "Subway 77, Wendy's 73, Burger King 72, McDonald's 67.",
@@ -481,19 +494,18 @@ W["es"].update(dict(
           "**Puntúa cada fuerza** de 1 (débil, buena para el beneficio) a 5 (fuerte), con su causa y su evidencia",
           "**Concluye**: cuanto más fuertes las fuerzas, menos beneficio queda; la media valora el sector",
           "**Factores clave de éxito**: lo que una empresa debe dominar para ganar dinero pese a las fuerzas"],
-    fc_desc="Descripción: las cinco fuerzas de la restauración rápida en EE. UU. en 2015 con evidencia del caso: entrantes 3, proveedores 2, "
-            "clientes 4, sustitutos 4 y rivalidad 4 sobre 5; la media de 3,4 indica un atractivo medio-bajo.",
-    fc_lvl={1: "muy baja", 2: "baja", 3: "media", 4: "alta", 5: "muy alta"},
-    fc_b=dict(ent="la hamburguesa gourmet (Five Guys, Shake Shack) crece 10 veces más rápido; escala, publicidad y locales protegen a los líderes",
-              sub="fast casual (Chipotle, Panera) +10,5% frente a +6,1%; las cafeterías venden comida; cocinar en casa",
-              sup="proveedores de vacuno fragmentados; McDonald's es el mayor vendedor de pollo de la restauración",
-              buy="el comensal cambia sin coste; quien busca precio lo vigila y los millennials suben de gama",
-              riv="mercado saturado en EE. UU.; promociones de Burger King, comida al momento de Wendy's, lanzamientos de Taco Bell"),
-    fc_names=dict(ent="Entrantes", sub="Sustitutos", sup="Proveedores", buy="Clientes", riv="Rivalidad"),
-    fc_c=["**Sector**: restauración rápida en EE. UU., 2015. 1 = fuerza débil, 5 = fuerte",
-          "**Tendencia**: el fast casual y las apps amplían la elección; suben el poder del cliente y los sustitutos",
-          "Media (3 + 2 + 4 + 4 + 4) / 5 = **3,4**: atractivo medio-bajo",
-          "**Factores clave de éxito**: escala en compras y publicidad, locales, rapidez, comida de confianza"],
+    fc_desc="Descripción: las cinco fuerzas de la restauración rápida en EE. UU. en 2015 como barras de 1 a 5, de la más fuerte a la más débil: "
+            "clientes 4, sustitutivos 4, rivalidad 4, entrantes 3, proveedores 2, cada una con su causa en el caso; una línea discontinua marca "
+            "la media, 3,4, un atractivo medio-bajo; debajo, los factores clave de éxito.",
+    fc_big=("3,4", "sobre 5", "atractivo medio-bajo", "la media de las cinco notas"),
+    fc_rows=[("Poder de los clientes", 4, "el comensal cambia sin coste y vigila el precio"),
+             ("Amenaza de sustitutivos", 4, "fast casual +10,5% en 2014 frente a +6,1% de la rápida"),
+             ("Rivalidad entre competidores", 4, "mercado saturado; promociones y lanzamientos sin parar"),
+             ("Amenaza de nuevos entrantes", 3, "crece lo gourmet; escala, publicidad y locales protegen"),
+             ("Poder de los proveedores", 2, "vacuno fragmentado; McDonald's compra a gran escala")],
+    fc_avg="media 3,4",
+    fc_scale="1 = fuerza débil, 5 = fuerte",
+    fc_ksf="**Factores clave de éxito**: escala en compras y publicidad, los mejores locales, rapidez y una comida de confianza",
     sb_desc="Descripción: a la izquierda, crecimiento de ventas en 2014, fast casual 10,5 por ciento frente a 6,1 de la comida rápida, y visitas de "
             "jóvenes de 19 a 21 años entre 2011 y 2014, fast casual más 2,3 por ciento y McDonald's menos 12,9; a la derecha, satisfacción del "
             "cliente en 2015 sobre 100: Chipotle 83, Panera 80, Subway 77, Wendy's 73, Burger King 72, McDonald's 67.",
@@ -554,13 +566,34 @@ def fig_ff_frame(L):
 
 
 def ex_ff_case(L):
-    """Case: the five forces of US quick-service restaurants in 2015, scored with case evidence."""
+    """Case: the five forces of US quick-service restaurants in 2015 as one number and its drivers: ranked bars against the average,
+    not the framework's boxes around the rivalry."""
     w = W[L]
-    s = Svg(640, 340, w["fc_desc"])
-    sc = dict(ent=3, sub=4, sup=2, buy=4, riv=4)
-    tone = {k: "red" if v >= 4 else ("orange" if v == 3 else "green") for k, v in sc.items()}
-    titles = {k: "%s: %d/5 %s" % (w["fc_names"][k], v, w["fc_lvl"][v]) for k, v in sc.items()}
-    _ff(s, w, titles, w["fc_b"], tone, w["fc_c"], ["grey", "white", "blue", "green"])
+    s = Svg(640, 300, w["fc_desc"])
+    big, of, verdict, note = w["fc_big"]
+    s.rect(10, 18, 160, 214, fill="blue_s", stroke="blue", rx=10)
+    s.text(90, 92, big, size=44, bold=True, color="blue")
+    s.text(90, 114, of, size=11, color="muted")
+    for j, ln in enumerate(wrap(verdict, 140, 12, True)):
+        s.text(90, 146 + j * 15, ln, size=12, bold=True, color="fg")
+    for j, ln in enumerate(wrap(note, 140, 10)):
+        s.text(90, 190 + j * 13, ln, size=10, color="muted", italic=True)
+    x0, u, y0, rh = 360, 50, 22, 42
+    for v in range(1, 6):
+        s.line(x0 + v * u, y0 - 4, x0 + v * u, y0 + 5 * rh - 6, color="light", sw=1)
+        s.text(x0 + v * u, y0 + 5 * rh + 8, str(v), size=10, color="muted")
+    for i, (name, sc, why) in enumerate(w["fc_rows"]):
+        y = y0 + i * rh
+        tone = "red" if sc >= 4 else ("orange" if sc == 3 else "green")
+        s.text(186, y + 13, _fit(name, 10.5, 170, True), size=10.5, bold=True, anchor="start")
+        s.rect(x0, y + 1, sc * u, 16, fill=tone, stroke=tone, rx=3, opacity=0.85)
+        s.text(x0 + sc * u + 6, y + 14, "%d" % sc, size=11, bold=True, color=tone, anchor="start")
+        s.text(186, y + 31, _fit(why, 9.5, 334), size=9.5, color="muted", anchor="start")
+    ax = x0 + 3.4 * u
+    s.line(ax, y0 - 10, ax, y0 + 5 * rh - 6, color="blue", sw=1.6, dash="5 3")
+    s.text(ax, y0 - 13, w["fc_avg"], size=10, bold=True, color="blue")
+    s.text(186, y0 + 5 * rh + 8, _fit(w["fc_scale"], 9.5, 200), size=9.5, color="muted", italic=True, anchor="start")
+    s.box(10, 254, 620, 36, w["fc_ksf"], tone="green", size=10.5, pad=14)
     return s.render()
 
 
@@ -657,21 +690,22 @@ W["en"].update(dict(
              ("Innovation", "research centres and rivals next door force novelty"),
              ("New firms", "suppliers, banks and know-how make starting cheaper")],
     df_cl=("Cluster", "firms, suppliers and institutions of one activity in one place: where the four determinants meet"),
-    dc_desc="Description: Porter's Diamond filled for the Castellón ceramic tile cluster: local clay, skilled workers and a ceramic research "
-            "institute; a home market that tiles floors and walls; frit and glaze makers next door; many family firms competing; government and "
-            "chance from outside; right, the evidence of the advantage.",
-    dc_v=dict(riv=("Strategy, structure, rivalry", "many family tile makers in a few towns (Onda, l'Alcora, Vila-real) fight on design and cost"),
-              fac=("Factor conditions", "local clay, generations of skilled workers and the Institute of Ceramic Technology (ITC)"),
-              dem=("Demand conditions", "a home market that tiles its floors and walls; demanding builders; a long construction boom"),
-              rel=("Related and supporting", "world-leading frit, glaze and colour makers next door; machinery suppliers; a port")),
-    dc_gov=("Government", "the university and the ITC; export promotion"),
-    dc_cha=("Chance", "the 2008 housing crash pushed firms abroad; the 2022 gas-price spike"),
-    dc_c="Castellón ceramic tiles",
-    dc_r="Evidence of the advantage",
-    dc_ev=[("Concentration", "over 90% of Spain's tile output comes from the province"),
-           ("Exports", "Spain is one of the world's leading tile exporters"),
-           ("Suppliers to the world", "its frit and glaze makers sell their technology worldwide")],
-    dc_so=("So what", "the advantage belongs to the place: a tile maker here draws on all four vertices"),
+    dc_desc="Description: a schematic map of the Castellón tile cluster, not to scale: the coast and the port on the right; Castelló with "
+            "the university and the Institute of Ceramic Technology; tile makers around l'Alcora, Onda and Vila-real, with frit and glaze makers "
+            "among them; arrows show home demand from builders across Spain and exports through the port. Right, what each vertex of the "
+            "Diamond finds there, and the evidence of the advantage.",
+    dc_sea="Mediterranean",
+    dc_port="port",
+    dc_itc="ITC and university",
+    dc_home="home demand: builders across Spain",
+    dc_exp="exports",
+    dc_note="schematic map, not to scale",
+    dc_r="Four vertices, one place",
+    dc_v=[("sq", "Rivalry", "dozens of family tile makers in a few neighbouring towns"),
+          ("dia", "Related industries", "world-leading frit, glaze and colour makers next door"),
+          ("star", "Factor conditions", "the ITC and the university: research and skilled workers"),
+          ("arr", "Demand conditions", "a home market that tiles floors and walls; demanding builders")],
+    dc_ev=("Evidence", "over 90% of Spain's tile output comes from the province"),
     dl_desc="Description: a loop of five boxes around the Castellón cluster: rivalry among tile makers creates demand for new glazes; frit and glaze "
             "makers invest in research; new techniques and skilled people spread to every maker; better tiles win abroad and draw new firms, which "
             "feeds rivalry again.",
@@ -706,21 +740,22 @@ W["es"].update(dict(
              ("Innovación", "los centros de investigación y los rivales de al lado obligan a innovar"),
              ("Nuevas empresas", "proveedores, bancos y conocimiento abaratan empezar")],
     df_cl=("Clúster", "empresas, proveedores e instituciones de una actividad en un lugar: donde se juntan los cuatro determinantes"),
-    dc_desc="Descripción: el Diamante de Porter aplicado al clúster cerámico de Castellón: arcilla local, trabajadores cualificados y un "
-            "instituto de investigación cerámica; un mercado nacional que alicata suelos y paredes; fabricantes de fritas y esmaltes al lado; muchas "
-            "empresas familiares compitiendo; el gobierno y el azar desde fuera; a la derecha, la evidencia de la ventaja.",
-    dc_v=dict(riv=("Estrategia, estructura, rivalidad", "muchos fabricantes familiares en pocos municipios (Onda, l'Alcora, Vila-real) compiten en diseño y coste"),
-              fac=("Condiciones de los factores", "arcilla local, generaciones de trabajadores cualificados y el Instituto de Tecnología Cerámica (ITC)"),
-              dem=("Condiciones de la demanda", "un mercado nacional que alicata suelos y paredes; constructores exigentes; un largo auge de la construcción"),
-              rel=("Sectores relacionados y de apoyo", "fabricantes de fritas, esmaltes y colores líderes mundiales al lado; proveedores de maquinaria; un puerto")),
-    dc_gov=("Gobierno", "la universidad y el ITC; apoyo a la exportación"),
-    dc_cha=("Azar", "la crisis inmobiliaria de 2008 empujó a exportar; el alza del gas de 2022"),
-    dc_c="Baldosa cerámica de Castellón",
-    dc_r="Evidencia de la ventaja",
-    dc_ev=[("Concentración", "más del 90% de la baldosa española sale de la provincia"),
-           ("Exportación", "España es uno de los grandes exportadores mundiales de baldosa"),
-           ("Proveedores del mundo", "sus fabricantes de fritas y esmaltes venden su tecnología en todo el mundo")],
-    dc_so=("Por tanto", "la ventaja es del lugar: un fabricante instalado aquí se apoya en los cuatro vértices"),
+    dc_desc="Descripción: un mapa esquemático del clúster de la baldosa de Castellón, no a escala: la costa y el puerto a la derecha; "
+            "Castelló con la universidad y el Instituto de Tecnología Cerámica; fabricantes de baldosas en torno a l'Alcora, Onda y Vila-real, "
+            "con fabricantes de fritas y esmaltes entre ellos; flechas para la demanda nacional de los constructores de toda España y la "
+            "exportación por el puerto. A la derecha, lo que cada vértice del Diamante encuentra allí y la evidencia de la ventaja.",
+    dc_sea="Mediterráneo",
+    dc_port="puerto",
+    dc_itc="ITC y universidad",
+    dc_home="demanda nacional: constructores de toda España",
+    dc_exp="exportación",
+    dc_note="mapa esquemático, no a escala",
+    dc_r="Cuatro vértices, un lugar",
+    dc_v=[("sq", "Rivalidad", "decenas de fabricantes familiares en pocos municipios vecinos"),
+          ("dia", "Sectores relacionados", "fabricantes de fritas, esmaltes y colores líderes mundiales al lado"),
+          ("star", "Condiciones de los factores", "el ITC y la universidad: investigación y trabajadores cualificados"),
+          ("arr", "Condiciones de la demanda", "un mercado nacional que alicata suelos y paredes; constructores exigentes")],
+    dc_ev=("Evidencia", "más del 90% de la baldosa española sale de la provincia"),
     dl_desc="Descripción: un ciclo de cinco cajas en torno al clúster de Castellón: la rivalidad entre fabricantes crea demanda de nuevos esmaltes; "
             "los fabricantes de fritas y esmaltes invierten en investigación; las nuevas técnicas y el personal cualificado llegan a todos los "
             "fabricantes; las mejores baldosas ganan fuera y atraen nuevas empresas, lo que alimenta de nuevo la rivalidad.",
@@ -769,16 +804,65 @@ def fig_diamond_frame(L):
     return s.render()
 
 
+def _sym(s, kind, x, y, k=1.0):
+    """Map symbols: sq a tile maker, dia a frit and glaze maker, star the research institute, arr demand."""
+    if kind == "sq":
+        s.rect(x - 4 * k, y - 4 * k, 8 * k, 8 * k, fill="orange", stroke="orange", rx=1)
+    elif kind == "dia":
+        s.polygon([(x, y - 6 * k), (x + 6 * k, y), (x, y + 6 * k), (x - 6 * k, y)], fill=C["purple"], stroke=C["purple"])
+    elif kind == "star":
+        pts = []
+        for i in range(10):
+            r = (9 if i % 2 == 0 else 4) * k
+            a = math.radians(-90 + 36 * i)
+            pts.append((x + r * math.cos(a), y + r * math.sin(a)))
+        s.polygon(pts, fill=C["blue"], stroke=C["blue"])
+    else:
+        s.arrow(x + 8 * k, y, x - 8 * k, y, color="green", sw=2)
+
+
 def ex_diamond_case(L):
-    """Case: the Diamond filled for the Castellón ceramic tile cluster, with the evidence of its advantage."""
+    """Case: the four vertices found in one place, drawn as a schematic map of the Castellón cluster (not the framework's rhombus):
+    tile makers, frit and glaze makers, the research institute, home demand and the port."""
     w = W[L]
-    s = Svg(640, 340, w["dc_desc"])
-    _diamond(s, w, w["dc_v"], w["dc_gov"], w["dc_cha"], w["dc_c"], csize=10, vsize=9.5)
-    rx = 466
-    s.text(rx + 82, 16, w["dc_r"], size=11.5, bold=True)
-    for i, (t, d) in enumerate(w["dc_ev"]):
-        s.box(rx, 26 + i * 72, 164, 64, d, title=t, tone="green", size=10, title_size=10.5)
-    s.box(rx, 244, 164, 90, w["dc_so"][1], title=w["dc_so"][0], tone="solid_blue", size=10, title_size=11)
+    s = Svg(640, 330, w["dc_desc"])
+    s.rect(10, 10, 410, 312, fill="white", stroke="light", rx=6)
+    coast = [(352, 10), (350, 64), (346, 124), (336, 190), (320, 258), (306, 322)]
+    s.polygon(coast + [(420, 322), (420, 10)], fill=C["blue_s"], stroke=C["blue_s"])
+    s.path("M" + " L".join("%s,%s" % p for p in coast), color="blue", sw=1.4)
+    s.vtext(404, 238, w["dc_sea"], size=10.5, color="blue", bold=False)
+    towns = {"Castelló": (286, 112), "l'Alcora": (132, 78), "Onda": (104, 214), "Vila-real": (236, 210)}
+    ring = [(-26, 4), (-12, 18), (12, 16), (28, 4), (0, 30)]
+    makers = {"l'Alcora": ring, "Onda": ring, "Vila-real": ring, "Castelló": [(-24, 16)]}
+    for tw, offs in makers.items():
+        x, y = towns[tw]
+        for dx, dy in offs:
+            _sym(s, "sq", x + dx, y + dy)
+    for x, y in ((172, 104), (58, 228), (146, 230), (194, 194), (262, 168)):
+        _sym(s, "dia", x, y)
+    for tw, (x, y) in towns.items():
+        s.circle(x, y, 4.5, fill=C["fg"], stroke=C["fg"])
+        s.text(x, y - 10, tw, size=11, bold=True)
+    _sym(s, "star", 290, 74)
+    s.text(290, 58, w["dc_itc"], size=10, bold=True, color="blue")
+    s.circle(346, 128, 6, fill=C["white"], stroke=C["fg"], sw=1.6)
+    s.text(334, 150, w["dc_port"], size=10, color="fg", anchor="end", bold=True)
+    s.arrow(354, 132, 392, 160, color="green", sw=1.8)
+    s.text(354, 180, w["dc_exp"], size=10, bold=True, color="green", anchor="start")
+    s.arrow(76, 150, 18, 150, color="green", sw=1.8)
+    for j, ln in enumerate(w["dc_home"].split(": ", 1)):
+        s.text(20, 126 + j * 12, _fit(ln + (":" if j == 0 else ""), 10, 190, True), size=10, bold=True, color="green", anchor="start")
+    s.text(18, 314, w["dc_note"], size=9.5, color="muted", italic=True, anchor="start")
+    rx = 432
+    s.text(rx + 99, 18, w["dc_r"], size=11.5, bold=True)
+    for i, (k, t, d) in enumerate(w["dc_v"]):
+        y = 28 + i * 60
+        s.rect(rx, y, 198, 54, fill="grey", stroke="line", rx=6)
+        _sym(s, k, rx + 15, y + 16, 1.2)
+        s.text(rx + 30, y + 20, _fit(t, 10.5, 162, True), size=10.5, bold=True, anchor="start")
+        for j, ln in enumerate(_wrap2(d, 9.5, 184)):
+            s.text(rx + 8, y + 35 + j * 12, ln, size=9.5, color="fg", anchor="start")
+    s.box(rx, 272, 198, 50, w["dc_ev"][1], title=w["dc_ev"][0], tone="solid_blue", size=10, title_size=10.5, pad=6)
     return s.render()
 
 
@@ -877,17 +961,17 @@ W["en"].update(dict(
           ("Cost and channel", "about $100,000 per store, in-store only, while two-thirds of sales go through the drive-through")],
     gb_so="**So what**: win inside the group (speed, a simpler menu, all-day breakfast) or cross with a separate brand and kitchen; a half-step "
           "does neither.",
-    gk_desc="Description: Porter's competitor analysis of Burger King in 2015: future goals, current strategy, assumptions and capabilities lead to "
-            "its response profile; right, three public signals and what they suggest; bottom, what it means for McDonald's.",
-    gk_comp=[("Future goals", "3G Capital (51%) wants margins and global growth; it merged with Tim Hortons in 2014"),
-             ("Current strategy", "a simple menu from a few ingredients, limited-time offers, promotions paid by price rises elsewhere"),
-             ("Assumptions (inferred)", "simplicity and speed beat a 121-item menu"),
-             ("Capabilities", "fast service, lean costs; a Canadian base with tax savings of up to $1.2bn to 2018")],
-    gk_resp=("Response profile", "Satisfied? No: it is gaining on McDonald's\nNext move: more promotions and stunts\nWeak spot: satisfaction 72, "
-                                 "friendliness last\nProvoked by: a price cut on its core items"),
-    gk_sig_t="Public signal → what it suggests",
-    gk_sig=[("2014: merges with Tim Hortons", "→ scale and cash for promotions"), ("2015: aggressive nugget promotions", "→ an attack on a McDonald's core item"),
-            ("2015: the “McWhopper” peace offer", "→ cheap publicity as the challenger")],
+    gk_desc="Description: Burger King's public signals from 2010 to 2015 on a timeline, each read as one of Porter's four components: 3G "
+            "Capital buys it (future goals), it merges with Tim Hortons (capabilities), it attacks with nugget promotions (current strategy), it "
+            "offers a McWhopper (assumptions, inferred); below, the response profile they add up to and what it means for McDonald's.",
+    gk_t="Public signals, and the component each one reveals",
+    gk_ev=[("2010", "3G Capital buys Burger King", "Future goals", "margins and global growth for its owner, 3G (51%)"),
+           ("2014", "merges with Tim Hortons; tax base in Canada", "Capabilities", "scale, lean costs, tax savings of up to $1.2bn to 2018"),
+           ("2015", "aggressive nugget promotions", "Current strategy", "a simple menu, limited-time offers, attacks on core items"),
+           ("2015", "the “McWhopper” peace offer", "Assumptions (inferred)", "the challenger wins any duel; simple beats 121 items")],
+    gk_rp="Response profile",
+    gk_q=[("Satisfied?", "no: it is gaining on McDonald's"), ("Next move", "more promotions and stunts"),
+          ("Weak spot", "satisfaction 72, friendliness last"), ("Provoked by", "a price cut on its core items")],
     gk_so="**So what for McDonald's**: expect Burger King to match any price cut at once; compete where it is weak, on speed and food people "
           "trust, not on promotions alone.",
 ))
@@ -924,17 +1008,18 @@ W["es"].update(dict(
           ("Coste y canal", "unos 100.000 $ por local y solo en sala, cuando dos tercios de las ventas pasan por el autoservicio en coche")],
     gb_so="**Por tanto**: ganar dentro del grupo (rapidez, carta más simple, desayuno todo el día) o cruzar con una marca y una cocina aparte; un "
           "paso a medias no logra ninguna de las dos cosas.",
-    gk_desc="Descripción: análisis de la competencia de Porter aplicado a Burger King en 2015: objetivos futuros, estrategia actual, supuestos y "
-            "capacidades llevan a su perfil de respuesta; a la derecha, tres señales públicas y lo que sugieren; abajo, lo que implica para McDonald's.",
-    gk_comp=[("Objetivos futuros", "3G Capital (51%) busca margen y crecimiento global; se fusionó con Tim Hortons en 2014"),
-             ("Estrategia actual", "carta sencilla con pocos ingredientes, ofertas por tiempo limitado, promociones pagadas con subidas en otros productos"),
-             ("Supuestos (deducidos)", "la sencillez y la rapidez ganan a una carta de 121 productos"),
-             ("Capacidades", "servicio rápido, costes ajustados; sede en Canadá con un ahorro fiscal de hasta 1.200 M$ hasta 2018")],
-    gk_resp=("Perfil de respuesta", "¿Satisfecho? No: gana terreno a McDonald's\nPróximo paso: más promociones y golpes de efecto\nPunto débil: "
-                                    "satisfacción 72, último en amabilidad\nLe provoca: una bajada de precio en sus productos clave"),
-    gk_sig_t="Señal pública → lo que sugiere",
-    gk_sig=[("2014: se fusiona con Tim Hortons", "→ escala y caja para promociones"), ("2015: promociones agresivas de nuggets", "→ ataque a un producto clave de McDonald's"),
-            ("2015: la oferta de paz «McWhopper»", "→ publicidad barata como aspirante")],
+    gk_desc="Descripción: las señales públicas de Burger King entre 2010 y 2015 en una línea de tiempo, cada una leída como uno de los cuatro "
+            "componentes de Porter: 3G Capital la compra (objetivos futuros), se fusiona con Tim Hortons (capacidades), ataca con promociones de "
+            "nuggets (estrategia actual), ofrece una McWhopper (supuestos, deducidos); debajo, el perfil de respuesta que suman y lo que implica "
+            "para McDonald's.",
+    gk_t="Señales públicas y el componente que revela cada una",
+    gk_ev=[("2010", "3G Capital compra Burger King", "Objetivos futuros", "margen y crecimiento global para su dueño, 3G (51%)"),
+           ("2014", "se fusiona con Tim Hortons; sede fiscal en Canadá", "Capacidades", "escala, costes ajustados, ahorro fiscal de hasta 1.200 M$ hasta 2018"),
+           ("2015", "promociones agresivas de nuggets", "Estrategia actual", "carta sencilla, ofertas por tiempo limitado, ataques a productos clave"),
+           ("2015", "la oferta de paz «McWhopper»", "Supuestos (deducidos)", "el aspirante gana en cualquier duelo; lo simple gana a 121 productos")],
+    gk_rp="Perfil de respuesta",
+    gk_q=[("¿Satisfecho?", "no: gana terreno a McDonald's"), ("Próximo paso", "más promociones y golpes de efecto"),
+          ("Punto débil", "satisfacción 72, último en amabilidad"), ("Le provoca", "una bajada de precio en sus productos clave")],
     gk_so="**Por tanto, para McDonald's**: Burger King igualará al instante cualquier bajada de precio; hay que competir donde es débil, en "
           "rapidez y en comida de confianza, no solo con promociones.",
 ))
@@ -1023,21 +1108,26 @@ def ex_groups_barrier(L):
 
 
 def ex_groups_bk(L):
-    """Case: Porter's competitor analysis applied to Burger King in 2015."""
+    """Case: Burger King read through its public signals on a timeline, each tagged with the component it reveals, ending in its
+    response profile (not the framework's stack of four boxes)."""
     w = W[L]
     s = Svg(640, 330, w["gk_desc"])
-    for i, (t, d) in enumerate(w["gk_comp"]):
-        y = 10 + i * 60
-        s.box(10, y, 204, 54, d, title=t, tone="white", size=9.5, title_size=10.5, pad=6)
-        s.arrow(215, y + 27, 227, y + 27, color="blue", sw=1.3)
-    s.box(228, 10, 152, 234, w["gk_resp"][1], title=w["gk_resp"][0], tone="solid_blue", size=10, title_size=11, pad=7)
-    s.arrow(392, 126, 381, 126, color="blue", sw=1.4)
-    s.text(512, 12, w["gk_sig_t"], size=10.5, bold=True)
-    for i, (a, b) in enumerate(w["gk_sig"]):
-        y = 22 + i * 76
-        s.box(394, y, 236, 28, a, tone="grey", size=10, pad=4)
-        s.text(400, y + 46, b, size=10, bold=True, color="orange", anchor="start")
-    s.box(10, 256, 620, 66, w["gk_so"], tone="orange", size=10.5, pad=24)
+    s.text(10, 14, w["gk_t"], size=11, bold=True, color="muted", anchor="start")
+    cw, gap, ty = 146, 12, 100
+    s.arrow(10, ty, 630, ty, color="line", sw=2)
+    for i, (yr, ev, comp, what) in enumerate(w["gk_ev"]):
+        x = 10 + i * (cw + gap)
+        cx = x + cw / 2
+        s.box(x, 24, cw, 60, ev, title=yr, tone="white", size=10, title_size=11, pad=6)
+        s.line(cx, 84, cx, ty - 6, color="muted", sw=1.2)
+        s.circle(cx, ty, 6, tone="solid_blue")
+        s.arrow(cx, ty + 7, cx, 116, color="blue", sw=1.3)
+        s.box(x, 118, cw, 70, what, title=comp, tone="blue", size=10, title_size=10.5, pad=6)
+    s.box(10, 200, 108, 62, w["gk_rp"], tone="solid_blue", size=11, bold=True, pad=6)
+    for i, (q, a) in enumerate(w["gk_q"]):
+        x = 126 + i * 128
+        s.box(x, 200, 120, 62, a, title=q, tone="blue", size=10, title_size=10.5, pad=6)
+    s.box(10, 272, 620, 50, w["gk_so"], tone="orange", size=10.5, pad=24)
     return s.render()
 
 
@@ -1054,25 +1144,30 @@ W["en"].update(dict(
     zf_bars=[("TAM: all spending on the need", 600, "blue"), ("SAM: what our offer and channels can serve", 360, "orange"),
              ("SOM: the share we can win (or hold)", 150, "green")],
     zf_g="growth: size × (1 + g)ⁿ",
-    zt_desc="Description: McDonald's US sales sized two ways with the case's figures: top-down from 250 million adults eating out five times a week, "
-            "11.5 percent of meals at McDonald's and 3.10 dollars a visit gives 23.2 billion dollars; bottom-up from 14,300 restaurants with 1,500 "
-            "visits a day gives 24.3 billion; a 5 percent gap.",
-    zt_tdb=["250m US adults", "65bn meals out a year", "7.5bn visits to McDonald's", "$23.2bn a year"],
-    zt_tdl=["× 5 meals out a week × 52", "× 11.5% eaten at McDonald's", "× $3.10 a visit"],
-    zt_bub=["14,300 US restaurants", "21.5m visits a day", "7.8bn visits a year", "$24.3bn a year"],
-    zt_bul=["× 1,500 visits a day each", "× 365 days", "× $3.10 a visit"],
-    zt_tri="Triangulate: 23.2 against 24.3, a 5% gap → about **$24bn**",
-    zt_case=("From the case", "5 meals out a week, 11–12% of them at McDonald's, 14,300 US restaurants, 1,500 visitors a day and $1.7m a year "
-                              "in a typical restaurant"),
-    zt_ass=("Assumptions", "adults rounded to 250m; $3.10 a visit = $1.7m ÷ (1,500 × 365), a suburban restaurant"),
-    zs_desc="Description: three bars to scale: TAM, US quick-service sales in 2015, about 207 billion dollars; SAM, the burger chains, about 50 billion; "
-            "SOM, McDonald's, about 24 billion, half of its SAM; below, what that means for growth.",
-    zs_rows=[("**TAM** = US quick-service sales, 2015 ≈ **$207bn** (Mintel: $183bn in 2012, +4.1% a year)", 207, "blue", "$207bn"),
-             ("**SAM** = the burger chains ≈ **$50bn** (McDonald's $24bn is almost half of it)", 50, "orange", "$50bn = 24% of the TAM"),
-             ("**SOM** = McDonald's ≈ **$24bn**: about half of its SAM, 12% of the TAM", 24.3, "green", "$24bn")],
-    zs_scale="bars to scale",
+    zt_desc="Description: McDonald's US sales on one scale in billions of dollars: top-down from diners gives 23.2 (22.2 to 24.2 if 11 to 12 "
+            "percent of meals), bottom-up from restaurants gives 24.3, a 5 percent gap, so about 24; counting all 320 million Americans instead "
+            "of adults would give 29.7, a 22 percent gap that points to the wrong population; below, the two calculations.",
+    zt_head="McDonald's US sales in $bn a year: three estimates on one scale",
+    zt_lanes=[("Top-down, from diners", "blue"), ("Bottom-up, from restaurants", "orange"), ("Top-down, all 320m Americans", "muted")],
+    zt_vals=["$23.2bn", "$24.3bn", "$29.7bn"],
+    zt_rng="11–12% of meals",
+    zt_gap=["5% gap: credible", "22% gap: wrong population"],
+    zt_res="about $24bn",
+    zt_rows=[("Top-down", "250m adults × 5 meals a week × 52 × 11.5% at McDonald's × $3.10 = **$23.2bn**"),
+             ("Bottom-up", "14,300 restaurants × 1,500 visits a day × 365 × $3.10 = **$24.3bn**")],
+    zt_shared="the one shared input: $3.10 a visit = $1.7m ÷ (1,500 × 365)",
+    zs_desc="Description: three nested rectangles with areas to scale: the TAM, US quick-service sales in 2015, about 207 billion dollars; "
+            "inside it the SAM, the burger chains, about 50 billion; inside that the SOM, McDonald's, about 24 billion, half its SAM; arrows "
+            "from the SAM into the rest of the TAM show the moves that widen it: all-day breakfast, coffee, chicken.",
+    zs_tam=("TAM ≈ $207bn", "US quick-service sales, 2015"),
+    zs_sam=("SAM ≈ $50bn", "burger chains"),
+    zs_som=("SOM ≈ $24bn", "McDonald's"),
+    zs_mv=["all-day breakfast", "coffee against\nStarbucks (McCafé)", "chicken"],
+    zs_scale="areas to scale",
+    zs_ratio="SOM ÷ SAM ≈ 49%; SAM ÷ TAM ≈ 24%; SOM ÷ TAM ≈ 12%",
     zs_b1=("For an incumbent", "the SOM is the share it can hold. With about half its SAM already won, more burger share is hard to find"),
-    zs_b2=("So: widen the SAM", "all-day breakfast (the least saturated meal, launched in October 2015), coffee against Starbucks (McCafé), chicken"),
+    zs_b2=("So: widen the SAM", "move into the rest of the TAM: all-day breakfast (the least saturated meal, launched in October 2015), coffee "
+                               "against Starbucks, chicken"),
     zg_desc="Description: US quick-service sales from 183 billion dollars in 2012 to the 224 billion forecast for 2017, 4.1 percent a year; right, "
             "fast casual grows faster and McDonald's like-for-like sales fall.",
     zg_t="US quick-service sales ($bn)",
@@ -1094,26 +1189,33 @@ W["es"].update(dict(
     zf_bars=[("TAM: todo el gasto en la necesidad", 600, "blue"), ("SAM: lo que nuestra oferta y canales pueden atender", 380, "orange"),
              ("SOM: la cuota que podemos ganar (o mantener)", 150, "green")],
     zf_g="crecimiento: tamaño × (1 + g)ⁿ",
-    zt_desc="Descripción: las ventas de McDonald's en EE. UU. dimensionadas por dos vías con las cifras del caso: de arriba abajo, 250 millones de "
-            "adultos que comen fuera cinco veces por semana, el 11,5 por ciento de esas comidas en McDonald's y 3,10 dólares por visita dan 23.200 "
-            "millones de dólares; de abajo arriba, 14.300 restaurantes con 1.500 visitas al día dan 24.300 millones; una diferencia del 5 por ciento.",
-    zt_tdb=["250 M de adultos en EE. UU.", "65.000 M de comidas fuera al año", "7.500 M de visitas a McDonald's", "23.200 M$ al año"],
-    zt_tdl=["× 5 comidas fuera a la semana × 52", "× 11,5% en McDonald's", "× 3,10 $ por visita"],
-    zt_bub=["14.300 restaurantes en EE. UU.", "21,5 M de visitas al día", "7.800 M de visitas al año", "24.300 M$ al año"],
-    zt_bul=["× 1.500 visitas al día", "× 365 días", "× 3,10 $ por visita"],
-    zt_tri="Triangula: 23.200 frente a 24.300, un 5% de diferencia → unos **24.000 M$**",
-    zt_case=("Del caso", "5 comidas fuera a la semana, el 11–12% en McDonald's, 14.300 restaurantes en EE. UU., 1.500 visitantes al día y "
-                         "1,7 M$ al año en un restaurante típico"),
-    zt_ass=("Supuestos", "adultos redondeados a 250 M; 3,10 $ por visita = 1,7 M$ ÷ (1.500 × 365), un restaurante de las afueras"),
-    zs_desc="Descripción: tres barras a escala: TAM, ventas de la restauración rápida en EE. UU. en 2015, unos 207.000 millones de dólares; SAM, las "
-            "cadenas de hamburguesas, unos 50.000 millones; SOM, McDonald's, unos 24.000 millones, la mitad de su SAM; debajo, lo que implica para "
-            "el crecimiento.",
-    zs_rows=[("**TAM** = ventas de restauración rápida en EE. UU., 2015 ≈ **207.000 M$** (Mintel: 183.000 M$ en 2012, +4,1% al año)", 207, "blue", "207.000 M$"),
-             ("**SAM** = las cadenas de hamburguesas ≈ **50.000 M$** (los 24.000 M$ de McDonald's son casi la mitad)", 50, "orange", "50.000 M$ = 24% del TAM"),
-             ("**SOM** = McDonald's ≈ **24.000 M$**: casi la mitad de su SAM, el 12% del TAM", 24.3, "green", "24.000 M$")],
-    zs_scale="barras a escala",
-    zs_b1=("Para una empresa establecida", "el SOM es la cuota que puede mantener. Con casi la mitad de su SAM ya ganada, es difícil encontrar más cuota en hamburguesas"),
-    zs_b2=("Por tanto: ampliar el SAM", "desayuno todo el día (la comida menos saturada, lanzado en octubre de 2015), café frente a Starbucks (McCafé), pollo"),
+    zt_desc="Descripción: las ventas de McDonald's en EE. UU. en una sola escala, en miles de millones de dólares: de arriba abajo, desde los "
+            "clientes, salen 23,2 (de 22,2 a 24,2 si es el 11 o el 12 por ciento de las comidas); de abajo arriba, desde los restaurantes, 24,3, "
+            "un 5 por ciento de diferencia, así que unos 24; contar a los 320 millones de estadounidenses en vez de a los adultos daría 29,7, "
+            "un 22 por ciento que delata la población equivocada; debajo, los dos cálculos.",
+    zt_head="Ventas de McDonald's en EE. UU., en miles de M$ al año: tres estimaciones en una escala",
+    zt_lanes=[("Top-down, desde los clientes", "blue"), ("Bottom-up, desde los locales", "orange"), ("Top-down, los 320 M de habitantes", "muted")],
+    zt_vals=["23.200 M$", "24.300 M$", "29.700 M$"],
+    zt_rng="11–12% de las comidas",
+    zt_gap=["5%: creíble", "22%: población equivocada"],
+    zt_res="unos 24.000 M$",
+    zt_rows=[("Top-down", "250 M de adultos × 5 comidas a la semana × 52 × 11,5% en McDonald's × 3,10 $ = **23.200 M$**"),
+             ("Bottom-up", "14.300 restaurantes × 1.500 visitas al día × 365 × 3,10 $ = **24.300 M$**")],
+    zt_shared="el único dato común: 3,10 $ por visita = 1,7 M$ ÷ (1.500 × 365)",
+    zs_desc="Descripción: tres rectángulos anidados con áreas a escala: el TAM, ventas de la restauración rápida en EE. UU. en 2015, unos "
+            "207.000 millones de dólares; dentro, el SAM, las cadenas de hamburguesas, unos 50.000 millones; dentro de este, el SOM, McDonald's, "
+            "unos 24.000 millones, la mitad de su SAM; flechas del SAM hacia el resto del TAM muestran los movimientos que lo amplían: desayuno "
+            "todo el día, café, pollo.",
+    zs_tam=("TAM ≈ 207.000 M$", "restauración rápida en EE. UU., 2015"),
+    zs_sam=("SAM ≈ 50.000 M$", "cadenas de hamburguesas"),
+    zs_som=("SOM ≈ 24.000 M$", "McDonald's"),
+    zs_mv=["desayuno todo el día", "café frente a\nStarbucks (McCafé)", "pollo"],
+    zs_scale="áreas a escala",
+    zs_ratio="SOM ÷ SAM ≈ 49%; SAM ÷ TAM ≈ 24%; SOM ÷ TAM ≈ 12%",
+    zs_b1=("Para una empresa establecida", "el SOM es la cuota que puede mantener. Con casi la mitad de su SAM ya ganada, es difícil encontrar más "
+                                          "cuota en hamburguesas"),
+    zs_b2=("Por tanto: ampliar el SAM", "entrar en el resto del TAM: desayuno todo el día (la comida menos saturada, lanzado en octubre de "
+                                       "2015), café frente a Starbucks, pollo"),
     zg_desc="Descripción: ventas de la restauración rápida en EE. UU. de 183.000 millones de dólares en 2012 a los 224.000 previstos para 2017, un "
             "4,1 por ciento al año; a la derecha, el fast casual crece más rápido y caen las ventas comparables de McDonald's.",
     zg_t="Ventas de restauración rápida en EE. UU. (miles de M$)",
@@ -1156,30 +1258,68 @@ def fig_sizing_frame(L):
 
 
 def ex_size_twoways(L):
-    """Case: McDonald's US sales sized top-down from diners and bottom-up from restaurants, with the case's own figures."""
+    """Case: triangulation on one scale: the top-down range, the bottom-up point and a wrong-population estimate, with the gaps marked
+    (not the framework's two chains)."""
     w = W[L]
-    s = Svg(640, 330, w["zt_desc"])
-    y = _chains(s, w, w["zt_tdb"], w["zt_tdl"], w["zt_bub"], w["zt_bul"])
-    s.box(100, y, 440, 30, w["zt_tri"], tone="green", size=10.5, pad=4)
-    s.box(10, y + 42, 360, 62, w["zt_case"][1], title=w["zt_case"][0], tone="grey", size=10, title_size=10.5, pad=6)
-    s.box(380, y + 42, 250, 62, w["zt_ass"][1], title=w["zt_ass"][0], tone="white", size=10, title_size=10.5, pad=6)
+    s = Svg(640, 300, w["zt_desc"])
+    s.text(10, 14, w["zt_head"], size=11, bold=True, color="muted", anchor="start")
+    X = lambda v: 220 + (v - 21) * 39
+    ax = 150
+    for i, (lab, tone) in enumerate(w["zt_lanes"]):
+        y = 38 + i * 36
+        s.text(10, y + 4, _fit(lab, 10.5, 200, True), size=10.5, bold=True, color=tone, anchor="start")
+        s.line(X(21), y, X(31), y, color="light", sw=1, dash="2 3")
+    s.rect(X(22.2), 33, X(24.2) - X(22.2), 10, fill="blue_s", stroke="blue", rx=4)
+    s.text(X(24.2) + 18, 30, w["zt_rng"], size=9.5, color="blue", italic=True, anchor="start")
+    for i, (v, tone, lab) in enumerate(zip((23.17, 24.27, 29.66), ("blue", "orange", "muted"), w["zt_vals"])):
+        y = 38 + i * 36
+        s.line(X(v), y + 7, X(v), ax - 2, color=tone, sw=1, dash="3 3")
+        s.circle(X(v), y, 6.5, fill=C[tone], stroke=C[tone])
+        s.text(X(v) + (-10 if i == 0 else 10), y + (-9 if i == 0 else 4), lab, size=10.5, bold=True, color=tone,
+               anchor="end" if i == 0 else "start")
+    s.line(X(21), ax, X(31), ax, color="muted", sw=1.2)
+    for v in range(22, 32, 2):
+        s.line(X(v), ax, X(v), ax + 4, color="muted", sw=1)
+        s.text(X(v), ax + 15, str(v), size=10, color="muted")
+    for (a, b, lab, tone, yy) in ((23.17, 24.27, w["zt_gap"][0], "green", ax + 28), (24.27, 29.66, w["zt_gap"][1], "red", ax + 28)):
+        s.path("M%.1f,%d L%.1f,%d L%.1f,%d L%.1f,%d" % (X(a), yy - 8, X(a), yy - 4, X(b), yy - 4, X(b), yy - 8), color=tone, sw=1.4)
+        s.text((X(a) + X(b)) / 2, yy + 9, _fit(lab, 10, 200, True), size=10, bold=True, color=tone)
+    s.pill(10, ax - 4, w["zt_res"], tone="solid_green", size=11)
+    rows(s, 10, 196, 620, w["zt_rows"], rh=40, tone="blue", size=10.5)
+    s.text(630, 292, w["zt_shared"], size=9.5, color="muted", italic=True, anchor="end")
     return s.render()
 
 
 def ex_size_tam(L):
-    """Case: TAM, SAM and SOM for McDonald's in the US, bars to scale."""
+    """Case: TAM, SAM and SOM as nested areas to scale, with the moves that widen McDonald's SAM drawn as arrows into the rest of the
+    TAM (not the framework's three bars)."""
     w = W[L]
-    s = Svg(640, 300, w["zs_desc"])
-    k = 2.85
-    s.text(630, 12, w["zs_scale"], size=10, color="muted", italic=True, anchor="end")
-    for i, (t, v, tone, lab) in enumerate(w["zs_rows"]):
-        y = 24 + i * 54
-        s.text(20, y, _fit(t, 10.5, 610), size=10.5, anchor="start")
-        s.rect(20, y + 8, k * v, 22, fill=tone + "_s", stroke=tone, rx=3)
-        inside = text_width(lab, 10.5, True) + 16 < k * v
-        s.text(28 if inside else 20 + k * v + 8, y + 23, lab, size=10.5, bold=True, color=tone, anchor="start")
-    s.box(20, 182, 296, 108, w["zs_b1"][1], title=w["zs_b1"][0], tone="blue", size=10.5, title_size=11)
-    s.box(326, 182, 294, 108, w["zs_b2"][1], title=w["zs_b2"][0], tone="green", size=10.5, title_size=11)
+    s = Svg(640, 276, w["zs_desc"])
+    k = 340.0                                  # square pixels per $bn
+    tx, ty, tw, th = 10, 22, 320, 220
+    sw_, sh = 170, 50 * k / 170
+    ow, oh = 150, 24.3 * k / 150
+    s.rect(tx, ty, tw, th, fill="blue_s", stroke="blue", rx=4)
+    s.rect(tx, ty + th - sh, sw_, sh, fill="orange_s", stroke="orange", rx=3)
+    s.rect(tx, ty + th - oh, ow, oh, fill="green_s", stroke="green", rx=3)
+    s.text(tx + 10, ty + 18, w["zs_tam"][0], size=11.5, bold=True, color="blue", anchor="start")
+    s.text(tx + 10, ty + 32, w["zs_tam"][1], size=10, color="muted", anchor="start")
+    s.text(tx + 8, ty + th - sh + 16, _fit(w["zs_sam"][0], 10.5, sw_ - 12, True), size=10.5, bold=True, color="orange", anchor="start")
+    s.text(tx + 8, ty + th - sh + 30, _fit(w["zs_sam"][1], 10, sw_ - 12), size=10, color="fg", anchor="start")
+    s.text(tx + ow / 2, ty + th - oh / 2 - 2, w["zs_som"][0], size=10.5, bold=True, color="green")
+    s.text(tx + ow / 2, ty + th - oh / 2 + 12, w["zs_som"][1], size=10, color="fg")
+    top, right = ty + th - sh, tx + sw_
+    mv = w["zs_mv"]
+    s.arrow(tx + 50, top - 2, tx + 50, top - 40, color="purple", sw=1.8)
+    s.text(tx + 12, top - 48, mv[0], size=10, bold=True, color="purple", anchor="start")
+    s.arrow(right - 2, top + 2, right + 44, top - 34, color="purple", sw=1.8)
+    s.text(right + 30, top - 58, mv[1], size=10, bold=True, color="purple", anchor="start", lh=1.2)
+    s.arrow(right + 2, top + sh / 2 + 6, right + 50, top + sh / 2 + 6, color="purple", sw=1.8)
+    s.text(right + 56, top + sh / 2 + 10, mv[2], size=10, bold=True, color="purple", anchor="start")
+    s.text(tx + tw, 14, w["zs_scale"], size=9.5, color="muted", italic=True, anchor="end")
+    s.text(tx, 262, w["zs_ratio"], size=10, bold=True, color="muted", anchor="start")
+    s.box(344, 22, 286, 104, w["zs_b1"][1], title=w["zs_b1"][0], tone="green", size=10.5, title_size=11, pad=14)
+    s.box(344, 138, 286, 104, w["zs_b2"][1], title=w["zs_b2"][0], tone="purple", size=10.5, title_size=11, pad=14)
     return s.render()
 
 
