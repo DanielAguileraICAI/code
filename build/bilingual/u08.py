@@ -3,7 +3,9 @@
 Every euro figure in a case slide is illustrative unless the slide says otherwise; dates and public goals are the companies' own.
 Shared illustrative numbers: one Glovo order of €40 leaves €3.60 (worked example 3); an employed courier costs €1,560 a month
 (€1,200 gross × 1.30); a Netflix member pays €12 a month at a 40% gross margin; the Glovo city manager has a €20k target bonus."""
-from svg import Svg, C, TONES, text_width
+import math
+
+from svg import Svg, C, TONES, text_width, wrap
 from bilingual.common import money, num, pct, rows
 
 
@@ -1705,3 +1707,381 @@ ORDER = ["fig_dbm_frame", "calc_brisamar", "ex_dbm_market", "ex_netflix_path", "
          "fig_circ_frame", "fig_carbon_frame", "ex_ikea_ladder", "ex_ikea_mips", "ex_ikea_carbon",
          "fig_hr_frame", "fig_sel_frame", "calc_cut", "ex_glovo_cycle", "ex_glovo_decisions", "ex_glovo_cost",
          "fig_perf_frame", "fig_pay_frame", "ex_glovo_score", "ex_glovo_match", "ex_glovo_goal", "ex_glovo_bonus"]
+
+
+# ====================================================================== tool slides: the study sheet's tools for topics 6 to 8
+# One slide per tool, no company, in the unified tool style: margins 20 and 16, headings 12 bold in the block's tone, body 10.5,
+# secondary 10 muted, boxes rx 7 in tone_s with a 1.2 stroke, one solid box at most, grey 1.4 arrows for flow, no title or footer.
+W["en"].update(
+    tp_desc="Description: three sides, customers, providers and sellers, plug into one shared base, the platform: matching, payments, "
+            "data and rules. A green arc shows that each side attracts the other. From the base, an arrow leads to the contribution per "
+            "order: commission and fees minus payouts, promotions and payment costs; break-even is fixed costs divided by it. The "
+            "test: a platform owns little of what changes hands.",
+    tp_ne="Cross-side network effect: each side attracts the other",
+    tp_sides=[("Customers", "bring demand", "people"), ("Providers", "plug in services", "puzzle"), ("Sellers", "bring offers", "store")],
+    tp_chips=["matching", "payments", "data", "rules"],
+    tp_base="Platform: the shared base",
+    tp_ct="Contribution per order",
+    tp_rows=["commission, fees", "payouts", "promotions", "payment costs", "contribution"],
+    tp_be="Break-even orders = fixed costs ÷ contribution",
+    tp_test="**Test:** it owns little of what changes hands",
+    td_desc="Description: a two-by-two. Up, knowledge of the end customer, partial or complete; right, business design, own value chain or "
+            "ecosystem. Supplier bottom left, omnichannel top left, modular producer bottom right, ecosystem driver top right, each with what "
+            "it does and its digital advantage. Arrows between the cells are the usual moves.",
+    td_cells=[("Omnichannel", "blue", None, "Owns the customer relationship in its own chain, across all channels.", "customer experience"),
+              ("Ecosystem driver", "green", "network", "The destination for a whole need: hosts partners, even rivals, and takes a rent "
+               "on each match.", "all three"),
+              ("Supplier", "orange", None, "Sells through other firms' channels; competes on product and cost.", "content"),
+              ("Modular producer", "blue", "puzzle", "A plug-and-play product for any ecosystem; only the best few make money.", "platform")],
+    td_adv="Digital advantage:",
+    td_moves=["open to third\nparties, even\nrivals", "plug into any\necosystem", "go direct, capture the data", "add the customer relationship"],
+    td_y="Knowledge of the end customer", td_yt=["partial", "complete"],
+    td_x="Business design: who controls brand, price, contracts and data", td_xt=["own value chain", "ecosystem"],
+    tg_desc="Description: three pillars, E environmental, S social and G governance, each with its typical topics. An arrow takes the "
+            "company's topics into the materiality matrix: importance to stakeholders against impact on the business; high on both is "
+            "material, the rest is reported, managed or monitored. Each material topic gets a target with an indicator, a date and an owner, "
+            "and the question whether it moves revenue, cost, risk or the cost of capital.",
+    tg_pil=[("E", "Environmental", ["climate", "pollution, waste", "water, resources"], "leaf"),
+            ("S", "Social", ["human rights", "working conditions", "suppliers, safety"], "people"),
+            ("G", "Governance", ["independent board", "executive pay", "accounts, ethics"], "scale")],
+    tg_topics="the company's topics",
+    tg_mm="Materiality matrix",
+    tg_cells=[("Report", "grey"), ("Material", "green"), ("Monitor", "grey"), ("Manage", "orange")],
+    tg_y="Importance to stakeholders", tg_x="Impact on the business", tg_lh=["low", "high"],
+    tg_target=("Target", "indicator, date, owner"),
+    tg_moves="Does it move revenue, cost, risk or the cost of capital?",
+    tc_desc="Description: the linear economy as a straight line, raw materials, make, use, dispose, with the loops of the R-ladder. "
+            "Design first, R0 to R2, refuse, rethink, reduce, feeds making. R3 reuse and R4 repair loop around use and keep the product; "
+            "R5 to R7 refurbish, remanufacture, repurpose send parts back to making; R8 recycle keeps only the material; R9 recover only "
+            "the energy. The tighter the loop, the more value kept.",
+    tc_nodes=["Raw materials", "Make", "Use", "Dispose"],
+    tc_lin="linear economy",
+    tc_head=("R-ladder", "the tighter the loop, the more value kept"),
+    tc_design=("Design: R0 to R2", "refuse, rethink, reduce"),
+    tc_loops=[("R3 reuse, R4 repair", "keeps the product"), ("R5 refurbish, R6 remanufacture, R7 repurpose", "keeps the parts"),
+              ("R8 recycle", "keeps only the material")],
+    tc_rec=("R9 recover", "keeps only the energy"),
+    th_desc="Description: the employee's path as a loop of stations inside the labour environment: plan, recruit or cut, select, onboard, train, "
+            "appraise, pay, career, exit, and back to plan. At the centre, five strategic decisions; each number sits on the station "
+            "whose policy it sets.",
+    th_st=[("Plan", "people and skills needed"), ("Recruit or cut", "shortage or surplus"), ("Select", "tests, interviews"),
+           ("Onboard", "job and company"), ("Train", "skills, future managers"), ("Appraise", "against standards"),
+           ("Pay", "salary, bonus, benefits"), ("Career", "promotion"), ("Exit", "quit, retire, dismissal")],
+    th_bands=["Attract and select", "Develop", "Retain"],
+    th_core="Five strategic decisions",
+    th_dec=[(2, "make or buy talent"), (5, "judge process or results"), (6, "pay job or performance"), (4, "build or spot managers"),
+            (8, "labour relations")],
+    th_env="Around the cycle: labour market, labour law and unions, technology",
+)
+W["es"].update(
+    tp_desc="Descripción: tres lados, clientes, proveedores y vendedores, se conectan a una base común, la plataforma: emparejamiento, "
+            "cobros, datos y reglas. Un arco verde indica que cada lado atrae al otro. De la base, una flecha lleva a la contribución por "
+            "pedido: comisión y tarifas menos pagos a proveedores, promociones y cobros; el punto muerto son los costes fijos entre ella. "
+            "La prueba: una plataforma apenas posee lo que se intercambia.",
+    tp_ne="Efecto de red cruzado: cada lado atrae al otro",
+    tp_sides=[("Clientes", "aportan demanda", "people"), ("Proveedores", "conectan servicios", "puzzle"),
+              ("Vendedores", "aportan oferta", "store")],
+    tp_chips=["emparejamiento", "cobros", "datos", "reglas"],
+    tp_base="Plataforma: la base común",
+    tp_ct="Contribución por pedido",
+    tp_rows=["comisión, tarifas", "pago a proveedores", "promociones", "cobros", "contribución"],
+    tp_be="Punto muerto = costes fijos ÷ contribución",
+    tp_test="**Prueba:** apenas posee lo que se intercambia",
+    td_desc="Descripción: una matriz de dos por dos. Hacia arriba, conocimiento del cliente final, parcial o completo; hacia la derecha, "
+            "diseño del negocio, cadena de valor propia o ecosistema. Proveedor abajo a la izquierda, omnicanal arriba a la izquierda, "
+            "productor modular abajo a la derecha e impulsor del ecosistema arriba a la derecha, cada uno con lo que hace y su ventaja "
+            "digital. Las flechas entre casillas son los movimientos habituales.",
+    td_cells=[("Omnicanal", "blue", None, "Dueño de la relación con el cliente en su propia cadena y en todos los canales.",
+               "experiencia de cliente"),
+              ("Impulsor del ecosistema", "green", "network", "El destino para toda una necesidad: acoge a socios, incluso rivales, "
+               "y cobra por cada encuentro.", "las tres"),
+              ("Proveedor", "orange", None, "Vende por canales de otras empresas; compite en producto y coste.", "contenido"),
+              ("Productor modular", "blue", "puzzle", "Un producto listo para cualquier ecosistema; solo ganan los pocos mejores.",
+               "plataforma")],
+    td_adv="Ventaja digital:",
+    td_moves=["abrirse a\nterceros,\nincluso rivales", "conectarse a\ncualquier\necosistema", "ir directo, captar los datos",
+              "añadir la relación con el cliente"],
+    td_y="Conocimiento del cliente final", td_yt=["parcial", "completo"],
+    td_x="Diseño del negocio: quién controla marca, precio, contratos y datos", td_xt=["cadena de valor propia", "ecosistema"],
+    tg_desc="Descripción: tres pilares, E ambiental, S social y G gobierno corporativo, cada uno con sus temas típicos. Una flecha lleva "
+            "los temas de la empresa a la matriz de materialidad: importancia para los grupos de interés frente a impacto en el negocio; lo "
+            "alto en los dos es material, el resto se informa, se gestiona o se vigila. Cada tema material recibe un objetivo con "
+            "indicador, fecha y responsable, y la pregunta de si mueve ingresos, costes, riesgo o coste del capital.",
+    tg_pil=[("E", "Ambiental", ["clima", "contaminación, residuos", "agua, recursos"], "leaf"),
+            ("S", "Social", ["derechos humanos", "condiciones de trabajo", "proveedores, seguridad"], "people"),
+            ("G", "Gobierno corporativo", ["consejo independiente", "retribución directiva", "cuentas, ética"], "scale")],
+    tg_topics="los temas de la empresa",
+    tg_mm="Matriz de materialidad",
+    tg_cells=[("Informar", "grey"), ("Material", "green"), ("Vigilar", "grey"), ("Gestionar", "orange")],
+    tg_y="Importancia para los grupos de interés", tg_x="Impacto en el negocio", tg_lh=["baja", "alta"],
+    tg_target=("Objetivo", "indicador, fecha, responsable"),
+    tg_moves="¿Mueve ingresos, costes, riesgo o coste del capital?",
+    tc_desc="Descripción: la economía lineal como una línea recta, materias primas, fabricar, usar, tirar, con los bucles de la escalera "
+            "de las R. Primero el diseño, R0 a R2, rechazar, repensar, reducir, alimenta la fabricación. R3 reutilizar y R4 reparar giran "
+            "alrededor del uso y conservan el producto; R5 a R7 restaurar, refabricar, readaptar devuelven piezas a la fabricación; R8 "
+            "reciclar conserva solo el material; R9 recuperar, solo la energía. Cuanto más corto el bucle, más valor se conserva.",
+    tc_nodes=["Materias primas", "Fabricar", "Usar", "Tirar"],
+    tc_lin="economía lineal",
+    tc_head=("Escalera de las R", "cuanto más corto el bucle, más valor conserva"),
+    tc_design=("Diseño: R0 a R2", "rechazar, repensar, reducir"),
+    tc_loops=[("R3 reutilizar, R4 reparar", "conserva el producto"), ("R5 restaurar, R6 refabricar, R7 readaptar", "conserva las piezas"),
+              ("R8 reciclar", "conserva solo el material")],
+    tc_rec=("R9 recuperar", "conserva solo la energía"),
+    th_desc="Descripción: el recorrido del empleado como un bucle de estaciones dentro del entorno laboral: planificar, reclutar o reducir, seleccionar, "
+            "acoger, formar, evaluar, retribuir, carrera, salida y vuelta a planificar. En el centro, cinco decisiones estratégicas; cada "
+            "número está en la estación cuya política fija.",
+    th_st=[("Planificar", "personas y habilidades"), ("Reclutar o reducir", "faltan o sobran"), ("Seleccionar", "pruebas, entrevistas"),
+           ("Acoger", "puesto y empresa"), ("Formar", "habilidades, directivos"), ("Evaluar", "frente a estándares"),
+           ("Retribuir", "salario y beneficios"), ("Carrera", "promoción"), ("Salida", "baja, jubilación, despido")],
+    th_bands=["Atraer y seleccionar", "Desarrollar", "Retener"],
+    th_core="Cinco decisiones estratégicas",
+    th_dec=[(2, "hacer o comprar talento"), (5, "evaluar proceso o resultados"), (6, "pagar puesto o rendimiento"),
+            (4, "formar o detectar directivos"), (8, "relaciones laborales")],
+    th_env="Alrededor del ciclo: mercado laboral, legislación laboral y sindicatos, tecnología",
+)
+
+ML, MR, MT = 20, 620, 16          # the unified margins: 20 left and right, 16 top and bottom
+HEAD, BODY, SEC = 12, 10.5, 10    # heading, body and secondary type sizes
+
+
+def _bp(cx, cy, w, h, tx, ty, gap=4):
+    """Point on the border of a w x h box centred at (cx, cy), towards (tx, ty), pushed `gap` px outside the box."""
+    dx, dy = tx - cx, ty - cy
+    d = math.hypot(dx, dy) or 1
+    k = min((w / 2) / abs(dx) if dx else 1e9, (h / 2) / abs(dy) if dy else 1e9)
+    return cx + dx * k + dx / d * gap, cy + dy * k + dy / d * gap
+
+
+def _lines(s, x, y, t, width, size=BODY, color="fg", anchor="start", lh=1.28, bold=False):
+    """Wrapped text from the baseline y; returns the baseline of the last line."""
+    ls = wrap(t, width * 0.93, size, bold)
+    for i, ln in enumerate(ls):
+        s.text(x, y + i * size * lh, ln, size=size, color=color, anchor=anchor, bold=bold)
+    return y + (len(ls) - 1) * size * lh
+
+
+def _tbox(s, x, y, w, h, tone, solid=False):
+    """The unified box: rx 7, tone_s fill with a 1.2 tone stroke (solid tone for the one core or result box)."""
+    f, st = _soft(tone)
+    s.rect(x, y, w, h, fill=st if solid else f, stroke=st, rx=7, sw=1.2)
+    return st
+
+
+def _axes(s, x0, y0, x1, y1, ytitle, yticks, xtitle, xticks):
+    """The unified matrix axes: y title on the left, rotated; x title below; low and high ticks at the ends, all 10 muted."""
+    s.vtext(ML + 6, (y0 + y1) / 2, ytitle, size=SEC, color="muted", bold=True)
+    s.vtext(ML + 20, y1 - 22, yticks[0], size=SEC, color="muted", bold=False)
+    s.vtext(ML + 20, y0 + 22, yticks[1], size=SEC, color="muted", bold=False)
+    s.text(x0, y1 + 15, xticks[0], size=SEC, color="muted", anchor="start")
+    s.text(x1, y1 + 15, xticks[1], size=SEC, color="muted", anchor="end")
+    s.text((x0 + x1) / 2, y1 + 31, xtitle, size=SEC, color="muted", bold=True)
+
+
+def tool_platform(L):
+    """Plataforma: the sides plug into one shared base; cross-side network effect; the take rate feeds the contribution per order
+    and break-even; the test that tells a platform from a pipeline."""
+    w = W[L]
+    s = Svg(640, 262, w["tp_desc"])
+    # the sides, standing on the base
+    CT, CH, CW, SY = 70, 58, 106, 160
+    xs = [48, 160, 272]
+    for x, (t, d, ic) in zip(xs, w["tp_sides"]):
+        _tbox(s, x, CT, CW, CH, "blue")
+        s.icon(ic, x + CW / 2, CT, size=20, color="blue", badge="blue")
+        s.text(x + CW / 2, CT + 31, t, size=HEAD, color="blue", bold=True)
+        s.text(x + CW / 2, CT + 47, d, size=SEC, color="muted")
+        s.arrow(x + CW / 2, CT + CH + 4, x + CW / 2, SY - 4, color="muted", sw=1.4, head="both")
+    # cross-side network effect, customers <-> sellers
+    s.arrow(xs[0] + CW / 2 + 22, CT - 4, xs[2] + CW / 2 - 22, CT - 4, color="green", sw=1.4, curve=-56, head="both")
+    s.text(212, MT + 12, w["tp_ne"], size=HEAD, color="green", bold=True)
+    # the base: the one solid box, with what it runs
+    s.rect(ML, SY, 372, 50, fill="blue", stroke="blue", rx=7, sw=1.2)
+    s.text(ML + 186, SY + 21, w["tp_base"], size=HEAD, color="white", bold=True)
+    s.text(ML + 186, SY + 38, ", ".join(w["tp_chips"]), size=BODY, color="white")
+    # the test, under the base
+    s.icon("warning", ML + 9, SY + 72, size=18, color="orange")
+    _lines(s, ML + 24, SY + 76, w["tp_test"], 360)
+    # take rate -> contribution per order
+    PX, PY, PW, PH = 444, 70, MR - 444, 176
+    _tbox(s, PX, PY, PW, PH, "blue")
+    s.arrow(ML + 376, SY + 25, PX - 4, SY + 25, color="muted", sw=1.4)
+    s.text(PX + 10, PY + 22, w["tp_ct"], size=HEAD, color="blue", bold=True, anchor="start")
+    k, bx = 4.8, MR - 12 - 10.9 * 4.8
+    steps = [(0, 10.9, "green"), (10.9, 5.9, "orange"), (5.9, 4.4, "orange"), (4.4, 3.6, "orange"), (0, 3.6, "blue")]
+    for i, ((a, b), lab) in enumerate(zip([(p[0], p[1]) for p in steps], w["tp_rows"])):
+        y = PY + 36 + i * 19
+        lo, hi = min(a, b), max(a, b)
+        s.rect(bx + lo * k, y, max((hi - lo) * k, 1.5), 13, fill=steps[i][2], stroke=steps[i][2], rx=2, sw=0)
+        s.text(bx - 6, y + 10.5, lab, size=SEC, color="fg" if i == 4 else "muted", anchor="end", bold=i == 4)
+        if i:
+            xc = bx + steps[i - 1][1] * k
+            s.line(xc, y - 6, xc, y, color="muted", sw=0.8, dash="2 2")
+    _lines(s, PX + 10, PY + 146, w["tp_be"], PW - 20)
+    return s.render()
+
+
+def tool_dbm(L):
+    """MIT-Harvard Digital Business Model: the two-by-two, what each model does, its digital advantage and the moves between cells."""
+    w = W[L]
+    X0, GX, Y0, CH, GY = 60, 76, MT, 108, 44
+    CW = (MR - X0 - GX) / 2
+    yb1 = Y0 + 2 * CH + GY
+    s = Svg(640, yb1 + 31 + 4 + MT, w["td_desc"])
+    pos = [(X0, Y0), (X0 + CW + GX, Y0), (X0, Y0 + CH + GY), (X0 + CW + GX, Y0 + CH + GY)]
+    for (x, y), (t, tone, ic, d, adv) in zip(pos, w["td_cells"]):
+        st = _tbox(s, x, y, CW, CH, tone)
+        s.text(x + 12, y + 22, t, size=HEAD, color=st, anchor="start", bold=True)
+        if ic:
+            s.icon(ic, x + CW - 20, y + 18, size=18, color=tone)
+        yb = _lines(s, x + 12, y + 42, d, CW - 24)
+        _lines(s, x + 12, yb + 18, "**%s** %s" % (w["td_adv"], adv), CW - 24)
+    # the usual moves, each from one cell's border to the next one's
+    ym1, ym2 = Y0 + CH * 0.68, Y0 + CH + GY + CH * 0.68
+    xg1, xg2 = X0 + CW + 4, X0 + CW + GX - 4
+    for ym, lab in ((ym1, w["td_moves"][0]), (ym2, w["td_moves"][1])):
+        s.arrow(xg1, ym, xg2, ym, color="muted", sw=1.4)
+        s.text((xg1 + xg2) / 2, ym - 8 - SEC * 1.25 * lab.count("\n"), lab, size=SEC, color="muted")
+    for xv, lab in ((X0 + CW * 0.3, w["td_moves"][2]), (X0 + CW + GX + CW * 0.3, w["td_moves"][3])):
+        s.arrow(xv, Y0 + CH + GY - 4, xv, Y0 + CH + 4, color="muted", sw=1.4)
+        s.text(xv + 8, Y0 + CH + GY / 2 + 4, lab, size=SEC, color="muted", anchor="start")
+    _axes(s, X0, Y0, MR, yb1, w["td_y"], w["td_yt"], w["td_x"], w["td_xt"])
+    return s.render()
+
+
+def tool_esg(L):
+    """ESG: the three pillars with their topics; the company's topics go into the materiality matrix; the material corner
+    gets a target with an indicator, a date and an owner."""
+    w = W[L]
+    s = Svg(640, 356, w["tg_desc"])
+    PH, G = 92, 10
+    PW = (MR - ML - 2 * G) / 3
+    for i, (letter, name, topics, ic) in enumerate(w["tg_pil"]):
+        x = ML + i * (PW + G)
+        _tbox(s, x, MT, PW, PH, "blue")
+        s.icon(ic, x + PW - 24, MT + PH - 24, size=20, color="blue")
+        s.text(x + 12, MT + 24, "%s  %s" % (letter, name), size=HEAD, color="blue", bold=True, anchor="start")
+        for j, tp in enumerate(topics):
+            s.text(x + 12, MT + 46 + j * 14, tp, size=BODY, anchor="start")
+    # the materiality matrix
+    X0, Y0, MW, MH, g = 60, 154, 300, 150, 4
+    cw, ch = (MW - g) / 2, (MH - g) / 2
+    s.text(X0, Y0 - 10, w["tg_mm"], size=HEAD, color="blue", bold=True, anchor="start")
+    for k, (t, tone) in enumerate(w["tg_cells"]):
+        c, r = k % 2, k // 2
+        x, y = X0 + c * (cw + g), Y0 + r * (ch + g)
+        st = _tbox(s, x, y, cw, ch, tone)
+        s.text(x + cw / 2, y + ch / 2 + 4, t, size=HEAD, color=st if tone != "grey" else "muted", bold=True)
+    _axes(s, X0, Y0, X0 + MW, Y0 + MH, w["tg_y"], w["tg_lh"], w["tg_x"], w["tg_lh"])
+    # pillars -> matrix, material -> target
+    ax, yj = X0 + MW * 0.75, MT + PH + 14
+    cxs = [ML + PW / 2 + i * (PW + G) for i in range(3)]
+    for c in cxs:
+        s.line(c, MT + PH + 4, c, yj, color="muted", sw=1.4)
+    s.line(cxs[0], yj, cxs[2], yj, color="muted", sw=1.4)
+    s.arrow(ax, yj, ax, Y0 - 4, color="muted", sw=1.4)
+    s.text(ax + 8, (yj + Y0) / 2 + 6, w["tg_topics"], size=SEC, color="muted", anchor="start")
+    TX, TY, TW, TH = 420, Y0 + ch / 2 - 30, MR - 420, 60
+    s.rect(TX, TY, TW, TH, fill="green", stroke="green", rx=7, sw=1.2)
+    s.text(TX + TW / 2, TY + 25, w["tg_target"][0], size=HEAD, color="white", bold=True)
+    s.text(TX + TW / 2, TY + 43, w["tg_target"][1], size=BODY, color="white")
+    s.arrow(X0 + MW + 4, Y0 + ch / 2, TX - 4, Y0 + ch / 2, color="muted", sw=1.4)
+    _lines(s, TX + TW / 2, TY + TH + 20, w["tg_moves"], TW - 10, size=SEC, color="muted", anchor="middle")
+    return s.render()
+
+
+def tool_circular(L):
+    """Economía circular: the linear line with the loops of the R-ladder; each loop says what it keeps, from the product to the energy."""
+    w = W[L]
+    s = Svg(640, 300, w["tc_desc"])
+    Y, H, BW, G = 146, 46, 112, 50
+    xs = [ML + i * (BW + G) for i in range(4)]
+    tones = ["grey", "grey", "blue", "red"]
+    for i, (x, t, tone) in enumerate(zip(xs, w["tc_nodes"], tones)):
+        st = _tbox(s, x, Y, BW, H, tone, solid=i == 2)
+        _lines(s, x + BW / 2, Y + H / 2 + 4, t, BW - 12, size=HEAD, color="white" if i == 2 else (st if tone != "grey" else "fg"),
+               anchor="middle", bold=True)
+    for a, b in zip(xs, xs[1:]):
+        s.arrow(a + BW + 4, Y + H / 2, b - 4, Y + H / 2, color="muted", sw=1.4)
+    s.text(xs[0] + BW + G / 2, Y + H + 16, w["tc_lin"], size=SEC, color="muted")
+    top, bot = Y - 4, Y + H + 4
+    cx = [x + BW / 2 for x in xs]
+    # R8 recycle: from dispose back to raw materials, the widest loop
+    s.path("M%s,%s C%s,%s %s,%s %s,%s" % (cx[3], top, cx[3], 30, cx[0], 30, cx[0], top), color="orange", sw=1.4, head="end")
+    s.text(ML, MT + 14, w["tc_head"][0], size=HEAD, bold=True, anchor="start")
+    s.text(ML, MT + 29, w["tc_head"][1], size=SEC, color="muted", anchor="start")
+    lw = text_width(w["tc_loops"][2][0], HEAD, True) * 1.06 + 8 + text_width(w["tc_loops"][2][1], SEC) * 1.04
+    x8 = MR - lw
+    s.icon("recycle", x8 - 14, MT + 10, size=18, color="orange")
+    s.text(x8, MT + 14, w["tc_loops"][2][0], size=HEAD, color="orange", bold=True, anchor="start")
+    s.text(x8 + text_width(w["tc_loops"][2][0], HEAD, True) * 1.06 + 8, MT + 14, w["tc_loops"][2][1], size=SEC, color="muted",
+           anchor="start")
+    # R5-R7: from use back to make
+    s.path("M%s,%s C%s,%s %s,%s %s,%s" % (cx[2] - 26, top, cx[2] - 26, 120, cx[1] + 26, 120, cx[1] + 26, top), color="green", sw=1.4,
+           head="end")
+    s.text((cx[1] + cx[2]) / 2, 96, w["tc_loops"][1][0], size=HEAD, color="green", bold=True)
+    s.text((cx[1] + cx[2]) / 2, 110, w["tc_loops"][1][1], size=SEC, color="muted")
+    # R3-R4: around use, the tightest loop
+    s.path("M%s,%s C%s,%s %s,%s %s,%s" % (cx[2] + 26, bot, cx[2] + 26, bot + 50, cx[2] - 26, bot + 50, cx[2] - 26, bot), color="green",
+           sw=1.4, head="end")
+    s.text(cx[2], bot + 66, w["tc_loops"][0][0], size=HEAD, color="green", bold=True)
+    s.text(cx[2], bot + 80, w["tc_loops"][0][1], size=SEC, color="muted")
+    # R9 recover, out of dispose
+    RY, RX0 = bot + 34, 494
+    s.arrow(cx[3], bot, cx[3], RY - 4, color="red", sw=1.4)
+    _tbox(s, RX0, RY, MR - RX0, 50, "red")
+    s.icon("bolt", RX0 + 18, RY + 17, size=18, color="red")
+    s.text((RX0 + MR) / 2 + 10, RY + 22, w["tc_rec"][0], size=HEAD, color="red", bold=True)
+    s.text((RX0 + MR) / 2, RY + 40, w["tc_rec"][1], size=SEC, color="muted")
+    # design first, into make
+    DY = bot + 34
+    _tbox(s, xs[1] - 30, DY, BW + 60, 50, "green")
+    s.text(cx[1], DY + 22, w["tc_design"][0], size=HEAD, color="green", bold=True)
+    s.text(cx[1], DY + 39, w["tc_design"][1], size=SEC, color="muted")
+    s.arrow(cx[1] - 30, DY - 4, cx[1] - 30, bot, color="green", sw=1.4)
+    return s.render()
+
+
+def tool_hire_to_retire(L):
+    """Modelo from-hire-to-retire: the employee's path as a loop of stations inside the labour environment. At the centre the five
+    strategic decisions; each number sits on the station whose policy it sets."""
+    w = W[L]
+    H = 356
+    s = Svg(640, H, w["th_desc"])
+    BW, BH, CX, CY = 132, 44, 320, 180
+    pts = [(320, 54), (492, 76), (540, 156), (510, 236), (404, 302), (236, 302), (130, 236), (100, 156), (148, 76)]
+    # the labour environment around the whole cycle, named on its bottom border
+    yb = H - MT - 4
+    s.rect(ML, MT, MR - ML, yb - MT, fill="white", stroke="line", rx=12, sw=1.2, dash="5 4")
+    ew = text_width(w["th_env"], SEC) * 1.06
+    s.rect(MR - 14 - ew - 6, yb - 8, ew + 12, 16, fill="white", stroke="white", rx=2, sw=0)
+    s.text(MR - 14, yb + 3.5, w["th_env"], size=SEC, color="muted", anchor="end")
+    for k in range(9):
+        (x1, y1), (x2, y2) = pts[k], pts[(k + 1) % 9]
+        a1, a2 = _bp(x1, y1, BW, BH, x2, y2), _bp(x2, y2, BW, BH, x1, y1)
+        s.arrow(a1[0], a1[1], a2[0], a2[1], color="muted", sw=1.4, curve=-8)
+    for k, ((x, y), (t, d)) in enumerate(zip(pts, w["th_st"])):
+        st = _tbox(s, x - BW / 2, y - BH / 2, BW, BH, "red" if k == 8 else "purple")
+        s.text(x, y - 3, t, size=HEAD, color=st, bold=True)
+        s.text(x, y + 13, d, size=SEC, color="muted")
+    # the three bands, each beside its stations
+    s.text(MR - 12, MT + 22, w["th_bands"][0], size=HEAD, color="purple", bold=True, anchor="end")
+    s.text(MR - 12, yb - 16, w["th_bands"][1], size=HEAD, color="purple", bold=True, anchor="end")
+    s.text(ML + 12, yb - 16, w["th_bands"][2], size=HEAD, color="purple", bold=True, anchor="start")
+    # the centre: the five strategic decisions, each number also on its station's corner facing the centre
+    bx0, by0, bw0, bh0 = 214, 108, 212, 130
+    s.rect(bx0, by0, bw0, bh0, fill="purple", stroke="purple", rx=7, sw=1.2)
+    s.text(bx0 + bw0 / 2, by0 + 22, w["th_core"], size=HEAD, color="white", bold=True)
+    for i, (k, t) in enumerate(w["th_dec"]):
+        yy = by0 + 44 + i * 18
+        s.circle(bx0 + 18, yy - 3.8, 7, fill="white", stroke="white", tone="white")
+        s.text(bx0 + 18, yy, str(i + 1), size=9, color="purple", bold=True)
+        s.text(bx0 + 31, yy, t, size=BODY, color="white", anchor="start")
+        x, y = pts[k]
+        ccx = x - BW / 2 if x > CX else x + BW / 2
+        ccy = y - BH / 2 if y > CY else y + BH / 2
+        s.circle(ccx, ccy, 8, tone="solid_dark", fill="purple", stroke="white", sw=1.5)
+        s.text(ccx, ccy + 3.3, str(i + 1), size=9, color="white", bold=True)
+    return s.render()
+
+
+TOOLS = ["tool_platform", "tool_dbm", "tool_esg", "tool_circular", "tool_hire_to_retire"]

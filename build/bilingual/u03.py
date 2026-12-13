@@ -1344,3 +1344,297 @@ def ex_size_growth(L):
     s.text(lx + 18, 256, w["zg_leg"][1], size=10, color="muted", anchor="start")
     rows(s, 360, 20, 270, w["zg_r"], rh=48)
     return s.render()
+
+
+# ================================================================== tool slides (Herramientas): one tool, one concept per slide
+# Unified tool style: canvas 640 wide, margins 20 left/right and 16 top/bottom, no title or footer inside the svg; headings 12 bold in
+# the block's tone, body 10.5, secondary 10 muted; boxes rx 7 with tone_s fill and tone stroke 1.2; flow arrows muted 1.4, 4px off edges.
+_ML, _MR, _MT, _MB, _G = 20, 620, 16, 16, 4
+
+
+def _blk(s, x, y, w_, h, tone="blue", solid=False, dash=False):
+    """A box in the unified style; grey is context."""
+    if solid:
+        s.rect(x, y, w_, h, fill=tone, stroke=tone, rx=7, sw=1.2)
+    elif tone == "grey":
+        s.rect(x, y, w_, h, fill="grey", stroke="line", rx=7, sw=1.2, dash=dash)
+    else:
+        s.rect(x, y, w_, h, fill=tone + "_s", stroke=tone, rx=7, sw=1.2, dash=dash)
+
+
+def _hd(s, x, y, t, tone="blue", anchor="start", solid=False):
+    s.text(x, y, t, size=12, bold=True, color="white" if solid else ("fg" if tone == "grey" else tone), anchor=anchor)
+
+
+def _tfit(t, size, w_, bold=False):
+    """Raise if a one-line label would be wider than w_ px (text_width runs about 4% short)."""
+    if text_width(t, size, bold) * 1.05 > w_:
+        raise ValueError("label too wide (%d > %d): %s" % (text_width(t, size, bold) * 1.05, w_, t))
+    return t
+
+
+def _badge(s, x, y, n):
+    s.circle(x, y, 9, tone="solid_blue", text=str(n), size=10, bold=True)
+
+
+def _card(s, x, y, bw, tone, title, body, icon=None, solid=False, anchor="start", h_min=0):
+    """A heading and a body in one box, sized to its text; returns its height (drawn only when y is not None)."""
+    tx = x + (36 if icon else 12)
+    hl = wrap(title, x + bw - 10 - tx, 12, True)
+    bl = wrap(body, bw - 24, 10.5) if body else []
+    h = max(h_min, 14 + 15 * len(hl) + (4 + 13.5 * len(bl) if bl else 0) + 6)
+    if y is None:
+        return h
+    _blk(s, x, y, bw, h, tone, solid=solid)
+    if icon:
+        s.icon(icon, x + 20, y + 17, size=20, color="white" if solid else tone)
+    cx = x + bw / 2
+    yy = y + 22
+    for ln in hl:
+        if anchor == "middle":
+            _hd(s, cx, yy, ln, tone, anchor="middle", solid=solid)
+        else:
+            _hd(s, tx, yy, ln, tone, solid=solid)
+        yy += 15
+    yy += 4
+    for ln in bl:
+        s.text(cx if anchor == "middle" else x + 12, yy, ln, size=10.5, color="white" if solid else "fg", anchor=anchor)
+        yy += 13.5
+    return h
+
+
+W["en"].update(dict(
+    # Porter's five forces
+    tff_f=dict(ent=("Threat of new entrants", "strong when the entry barriers are low", "door_in"),
+               sub=("Threat of substitutes", "better price-performance, cheap switching", "swap"),
+               sup=("Supplier power", "few sellers, a unique input, costly switching", "factory"),
+               buy=("Buyer power", "few large buyers, a standard product, free switching", "cart"),
+               riv=("Rivalry among competitors", "many equal rivals, slow growth, high fixed costs", None)),
+    tff_arr=dict(ent="add capacity:\nprices fall", sub="cap the price", sup="raise\ncosts", buy="cut\nprices"),
+    tff_ind=("Industry", "product, buyers, geography"),
+    tff_desc="Porter's five forces. In the centre, the industry (product, buyers, geography) with the rivalry among competitors inside it. "
+             "Around it, the four outer forces, each with what makes it strong and what it takes from the industry's profit: new entrants "
+             "above, held back by the entry barriers, add capacity so prices fall; substitutes below cap the price; supplier power on the "
+             "left raises costs; buyer power on the right cuts prices.",
+    # PESTEL
+    tpe_s1=("Scope", "geography and time horizon"),
+    tpe_s2="Key variables",
+    tpe_s3="Score",
+    tpe_s4=("Profile", "total the threats and the opportunities apart; mark the two extremes"),
+    tpe_thr="threat", tpe_opp="opportunity",
+    tpe_lv=["very\nnegative", "negative", "indifferent", "positive", "very\npositive"],
+    tpe_rows=[("P", "Political", "regulation, stability, trade"), ("E", "Economic", "growth, inflation, rates"),
+              ("S", "Socio-cultural", "demography, habits, values"), ("T", "Technological", "new technology, digital"),
+              ("E", "Ecological", "climate, resources, waste"), ("L", "Legal", "labour, consumer, competition law")],
+    tpe_desc="PESTEL in four steps. 1, the scope: geography and time horizon. 2, the key variables, one row per dimension: political, "
+             "economic, socio-cultural, technological, ecological and legal, with examples. 3, the score of each for the company, from very "
+             "negative (−2, a threat) to very positive (+2, an opportunity). 4, the profile joins the scores of a sample company; the "
+             "strongest threat (socio-cultural, −2) and the strongest opportunity (technological, +2) are the two extremes.",
+    # Porter's Diamond
+    tdi_v=dict(riv=("Firm strategy, structure and rivalry", "strong local rivals push each other"),
+               fac=("Factor conditions", "advanced inputs built by investing, not cheap labour"),
+               dem=("Demand conditions", "demanding home buyers, ahead of the world"),
+               rel=("Related and supporting industries", "competitive suppliers nearby")),
+    tdi_mid=("The place", "one country or region, in one industry"),
+    tdi_feed="the corners feed each other",
+    tdi_gov=("Government", "acts on all four from outside"),
+    tdi_ch=("Chance", "events nobody controls, also from outside"),
+    tdi_desc="Porter's Diamond. In the centre, the place: one country or region, in one industry. Around it, the four corners, which feed "
+             "each other: firm strategy, structure and rivalry (top), factor conditions (left), demand conditions (right) and related and "
+             "supporting industries (bottom). Government and chance sit on the outer frame and act on all four from outside.",
+))
+W["es"].update(dict(
+    tff_f=dict(ent=("Amenaza de nuevos entrantes", "fuerte si las barreras de entrada son bajas", "door_in"),
+               sub=("Amenaza de productos sustitutivos", "mejor calidad-precio, cambio barato", "swap"),
+               sup=("Poder de proveedores", "pocos vendedores, un insumo único, cambio costoso", "factory"),
+               buy=("Poder de clientes", "pocos clientes grandes, producto estándar, cambio gratis", "cart"),
+               riv=("Rivalidad entre competidores", "muchos rivales iguales, crecimiento lento, costes fijos altos", None)),
+    tff_arr=dict(ent="más capacidad:\nbajan los precios", sub="ponen techo al precio", sup="suben\ncostes", buy="bajan\nprecios"),
+    tff_ind=("Sector", "producto, clientes, geografía"),
+    tff_desc="Cinco fuerzas de Porter. En el centro, el sector (producto, clientes, geografía) con la rivalidad entre competidores dentro. "
+             "Alrededor, las cuatro fuerzas exteriores, cada una con lo que la hace fuerte y lo que se lleva del beneficio del sector: los "
+             "nuevos entrantes arriba, frenados por las barreras de entrada, añaden capacidad y bajan los precios; los productos sustitutivos "
+             "abajo ponen techo al precio; el poder de proveedores a la izquierda sube los costes; el poder de clientes a la derecha baja los "
+             "precios.",
+    tpe_s1=("Ámbito", "geografía y horizonte temporal"),
+    tpe_s2="Variables clave",
+    tpe_s3="Puntúa",
+    tpe_s4=("Perfil", "suma por separado amenazas y oportunidades; señala los dos extremos"),
+    tpe_thr="amenaza", tpe_opp="oportunidad",
+    tpe_lv=["muy\nnegativa", "negativa", "indiferente", "positiva", "muy\npositiva"],
+    tpe_rows=[("P", "Política", "regulación, estabilidad, comercio"), ("E", "Económica", "crecimiento, inflación, tipos"),
+              ("S", "Sociocultural", "demografía, hábitos, valores"), ("T", "Tecnológica", "nuevas tecnologías, digital"),
+              ("E", "Ecológica", "clima, recursos, residuos"), ("L", "Legal", "derecho laboral, consumo, competencia")],
+    tpe_desc="PESTEL en cuatro pasos. 1, el ámbito: geografía y horizonte temporal. 2, las variables clave, una fila por dimensión: política, "
+             "económica, sociocultural, tecnológica, ecológica y legal, con ejemplos. 3, la nota de cada una para la empresa, de muy negativa "
+             "(−2, una amenaza) a muy positiva (+2, una oportunidad). 4, el perfil une las notas de una empresa de ejemplo; la amenaza más "
+             "fuerte (sociocultural, −2) y la oportunidad más fuerte (tecnológica, +2) son los dos extremos.",
+    tdi_v=dict(riv=("Estrategia, estructura y rivalidad de las empresas", "rivales locales fuertes se empujan entre sí"),
+               fac=("Condiciones de los factores", "insumos avanzados creados invirtiendo, no mano de obra barata"),
+               dem=("Condiciones de la demanda", "compradores locales exigentes y adelantados"),
+               rel=("Sectores relacionados y de apoyo", "proveedores competitivos cerca")),
+    tdi_mid=("El lugar", "un país o una región, en un sector"),
+    tdi_feed="los vértices se alimentan entre sí",
+    tdi_gov=("Gobierno", "actúa sobre los cuatro desde fuera"),
+    tdi_ch=("Azar", "sucesos que nadie controla, también desde fuera"),
+    tdi_desc="Diamante de Porter. En el centro, el lugar: un país o una región, en un sector. Alrededor, los cuatro vértices, que se "
+             "alimentan entre sí: estrategia, estructura y rivalidad de las empresas (arriba), condiciones de los factores (izquierda), "
+             "condiciones de la demanda (derecha) y sectores relacionados y de apoyo (abajo). El gobierno y el azar están en el marco exterior "
+             "y actúan sobre los cuatro desde fuera.",
+))
+
+
+def tool_five_forces(L):
+    """Tool slide: Porter's five forces; the industry with the rivalry inside (the one solid box), four outer forces with what makes each
+    strong, red labels for what each takes from profit, and a wall of entry barriers on the entrants' way in."""
+    w = W[L]
+    s = Svg(640, 360, w["tff_desc"])
+    F, A = w["tff_f"], w["tff_arr"]
+    sw_, gap = 144, 48
+    fx0, fx1 = _ML + sw_ + gap, _MR - sw_ - gap
+    ew = 300
+    ex = 320 - ew / 2
+    eh = max(_card(s, ex, None, ew, "blue", F[k][0], F[k][1], F[k][2]) for k in ("ent", "sub"))
+    _card(s, ex, _MT, ew, "blue", *F["ent"])
+    fy0 = _MT + eh + 44
+    # the industry frame with the rivalry inside
+    it, isub = w["tff_ind"]
+    rh = _card(s, fx0 + 10, None, fx1 - fx0 - 20, "blue", F["riv"][0], F["riv"][1], solid=True)
+    fh = 48 + rh + 10
+    _blk(s, fx0, fy0, fx1 - fx0, fh, "grey")
+    _hd(s, fx0 + 12, fy0 + 22, it, "grey")
+    s.text(fx0 + 12, fy0 + 37, _tfit(isub, 10, fx1 - fx0 - 24), size=10, color="muted", anchor="start")
+    _card(s, fx0 + 10, fy0 + 48, fx1 - fx0 - 20, "blue", F["riv"][0], F["riv"][1], solid=True)
+    fy1 = fy0 + fh
+    sh = max(_card(s, _ML, None, sw_, "blue", *F[k]) for k in ("sup", "buy"))
+    sy = (fy0 + fy1) / 2 - max(sh, fh - 20) / 2
+    side_h = max(sh, fh - 20)
+    for k, x in (("sup", _ML), ("buy", _MR - sw_)):
+        _card(s, x, sy, sw_, "blue", *F[k], h_min=side_h)
+    red = dict(size=10, bold=True, color="red")
+    # new entrants: in through the entry barriers (the wall)
+    ey0, ey1 = _MT + eh, fy0
+    s.arrow(320, ey0 + _G, 320, ey1 - _G, color="muted", sw=1.4)
+    wy = (ey0 + ey1) / 2
+    s.rect(309, wy - 10, 22, 20, fill="white", stroke="white", rx=2, sw=0)
+    s.icon("wall", 320, wy, size=20, color="orange")
+    al = A["ent"].split("\n")
+    for j, ln in enumerate(al):
+        s.text(338, wy + 4 + (j - (len(al) - 1) / 2) * 12.5, ln, anchor="start", **red)
+    # substitutes: from below
+    sy0 = fy1 + 40
+    _card(s, ex, sy0, ew, "blue", *F["sub"])
+    s.arrow(320, sy0 - _G, 320, fy1 + _G, color="muted", sw=1.4)
+    s.text(330, (fy1 + sy0) / 2 + 4, A["sub"], anchor="start", **red)
+    my = (fy0 + fy1) / 2 + 12
+    s.arrow(_ML + sw_ + _G, my, fx0 - _G, my, color="muted", sw=1.4)
+    s.arrow(_MR - sw_ - _G, my, fx1 + _G, my, color="muted", sw=1.4)
+    for x, t in ((_ML + sw_ + gap / 2, A["sup"]), (_MR - sw_ - gap / 2, A["buy"])):
+        ls = t.split("\n")
+        for j, ln in enumerate(ls):
+            s.text(x, my - 8 - (len(ls) - 1 - j) * 12.5, _tfit(ln, 10, gap - 4, True), **red)
+    s.h = sy0 + eh + _MB
+    return s.render()
+
+
+def tool_pestel(L):
+    """Tool slide: PESTEL as the profile of the general environment; the four steps sit on the part of the table they fill:
+    1 the scope above it, 2 the rows, 3 the scale, 4 the profile and its two extremes."""
+    w = W[L]
+    s = Svg(640, 400, w["tpe_desc"])
+    # 1 scope
+    t, d = w["tpe_s1"]
+    _blk(s, _ML, _MT, _MR - _ML, 30, "blue")
+    _badge(s, _ML + 16, _MT + 15, 1)
+    _hd(s, _ML + 32, _MT + 19, t)
+    s.text(_ML + 40 + text_width(t, 12, True), _MT + 19, d, size=10.5, anchor="start")
+    xs = [362, 420, 478, 536, 594]
+    hy = _MT + 30 + 26
+    # 2 key variables and 3 score: the headers
+    _badge(s, _ML + 16, hy - 4, 2)          # every left marker (1, 2, the letters, 4) on one centre line
+    _hd(s, _ML + 32, hy, w["tpe_s2"])
+    _badge(s, xs[0] - 16, hy - 4, 3)
+    _hd(s, xs[0] - 1, hy, w["tpe_s3"])
+    s.text((xs[0] + xs[1]) / 2, hy + 22, "← " + w["tpe_thr"], size=10, color="red", bold=True)
+    s.text((xs[3] + xs[4]) / 2, hy + 22, w["tpe_opp"] + " →", size=10, color="green", bold=True)
+    for x, lab, v in zip(xs, w["tpe_lv"], ["−2", "−1", "0", "+1", "+2"]):
+        ls = lab.split("\n")
+        for j, ln in enumerate(ls):
+            s.text(x, hy + 38 + j * 12 + (6 if len(ls) == 1 else 0), _tfit(ln, 10, 56), size=10, color="muted")
+        s.text(x, hy + 66, v, size=10, bold=True, color="muted")
+    y0, rh, n = hy + 74, 28, 6
+    tints = [("red_s", 1), ("red_s", 0.45), ("grey", 1), ("green_s", 0.45), ("green_s", 1)]
+    for x, (f, op) in zip(xs, tints):
+        s.rect(x - 25, y0 + 2, 50, n * rh, fill=f, stroke="white", rx=4, opacity=op)
+    pts = []
+    for i, ((l, name, ex), sc) in enumerate(zip(w["tpe_rows"], [-1, 1, -2, 2, -1, 0])):
+        y = y0 + i * rh
+        s.line(_ML, y + rh + 2, _MR, y + rh + 2, color="light", sw=1)
+        s.circle(_ML + 16, y + 16, 9, tone="solid_blue", text=l, size=10, bold=True)
+        s.text(_ML + 32, y + 20, name, size=10.5, bold=True, anchor="start")
+        x2 = _ML + 32 + text_width(name, 10.5, True) + 8
+        s.text(x2, y + 20, _tfit(ex, 10, xs[0] - 30 - x2), size=10, color="muted", anchor="start")
+        pts.append((xs[sc + 2], y + 16))
+    # 4 the profile: the scores joined, the two extremes marked
+    s.path("M" + " L".join("%s,%s" % p for p in pts), color="blue", sw=2)
+    for x, y in pts:
+        s.circle(x, y, 5.5, tone="solid_blue")
+    lo, hi = pts[2], pts[3]
+    s.circle(lo[0], lo[1], 10, tone="none", stroke=C["red"], sw=2)
+    s.circle(hi[0], hi[1], 10, tone="none", stroke=C["green"], sw=2)
+    by = y0 + n * rh + 26
+    t, d = w["tpe_s4"]
+    _blk(s, _ML, by, _MR - _ML, 30, "blue")
+    _badge(s, _ML + 16, by + 15, 4)
+    _hd(s, _ML + 32, by + 19, t)
+    s.text(_ML + 40 + text_width(t, 12, True), by + 19, _tfit(d, 10.5, _MR - 12 - _ML - 40 - text_width(t, 12, True)), size=10.5,
+           anchor="start")
+    s.arrow(lo[0], by - _G, lo[0], lo[1] + 10 + _G, color="red", sw=1.4)
+    s.arrow(hi[0], by - _G, hi[0], hi[1] + 10 + _G, color="green", sw=1.4)
+    s.h = by + 30 + _MB
+    return s.render()
+
+
+def tool_diamond(L):
+    """Tool slide: Porter's Diamond; four corners that feed each other (double arrows) around the place (the one solid box), and
+    government and chance on the outer frame, acting on all four from outside."""
+    w = W[L]
+    s = Svg(640, 340, w["tdi_desc"])
+    V = w["tdi_v"]
+    vw, sw_ = 200, 176
+    fy0 = _MT
+    hs = {k: _card(s, 0, None, vw, "blue", *V[k]) for k in V}
+    top_y = fy0 + 12
+    mid_c = top_y + hs["riv"] + 26 + max(hs["fac"], hs["dem"]) / 2
+    bot_y = mid_c + max(hs["fac"], hs["dem"]) / 2 + 26
+    boxes = dict(riv=(320 - vw / 2, top_y), fac=(_ML + 12, mid_c - hs["fac"] / 2), dem=(_MR - 12 - vw, mid_c - hs["dem"] / 2),
+                 rel=(320 - vw / 2, bot_y))
+    fy1 = bot_y + hs["rel"] + 12
+    s.rect(_ML, fy0, _MR - _ML, fy1 - fy0, fill="none", stroke="line", rx=7, sw=1.2, dash="6 4")
+    for k, (x, y) in boxes.items():
+        _card(s, x, y, vw, "blue", *V[k], anchor="middle")
+    # the place, where the four meet
+    t, d = w["tdi_mid"]
+    mw = 150
+    mh = _card(s, 0, None, mw, "blue", t, d)
+    _card(s, 320 - mw / 2, mid_c - mh / 2, mw, "blue", t, d, solid=True, anchor="middle")
+    # the corners feed each other: double arrows corner to corner
+    def corner(k, cx_side, cy_side):
+        x, y = boxes[k]
+        return (x + (vw - 24 if cx_side else 24), y + (hs[k] if cy_side else 0))
+    pairs = [(corner("riv", 0, 1), corner("fac", 1, 0)), (corner("riv", 1, 1), corner("dem", 0, 0)),
+             (corner("fac", 1, 1), corner("rel", 0, 0)), (corner("dem", 0, 1), corner("rel", 1, 0))]
+    for (x1, y1), (x2, y2) in pairs:
+        dx, dy = x2 - x1, y2 - y1
+        L_ = math.hypot(dx, dy)
+        ux, uy = dx / L_, dy / L_
+        s.arrow(x1 + ux * _G, y1 + uy * _G, x2 - ux * _G, y2 - uy * _G, color="muted", sw=1.4, head="both")
+    (x1, y1), (x2, y2) = pairs[1]
+    s.text((x1 + x2) / 2 + 12, (y1 + y2) / 2 - 2, w["tdi_feed"], size=10, color="muted", anchor="start")
+    # government and chance: context on the outer frame
+    for (t, d), (x, y, anchor) in ((w["tdi_gov"], (_ML, fy0, "tl")), (w["tdi_ch"], (_MR - sw_, None, "br"))):
+        h = _card(s, 0, None, sw_, "grey", t, d)
+        yy = fy0 if anchor == "tl" else fy1 - h
+        _card(s, x, yy, sw_, "grey", t, d)
+    s.h = fy1 + _MB
+    return s.render()

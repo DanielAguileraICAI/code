@@ -231,8 +231,7 @@ def html(units):
     def go(sid):
         return '<a class="ss-go" href="#%s" title="%s %s">%s ↗</a>' % (sid, W["open"], num[sid], W["go"])
 
-    o = ['<div class="ss" id="sm-sheet"><h2>%s</h2>' % W["h"],
-         '<p class="ss-how">%s</p>' % HOW, '<ol class="ss-phases">']
+    o = ['<div class="ss" id="sm-sheet"><h2>%s</h2>' % W["h"], '<ol class="ss-phases">']
     for n, title, q, line, mods in PHASES:
         o.append('<li><a href="#ss-p%d"><b>%d</b><span>%s</span><i>%s</i></a></li>' % (n, n, title, q))
     o.append("</ol>")

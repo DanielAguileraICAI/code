@@ -1246,3 +1246,82 @@ def ex_cats(L):
     s = Svg(640, 222, w["ct_desc"])
     _tests(s, w, w["ct_h"], w["ct_cols"], w["ct_out"], w["ct_rows"], "ct_out")
     return s.render()
+
+
+# ====================================================================== tool slide (Herramientas): the internationalisation matrix
+# Unified tool style (margins 20/16, headings 12 bold, body 10.5, secondary 10 muted, boxes rx 7 with a 1.2 stroke); the matrix and its
+# axes sit exactly where the Ansoff matrix sits in u07 (MATRIX), so both matrices look the same.
+W["en"].update(
+    tl_intl_matrix=("Internationalisation matrix", "Crosses the pressure to cut costs with the pressure to adapt locally to name the "
+                                                   "international strategy each market calls for."),
+    tm_y="Pressure to cut costs", tm_x="Pressure to adapt locally", tm_yt=["High", "Low"], tm_xt=["Low", "High"],
+    tm_cells=dict(tl=("Global standardisation", "one product standardised for the world, made at scale"),
+                  tr=("Transnational", "standardise what gives scale, adapt what each country needs"),
+                  bl=("International", "the home product exported; head office decides"),
+                  br=("Multidomestic", "each country adapts the product and decides")),
+    tm_mk=["the market", "the firm", "mismatch"],
+    tm_desc="Description: the internationalisation matrix, pressure to adapt locally across and pressure to cut costs up. High cost and "
+            "low adaptation: global standardisation; both high: transnational; both low: international; low cost and high "
+            "adaptation: multidomestic. In the right column, a red arrow marks a mismatch: the market sits in transnational while the "
+            "firm follows a multidomestic strategy.",
+)
+W["es"].update(
+    tl_intl_matrix=("Matriz de internacionalización", "Cruza la presión por reducir costes con la presión por adaptación local para "
+                                                      "nombrar la estrategia internacional que pide cada mercado."),
+    tm_y="Presión por reducir costes", tm_x="Presión por adaptación local", tm_yt=["Alta", "Baja"], tm_xt=["Baja", "Alta"],
+    tm_cells=dict(tl=("Estandarización global", "un producto estandarizado para todo el mundo, fabricado a escala"),
+                  tr=("Transnacional", "se estandariza lo que da escala y se adapta lo que pide cada país"),
+                  bl=("Internacional", "se exporta el producto de casa; decide la sede"),
+                  br=("Multidoméstica", "cada país adapta el producto y decide")),
+    tm_mk=["el mercado", "la empresa", "desajuste"],
+    tm_desc="Descripción: la matriz de internacionalización, con la presión por adaptación local en horizontal y la presión por "
+            "reducir costes en vertical. Costes altos y adaptación baja: estandarización global; ambas altas: transnacional; ambas "
+            "bajas: internacional; costes bajos y adaptación alta: multidoméstica. En la columna derecha, una flecha roja marca un "
+            "desajuste: el mercado está en transnacional y la empresa sigue una estrategia multidoméstica.",
+)
+
+MATRIX = (104, 16, 516, 200, 6)          # x, y, width, height, gap: the same as the Ansoff matrix in u07
+
+
+def _para(s, x, y, text, width, size=10.5, color="fg", anchor="start", bold=False, lh=1.25):
+    """Wrapped text from baseline y (wrap a little narrow: the browser font runs wider than the estimate). Returns the next baseline."""
+    lines = wrap(text, width * 0.92, size, bold)
+    s.text(x, y, "\n".join(lines), size=size, color=color, anchor=anchor, bold=bold, lh=lh)
+    return y + len(lines) * size * lh
+
+
+def _axes(s, xt, xticks, yt, yticks):
+    """Matrix axes in the unified place: x ticks and title below, y ticks left and the y title rotated. Returns the cell size."""
+    x, y, w, h, g = MATRIX
+    cw, ch = (w - g) / 2, (h - g) / 2
+    for i, t in enumerate(xticks):
+        s.text(x + i * (cw + g) + cw / 2, y + h + 16, t, size=10, color="muted")
+    s.text(x + w / 2, y + h + 32, xt, size=10, color="muted", bold=True)
+    for i, t in enumerate(yticks):
+        s.text(x - 8, y + i * (ch + g) + ch / 2, t, size=10, color="muted", anchor="end", valign="middle")
+    s.vtext(x - 76, y + h / 2, yt, size=10, color="muted", bold=True)
+    return cw, ch
+
+
+def tool_intl_matrix(L):
+    """Tool slide: the two pressures cross into four strategies; a mismatch arrow from the firm's strategy to the market's."""
+    w = W[L]
+    s = Svg(640, 266, w["tm_desc"])
+    cw, ch = _axes(s, w["tm_x"], w["tm_xt"], w["tm_y"], w["tm_yt"])
+    X0, Y0, _, _, g = MATRIX
+    pos = dict(tl=(X0, Y0), tr=(X0 + cw + g, Y0), bl=(X0, Y0 + ch + g), br=(X0 + cw + g, Y0 + ch + g))
+    for k, (x, y) in pos.items():
+        t, d = w["tm_cells"][k]
+        s.rect(x, y, cw, ch, fill="blue_s", stroke="blue", rx=7, sw=1.2)
+        s.text(x + 14, y + 26, t, size=12, bold=True, color="blue", anchor="start")
+        _para(s, x + 14, y + 47, d, cw - 112 if k in ("tr", "br") else cw - 28)
+    # the mismatch: the firm's strategy (ring) against the one the market calls for (dot)
+    mx = X0 + 2 * cw + g - 30
+    my1, my2 = Y0 + ch - 22, Y0 + ch + g + ch - 22
+    s.circle(mx, my1, 6, tone="blue", fill=C["blue"], sw=1.2)
+    s.circle(mx, my2, 6, tone="white", stroke=C["blue"], sw=1.8)
+    s.text(mx - 12, my1 + 4, w["tm_mk"][0], size=10, color="muted", anchor="end")
+    s.text(mx - 12, my2 + 4, w["tm_mk"][1], size=10, color="muted", anchor="end")
+    s.arrow(mx, my2 - 10, mx, my1 + 10, color="red", sw=1.4, dash="4 3")
+    s.text(mx - 12, (my1 + my2) / 2 + 4, w["tm_mk"][2], size=10.5, color="red", bold=True, anchor="end")
+    return s.render()

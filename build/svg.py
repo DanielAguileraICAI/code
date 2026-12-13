@@ -111,6 +111,207 @@ def wrap(s, width, size, bold=False):
     return lines
 
 
+
+# ---------- icons ----------
+# Simple line icons on a 24 x 24 grid, drawn with strokes only. Each entry is a list of
+# shapes: "c cx cy r" circle, "r x y w h rx" rectangle, "e cx cy rx ry" ellipse, else path data.
+ICONS = {
+    "person": ["c 12 8 4", "M4,21 C4,16.5 7.5,14 12,14 C16.5,14 20,16.5 20,21"],
+    "people": ["c 9 8 3.5", "M2.5,20 C2.5,15.8 5.3,13.5 9,13.5 C12.7,13.5 15.5,15.8 15.5,20", "c 17 7.5 2.8", "M17.5,12.8 C20.2,13 21.8,15 21.8,18"],
+    "hire": ["c 10 8 4", "M2.5,21 C2.5,16.5 6,14 10,14 C14,14 17.5,16.5 17.5,21", "M20,6 V12 M17,9 H23"],
+    "leave": ["c 10 8 4", "M2.5,21 C2.5,16.5 6,14 10,14 C14,14 17.5,16.5 17.5,21", "M17,9 H23"],
+    "factory": ["M3,21 V10 L8,13 V10 L13,13 V10 L18,13 V4 H21 V21 Z", "M7,17 H9 M12,17 H14 M16.5,17 H18.5"],
+    "truck": ["r 2 6 12 11 1", "M14,10 H18 L21.5,13.5 V17 H14", "c 6.5 18.5 2", "c 17.5 18.5 2"],
+    "store": ["M3,9 L5,4 H19 L21,9 Z", "M4.5,9 V20 H19.5 V9", "M10,20 V14.5 H14 V20"],
+    "cart": ["M2.5,4 H5.5 L8,15 H18 L20.5,7.5 H6.6", "c 9.5 19 1.6", "c 17 19 1.6"],
+    "box": ["M12,3 L20,7.5 V16.5 L12,21 L4,16.5 V7.5 Z", "M4,7.5 L12,12 L20,7.5", "M12,12 V21"],
+    "euro": ["c 12 12 9.5", "M15.5,8.6 A4.6,4.6 0 1 0 15.5,15.4", "M7.2,11 H12.8 M7.2,13.6 H12.8"],
+    "tag": ["M3,12 V4 H11 L21,14 L13,22 Z", "c 7.5 8 1.6"],
+    "percent": ["M19,5 L5,19", "c 7 7 2.5", "c 17 17 2.5"],
+    "gear": ["c 12 12 6.2", "c 12 12 2.4", "M12,2.6 V5.8 M12,18.2 V21.4 M2.6,12 H5.8 M18.2,12 H21.4 M5.4,5.4 L7.6,7.6 M16.4,16.4 L18.6,18.6 M5.4,18.6 L7.6,16.4 M16.4,7.6 L18.6,5.4"],
+    "chip": ["r 7 7 10 10 1.5", "r 10 10 4 4 0.5", "M10,3 V7 M14,3 V7 M10,17 V21 M14,17 V21 M3,10 H7 M3,14 H7 M17,10 H21 M17,14 H21"],
+    "phone": ["r 7 2.5 10 19 2", "M11,18 H13"],
+    "network": ["c 12 5 2.6", "c 5 18 2.6", "c 19 18 2.6", "M10.7,7.3 L6.3,15.7 M13.3,7.3 L17.7,15.7 M7.6,18 H16.4"],
+    "layers": ["M12,3 L21,8 L12,13 L3,8 Z", "M3,12.5 L12,17.5 L21,12.5", "M3,17 L12,22 L21,17"],
+    "globe": ["c 12 12 9.5", "e 12 12 4.2 9.5", "M2.5,12 H21.5 M4.2,7 H19.8 M4.2,17 H19.8"],
+    "leaf": ["M5,19.5 C4.5,10.5 10.5,4.8 20,4 C20.2,13.5 14.5,19.5 5.5,19.5 Z", "M5,19.5 L13.5,11"],
+    "recycle": ["M19.8,13.5 A8,8 0 0 1 6.2,18", "M4.2,10.5 A8,8 0 0 1 17.8,6", "M18.4,2.4 L18,6.2 L14.2,5.8", "M5.6,21.6 L6,17.8 L9.8,18.2"],
+    "cloud": ["M7,18.5 H17.5 A4,4 0 0 0 17.2,10.5 A5.6,5.6 0 0 0 6.4,11.2 A3.7,3.7 0 0 0 7,18.5 Z"],
+    "sun": ["c 12 12 4", "M12,2.5 V5 M12,19 V21.5 M2.5,12 H5 M19,12 H21.5 M5.3,5.3 L7,7 M17,17 L18.7,18.7 M5.3,18.7 L7,17 M17,7 L18.7,5.3"],
+    "bolt": ["M13,2.5 L4.5,13.5 H11 L10,21.5 L19.5,10 H13 Z"],
+    "drop": ["M12,3 C9,7 5.5,11 5.5,14.8 A6.5,6.5 0 0 0 18.5,14.8 C18.5,11 15,7 12,3 Z"],
+    "bulb": ["M8.6,15.2 C6.8,13.8 5.8,11.8 5.8,9.6 A6.2,6.2 0 0 1 18.2,9.6 C18.2,11.8 17.2,13.8 15.4,15.2 Z", "M9,18 H15 M10,21 H14"],
+    "flask": ["M9,3 H15 M10,3 V9.5 L4.6,19 C4,20.1 4.7,21 5.9,21 H18.1 C19.3,21 20,20.1 19.4,19 L14,9.5 V3", "M7.2,15.5 H16.8"],
+    "chart": ["M3.5,20.5 H20.5", "M6.5,20.5 V13 M11,20.5 V7.5 M15.5,20.5 V10.5 M20,20.5 V4.5"],
+    "trend_up": ["M3,17 L9,11 L13,15 L21,7", "M15.5,7 H21 V12.5"],
+    "trend_down": ["M3,7 L9,13 L13,9 L21,17", "M15.5,17 H21 V11.5"],
+    "pie": ["c 12 12 9", "M12,3 V12 H21"],
+    "target": ["c 12 12 9.5", "c 12 12 5.8", "c 12 12 2.2"],
+    "flag": ["M5,21.5 V3.5", "M5,4 H18.5 L15.5,8 L18.5,12 H5"],
+    "clock": ["c 12 12 9.5", "M12,6.5 V12 L15.8,14.4"],
+    "scale": ["M12,3.5 V20 M7.5,20.5 H16.5 M4.5,6.5 H19.5", "M4.5,6.5 L2,13 H7 Z", "M19.5,6.5 L17,13 H22 Z"],
+    "bank": ["M2.5,9 L12,3.5 L21.5,9 Z", "M5,9 V18 M9.6,9 V18 M14.4,9 V18 M19,9 V18", "M2.5,20.5 H21.5"],
+    "home": ["M3,11.2 L12,4 L21,11.2", "M5.2,9.6 V20.5 H18.8 V9.6", "M10,20.5 V14.5 H14 V20.5"],
+    "shield": ["M12,2.8 L20,6 V11.8 C20,16.6 16.6,19.9 12,21.2 C7.4,19.9 4,16.6 4,11.8 V6 Z", "M8.8,12 L11.1,14.3 L15.4,9.8"],
+    "lock": ["r 5 10.5 14 10.5 2", "M8,10.5 V7.5 A4,4 0 0 1 16,7.5 V10.5"],
+    "key": ["c 8 16 4.2", "M11,13 L20.5,3.5 M16.5,7.5 L19.5,10.5 M18.5,5.5 L21,8"],
+    "link": ["M10.5,13.5 L13.5,10.5", "M9.2,11.3 L6.8,13.7 A3.2,3.2 0 0 0 11.3,18.2 L13.7,15.8", "M10.3,8.2 L12.7,5.8 A3.2,3.2 0 0 1 17.2,10.3 L14.8,12.7"],
+    "cow": ["M8,5.6 C7,3.6 5.6,2.9 4,3.3", "M16,5.6 C17,3.6 18.4,2.9 20,3.3",
+            "M7.6,15.4 C6.9,11.6 6.6,8.8 7,6.8 C7.4,5.3 9.4,4.8 12,4.8 C14.6,4.8 16.6,5.3 17,6.8 C17.4,8.8 17.1,11.6 16.4,15.4",
+            "M7.1,8 C5.2,7.4 3.2,8 2.6,9.6 C4,10.6 5.6,10.6 7,10", "M16.9,8 C18.8,7.4 20.8,8 21.4,9.6 C20,10.6 18.4,10.6 17,10",
+            "e 12 17.4 5.2 3.6", "c 9.6 10.2 0.6", "c 14.4 10.2 0.6", "c 10.2 17.6 0.6", "c 13.8 17.6 0.6"],
+    "dog": ["M7.4,7.2 C8.4,5.2 10,4.5 12,4.5 C14,4.5 15.6,5.2 16.6,7.2 C17,9 17.1,11 17,13 C17,17 14.8,20 12,20 C9.2,20 7,17 7,13 C6.9,11 7,9 7.4,7.2 Z",
+            "M7.6,6.8 C5.5,6 3.5,7.5 3.2,10.5 C3,12.8 4.2,14.2 5.6,13.6 C6.6,13.2 7,11.8 7.1,10.5",
+            "M16.4,6.8 C18.5,6 20.5,7.5 20.8,10.5 C21,12.8 19.8,14.2 18.4,13.6 C17.4,13.2 17,11.8 16.9,10.5",
+            "c 10 11 0.6", "c 14 11 0.6", "M10.7,14.8 H13.3 L12,16.3 Z",
+            "M12,16.3 V17.4 M10.5,18 C11.2,18.3 11.6,18.1 12,17.4 C12.4,18.1 12.8,18.3 13.5,18"],
+    "question": ["c 12 12 9.5", "M9.3,9.4 A2.8,2.8 0 1 1 13.3,11.9 C12.5,12.4 12,13 12,14 V14.4", "M12,17.2 V17.4"],
+    "gem": ["M6.5,4 H17.5 L21.5,9 L12,20.5 L2.5,9 Z", "M2.5,9 H21.5", "M9.5,4 L8,9 L12,20.5 L16,9 L14.5,4"],
+    "wall": ["r 3 5 18 14 1", "M3,9.7 H21 M3,14.3 H21 M9,5 V9.7 M15,5 V9.7 M6,9.7 V14.3 M12,9.7 V14.3 M18,9.7 V14.3 M9,14.3 V19 M15,14.3 V19"],
+    "star": ["M12,3 L14.7,8.6 L20.8,9.4 L16.4,13.6 L17.4,19.7 L12,16.8 L6.6,19.7 L7.6,13.6 L3.2,9.4 L9.3,8.6 Z"],
+    "warning": ["M12,3.5 L21.5,20 H2.5 Z", "M12,9.5 V14", "M12,16.8 V17.2"],
+    "check": ["c 12 12 9.5", "M7.8,12.3 L10.8,15.2 L16.4,9.2"],
+    "cross": ["c 12 12 9.5", "M8.5,8.5 L15.5,15.5 M15.5,8.5 L8.5,15.5"],
+    "eye": ["M2,12 C5,6.6 8.5,5 12,5 C15.5,5 19,6.6 22,12 C19,17.4 15.5,19 12,19 C8.5,19 5,17.4 2,12 Z", "c 12 12 3"],
+    "search": ["c 10.5 10.5 6.5", "M15.3,15.3 L21,21"],
+    "book": ["M3.5,5.5 C6,4.3 9.2,4.4 12,6.3 C14.8,4.4 18,4.3 20.5,5.5 V19.5 C18,18.3 14.8,18.4 12,20.3 C9.2,18.4 6,18.3 3.5,19.5 Z", "M12,6.3 V20.3"],
+    "cap": ["M1.8,9.2 L12,4.2 L22.2,9.2 L12,14.2 Z", "M6,11.2 V16 C6,17.6 9,19.3 12,19.3 C15,19.3 18,17.6 18,16 V11.2", "M22.2,9.2 V14.5"],
+    "megaphone": ["M3,10 V14 H6.5 L15.5,19 V5 L6.5,10 Z", "M18.5,9 C20,10.6 20,13.4 18.5,15"],
+    "door_in": ["M9,3.5 H19 V20.5 H9", "M2.5,12 H13.5 M10.5,9 L13.5,12 L10.5,15"],
+    "swap": ["M4,8 H18.5 M15.5,5 L18.5,8 L15.5,11", "M20,16 H5.5 M8.5,13 L5.5,16 L8.5,19"],
+    "plus": ["c 12 12 9.5", "M12,7.5 V16.5 M7.5,12 H16.5"],
+    "minus": ["c 12 12 9.5", "M7.5,12 H16.5"],
+    "puzzle": ["M4,8 H8.5 A2.2,2.2 0 1 1 12.5,8 H17 V12.5 A2.2,2.2 0 1 1 17,16.5 V21 H4 Z"],
+    "rocket": ["M12,2.8 C15.6,5.4 17,9.4 16,14.5 H8 C7,9.4 8.4,5.4 12,2.8 Z", "c 12 9.2 1.8", "M8,14.5 L5,18.5 H8.6 M16,14.5 L19,18.5 H15.4", "M10.5,17.5 L12,21 L13.5,17.5"],
+    "compass": ["c 12 12 9.5", "M15.5,8.5 L13.4,13.4 L8.5,15.5 L10.6,10.6 Z"],
+    "map_pin": ["M12,21.5 C8,16.5 5.5,13 5.5,9.5 A6.5,6.5 0 0 1 18.5,9.5 C18.5,13 16,16.5 12,21.5 Z", "c 12 9.5 2.3"],
+}
+
+
+def icon_svg(name, x, y, size=22, color="blue", sw=1.8):
+    """The icon `name` (or a list of shapes in the same 24 x 24 notation, for an icon drawn for one figure)
+    with its top-left corner at (x, y), `size` wide, as an SVG group."""
+    shapes = name if isinstance(name, (list, tuple)) else ICONS.get(name)
+    if shapes is None:
+        raise KeyError("unknown icon: %s" % name)
+    k = size / 24.0
+    parts = []
+    for sh in shapes:
+        t = sh.split()
+        if t[0] == "c":
+            parts.append('<circle cx="%s" cy="%s" r="%s"/>' % tuple(t[1:4]))
+        elif t[0] == "r":
+            parts.append('<rect x="%s" y="%s" width="%s" height="%s" rx="%s"/>' % tuple(t[1:6]))
+        elif t[0] == "e":
+            parts.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s"/>' % tuple(t[1:5]))
+        else:
+            parts.append('<path d="%s"/>' % sh)
+    return ('<g transform="translate(%s %s) scale(%s)" fill="none" stroke="%s" stroke-width="%s" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</g>') % (
+        _num(x), _num(y), _num(round(k, 4)), col(color), _num(sw), "".join(parts))
+
+
+
+HEAD_LEN = 8      # arrowhead length (user units; see the marker in render)
+HEAD_TRIM = 7.6   # the stroke stops at the head's base (0.4 inside it, so no hairline gap shows); the marker refX 0.5 = 10 - HEAD_TRIM / 0.8 keeps the tip where the path used to end
+_TOK = re.compile(r"[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+_NARG = dict(M=2, L=2, H=1, V=1, C=6, S=4, Q=4, T=2, A=7, Z=0)
+
+
+def _abs_segments(d):
+    """Path data as absolute segments [(cmd, [numbers])] with H/V as L, S as C, T as Q."""
+    toks = _TOK.findall(d)
+    segs, i, cmd = [], 0, None
+    cx = cy = sx = sy = 0.0
+    last_c = last_q = None
+    while i < len(toks):
+        if toks[i].isalpha():
+            cmd = toks[i]; i += 1
+            if cmd in "Zz":
+                segs.append(("Z", [])); cx, cy = sx, sy; last_c = last_q = None
+                continue
+        U, rel, n = cmd.upper(), cmd.islower(), _NARG[cmd.upper()]
+        v = [float(t) for t in toks[i:i + n]]; i += n
+        ox, oy = (cx, cy) if rel else (0.0, 0.0)
+        if U == "M":
+            cx, cy = v[0] + ox, v[1] + oy; sx, sy = cx, cy; segs.append(("M", [cx, cy]))
+            cmd = "l" if rel else "L"; last_c = last_q = None; continue
+        if U == "H":
+            cx = v[0] + (cx if rel else 0); segs.append(("L", [cx, cy])); last_c = last_q = None; continue
+        if U == "V":
+            cy = v[0] + (cy if rel else 0); segs.append(("L", [cx, cy])); last_c = last_q = None; continue
+        if U == "L":
+            cx, cy = v[0] + ox, v[1] + oy; segs.append(("L", [cx, cy])); last_c = last_q = None; continue
+        if U in "CS":
+            if U == "C":
+                x1, y1, x2, y2, x, y = v[0] + ox, v[1] + oy, v[2] + ox, v[3] + oy, v[4] + ox, v[5] + oy
+            else:
+                x1, y1 = (2 * cx - last_c[0], 2 * cy - last_c[1]) if last_c else (cx, cy)
+                x2, y2, x, y = v[0] + ox, v[1] + oy, v[2] + ox, v[3] + oy
+            segs.append(("C", [x1, y1, x2, y2, x, y])); last_c = (x2, y2); last_q = None; cx, cy = x, y; continue
+        if U in "QT":
+            if U == "Q":
+                x1, y1, x, y = v[0] + ox, v[1] + oy, v[2] + ox, v[3] + oy
+            else:
+                x1, y1 = (2 * cx - last_q[0], 2 * cy - last_q[1]) if last_q else (cx, cy)
+                x, y = v[0] + ox, v[1] + oy
+            segs.append(("Q", [x1, y1, x, y])); last_q = (x1, y1); last_c = None; cx, cy = x, y; continue
+        if U == "A":
+            x, y = v[5] + ox, v[6] + oy
+            segs.append(("A", v[:5] + [x, y])); cx, cy = x, y; last_c = last_q = None; continue
+    return segs
+
+
+def _unit(px, py, rx, ry):
+    dx, dy = rx - px, ry - py
+    L = math.hypot(dx, dy)
+    return (dx / L, dy / L, L) if L > 1e-6 else (0.0, 0.0, 0.0)
+
+
+def trim_for_heads(d, start, end, by=HEAD_TRIM):
+    """Shorten a path by `by` at each arrowhead end, along its tangent, so the stroke stops at the head's base.
+    The marker's refX puts the tip `by` beyond the new end, i.e. exactly where the path used to end."""
+    try:
+        segs = _abs_segments(d)
+    except Exception:
+        return d
+    draw = [k for k, (c, _) in enumerate(segs) if c in "LCQA"]
+    if not draw or any(c == "Z" for c, _ in segs):
+        return d
+
+    def tangent_ref(c, v, x, y, other):
+        # the point the curve comes from at (x, y): a control point that is not on top of it, else `other`
+        cands = [(v[2], v[3]), (v[0], v[1])] if c == "C" else [(v[0], v[1])] if c == "Q" else []
+        for q in cands + [other]:
+            if math.hypot(q[0] - x, q[1] - y) > 1e-6:
+                return q
+        return other
+
+    if end:
+        k = draw[-1]; c, v = segs[k]; v = list(v)
+        x, y = v[-2], v[-1]
+        ux, uy, L = _unit(x, y, *tangent_ref(c, v, x, y, segs[k - 1][1][-2:]))
+        b = by if c != "L" else min(by, L * 0.6)
+        dx, dy = ux * b, uy * b
+        v[-2] += dx; v[-1] += dy
+        for ci in ((2,) if c == "C" else (0,) if c == "Q" else ()):
+            if math.hypot(v[ci] - x, v[ci + 1] - y) < b * 1.3:   # keep the control point behind the new end
+                v[ci] += dx; v[ci + 1] += dy
+        segs[k] = (c, v)
+    if start:
+        k = draw[0]; c, v = segs[k]; v = list(v)
+        x, y = segs[k - 1][1][-2:]
+        cand = (v[0], v[1]) if c in "CQ" and math.hypot(v[0] - x, v[1] - y) > 1e-6 else (v[-2], v[-1])
+        ux, uy, L = _unit(x, y, *cand)
+        b = by if c != "L" else min(by, math.hypot(v[-2] - x, v[-1] - y) * 0.4)
+        dx, dy = ux * b, uy * b
+        segs[k - 1] = (segs[k - 1][0], [x + dx, y + dy])
+        if c in "CQ" and math.hypot(v[0] - x, v[1] - y) < b * 1.3:
+            v[0] += dx; v[1] += dy
+        segs[k] = (c, v)
+    return " ".join(c + ",".join(_num(round(n, 2)) for n in v) if c != "A" else
+                    "A" + " ".join(_num(round(n, 2)) for n in v) for c, v in segs)
+
 class Svg:
     def __init__(self, w=640, h=300, label="", bg="#ffffff"):
         self.w, self.h = w, h
@@ -188,6 +389,8 @@ class Svg:
         return self
 
     def path(self, d, color="muted", sw=1.4, fill="none", dash=False, head=None, opacity=None):
+        if head in ("end", "start", "both"):
+            d = trim_for_heads(d, head in ("start", "both"), head in ("end", "both"))
         a = '<path d="%s" fill="%s" stroke="%s" stroke-width="%s"' % (d, col(fill), col(color), _num(sw))
         if dash:
             a += ' stroke-dasharray="%s"' % ("4 3" if dash is True else dash)
@@ -206,6 +409,15 @@ class Svg:
         if opacity is not None:
             a += ' fill-opacity="%s"' % opacity
         self.els.append(a + "/>")
+        return self
+
+    def icon(self, name, cx, cy, size=22, color="blue", badge=None, sw=1.8):
+        """A line icon centred at (cx, cy): a name from ICONS, or a list of shapes drawn for this figure.
+        badge: a tone ("blue", "green"...) draws a soft disc behind it."""
+        if badge:
+            self.els.append('<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="1"/>' % (
+                _num(cx), _num(cy), _num(size * 0.72), col(badge + "_s"), col(badge)))
+        self.els.append(icon_svg(name, cx - size / 2.0, cy - size / 2.0, size, color, sw))
         return self
 
     # ---------- shapes with text ----------
@@ -451,7 +663,7 @@ class Svg:
         defs = ""
         if self.markers:
             defs = "<defs>" + "".join(
-                '<marker id="%s" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" '
+                '<marker id="%s" viewBox="0 0 10 8" refX="0.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" '
                 'orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="%s"/></marker>' % (mid, c)
                 for c, mid in self.markers.items()) + "</defs>"
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %s %s" role="img" aria-label="%s" '

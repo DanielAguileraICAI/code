@@ -52,7 +52,8 @@ INTRO = [
     "<b>preguntas típicas de examen</b>; cada plantilla se enseña primero, rama a rama, y después se aplica a un caso real y conocido. Termoibérica mezcla tres: entrada en mercados (México, Chile, "
     "Marruecos), fusiones y adquisiciones (la compra de Climas del Norte por 11 M€) y un plan que no da resultados (12.8).",
     "Usa los árboles como esqueleto, no como guion: dos o tres ramas respondidas con cifras del caso y una conclusión puntúan más que "
-    "seis ramas nombradas sin datos.",
+    "seis ramas nombradas sin datos. La unidad termina con cómo leer los anexos (12.9): los tres cálculos que convierten "
+    "sus tablas en las cifras que necesita cada rama.",
 ]
 
 KEYWORDS = [
@@ -204,6 +205,22 @@ def mini_turn():
         s.text(x + 30, 54, t, size=10.5, color="white", bold=True)
     s.text(100, 92, "real ÷ plan → causa → solución → KPI", size=9, color="muted")
     s.text(100, 18, "un plan que no da resultados", size=9, color="orange", bold=True)
+    return s.render()
+
+
+def mini_exhibits():
+    s = Svg(200, 110, "Cuatro barras de cumplimiento del plan, 101, 52, 68 y 28 por ciento, con la línea del plan en el 100 por ciento.")
+    vals = [("Ib.", 101, "#1f7a4d"), ("Méx.", 52, "#b8460f"), ("Chile", 68, "#b8460f"), ("Mar.", 28, "#b03a3a")]
+    base = 88
+    for i, (p, v, c) in enumerate(vals):
+        h = 70 * v / 110
+        x = 16 + i * 44
+        s.rect(x, base - h, 30, h, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 15, base - h - 3, "%d" % v, size=9, bold=True)
+        s.text(x + 15, base + 12, p, size=9, color="muted")
+    y100 = base - 70 * 100 / 110
+    s.line(8, y100, 192, y100, color="fg", dash="4 3")
+    s.line(8, base, 192, base, color="muted")
     return s.render()
 
 
@@ -894,7 +911,7 @@ CHAPTERS = [
                 "de decisión.",
             pts=[
                 ("Localizar la desviación", "Un plan que falla se empieza localizando el problema: real frente a plan, unidad a unidad, "
-                 "producto a producto, país a país, tal como lo muestran los anexos (1.3.1). El cumplimiento = real / plan y el margen de cada "
+                 "producto a producto, país a país, tal como lo muestran los anexos (12.9.1). El cumplimiento = real / plan y el margen de cada "
                  "unidad suelen revelar que la desviación está concentrada, en unos pocos países, en las tiendas más nuevas o en una línea de "
                  "producto. Localizarla evita el error más común: tratar a toda la empresa de una enfermedad que está en una parte de ella."),
                 ("Falla la estrategia o la ejecución", "La matriz formulación × implantación (10.1.1) cruza la calidad de la estrategia con la "
@@ -964,6 +981,78 @@ CHAPTERS = [
             rule="Diagnostica, encuentra la causa, corrige y después mide: en ese orden.",
         )],
     ),
+    dict(
+        title="Leer los anexos: de la tabla al diagnóstico",
+        lead="Los anexos tienen las cifras que debes usar; tres cálculos rápidos convierten la tabla en un diagnóstico.",
+        mini=mini_exhibits(),
+        gl="Real / plan, peso en el total y señales no financieras: en Termoibérica el problema está fuera, no en España.",
+        steps=[dict(
+            id="u12-exhibits",
+            title="De la tabla al diagnóstico: tres cálculos",
+            kp="Los <b>anexos</b> tienen las cifras que la respuesta debe usar, pero una tabla no es un argumento hasta que se transforma. Tres "
+               "cálculos hacen casi todo el trabajo: la <b>variación</b> frente a una referencia (el año anterior, el plan, un rival, el mercado), "
+               "la <b>proporción</b> que pone cada cifra en contexto (un margen, el peso de cada parte en el total) y las <b>señales no "
+               "financieras</b> (satisfacción, tiempo de servicio, rotación de personal) que explican por qué se movió el dinero. Hechos antes de "
+               "escribir, convierten los anexos en un diagnóstico.",
+            fig=B.fig_exhibits("es"),
+            ft="El marco: tres cálculos convierten un anexo en un diagnóstico",
+            side=["De izquierda a derecha: la tabla en bruto, los tres cálculos y el diagnóstico que dan. Comprueba antes unidades, años y "
+                  "fuentes; cada resultado es evidencia."],
+            cap="Los tres cálculos que convierten un anexo en un diagnóstico, dibujados sin empresa: el caso de abajo los aplica.",
+            pts=[
+                ("Variación frente a una referencia", "Una cifra sola no dice nada; frente a una referencia dice si las cosas mejoran o empeoran, "
+                 "y cuánto. La referencia puede ser el año anterior (crecimiento), el plan u objetivo (desviación), o un rival o el mercado "
+                 "(resultado relativo), y la pregunta decide cuál: una pregunta sobre el plan necesita real frente a plan, una sobre la posición "
+                 "necesita la empresa frente a sus rivales. La variación es (nuevo − referencia) / referencia, y una caída en una línea se rastrea "
+                 "hasta las líneas que la causan, como en el árbol de rentabilidad."),
+                ("Proporción: pesos y márgenes", "Los ratios ponen las cifras en proporción: el beneficio entre las ventas da el margen, cada parte "
+                 "entre el total da su peso, las ventas entre tiendas o clientes dan la productividad de cada uno. Muestran lo que las cifras "
+                 "absolutas esconden: un negocio puede aumentar sus ventas mientras se le estrecha el margen, o una unidad pequeña puede perder la "
+                 "mayor parte del dinero. También hacen comparables empresas de tamaños distintos, y por eso las cifras de la asignatura "
+                 "son sobre todo ratios."),
+                ("Señales no financieras", "Los resultados financieros son el final de una cadena que empieza en los clientes y las operaciones. "
+                 "La satisfacción, los tiempos de servicio, las quejas, la rotación de personal y la cuota de mercado se mueven antes y explican por "
+                 "qué se movió el dinero. Son la evidencia de las preguntas de implantación (7S) y los indicadores del cuadro de mando "
+                 "integral; un diagnóstico que se queda en las cifras financieras describe el síntoma, no la causa."),
+                ("De las cifras al diagnóstico", "Los tres cálculos terminan en una frase: dónde está el problema, de qué tamaño es y por qué. Cada "
+                 "cifra de esa frase debe ser una que has calculado, no una copiada, y debe apuntar a una decisión. Comprueba unidades, años y "
+                 "fuentes antes de usar una cifra, y redondea con sentido: el corrector quiere el razonamiento, no los decimales."),
+            ],
+            how=["En el examen, dedica los primeros minutos a los anexos con la calculadora: dos o tres variaciones frente a la referencia correcta, "
+                 "uno o dos ratios y las señales que los explican. Escribe cada resultado junto a la pregunta que responde, para que acabe como "
+                 "evidencia en un argumento."],
+            case=dict(name="McDonald's", ctx=[
+                "El caso McDonald's termina con once anexos: la cotización frente a la bolsa, cinco años de datos financieros, las ventas mensuales "
+                "en EE. UU., el tamaño del mercado de comida rápida en EE. UU., series económicas y de precios de alimentos, el crecimiento de la "
+                "carta y la satisfacción del cliente de las cadenas de restaurantes. Juntos contienen la evidencia de todas las preguntas de la "
+                "asignatura, pero solo una vez transformados. Los datos financieros son de toda la empresa, en millones de dólares; la satisfacción "
+                "va de 0 a 100."]),
+            figs=[
+                dict(case=True, t="Variación frente a una referencia: beneficio −14,8%, 31 puntos tras la bolsa",
+                     fig=B.ex_mcd_change("es"),
+                     cap="El anexo 2 en variaciones anuales, y los resultados frente a otras dos referencias: el objetivo de la propia empresa y la bolsa (anexo 1).",
+                     side=["Tres referencias, una conclusión: peor que el año anterior, por debajo de su objetivo y muy por detrás del mercado. El problema no es la economía; es McDonald's."]),
+                dict(case=True, t="Proporción: margen del 19,9% al 17,3%, porque los costes no bajaron",
+                     fig=B.ex_mcd_ratio("es"),
+                     cap="Margen neto por año a partir del anexo 2, y la variación de 2014 desglosada: ventas y costes no se movieron juntos.",
+                     side=["Perder 665 M$ de ventas costó 828 M$ de beneficio: los costes no bajaron con las ventas (apalancamiento operativo) y otros costes fuera del anexo subieron."]),
+                dict(case=True, t="Señales: 121 productos frenaron el servicio y los clientes lo ponen último",
+                     fig=B.ex_mcd_signals("es"),
+                     cap="La satisfacción de 2015 del anexo 11 y la cadena de señales que da el caso, desde la carta hasta las ventas.",
+                     side=["Las señales explican el dinero: una carta más larga frena la cocina, el servicio lento baja la satisfacción y el cliente descontento vuelve menos."]),
+                dict(case=True, t="De las cifras al diagnóstico: cuánto, dónde y por qué cayó McDonald's",
+                     fig=B.ex_mcd_diagnosis("es"),
+                     cap="Los tres cálculos juntos: una cifra para el tamaño, una comparación para el lugar, dos causas para el porqué y, al final, una frase.",
+                     side=["Tamaño, lugar y causa: las tres cosas que debe decir un diagnóstico. La frase de abajo es lo que la respuesta argumentará, no un resumen de la tabla."]),
+            ],
+            trap="No copies la tabla en tu respuesta: transfórmala y di qué significa. «Las ventas fueron 27.441 M$» no es análisis; «las ventas "
+                 "bajaron un 2,4% y el beneficio neto un 14,8%, así que los costes no siguieron a las ventas» sí lo es.",
+            sm=["<b>Variación</b> frente a la referencia correcta, <b>proporción</b> (márgenes, pesos) y las <b>señales</b> que explican el dinero; "
+                "después, una frase de diagnóstico.",
+                "McDonald's: beneficio neto −14,8% en 2014, margen neto 19,9% → 17,3%, satisfacción la última (67): una caída propia."],
+            rule="Tres cálculos antes de escribir: variación, proporción y señales.",
+        )],
+    ),
 ]
 
 EXS = [
@@ -1009,4 +1098,14 @@ EXS = [
      "30 = <b>4,5</b>; se recupera al instante.</p><p>Las ratios son parecidas, pero un socio vale 3,7 veces lo que un cliente de bono. "
      "Elige la cuota si la cadena puede financiar seis meses de recuperación y mantener bajo el abandono: con un 6% al mes, el LTV cae a "
      "333 € y la ratio a 2,8.</p>"),
+    ("Termoibérica vendió 184 M€ en 2023 con un margen operativo del 9,8%. En 2026 Iberia vende 192 M€ al 10,1%, México 12,4 M€ al −8,5%, "
+     "Chile 6,1 M€ al −3,2% y Marruecos 2,5 M€ al −21%. ¿Cuál es el beneficio operativo en 2023 y en 2026, y cuánto margen resta el negocio internacional?",
+     "<p>2023: 184 × 9,8% = <b>18,0 M€</b>.</p><p>2026: Iberia 192 × 10,1% = 19,4 M€; México 12,4 × (−8,5%) = −1,05 M€; Chile 6,1 × (−3,2%) = −0,20 M€; "
+     "Marruecos 2,5 × (−21%) = −0,53 M€. Exterior = −1,78 M€. Grupo = 19,4 − 1,8 = <b>17,6 M€</b> sobre 213 M€ = <b>8,3%</b>.</p>"
+     "<p>Sin el negocio internacional el margen sería el 10,1% de Iberia: salir fuera resta casi 2 puntos de margen y aporta menos del 10% de las ventas.</p>"),
+    ("Si Iberia crece un 2% en 2027, ¿cuánto tendría que vender Termoibérica en el exterior para que el 30% de la facturación venga de fuera de "
+     "Iberia? ¿Es creíble?",
+     "<p>Iberia 2027 = 192 × 1,02 = 195,8 M€. Si el exterior es el 30% del total, Iberia es el 70%: total = 195,8 / 0,7 = 279,8 M€ y exterior = "
+     "<b>83,9 M€</b>.</p><p>Hoy vende 21 M€ fuera: tendría que cuadruplicarlo en un año con las tres filiales en pérdidas. No es creíble; "
+     "conviene fijar un objetivo nuevo, más bajo y ligado a indicadores de implantación (instaladores certificados, plazo de entrega, margen por país).</p>"),
 ]

@@ -204,7 +204,10 @@ BRUMA = dict(
     title="Bruma Café: atrapada a mitad de camino",
     toc="Bruma Café",
     top=[6, 3],
-    meta="Estrategia competitiva, 10 puntos, unos 90 minutos",
+    meta="Estrategia competitiva, 10 puntos, unas 3 horas",
+    card=dict(sector="Cafeterías", type="Estrategia competitiva",
+              brief="Una cadena española de 104 cafeterías queda atrapada entre las panaderías baratas y los cafés de especialidad, con los costes al alza y el EBITDA muy por debajo del plan.",
+              ask="¿Más barata, más premium o un sitio para trabajar: qué estrategia da una ventaja duradera?"),
     source=SRC,
     context=[
         P("<b>1. De una cafetería a 120.</b> Bruma Café abrió su primera cafetería en 2011 en una esquina del barrio universitario de Zaragoza. Su "
@@ -524,7 +527,10 @@ NORDVIA = dict(
     title="Nordvía Bikes: salir al exterior",
     toc="Nordvía Bikes",
     top=[9, 5],
-    meta="Estrategia internacional, 10 puntos, unos 90 minutos",
+    meta="Estrategia internacional, 10 puntos, unas 3 horas",
+    card=dict(sector="Bicicletas eléctricas", type="Estrategia internacional",
+              brief="Un fabricante vasco de bicicletas eléctricas con baterías propias ve estancarse el mercado ibérico. Su consejo quiere el 35% de los ingresos fuera en 2030.",
+              ask="¿En qué países entrar, en qué orden y con qué modo de entrada?"),
     source=SRC,
     context=[
         P("<b>1. Bicicletas eléctricas vascas desde 2013.</b> Nordvía Bikes nació en Vitoria-Gasteiz en 2013 de la mano de Josu Arana, un "
@@ -816,7 +822,10 @@ CENDAL = dict(
     title="Grupo Cendal: qué conservar y qué vender",
     toc="Grupo Cendal",
     top=[4, 7],
-    meta="Análisis interno y cartera, 10 puntos, unos 90 minutos",
+    meta="Análisis interno y cartera, 10 puntos, unas 3 horas",
+    card=dict(sector="Moda y distribución", type="Análisis interno y cartera",
+              brief="Los cinco negocios de un grupo de moda familiar de Sabadell piden 93 M€ de inversión, pero un bono que vence en 2028 deja poca caja para repartir.",
+              ask="¿En qué negocios invertir, cuáles mantener para generar caja y cuáles vender o reestructurar?"),
     source=SRC,
     context=[
         P("<b>1. Una familia textil de Sabadell.</b> Grupo Cendal nació en 1968 como una fábrica de tejidos en Sabadell, la ciudad textil al norte de "
@@ -1081,7 +1090,10 @@ OLLA = dict(
     title="Olla Viva: pivotar o perseverar",
     toc="Olla Viva",
     top=[2, 5],
-    meta="Lean Startup y economía unitaria, 10 puntos, unos 90 minutos",
+    meta="Lean Startup y economía unitaria, 10 puntos, unas 3 horas",
+    card=dict(sector="Comida a domicilio", type="Lean Startup y economía unitaria",
+              brief="Una start-up madrileña de menús caseros en tarros dejó de crecer a domicilio, mientras un piloto con neveras en oficinas despega y la caja se agota.",
+              ask="¿Perseverar con la suscripción, pivotar a oficinas o intentar las dos cosas?"),
     source=SRC,
     context=[
         P("<b>1. Dos ingenieros y una cocina prestada.</b> Irene Salvat y Pablo Mena, dos ingenieros industriales que habían compartido piso en "
@@ -1312,7 +1324,10 @@ BRIO = dict(
     title="Brío Fitness: la guerra de precios",
     toc="Brío Fitness",
     top=[5, 6],
-    meta="Rentabilidad y estrategia de costes, 10 puntos, unos 90 minutos",
+    meta="Rentabilidad y estrategia de costes, 10 puntos, unas 3 horas",
+    card=dict(sector="Gimnasios", type="Rentabilidad y estrategia de costes",
+              brief="Una cadena de gimnasios low cost sufre la rebaja de cuotas del líder y la subida de la energía y los alquileres, con un covenant bancario en juego.",
+              ask="¿Bajar la cuota, subir de nivel con Brío Plus o recortar costes con Brío Lean?"),
     source=SRC,
     context=[
         P("<b>1. Gimnasios sin adornos.</b> Brío Fitness abrió su primer gimnasio en Valencia en 2016. Sus fundadores, Andrés Vidal y Sonia Llorca, "

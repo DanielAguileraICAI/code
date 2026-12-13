@@ -135,12 +135,26 @@ def _slides(st):
     return ["%s-f%d" % (st["id"], k) for k in range(1, _nfig(st) + 1)]
 
 
+def _names(title):
+    """A unit's note on the map: the tools its title lists after the colon ("The environment: PESTEL, five forces and the
+    Diamond" -> "PESTEL, five forces and the Diamond"); a title that is only a tagline ("Making it happen: ...") gives none."""
+    t = _plain(title)
+    if ": " not in t:
+        return ""
+    rest = t.split(": ", 1)[1]
+    return rest[:1].upper() + rest[1:] if "," in rest else ""
+
+
 def unit_tree(units, T):
-    """The second map: the course unit by unit. Unit > chapter (note = its one-line glance, picture = its step) > the step's summary points."""
-    root = {"t": T("fw_unit_root"), "n": T("fw_unit_note"), "k": []}
+    """The second map: the course unit by unit. Unit (note = the tools it covers) > chapter (note = its one-line glance,
+    picture = its step) > the step's summary points. The root has no note."""
+    root = {"t": T("fw_unit_root"), "k": []}
     half = (len(units) + 1) // 2
     for i, u in enumerate(units):
-        un = {"t": "%s %d: %s" % (T("unit"), u.N, _plain(u.SHORT)), "n": _plain(u.TITLE), "a": "unit-%d" % u.N, "k": []}
+        un = {"t": "%s %d: %s" % (T("unit"), u.N, _plain(u.SHORT)), "a": "unit-%d" % u.N, "k": []}
+        names = _names(u.TITLE)
+        if names:
+            un["n"] = names
         if i >= half:
             un["s"] = "L"
         for ci, ch in enumerate(u.CHAPTERS, 1):
@@ -214,10 +228,10 @@ def section(tree, utree, T, ttree=None):
         '</div>'
         '<div id="fw-stage"><svg id="fw-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s"><g id="fw-vp"></g></svg>'
         '<a id="fw-go" href="#" hidden>%s</a>'
-        '<div id="fw-panel" aria-live="polite"></div>%s<div id="fw-help">%s</div></div>'
+        '<div id="fw-panel" aria-live="polite"></div>%s</div>'
         '<script type="application/json" id="fw-data">%s</script><script type="application/json" id="fw-data-unit">%s</script><script type="application/json" id="fw-data-tools">%s</script></section>'
         % (T("fw_open"), T("fw_of"), T("fw_none"), T("fw_go"), T("fw_h"), T("fw_maps_l"), m[0], m[1], m[2], T("fw_q"), T("fw_q"),
-           T("fw_h"), T("fw_go"), _tools(b), T("fw_help"), _json(tree), _json(utree), _json(ttree or {"t": "", "k": []})))
+           T("fw_h"), T("fw_go"), _tools(b), _json(tree), _json(utree), _json(ttree or {"t": "", "k": []})))
 
 
 def preview(T):

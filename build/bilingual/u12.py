@@ -1,11 +1,13 @@
 """Unit 12, case templates: each template drawn without a company (the framework) and filled with one well-known case, in English (L="en")
 or Spanish (L="es"). Cases: Starbucks in China (market entry), Disney and 21st Century Fox (M&A), Ryanair 2013-2015 (profitability),
-Apple's services 2016-2020 (growth), Adobe Creative Cloud (business models), Tesla's Model 3 ramp (operations), Dropbox (launch) and
-Starbucks 2007-2010 (a plan that is not delivering). Dates, deal values and reported results are public figures, rounded; per-store,
+Apple's services 2016-2020 (growth), Adobe Creative Cloud (business models), Tesla's Model 3 ramp (operations), Dropbox (launch),
+Starbucks 2007-2010 (a plan that is not delivering) and the course's McDonald's case for reading the exhibits (12.9, moved
+from unit 1). Dates, deal values and reported results are public figures, rounded; per-store,
 per-region, momentum, option sizes, churn, OEE rates and thresholds are illustrative and the slides say so."""
 import re
 
-from svg import Svg as _Svg, C, text_width
+from svg import Svg as _Svg, C, text_width, wrap
+from bilingual.common import rows as _rows
 
 _NB = re.compile(r"(\d) (M€|M\$|€|\$)")
 
@@ -1693,4 +1695,280 @@ def ex_turn_fix(L):
     xs = [(6, 140), (152, 300), (458, 176)]
     y = _table(s, d["heads"], d["rows"], xs, 6, 40, gap=4)
     s.box(6, y + 4, 628, 34, d["out"], tone="green", size=10.5)
+    return s.render()
+
+
+# ==================================================================== 12.9 the exhibits: framework and McDonald's
+# Moved from unit 1 with its chapter. They draw on the plain svg.Svg (_Svg), with their own helpers and texts (WX), as they did there.
+# McDonald's figures come from the course case and its exhibits ($ millions, 2010 to 2014): sales 24,075 / 27,006 / 27,567 / 28,106 /
+# 27,441; net income 4,946 / 5,503 / 5,465 / 5,586 / 4,758; cost of goods sold 15,704 (2013) and 15,446 (2014); SG&A 2,386 and 2,488.
+MCD_SALES = [24075, 27006, 27567, 28106, 27441]
+MCD_NETI = [4946, 5503, 5465, 5586, 4758]
+MCD_YEARS = [2010, 2011, 2012, 2013, 2014]
+
+
+def _xpc(L, v, dec=1, sign=False):
+    """Percentage with one decimal: 12.4% / 12,4%; a typographic minus."""
+    t = "%.*f" % (dec, abs(v))
+    if L == "es":
+        t = t.replace(".", ",")
+    return ("−" if v < 0 else ("+" if sign and v > 0 else "")) + t + "%"
+
+
+def _xdec(L, v, d=1):
+    t = "%.*f" % (d, v)
+    return t.replace(".", ",") if L == "es" else t
+
+
+def _xbox(s, x, y, w, h, text="", size=10.5, title=None, title_size=None, pad=8, **kw):
+    """box() with a safety margin (text_width runs short on digits and accents) that refuses text taller than the box."""
+    pad = pad + 2 + 0.035 * w if kw.get("tone") != "none" else pad + 2
+    ts = title_size or size
+    tl = wrap(title, w - 2 * pad, ts, True) if title else []
+    body = wrap(text, w - 2 * pad, size, kw.get("bold", False)) if text else []
+    need = len(tl) * ts * 1.25 + len(body) * size * 1.25 + (3 if tl and body else 0)
+    if need > h - 2:
+        raise ValueError("box too small (%d > %d): %s" % (need, h, (title or "") + " " + text))
+    return s.box(x, y, w, h, text, size=size, title=title, title_size=title_size, pad=pad, **kw)
+
+
+WX = {
+    "en": dict(
+        # ---------------------------------------------------------------- 12.9 exhibits: framework
+        xf_desc="Description: the three calculations that turn an exhibit into a diagnosis: change against a reference, proportion (shares and "
+                "margins) and non-financial signals, which together give one diagnosis sentence whose numbers become evidence in the arguments.",
+        xf_tab="Exhibit: raw figures", xf_cols=("year 1", "year 2", "plan"), xf_rows=["Sales", "Costs", "Profit", "Customers", "Staff"],
+        xf_check="units? years? source?",
+        xf_calcs=[("1. Change against a reference", "(new − reference) / reference; the reference is last year, the plan, a rival or the market"),
+                  ("2. Proportion", "part / total, profit / sales, per store or per customer: what the totals hide"),
+                  ("3. Signals", "satisfaction, service time, complaints, staff turnover: why the money moved")],
+        xf_diag_t="Diagnosis", xf_diag="where the problem is, how big it is and why, in one sentence",
+        xf_ev="each calculated number becomes evidence in an argument",
+        xf_note="Transform, never copy: a calculated number is evidence; a copied one is decoration.",
+        # case: diagnosis
+        dg_desc="Description: McDonald's diagnosis built from its exhibits as one big number and its drivers. How big: net income down 14.8 "
+                "percent in 2014 on sales down 2.4 percent. Where: in McDonald's, not the market, since its shares rose 5 percent against 36 for "
+                "the S&P 500. Why: it lost customers (satisfaction 67, last of 17 chains; a 189-second drive-through; 121 menu items) and its "
+                "costs did not fall with its sales (net margin from 19.9 to 17.3 percent). Below, the diagnosis in one sentence.",
+        dg_big=("How big?", "−14.8%", "net income in 2014", "on sales −2.4%", "change", "blue"),
+        dg_where=("Where? In McDonald's, not the market", "change", "blue", [("McDonald's shares", 5), ("S&P 500", 36)], "Jan 2013 to Sep 2015"),
+        dg_why=[("Why? It lost customers", "signals", "green", "satisfaction 67, last of 17 chains; a 189-second drive-through; 121 menu items"),
+                ("Why? Costs did not fall with sales", "proportion", "orange", "net margin 19.9% → 17.3%: losing $665m of sales cost $828m of net income")],
+        dg_diag="**Diagnosis:** the slump is McDonald's own: it lost customers by losing speed and trust, and its costs did not fall with its sales.",
+        # case: change
+        mc_desc="Description: McDonald's sales and net income from 2010 to 2014 with their yearly change: sales 24.1, 27.0, 27.6, 28.1 and 27.4 "
+                "billion dollars; net income 4.9, 5.5, 5.5, 5.6 and 4.8. Right: 2014 against 2013, the 2012 result against its own goal, and the "
+                "shares against the market.",
+        mc_t1="Sales, $bn (Exhibit 2)", mc_t2="Net income, $bn",
+        mc_r=[("Against last year", "2014: sales **−2.4%**, net income **−14.8%**"),
+              ("Against its own goal", "2012: operating income **+1%**, goal 6–7%"),
+              ("Against the market", "shares **+5%**, S&P 500 **+36%** (2013–15)"),
+              ("So", "the slump is **McDonald's own**")],
+        # case: ratio
+        mm_desc="Description: McDonald's net margin from 2010 to 2014: 20.5, 20.4, 19.8, 19.9 and 17.3 percent. Right: the two margins computed, "
+                "the dollars lost in 2014 (665 million of sales, 828 million of net income) and why: costs did not fall with sales.",
+        mm_t="Net margin = net income / sales",
+        mm_r=[("Net margin 2013", "5,586 / 28,106 = **19.9%**"), ("Net margin 2014", "4,758 / 27,441 = **17.3%**"),
+              ("Lost in 2014", "sales **−$665m**; net income **−$828m**"),
+              ("Why", "cost of goods −1.6%, SG&A **+4.3%**"),
+              ("So", "costs do not fall with sales")],
+        # case: signals
+        ms_desc="Description: customer satisfaction scores for 2015: Chick-fil-A 86, Chipotle 83, Panera 80, all limited-service restaurants 77, "
+                "Wendy's 73, Burger King 72, McDonald's 67. Right: the chain of signals from a 121-item menu to slower service, lower "
+                "satisfaction, fewer young visitors and falling sales.",
+        ms_t="Customer satisfaction 2015 (Exhibit 11, 0–100)",
+        ms_bars=[("Chick-fil-A", 86), ("Chipotle", 83), ("Panera", 80), ("All chains", 77), ("Wendy's", 73), ("Burger King", 72), ("McDonald's", 67)],
+        ms_mcd="McDonald's", ms_avg="All chains", ms_drop="−6% in a year",
+        ms_chain=[("Menu", "33 items in 1990, 121 in 2014"), ("Service", "189-second drive-through, about a minute slower than Wendy's"),
+                  ("Satisfaction", "67, last of 17 chains"), ("Visits", "19–21-year-olds −12.9% (2011–14)"), ("Sales", "−2.4% in 2014")],
+    ),
+    "es": dict(
+        xf_desc="Descripción: los tres cálculos que convierten un anexo en un diagnóstico: variación frente a una referencia, proporción (pesos y "
+                "márgenes) y señales no financieras, que juntos dan una frase de diagnóstico cuyas cifras pasan a ser la evidencia de los argumentos.",
+        xf_tab="Anexo: cifras en bruto", xf_cols=("año 1", "año 2", "plan"), xf_rows=["Ventas", "Costes", "Beneficio", "Clientes", "Plantilla"],
+        xf_check="¿unidades? ¿años? ¿fuente?",
+        xf_calcs=[("1. Variación frente a una referencia", "(nuevo − referencia) / referencia; la referencia es el año anterior, el plan, un rival o el mercado"),
+                  ("2. Proporción", "parte / total, beneficio / ventas, por tienda o por cliente: lo que los totales esconden"),
+                  ("3. Señales", "satisfacción, tiempo de servicio, quejas, rotación de personal: por qué se movió el dinero")],
+        xf_diag_t="Diagnóstico", xf_diag="dónde está el problema, de qué tamaño es y por qué, en una frase",
+        xf_ev="cada cifra calculada pasa a ser evidencia en un argumento",
+        xf_note="Transforma, nunca copies: una cifra calculada es evidencia; una copiada es decoración.",
+        dg_desc="Descripción: el diagnóstico de McDonald's construido con sus anexos como una gran cifra y sus causas. De qué tamaño: el "
+                "beneficio neto baja un 14,8 por ciento en 2014 con ventas un 2,4 por ciento más bajas. Dónde: en McDonald's, no en el mercado, "
+                "porque su acción sube un 5 por ciento frente al 36 del S&P 500. Por qué: perdió clientes (satisfacción 67, la última de 17 cadenas; "
+                "autoservicio de 189 segundos; 121 productos) y sus costes no bajaron con sus ventas (margen neto del 19,9 al 17,3 por ciento). "
+                "Abajo, el diagnóstico en una frase.",
+        dg_big=("¿De qué tamaño?", "−14,8%", "beneficio neto en 2014", "con ventas −2,4%", "variación", "blue"),
+        dg_where=("¿Dónde? En McDonald's, no en el mercado", "variación", "blue", [("Acción de McDonald's", 5), ("S&P 500", 36)], "ene. 2013 a sep. 2015"),
+        dg_why=[("¿Por qué? Perdió clientes", "señales", "green", "satisfacción 67, la última de 17 cadenas; autoservicio de 189 segundos; 121 productos en la carta"),
+                ("¿Por qué? Los costes no bajaron con las ventas", "proporción", "orange", "margen neto del 19,9% al 17,3%: perder 665 M$ de ventas costó 828 M$ de beneficio")],
+        dg_diag="**Diagnóstico:** la caída es de McDonald's: perdió clientes al perder rapidez y confianza, y sus costes no bajaron con sus ventas.",
+        mc_desc="Descripción: ventas y beneficio neto de McDonald's de 2010 a 2014 con su variación anual: ventas de 24,1; 27,0; 27,6; 28,1 y 27,4 "
+                "miles de millones de dólares; beneficio neto de 4,9; 5,5; 5,5; 5,6 y 4,8. A la derecha: 2014 frente a 2013, el resultado de 2012 "
+                "frente a su propio objetivo y la acción frente al mercado.",
+        mc_t1="Ventas, mil M$ (anexo 2)", mc_t2="Beneficio neto, mil M$",
+        mc_r=[("Frente al año anterior", "2014: ventas **−2,4%**, beneficio **−14,8%**"),
+              ("Frente a su objetivo", "2012: beneficio operativo **+1%**; meta 6–7%"),
+              ("Frente al mercado", "acción **+5%**, S&P 500 **+36%** (2013–15)"),
+              ("Por tanto", "la caída es **de McDonald's**")],
+        mm_desc="Descripción: margen neto de McDonald's de 2010 a 2014: 20,5; 20,4; 19,8; 19,9 y 17,3 por ciento. A la derecha: los dos márgenes "
+                "calculados, los dólares perdidos en 2014 (665 millones de ventas, 828 millones de beneficio neto) y el porqué: los costes no "
+                "bajaron con las ventas.",
+        mm_t="Margen neto = beneficio neto / ventas",
+        mm_r=[("Margen neto 2013", "5.586 / 28.106 = **19,9%**"), ("Margen neto 2014", "4.758 / 27.441 = **17,3%**"),
+              ("Perdido en 2014", "ventas **−665 M$**; beneficio **−828 M$**"),
+              ("Por qué", "coste de ventas −1,6%, gastos generales **+4,3%**"),
+              ("Por tanto", "los costes no bajan con las ventas")],
+        ms_desc="Descripción: índice de satisfacción del cliente de 2015: Chick-fil-A 86, Chipotle 83, Panera 80, todas las cadenas 77, Wendy's 73, "
+                "Burger King 72, McDonald's 67. A la derecha: la cadena de señales desde una carta de 121 productos hasta un servicio más lento, "
+                "menos satisfacción, menos visitas de jóvenes y ventas a la baja.",
+        ms_t="Satisfacción del cliente 2015 (anexo 11, 0–100)",
+        ms_bars=[("Chick-fil-A", 86), ("Chipotle", 83), ("Panera", 80), ("Todas", 77), ("Wendy's", 73), ("Burger King", 72), ("McDonald's", 67)],
+        ms_mcd="McDonald's", ms_avg="Todas", ms_drop="−6% en un año",
+        ms_chain=[("Carta", "33 productos en 1990, 121 en 2014"), ("Servicio", "189 segundos en el autoservicio, casi un minuto más que Wendy's"),
+                  ("Satisfacción", "67, la última de 17 cadenas"), ("Visitas", "jóvenes de 19 a 21 años −12,9% (2011–14)"), ("Ventas", "−2,4% en 2014")],
+    ),
+}
+
+
+def fig_exhibits(L):
+    """The framework alone: a raw exhibit, the three calculations and the diagnosis they give."""
+    w = WX[L]
+    s = _Svg(640, 300, w["xf_desc"])
+    # the raw table
+    s.rect(20, 30, 180, 200, fill="white", stroke="line", rx=6)
+    s.text(110, 20, w["xf_tab"], size=11, bold=True)
+    for j, c in enumerate(w["xf_cols"]):
+        s.text(108 + j * 34, 50, c, size=8.5, color="muted", bold=True)
+    for i, r in enumerate(w["xf_rows"]):
+        y = 62 + i * 32
+        s.rect(26, y, 168, 26, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=3)
+        s.text(32, y + 17, r, size=9.5, anchor="start")
+        for j in range(3):
+            s.rect(96 + j * 34, y + 9, 24 - (i + j) % 3 * 4, 8, fill="light", stroke="light", rx=2)
+    s.text(110, 250, w["xf_check"], size=10, color="muted", italic=True)
+    # the three calculations
+    tones = ["blue", "orange", "green"]
+    ys = [30, 110, 190]
+    for (t, b), y, tone in zip(w["xf_calcs"], ys, tones):
+        _xbox(s, 232, y, 226, 72, b, title=t, tone=tone, size=10, title_size=10.5)
+        s.arrow(202, 130, 230, y + 36, color="muted", sw=1.2)
+        s.arrow(459, y + 36, 486, 118, color="muted", sw=1.2)
+    _xbox(s, 488, 70, 132, 96, w["xf_diag"], title=w["xf_diag_t"], tone="solid_blue", size=10.5, title_size=12)
+    _xbox(s, 488, 186, 132, 76, w["xf_ev"], tone="grey", size=10)
+    s.arrow(554, 168, 554, 184, color="muted", sw=1.2)
+    s.text(320, 290, w["xf_note"], size=10.5, color="muted", italic=True)
+    return s.render()
+
+
+def ex_mcd_diagnosis(L):
+    """Case: McDonald's diagnosis as one big number and its drivers (how big, where, why), each tagged with the calculation behind it."""
+    w = WX[L]
+    s = _Svg(640, 304, w["dg_desc"])
+    # how big: the number
+    q, big, l1, l2, tag, tone = w["dg_big"]
+    s.rect(20, 10, 196, 208, fill="white", stroke="line", rx=8)
+    s.text(118, 34, q, size=12, bold=True)
+    s.pill(118, 44, tag, tone=tone, size=9, h=15, pad=6, anchor="middle")
+    s.text(118, 138, big, size=44, bold=True, color="red")
+    s.text(118, 166, l1, size=11)
+    s.text(118, 186, l2, size=11, color="muted")
+    # where: against the market
+    q, tag, tone, bars, period = w["dg_where"]
+    x0, x1 = 228, 620
+    s.rect(x0, 10, x1 - x0, 88, fill="white", stroke="line", rx=8)
+    s.text(x0 + 14, 30, q, size=12, bold=True, anchor="start")
+    s.pill(x1 - 12, 19, tag, tone=tone, size=9, h=15, pad=6, anchor="end")
+    bx, scale = x0 + 150, 170 / 36
+    for i, (lab, v) in enumerate(bars):
+        y = 42 + i * 21
+        s.text(bx - 8, y + 11, lab, size=10.5, anchor="end")
+        s.rect(bx, y, v * scale, 15, fill="red" if i == 0 else "muted", stroke="none", rx=2)
+        s.text(bx + v * scale + 6, y + 11.5, "+%d%%" % v, size=10.5, bold=True, anchor="start", color="red" if i == 0 else "fg")
+    s.text(x1 - 12, 90, period, size=9, color="muted", anchor="end", italic=True)
+    # why: two drivers
+    for i, (q, tag, tone, body) in enumerate(w["dg_why"]):
+        y = 106 + i * 58
+        s.rect(x0, y, x1 - x0, 54, fill=tone + "_s", stroke=tone, rx=8)
+        pw = s.pill(x1 - 12, y + 7, tag, tone=tone, size=9, h=15, pad=6, anchor="end")
+        if 14 + text_width(q, 11.5, True) + pw + 20 > x1 - x0:
+            raise ValueError("why header collides with its tag: " + q)
+        s.text(x0 + 14, y + 19, q, size=11.5, bold=True, anchor="start", color=tone)
+        lines = wrap(body, x1 - x0 - 28, 9.5)
+        if len(lines) > 2:
+            raise ValueError("why text too long: " + body)
+        s.text(x0 + 14, y + 35, lines, size=9.5, anchor="start")
+    # the sentence
+    for x in (118, 424):
+        s.arrow(x, 219, x, 236, color="muted", sw=1.3)
+    _xbox(s, 20, 238, 600, 58, w["dg_diag"], tone="solid_blue", size=11, pad=14)
+    return s.render()
+
+
+def _xbars(s, L, x0, base, vals, k, step, bw, color, title, ty, prev=None, gsize=9.5):
+    s.text(x0 - 6, ty, title, size=10.5, bold=True, anchor="start")
+    for i, (yr, v) in enumerate(zip(MCD_YEARS, vals)):
+        bx = x0 + i * step
+        h = v / 1000 * k
+        red = i == len(vals) - 1
+        c = C["red"] if red else color
+        s.rect(bx, base - h, bw, h, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(bx + bw / 2, base - h - 4, _xdec(L, v / 1000), size=10, bold=True, color="red" if red else "fg")
+        s.text(bx + bw / 2, base + 12, str(yr), size=9.5, color="muted")
+        if i:
+            g = 100 * (v / vals[i - 1] - 1)
+            s.text(bx + bw / 2, base + 24, _xpc(L, g, sign=True), size=gsize, bold=True, color="red" if g < 0 else "green")
+    s.line(x0 - 6, base, x0 + 4 * step + bw + 6, base, color="muted")
+
+
+def ex_mcd_change(L):
+    """Case: change against three references: last year, the firm's own goal, the market."""
+    w = WX[L]
+    s = _Svg(640, 300, w["mc_desc"])
+    _xbars(s, L, 36, 128, MCD_SALES, 3.3, 58, 38, C["blue"], w["mc_t1"], 18)
+    _xbars(s, L, 36, 268, MCD_NETI, 13, 58, 38, C["blue"], w["mc_t2"], 168)
+    _rows(s, 352, 26, 270, w["mc_r"], rh=46)
+    return s.render()
+
+
+def ex_mcd_ratio(L):
+    """Case: proportion; the net margin by year and why it fell in 2014."""
+    w = WX[L]
+    s = _Svg(640, 290, w["mm_desc"])
+    s.text(170, 18, w["mm_t"], size=11, bold=True)
+    base, k = 246, 9.5
+    for i, (yr, sv, nv) in enumerate(zip(MCD_YEARS, MCD_SALES, MCD_NETI)):
+        m = 100 * nv / sv
+        bx = 40 + i * 58
+        red = i == 4
+        c = C["red"] if red else C["blue"]
+        s.rect(bx, base - m * k, 40, m * k, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(bx + 20, base - m * k - 5, _xpc(L, m), size=10.5, bold=True, color="red" if red else "fg")
+        s.text(bx + 20, base + 14, str(yr), size=10, color="muted")
+    s.line(30, base, 320, base, color="muted")
+    _rows(s, 350, 26, 274, w["mm_r"], rh=46)
+    return s.render()
+
+
+def ex_mcd_signals(L):
+    """Case: non-financial signals; customer satisfaction against rivals and the chain from menu to sales."""
+    w = WX[L]
+    s = _Svg(640, 320, w["ms_desc"])
+    s.text(170, 18, w["ms_t"], size=11, bold=True)
+    x0, k = 118, 2.1
+    for i, (n, v) in enumerate(w["ms_bars"]):
+        y = 34 + i * 36
+        mcd, avg = n == w["ms_mcd"], n == w["ms_avg"]
+        c = C["red"] if mcd else (C["muted"] if avg else C["blue"])
+        s.text(x0 - 6, y + 15, n, size=10, bold=mcd, anchor="end", color="red" if mcd else "fg")
+        s.rect(x0, y + 3, v * k, 18, fill=c, stroke=c, rx=2, opacity=0.85 if not avg else 0.5)
+        s.text(x0 + v * k + 5, y + 16, str(v), size=10.5, bold=True, anchor="start", color="red" if mcd else "fg")
+        if mcd:
+            s.text(x0 + v * k + 26, y + 16, w["ms_drop"], size=10, anchor="start", color="red")
+    s.line(x0, 30, x0, 290, color="muted")
+    for i, (t, b) in enumerate(w["ms_chain"]):
+        y = 14 + i * 64
+        _xbox(s, 400, y, 220, 44, b, title=t, tone="red" if i == 4 else "orange", size=10, title_size=10.5)
+        if i:
+            s.arrow(510, y - 18, 510, y - 2, color="fg", sw=1.3)
     return s.render()

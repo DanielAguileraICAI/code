@@ -373,9 +373,9 @@ CHAPTERS = [
                "empresa <b>encajan</b> con su sector (encaje empresa-sector).",
             rule="Una empresa solo crea valor si gana más que el coste del capital que emplea.",
             fig=B.fig_val_frame("es"),
-            ft="El marco: el value stick, el beneficio económico y el encaje",
+            ft="El marco: el value stick, quién se queda el valor creado",
             side=["El value stick reparte el valor creado entre las partes; el beneficio económico pregunta si la parte de la empresa paga su capital, y el encaje, si casa con su sector."],
-            cap="Las tres pruebas de la creación de valor dibujadas sin cifras: el caso de abajo pone euros ilustrativos en cada una.",
+            cap="El value stick dibujado sin cifras: el caso de abajo pone euros ilustrativos en cada franja.",
             pts=[
                 ("Valor creado", "El valor que crea una empresa es lo que sus clientes estarían dispuestos a pagar por la oferta menos el mínimo que "
                  "aceptarían sus proveedores de insumos, trabajo y capital. Solo se mueve con dos líneas: la diferenciación sube la disposición a pagar "

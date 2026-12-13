@@ -1,4 +1,4 @@
-  Tipos de caso | las preguntas habituales del examen, cada una con su plan de respuesta [L]
+  Tipos de caso [L]
 # Un plan de respuesta por tipo de pregunta de caso. Nivel 2 = el tipo de caso; su nota = la pregunta que plantea.
 # Nivel 3 = los pasos de la respuesta, en orden: el objetivo, el análisis, la decisión, y después riesgos y próximos pasos.
 # Las herramientas solo se nombran en las notas: el mapa principal tiene cada herramienta como nodo propio.

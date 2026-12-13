@@ -2,7 +2,7 @@
 # Dos espacios por nivel. Una línea de nodo es:  Etiqueta | nota breve @step-id [L]
 # " | nota" (opcional) se dibuja más pequeña bajo la etiqueta. " @step-id" muestra el diagrama de ese paso de teoría como una
 # tarjeta tras los hijos del nodo, así que ponlo en el área cuyos hijos son las ideas que resume el diagrama.
-# Cada id de paso se enlaza una sola vez entre mega, industries y cases (los ids de u11 están en industries, los de u12 en cases).
+# Cada id de paso se enlaza una sola vez entre mega, industries y cases (los ids de u11 están en industries, los de u12 en cases, salvo u12-exhibits, que está en Cómo abordar el caso).
 # " [L]" en una rama de primer nivel la coloca a la izquierda. Las líneas que empiezan por # son comentarios.
 Análisis de un caso de empresa
   Cómo abordar el caso | ¿qué pregunta, qué herramienta, qué cifra, qué respuesta?
@@ -37,24 +37,24 @@ Análisis de un caso de empresa
         Primer sitio donde mirar | cuando una estrategia correcta no da resultados (las 7S)
       ~ Cómo encajan los niveles | cada nivel enmarca al de debajo: la cartera fija el terreno, la competitiva en qué destacar, las funciones lo cumplen; un coste que no se paga se arregla un nivel arriba
       ~ Leer el verbo | el verbo indica el nivel: entrar, comprar, salir o crecer es corporativo; competir, posicionarse o fijar el precio es competitivo; organizar, contratar, pagar o medir es funcional
-    Leer primero los anexos | tres cálculos antes de escribir una palabra @u1-exhibits %flow
-      Variación frente a una referencia | (nuevo − referencia) / referencia @u1-exhibits-f2
+    Leer primero los anexos | tres cálculos antes de escribir una palabra @u12-exhibits %flow
+      Variación frente a una referencia | (nuevo − referencia) / referencia @u12-exhibits-f2
         Año anterior | crecimiento
         Plan u objetivo | desviación
         Rival o mercado | resultado relativo
         ~ Rastrearla | la caída de una línea viene de las líneas que la causan, como en el árbol de rentabilidad
-      Proporción: pesos y márgenes | cada cifra en proporción a otra @u1-exhibits-f3
+      Proporción: pesos y márgenes | cada cifra en proporción a otra @u12-exhibits-f3
         Margen | beneficio / ventas
         Peso | cada parte / el total
         Productividad | ventas por tienda o por cliente
         ~ Por qué importa | las ventas pueden crecer mientras se estrecha el margen; los ratios hacen comparables empresas de tamaños distintos
-      Señales no financieras | se mueven antes y explican el dinero @u1-exhibits-f4
+      Señales no financieras | se mueven antes y explican el dinero @u12-exhibits-f4
         Clientes | satisfacción, quejas, cuota de mercado
         Operaciones | tiempos de servicio
         Personas | rotación de personal
         ~ Dónde sirven | evidencia para las preguntas de implantación (7S) y los indicadores del cuadro de mando integral
         ~ Sin ellas | el diagnóstico describe el síntoma, no la causa
-      De las cifras al diagnóstico | una frase: dónde, de qué tamaño y por qué @u1-exhibits-f5
+      De las cifras al diagnóstico | una frase: dónde, de qué tamaño y por qué @u12-exhibits-f5
         Dónde | el negocio, la línea o el mercado que carga con el problema
         De qué tamaño | la variación frente a la referencia correcta
         Por qué | los ratios y las señales que lo explican

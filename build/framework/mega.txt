@@ -2,7 +2,7 @@
 # Two spaces per level. A node line is:  Label | short note @step-id [L]
 # " | note" (optional) is drawn smaller under the label. " @step-id" shows that theory step's diagram as a
 # card after the node's children, so put it on the area whose children are the ideas the diagram sums up.
-# Each step id is linked once across mega, industries and cases (u11 ids live in industries, u12 in cases).
+# Each step id is linked once across mega, industries and cases (u11 ids live in industries, u12 in cases, except u12-exhibits, which sits under How to attack the case).
 # " [L]" on a first-level branch puts it on the left. Lines starting with # are comments.
 Analysing a business case
   How to attack the case | which question, which tool, which number, which answer?
@@ -37,24 +37,24 @@ Analysing a business case
         First place to look | when a sound strategy fails to deliver (the 7S)
       ~ How the levels fit | each level frames the one below: the corporate choice sets the arena, competitive strategy what to excel at, the functions deliver it; a cost that does not pay is fixed a level up
       ~ Reading the verb | the verb names the level: enter, buy, exit or grow is corporate; compete, position or set the price is competitive; organise, hire, pay or measure is functional
-    Read the exhibits first | three calculations before writing a word @u1-exhibits %flow
-      Change against a reference | (new − reference) / reference @u1-exhibits-f2
+    Read the exhibits first | three calculations before writing a word @u12-exhibits %flow
+      Change against a reference | (new − reference) / reference @u12-exhibits-f2
         Previous year | growth
         Plan or objective | variance
         Rival or market | relative performance
         ~ Trace it down | a fall in one line comes from the lines that cause it, as in the profit tree
-      Proportion: shares and margins | each figure in proportion to another @u1-exhibits-f3
+      Proportion: shares and margins | each figure in proportion to another @u12-exhibits-f3
         Margin | profit / sales
         Share | each part / the total
         Productivity | sales per store or per customer
         ~ Why it matters | sales can grow while the margin narrows; ratios make firms of different sizes comparable
-      Non-financial signals | they move first and explain the money @u1-exhibits-f4
+      Non-financial signals | they move first and explain the money @u12-exhibits-f4
         Customers | satisfaction, complaints, market share
         Operations | service times
         People | staff turnover
         ~ Where they serve | evidence for implementation questions (7S) and the indicators of the balanced scorecard
         ~ Without them | the diagnosis describes the symptom, not the cause
-      From numbers to a diagnosis | one sentence: where, how big and why @u1-exhibits-f5
+      From numbers to a diagnosis | one sentence: where, how big and why @u12-exhibits-f5
         Where | the business, line or market that carries the problem
         How big | the change against the right reference
         Why | the ratios and signals behind it

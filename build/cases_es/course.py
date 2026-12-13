@@ -12,6 +12,9 @@ TERMO = dict(
     toc="Termoibérica (caso de clase)",
     top=[9, 10],
     meta="Estrategia internacional e implantación, 10 puntos",
+    card=dict(sector="Climatización", type="Estrategia internacional e implantación",
+              brief="Un fabricante valenciano de bombas de calor entró a la vez en México, Chile y Marruecos con su modelo español, y a los dos años las tres operaciones pierden dinero.",
+              ask="¿Qué estrategia internacional, plan de implantación y sistema de control debe llevar la consejera delegada al consejo?"),
     source="El caso de clase del profesor para 2026–27, en formato de examen (empresa ficticia). Resumido con redacción propia para esta página; los anexos "
            "mantienen las cifras originales. El PDF numera las preguntas 1–7 y 9: no hay pregunta 8, y la pregunta integradora no lleva puntos impresos "
            "(las otras siete suman 9, así que se toma como 1 punto).",
@@ -271,6 +274,9 @@ MCD = dict(
     toc="McDonald's (caso de clase)",
     top=[3, 9, 6],
     meta="Análisis externo, posición competitiva, estrategia internacional, 10 puntos",
+    card=dict(sector="Comida rápida", type="Análisis externo y estrategia internacional",
+              brief="La mayor cadena de restaurantes del mundo, casi toda franquiciada, vio caer sus ventas comparables mientras los clientes pedían comida más sana y crecían rivales y apps de reparto.",
+              ask="¿Qué tendencias amenazan su ventaja y funciona su estrategia internacional?"),
     source="El caso de clase del módulo 2. Las tres preguntas de debate son las del curso; el texto del caso es un caso de escuela de negocios protegido "
            "por derechos de autor y no se reproduce. El contexto de abajo solo usa hechos públicos ampliamente conocidos; los puntos se han añadido aquí "
            "para practicar.",
@@ -352,6 +358,9 @@ BULLI = dict(
     toc="elBulli (caso de clase)",
     top=[2, 1],
     meta="Fundamentos de estrategia, misión y grupos de interés, 10 puntos",
+    card=dict(sector="Alta cocina", type="Fundamentos de estrategia y grupos de interés",
+              brief="El restaurante de Ferran Adrià, elegido varias veces el mejor del mundo, perdía dinero, vivía de libros, consultoría y licencias, y acabó convertido en fundación.",
+              ask="¿Es elBulli un negocio, qué estrategia sigue en cada nivel y adónde debería ir?"),
     source="El caso de clase del módulo 1: las preguntas son las que plantea sobre elBulli la presentación de introducción; los puntos se han añadido aquí "
            "para practicar. El contexto usa hechos públicos ampliamente difundidos.",
     context=[
@@ -430,6 +439,8 @@ SLIDES = dict(
     toc="Preguntas de las diapositivas",
     top=[3, 4],
     meta="Las preguntas tipo test y de debate que aparecen en las presentaciones, 4 puntos",
+    card=dict(type="Banco de preguntas",
+              brief="Las preguntas de test y de debate de las diapositivas de clase, cada una con su respuesta."),
     source="Preguntas que aparecen en las diapositivas del curso (unidades 2 y 3 del curso), con redacción propia. Respuestas escritas para esta página.",
     questions=[
         dict(pts=1, topic="Cadena de valor: actividades primarias",
@@ -467,6 +478,8 @@ THEORY = dict(
     toc="Repaso rápido de teoría",
     top=[2, 3, 4, 6, 7, 9, 10],
     meta="Preguntas cortas de teoría como las que el examen añade al caso, 10 puntos",
+    card=dict(type="Banco de preguntas",
+              brief="Diez preguntas cortas de definiciones y distinciones, como las de teoría que el examen añade al caso."),
     source="Preguntas nuevas escritas para esta página, basadas en las definiciones que espera el curso (misión, visión, cinco fuerzas, VRIO, estrategias "
            "genéricas, Ansoff, las cuatro estrategias internacionales, 7S, cuadro de mando integral).",
     questions=[

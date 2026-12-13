@@ -99,6 +99,12 @@ def check_cases(name, m, ids):
         if c["kind"] == "course" and not c["id"].startswith("qz-c"): E("%s: course cases need ids starting qz-c" % w)
         if c["id"] in ids: E("%s: duplicate id" % w)
         ids.add(c["id"])
+        # the card of the practice case selector (code.js): a case-book entry, short and in the same shape for every case
+        card = c.get("card") or {}
+        if not (card.get("type") and card.get("brief")): E("%s: needs card=dict(type=..., brief=...) for the case selector" % w)
+        if c.get("context") and not (card.get("sector") and card.get("ask")): E("%s: a case card needs its sector and key question (ask)" % w)
+        if len(card.get("brief", "").split()) > 35: E("%s: the card briefing is over 35 words" % w)
+        if any("·" in str(v) for v in card.values()): E("%s: a middle dot in the card" % w)
         tot = sum(q["pts"] for q in c["questions"])
         for p in c.get("context", []): check_html(w + " context", p)
         for ex in c.get("exhibits", []):

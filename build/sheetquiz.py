@@ -31,6 +31,7 @@ TXT = {
         why='<p><b>%s</b>: %s. It answers <i>“%s”</i></p><p class="ss-where">Phase %d, %s. %s, %s (course case: %s).</p>',
         dwhy='<p><b>%s</b> (%s): %s. Wins by: %s. Main risk: %s. It answers <i>“%s”</i> Examples: %s.</p>',
         phase="%d. %s: <i>%s</i>", src="Study sheet, %s: %s",
+        card=dict(type="Question bank", brief="Choice questions built from the study sheet: which tool answers a question, what it means and its phase."),
     ),
     "es": dict(
         title="Ficha de estudio: herramientas, definiciones y fases",
@@ -45,6 +46,7 @@ TXT = {
         why='<p><b>%s</b>: %s. Responde a <i>«%s»</i></p><p class="ss-where">Fase %d, %s. %s, %s (caso del curso: %s).</p>',
         dwhy='<p><b>%s</b> (%s): %s. Gana con: %s. Riesgo principal: %s. Responde a <i>«%s»</i> Ejemplos: %s.</p>',
         phase="%d. %s: <i>%s</i>", src="Ficha de estudio, %s: %s",
+        card=dict(type="Banco de preguntas", brief="Preguntas tipo test sacadas de la ficha: qué herramienta responde a cada pregunta, qué significa y en qué fase va."),
     ),
 }
 
@@ -178,7 +180,7 @@ def case(lang="en", steps=None):
         qs = [q for q in qs if q["step"] in steps]
     units = sorted({int(re.match(r"u(\d+)-", q["step"]).group(1)) for q in qs})
     return dict(id="qz-sheet", kind="sheet", order=99, title=TXT[lang]["title"], toc=TXT[lang]["title"], top=units,
-                meta=TXT[lang]["meta"] % len(qs), questions=qs)
+                meta=TXT[lang]["meta"] % len(qs), card=TXT[lang]["card"], questions=qs)
 
 
 if __name__ == "__main__":

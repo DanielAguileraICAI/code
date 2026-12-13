@@ -1,4 +1,4 @@
-  Case types | the usual exam questions, each as an answer plan [L]
+  Case types [L]
 # One answer plan per kind of case question. Level 2 = the case type, its note = the question it asks.
 # Level 3 = the steps of the answer, in order: the goal, the analysis, the decision, then risks and next steps.
 # Tools are only named in notes: the main map holds each tool as its own node.

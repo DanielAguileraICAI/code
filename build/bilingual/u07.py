@@ -1425,3 +1425,266 @@ def ex_restr_exits(L):
             s.box(x, 80 + j * (hh + 6), 200, hh, _usd_fill(L, d), title=it, tone=tone, size=9.5, title_size=10, pad=6)
     s.box(14, 278, 612, 40, w["ex_rule"], tone="grey", size=10.5)
     return s.render()
+
+
+# ====================================================================== tool slides (Herramientas): one figure per sheet item
+# tl_<key> = (tool name, one-line subtitle: what the tool does). Each tool_<key>(L) is the slide figure, no company.
+# Unified tool style: margins 20/16, headings 12 bold in the block's tone, body 10.5, secondary 10 muted, boxes rx 7 with a
+# 1.2 stroke, muted arrows; no title, subtitle or reading line inside the svg (the slide and its how-to carry them).
+W["en"].update(
+    tl_ansoff=("Ansoff matrix", "Crosses existing or new products with existing or new markets to name four directions of growth, "
+                                "from expansion to diversification."),
+    tl_integration=("Vertical integration", "Decides how much of the product's whole chain, from inputs to the final customer, the firm "
+                                            "should run itself, by weighing the cost of the market against the cost of doing it inside."),
+    tl_diversification=("Diversification", "Adds businesses that are worth more together, through links between them (related) or "
+                                           "through what the corporate parent adds (unrelated)."),
+    ta_x="Product", ta_y="Market", ta_ticks=["Existing", "New"], ta_risk="risk",
+    ta_cells=[("1. Market penetration", "more share, more use per customer", 1, "green"),
+              ("2. Product development", "new or improved products", 2, "blue"),
+              ("3. Market development", "new segments, channels or countries", 2, "blue"),
+              ("4. Diversification", "related to today's business or not", 3, "orange")],
+    ta_bar=["today", "gap"], ta_target="target", ta_exp="expansion",
+    ta_f="growth gap = target − today − (1 + 2 + 3)",
+    ta_desc="Description: the Ansoff matrix, existing or new product across, existing or new market down: 1, market penetration, lowest "
+            "risk; 2, product development, and 3, market development, middle risk; 4, diversification, highest risk. Below, the growth "
+            "gap: today plus what cells 1, 2 and 3 add (expansion) falls short of the target; an arrow from cell 4 points at the gap.",
+    ti_chain_t="Value system", ti_chain=["Suppliers", "The firm", "Distributors", "Customers"],
+    ti_back="backward", ti_fwd="forward",
+    ti_cost_t="Full cost of each option",
+    ti_buy=["market price", "transaction costs"], ti_make=["own cost", "administration costs"],
+    ti_zones=["buy from the market", "in-between form", "integrate: make inside"],
+    ti_str_t="Strategic side", ti_str=["protects a source of advantage", "only ties up capital"],
+    ti_desc="Description: the value system, suppliers, the firm, distributors and customers, with backward integration towards the "
+            "suppliers and forward integration towards the distributors. Below, the full cost of each option: market price plus "
+            "transaction costs stands on 'buy from the market', own cost plus administration costs on 'integrate: make inside', with the "
+            "in-between form between them; here buying costs more, so integrating wins. Right, the strategic side: owning the activity "
+            "either protects a source of advantage or only ties up capital.",
+    td_rel=("Related", "synergy from a shared resource"), td_unrel=("Unrelated", "no operating links"),
+    td_scope=("Economies of scope", "one resource, several businesses"),
+    td_power=("Market power", "joint bargaining"),
+    td_links=["brand", "channel"], td_biz=["A", "B", "C"], td_ubiz=["X", "Y", "Z"],
+    td_centre="Corporate parent", td_roles=["central functions", "restructuring", "allocating cash"],
+    td_test_t="The three tests (1 + 1 > 2)",
+    td_test=["an attractive industry", "an entry cost below the value created", "a business better off inside"],
+    td_desc="Description: left, related diversification: businesses A, B and C linked side by side by a shared brand and channel, the "
+            "synergy being economies of scope and market power. Right, unrelated diversification: businesses X, Y and Z with no operating "
+            "links, joined only from above by the corporate parent through central functions, restructuring and allocating cash. Both "
+            "lead to the three tests: an attractive industry, an entry cost below the value created, a business better off inside.",
+)
+W["es"].update(
+    tl_ansoff=("Matriz de Ansoff", "Cruza productos y mercados, actuales o nuevos, para nombrar cuatro direcciones de crecimiento, "
+                                   "de la expansión a la diversificación."),
+    tl_integration=("Integración vertical", "Decide qué parte de la cadena completa del producto, de los insumos al cliente final, "
+                                            "lleva la propia empresa, pesando lo que cuesta usar el mercado frente a hacerlo dentro."),
+    tl_diversification=("Diversificación", "Añade negocios que valen más juntos, por los vínculos entre ellos (relacionada) o por lo "
+                                           "que aporta el centro corporativo (no relacionada)."),
+    ta_x="Producto", ta_y="Mercado", ta_ticks=["Existente", "Nuevo"], ta_risk="riesgo",
+    ta_cells=[("1. Penetración en el mercado", "más cuota, más uso por cliente", 1, "green"),
+              ("2. Desarrollo de productos", "productos nuevos o mejorados", 2, "blue"),
+              ("3. Desarrollo de mercados", "segmentos, canales o países nuevos", 2, "blue"),
+              ("4. Diversificación", "relacionada o no con el negocio actual", 3, "orange")],
+    ta_bar=["hoy", "brecha"], ta_target="objetivo", ta_exp="expansión",
+    ta_f="brecha de crecimiento = objetivo − hoy − (1 + 2 + 3)",
+    ta_desc="Descripción: la matriz de Ansoff, producto existente o nuevo en horizontal y mercado existente o nuevo en vertical: 1, "
+            "penetración en el mercado, el menor riesgo; 2, desarrollo de productos, y 3, desarrollo de mercados, riesgo medio; 4, "
+            "diversificación, el mayor riesgo. Debajo, la brecha de crecimiento: hoy más lo que aportan las celdas 1, 2 y 3 (expansión) "
+            "no llega al objetivo; una flecha de la celda 4 apunta a la brecha.",
+    ti_chain_t="Sistema de valor", ti_chain=["Proveedores", "La empresa", "Distribuidores", "Clientes"],
+    ti_back="hacia atrás", ti_fwd="hacia delante",
+    ti_cost_t="Coste completo de cada opción",
+    ti_buy=["precio de mercado", "costes de transacción"], ti_make=["coste propio", "costes de administración"],
+    ti_zones=["comprar en el mercado", "fórmula intermedia", "integrar: hacer dentro"],
+    ti_str_t="Parte estratégica", ti_str=["protege una fuente de ventaja", "o solo inmoviliza capital"],
+    ti_desc="Descripción: el sistema de valor, proveedores, la empresa, distribuidores y clientes, con la integración hacia atrás hacia "
+            "los proveedores y hacia delante hacia los distribuidores. Debajo, el coste completo de cada opción: precio de mercado más "
+            "costes de transacción sobre «comprar en el mercado», coste propio más costes de administración sobre «integrar: hacer "
+            "dentro», y la fórmula intermedia entre ambas; aquí comprar cuesta más, así que gana integrar. A la derecha, la parte "
+            "estratégica: poseer la actividad protege una fuente de ventaja o solo inmoviliza capital.",
+    td_rel=("Relacionada", "sinergia de un recurso compartido"), td_unrel=("No relacionada", "sin vínculos operativos"),
+    td_scope=("Economías de alcance", "un recurso, varios negocios"),
+    td_power=("Poder de mercado", "negociación conjunta"),
+    td_links=["marca", "canal"], td_biz=["A", "B", "C"], td_ubiz=["X", "Y", "Z"],
+    td_centre="Centro corporativo", td_roles=["funciones centrales", "reestructuración", "repartir la caja"],
+    td_test_t="Las tres pruebas (1 + 1 > 2)",
+    td_test=["sector atractivo", "coste de entrada menor que el valor creado", "un negocio que esté mejor dentro"],
+    td_desc="Descripción: a la izquierda, la diversificación relacionada: los negocios A, B y C unidos entre sí por una marca y un canal "
+            "compartidos; la sinergia son economías de alcance y poder de mercado. A la derecha, la no relacionada: los negocios X, Y y Z "
+            "sin vínculos operativos, unidos solo desde arriba por el centro corporativo mediante funciones centrales, reestructuración y "
+            "repartir la caja. Ambas llevan a las tres pruebas: sector atractivo, coste de entrada menor que el valor creado y un negocio "
+            "que esté mejor dentro.",
+)
+
+# the unified tool style
+_TS = dict(head=12, body=10.5, sec=10, rx=7, sw=1.2, arrow=1.4)
+MATRIX = (104, 16, 516, 200, 6)          # x, y, width, height, gap: the same on every tool matrix
+
+
+def _para(s, x, y, text, width, size=10.5, color="fg", anchor="start", bold=False, lh=1.25):
+    """Wrapped text from baseline y (wrap a little narrow: the browser font runs wider than the estimate). Returns the next baseline."""
+    from svg import wrap
+    lines = wrap(text, width * 0.92, size, bold)
+    s.text(x, y, "\n".join(lines), size=size, color=color, anchor=anchor, bold=bold, lh=lh)
+    return y + len(lines) * size * lh
+
+
+def _tbox(s, x, y, w, h, tone):
+    """A tool-style box: rx 7, tinted fill, 1.2 stroke in the tone."""
+    if tone == "grey":
+        s.rect(x, y, w, h, fill="grey", stroke="line", rx=_TS["rx"], sw=_TS["sw"])
+    else:
+        s.rect(x, y, w, h, fill=tone + "_s", stroke=tone, rx=_TS["rx"], sw=_TS["sw"])
+
+
+def _axes(s, xt, xticks, yt, yticks):
+    """Matrix axes in the unified place: x ticks and title below, y ticks left and the y title rotated. Returns the cell size."""
+    x, y, w, h, g = MATRIX
+    cw, ch = (w - g) / 2, (h - g) / 2
+    for i, t in enumerate(xticks):
+        s.text(x + i * (cw + g) + cw / 2, y + h + 16, t, size=10, color="muted")
+    s.text(x + w / 2, y + h + 32, xt, size=10, color="muted", bold=True)
+    for i, t in enumerate(yticks):
+        s.text(x - 8, y + i * (ch + g) + ch / 2, t, size=10, color="muted", anchor="end", valign="middle")
+    s.vtext(x - 76, y + h / 2, yt, size=10, color="muted", bold=True)
+    return cw, ch
+
+
+def tool_ansoff(L):
+    """Tool slide: the four cells with their risk, and under them the growth gap that the three expansion cells leave for cell 4."""
+    w = W[L]
+    s = Svg(640, 352, w["ta_desc"])
+    cw, ch = _axes(s, w["ta_x"], w["ta_ticks"], w["ta_y"], w["ta_ticks"])
+    X0, Y0, _, _, g = MATRIX
+    pos = [(X0, Y0), (X0 + cw + g, Y0), (X0, Y0 + ch + g), (X0 + cw + g, Y0 + ch + g)]
+    for (x, y), (t, d, risk, tone) in zip(pos, w["ta_cells"]):
+        _tbox(s, x, y, cw, ch, tone)
+        s.text(x + 14, y + 26, t, size=_TS["head"], bold=True, color=tone, anchor="start")
+        _para(s, x + 14, y + 47, d, cw - 28)
+        for i in range(3):
+            cx = x + cw - 18 - (2 - i) * 12
+            s.circle(cx, y + ch - 16, 4.2, tone=tone if i >= risk else "white", fill=C[tone] if i < risk else None, sw=1.2,
+                     stroke=C[tone])
+        s.text(x + cw - 50, y + ch - 12.5, w["ta_risk"], size=10, color="muted", anchor="end")
+    # the growth gap
+    by, bh = 270, 26
+    segs = [(X0, 284, "grey", w["ta_bar"][0]), (284, 344, "green", "1"), (344, 398, "blue", "2"), (398, 448, "blue", "3"),
+            (448, 620, "orange", w["ta_bar"][1])]
+    for a, b, tone, lab in segs:
+        if tone == "orange":
+            s.rect(a, by, b - a, bh, fill="orange_s", stroke="orange", rx=3, sw=1.2, dash="4 3")
+        elif tone == "grey":
+            s.rect(a, by, b - a, bh, fill="grey", stroke="line", rx=3, sw=1.2)
+        else:
+            s.rect(a, by, b - a, bh, fill=tone + "_s", stroke=tone, rx=3, sw=1.2)
+        s.text((a + b) / 2, by + bh / 2, lab, size=_TS["body"], color=tone if tone != "grey" else "fg", bold=tone != "grey",
+               valign="middle")
+    s.text(620, by - 8, w["ta_target"], size=10, color="muted", anchor="end")
+    c4x = 530
+    s.arrow(c4x, Y0 + 2 * ch + g + 4, c4x, by - 4, color="muted", sw=_TS["arrow"])
+    s.path("M284,%s V%s H448 V%s" % (by + bh + 4, by + bh + 9, by + bh + 4), color="muted", sw=1.2)
+    s.text(366, by + bh + 22, w["ta_exp"], size=10, color="muted")
+    s.text(X0 + 258, by + bh + 42, w["ta_f"], size=_TS["body"], color="fg")
+    return s.render()
+
+
+def tool_integration(L):
+    """Tool slide: the value system with the two directions; the full cost of buying against making, standing on the three outcomes;
+    and the strategic side."""
+    from svg import wrap
+    w = W[L]
+    s = Svg(640, 306, w["ti_desc"])
+    s.text(20, 28, w["ti_chain_t"], size=_TS["head"], bold=True, color="blue", anchor="start")
+    bw, gap, cy0, chh = 120, 40, 40, 36
+    xs = [20 + i * (bw + gap) for i in range(4)]
+    for i, (x, t) in enumerate(zip(xs, w["ti_chain"])):
+        if i == 1:
+            s.rect(x, cy0, bw, chh, fill="blue", stroke="blue", rx=_TS["rx"], sw=_TS["sw"])
+            s.text(x + bw / 2, cy0 + chh / 2, t, size=_TS["body"], bold=True, color="#ffffff", valign="middle")
+        else:
+            _tbox(s, x, cy0, bw, chh, "grey")
+            s.text(x + bw / 2, cy0 + chh / 2, t, size=_TS["body"], valign="middle")
+        if i:
+            s.arrow(x - gap + 4, cy0 + chh / 2, x - 4, cy0 + chh / 2, color="muted", sw=_TS["arrow"])
+    fb = cy0 + chh + 4
+    s.arrow(xs[1] + 30, fb, xs[0] + bw / 2, fb, color="muted", sw=_TS["arrow"], curve=-28)
+    s.arrow(xs[1] + bw - 30, fb, xs[2] + bw / 2, fb, color="muted", sw=_TS["arrow"], curve=28)
+    s.text((xs[1] + 30 + xs[0] + bw / 2) / 2, fb + 30, w["ti_back"], size=_TS["body"], bold=True)
+    s.text((xs[1] + bw - 30 + xs[2] + bw / 2) / 2, fb + 30, w["ti_fwd"], size=_TS["body"], bold=True)
+    # the full cost of each option, standing on the outcome it leads to
+    hy = 152
+    s.text(20, hy, w["ti_cost_t"], size=_TS["head"], bold=True, color="blue", anchor="start")
+    zy, zh = 256, 34
+    zones = [(20, 144, "grey"), (148, 272, "grey"), (276, 400, "green")]
+    for (a, b, tone), t in zip(zones, w["ti_zones"]):
+        _tbox(s, a, zy, b - a, zh, tone)
+        n = len(wrap(t, (b - a - 12) * 0.92, _TS["body"]))
+        _para(s, (a + b) / 2, zy + zh / 2 + 4 - (n - 1) * 6.5, t, b - a - 12, anchor="middle", lh=1.2,
+              color="green" if tone == "green" else "fg", bold=tone == "green")
+    base, sw_ = zy - 6, 92
+    tops = []
+    for cx, labs, (v1, v2) in ((82, w["ti_buy"], (40, 44)), (338, w["ti_make"], (40, 30))):
+        x = cx - sw_ / 2
+        s.rect(x, base - v1, sw_, v1, fill="grey", stroke="line", rx=3, sw=1.2)
+        s.rect(x, base - v1 - v2, sw_, v2, fill="orange_s", stroke="orange", rx=3, sw=1.2)
+        for lab, mid in ((labs[0], base - v1 / 2), (labs[1], base - v1 - v2 / 2)):
+            n = len(wrap(lab, (sw_ - 8) * 0.92, _TS["body"]))
+            _para(s, cx, mid + 4 - (n - 1) * 6.5, lab, sw_ - 8, anchor="middle", lh=1.2)
+        tops.append(base - v1 - v2)
+    # the make level carried across: buying costs more here
+    s.line(82 + sw_ / 2 + 4, tops[1], 338 - sw_ / 2 - 4, tops[1], color="muted", sw=1.2, dash="4 3")
+    # the strategic side
+    sx = 436
+    s.text(sx, hy, w["ti_str_t"], size=_TS["head"], bold=True, color="blue", anchor="start")
+    for k, (ic, tone, t) in enumerate((("check", "green", w["ti_str"][0]), ("cross", "red", w["ti_str"][1]))):
+        y = hy + 34 + k * 44
+        s.icon(ic, sx + 9, y - 4, size=18, color=tone)
+        _para(s, sx + 26, y, t, 620 - sx - 26, lh=1.2)
+    return s.render()
+
+
+def tool_diversification(L):
+    """Tool slide: related (businesses linked side by side, synergy from scope and market power) against unrelated (no operating
+    links, the corporate parent above), both leading to the three tests."""
+    w = W[L]
+    s = Svg(640, 308, w["td_desc"])
+    from svg import text_width
+    for x, (t, d), tone in ((20, w["td_rel"], "blue"), (340, w["td_unrel"], "purple")):
+        s.text(x, 28, t, size=_TS["head"], bold=True, color=tone, anchor="start")
+        s.text(x + text_width(t, 12, True) * 1.06 + 8, 28, d, size=10, color="muted", anchor="start")
+    top, bot, cy, r = 40, 118, 164, 22
+    bxs = [60, 170, 280]
+    for (t, d), x in ((w["td_scope"], 20), (w["td_power"], 174)):
+        _tbox(s, x, top, 146, bot - top, "green")
+        yy = _para(s, x + 73, top + 24, t, 136, size=_TS["head"], bold=True, color="green", anchor="middle")
+        _para(s, x + 73, yy + 2, d, 136, size=10, color="muted", anchor="middle")
+    for k, lab in enumerate(w["td_links"]):
+        x1, x2 = bxs[k] + r + 4, bxs[k + 1] - r - 4
+        s.line(x1, cy, x2, cy, color="blue", sw=4)
+        s.text((x1 + x2) / 2, cy + 18, lab, size=10, color="muted")
+        s.arrow((x1 + x2) / 2, bot + 4, (x1 + x2) / 2, cy - 7, color="muted", sw=_TS["arrow"])
+    for x, t in zip(bxs, w["td_biz"]):
+        s.circle(x, cy, r, tone="blue", text=t, size=12, bold=True, sw=1.2)
+    cx0, cw0 = 340, 280
+    _tbox(s, cx0, top, cw0, bot - top, "purple")
+    s.text(cx0 + cw0 / 2, top + 22, w["td_centre"], size=_TS["head"], bold=True, color="purple")
+    uxs = [387, 480, 573]
+    for x, t in zip(uxs, w["td_roles"]):
+        _para(s, x, top + 46, t, 88, anchor="middle", lh=1.15)
+    for x, t in zip(uxs, w["td_ubiz"]):
+        s.arrow(x, bot + 4, x, cy - r - 4, color="muted", sw=_TS["arrow"])
+        s.circle(x, cy, r, tone="purple", text=t, size=12, bold=True, sw=1.2)
+    for k in range(2):
+        x1, x2 = uxs[k] + r + 4, uxs[k + 1] - r - 4
+        s.line(x1, cy, x2, cy, color="line", sw=1.2, dash="3 3")
+        m = (x1 + x2) / 2
+        s.line(m - 4, cy - 4, m + 4, cy + 4, color="red", sw=1.6)
+        s.line(m + 4, cy - 4, m - 4, cy + 4, color="red", sw=1.6)
+    ty, th_ = 218, 74
+    _tbox(s, 20, ty, 600, th_, "blue")
+    for x in (bxs[1], uxs[1]):
+        s.arrow(x, cy + r + 4, x, ty - 4, color="muted", sw=_TS["arrow"])
+    s.text(34, ty + 22, w["td_test_t"], size=_TS["head"], bold=True, color="blue", anchor="start")
+    for k, t in enumerate(w["td_test"]):
+        x = 34 + k * 196
+        s.icon("check", x + 9, ty + 46, size=18, color="green")
+        _para(s, x + 24, ty + 50, t, 166, lh=1.2)
+    return s.render()

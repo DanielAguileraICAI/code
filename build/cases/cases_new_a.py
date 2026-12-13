@@ -196,7 +196,10 @@ BRUMA = dict(
     title="Bruma Café: squeezed in the middle",
     toc="Bruma Café",
     top=[6, 3],
-    meta="Competitive strategy, 10 points, about 90 minutes",
+    meta="Competitive strategy, 10 points, about 3 hours",
+    card=dict(sector="Coffee shops", type="Competitive strategy",
+              brief="A Spanish chain of 104 coffee shops is caught between cheap bakery chains and specialty roasters, with costs rising and EBITDA far below plan.",
+              ask="Cheaper, more premium or a place to work: which strategy gives a lasting advantage?"),
     source=SRC,
     context=[
         P("<b>1. From one café to 120.</b> Bruma Café opened its first café in 2011 on a corner of Zaragoza's university district. Its founder, "
@@ -484,7 +487,10 @@ NORDVIA = dict(
     title="Nordvía Bikes: going abroad",
     toc="Nordvía Bikes",
     top=[9, 5],
-    meta="International strategy, 10 points, about 90 minutes",
+    meta="International strategy, 10 points, about 3 hours",
+    card=dict(sector="E-bikes", type="International strategy",
+              brief="A Basque e-bike maker with its own batteries sees the Iberian market stall. Its board wants 35% of revenue from abroad by 2030.",
+              ask="Which countries to enter, in what order and with which entry mode?"),
     source=SRC,
     context=[
         P("<b>1. Basque e-bikes since 2013.</b> Nordvía Bikes was founded in Vitoria-Gasteiz in 2013 by Josu Arana, an electronics engineer who had "
@@ -749,7 +755,10 @@ CENDAL = dict(
     title="Grupo Cendal: what to keep, what to sell",
     toc="Grupo Cendal",
     top=[4, 7],
-    meta="Internal analysis and portfolio, 10 points, about 90 minutes",
+    meta="Internal analysis and portfolio, 10 points, about 3 hours",
+    card=dict(sector="Fashion retail", type="Internal analysis and portfolio",
+              brief="The five businesses of a family fashion group from Sabadell ask for €93m of investment, but a bond due in 2028 leaves little cash to share.",
+              ask="Which businesses to invest in, which to hold for cash and which to sell or restructure?"),
     source=SRC,
     context=[
         P("<b>1. A Sabadell textile family.</b> Grupo Cendal began in 1968 as a weaving mill in Sabadell, the textile town north of Barcelona. In the "
@@ -1007,7 +1016,10 @@ OLLA = dict(
     title="Olla Viva: pivot or persevere",
     toc="Olla Viva",
     top=[2, 5],
-    meta="Lean Startup and unit economics, 10 points, about 90 minutes",
+    meta="Lean Startup and unit economics, 10 points, about 3 hours",
+    card=dict(sector="Meal delivery", type="Lean Startup and unit economics",
+              brief="A Madrid start-up selling home-cooked meals in jars stopped growing at home delivery, while a pilot with office fridges takes off and cash runs low.",
+              ask="Persevere with home subscriptions, pivot to offices, or try both?"),
     source=SRC,
     context=[
         P("<b>1. Two engineers and a borrowed kitchen.</b> Irene Salvat and Pablo Mena, two industrial engineers who had shared a flat in Madrid, "
@@ -1227,7 +1239,10 @@ BRIO = dict(
     title="Brío Fitness: the price war",
     toc="Brío Fitness",
     top=[5, 6],
-    meta="Profitability and cost strategy, 10 points, about 90 minutes",
+    meta="Profitability and cost strategy, 10 points, about 3 hours",
+    card=dict(sector="Gyms", type="Profitability and cost strategy",
+              brief="A budget gym chain is hit by the market leader's price cut and by rising energy and rents, with a bank covenant at stake.",
+              ask="Match the price cut, trade up with Brío Plus or cut costs with Brío Lean?"),
     source=SRC,
     context=[
         P("<b>1. Gyms without frills.</b> Brío Fitness opened its first gym in Valencia in 2016. Its founders, Andrés Vidal and Sonia Llorca, two "

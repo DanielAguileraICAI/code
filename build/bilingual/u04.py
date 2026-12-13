@@ -165,17 +165,24 @@ W = {
         im_desc="Description: on the left, the pieces of Inditex's model, each of which a rival could copy; in the middle, their combination; on "
                 "the right, why the whole is hard to imitate: path dependence, causal ambiguity, social complexity, and an organisation built to use it.",
         # ---- benchmarking framework
-        bf_steps=["1. Choose the process and its KPI", "2. Find the best: rival, own unit or other industry", "3. Measure the gap, in €",
-                  "4. Understand how they achieve it", "5. Adapt to your chain, set a dated target, track"],
-        bf_steps_t="Five steps", bf_repeat="repeat",
-        bf_refs_t="Three kinds of reference",
-        bf_refs=[("Competitive", "the best direct rival"), ("Internal", "the best unit, plant or country of the group"),
-                 ("Functional", "the best at that function, in any industry")],
-        bf_gap=("Value the gap", "gap in € = (best's KPI − ours) × the volume it applies to × € per unit of KPI"),
-        bf_learn=("Learn how, then adapt", "the result comes from a system: understand it and adapt it to your own chain; it is not imitation or plagiarism"),
-        bf_info="Getting the data: pay for it, an alliance with mutual exchange, a merger, or hiring people or advisers who know the other firm.",
-        bf_desc="Description: benchmarking as a framework: five steps in a loop on the left; on the right, the three kinds of reference, how to value "
-                "the gap in euros and the rule to learn and adapt rather than copy.",
+        bf_steps=["1. Choose the process and its KPI", "2. Find the best", "3. Measure the gap in €", "4. Understand how they do it",
+                  "5. Adapt and track"],
+        bf_loop="repeat: the best keeps moving",
+        bf_kpi_lead="For example:", bf_kpi_ex=["lead time", "cost per unit", "% sold at full price"],
+        bf_kpi_rule="Pick it because it moves the margin, not because its data is easy to get.",
+        bf_refs=[("Functional:", "the best at that function, in any industry; often the biggest leaps"),   # outer band to inner
+                 ("Competitive:", "the best direct rival, from the same strategic group"),
+                 ("Internal:", "the best unit, plant or country of the group; data at hand")],
+        bf_data_t="Data on a firm outside the group:", bf_data=["buy the data", "swap in an alliance", "merger", "hire people who know the firm"],
+        bf_gap=["best's KPI\n− ours", "volume it\napplies to", "€ per unit\nof KPI", "gap in €\na year"],
+        bf_gap_note="In euros the gap says whether it is worth closing and which to close first.",
+        bf_learn=(("What shows", "the result and a few loose practices"), "why?", ("What produces it", "a system of processes, people and routines")),
+        bf_adapt=[("Copy only what shows: it adds cost and the gap stays open", "red"),
+                  ("Adapt the system to your own chain, resources and customers, with a target, a date and an owner", "green")],
+        bf_desc="Description: benchmarking in five steps from top to bottom, each with its detail on the right: the KPI to choose; the three kinds "
+                "of reference, from your own group out to any industry, and how to get data from outside the group; the gap in euros as the "
+                "product of three factors; what shows against the system that produces it; and adapting rather than copying. An arrow runs back "
+                "from step 5 to step 1 because the best keeps moving.",
         # ---- benchmarking KPIs (case)
         bk_t="A mid-market chain against Inditex (illustrative figures)",
         bk_ref=("Reference chosen", "Inditex: the best of the chain's strategic group (competitive)"),
@@ -448,17 +455,24 @@ W = {
         im_desc="Descripción: a la izquierda, las piezas del modelo de Inditex, cada una de las cuales un rival podría copiar; en el centro, su "
                 "combinación; a la derecha, por qué el conjunto es difícil de imitar: dependencia de la trayectoria, ambigüedad causal, complejidad "
                 "social y una organización hecha para usarlo.",
-        bf_steps=["1. Elegir el proceso y su KPI", "2. Encontrar al mejor: rival, unidad propia u otro sector", "3. Medir la brecha, en €",
-                  "4. Entender cómo lo consigue", "5. Adaptar a la propia cadena, fijar objetivo con fecha, seguir"],
-        bf_steps_t="Cinco pasos", bf_repeat="repetir",
-        bf_refs_t="Tres tipos de referencia",
-        bf_refs=[("Competitivo", "el mejor rival directo"), ("Interno", "la mejor unidad, planta o país del grupo"),
-                 ("Funcional", "el mejor en esa función, de cualquier sector")],
-        bf_gap=("Valorar la brecha", "brecha en € = (KPI del mejor − el nuestro) × el volumen al que se aplica × € por unidad de KPI"),
-        bf_learn=("Aprender cómo, después adaptar", "el resultado sale de un sistema: entenderlo y adaptarlo a la propia cadena; no es imitación ni plagio"),
-        bf_info="Cómo obtener los datos: pagarlos, una alianza con intercambio mutuo, una fusión, o contratar personas o asesores que conozcan a la otra empresa.",
-        bf_desc="Descripción: el benchmarking como marco: cinco pasos en un ciclo a la izquierda; a la derecha, los tres tipos de referencia, cómo "
-                "valorar la brecha en euros y la regla de aprender y adaptar en lugar de copiar.",
+        bf_steps=["1. Elegir el proceso y su KPI", "2. Encontrar al mejor", "3. Medir la brecha en €", "4. Entender cómo lo consigue",
+                  "5. Adaptar y seguir"],
+        bf_loop="repetir: el mejor sigue avanzando",
+        bf_kpi_lead="Por ejemplo:", bf_kpi_ex=["plazo de entrega", "coste por unidad", "% vendido sin rebaja"],
+        bf_kpi_rule="Se elige porque mueve el margen, no porque sea fácil conseguir sus datos.",
+        bf_refs=[("Funcional:", "el mejor en esa función, de cualquier sector; los mayores saltos"),   # banda exterior a interior
+                 ("Competitivo:", "el mejor rival directo, del mismo grupo estratégico"),
+                 ("Interno:", "la mejor unidad, planta o país del grupo; datos a mano")],
+        bf_data_t="Datos de una empresa de fuera del grupo:", bf_data=["pagarlos", "alianza con intercambio", "fusión", "contratar a quien la conozca"],
+        bf_gap=["KPI del mejor\n− el nuestro", "volumen al\nque se aplica", "€ por unidad\nde KPI", "brecha en €\nal año"],
+        bf_gap_note="En euros, la brecha dice si merece la pena cerrarla y cuál cerrar primero.",
+        bf_learn=(("Lo que se ve", "el resultado y alguna práctica suelta"), "¿por qué?", ("Lo que lo produce", "un sistema de procesos, personas y rutinas")),
+        bf_adapt=[("Copiar solo lo que se ve: añade coste y la brecha sigue abierta", "red"),
+                  ("Adaptar el sistema a la propia cadena, recursos y clientes, con objetivo, fecha y responsable", "green")],
+        bf_desc="Descripción: el benchmarking en cinco pasos de arriba abajo, cada uno con su detalle a la derecha: el KPI que se elige; los tres "
+                "tipos de referencia, del propio grupo a cualquier sector, y cómo conseguir datos de fuera del grupo; la brecha en euros como "
+                "producto de tres factores; lo que se ve frente al sistema que lo produce; y adaptar en lugar de copiar. Una flecha vuelve del "
+                "paso 5 al 1 porque el mejor sigue avanzando.",
         bk_t="Una cadena de gama media frente a Inditex (cifras ilustrativas)",
         bk_ref=("Referencia elegida", "Inditex: el mejor del grupo estratégico de la cadena (competitivo)"),
         bk_ref2=("También útil", "la mejor tienda de la propia cadena (interno); un líder logístico de otro sector (funcional)"),
@@ -888,24 +902,113 @@ def ex_vrio_inimit(L):
 
 # ------------------------------------------------------------------ 4.4 benchmarking
 def fig_bm_frame(L):
-    """The framework: five steps, three kinds of reference, the gap valued in euros."""
+    """The framework as five rows, top to bottom. Each row is a step (blue tab on the left) fused to the panel that explains it:
+    1 example KPIs and the rule for picking one; 2 the three kinds of reference as nested scopes (own group inside the industry inside
+    any industry) and how to get data from outside the group; 3 the gap in € as a product of three factors; 4 what shows against the
+    system that produces it; 5 copy (no) against adapt (yes). Steps flow down; one arrow runs from step 5's edge back to step 1's."""
+    from svg import esc
     w = W[L]
-    s = Svg(640, 320, w["bf_desc"])
-    s.text(105, 16, w["bf_steps_t"], size=11.5, bold=True)
-    for i, t in enumerate(w["bf_steps"]):
-        y = 26 + i * 58
-        s.box(10, y, 190, 38, t, tone="blue" if i != 2 else "solid_blue", size=10.5)
+    s = Svg(640, 100, w["bf_desc"])
+    LX, SX, SW, PX, PX1, CX0, CX1, GAP = 34, 44, 128, 166, 620, 184, 608, 20   # loop line, step tab, panel, panel content
+    CW, BODY, SEC, HEAD, CH, PAD = CX1 - CX0, 10.5, 10, 12, 19, 11
+
+    def fits(text, width, size, bold=False):
+        if text_width(text, size, bold) > width * WRAP:
+            raise ValueError("benchmarking figure: text too wide: " + text)
+
+    def chips(items, y, tone, lead=None):
+        """Pills in a row from the panel's left, after a muted lead-in if given; wraps at its right edge. Returns the bottom."""
+        cx, cy = CX0, y
+        if lead:
+            s.text(cx, cy + CH / 2, lead, size=SEC, color="muted", anchor="start", valign="middle")
+            cx += text_width(lead, SEC) / WRAP + 6
+        for text in items:
+            wd = text_width(text, BODY) + 16
+            if cx > CX0 and cx + wd > CX1:
+                cx, cy = CX0, cy + CH + 6
+            s.rect(cx, cy, wd, CH, fill=TONE_S[tone], stroke=tone if tone != "grey" else "line", rx=CH / 2, sw=1.2)
+            s.text(cx + wd / 2, cy + CH / 2, text, size=BODY, valign="middle")
+            cx += wd + 6
+        return cy + CH
+
+    def row_kpi(y):
+        b = chips(w["bf_kpi_ex"], y, "blue", lead=w["bf_kpi_lead"])
+        return _lines(s, CX0, b + 17, w["bf_kpi_rule"], CW, BODY, max_lines=1) + 4
+
+    def row_refs(y):
+        LH, IH, M, IN = 21, 23, 6, 11            # band label height, inner box height, bottom margin, inset per level
+        hs = [2 * LH + IH + 2 * M, LH + IH + M, IH]
+        for i, ((name, desc), hh, fill) in enumerate(zip(w["bf_refs"], hs, ["#ffffff", C["blue_s"], "#d5e0fa"])):
+            x, yy, ww = CX0 + i * IN, y + i * LH, CW - 2 * i * IN
+            s.rect(x, yy, ww, hh, fill=fill, stroke="blue", rx=7, sw=1.2)
+            fits(name + " " + desc, ww - 18, BODY)
+            s.raw('<text x="%s" y="%s" font-size="%s" fill="%s"><tspan font-weight="700" fill="%s">%s</tspan> %s</text>' % (
+                x + 9, yy + (15 if i < 2 else IH / 2 + 4), BODY, C["fg"], C["blue"], esc(name), esc(desc)))
+        s.text(CX0, y + hs[0] + 19, w["bf_data_t"], size=SEC, color="muted", anchor="start")
+        return chips(w["bf_data"], y + hs[0] + 25, "grey")
+
+    def row_gap(y):
+        OP = 20
+        need = [max(text_width(ln, BODY, i == 3) for ln in t.split("\n")) / WRAP + 22 for i, t in enumerate(w["bf_gap"])]
+        bws = [n * (CW - 3 * OP) / sum(need) for n in need]
+        ls = [wrap(t, (bw - 14) * WRAP, BODY, i == 3) for i, (t, bw) in enumerate(zip(w["bf_gap"], bws))]
+        bh = max(len(l) for l in ls) * 13 + 16
+        x = CX0
+        for i, (l, bw) in enumerate(zip(ls, bws)):
+            s.rect(x, y, bw, bh, fill="orange" if i == 3 else "orange_s", stroke="orange", rx=7, sw=1.2)
+            s.text(x + bw / 2, y + bh / 2, "\n".join(l), size=BODY, bold=i == 3, color="#ffffff" if i == 3 else "fg",
+                   valign="middle", lh=13 / BODY)
+            if i < 3:
+                s.text(x + bw + OP / 2, y + bh / 2, "×" if i < 2 else "=", size=14, bold=True, color="muted", valign="middle")
+            x += bw + OP
+        return _lines(s, CX0, y + bh + 17, w["bf_gap_note"], CW, BODY, max_lines=1) + 4
+
+    def row_learn(y):
+        (t1, b1), why, (t2, b2) = w["bf_learn"]
+        AW = 76
+        bw = (CW - AW) / 2
+        n = max(len(wrap(b, (bw - 20) * WRAP, BODY)) for b in (b1, b2))
+        bh = 46 + (n - 1) * 13
+        for x, t, b, tone in ((CX0, t1, b1, "grey"), (CX0 + bw + AW, t2, b2, "blue")):
+            fits(t, bw - 20, HEAD, True)
+            s.rect(x, y, bw, bh, fill=TONE_S[tone], stroke=tone if tone != "grey" else "line", rx=7, sw=1.2)
+            s.text(x + 10, y + 18, t, size=HEAD, bold=True, color=tone if tone != "grey" else "fg", anchor="start")
+            _lines(s, x + 10, y + 34, b, bw - 20, BODY, lh=13)
+        s.arrow(CX0 + bw + 4, y + bh / 2, CX0 + bw + AW - 4, y + bh / 2, color="muted", sw=1.4)
+        fits(why, AW - 8, SEC)
+        s.text(CX0 + bw + AW / 2, y + bh / 2 - 7, why, size=SEC, color="muted")
+        return y + bh
+
+    def row_adapt(y):
+        for text, tone in w["bf_adapt"]:
+            s.icon("cross" if tone == "red" else "check", CX0 + 9, y + 9, size=18, color=tone)
+            last = _lines(s, CX0 + 26, y + 13, text, CW - 26, BODY, lh=13, max_lines=2)
+            y = last + 13
+        return last + 4
+
+    y, mids = 16, []
+    for i, (title, draw) in enumerate(zip(w["bf_steps"], (row_kpi, row_refs, row_gap, row_learn, row_adapt))):
+        i0 = len(s.els)
+        bottom = draw(y + PAD)
+        tl = wrap(title, (SW - 20) * WRAP, HEAD, True)
+        h = max(bottom + PAD - y, len(tl) * 15 + 22)
+        if h > bottom + PAD - y:                                                  # a taller tab: centre the panel's content on it
+            s.els[i0:] = ['<g transform="translate(0 %s)">' % round((h - bottom - PAD + y) / 2, 1)] + s.els[i0:] + ["</g>"]
+        s.rect(PX, y, PX1 - PX, h, fill="grey", stroke="line", rx=7, sw=1.2)      # the panel, fused under the step's tab
+        s.rect(SX, y, SW, h, fill="blue_s", stroke="blue", rx=7, sw=1.2)
+        s.els[i0:i0] = s.els[-2:]
+        del s.els[-2:]
+        s.text(SX + 10, y + h / 2, "\n".join(tl), size=HEAD, bold=True, color="blue", anchor="start", valign="middle", lh=15 / HEAD)
+        mids.append(y + h / 2)
         if i < 4:
-            s.arrow(105, y + 40, 105, y + 56, color="fg", sw=1.3)
-    s.path("M201,277 L216,277 L216,45 L201,45", color="muted", sw=1.2, dash="4 3", head="end")
-    s.vtext(226, 160, w["bf_repeat"], size=10, color="muted", bold=False)
-    X = 246
-    s.text(X, 16, w["bf_refs_t"], size=11.5, bold=True, anchor="start")
-    for i, (t, b) in enumerate(w["bf_refs"]):
-        s.box(X + i * 130, 26, 122, 66, b, title=t, tone="white", size=10, title_size=10.5)
-    s.box(X, 106, 384, 62, w["bf_gap"][1], title=w["bf_gap"][0], tone="orange", size=10.5, title_size=11, pad=16)
-    s.box(X, 182, 384, 62, w["bf_learn"][1], title=w["bf_learn"][0], tone="green", size=10.5, title_size=11, pad=16)
-    s.box(X, 258, 384, 54, w["bf_info"], tone="grey", size=10, pad=14)
+            s.arrow(SX + SW / 2, y + h + 4, SX + SW / 2, y + h + GAP - 4, color="muted", sw=1.4)
+        y += h + GAP
+    m1, m5, r = mids[0], mids[-1], 7
+    s.path("M%s,%s H%s Q%s,%s %s,%s V%s Q%s,%s %s,%s H%s" % (SX - 4, m5, LX + r, LX, m5, LX, m5 - r, m1 + r, LX, m1, LX + r, m1, SX - 4),
+           color="muted", sw=1.4, head="end")
+    fits(w["bf_loop"], m5 - m1 - 30, SEC)
+    s.vtext(LX - 5, (m1 + m5) / 2, w["bf_loop"], size=SEC, color="muted", bold=False)
+    s.h = y - GAP + 16
     return s.render()
 
 
@@ -1303,4 +1406,462 @@ def ex_adl_life(L):
     for i, ((t, b, tone), (x, n, _)) in enumerate(zip(w["al_cards"], dots)):
         bx = 10 + i * 125
         s.box(bx, 232, 119, 82, b, title="%s. %s" % (n, t), tone=tone, size=9.5, title_size=10, align="start", valign="top", pad=6)
+    return s.render()
+
+
+# ====================================================================== tool slides
+# One slide per tool of the final-exam study sheet (build/tools_sheet.py), in the one tool-slide style: no title, subtitle or footer
+# inside the drawing (the slide header, the acronym line and the how-to page carry them), 20/16 px margins, 12 bold headings in the
+# block's tone, 10.5 body, 10 muted secondary, one box style, colours with one meaning each. Words live in W[L]["T_<tool>"].
+TONE_S = {"blue": "blue_s", "orange": "orange_s", "green": "green_s", "red": "red_s", "purple": "purple_s", "grey": "grey"}
+WRAP = 0.92   # the width estimate runs a little short of the rendered text, so wrapped lines use 92% of the room
+HS, BS, SS, AS, PAD = 12, 10.5, 10, 10, 10   # the tool-slide style: heading, body, secondary and axis sizes, box padding
+
+
+def _wr(text, width, size, bold=False):
+    return wrap(text, width * WRAP, size, bold) if text else []
+
+
+def _lines(s, x, y, text, width, size, lh=None, anchor="start", max_lines=None, **kw):
+    """Wrapped text from baseline y; returns the baseline of the last line. Raises past max_lines."""
+    ls = _wr(text, width, size, kw.get("bold", False))
+    if max_lines and len(ls) > max_lines:
+        raise ValueError("text needs %d lines, room for %d: %s" % (len(ls), max_lines, text))
+    lh = lh or size * 1.3
+    for i, ln in enumerate(ls):
+        s.text(x, y + i * lh, ln, size=size, anchor=anchor, **kw)
+    return y + (len(ls) - 1) * lh
+
+
+def _bx(s, x, y, w, h, tone, solid=False):
+    """The one box style: rx 7, soft fill with a 1.2 stroke in the tone; solid only for the slide's result."""
+    if solid:
+        s.rect(x, y, w, h, fill=tone, stroke=tone, rx=7, sw=1.2)
+    elif tone == "grey":
+        s.rect(x, y, w, h, fill="grey", stroke="line", rx=7, sw=1.2)
+    else:
+        s.rect(x, y, w, h, fill=TONE_S[tone], stroke=tone, rx=7, sw=1.2)
+
+
+def _block_h(w, head, body=None, sec=None, pad=PAD):
+    """Height a block needs: a heading, then body text, then secondary text."""
+    tw = w - 2 * pad
+    y = pad + 11 + 15 * (len(_wr(head, tw, HS, True)) - 1)
+    if body:
+        y += 17 + 13.5 * (len(_wr(body, tw, BS)) - 1)
+    if sec:
+        y += 15 + 12.5 * (len(_wr(sec, tw, SS)) - 1)
+    return y + 4 + pad - 1
+
+
+def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False, anchor="start", valign="top"):
+    """A box with a 12 bold heading in its tone, 10.5 body text and 10 muted secondary text. Raises if the text overflows."""
+    need = _block_h(w, head, body, sec, pad)
+    h = need if h is None else h
+    if need > h + 0.5:
+        raise ValueError("block overflows (%d > %d): %s" % (need, h, head))
+    _bx(s, x, y, w, h, tone, solid)
+    hc, bc, sc = ("#ffffff",) * 3 if solid else ("fg" if tone == "grey" else tone, "fg", "muted")
+    tx = x + pad if anchor == "start" else x + w / 2
+    yy = y + pad + 11 + ((h - need) / 2 if valign == "middle" else 0)
+    yy = _lines(s, tx, yy, head, w - 2 * pad, HS, lh=15, anchor=anchor, bold=True, color=hc)
+    if body:
+        yy = _lines(s, tx, yy + 17, body, w - 2 * pad, BS, lh=13.5, anchor=anchor, color=bc)
+    if sec:
+        _lines(s, tx, yy + 15, sec, w - 2 * pad, SS, lh=12.5, anchor=anchor, color=sc)
+    return h
+
+
+def _axes(s, gx, gy, gw, gh, ytitle, xtitle, yt, xt, xdir=-1, ycut=None, xcut=None):
+    """Matrix axes, the same on every tool slide: the y title rotated at the left margin, its high and low ticks beside an arrow at
+    x 62 (a cut, if any, just right of it); the x arrow 8 px under the plot, its two ticks at the ends and its title centred under them.
+    Returns the last baseline."""
+    s.vtext(28, gy + gh / 2, ytitle, size=AS, color="muted", bold=True)
+    s.arrow(62, gy + gh, 62, gy, color="muted", sw=1.4)
+    s.text(56, gy + 9, yt[0], size=AS, color="muted", anchor="end")
+    s.text(56, gy + gh, yt[1], size=AS, color="muted", anchor="end")
+    if ycut:
+        s.line(59, ycut[0], 65, ycut[0], color="muted", sw=1.4)
+        s.text(69, ycut[0] + 4, ycut[1], size=AS, color="muted", anchor="start")
+    ya = gy + gh + 8
+    x1, x2 = (gx + gw, gx) if xdir < 0 else (gx, gx + gw)
+    s.arrow(x1, ya, x2, ya, color="muted", sw=1.4)
+    s.text(gx, ya + 15, xt[0], size=AS, color="muted", anchor="start")
+    s.text(gx + gw, ya + 15, xt[1], size=AS, color="muted", anchor="end")
+    if xcut:
+        s.line(xcut[0], ya - 3, xcut[0], ya + 3, color="muted", sw=1.4)
+        s.text(xcut[0], ya + 15, xcut[1], size=AS, color="muted")
+    s.text(gx + gw / 2, ya + 31, xtitle, size=AS, color="muted", bold=True)
+    return ya + 31
+
+
+def _ring(s, x, y, r, tone, label):
+    """A numbered marker: white disc, tone ring, tone numeral."""
+    s.circle(x, y, r, fill="white", stroke=tone, sw=1.4)
+    s.text(x, y + 0.5, label, size=11, bold=True, color=tone, valign="middle")
+
+W["en"].update(
+    T_swot=dict(
+        out="Outside the firm: the environment", inn="Inside the firm",
+        cols=[("Opportunities", "trends in its favour", "green"), ("Threats", "trends against it", "red")],
+        rows=[("Strengths", "what it does better than rivals", "green"), ("Weaknesses", "what it does worse than rivals", "red")],
+        cells=[("Offensive (SO)", "use a strength to seize an opportunity", "green"),
+               ("Defensive (ST)", "use a strength to blunt a threat", "orange"),
+               ("Reorientation (WO)", "fix a weakness to seize an opportunity", "orange"),
+               ("Survival (WT)", "limit the harm where a weakness meets a threat", "red")],
+        desc="Description: a cross-matrix. Columns, outside the firm: opportunities and threats. Rows, inside it: strengths and weaknesses. "
+             "Each crossing is a kind of option: offensive (SO), defensive (ST), reorientation (WO) and survival (WT)."),
+    T_vc=dict(
+        sup_h="Support activities", prim_h="Primary activities",
+        sup=[("Firm infrastructure", "planning, finance, legal, management systems"), ("Human resource management", "hiring, training, pay"),
+             ("Technology development", "R&D, product and process design, IT"), ("Procurement", "buying every input")],
+        prim=[("Inbound logistics", "receive, store, move inputs"), ("Operations", "turn inputs into the product"),
+              ("Outbound logistics", "store, ship, deliver"), ("Marketing and sales", "price, promote, sell"), ("Service", "install, repair, returns")],
+        margin=("Margin", "what buyers pay minus the cost of all nine"),
+        link="link: one activity changes another's cost or value",
+        desc="Description: four support activities run across the top, five primary activities run left to right, and the margin closes the "
+             "chain: what buyers pay minus the cost of all nine. A link joins marketing and sales to operations."),
+    T_vrio=dict(
+        res=[("Tangible resources", "plants, stores, cash", "blue"), ("Intangible resources", "brand, know-how, relationships", "blue"),
+             ("Capability", "combines resources into a result: launching fast, running cheaply", "purple")],
+        feed="test each one", yes="yes", no="no",
+        q=[("Valuable?", "cuts cost or raises what buyers pay"), ("Rare?", "few rivals have it"),
+           ("Inimitable?", "hard to imitate, with no substitute"), ("Organised?", "exploited by the organisation")],
+        out=[("Competitive disadvantage", "a cost with no benefit", "red"), ("Competitive parity", "needed to compete, not to win", "blue"),
+             ("Temporary advantage", "until rivals copy it", "orange"), ("Unexploited advantage", "value the firm fails to capture", "purple")],
+        sus=("Sustained advantage", "protected by physical uniqueness, path dependence, causal ambiguity or social complexity"),
+        desc="Description: tangible resources, intangible resources and the capability that combines them are tested one at a time: "
+             "valuable, rare, inimitable, organised. The first no gives the outcome: competitive disadvantage, parity, temporary advantage or "
+             "unexploited advantage. Four yeses give a sustained advantage, protected by physical uniqueness, path dependence, causal "
+             "ambiguity or social complexity."),
+    T_bcg=dict(
+        quads=[("Star", "invest to keep the lead", "green", "star"), ("Question mark", "back a few, drop or sell the rest", "orange", "question"),
+               ("Cash cow", "hold the position", "blue", "cow"), ("Dog", "harvest, refocus or sell", "red", "dog")],
+        cash="cash", y="Market growth (% a year)", x="Relative market share (log scale)", yt=("high", "low"), xt=("high", "low"),
+        desc="Description: market growth on the vertical axis, cut near 10% a year; relative market share on the horizontal axis, high on the "
+             "left, cut at 1. Star: invest to keep the lead. Question mark: back a few, drop or sell the rest. Cash cow: hold the position. "
+             "Dog: harvest, refocus or sell. Cash runs from the cash cow to the star and the question mark."),
+    T_ge=dict(
+        y="Industry attractiveness", x="Competitive position", yt=("high", "low"), xt=("high", "low"),
+        zones=[(0, 0, "Invest and grow", "green"), (1, 1, "Selective", "orange"), (2, 2, "Harvest or divest", "red")],
+        fa=("Attractiveness factors", "size, growth, margins, rivalry, barriers, risk"),
+        fp=("Position factors", "relative share, brand, quality, cost, distribution, technology"),
+        sc="Weight × score", ex=[("size", 0.3, 4), ("growth", 0.2, 3), ("margins", 0.2, 4), ("rivalry", 0.3, 2)], total="total",
+        bands=["low", "medium", "high"],
+        desc="Description: industry attractiveness on the vertical axis and competitive position on the horizontal axis, high on the left. "
+             "Nine cells in three zones: invest and grow, selective, harvest or divest. On the right, the factors of each axis and an example "
+             "of weight times score on one axis: 3.2 out of 5, the medium third."),
+    T_adl=dict(
+        y="Competitive position", x="Industry maturity", yt=("high", "low"), xt=("low", "high"), curve="industry sales",
+        stages=["Embryonic", "Growth", "Maturity", "Ageing"],
+        pos=[("Dominant", "sets the rules"), ("Strong", "own strategy"), ("Favourable", "strong in niches"), ("Weak", "unstable results"),
+             ("Marginal", "barely viable")],
+        ir="industry risk rises", cr="competitive risk rises",
+        zones=[("I", "Natural development", "invest and grow with the market", "green"),
+               ("II", "Selective development", "prove it by a deadline, or find a niche", "orange"),
+               ("III", "Withdrawal", "harvest, sell or close", "red")],
+        desc="Description: industry maturity on the horizontal axis, in four stages under the industry's sales curve; competitive position on "
+             "the vertical axis, from dominant to marginal. The cells form three zones: natural development, selective development and "
+             "withdrawal. Industry risk rises towards young industries and competitive risk towards weak positions."),
+)
+
+W["es"].update(
+    T_swot=dict(
+        out="Fuera de la empresa: el entorno", inn="Dentro de la empresa",
+        cols=[("Oportunidades", "tendencias a su favor", "green"), ("Amenazas", "tendencias en su contra", "red")],
+        rows=[("Fortalezas", "lo que hace mejor que sus rivales", "green"), ("Debilidades", "lo que hace peor que sus rivales", "red")],
+        cells=[("Ofensiva (FO)", "usar una fortaleza para aprovechar una oportunidad", "green"),
+               ("Defensiva (FA)", "usar una fortaleza para frenar una amenaza", "orange"),
+               ("Reorientación (DO)", "corregir una debilidad para aprovechar una oportunidad", "orange"),
+               ("Supervivencia (DA)", "limitar el daño donde una debilidad se cruza con una amenaza", "red")],
+        desc="Descripción: una matriz cruzada. Columnas, fuera de la empresa: oportunidades y amenazas. Filas, dentro: fortalezas y "
+             "debilidades. Cada cruce es un tipo de opción: ofensiva (FO), defensiva (FA), de reorientación (DO) y de supervivencia (DA)."),
+    T_vc=dict(
+        sup_h="Actividades de apoyo", prim_h="Actividades primarias",
+        sup=[("Infraestructura de la empresa", "planificación, finanzas, jurídico, sistemas de gestión"),
+             ("Gestión de recursos humanos", "selección, formación, retribución"),
+             ("Desarrollo tecnológico", "I+D, diseño de producto y de proceso, TI"), ("Aprovisionamiento", "comprar cada insumo")],
+        prim=[("Logística interna", "recibir, almacenar, mover insumos"), ("Operaciones", "convertir insumos en producto"),
+              ("Logística externa", "almacenar, enviar, entregar"), ("Marketing y ventas", "fijar precio, promocionar, vender"),
+              ("Servicio", "instalar, reparar, devoluciones")],
+        margin=("Margen", "lo que paga el comprador menos el coste de las nueve"),
+        link="interrelación: una actividad cambia el coste o el valor de otra",
+        desc="Descripción: cuatro actividades de apoyo cruzan la parte de arriba, cinco actividades primarias van de izquierda a derecha y el "
+             "margen cierra la cadena: lo que paga el comprador menos el coste de las nueve. Una interrelación une marketing y ventas con "
+             "operaciones."),
+    T_vrio=dict(
+        res=[("Recursos tangibles", "plantas, tiendas, caja", "blue"), ("Recursos intangibles", "marca, saber hacer, relaciones", "blue"),
+             ("Capacidad", "combina recursos para dar un resultado: lanzar rápido, operar barato", "purple")],
+        feed="probar cada uno", yes="sí", no="no",
+        q=[("¿Valioso?", "baja el coste o sube lo que se paga"), ("¿Raro?", "pocos rivales lo tienen"),
+           ("¿Inimitable?", "difícil de imitar y sin sustituto"), ("¿Organizada?", "lo aprovecha la organización")],
+        out=[("Desventaja competitiva", "un coste sin beneficio", "red"), ("Paridad competitiva", "necesaria para competir, no para ganar", "blue"),
+             ("Ventaja temporal", "hasta que la copien", "orange"), ("Ventaja sin explotar", "valor que la empresa no captura", "purple")],
+        sus=("Ventaja sostenible", "protegida por singularidad física, trayectoria, ambigüedad causal o complejidad social"),
+        desc="Descripción: los recursos tangibles, los intangibles y la capacidad que los combina se prueban uno a uno: valioso, raro, "
+             "inimitable, organización. El primer no da el resultado: desventaja competitiva, paridad, ventaja temporal o ventaja sin explotar. "
+             "Cuatro síes dan una ventaja sostenible, protegida por singularidad física, trayectoria, ambigüedad causal o complejidad social."),
+    T_bcg=dict(
+        quads=[("Estrella", "invertir para seguir liderando", "green", "star"), ("Dilema", "apoyar a pocos, dejar o vender el resto", "orange", "question"),
+               ("Vaca lechera", "mantener la posición", "blue", "cow"), ("Perro", "cosechar, reenfocar o vender", "red", "dog")],
+        cash="caja", y="Crecimiento del mercado (% anual)", x="Cuota relativa de mercado (escala log.)", yt=("alto", "bajo"), xt=("alta", "baja"),
+        desc="Descripción: crecimiento del mercado en el eje vertical, con el corte cerca del 10% anual; cuota relativa de mercado en el "
+             "horizontal, alta a la izquierda, con el corte en 1. Estrella: invertir para seguir liderando. Dilema: apoyar a pocos, dejar o "
+             "vender el resto. Vaca lechera: mantener la posición. Perro: cosechar, reenfocar o vender. La caja va de la vaca lechera a la "
+             "estrella y al dilema."),
+    T_ge=dict(
+        y="Atractivo de la industria", x="Posición competitiva", yt=("alto", "bajo"), xt=("alta", "baja"),
+        zones=[(0, 0, "Invertir y crecer", "green"), (1, 1, "Selectiva", "orange"), (2, 2, "Cosechar o desinvertir", "red")],
+        fa=("Factores del atractivo", "tamaño, crecimiento, márgenes, rivalidad, barreras, riesgo"),
+        fp=("Factores de la posición", "cuota relativa, marca, calidad, costes, distribución, tecnología"),
+        sc="Peso × nota", ex=[("tamaño", 0.3, 4), ("crecimiento", 0.2, 3), ("márgenes", 0.2, 4), ("rivalidad", 0.3, 2)], total="total",
+        bands=["bajo", "medio", "alto"],
+        desc="Descripción: atractivo de la industria en el eje vertical y posición competitiva en el horizontal, alta a la izquierda. Nueve "
+             "celdas en tres zonas: invertir y crecer, selectiva, cosechar o desinvertir. A la derecha, los factores de cada eje y un ejemplo "
+             "de peso por nota en un eje: 3,2 sobre 5, el tercio medio."),
+    T_adl=dict(
+        y="Posición competitiva", x="Madurez del sector", yt=("alta", "baja"), xt=("baja", "alta"), curve="ventas del sector",
+        stages=["Nuevo", "Crecimiento", "Madurez", "Declive"],
+        pos=[("Dominante", "marca las reglas"), ("Fuerte", "estrategia propia"), ("Favorable", "fuerte en nichos"), ("Débil", "con altibajos"),
+             ("Marginal", "apenas viable")],
+        ir="sube el riesgo sectorial", cr="sube el riesgo competitivo",
+        zones=[("I", "Desarrollo natural", "invertir y crecer con el mercado", "green"),
+               ("II", "Desarrollo selectivo", "probar con un plazo o buscar un nicho", "orange"),
+               ("III", "Retirada", "cosechar, vender o cerrar", "red")],
+        desc="Descripción: madurez del sector en el eje horizontal, en cuatro etapas bajo la curva de ventas del sector; posición competitiva "
+             "en el vertical, de dominante a marginal. Las celdas forman tres zonas: desarrollo natural, desarrollo selectivo y retirada. El "
+             "riesgo sectorial sube hacia los sectores nuevos y el competitivo hacia las posiciones débiles."),
+)
+
+
+# ------------------------------------------------------------------ DAFO / SWOT
+def tool_swot(L):
+    """Tool slide: inside rows × outside columns; each crossing names a kind of option."""
+    t = W[L]["T_swot"]
+    CX, CW = (178, 404), 216
+    CY, CH = 44, 52
+    RY, RH = (104, 182), 70
+    s = Svg(640, RY[1] + RH + 16, t["desc"])
+    _bx(s, CX[0], 16, 620 - CX[0], 22, "grey")
+    s.text((CX[0] + 620) / 2, 31, t["out"], size=SS, color="muted", bold=True)
+    _bx(s, 20, RY[0], 22, RY[1] + RH - RY[0], "grey")
+    s.vtext(35, (RY[0] + RY[1] + RH) / 2, t["inn"], size=SS, color="muted")
+    for j, (head, body, tone) in enumerate(t["cols"]):
+        _block(s, CX[j], CY, CW, CH, tone, head, body)
+    for i, (head, body, tone) in enumerate(t["rows"]):
+        _block(s, 48, RY[i], CX[0] - 8 - 48, RH, tone, head, body)
+    for (i, j), (head, body, tone) in zip([(0, 0), (0, 1), (1, 0), (1, 1)], t["cells"]):
+        _block(s, CX[j], RY[i], CW, RH, tone, head, body)
+    return s.render()
+
+
+# ------------------------------------------------------------------ Cadena de valor / value chain
+def tool_value_chain(L):
+    """Tool slide: four support activities across the top, five primary activities left to right, the margin, and one link."""
+    t = W[L]["T_vc"]
+    X0, X1, MX = 20, 532, 540
+    s = Svg(640, 314, t["desc"])
+    s.text(X0, 28, t["sup_h"], size=HS, bold=True, color="purple", anchor="start")
+    for i, (name, note) in enumerate(t["sup"]):
+        y = 36 + i * 28
+        _bx(s, X0, y, X1 - X0, 24, "purple")
+        if text_width(name, HS, True) > 200 * WRAP or text_width(note, SS) > (X1 - X0 - 222) * WRAP:
+            raise ValueError("support activity too wide: " + name)
+        s.text(X0 + 10, y + 16.5, name, size=HS, bold=True, color="purple", anchor="start")
+        s.text(X0 + 214, y + 16, note, size=SS, color="muted", anchor="start")
+    py, ph = 174, 90
+    s.text(X0, py - 8, t["prim_h"], size=HS, bold=True, color="blue", anchor="start")
+    cw = (X1 - X0) / 5
+    for i, (name, note) in enumerate(t["prim"]):
+        x = X0 + i * cw
+        notch = 0 if i == 0 else 10
+        if i < 4:
+            pts = [(x, py), (x + cw - 2, py), (x + cw + 8, py + ph / 2), (x + cw - 2, py + ph), (x, py + ph), (x + notch, py + ph / 2)]
+        else:
+            pts = [(x, py), (x + cw, py), (x + cw, py + ph), (x, py + ph), (x + notch, py + ph / 2)]
+        s.polygon(pts, fill="blue_s", stroke="blue", sw=1.2)
+        tx = x + cw / 2 + 4
+        nt, nn = len(_wr(name, cw - 28, HS, True)), len(_wr(note, cw - 28, SS))
+        y0 = py + ph / 2 - (15 * (nt - 1) + 16 + 12.5 * (nn - 1)) / 2 + 4
+        last = _lines(s, tx, y0, name, cw - 28, HS, lh=15, anchor="middle", bold=True, color="blue")
+        last = _lines(s, tx, last + 16, note, cw - 28, SS, lh=12.5, anchor="middle", color="muted")
+        if y0 - 10 < py + 4 or last > py + ph - 6:
+            raise ValueError("primary activity text overflows: " + name)
+    top, bot = 36, py + ph
+    s.polygon([(MX, top), (MX + 40, top), (620, (top + bot) / 2), (MX + 40, bot), (MX, bot)], fill="green", stroke="green", sw=1.2)
+    nb = len(_wr(t["margin"][1], 62, SS))
+    y0 = (top + bot) / 2 - (16 + 12.5 * (nb - 1)) / 2 + 4
+    s.text(MX + 8, y0, t["margin"][0], size=HS, bold=True, color="#ffffff", anchor="start")
+    _lines(s, MX + 8, y0 + 16, t["margin"][1], 62, SS, lh=12.5, color="#ffffff")
+    mx, ox = X0 + 3.5 * cw + 4, X0 + 1.5 * cw + 4
+    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (mx, bot + 4, mx, bot + 16, ox, bot + 16, ox, bot + 5),
+           color="muted", sw=1.4, head="end")
+    s.text((mx + ox) / 2, bot + 32, t["link"], size=SS, color="muted", bold=True)
+    return s.render()
+
+
+# ------------------------------------------------------------------ VRIO (with the resources and capabilities it tests)
+def tool_vrio(L):
+    """Tool slide: resources and the capability that combines them, tested one at a time on four questions; the first no gives the
+    outcome, four yeses a sustained advantage."""
+    t = W[L]["T_vrio"]
+    # what is tested
+    RW, RG = 190, 15
+    rh = max(_block_h(RW, h, b) for h, b, _ in t["res"])
+    QW, QG, QP = 104, 24, 9
+    XS = [20 + k * (QW + QG) for k in range(4)]
+    FX = XS[3] + QW + QG
+    FW = 620 - FX
+    RAIL = 16 + rh + 12
+    QY = RAIL + 34
+    qh = max(_block_h(QW, h, b, pad=QP) for h, b in t["q"])
+    OY = QY + qh + 32
+    oh = max(_block_h(QW, h, b, pad=QP) for h, b, _ in t["out"])
+    s = Svg(640, OY + oh + 16, t["desc"])
+    for k, (head, body, tone) in enumerate(t["res"]):
+        x = 20 + k * (RW + RG)
+        _block(s, x, 16, RW, rh, tone, head, body)
+        s.line(x + RW / 2, 16 + rh + 4, x + RW / 2, RAIL, color="muted", sw=1.4)
+    s.line(70, RAIL, 20 + 2 * (RW + RG) + RW / 2, RAIL, color="muted", sw=1.4)
+    s.arrow(70, RAIL, 70, QY - 4, color="muted", sw=1.4)
+    s.text(78, RAIL + 20, t["feed"], size=SS, color="muted", bold=True, anchor="start")
+    for i, (head, body) in enumerate(t["q"]):
+        x = XS[i]
+        _block(s, x, QY, QW, qh, "blue", head, body, pad=QP)
+        nx = XS[i + 1] if i < 3 else FX
+        s.arrow(x + QW + 4, QY + qh / 2, nx - 4, QY + qh / 2, color="green", sw=1.4)
+        s.text(x + QW + QG / 2, QY + qh / 2 - 6, t["yes"], size=SS, bold=True, color="green")
+        s.arrow(x + QW / 2, QY + qh + 4, x + QW / 2, OY - 4, color="red", sw=1.4)
+        s.text(x + QW / 2 + 6, (QY + qh + OY) / 2 + 4, t["no"], size=SS, bold=True, color="red", anchor="start")
+        head2, body2, tone2 = t["out"][i]
+        _block(s, x, OY, QW, oh, tone2, head2, body2, pad=QP)
+    # the result: a solid card running down to the outcome row, with what protects it
+    _block(s, FX, QY, FW, OY + oh - QY, "green", t["sus"][0], sec=t["sus"][1], pad=8, solid=True)
+    return s.render()
+
+
+# ------------------------------------------------------------------ Matriz BCG
+def tool_bcg(L):
+    """Tool slide: star, question mark, cash cow and dog by market growth and relative share; cash runs from the cash cow to the
+    star and the question mark."""
+    t = W[L]["T_bcg"]
+    GX, GW, G = 72, 548, 16
+    CWD = (GW - G) / 2
+    GY, CHT, RG = 16, 76, 40
+    cols, rws = [GX, GX + CWD + G], [GY, GY + CHT + RG]
+    gh = 2 * CHT + RG
+    s = Svg(640, GY + gh + 8 + 31 + 3 + 16, t["desc"])
+    for k, (name, body, tone, icon) in enumerate(t["quads"]):
+        x, y = cols[k % 2], rws[k // 2]
+        _bx(s, x, y, CWD, CHT, tone)
+        s.icon(icon, x + 22, y + 22, size=22, color=tone)
+        s.text(x + 42, y + 27, name, size=HS, bold=True, color=tone, anchor="start")
+        _lines(s, x + 12, y + 50, body, CWD - 24, BS, lh=13.5, max_lines=1)
+    cow_top, top_bot = rws[1], rws[0] + CHT
+    s.arrow(GX + 80, cow_top - 4, GX + 80, top_bot + 4, color="muted", sw=1.4)
+    s.text(GX + 88, (cow_top + top_bot) / 2 + 4, t["cash"], size=SS, color="muted", bold=True, anchor="start")
+    x1, x2 = GX + CWD - 50, cols[1] + 80
+    s.arrow(x1, cow_top - 4, x2, top_bot + 4, color="muted", sw=1.4)
+    s.text((x1 + x2) / 2 - 8, (cow_top + top_bot) / 2 - 5, t["cash"], size=SS, color="muted", bold=True, anchor="end")
+    _axes(s, GX, GY, GW, gh, t["y"], t["x"], t["yt"], t["xt"], xdir=-1, ycut=(GY + CHT + RG / 2, "≈10%"), xcut=(GX + CWD + G / 2, "1"))
+    return s.render()
+
+
+# ------------------------------------------------------------------ Matriz McKinsey
+def tool_ge(L):
+    """Tool slide: the McKinsey matrix: nine cells in three zones, the factors behind each axis, and one axis scored."""
+    t = W[L]["T_ge"]
+    GX, GY, CWD, CHT = 72, 16, 96, 80
+    RX, RW = 380, 240
+    ha, hp = _block_h(RW, *t["fa"]), _block_h(RW, *t["fp"])
+    yc = 16 + ha + 8 + hp + 8
+    hc = 21 + 19 + 14 * len(t["ex"]) + 22 + 12 + 26 + 8
+    base = max(GY + 3 * CHT + 8 + 31 + 3, yc + hc)
+    s = Svg(640, base + 16, t["desc"])
+    for r in range(3):
+        for c in range(3):
+            s.rect(GX + c * CWD, GY + r * CHT, CWD, CHT, fill=ZT_GE[r + c] + "_s", stroke="white", rx=0, sw=2)
+    for r, c, name, tone in t["zones"]:
+        x, y = GX + c * CWD, GY + r * CHT
+        nl = len(_wr(name, CWD - 16, HS, True))
+        _lines(s, x + CWD / 2, y + CHT / 2 - 7.5 * (nl - 1) + 4, name, CWD - 16, HS, lh=15, anchor="middle", bold=True, color=tone)
+    _axes(s, GX, GY, 3 * CWD, 3 * CHT, t["y"], t["x"], t["yt"], t["xt"], xdir=-1)
+    _block(s, RX, 16, RW, ha, "blue", *t["fa"])
+    _block(s, RX, 16 + ha + 8, RW, hp, "blue", *t["fp"])
+    _bx(s, RX, yc, RW, hc, "blue")
+    s.text(RX + PAD, yc + 21, t["sc"], size=HS, bold=True, color="blue", anchor="start")
+    yy, tot = yc + 40, 0
+    for f, wt, sc in t["ex"]:
+        tot += wt * sc
+        s.text(RX + PAD, yy, f, size=BS, anchor="start")
+        s.text(RX + RW - PAD, yy, "%s × %s = %s" % (num(L, wt, 1), num(L, sc, 0), num(L, wt * sc, 1)), size=BS, anchor="end")
+        yy += 14
+    s.line(RX + PAD, yy - 7, RX + RW - PAD, yy - 7, color="line")
+    s.text(RX + PAD, yy + 8, t["total"], size=BS, bold=True, anchor="start")
+    s.text(RX + RW - PAD, yy + 8, num(L, tot, 1), size=BS, bold=True, anchor="end")
+    yy += 22
+    sx0, sx1 = RX + PAD + 12, RX + RW - PAD - 12
+    px = lambda v: sx0 + (v - 1) / 4 * (sx1 - sx0)
+    for (lo, hi), tone, lab in zip(((1, 7 / 3), (7 / 3, 11 / 3), (11 / 3, 5)), ("red", "orange", "green"), t["bands"]):
+        s.rect(px(lo), yy, px(hi) - px(lo), 10, fill=tone + "_s", stroke=tone, rx=0, sw=1.2)
+        s.text((px(lo) + px(hi)) / 2, yy + 26, lab, size=SS, color=tone, bold=True)
+    s.text(sx0 - 4, yy + 9, "1", size=SS, color="muted", anchor="end")
+    s.text(sx1 + 4, yy + 9, "5", size=SS, color="muted", anchor="start")
+    s.polygon([(px(tot), yy + 11), (px(tot) - 4, yy + 17), (px(tot) + 4, yy + 17)], fill="fg", stroke="fg", sw=1)
+    s.line(px(tot), yy - 3, px(tot), yy + 11, color="fg", sw=1.6)
+    if yy + 26 + 8 > yc + hc:
+        raise ValueError("McKinsey scoring block overflows")
+    return s.render()
+
+
+# ------------------------------------------------------------------ Matriz ADL
+def tool_adl(L):
+    """Tool slide: the ADL matrix: the life-cycle stages over the columns, five positions as rows, three zones, and the two risks."""
+    t = W[L]["T_adl"]
+    PX, PW = 70, 120
+    GX, CWD, GY, CHT = 196, 64, 104, 40
+    GW, GH = 4 * CWD, 5 * CHT
+    ZX = 490
+    s = Svg(640, GY + GH + 8 + 31 + 3 + 16, t["desc"])
+    # industry risk, over the stages
+    s.text(GX + GW / 2, 27, t["ir"], size=SS, color="orange", bold=True)
+    s.arrow(GX + GW, 34, GX, 34, color="orange", sw=1.4)
+    BY, BH = 42, 40
+    _bx(s, GX, BY, GW, BH, "grey")
+    for c in range(1, 4):
+        s.line(GX + c * CWD, BY + 4, GX + c * CWD, BY + BH - 4, color="line", dash="3 3")
+    base, amp, mu, sd = BY + BH - 5, BH - 13, GX + 2.4 * CWD, 0.95 * CWD
+    s.path("M" + " L".join("%.1f,%.1f" % (x, base - amp * math.exp(-((x - mu) / sd) ** 2)) for x in range(GX + 4, GX + GW - 3, 4)),
+           color="blue", sw=1.6)
+    s.text(GX + 7, BY + 13, t["curve"], size=SS, color="muted", anchor="start")
+    for c, st in enumerate(t["stages"]):
+        s.text(GX + c * CWD + CWD / 2, GY - 8, st, size=SS, bold=True, color="muted")
+    for r in range(5):
+        for c in range(4):
+            s.rect(GX + c * CWD, GY + r * CHT, CWD, CHT, fill=ZT[ZONES[r][c]] + "_s", stroke="white", rx=0, sw=2)
+    for numr, (r, c) in (("I", (1, 1)), ("II", (3, 1)), ("III", (4, 2))):
+        _ring(s, GX + c * CWD + CWD / 2, GY + r * CHT + CHT / 2, 12, ZT[ZONES[r][c]], numr)
+    for r, (name, d) in enumerate(t["pos"]):
+        y = GY + r * CHT + 2
+        _bx(s, PX, y, PW, CHT - 4, "grey")
+        s.text(PX + 8, y + 15, name, size=HS, bold=True, anchor="start")
+        if text_width(d, SS) > (PW - 16) * WRAP:
+            raise ValueError("ADL position text too wide: " + d)
+        s.text(PX + 8, y + 29, d, size=SS, color="muted", anchor="start")
+    s.arrow(GX + GW + 12, GY, GX + GW + 12, GY + GH, color="orange", sw=1.4)
+    s.vtext(GX + GW + 29, GY + GH / 2, t["cr"], size=SS, color="orange")
+    _axes(s, GX, GY, GW, GH, t["y"], t["x"], t["yt"], t["xt"], xdir=1)
+    zy = BY
+    for numr, name, body, tone in t["zones"]:
+        nt = len(_wr(name, 620 - ZX - 46, HS, True))
+        nb = len(_wr(body, 620 - ZX - 20, BS))
+        by = max(21 + 15 * (nt - 1) + 17, 44)
+        zh = by + 13.5 * (nb - 1) + 4 + 9
+        _bx(s, ZX, zy, 620 - ZX, zh, tone)
+        _ring(s, ZX + 19, zy + 18, 10, tone, numr)
+        _lines(s, ZX + 36, zy + 22, name, 620 - ZX - 46, HS, lh=15, bold=True, color=tone)
+        _lines(s, ZX + PAD, zy + by, body, 620 - ZX - 20, BS, lh=13.5)
+        zy += zh + 8
+    if zy - 8 > GY + GH:
+        raise ValueError("ADL zone cards overflow")
     return s.render()

@@ -23,10 +23,10 @@ LANG = "en"
 UI = {
     "en": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unit", intro="Introduction", keywords="Key words",
-        glance="Unit %d at a glance: one picture per chapter", exs="Worked examples", exs_title="Worked examples: Unit %d",
-        exs_lead="Mini cases with numbers, as in the exam: think of your answer, then open it.", trap="Exam trap", pts_h="The theory", pts_open="Open all", pts_close="Close all", case_h="Applied to the case: %s", case_ex="Example",
-        sm_h="Summary", sm_sub="A cheat sheet for the exam. First the course study sheet: every tool, its one-line definition and the question it answers. Then one card per theory step with its diagram and the rule to remember. Click ↗ to open the full step. Click a card to open it as a full-screen slide and step through with the arrows.",
-        sm_sheet="The study sheet", sm_cards="Unit by unit: one card per step",
+        how_h="How to use it", how_out="What you get", how_trap="Common mistake", tema="Topic", tex_h="Worked examples:", tex_case="Applied to the case", tex_step="%d examples in the theory", tex_unit="Example %d, unit %d", glance="Unit %d at a glance", exs="Worked examples", exs_title="Worked examples: Unit %d",
+        trap="Exam trap", pts_h="The theory", pts_open="Open all", pts_close="Close all", case_h="Applied to the case: %s", case_ex="Example",
+        sm_h="Summary",
+        sm_sheet="The study sheet", sm_cards="Unit by unit",
         open_step="Open the full step", toc="Contents", show_steps="Show all steps", cases="Cases", choose="Set up a run", progress="Your progress",
         course="Course material", new="New case", st="Case statement and exhibits", t_single="single", t_multi="multiple", t_open="open",
         q="Q", sheet_badge="Study sheet", fin_toc="Final simulation",
@@ -34,34 +34,32 @@ UI = {
         p_lede=("The CODE final exam is a <b>business case</b> with reasoning questions on the course tools and a few theory questions. "
                 "Here are %d cases (%d from the course material and %d new ones written in the same style), %d questions in all, "
                 "plus %d choice questions generated from the course study sheet. Every open question has a <b>model answer</b>: "
-                "structure, analysis with the case numbers and a recommendation. Set up a run below: <b>Study</b> checks each answer as you go, "
-                "<b>Exam</b> shows the key only after you submit, and the <b>Final simulation</b> is one full case against the clock, like the exam. "
-                "Every run starts blank; only your scores are kept, in this browser."),
+                "structure, analysis with the case numbers and a recommendation."),
         rules=("Scoring. <b>Open questions</b>: write your answer, then mark yourself against the model answer (full, half or none of the points) "
                "the way the teacher would: clear structure, the right course tool applied properly, numbers from the case and a concrete recommendation. "
                "<b>Select one</b>: right = full points, wrong or blank = 0. <b>Select one or more</b>: (right ticks − wrong ticks) / number of right options, never below 0."),
         rb_aria="Run controls", rb_q="Question", rb_of="of", rb_ans="answered", rb_exit="Exit run", rb_submit="Submit run", grid_aria="Questions in this run",
         views="Theory|Framework|Summary|Practice", remember="Remember.", hide_toc="Hide contents",
         fw_h="Framework: every way to analyse a case, on one map",
-        fw_q="Search the map: VRIO, OEE, airlines…", fw_of="of", fw_none="no match", fw_open="Open the theory step",
-        fw_btns="Zoom out|Zoom in|Fit|Expand all|Collapse", fw_maps="Case analysis|By unit|Case tools", fw_maps_l="Map", fw_tools_root="Case tools", fw_tools_note="", sm_tools="Case tools", sm_tools_sub="Every case tool as one schema, no text. Click one to step through them full screen.", land_tools_k="Case tools", land_tools_h="Case tools", land_tools_t="%d tools, each as one schema: the shape of each framework, without the text.", land_tools_go="Open the case tools →",
-        fw_go="↗ section", fw_unit_root="The course, unit by unit", fw_unit_note="every chapter with its picture and key points",
+        fw_q="Search the map", fw_of="of", fw_none="no match", fw_open="Open the theory step",
+        fw_btns="Zoom out|Zoom in|Fit|Expand all|Collapse", fw_maps="Case analysis|By unit|Case tools", fw_maps_l="Map", fw_tools_root="Case tools", fw_tools_note="", sm_tools="Case tools", land_tools_k="Case tools", land_tools_h="Case tools", land_tools_go="Open the case tools →", land_tools_b="%d frameworks to analyse a case",
+        fw_go="↗ section", fw_unit_root="The course, unit by unit",
         fw_prev_h="One framework to rule them all", fw_prev_sub="",
-        fw_prev_btn="Open the full-screen map →",
-        land_nav="Start here", land_fw="Framework", land_theory="Theory, unit by unit",
-        land_sheet="Study sheet", land_sheet_h="The course study sheet", land_sheet_t="The teacher's ficha de estudio: %d tools, each with its definition and the question it answers.", land_sheet_go="Open the study sheet →",
-        land_sm_h="One card per step", land_sm_t="%d cards: the diagram, the key points and the rule to remember for each theory step.", land_sm_go="Open the summary →",
+        fw_prev_btn="Open the map →",
+        land_nav="Start here", land_fw="Framework", land_theory="Theory, unit by unit", land_ap="Notes", land_ap_h="All the theory, unit by unit", land_ap_t="%d units and %d steps", land_ap_go="Read the notes →", land_sm_tools="case tools", land_sm_cards="cards",
+        land_sheet="Study sheet", land_sheet_h="The course study sheet", land_sheet_t="%d concepts", land_sheet_go="Open the study sheet →",
+        land_sm_h="One card per step", land_sm_go="Open the summary →",
         land_qz_h="Cases and test questions", land_qz_t=("Three ways to practise: <b>Study</b> checks each answer, <b>Exam</b> gives the key after you submit, "
             "and the <b>Final simulation</b> is one full case against the clock, like the exam. "
             '<span class="lc-fin" data-go="final">Go to the final simulation →</span>'), land_qz_cases="cases", land_qz_qs="questions", land_qz_units="units", land_qz_go="Start practising →",
-        fw_help="Scroll or pinch to zoom, drag to move, click a node to open it, click a picture to read its section, press / to search", desc="Study page for the CODE exam (business strategy): diagram-first theory, summary and cases with model answers.",
+        desc="Study page for the CODE exam (business strategy): diagram-first theory, summary and cases with model answers.",
     ),
     "es": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unidad", intro="Introducción", keywords="Palabras clave",
-        glance="Unidad %d de un vistazo: un dibujo por capítulo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
-        exs_lead="Mini casos con números, como en el examen: piensa la respuesta y luego ábrela.", trap="Trampa de examen", pts_h="La teoría", pts_open="Abrir todo", pts_close="Cerrar todo", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
-        sm_h="Resumen", sm_sub="Una chuleta para el examen. Primero la ficha de estudio del curso: cada herramienta, su definición en una línea y la pregunta que responde. Después una tarjeta por paso de teoría con su dibujo y la regla que recordar. Pulsa ↗ para abrir el paso completo. Pulsa una tarjeta para verla como diapositiva a pantalla completa y pasa con las flechas.",
-        sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad: una tarjeta por paso",
+        how_h="Cómo se usa", how_out="Qué te da", how_trap="Error típico", tema="Tema", tex_h="Ejemplos resueltos:", tex_case="Aplicado al caso", tex_step="%d ejemplos en la teoría", tex_unit="Ejemplo %d, unidad %d", glance="Unidad %d de un vistazo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
+        trap="Trampa de examen", pts_h="La teoría", pts_open="Abrir todo", pts_close="Cerrar todo", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
+        sm_h="Resumen",
+        sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad",
         open_step="Abrir el paso completo", toc="Índice", show_steps="Mostrar todos los pasos", cases="Casos", choose="Preparar una tanda", progress="Tu progreso",
         course="Material del curso", new="Caso nuevo", st="Enunciado y anexos", t_single="una opción", t_multi="varias opciones", t_open="abierta",
         q="P", sheet_badge="Ficha de estudio", fin_toc="Simulacro final",
@@ -69,28 +67,45 @@ UI = {
         p_lede=("El examen final de CODE es un <b>caso práctico</b> con preguntas de razonamiento sobre la asignatura y alguna pregunta teórica. "
                 "Aquí tienes %d casos (%d del material del curso y %d nuevos escritos en el mismo estilo), %d preguntas en total, "
                 "más %d preguntas tipo test generadas a partir de la ficha de estudio. Cada pregunta abierta tiene una <b>respuesta modelo</b>: "
-                "estructura, análisis con los números del caso y recomendación. Prepara una tanda abajo: <b>Estudio</b> corrige cada respuesta sobre la marcha, "
-                "<b>Examen</b> enseña la clave solo al entregar, y el <b>Simulacro final</b> es un caso completo con tiempo, como el examen. "
-                "Cada tanda empieza en blanco; solo se guardan tus notas, en este navegador."),
+                "estructura, análisis con los números del caso y recomendación."),
         rules=("Corrección. <b>Preguntas abiertas</b>: escribe tu respuesta y puntúate frente a la respuesta modelo (todos, la mitad o ninguno de los puntos) "
                "como lo haría el profesor: estructura clara, herramienta bien aplicada, números del caso y una recomendación concreta. "
                "<b>Una opción</b>: acierto = puntos completos, fallo o en blanco = 0. <b>Varias opciones</b>: (marcas correctas − marcas incorrectas) / número de opciones correctas, nunca por debajo de 0."),
         rb_aria="Controles de la tanda", rb_q="Pregunta", rb_of="de", rb_ans="respondidas", rb_exit="Salir", rb_submit="Entregar", grid_aria="Preguntas de esta tanda",
         views="Teoría|Marco|Resumen|Práctica", remember="Recuerda.", hide_toc="Ocultar índice",
         fw_h="Marco: todas las formas de analizar un caso, en un mapa",
-        fw_q="Busca en el mapa: VRIO, OEE, aerolíneas…", fw_of="de", fw_none="sin resultados", fw_open="Abrir el paso de teoría",
-        fw_btns="Alejar|Acercar|Encajar|Abrir todo|Plegar", fw_maps="Análisis del caso|Por unidad|Herramientas", fw_maps_l="Mapa", fw_tools_root="Herramientas", fw_tools_note="", sm_tools="Herramientas", sm_tools_sub="Cada herramienta en un esquema, sin texto. Pulsa uno para pasarlos a pantalla completa.", land_tools_k="Herramientas", land_tools_h="Herramientas", land_tools_t="%d herramientas, cada una en un esquema: la forma de cada marco, sin el texto.", land_tools_go="Ver las herramientas →",
-        fw_go="↗ sección", fw_unit_root="El curso, unidad a unidad", fw_unit_note="cada capítulo con su dibujo y sus ideas clave",
+        fw_q="Buscar en el mapa", fw_of="de", fw_none="sin resultados", fw_open="Abrir el paso de teoría",
+        fw_btns="Alejar|Acercar|Encajar|Abrir todo|Plegar", fw_maps="Análisis del caso|Por unidad|Herramientas", fw_maps_l="Mapa", fw_tools_root="Herramientas", fw_tools_note="", sm_tools="Herramientas", land_tools_k="Herramientas", land_tools_h="Herramientas", land_tools_go="Ver las herramientas →", land_tools_b="%d marcos para analizar un caso",
+        fw_go="↗ sección", fw_unit_root="El curso, unidad a unidad",
         fw_prev_h="Un marco para dominarlos a todos", fw_prev_sub="",
-        fw_prev_btn="Abrir el mapa a pantalla completa →",
-        land_nav="Empieza aquí", land_fw="Marco", land_theory="Teoría, unidad a unidad",
-        land_sheet="Ficha de estudio", land_sheet_h="La ficha de estudio del curso", land_sheet_t="La ficha del profesor: %d herramientas, cada una con su definición y la pregunta que responde.", land_sheet_go="Abrir la ficha →",
-        land_sm_h="Una tarjeta por paso", land_sm_t="%d tarjetas: el dibujo, las ideas clave y la regla que recordar de cada paso de teoría.", land_sm_go="Abrir el resumen →",
+        fw_prev_btn="Abrir el mapa →",
+        land_nav="Empieza aquí", land_fw="Marco", land_theory="Teoría, unidad a unidad", land_ap="Apuntes", land_ap_h="Toda la teoría, unidad a unidad", land_ap_t="%d unidades y %d pasos", land_ap_go="Leer los apuntes →", land_sm_tools="herramientas", land_sm_cards="tarjetas",
+        land_sheet="Ficha de estudio", land_sheet_h="La ficha de estudio del curso", land_sheet_t="%d conceptos", land_sheet_go="Abrir la ficha →",
+        land_sm_h="Una tarjeta por paso", land_sm_go="Abrir el resumen →",
         land_qz_h="Casos y preguntas tipo test", land_qz_t=("Tres formas de practicar: <b>Estudio</b> corrige cada respuesta, <b>Examen</b> da la clave al entregar "
             "y el <b>Simulacro final</b> es un caso completo con tiempo, como el examen. "
             '<span class="lc-fin" data-go="final">Ir al simulacro final →</span>'), land_qz_cases="casos", land_qz_qs="preguntas", land_qz_units="unidades", land_qz_go="Empezar a practicar →",
-        fw_help="Rueda o pellizco para zoom, arrastra para moverte, pulsa un nodo para abrirlo, pulsa un dibujo para leer su sección, / para buscar", desc="Estudio para el examen de CODE (estrategia de empresa): teoría con diagramas, resumen y casos con respuesta modelo.",
+        desc="Estudio para el examen de CODE (estrategia de empresa): teoría con diagramas, resumen y casos con respuesta modelo.",
     ),
+}
+
+
+# the intro opens in Spanish: the English root sends a first visit with no route to es/, unless English was chosen
+# on the EN/ES switch (remembered in localStorage); a route (?v=...) or a hash keeps the edition asked for
+LANG_JS = ("<script>(function(){try{var k='code-lang';function m(e){var a=e.target.closest&&e.target.closest('a.vs-lang');"
+           "if(a)localStorage.setItem(k,a.getAttribute('hreflang'));}document.addEventListener('mousedown',m,true);"
+           "document.addEventListener('click',m,true);if(document.documentElement.lang==='en'&&!location.search&&!location.hash"
+           "&&localStorage.getItem(k)!=='en')location.replace(location.protocol==='file:'?'es/index.html':'es/');}catch(e){}})()</script>")
+
+
+# the EN/ES pill's small flag beside its label (decorative, the label names the language): the UK flag for EN, Spain's for ES
+FLAGS = {
+    "en": ('<svg class="vs-flag" viewBox="0 0 60 30" width="20" height="10" aria-hidden="true" focusable="false">'
+           '<rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>'
+           '<path d="M0 0L30 15L29.1 16.8L-.9 1.8ZM30 15L60 30L60.9 28.2L30.9 13.2ZM60 0L30 15L29.1 13.2L59.1-1.8ZM30 15L0 30L.9 31.8L30.9 16.8Z" fill="#c8102e"/>'
+           '<path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>'),
+    "es": ('<svg class="vs-flag" viewBox="0 0 750 500" width="15" height="10" aria-hidden="true" focusable="false">'
+           '<rect width="750" height="500" fill="#aa151b"/><rect y="125" width="750" height="250" fill="#f1bf00"/></svg>'),
 }
 
 
@@ -158,12 +173,13 @@ def unit_html(u):
     exs = getattr(u, "EXS", None)
     if exs:
         ci = len(u.CHAPTERS) + 1
-        out.append('<div class="chapter-h" id="ch-%d-%d"><span class="cn">%d.%d</span><h3 class="ch-t">%s</h3><p>%s</p></div>' % (
-            n, ci, n, ci, T("exs"), getattr(u, "EXS_LEAD", T("exs_lead"))))
+        lead = getattr(u, "EXS_LEAD", "")
+        out.append('<div class="chapter-h" id="ch-%d-%d"><span class="cn">%d.%d</span><h3 class="ch-t">%s</h3>%s</div>' % (
+            n, ci, n, ci, T("exs"), "<p>%s</p>" % lead if lead else ""))
         out.append('<div class="step" id="u%d-ex"><h3><span class="n">%d.%d.1</span>%s</h3><div class="exs">' % (
             n, n, ci, getattr(u, "EXS_TITLE", T("exs_title") % n)))
         for k, (q, a) in enumerate(exs, 1):
-            out.append('<details class="ex"><summary><b>%d.</b> %s</summary><div class="ex-a">%s</div></details>' % (k, q, a))
+            out.append(('<details class="ex" id="u%d-ex-%d">' % (n, k)) + '<summary><b>%d.</b> %s</summary><div class="ex-a">%s</div></details>' % (k, q, a))
         out.append("</div></div>")
     out.append("</section>")
     return "\n".join(out)
@@ -180,21 +196,105 @@ def extra_figs(st):
 
 
 from fwmap import strip_refs
+import acronyms
 
 GLANCE = {}   # "<step>-sum": (title, svg), the one-glance summaries drawn from the map (glance.py)
 
 
+_ACR_SEEN = set()   # acronyms already spelled out in the view being built: each is explained once per view
+
+
+def acr_view():
+    """Start a new view (theory, summary cards): its first figure showing an acronym spells it out, later ones do not."""
+    _ACR_SEEN.clear()
+
+
+def acr(*texts, own=False):
+    """The line under a figure that spells out the acronyms its drawing and title show, the first time in this view ("" when none).
+    own: a slide seen on its own (one tool slide at a time) explains all of its acronyms."""
+    return acronyms.line(" ".join(x for x in texts if x), LANG, None if own else _ACR_SEEN)
+
+
+# ---------------------------------------------------------------- case tools: the final-exam study sheet
+import tools_sheet
+
+_TOOLS = []
+
+
+def tool_list(units=None):
+    """The study sheet's tools this build has, in the sheet's order: one slide each, with its figure, theory figure id and step.
+    A tool whose own figure function is missing falls back to its step's framework figure, once per step."""
+    if _TOOLS or units is None:
+        return _TOOLS
+    steps = {st["id"]: (st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"]}
+    seen, own_n = set(), {}
+    for tema, es, en, step, fn, kw in tools_sheet.TOOLS:
+        if step not in steps:
+            continue
+        st, u = steps[step]
+        mod = importlib.import_module("bilingual.u%02d" % int(re.match(r"u(\d+)-", step).group(1)))
+        f = getattr(mod, fn, None)
+        if f is None and (step in seen or not st.get("fig")):
+            continue
+        seen.add(step)
+        if f is not None:
+            own_n[step] = own_n.get(step, 0) + 1
+            fid = st["id"] + ("-f1" if own_n[step] == 1 else "-t%d" % own_n[step])
+        else:
+            fid = st["id"] + "-f1"
+        _TOOLS.append(dict(tema=tema, name=es if LANG == "es" else en, st=st, u=u, fn=fn, own=f is not None, kw=kw, fid=fid,
+                           svg=f(LANG) if f is not None else st["fig"], sub=tools_sheet.SUB.get(fn, {}).get(LANG, "")))
+    return _TOOLS
+
+
+def tool_how(t):
+    """The tool's small "how to use it" page: its question, steps, what it gives and the usual mistake (tools_howto.py)."""
+    try:
+        import tools_howto
+    except ImportError:
+        return None
+    h = tools_howto.HOW.get(t["fn"], {}).get(LANG)
+    return h or None
+
+
+def how_html(h, exh=""):
+    """The section under a tool slide: how to use it, what it gives, the usual mistake, and its worked examples."""
+    return ('<section class="sm-how"><div class="how-steps"><p class="how-h">%s</p><ol>%s</ol></div><div class="how-side">'
+            '<p class="how-out"><b>%s</b>%s</p><p class="how-trap"><b>%s</b>%s</p>%s</div></section>'
+            % (T("how_h"), "".join("<li>%s</li>" % x for x in h["steps"]), T("how_out"), h["out"], T("how_trap"), h["trap"], exh))
+
+
+def tema_name(n):
+    es, en = tools_sheet.TEMAS[n]
+    return es if LANG == "es" else en
+
+
+def tool_examples(t):
+    """Links to the tool's worked examples: its step's case, the step's own examples, and the unit's examples that use it."""
+    st, u, o = t["st"], t["u"], []
+    c = st.get("case") or {}
+    if c or any(f.get("case") for f in extra_figs(st)):
+        o.append(("#%s-case" % st["id"], "%s%s" % (T("tex_case"), ": " + strip_tags(c["name"]) if c.get("name") else "")))
+    if st.get("exs"):
+        o.append(("#%s-exs" % st["id"], T("tex_step") % len(st["exs"])))
+    rx = re.compile(t["kw"], re.I)
+    for k, (q, a) in enumerate(getattr(u, "EXS", None) or [], 1):
+        if rx.search(strip_tags(q)):
+            o.append(("#u%d-ex-%d" % (u.N, k), T("tex_unit") % (k, u.N)))
+    return o[:6]
+
+
 def fig_html(fid, title, svg, cap, side=None):
+    """One slide: title, the drawing, optional side notes that explain it and link it to other concepts, the acronym line, caption."""
     cap = strip_refs(cap)
     side = [strip_refs(x) for x in side] if side else side
     svg = re.sub(r"(>[^<]*<)", lambda m: strip_refs(m.group(1)), svg)   # section numbers written inside a drawing's text
-    """One slide: title, the drawing, optional side notes that explain it and link it to other concepts, caption."""
     t = '<p class="fig-t">%s</p>' % title if title else ""
     if side:
         body = '<div class="fig-row"><div class="fig-svg">%s</div><ul class="fig-side%s">%s</ul></div>' % (svg, " one" if len(side) == 1 else "", "".join("<li>%s</li>" % x for x in side))
     else:
         body = svg
-    return '<figure class="fig-box%s" id="%s">%s%s<figcaption>%s</figcaption></figure>' % (" has-side" if side else "", fid, t, body, cap)
+    return '<figure class="fig-box%s" id="%s">%s%s%s<figcaption>%s</figcaption></figure>' % (" has-side" if side else "", fid, t, body, acr(title, svg), cap)
 
 
 def _no_refs(v):
@@ -239,6 +339,9 @@ def step_html(st, num):
         # the framework at a glance: its points only, drawn from the map so the two always agree; a click on a part opens its card below
         o.append(fig_html(st["id"] + "-sum", gl[0], gl[1], "").replace('class="fig-box', 'class="fig-box glance', 1))
     f1 = fig_html(st["id"] + "-f1", st.get("ft"), st["fig"], st.get("cap", ""), st.get("side")) if st.get("fig") else ""
+    tl = [t for t in tool_list() if t["st"]["id"] == st["id"] and t["own"]]
+    if tl:   # the study sheet's tools drawn from this step replace its framework figure, each under its own name
+        f1 = "".join(fig_html(t["fid"], t["name"], t["svg"], st.get("cap", "") if t["fn"].startswith("fig_") else "") for t in tl)
     if not gl:
         o.append(f1)
     if st.get("pts"):
@@ -260,7 +363,7 @@ def step_html(st, num):
     cs = [(k, f) for k, f in xs if f.get("case")]
     if st.get("case") or cs:
         c = st.get("case") or {}
-        o.append('<div class="case"><h4 class="case-h">%s</h4>' % (T("case_h") % c.get("name", "")))
+        o.append('<div class="case" id="%s-case"><h4 class="case-h">%s</h4>' % (st["id"], T("case_h") % c.get("name", "")))
         if c.get("ctx"):
             o.append('<div class="case-ctx">%s</div>' % paras(c["ctx"]))
         for k, f in cs:
@@ -270,7 +373,7 @@ def step_html(st, num):
     if st.get("more"):
         o.append('<div class="more">%s</div>' % st["more"])
     if st.get("exs"):
-        o.append('<div class="exs">')
+        o.append('<div class="exs" id="%s-exs">' % st["id"])
         for k, (q, a) in enumerate(st["exs"], 1):
             o.append('<details class="ex"><summary><b>%d.</b> %s</summary><div class="ex-a">%s</div></details>' % (k, q, a))
         o.append("</div>")
@@ -316,37 +419,34 @@ def is_tool(st, u):
 
 
 def tools_tree(units):
-    """The third map: only the schemas. Unit > tool, and each tool opens one slide, its schema."""
-    us = []
-    for u in units:
-        ks = []
-        for ch in u.CHAPTERS:
-            for st in ch["steps"]:
-                if is_tool(st, u):
-                    tl = glance.TOOLS.get(st["id"], {})
-                    ks.append({"t": fwmap._plain(tl.get("t") or st["title"]), "g": st["id"] + "-f1", "a": st["id"]})
-        if ks:
-            us.append({"t": "%s %d: %s" % (T("unit"), u.N, fwmap._plain(u.SHORT)), "a": "unit-%d" % u.N, "k": ks})
-    for i, x in enumerate(us):
-        if i >= (len(us) + 1) // 2:
+    """The third map: the case tools straight off the root, in the order a case uses them; each opens its slide."""
+    ks = [{"t": fwmap._plain(t["name"]), "g": t["fid"], "a": t["st"]["id"]} for t in tool_list(units)]
+    for i, x in enumerate(ks):
+        if i >= (len(ks) + 1) // 2:
             x["s"] = "L"
-    return {"t": T("fw_tools_root"), "k": us}
+    return {"t": T("fw_tools_root"), "k": ks}
 
 
 def summary_html(units):
-    o = ['<section class="cheat" id="cheat-summary"><h1>%s</h1><p class="sub">%s</p>' % (T("sm_h"), T("sm_sub"))]
-    tools = [(st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"] if is_tool(st, u)]
+    o = ['<section class="cheat" id="cheat-summary"><h1>%s</h1>' % T("sm_h")]
+    tools = tool_list(units)
     if tools:
         o.append('<h2 class="sm-cards-h" id="sm-tools-h">%s</h2><div class="sm-tools sm-show" id="sm-tools" tabindex="-1"><div class="sm-grid">' % T("sm_tools"))
-        for st, u in tools:
-            gt = glance.TOOLS.get(st["id"], {}).get("t") or strip_tags(st["title"])
-            sub = re.sub(r"^(El marco|The framework)\s*:\s*", "", strip_tags(st.get("ft") or ""))
-            sub = sub[:1].upper() + sub[1:]
-            o.append('<div class="sm-card tool" data-u="%d" data-us="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<figure class="fig-box">%s</figure></div>' % (
-                u.N, html.escape(fwmap._plain(u.SHORT), quote=True), u.N, gt, st["id"], T("open_step"),
-                '<p class="sm-tsub">%s</p>' % strip_refs(sub) if sub else "", svg_copy(st["fig"])))
+        for k, t in enumerate(tools, 1):
+            st = t["st"]
+            sub = t["sub"] or re.sub(r"^(El marco|The framework)\s*:\s*", "", strip_tags(st.get("ft") or "")) if not t["own"] else t["sub"]
+            h = tool_how(t)
+            if h:
+                sub = h["q"]
+            sub = strip_refs(sub[:1].upper() + sub[1:]) if sub else ""
+            ex = tool_examples(t)
+            exh = '<p class="sm-tex"><b>%s</b>%s</p>' % (T("tex_h"), "".join('<a href="%s">%s</a>' % x for x in ex)) if ex else ""
+            o.append('<div class="sm-card tool" id="tool-%d" data-top="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<div class="sm-tbody"><figure class="fig-box">%s%s</figure></div>%s</div>' % (
+                k, T("sm_tools"), k, t["name"], t["fid"], T("open_step"),
+                '<p class="sm-tsub">%s</p>' % sub if sub else "", svg_copy(t["svg"]), acr(t["name"], sub, t["svg"], own=True), how_html(h, exh) if h else exh))
         o.append("</div></div>")
     o.append(sheet.html(units))
+    acr_view()
     o.append('<h2 class="sm-cards-h" id="sm-cards">%s</h2>' % T("sm_cards"))
     for u in units:
         n = u.N
@@ -354,7 +454,7 @@ def summary_html(units):
         big = getattr(u, "SM_BIG", None)
         if big:
             o.append('<div class="sm-card big"><h4>%s</h4>%s<ul>%s</ul>%s</div>' % (
-                big["title"], ('<figure class="fig-box">%s<figcaption>%s</figcaption></figure>' % (svg_copy(big["fig"]), big.get("cap", ""))) if big.get("fig") else "",
+                big["title"], ('<figure class="fig-box">%s%s<figcaption>%s</figcaption></figure>' % (svg_copy(big["fig"]), acr(big["title"], big["fig"]), big.get("cap", ""))) if big.get("fig") else "",
                 "".join("<li>%s</li>" % strip_refs(b) for b in big.get("sm", [])),
                 '<p class="sm-rule">%s</p>' % big["rule"] if big.get("rule") else ""))
         for ci, ch in enumerate(u.CHAPTERS, 1):
@@ -363,10 +463,11 @@ def summary_html(units):
                 gl = None
                 fig = st.get("sm_fig") or st.get("fig")
                 cap = "" if gl else strip_refs(st.get("sm_cap", st.get("cap", "")))
+                smt = st.get("sm_title", strip_tags(st["title"]))
                 o.append('<div class="sm-card"><h4><span class="n">%d.%d.%d</span>%s<a href="#%s" title="%s">↗</a></h4>' % (
-                    n, ci, si, st.get("sm_title", strip_tags(st["title"])), st["id"], T("open_step")))
+                    n, ci, si, smt, st["id"], T("open_step")))
                 if fig:
-                    o.append('<figure class="fig-box%s">%s%s</figure>' % (" glance" if gl else "", svg_copy(fig), "<figcaption>%s</figcaption>" % cap if cap else ""))
+                    o.append('<figure class="fig-box%s">%s%s%s</figure>' % (" glance" if gl else "", svg_copy(fig), acr(smt, fig), "<figcaption>%s</figcaption>" % cap if cap else ""))
                 o.append("<ul>%s</ul>" % "".join("<li>%s</li>" % strip_refs(b) for b in st.get("sm", [])))
                 if st.get("rule"):
                     o.append('<p class="sm-rule">%s</p>' % st["rule"])
@@ -385,7 +486,13 @@ def case_head(c):
     badge = '<span class="case-badge %s">%s</span>' % (cls, lab)
     tops = " ".join(str(t) for t in c["top"])
     meta = c.get("meta", "")
-    o = ['<div class="test-head" id="%s" data-top="%s" data-kind="%s"><h2>%s</h2><p>%s%s</p>' % (c["id"], tops, kind, c["title"], badge, (" " + meta) if meta else "")]
+    # the case card of the practice setup (code.js): sector, case type, briefing and key question, plus the time the meta gives
+    card = dict(c.get("card") or {})
+    mins = re.search(r"(\d+) (minutes|minutos|hours|horas)", strip_tags(meta))
+    if mins:
+        card["mins"] = str(int(mins.group(1)) * (60 if mins.group(2) in ("hours", "horas") else 1))
+    cd = "".join(' data-%s="%s"' % (a, esc(card[k])) for k, a in (("sector", "sector"), ("type", "ctype"), ("brief", "brief"), ("ask", "ask"), ("mins", "mins")) if card.get(k))
+    o = ['<div class="test-head" id="%s" data-top="%s" data-kind="%s"%s><h2>%s</h2><p>%s%s</p>' % (c["id"], tops, kind, cd, c["title"], badge, (" " + meta) if meta else "")]
     if c.get("source"):
         o.append('<p class="case-src">%s</p>' % c["source"])
     if c.get("context") or c.get("exhibits"):
@@ -513,6 +620,10 @@ def landing(units, cases, fw):
     phases = "".join('<span class="lp"><b>%d</b><span>%s<i>%s</i></span></span>' % (n, t, q) for n, t, q, l, m in sheet.PHASES)
     tiles = "".join('<span><b>%d</b>%s</span>' % (u.N, u.SHORT) for u in units)
     o = ['<nav class="land" aria-label="%s">' % T("land_nav")]
+    # the notes: the whole theory below, unit by unit
+    o.append('<a class="land-c lc-ap" href="#theory-start"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
+             '<span class="lc-units">%s</span><span class="lc-go">%s</span></a>'
+             % (T("land_ap"), T("land_ap_h"), T("land_ap_t") % (len(units), nsteps), tiles, T("land_ap_go")))
     if fw:
         o.append('<a class="land-c lc-fw fw-prev" id="fw-prev" href="#cheat-frame"><span class="lc-k">%s</span><b>%s</b>'
                  '<svg id="fw-prev-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s"></svg><span class="lc-go">%s</span></a>'
@@ -520,19 +631,17 @@ def landing(units, cases, fw):
     o.append('<a class="land-c lc-sheet" href="#sm-sheet"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
              '<span class="lc-phases">%s</span><span class="lc-go">%s</span></a>'
              % (T("land_sheet"), T("land_sheet_h"), T("land_sheet_t") % sheet.plain_count(), phases, T("land_sheet_go")))
-    o.append('<a class="land-c lc-sm" href="#sm-cards"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
-             '<span class="lc-units">%s</span><span class="lc-go">%s</span></a>'
-             % (T("sm_h"), T("land_sm_h"), T("land_sm_t") % nsteps, tiles, T("land_sm_go")))
+    # no "Resumen" card here (Daniel): its tools and study sheet have their own cards; the view stays in the top switch
     o.append('<a class="land-c lc-qz" href="#qz-home"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
              '<span class="lc-stats"><span><b>%d</b>%s</span><span><b>%d</b>%s</span><span><b>%d</b>%s</span></span><span class="lc-go">%s</span></a>'
              % (T("views").split("|")[3], T("land_qz_h"), T("land_qz_t"), len(cases), T("land_qz_cases"), nq, T("land_qz_qs"), len(units), T("land_qz_units"), T("land_qz_go")))
     if GLANCE:
-        pick = [g for g in ("u3-five-forces", "u3-pestel", "u3-diamond", "u4-bcg", "u7-ansoff", "u4-value-chain") if g in glance.MINI]
-        o.append('<a class="land-c lc-tools" href="#sm-tools-h"><span class="lc-head"><b>%s</b><span class="lc-go">%s</span></span>'
-                 '<span class="lc-minis">%s</span></a>' % (
-                     T("land_tools_h"), T("land_tools_go"),
+        pick = [g for g in ("u3-pestel", "u3-five-forces", "u4-value-chain", "u4-swot", "u4-bcg", "u7-ansoff", "u9-matrix", "u10-bsc") if g in glance.MINI]
+        o.append('<a class="land-c lc-tools" href="#sm-tools-h"><span class="lc-k">%s</span><b>%s</b>'
+                 '<span class="lc-minis">%s</span><span class="lc-go">%s</span></a>' % (
+                     T("land_tools_h"), T("land_tools_b") % len(tool_list()),
                      "".join('<span class="lc-mini"><span class="lc-mf">%s</span><span class="lc-mt">%s</span></span>'
-                             % (svg_copy(glance.MINI[g]), fwmap._plain(glance.TOOLS[g]["t"])) for g in pick)))
+                             % (svg_copy(glance.MINI[g]), fwmap._plain(next((t["name"] for t in tool_list() if t["st"]["id"] == g), glance.TOOLS[g]["t"]))) for g in pick), T("land_tools_go")))
     o.append("</nav>")
     return "".join(o)
 
@@ -563,6 +672,8 @@ def page(units, cases, home_html="", lang_link="", fw=None, ufw=None):
             '<h1 id="dl-title">%s</h1><p class="dl-full">%s</p>' % (T("title"), T("full")), landing(units, cases, fw), home_html,
             '<h2 class="land-theory" id="theory-start">%s</h2>' % T("land_theory")]
     for u in units:
+        if u is units[0]:
+            acr_view()
         body.append(unit_html(u))
     body += ["</main></div>", "<script>%s</script>" % js, "<script>%s</script>" % js_extra, ("<script>%s</script>" % js_map) if fw else "", "</body></html>"]
     return head + "\n".join(body)
@@ -632,9 +743,11 @@ def main():
     globals()["glance"] = glance
     globals()["svgmod"] = svgmod
     GLANCE.update(glance.collect(fw, LANG))
+    tool_list(units)
     ids = {st["id"] for u in units for ch in u.CHAPTERS for st in ch["steps"]}
     ids |= {g for g in GLANCE if g[:-4] in ids}
     ids |= {"%s-f%d" % (st["id"], k) for u in units for ch in u.CHAPTERS for st in ch["steps"] for k in range(1, 1 + (1 if st.get("fig") else 0) + (1 if st.get("fig2") else 0) + len(st.get("figs", [])))}
+    ids |= {t["fid"] for t in tool_list()}
     lk = fwmap.links(fw)
     miss = sorted({g for g in lk if g not in ids})
     ufw = fwmap.unit_tree(units, T)
@@ -647,10 +760,11 @@ def main():
     # EN/ES pill at the end of the view switch: the English page lives at the root, the Spanish one in es/.
     # These relative hrefs work on file://; on http(s) code.js rewrites them to keep the current view and hash.
     other = "es" if LANG == "en" else "en"
-    lang_link = '<a class="vs-lang" href="%s" hreflang="%s" lang="%s" title="%s">%s</a>' % (
+    lang_link = '<a class="vs-lang" href="%s" hreflang="%s" lang="%s" title="%s">%s%s</a>' % (
         "es/index.html" if LANG == "en" else "../index.html", other, other,
-        "Versión en español" if other == "es" else "English version", other.upper())
+        "Versión en español" if other == "es" else "English version", FLAGS[other], other.upper())
     h = page(units, cases, home, lang_link=lang_link, fw=fw, ufw=ufw)
+    h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + LANG_JS, 1)
     # section numbers mean nothing to a reader: a last pass over every visible text (scripts and styles left alone)
     parts = re.split(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>)", h)
     for i in range(0, len(parts), 2):

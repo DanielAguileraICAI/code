@@ -17,7 +17,8 @@ INTRO = [
     "questions</b>; each template is taught first, branch by branch, and then worked through one real, well-known case. Termoibérica mixes three of them: market entry (Mexico, Chile, Morocco), M&amp;A (the €11m "
     "purchase of Climas del Norte) and a plan that is not delivering (12.8).",
     "Use the trees as a skeleton, not a script: two or three branches answered with case numbers and a conclusion score more than six "
-    "branches named without data.",
+    "branches named without data. The unit ends with how to read the exhibits (12.9): the three calculations that turn "
+    "their tables into the numbers every branch needs.",
 ]
 
 KEYWORDS = [
@@ -162,6 +163,22 @@ def mini_turn():
         s.text(x + 26, 54, t, size=10.5, color="white", bold=True)
     s.text(100, 92, "actual vs plan → cause → fix → KPIs", size=9, color="muted")
     s.text(100, 18, "a plan that is not delivering", size=9, color="orange", bold=True)
+    return s.render()
+
+
+def mini_exhibits():
+    s = Svg(200, 110, "Four plan-attainment bars, 101, 52, 68 and 28 percent, with the plan line at 100 percent.")
+    vals = [("Ib.", 101, "#1f7a4d"), ("Mex.", 52, "#b8460f"), ("Chile", 68, "#b8460f"), ("Mor.", 28, "#b03a3a")]
+    base = 88
+    for i, (p, v, c) in enumerate(vals):
+        h = 70 * v / 110
+        x = 16 + i * 44
+        s.rect(x, base - h, 30, h, fill=c, stroke=c, rx=2, opacity=0.85)
+        s.text(x + 15, base - h - 3, "%d" % v, size=9, bold=True)
+        s.text(x + 15, base + 12, p, size=9, color="muted")
+    y100 = base - 70 * 100 / 110
+    s.line(8, y100, 192, y100, color="fg", dash="4 3")
+    s.line(8, base, 192, base, color="muted")
     return s.render()
 
 
@@ -802,7 +819,7 @@ CHAPTERS = [
             cap="The turnaround template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
                 ("Locating the gap", "A turnaround starts by locating the problem: actual against plan, unit by unit, product by product, "
-                 "country by country, as the exhibits show it (1.3.1). Attainment = actual / plan and the margin of each unit usually reveal that "
+                 "country by country, as the exhibits show it (12.9.1). Attainment = actual / plan and the margin of each unit usually reveal that "
                  "the gap is concentrated, in a few countries, the newest stores or one product line. Locating it prevents the commonest mistake, "
                  "treating the whole company for a disease that sits in one part of it."),
                 ("Wrong strategy or wrong execution", "The formulation × implementation matrix (10.1.1) crosses the quality of the strategy "
@@ -868,6 +885,76 @@ CHAPTERS = [
             rule="Diagnose, find the cause, fix, then measure: in that order.",
         )],
     ),
+    dict(
+        title="Reading the exhibits: from the table to the diagnosis",
+        lead="The exhibits hold the numbers you must use; three quick calculations turn the table into a diagnosis.",
+        mini=mini_exhibits(),
+        gl="Actual / plan, share of the total and non-financial signals: at Termoibérica the problem is abroad, not in Spain.",
+        steps=[dict(
+            id="u12-exhibits",
+            title="From the table to the diagnosis: three calculations",
+            kp="The <b>exhibits</b> (anexos) hold the numbers the answer must use, but a table is not an argument until it is transformed. Three "
+               "calculations do most of the work: the <b>change</b> against a reference (last year, the plan, a rival, the market), the "
+               "<b>proportion</b> that puts each figure in context (a margin, each part's weight in the total) and the <b>non-financial "
+               "signals</b> (satisfaction, service time, staff turnover) that explain why the money moved. Done before writing, they turn the "
+               "exhibits into a diagnosis.",
+            fig=B.fig_exhibits("en"),
+            ft="The framework: three calculations turn an exhibit into a diagnosis",
+            side=["Read left to right: the raw table, the three calculations, the diagnosis they give. Check units, years and sources first; each "
+                  "result becomes evidence in an argument."],
+            cap="The three calculations that turn an exhibit into a diagnosis, drawn without a company: the case below applies them.",
+            pts=[
+                ("Change against a reference", "A number alone says nothing; against a reference it says whether things are getting better or "
+                 "worse, and by how much. The reference can be last year (growth), the plan or objective (variance, desviación), or a rival or the "
+                 "market (relative performance), and the question decides which: a question about the plan needs actual against plan, a question "
+                 "about position needs the company against its rivals. The change is (new − reference) / reference, and a fall in one line is "
+                 "traced to the lines that cause it, as in the profit tree."),
+                ("Proportion: shares and margins", "Ratios put figures in proportion: profit over sales gives the margin, each part over the total "
+                 "gives its weight, sales over stores or customers gives the productivity of each. They show what absolute numbers hide: a "
+                 "business can grow its sales while its margin shrinks, or a small unit can lose most of the money. They also make firms of "
+                 "different sizes comparable, which is why the course's numbers are mostly ratios."),
+                ("Non-financial signals", "Financial results are the end of a chain that starts with customers and operations. Satisfaction "
+                 "scores, service times, complaints, staff turnover and market share move first and explain why the money moved. They are the "
+                 "evidence for implementation questions (7S) and the indicators of the Balanced Scorecard; a diagnosis that stops "
+                 "at the financial numbers describes the symptom, not the cause."),
+                ("From numbers to a diagnosis", "The three calculations end in one sentence: where the problem is, how big it is and why. Every "
+                 "number in that sentence should be one you calculated, not one you copied, and it should point to a decision. Check the units, "
+                 "years and sources before using a figure, and round sensibly: the marker wants the reasoning, not the decimals."),
+            ],
+            how=["In the exam, spend the first minutes with the exhibits and a calculator: two or three changes against the right reference, one or "
+                 "two ratios, and the signals that explain them. Write each result next to the question it answers, so that it ends up as evidence "
+                 "in an argument."],
+            case=dict(name="McDonald's", ctx=[
+                "The McDonald's case closes with eleven exhibits: the share price against the stock market, five years of financial data, monthly "
+                "US sales, the size of the US quick-service market, economic and food-price series, the growth of the menu and the customer "
+                "satisfaction scores of the restaurant chains. Together they hold the evidence for every course question, but only once they are "
+                "transformed. The financial data cover the whole company in millions of dollars; the satisfaction scores run from 0 to 100."]),
+            figs=[
+                dict(case=True, t="Change against a reference: net income −14.8%, 31 points behind the market",
+                     fig=B.ex_mcd_change("en"),
+                     cap="Exhibit 2 as yearly changes, and the results against two other references: the company's own goal and the stock market (Exhibit 1).",
+                     side=["Three references, one conclusion: worse than last year, below its own goal and far behind the market. The problem is not the economy; it is McDonald's."]),
+                dict(case=True, t="Proportion: margin 19.9% → 17.3%, because costs did not fall with sales",
+                     fig=B.ex_mcd_ratio("en"),
+                     cap="Net margin by year from Exhibit 2, and the 2014 change broken down: sales and costs did not move together.",
+                     side=["Losing $665m of sales cost $828m of net income: costs stayed while sales fell (operating leverage). Costs not shown in the exhibit rose too."]),
+                dict(case=True, t="Signals: a 121-item menu slowed service, and customers rate it last (67)",
+                     fig=B.ex_mcd_signals("en"),
+                     cap="Exhibit 11's satisfaction scores for 2015 and the chain of signals the case gives, from the menu to the sales.",
+                     side=["The signals explain the money: a longer menu slows the kitchen, slower service lowers satisfaction, unhappy customers come less often. Each link is a case figure."]),
+                dict(case=True, t="From numbers to a diagnosis: how big, where and why McDonald's fell",
+                     fig=B.ex_mcd_diagnosis("en"),
+                     cap="The three calculations joined: one number for the size, one comparison for the place, two drivers for the cause, then one sentence.",
+                     side=["Size, place and cause: the three things a diagnosis must say. The sentence at the bottom is what the answer will argue from, not a summary of the table."]),
+            ],
+            trap="Do not copy the table into your answer: transform it and say what it means. “Sales were $27,441m” is not analysis; “sales fell "
+                 "2.4% and net income 14.8%, so costs did not follow sales” is.",
+            sm=["<b>Change</b> against the right reference, <b>proportion</b> (margins, shares) and the <b>signals</b> that explain the money; then "
+                "one diagnosis sentence.",
+                "McDonald's: net income −14.8% in 2014, net margin 19.9% → 17.3%, satisfaction last (67): a slump of its own."],
+            rule="Three calculations before writing: change, proportion and signals.",
+        )],
+    ),
 ]
 
 EXS = [
@@ -904,4 +991,13 @@ EXS = [
      "<b>4.2</b>; payback 120 / 20 = 6 months.</p><p>Pass: 90 × 60% = €54 per pass × 2.5 passes = <b>€135</b>; LTV/CAC = 135 / 30 = "
      "<b>4.5</b>; paid back at once.</p><p>The ratios are similar, but a member is worth 3.7 times a pass customer. Choose membership if the "
      "chain can fund six months of payback and keep churn low: at 6% a month, LTV falls to €333 and the ratio to 2.8.</p>"),
+    ("Termoibérica sold €184m in 2023 with a 9.8% operating margin. In 2026 Iberia sells €192m at 10.1%, Mexico €12.4m at −8.5%, Chile €6.1m at "
+     "−3.2% and Morocco €2.5m at −21%. What is the operating profit in 2023 and in 2026, and how much margin does the international business take away?",
+     "<p>2023: 184 × 9.8% = <b>€18.0m</b>.</p><p>2026: Iberia 192 × 10.1% = €19.4m; Mexico 12.4 × (−8.5%) = −€1.05m; Chile 6.1 × (−3.2%) = −€0.20m; "
+     "Morocco 2.5 × (−21%) = −€0.53m. Abroad = −€1.78m. Group = 19.4 − 1.8 = <b>€17.6m</b> on €213m = <b>8.3%</b>.</p>"
+     "<p>Without the international business the margin would be Iberia's 10.1%: going abroad takes almost 2 points of margin while bringing in less than 10% of sales.</p>"),
+    ("If Iberia grows 2% in 2027, how much would Termoibérica need to sell abroad to hit 30% of revenue from outside Iberia? Is it credible?",
+     "<p>Iberia 2027 = 192 × 1.02 = €195.8m. If abroad is 30% of the total, Iberia is 70%: total = 195.8 / 0.7 = €279.8m and abroad = "
+     "<b>€83.9m</b>.</p><p>Today it sells €21m abroad: it would have to quadruple in one year with all three operations losing money. Not credible; "
+     "set a new, lower target tied to implementation indicators (certified installers, lead time, margin by country).</p>"),
 ]

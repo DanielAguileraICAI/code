@@ -8,6 +8,7 @@
   var sec = document.getElementById('cheat-quiz'); if (!sec) return;
   var ES = /^es/.test(document.documentElement.lang || '');
   function pl(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function andJ(a, y) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + y + a[a.length - 1]; }
   var T = ES ? {
     one: 'Elige una:', many: 'Elige una o varias:', check: 'Comprobar', model: 'Ver respuesta modelo', mark: 'Puntúate:', full: 'Todo', half: 'La mitad', none: 'Nada',
     ph: 'Escribe tu respuesta: la conclusión, tus argumentos con los números del caso y una recomendación…', yours: 'Tu respuesta',
@@ -33,23 +34,27 @@
     unmarkedQ: function (n) { return (n === 1 ? '1 respuesta sin puntuar cuenta' : n + ' respuestas sin puntuar cuentan') + ' como 0. ¿Ver la nota igualmente?'; },
     markLabel: function (l) { return 'Puntúa tus respuestas: ' + l; }, reviewing: function (l) { return 'Revisando: ' + l; },
     backTo: function (k, n) { return '← Volver a tu tanda, pregunta ' + k + ' de ' + n; },
-    srcN: { course: 'Curso', 'new': 'Nuevos', sheet: 'Ficha' }, srcL: { course: 'Material del curso', 'new': 'Casos nuevos', sheet: 'Ficha de estudio' },
-    everything: 'todo', unit1: 'Unidad ', unitN: 'Unidades ', onlyW: ' (mis fallos)', onlyF: ' (sin intentar)', caseL: function (n) { return 'Caso: ' + n; },
+    everything: 'Todo el banco', units: function (us) { return (us.length === 1 ? 'unidad ' : 'unidades ') + andJ(us, ' y '); },
+    onlyW: ' (mis fallos)', onlyF: ' (sin intentar)', onlyB: ' (mis fallos o sin intentar)', caseL: function (n) { return 'Caso: ' + n; },
     retryL: function (l) { return 'Repetir: ' + l; }, missL: 'Las preguntas que más fallo', other: 'Otras',
     resH: 'Tanda entregada: ', ptsOf: function (a, b) { return a + ' de ' + b + ' puntos'; },
     resMeta: function (r, t, h) { return r.f + ' bien, ' + r.p + ' bien en parte, ' + r.z + ' mal o en blanco. Tiempo ' + t + '. 💡 Ayuda usada en ' + pl(h, 'pregunta', 'preguntas') + '.'; },
     bReview: '📖 Revisar respuestas y clave', bMissed: 'Repetir las que fallé', bAgain: 'Las mismas preguntas otra vez', bNew: 'Nueva tanda',
     setH: 'Empieza una tanda de práctica',
-    how: ['<b>Elige</b> las preguntas y el modo.', 'Pulsa <b>▶ Empezar</b>. Cada tanda empieza en blanco: las respuestas anteriores no vuelven.',
+    how: ['<b>Elige un caso</b> para hacerlo entero, como en el examen, o ninguno para mezclar preguntas de todo el banco.', 'Pulsa <b>▶ Empezar</b>. Cada tanda empieza en blanco: las respuestas anteriores no vuelven.',
           'Responde y pulsa <b>Entregar</b> para ver tu nota y la clave. Solo se guardan las notas, en este navegador.'],
-    s1: '1: Qué preguntas', s2: '2: Cómo', lSrc: 'Fuente', lUnit: 'Unidad', lOnly: 'Solo', lCase: 'Caso', lMode: 'Modo', lSize: 'Tamaño', lOrder: 'Orden', lTimer: 'Tiempo',
-    all: 'Todas', noneU: 'Ninguna', oAll: 'Cualquiera', oWrong: 'Mis fallos', oFresh: 'Sin intentar',
-    mix: 'Mezclar preguntas de lo elegido arriba', wholeNote: function (n) { return 'Caso completo: sus ' + n + ' preguntas en orden, como en el examen. El tamaño, el orden y los filtros de arriba no se aplican.'; },
+    s1: 'Elige un caso', sBanks: 'Preguntas sueltas', s2: 'Cómo', filt: 'Filtrar preguntas',
+    lType: 'Tipo', lUnit: 'Unidad', lOnly: 'Solo', lMode: 'Modo', lSize: 'Tamaño', lOrder: 'Orden', lTimer: 'Tiempo',
+    all: 'Todas', tMc: 'Tipo test', tOpen: 'Desarrollo', oWrong: 'Mis fallos', oFresh: 'Sin intentar',
+    ask: 'Pregunta clave:', nq: function (n) { return pl(n, 'pregunta', 'preguntas'); }, ptsL: function (p) { return p + (p === '1' ? ' punto' : ' puntos'); }, ptEach: '1 punto cada una',
+    wholeNote: function (n) { return 'Caso completo: sus ' + n + ' preguntas en orden, como en el examen.'; },
     mStudy: 'Estudio: corrige cada respuesta', mExam: 'Examen: la clave solo al entregar', qn: function (n) { return n + ' preguntas'; },
     shuffled: 'Mezcladas', inOrder: 'En orden', noTimer: 'Sin tiempo',
     startB: function (n) { return '▶ Empezar (' + pl(n, 'pregunta', 'preguntas') + ')'; },
-    noMatch: 'Ninguna pregunta cumple estas opciones.', noWrong: ' No te quedan fallos aquí: elige “Cualquiera”.',
-    finBox: '<b>Simulacro final</b>: un test de teoría de 15 minutos y después un caso completo en 90 minutos, con nota sobre 10.', finGo: '🎓 Abrir el simulacro final →',
+    startCase: function (n) { return '▶ Empezar el caso (' + pl(n, 'pregunta', 'preguntas') + ')'; },
+    startAll: function (n, sh) { return '▶ Empezar: ' + pl(n, 'pregunta', 'preguntas') + (sh ? ' al azar de todo el banco' : ' de todo el banco, en orden'); },
+    noMatch: 'Ninguna pregunta cumple estas opciones.', noWrong: ' No te quedan fallos aquí: quita el filtro «Mis fallos».',
+    finBox: '<b>Simulacro final</b>: un test de teoría de 15 minutos y después un caso completo en 3 horas, con nota sobre 10.', finGo: '🎓 Abrir el simulacro final →',
     progH: 'Tu progreso', tiles: ['Tandas', 'Media', 'Mejor', 'Bien la última vez', 'Por repetir'],
     missH: 'Las preguntas que más fallas', missN: function (a, b) { return 'falladas ' + a + ' de ' + b; }, retryN: function (n) { return 'Repetir estas ' + n; },
     runsH: function (n) { return 'Tandas anteriores (' + n + ')'; }, th: ['Cuándo', 'Preguntas', 'Modo', 'Nota', 'Bien', 'Tiempo'], best: 'mejor ',
@@ -59,9 +64,9 @@
     fsLede: 'El examen de CODE tal cual: un caso completo con tiempo, de una sentada. Cada intento empieza en blanco; solo se guardan las notas, en este navegador.',
     p1t: 'Parte 1, 15 minutos', p1h: 'Test de teoría',
     p1: ['10 preguntas tipo test: la ficha de estudio (qué herramienta responde a cada pregunta, definiciones, fases) y las preguntas teóricas de los casos.', 'Acierto = puntos completos, fallo o en blanco = 0.', 'Sin ayudas ni clave hasta entregar.'],
-    p2t: '90 minutos', p2h: 'El caso',
+    p2t: '3 horas', p2h: 'El caso',
     p2: ['Un caso completo que no te tocó en el último simulacro: enunciado, anexos y de 6 a 9 preguntas que suman 10 puntos.', 'Escribe cada respuesta; al entregar (o al acabarse el tiempo) puntúa cada una frente a la respuesta modelo: todos, la mitad o ninguno de sus puntos.'],
-    fsStart: '▶ Empezar el simulacro final (90 minutos)',
+    fsStart: '▶ Empezar el simulacro final (15 minutos + 3 horas)',
     fsNote: 'La nota sobre 10 es la del caso: sus preguntas suman 10 puntos, las teóricas incluidas. Salir del caso antes de entregar cancela el simulacro.',
     cancelled: 'Simulacro cancelado: no se ha guardado nada de él.',
     simP1: 'Simulacro final, Parte 1 de 2: test de teoría', simP2: function (n) { return 'Simulacro final: ' + n; },
@@ -94,23 +99,27 @@
     unmarkedQ: function (n) { return (n === 1 ? '1 answer is' : n + ' answers are') + ' not marked: unmarked answers count as 0. See the score anyway?'; },
     markLabel: function (l) { return 'Mark your answers: ' + l; }, reviewing: function (l) { return 'Reviewing: ' + l; },
     backTo: function (k, n) { return '← Back to your run, question ' + k + ' of ' + n; },
-    srcN: { course: 'Course', 'new': 'New', sheet: 'Sheet' }, srcL: { course: 'Course material', 'new': 'New cases', sheet: 'Study sheet' },
-    everything: 'everything', unit1: 'Unit ', unitN: 'Units ', onlyW: ' (my mistakes)', onlyF: ' (not tried yet)', caseL: function (n) { return 'Case: ' + n; },
+    everything: 'Whole bank', units: function (us) { return (us.length === 1 ? 'unit ' : 'units ') + andJ(us, ' and '); },
+    onlyW: ' (my mistakes)', onlyF: ' (not tried yet)', onlyB: ' (my mistakes or not tried yet)', caseL: function (n) { return 'Case: ' + n; },
     retryL: function (l) { return 'Retry: ' + l; }, missL: 'The questions I miss most', other: 'Other',
     resH: 'Run submitted: ', ptsOf: function (a, b) { return a + ' of ' + b + ' points'; },
     resMeta: function (r, t, h) { return r.f + ' right, ' + r.p + ' partly right, ' + r.z + ' wrong or blank. Time ' + t + '. 💡 Help used on ' + pl(h, 'question', 'questions') + '.'; },
     bReview: '📖 Review answers and the key', bMissed: 'Retry the ones I missed', bAgain: 'Same questions again', bNew: 'New run',
     setH: 'Start a practice run',
-    how: ['<b>Choose</b> the questions and the mode.', 'Press <b>▶ Start run</b>. Every run starts blank: earlier answers never come back.',
+    how: ['<b>Choose a case</b> to run it whole, as in the exam, or none to mix questions from the whole bank.', 'Press <b>▶ Start</b>. Every run starts blank: earlier answers never come back.',
           'Answer, then <b>Submit run</b> to get your score and the answer key. Only scores are kept, in this browser.'],
-    s1: '1: Which questions', s2: '2: How', lSrc: 'Source', lUnit: 'Unit', lOnly: 'Only', lCase: 'Case', lMode: 'Mode', lSize: 'Size', lOrder: 'Order', lTimer: 'Timer',
-    all: 'All', noneU: 'None', oAll: 'Any question', oWrong: 'My mistakes', oFresh: 'Not tried yet',
-    mix: 'Mix questions from the choices above', wholeNote: function (n) { return 'Whole case: all ' + n + ' questions in order, as in the exam. Size, order and the filters above do not apply.'; },
+    s1: 'Choose a case', sBanks: 'Single questions', s2: 'How', filt: 'Filter questions',
+    lType: 'Type', lUnit: 'Unit', lOnly: 'Only', lMode: 'Mode', lSize: 'Size', lOrder: 'Order', lTimer: 'Timer',
+    all: 'All', tMc: 'Multiple choice', tOpen: 'Written answer', oWrong: 'My mistakes', oFresh: 'Not tried yet',
+    ask: 'Key question:', nq: function (n) { return pl(n, 'question', 'questions'); }, ptsL: function (p) { return p + (p === '1' ? ' point' : ' points'); }, ptEach: '1 point each',
+    wholeNote: function (n) { return 'Whole case: all ' + n + ' questions in order, as in the exam.'; },
     mStudy: 'Study: check each answer as you go', mExam: 'Exam: answer key only after you submit', qn: function (n) { return n + ' questions'; },
     shuffled: 'Shuffled', inOrder: 'In order', noTimer: 'No timer',
     startB: function (n) { return '▶ Start run (' + pl(n, 'question', 'questions') + ')'; },
-    noMatch: 'No question matches these choices.', noWrong: ' You have no mistakes left here: pick “Any question”.',
-    finBox: '<b>Final simulation</b>: a 15-minute theory test, then one full case in 90 minutes, marked out of 10.', finGo: '🎓 Open the final simulation →',
+    startCase: function (n) { return '▶ Start the case (' + pl(n, 'question', 'questions') + ')'; },
+    startAll: function (n, sh) { return '▶ Start: ' + pl(n, 'question', 'questions') + (sh ? ' at random from the whole bank' : ' from the whole bank, in order'); },
+    noMatch: 'No question matches these choices.', noWrong: ' You have no mistakes left here: remove the “My mistakes” filter.',
+    finBox: '<b>Final simulation</b>: a 15-minute theory test, then one full case in 3 hours, marked out of 10.', finGo: '🎓 Open the final simulation →',
     progH: 'Your progress', tiles: ['Runs', 'Average', 'Best', 'Right last time', 'To retry'],
     missH: 'Questions you miss most', missN: function (a, b) { return 'missed ' + a + ' of ' + b; }, retryN: function (n) { return 'Retry these ' + n; },
     runsH: function (n) { return 'Previous runs (' + n + ')'; }, th: ['When', 'Questions', 'Mode', 'Score', 'Right', 'Time'], best: 'best ',
@@ -120,9 +129,9 @@
     fsLede: 'The CODE exam as it is: one full business case against the clock, in one sitting. Every attempt starts blank; only the marks are kept, in this browser.',
     p1t: 'Part 1, 15 minutes', p1h: 'Theory test',
     p1: ['10 choice questions: the study sheet (which tool answers which question, definitions, phases) and the theory questions of the cases.', 'Right = full points, wrong or blank = 0.', 'No hints and no answer key until you submit.'],
-    p2t: '90 minutes', p2h: 'The case',
+    p2t: '3 hours', p2h: 'The case',
     p2: ['One full case you did not get in your last simulation: the narrative, the exhibits and 6 to 9 questions worth 10 points.', 'Write each answer; when you submit (or time runs out), mark each one against the model answer: full, half or none of its points.'],
-    fsStart: '▶ Start the final simulation (90 minutes)',
+    fsStart: '▶ Start the final simulation (15 minutes + 3 hours)',
     fsNote: 'The mark out of 10 is the case mark: its questions add up to 10 points, the theory ones included. Leaving the case before you submit cancels the simulation.',
     cancelled: 'Simulation cancelled: nothing from it was saved.',
     simP1: 'Final simulation, Part 1 of 2: theory test', simP2: function (n) { return 'Final simulation: ' + n; },
@@ -137,13 +146,17 @@
   var P = 'codeq', OLD = P + '-state-v1';
   // the old bank saved the answers and they came back on every re-run: drop them for good (the run history is kept)
   try { ['codeq-state-v1', 'codeq-es-state-v1'].forEach(function (o) { ['', '-mode', '-test', '-mins', '-res', '-pick'].forEach(function (x) { localStorage.removeItem(o + x); }); }); } catch (e) {}
-  var KCFG = P + '-v2-cfg', KHIST = P + '-v2-hist', KRUNS = OLD + '-runs', KSIM = P + '-final-runs', KSIML = P + '-final-last';
-  var cfg = { src: ['course', 'new', 'sheet'], units: null, only: 'all', mode: 'study', n: '10', order: 'shuffle', mins: 30, cs: '' };
+  // the setup keeps only "how" (mode, size, order, timer); the case and the filters start empty on every visit.
+  // v2 also saved sources, units and a case: only its "how" part is carried over
+  var KCFG = P + '-v3-cfg', KCFG2 = P + '-v2-cfg', KHIST = P + '-v2-hist', KRUNS = OLD + '-runs', KSIM = P + '-final-runs', KSIML = P + '-final-last';
+  var HOW = { mode: ['study', 'exam'], n: ['10', '20', '30', 'all'], order: ['shuffle', 'set'], mins: [10, 15, 30, 45, 60, 90, 180, 0] };
+  var cfg = { cs: '', types: [], units: [], only: [], mode: 'study', n: '10', order: 'shuffle', mins: 30 };
   var hist = {}, runs = [], sims = [];
-  try { var c0 = JSON.parse(localStorage.getItem(KCFG) || 'null'); if (c0) for (var k0 in c0) cfg[k0] = c0[k0];
+  try { var c0 = JSON.parse(localStorage.getItem(KCFG) || localStorage.getItem(KCFG2) || 'null');
+        if (c0) Object.keys(HOW).forEach(function (k) { if (HOW[k].indexOf(c0[k]) >= 0) cfg[k] = c0[k]; });
         hist = JSON.parse(localStorage.getItem(KHIST) || '{}') || {}; runs = JSON.parse(localStorage.getItem(KRUNS) || '[]') || []; sims = JSON.parse(localStorage.getItem(KSIM) || '[]') || []; } catch (e) {}
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function saveCfg() { put(KCFG, cfg); }
+  function saveCfg() { var o = {}; Object.keys(HOW).forEach(function (k) { o[k] = cfg[k]; }); put(KCFG, o); }
   function saveHist() { put(KHIST, hist); put(KRUNS, runs.slice(-300)); }
 
   var st = {};      // answers of the run in progress (and of the run just submitted, for its review): memory only
@@ -159,10 +172,12 @@
   });
   var TOPN = {}; try { TOPN = JSON.parse(sec.dataset.topn || '{}'); } catch (e) {}
   var ALLU = Object.keys(TOPN).filter(function (u) { return Q.some(function (q) { return q.dataset.unit === u; }); }).sort(function (a, b) { return a - b; });
-  if (!Array.isArray(cfg.units)) cfg.units = ALLU.slice();
-  cfg.units = cfg.units.filter(function (u) { return ALLU.indexOf(u) >= 0; });
-  if (!Array.isArray(cfg.src)) cfg.src = ['course', 'new', 'sheet'];
-  if (!HEAD[cfg.cs]) cfg.cs = '';
+  function norm() {   // the filters are lists (none chosen = no filter); a case that no longer exists is dropped
+    ['types', 'units', 'only'].forEach(function (k) { if (!Array.isArray(cfg[k])) cfg[k] = []; });
+    cfg.units = cfg.units.filter(function (u) { return ALLU.indexOf(u) >= 0; });
+    if (!HEAD[cfg.cs]) cfg.cs = '';
+  }
+  norm();
   function $(id) { return document.getElementById(id); }
   function jumpTo(y) { y = Math.max(0, y); try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -345,21 +360,26 @@
   }
 
   // ---------- the question pool ----------
+  // the chosen case (or bank) narrows the pool to its questions; each filter group narrows it further, none chosen = no filter
+  function typeOf(q) { return q.dataset.kind === 'open' ? 'open' : 'mc'; }
   function pool(c) { c = c || cfg; return Q.filter(function (q) {
-    if (c.src.indexOf(kindOf(q.dataset.test)) < 0) return false;
-    if (c.units.indexOf(q.dataset.unit) < 0) return false;
-    var h = hist[q.dataset.key];
-    if (c.only === 'wrong') return !!(h && h.last && h.last !== 'full');
-    if (c.only === 'fresh') return !h;
+    if (c.cs && q.dataset.test !== c.cs) return false;
+    if (c.types.length && c.types.indexOf(typeOf(q)) < 0) return false;
+    if (c.units.length && c.units.indexOf(q.dataset.unit) < 0) return false;
+    if (c.only.length) { var h = hist[q.dataset.key];
+      if (!((c.only.indexOf('wrong') >= 0 && h && h.last && h.last !== 'full') || (c.only.indexOf('fresh') >= 0 && !h))) return false; }
     return true; }); }
   function with_(o) { var c = JSON.parse(JSON.stringify(cfg)); for (var k in o) c[k] = o[k]; return c; }
   function runSize(p) { return cfg.n === 'all' ? p.length : Math.min(p.length, parseInt(cfg.n, 10)); }
-  var SRC = ['course', 'new', 'sheet'];
+  function isCase(t) { return !!(HEAD[t] && HEAD[t].querySelector('details.case-st')); }   // a case statement: not one of the question banks
+  function filtered(c) { c = c || cfg; return c.types.length === 1 || c.units.length > 0 || c.only.length > 0; }
+  function whole(c) { c = c || cfg; return !!(c.cs && isCase(c.cs) && !filtered(c)); }   // a case with no filter runs whole, in order
+  function shortName(t) { var n = nameOf(t), k = n.indexOf(':'); return k > 0 ? n.slice(0, k) : n; }
   function label(c) { c = c || cfg;
-    var src = SRC.filter(function (x) { return c.src.indexOf(x) >= 0; }).map(function (x) { return T.srcN[x]; }).join(' + ');
-    var us = ALLU.filter(function (u) { return c.units.indexOf(u) >= 0; });
-    var top = us.length === ALLU.length ? T.everything : (us.length === 1 ? T.unit1 : T.unitN) + us.join(', ');
-    return src + ': ' + top + (c.only === 'wrong' ? T.onlyW : c.only === 'fresh' ? T.onlyF : ''); }
+    var f = [], us = ALLU.filter(function (u) { return c.units.indexOf(u) >= 0; }), o = c.only;
+    if (c.types.length === 1) f.push((c.types[0] === 'open' ? T.tOpen : T.tMc).toLowerCase());
+    if (us.length) f.push(T.units(us));
+    return (c.cs ? shortName(c.cs) : T.everything) + (f.length ? ': ' + f.join(', ') : '') + (o.length > 1 ? T.onlyB : o[0] === 'wrong' ? T.onlyW : o[0] === 'fresh' ? T.onlyF : ''); }
 
   // ---------- runs ----------
   function startRun(list, lab, opt) {
@@ -378,7 +398,7 @@
     return true;
   }
   function startFromSetup() {
-    if (cfg.cs && HEAD[cfg.cs]) return startRun(caseList(cfg.cs), T.caseL(nameOf(cfg.cs)), { cs: cfg.cs });
+    if (whole()) return startRun(caseList(cfg.cs), T.caseL(nameOf(cfg.cs)), { cs: cfg.cs });
     var p = pool(); if (!p.length) return false;
     if (cfg.order === 'shuffle') p = shuffle(p);
     return startRun(p.slice(0, runSize(p)), label());
@@ -461,41 +481,61 @@
   function cls(p) { return p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad'; }
   function bars(by) { return '<div class="qh-bd">' + Object.keys(by).sort(function (a, b) { return a - b; }).map(function (u) { var b = by[u], p = b.mx ? Math.max(0, Math.round(100 * b.sc / b.mx)) : 0;
     return '<div><span>' + esc(uname(u)) + '</span><b>' + p + '%</b><i><b style="width:' + p + '%"></b></i></div>'; }).join('') + '</div>'; }
+  // a case-book entry per case (and per question bank), same fields in the same order: name and subtitle; sector, type, time, points;
+  // the briefing; the key question; the question count. The texts come from the test head (build.py, from each case's card)
+  var filtOpen = false;
+  function cap(x) { return x.replace(/^([¿¡«“"]?)(.)/, function (_, a, b) { return a + b.toUpperCase(); }); }
+  function caseCard(t) {
+    var hd = HEAD[t], d = hd.dataset, nm = nameOf(t), k = nm.indexOf(':'), L = caseList(t), on = cfg.cs === t, c = isCase(t);
+    var pts = L.reduce(function (a, q) { return a + ptsOf(q); }, 0), bd = c && hd.querySelector('.case-badge');
+    var tags = [d.sector, d.mins ? (+d.mins >= 120 ? +d.mins / 60 + ' h' : d.mins + ' min') : '', kindOf(t) === 'sheet' ? T.ptEach : T.ptsL(fmt(pts))].filter(Boolean);
+    return '<button type="button" class="qs-card' + (on ? ' on' : '') + '" data-cs="' + t + '" aria-pressed="' + on + '">' +
+      (d.ctype ? '<span class="qc-type">' + esc(d.ctype) + '</span>' : '') +
+      '<span class="qc-name"><b>' + esc(k > 0 ? nm.slice(0, k) : nm) + '</b>' + (k > 0 ? '<span>' + esc(cap(nm.slice(k + 1).trim())) + '</span>' : '') + '</span>' +
+      '<span class="qc-tags">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>' +
+      '<span class="qc-brief">' + esc(d.brief || '') + '</span>' +
+      '<span class="qc-ask">' + (d.ask ? '<b>' + T.ask + '</b> ' + esc(d.ask) : '') + '</span>' +
+      '<span class="qc-foot"><span>' + T.nq(L.length) + '</span>' + (bd ? bd.outerHTML : '') + '</span></button>';
+  }
   function renderHome() {
-    var h = '';
+    var h = '', od = $('qz-home').querySelector('.qs-filt'); if (od) filtOpen = od.open;   // the filters stay open or closed across re-renders
     if (last) { var r = last.r;
       h += '<div class="qh-result" id="qz-result"><h3>' + T.resH + esc(last.label) + '</h3><span class="big">' + r.pct + '%</span>' + T.ptsOf(fmt(Math.max(0, r.sc)), fmt(r.mx)) +
         '<div class="meta">' + T.resMeta(r, mmss(last.dur), last.hints) + '</div>' + bars(r.by) +
         '<div class="row"><button type="button" class="qbtn" data-act="review">' + T.bReview + '</button>' + (r.f < last.list.length ? '<button type="button" class="qbtn ghost" data-act="missed">' + T.bMissed + '</button>' : '') +
         '<button type="button" class="qbtn ghost" data-act="again">' + T.bAgain + '</button><button type="button" class="qbtn ghost" data-act="new">' + T.bNew + '</button></div></div>'; }
-    var whole = cfg.cs && HEAD[cfg.cs], p = pool(), n = whole ? caseList(cfg.cs).length : runSize(p);
-    var nWrong = pool(with_({ only: 'wrong' })).length, nFresh = pool(with_({ only: 'fresh' })).length;
-    var cases = Object.keys(HEAD).filter(function (t) { return kindOf(t) !== 'sheet'; });
-    h += '<div class="qs-panel' + (whole ? ' qs-whole' : '') + '"><h3 class="qs-title">' + T.setH + '</h3><ol class="qs-how">' + T.how.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
-      '<p class="qh-sub">' + T.s1 + '</p>' +
-      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lSrc + '</span>' + SRC.map(function (x) { return chip('src', x, T.srcL[x], cfg.src.indexOf(x) >= 0, pool(with_({ src: [x], units: ALLU, only: 'all' })).length); }).join('') + '</div>' +
-      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lUnit + '</span>' + ALLU.map(function (u) { var k = pool(with_({ units: [u], only: 'all' })).length; return k ? chip('units', u, esc(TOPN[u]), cfg.units.indexOf(u) >= 0, k) : ''; }).join('') +
-        '<button type="button" class="qs-link" data-all="1">' + T.all + '</button><button type="button" class="qs-link" data-all="0">' + T.noneU + '</button></div>' +
-      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lOnly + '</span>' + chip('only', 'all', T.oAll, cfg.only === 'all', pool(with_({ only: 'all' })).length) + chip('only', 'wrong', T.oWrong, cfg.only === 'wrong', nWrong) + chip('only', 'fresh', T.oFresh, cfg.only === 'fresh', nFresh) + '</div>' +
-      '<div class="qs-row"><span class="qs-lab">' + T.lCase + '</span><select id="qs-case" class="qs-sel"><option value="">' + T.mix + '</option>' +
-        cases.map(function (t) { return '<option value="' + t + '"' + (cfg.cs === t ? ' selected' : '') + '>' + esc(nameOf(t)) + ' (' + caseList(t).length + ')</option>'; }).join('') + '</select></div>' +
-      (whole ? '<p class="qs-note">' + T.wholeNote(n) + '</p>' : '') +
-      '<p class="qh-sub">' + T.s2 + '</p><div class="qs-row"><span class="qs-lab">' + T.lMode + '</span>' + chip('mode', 'study', T.mStudy, cfg.mode === 'study') + chip('mode', 'exam', T.mExam, cfg.mode === 'exam') + '</div>' +
-      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lSize + '</span>' + ['10', '20', '30', 'all'].map(function (v) { return chip('n', v, v === 'all' ? T.all : T.qn(v), cfg.n === v); }).join('') + '</div>' +
-      '<div class="qs-row qs-f"><span class="qs-lab">' + T.lOrder + '</span>' + chip('order', 'shuffle', T.shuffled, cfg.order === 'shuffle') + chip('order', 'set', T.inOrder, cfg.order === 'set') + '</div>' +
-      (cfg.mode === 'exam' ? '<div class="qs-row"><span class="qs-lab">' + T.lTimer + '</span>' + [10, 15, 30, 45, 60, 90, 0].map(function (m) { return chip('mins', m, m ? m + ' min' : T.noTimer, cfg.mins === m); }).join('') + '</div>' : '') +
-      '<button type="button" class="qbtn qs-start"' + (n ? '' : ' disabled') + '>' + T.startB(n) + '</button> <span class="qs-sum">' + esc(whole ? T.caseL(nameOf(cfg.cs)) : label()) + '</span>' +
-      (n ? '' : '<p class="qs-note">' + T.noMatch + (cfg.only === 'wrong' ? T.noWrong : '') + '</p>') + '</div>' +
+    var wh = whole(), any = filtered(), p = pool(), n = wh ? caseList(cfg.cs).length : runSize(p), nf = cfg.types.length + cfg.units.length + cfg.only.length;
+    var ids = Object.keys(HEAD), cases = ids.filter(isCase), banks = ids.filter(function (t) { return !isCase(t); });
+    var mix = !cfg.cs && !any, start = wh ? T.startCase(n) : mix ? T.startAll(n, cfg.order === 'shuffle') : T.startB(n), sum = wh ? T.caseL(nameOf(cfg.cs)) : mix ? '' : label();
+    var row = function (lab, x) { return '<div class="qs-row"><span class="qs-lab">' + lab + '</span>' + x + '</div>'; };
+    h += '<div class="qs-panel' + (wh ? ' qs-whole' : '') + '"><h3 class="qs-title">' + T.setH + '</h3><ol class="qs-how">' + T.how.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      '<p class="qh-sub">' + T.s1 + '</p><div class="qs-cards">' + cases.map(caseCard).join('') + '</div>' +
+      (banks.length ? '<p class="qh-sub">' + T.sBanks + '</p><div class="qs-cards qs-banks">' + banks.map(caseCard).join('') + '</div>' : '') +
+      '<details class="qs-filt"' + (filtOpen ? ' open' : '') + '><summary>' + T.filt + (nf ? ' <small>' + nf + '</small>' : '') + '</summary>' +
+        row(T.lType, [['mc', T.tMc], ['open', T.tOpen]].map(function (x) { return chip('types', x[0], x[1], cfg.types.indexOf(x[0]) >= 0, pool(with_({ types: [x[0]] })).length); }).join('')) +
+        row(T.lUnit, ALLU.map(function (u) { var k = pool(with_({ units: [u] })).length, on = cfg.units.indexOf(u) >= 0; return k || on ? chip('units', u, esc(TOPN[u]), on, k) : ''; }).join('')) +
+        row(T.lOnly, [['wrong', T.oWrong], ['fresh', T.oFresh]].map(function (x) { return chip('only', x[0], x[1], cfg.only.indexOf(x[0]) >= 0, pool(with_({ only: [x[0]] })).length); }).join('')) +
+      '</details>' +
+      '<p class="qh-sub">' + T.s2 + '</p>' + row(T.lMode, chip('mode', 'study', T.mStudy, cfg.mode === 'study') + chip('mode', 'exam', T.mExam, cfg.mode === 'exam')) +
+      (wh ? '<p class="qs-note qs-wnote">' + T.wholeNote(n) + '</p>' :
+        row(T.lSize, ['10', '20', '30', 'all'].map(function (v) { return chip('n', v, v === 'all' ? T.all : T.qn(v), cfg.n === v); }).join('')) +
+        row(T.lOrder, chip('order', 'shuffle', T.shuffled, cfg.order === 'shuffle') + chip('order', 'set', T.inOrder, cfg.order === 'set'))) +
+      (cfg.mode === 'exam' ? row(T.lTimer, [10, 15, 30, 45, 60, 90, 180, 0].map(function (m) { return chip('mins', m, m >= 120 ? m / 60 + ' h' : m ? m + ' min' : T.noTimer, cfg.mins === m); }).join('')) : '') +
+      '<div class="qs-go"><button type="button" class="qbtn qs-start"' + (n ? '' : ' disabled') + '>' + start + '</button>' + (sum ? ' <span class="qs-sum">' + esc(sum) + '</span>' : '') +
+      (n ? '' : '<p class="qs-note">' + T.noMatch + (cfg.only.indexOf('wrong') >= 0 ? T.noWrong : '') + '</p>') + '</div></div>' +
       '<div class="qs-fin"><span>' + T.finBox + '</span><button type="button" class="qbtn qs-final" data-act="final">' + T.finGo + '</button></div>';
     h += dash();
-    var home = $('qz-home'); home.innerHTML = h;
+    // a click re-renders the setup: keep the keyboard focus on the same card or chip
+    var home = $('qz-home'), ae = document.activeElement;
+    var fq = ae && home.contains(ae) && ae.dataset ? (ae.dataset.cs ? '.qs-card[data-cs="' + ae.dataset.cs + '"]' : ae.dataset.g ? '.qs-chip[data-g="' + ae.dataset.g + '"][data-v="' + ae.dataset.v + '"]' : '') : '';
+    home.innerHTML = h;
+    if (fq) { var fe = home.querySelector(fq); if (fe) try { fe.focus({ preventScroll: true }); } catch (e) {} }
+    home.querySelectorAll('.qs-card').forEach(function (b) { b.onclick = function () { var t = b.dataset.cs; cfg.cs = cfg.cs === t ? '' : t; renderHome(); }; });
     home.querySelectorAll('.qs-chip').forEach(function (b) { b.onclick = function () { var g = b.dataset.g, v = b.dataset.v;
-      if (g === 'src' || g === 'units') { var arr = cfg[g], i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
+      if (g === 'types' || g === 'units' || g === 'only') { var arr = cfg[g], i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
       else if (g === 'mins') cfg.mins = parseInt(v, 10); else cfg[g] = v;
-      if (g !== 'mode' && g !== 'mins') cfg.cs = '';
       saveCfg(); renderHome(); }; });
-    home.querySelectorAll('.qs-link').forEach(function (b) { b.onclick = function () { cfg.units = b.dataset.all === '1' ? ALLU.slice() : []; cfg.cs = ''; saveCfg(); renderHome(); }; });
-    $('qs-case').onchange = function () { cfg.cs = this.value; saveCfg(); renderHome(); };
+    var fd = home.querySelector('.qs-filt'); fd.addEventListener('toggle', function () { filtOpen = fd.open; });
     home.querySelector('.qs-start').onclick = startFromSetup;
     var clr = home.querySelector('#qd-clear'); if (clr) clr.onclick = function () { if (confirm(T.clearQ)) { runs = []; hist = {}; saveHist(); renderHome(); } };
     home.querySelectorAll('[data-retry]').forEach(function (b) { b.onclick = function () { var ks = b.dataset.retry.split('\n'); startRun(Q.filter(function (q) { return ks.indexOf(q.dataset.key) >= 0; }), T.missL); }; });
@@ -547,8 +587,15 @@
       // a chapter's first step: show the chapter title too, unless the chapter's intro would push the step down the screen
       var h = el.previousElementSibling, y = el.getBoundingClientRect().top;
       if (h && h.classList.contains('chapter-h') && y - h.getBoundingClientRect().top < window.innerHeight * 0.3) y = h.getBoundingClientRect().top;
-      jumpTo(y + window.scrollY - 70); }
-    setTimeout(go, 120); setTimeout(go, 400);
+      jumpTo(y + window.scrollY - 70); want = el.getBoundingClientRect().top; }
+    // then hold the step in place for 1.5 s while late layout (figures, fonts) moves it, unless the reader scrolls first
+    var want = null, until = Date.now() + 1500, quit = false;
+    function stop() { quit = true; }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { window.addEventListener(k, stop, { once: true, passive: true }); });
+    function hold() { if (quit || Date.now() > until) return; var el = document.getElementById(ref);
+      if (el && want != null) { var d = el.getBoundingClientRect().top - want; if (Math.abs(d) > 3) jumpTo(window.scrollY + d); }
+      requestAnimationFrame(hold); }
+    setTimeout(function () { go(); hold(); }, 120);
   }
   sec.addEventListener('click', function (e) { var a = e.target.closest('a.qref'); if (!a) return; e.preventDefault(); e.stopPropagation(); goTheory(a.getAttribute('href').slice(1)); });
 
@@ -578,7 +625,7 @@
     if (F || (run && !run.review)) return false;
     var cs = o.cs && HEAD[o.cs] ? o.cs : pickCase(); if (!cs) return false;
     // the exam is one business case: the simulation is that case, timed, with its theory questions inside it
-    F = { t0: Date.now(), cs: cs, m2: o.mins2 != null ? o.mins2 : 90, p2: null };
+    F = { t0: Date.now(), cs: cs, m2: o.mins2 != null ? o.mins2 : 180, p2: null };
     try { localStorage.setItem(KSIML, cs); } catch (e) {}
     simMsg = ''; lastSim = null;
     showQuiz(); document.body.classList.add('pq-final');
@@ -658,7 +705,7 @@
   // hooks for build/test_page.py
   window.__bank = { state: function () { return { run: run && { n: run.list.length, page: page, mode: run.mode, review: run.review, marking: run.marking, sim: run.sim, hints: Object.keys(run.hints).length, mins: run.mins,
                       keys: run.list.map(function (q) { return q.dataset.key; }) }, last: last && { pct: last.r.pct, n: last.list.length, hints: last.hints, label: last.label }, answers: Object.keys(st).length }; },
-                    start: startFromSetup, cfg: function (o) { for (var k in o) cfg[k] = o[k]; saveCfg(); renderHome(); }, finish: finish, endMarking: endMarking, show: show };
+                    start: startFromSetup, cfg: function (o) { for (var k in o) cfg[k] = o[k]; norm(); saveCfg(); renderHome(); }, setup: function () { return { cs: cfg.cs, whole: whole(), label: label(), n: whole() ? caseList(cfg.cs).length : runSize(pool()) }; }, finish: finish, endMarking: endMarking, show: show };
   window.__final = { start: startFinal, state: function () { return { on: finalOn(), running: !!F, cs: F && F.cs, last: lastSim && { g: lastSim.g, cs: lastSim.cs }, sims: sims.length, msg: simMsg }; }, cases: simCases, pickCase: pickCase };
   if (window.__codeRoute === 'practice/final') document.body.classList.add('pq-final');
   goHome(true);
@@ -761,7 +808,8 @@
     if (a) { a.className = 'dk-open'; a.textContent = L.open + ' ↗'; a.removeAttribute('title'); }
     s.appendChild(h);
     var sub = c.querySelector('p.sm-tsub'); if (sub) s.appendChild(sub.cloneNode(true));
-    var f = c.querySelector('figure');
+    var tex = c.querySelector('p.sm-tex'); if (tex) s.appendChild(tex.cloneNode(true));
+    var f = c.querySelector('.sm-tbody') || c.querySelector('figure');  // a tool brings its how-to page along
     if (f) {  // a copy with its own ids, so arrowheads and gradients resolve inside the deck
       var h = f.outerHTML, ids = [], n = ++uid;
       h.replace(/ id="([^"]+)"/g, function (_, x) { ids.push(x); });
@@ -778,7 +826,7 @@
     i = k; stage.innerHTML = ''; stage.appendChild(slide(cards[i]));
     var u = cards[i].closest('.sm-unit'), uh = u && u.querySelector('h2');
     var cd = cards[i].dataset;
-    unit.textContent = uh ? uh.textContent : cd.u ? L.unit + ' ' + cd.u + ': ' + (cd.us || '') : '';
+    unit.textContent = uh ? uh.textContent : cd.top ? cd.top : cd.u ? (cd.lab || L.unit) + ' ' + cd.u + ': ' + (cd.us || '') : '';
     cnt.textContent = (i + 1) + ' / ' + cards.length;
     if (window.__smNav) window.__smNav(nav, cards, i);
     bar.style.width = (100 * (i + 1) / cards.length) + '%';
@@ -869,10 +917,12 @@
       var S = [], by = {}, of = [];
       cards.forEach(function (c, j) { var s = sec(c); if (!(s.k in by)) { by[s.k] = S.length; s.first = j; S.push(s); } of.push(by[s.k]); });
       nav.innerHTML = '<div class="nv-dots">' + cards.map(function (c, j) { var t = esc(title(c)); return '<button type="button" class="nv-d" data-j="' + j + '" data-s="' + of[j] + '" title="' + t + '" aria-label="' + t + '"></button>'; }).join('') + '</div>' +
-        '<div class="nv-chips">' + S.map(function (s, k) { return '<button type="button" class="nv-c" data-j="' + s.first + '" data-s="' + k + '" title="' + esc(s.n + ' ' + s.name) + '"><span>' + L.unit + '</span><b>' + esc(s.n) + '</b></button>'; }).join('') + '</div>';
+        '<div class="nv-chips">' + S.map(function (s, k) { return '<button type="button" class="nv-c" data-j="' + s.first + '" data-s="' + k + '" title="' + esc(s.n + ' ' + s.name) + '"><span>' + (cards[0].dataset.lab || L.unit) + '</span><b>' + esc(s.n) + '</b></button>'; }).join('') + '</div>';
       nav.dataset.k = key; nav._of = of;
+      nav.classList.toggle('one', S.length === 1);  // one flat list (the case tools): dots plus the current slide's name
+      if (S.length === 1) nav.insertAdjacentHTML('beforeend', '<span class="nv-t"></span>');
     }
-    var cur = nav._of[i];
+    var cur = nav._of[i], nt = nav.querySelector('.nv-t'); if (nt) nt.textContent = title(cards[i]);
     nav.querySelectorAll('.nv-c').forEach(function (c) { c.classList.toggle('on', +c.dataset.s === cur); });
     nav.querySelectorAll('.nv-d').forEach(function (d) { d.hidden = +d.dataset.s !== cur; d.classList.toggle('on', +d.dataset.j === i); });
   };
@@ -919,4 +969,13 @@
     setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 80);
   });
   go(0);
+})();
+
+/* intro in one view: the six doors fill the screen under the title, whatever the title's height */
+(function () {
+  var land = document.querySelector('nav.land'); if (!land) return;
+  function fit() { var r = land.getBoundingClientRect(); if (!r.height && !r.top) return; document.documentElement.style.setProperty('--land-top', Math.max(0, Math.round(r.top + window.scrollY)) + 'px'); }
+  window.addEventListener('resize', fit);
+  new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(fit, 0); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();

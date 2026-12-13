@@ -1217,3 +1217,240 @@ def ex_fork(L):
         s.box(478, yc - 32, 150, 64, rd, title=rt, tone=rtone, size=9.5, title_size=12)
     s.text(320, 284, w["fk_note"], size=10.5, bold=True, color="fg")
     return s.render()
+
+
+# ====================================================================== tool slides
+# One slide per tool of the final-exam study sheet (build/tools_sheet.py), in the one tool-slide style: no title, subtitle or footer
+# inside the drawing (the slide header, the acronym line and the how-to page carry them), 20/16 px margins, 12 bold headings in the
+# block's tone, 10.5 body, 10 muted secondary, one box style, colours with one meaning each. Words live in W[L]["T_<tool>"].
+from svg import text_width
+
+TONE_S = {"blue": "blue_s", "orange": "orange_s", "green": "green_s", "red": "red_s", "purple": "purple_s", "grey": "grey"}
+WRAP = 0.92   # the width estimate runs a little short of the rendered text, so wrapped lines use 92% of the room
+HS, BS, SS, AS, PAD = 12, 10.5, 10, 10, 10   # the tool-slide style: heading, body, secondary and axis sizes, box padding
+
+
+def _wr(text, width, size, bold=False):
+    return wrap(text, width * WRAP, size, bold) if text else []
+
+
+def _lines(s, x, y, text, width, size, lh=None, anchor="start", max_lines=None, **kw):
+    """Wrapped text from baseline y; returns the baseline of the last line. Raises past max_lines."""
+    ls = _wr(text, width, size, kw.get("bold", False))
+    if max_lines and len(ls) > max_lines:
+        raise ValueError("text needs %d lines, room for %d: %s" % (len(ls), max_lines, text))
+    lh = lh or size * 1.3
+    for i, ln in enumerate(ls):
+        s.text(x, y + i * lh, ln, size=size, anchor=anchor, **kw)
+    return y + (len(ls) - 1) * lh
+
+
+def _bx(s, x, y, w, h, tone, solid=False):
+    """The one box style: rx 7, soft fill with a 1.2 stroke in the tone; solid only for the slide's result."""
+    if solid:
+        s.rect(x, y, w, h, fill=tone, stroke=tone, rx=7, sw=1.2)
+    elif tone == "grey":
+        s.rect(x, y, w, h, fill="grey", stroke="line", rx=7, sw=1.2)
+    else:
+        s.rect(x, y, w, h, fill=TONE_S[tone], stroke=tone, rx=7, sw=1.2)
+
+
+def _block_h(w, head, body=None, sec=None, pad=PAD):
+    """Height a block needs: a heading, then body text, then secondary text."""
+    tw = w - 2 * pad
+    y = pad + 11 + 15 * (len(_wr(head, tw, HS, True)) - 1)
+    if body:
+        y += 17 + 13.5 * (len(_wr(body, tw, BS)) - 1)
+    if sec:
+        y += 15 + 12.5 * (len(_wr(sec, tw, SS)) - 1)
+    return y + 4 + pad - 1
+
+
+def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False, anchor="start", valign="top"):
+    """A box with a 12 bold heading in its tone, 10.5 body text and 10 muted secondary text. Raises if the text overflows."""
+    need = _block_h(w, head, body, sec, pad)
+    h = need if h is None else h
+    if need > h + 0.5:
+        raise ValueError("block overflows (%d > %d): %s" % (need, h, head))
+    _bx(s, x, y, w, h, tone, solid)
+    hc, bc, sc = ("#ffffff",) * 3 if solid else ("fg" if tone == "grey" else tone, "fg", "muted")
+    tx = x + pad if anchor == "start" else x + w / 2
+    yy = y + pad + 11 + ((h - need) / 2 if valign == "middle" else 0)
+    yy = _lines(s, tx, yy, head, w - 2 * pad, HS, lh=15, anchor=anchor, bold=True, color=hc)
+    if body:
+        yy = _lines(s, tx, yy + 17, body, w - 2 * pad, BS, lh=13.5, anchor=anchor, color=bc)
+    if sec:
+        _lines(s, tx, yy + 15, sec, w - 2 * pad, SS, lh=12.5, anchor=anchor, color=sc)
+    return h
+
+
+def _axes(s, gx, gy, gw, gh, ytitle, xtitle, yt, xt, xdir=-1, ycut=None, xcut=None):
+    """Matrix axes, the same on every tool slide: the y title rotated at the left margin, its high and low ticks beside an arrow at
+    x 62 (a cut, if any, just right of it); the x arrow 8 px under the plot, its two ticks at the ends and its title centred under them.
+    Returns the last baseline."""
+    s.vtext(28, gy + gh / 2, ytitle, size=AS, color="muted", bold=True)
+    s.arrow(62, gy + gh, 62, gy, color="muted", sw=1.4)
+    s.text(56, gy + 9, yt[0], size=AS, color="muted", anchor="end")
+    s.text(56, gy + gh, yt[1], size=AS, color="muted", anchor="end")
+    if ycut:
+        s.line(59, ycut[0], 65, ycut[0], color="muted", sw=1.4)
+        s.text(69, ycut[0] + 4, ycut[1], size=AS, color="muted", anchor="start")
+    ya = gy + gh + 8
+    x1, x2 = (gx + gw, gx) if xdir < 0 else (gx, gx + gw)
+    s.arrow(x1, ya, x2, ya, color="muted", sw=1.4)
+    s.text(gx, ya + 15, xt[0], size=AS, color="muted", anchor="start")
+    s.text(gx + gw, ya + 15, xt[1], size=AS, color="muted", anchor="end")
+    if xcut:
+        s.line(xcut[0], ya - 3, xcut[0], ya + 3, color="muted", sw=1.4)
+        s.text(xcut[0], ya + 15, xcut[1], size=AS, color="muted")
+    s.text(gx + gw / 2, ya + 31, xtitle, size=AS, color="muted", bold=True)
+    return ya + 31
+
+
+def _ring(s, x, y, r, tone, label):
+    """A numbered marker: white disc, tone ring, tone numeral."""
+    s.circle(x, y, r, fill="white", stroke=tone, sw=1.4)
+    s.text(x, y + 0.5, label, size=11, bold=True, color=tone, valign="middle")
+
+W["en"].update(
+    T_gen=dict(
+        cols=[("Lower cost", "orange"), ("Uniqueness", "blue")],
+        rows=[("Broad scope", "whole market"), ("Narrow scope", "one segment")],
+        cells=[[("Cost leadership", "lowest cost in the industry", None), ("Differentiation", "a premium for something unique",
+                                                                            "e.g. prestige, brand, technology, service")],
+               [("Cost focus", "lowest cost in one segment", None), ("Differentiation focus", "uniqueness for one niche", None)]],
+        stuck="stuck in the middle",
+        bt="Margin = price − cost", bars=["Average", "Cost\nleader", "Differen-\ntiator", "Stuck in\nthe middle"],
+        notes=[None, "cost ↓", "price ↑", "thin\nmargin"], leg=["unit cost", "margin", "average cost"],
+        desc="Description: two sources of advantage, lower cost or uniqueness, by two scopes, the whole market or one segment: cost "
+             "leadership, differentiation, cost focus and differentiation focus, with stuck in the middle at the centre. Margin bars: the cost "
+             "leader lowers its unit cost, the differentiator raises its price, and a firm stuck in the middle keeps a thin margin."),
+    T_bow=dict(
+        labels={1: "No frills", 2: "Low price", 3: "Hybrid", 4: "Differentiation", 5: "Focused\ndifferentiation", 6: "Price up,\nsame value",
+                7: "Price up,\nless value", 8: "Less value, same price"},
+        y="perceived added value", x="price (100 = market average)", yt=("high", "low"), xt=("low", "high"),
+        cards=[("Price (1–2)", "needs the lowest cost", "orange"),
+               ("Hybrid (3)", "needs low cost and uniqueness at once", "green"),
+               ("Differentiation (4–5)", "needs value buyers can see; route 5 serves one segment at a premium", "blue"),
+               ("Failure (6–8)", "buyers leave unless rivals follow or there is a monopoly", "red")],
+        desc="Description: price on the horizontal axis and perceived added value on the vertical one, both indices with the market average "
+             "at 100. Eight routes leave the average: 1 and 2 price, 3 hybrid, 4 and 5 differentiation, 6 to 8 failure."),
+)
+
+W["es"].update(
+    T_gen=dict(
+        cols=[("Coste más bajo", "orange"), ("Singularidad", "blue")],
+        rows=[("Ámbito amplio", "todo el mercado"), ("Ámbito reducido", "un segmento")],
+        cells=[[("Liderazgo en costes", "el menor coste del sector", None), ("Diferenciación", "un sobreprecio por algo único",
+                                                                          "p. ej. prestigio, marca, tecnología, servicio")],
+               [("Enfoque en costes", "el menor coste en un segmento", None), ("Enfoque en diferenciación", "singularidad para un nicho", None)]],
+        stuck="a mitad de camino",
+        bt="Margen = precio − coste", bars=["Media", "Líder en\ncostes", "Diferen-\nciador", "A mitad\nde camino"],
+        notes=[None, "coste ↓", "precio ↑", "margen\nfino"], leg=["coste unitario", "margen", "coste medio"],
+        desc="Descripción: dos fuentes de ventaja, coste más bajo o singularidad, por dos ámbitos, todo el mercado o un segmento: liderazgo en "
+             "costes, diferenciación, enfoque en costes y enfoque en diferenciación, con la posición a mitad de camino en el centro. Barras de "
+             "margen: el líder en costes baja su coste unitario, el diferenciador sube su precio y quien queda a mitad de camino tiene un "
+             "margen fino."),
+    T_bow=dict(
+        labels={1: "Sin adornos", 2: "Precio bajo", 3: "Híbrida", 4: "Diferenciación", 5: "Diferenciación\nfocalizada", 6: "Más precio,\nmismo valor",
+                7: "Más precio,\nmenos valor", 8: "Menos valor, mismo precio"},
+        y="valor añadido percibido", x="precio (100 = media del mercado)", yt=("alto", "bajo"), xt=("bajo", "alto"),
+        cards=[("Precio (1–2)", "exige el menor coste", "orange"),
+               ("Híbrida (3)", "exige coste bajo y singularidad a la vez", "green"),
+               ("Diferenciación (4–5)", "exige un valor que el cliente vea; la ruta 5 sirve a un segmento con sobreprecio", "blue"),
+               ("Fracaso (6–8)", "el cliente se va, salvo que los rivales sigan o haya monopolio", "red")],
+        desc="Descripción: precio en el eje horizontal y valor añadido percibido en el vertical, los dos como índices con la media del mercado "
+             "en 100. Ocho rutas salen de la media: 1 y 2 precio, 3 híbrida, 4 y 5 diferenciación, 6 a 8 fracaso."),
+)
+
+
+# ------------------------------------------------------------------ Costes o diferenciación
+def tool_generic(L):
+    """Tool slide: source of advantage × scope, stuck in the middle at the centre, and margin bars showing what each choice does to
+    price and unit cost."""
+    t = W[L]["T_gen"]
+    RX, RWD = 20, 92
+    CX, CW = (120, 272), 144
+    TY, TH = 16, 24
+    rh = max(_block_h(CW, *c) for row in t["cells"] for c in row)
+    RY = (TY + TH + 8, TY + TH + 8 + rh + 18)
+    bot = RY[1] + rh
+    s = Svg(640, bot + 16, t["desc"])
+    for (head, tone), x in zip(t["cols"], CX):
+        _bx(s, x, TY, CW, TH, tone)
+        s.text(x + CW / 2, TY + 16.5, head, size=HS, bold=True, color=tone)
+    for (head, sec), y in zip(t["rows"], RY):
+        _block(s, RX, y, RWD, rh, "grey", head, sec=sec, valign="middle")
+    for r in range(2):
+        for c in range(2):
+            head, body, sec = t["cells"][r][c]
+            _block(s, CX[c], RY[r], CW, rh, t["cols"][c][1], head, body, sec)
+    sw = text_width(t["stuck"], HS, True) / WRAP + 20
+    sx, sy = (CX[0] + CW + CX[1]) / 2 - sw / 2, RY[0] + rh + 9 - 12
+    _bx(s, sx, sy, sw, 24, "red")
+    s.text(sx + sw / 2, sy + 16.5, t["stuck"], size=HS, bold=True, color="red")
+    # margin bars: one unit against the average rival
+    PX0 = 444
+    s.text(532, 28, t["bt"], size=HS, bold=True)
+    base, k = bot - 30, 34
+    data = [(2.5, 2.1, "muted"), (2.35, 1.6, "orange"), (3.6, 2.75, "blue"), (2.5, 2.35, "red")]
+    for i, ((p, c, tone), lab, note) in enumerate(zip(data, t["bars"], t["notes"])):
+        bx = PX0 + i * 46
+        s.rect(bx, base - c * k, 32, c * k, fill="orange_s", stroke="orange", rx=2, sw=1.2)
+        s.rect(bx, base - p * k, 32, (p - c) * k, fill="green_s", stroke="green", rx=2, sw=1.2)
+        s.text(bx + 16, base + 14, lab, size=SS, color=tone, bold=i > 0)
+        if note:
+            s.text(bx + 16, base - p * k - 6 - 12.5 * note.count("\n"), note, size=SS, bold=True, color=tone, lh=1.25)
+    s.line(PX0 - 6, base - 2.1 * k, 620, base - 2.1 * k, color="muted", sw=1.2, dash=True)
+    s.line(PX0 - 6, base, 620, base, color="muted", sw=1.2)
+    for i, lab in enumerate(t["leg"]):
+        lx, ly = PX0, 48 + 15 * i
+        if i == 2:
+            s.line(lx, ly - 4, lx + 12, ly - 4, color="muted", sw=1.2, dash=True)
+        else:
+            s.rect(lx, ly - 9, 12, 10, fill=("orange_s", "green_s")[i], stroke=("orange", "green")[i], rx=2, sw=1.2)
+        s.text(lx + 17, ly, lab, size=SS, color="muted", anchor="start")
+    if 48 + 15 * 2 + 6 > base - 2.5 * k - 18:
+        raise ValueError("generic-strategy legend runs into the bars")
+    return s.render()
+
+
+# ------------------------------------------------------------------ Reloj de Bowman
+BOW_FAM = [(157.5, 247.5, "orange"), (112.5, 157.5, "green"), (22.5, 112.5, "blue"), (-112.5, 22.5, "red")]
+BOW_TONE = {1: "orange", 2: "orange", 3: "green", 4: "blue", 5: "blue", 6: "red", 7: "red", 8: "red"}
+
+
+def tool_bowman(L):
+    """Tool slide: eight routes from the market average on price × perceived value, shaded by family, and what each family needs."""
+    t = W[L]["T_bow"]
+    GX, GY, GW, GH = 70, 16, 352, 268
+    cx, cy, R, RW = GX + 175, GY + GH / 2, 86, 98
+    s = Svg(640, GY + GH + 8 + 31 + 3 + 16, t["desc"])
+    for a1, a2, tone in BOW_FAM:
+        p1 = (cx + RW * math.cos(math.radians(a1)), cy - RW * math.sin(math.radians(a1)))
+        p2 = (cx + RW * math.cos(math.radians(a2)), cy - RW * math.sin(math.radians(a2)))
+        s.path("M%.1f,%.1f L%.1f,%.1f A%d,%d 0 0 0 %.1f,%.1f Z" % (cx, cy, p1[0], p1[1], RW, RW, p2[0], p2[1]),
+               color="white", fill=tone + "_s", sw=1.5)
+    _axes(s, GX, GY, GW, GH, t["y"], t["x"], t["yt"], t["xt"], xdir=1, ycut=(cy, "100"), xcut=(cx, "100"))
+    s.circle(cx, cy, 4, tone="solid_dark")
+    for n, ang, _, pos in ROUTES:
+        tone = BOW_TONE[n]
+        a = math.radians(ang)
+        ca, sa = math.cos(a), math.sin(a)
+        x, y = cx + R * ca, cy - R * sa
+        s.arrow(cx + 7 * ca, cy - 7 * sa, cx + (R - 15) * ca, cy - (R - 15) * sa, color=tone, sw=1.4)
+        _ring(s, x, y, 11, tone, str(n))
+        lab = t["labels"][n]
+        if pos == "top":
+            s.text(x, y - 22, lab, size=BS, anchor="middle", valign="middle", bold=True, color=tone)
+        elif pos == "bottom":
+            s.text(x, y + 25, lab, size=BS, anchor="middle", valign="middle", bold=True, color=tone)
+        else:
+            s.text(x + (16 if pos == "start" else -16), y, lab, size=BS, anchor=pos, valign="middle", bold=True, color=tone)
+    X, Wd = 440, 180
+    y = GY
+    for head, body, tone in t["cards"]:
+        y += _block(s, X, y, Wd, None, tone, head, body) + 8
+    if y - 8 > GY + GH + 39:
+        raise ValueError("Bowman cards overflow")
+    return s.render()

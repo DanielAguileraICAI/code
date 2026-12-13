@@ -74,8 +74,7 @@ body.view-frame #view-switch { z-index: 80; box-shadow: 0 2px 10px rgba(20, 30, 
 #fw-panel .fw-kp p { margin: 0 0 8px; }
 #fw-panel .fw-open { font-weight: 600; }
 #fw-panel .fw-x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
-#fw-help { position: absolute; left: 16px; bottom: 12px; font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, .92); padding: 4px 10px; border-radius: 8px; pointer-events: none; }
-@media (max-width: 980px) { #fw-bar { top: 58px; max-width: calc(100vw - 28px); } #fw-panel { top: 150px; } #fw-help { display: none; } }
+@media (max-width: 980px) { #fw-bar { top: 58px; max-width: calc(100vw - 28px); } #fw-panel { top: 150px; } }
 
 /* ---- Theory: the title, and the map preview that opens the Framework view */
 p.dl-full { font: 600 clamp(18px, 2.3vw, 27px)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--muted); margin: -24px 0 26px; }
@@ -278,7 +277,7 @@ body.pq-final #cheat-quiz.home-on #qz-home, body.pq-final #cheat-quiz > h1, body
 #fs-home th, #fs-home td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eef1f5; }
 #fs-home td.good b { color: #1f7a3a; } #fs-home td.mid b { color: #9a5b00; } #fs-home td.bad b { color: #b42318; }
 /* landing: the Practice card's second link, to the final simulation */
-.land-c .lc-t .lc-fin { display: inline-block; margin-top: 6px; font-weight: 600; color: #6a4fb0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.land-c .lc-t .lc-fin { display: inline; margin: 0; font-weight: 600; color: #6a4fb0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .land-c .lc-t .lc-fin:hover { color: #4b3590; }
 /* the EN/ES pill at the end of the view switch */
 #view-switch .vs-lang { display: inline-block; font: 700 12px var(--font-body); letter-spacing: .04em; color: var(--muted); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 9px; margin: 0 3px 0 6px; }
@@ -388,14 +387,13 @@ nav.land a.land-c.lc-tools .lc-mf svg { width: 100%; height: auto; max-height: 2
 nav.land a.land-c.lc-tools .lc-mt { font: 700 13.5px var(--font-body); color: #2b3443; text-align: center; }
 @media (max-width: 760px) { nav.land a.land-c.lc-tools .lc-minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } nav.land a.land-c.lc-tools .lc-head { flex-direction: column; align-items: flex-start; } }
 
-/* map: view controls as icons, bottom left; the hint line moves to their right */
+/* map: view controls as icons, bottom left */
 #fw-stage .fw-tools { position: absolute; left: 14px; bottom: 12px; z-index: 6; display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; box-shadow: 0 2px 10px rgba(20, 30, 50, .08); }
 #fw-stage .fw-tools button { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: #3c4656; cursor: pointer; padding: 0; }
 #fw-stage .fw-tools button:hover { background: #eef2fc; color: var(--accent); }
 #fw-stage .fw-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #fw-stage .fw-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #fw-stage .fw-tools .fw-sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
-#fw-help { left: 230px; bottom: 18px; }
 
 /* the EN/ES pill: its letters centred in their bubble */
 #view-switch .vs-lang { display: inline-flex; align-items: center; justify-content: center; align-self: center; line-height: 1; min-width: 32px; height: 24px; padding: 0 8px; box-sizing: border-box; }
@@ -482,3 +480,189 @@ nav.land a.land-c.lc-tools .lc-mt { font: 700 13.5px var(--font-body); color: #2
 #cheat-summary .sm-card.tool .sm-tsub { margin: -2px 0 6px; font-size: 14px; color: #5b6578; flex: none; }
 #sm-deck .dk-slide .sm-tsub { margin: 0; font-size: 1.3cqw; color: #5b6578; grid-column: 1 / -1; }
 #sm-deck.dk-tools .dk-slide { grid-template-rows: auto auto minmax(0, 1fr); }
+
+/* the acronym line under a drawing: every acronym it shows, spelled out from one glossary (build/acronyms.py) */
+p.fig-acr { margin: 6px 0 0; font: 400 12px/1.45 var(--font-body); color: #6b7485; text-align: left; }
+p.fig-acr b { font-weight: 600; color: #4b5566; }
+#fw-panel p.fig-acr { margin: -4px 0 10px; }
+/* slide show: the schema takes the room left above the line, the line stays one small row under it */
+#cheat-summary .sm-show.js .sm-card.tool.on figure { flex-direction: column; align-items: stretch; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure svg { flex: 1 1 0; min-height: 0; height: auto; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure p.fig-acr { flex: none; margin-top: 8px; }
+/* full screen: the same, scaled with the slide */
+#sm-deck .dk-slide figure p.fig-acr { flex: none; margin: .6cqw 0 0; font-size: max(11px, 1.05cqw); }
+#sm-deck.dk-tools .dk-slide figure svg { flex: 1 1 0; min-height: 0; }
+@media (max-width: 760px) { #sm-deck .dk-slide figure p.fig-acr { font-size: 12px; margin-top: 6px; } }
+/* the tool slides: links to each tool's worked examples, under its one-line description */
+#cheat-summary .sm-card.tool .sm-tex, #sm-deck .dk-slide .sm-tex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; flex: none; }
+.sm-tex b { color: #5b6578; font-weight: 600; margin-right: 2px; }
+.sm-tex a { padding: 2px 10px; border-radius: 999px; background: #eef2fb; color: var(--accent); text-decoration: none; font-weight: 500; }
+.sm-tex a:hover { background: #dfe7fa; }
+#sm-deck .dk-slide .sm-tex { font-size: 1.05cqw; margin: 0; }
+#sm-deck.dk-tools .dk-slide { display: flex; flex-direction: column; }
+#sm-deck.dk-tools .dk-slide figure { flex: 1 1 0; min-height: 0; }
+#sm-deck.dk-tools .dk-slide .dk-text:empty { display: none; }
+/* one flat list (the case tools): no section chips, the dots and the current tool's name */
+.sh-nav.one .nv-chips, .dk-nav.one .nv-chips { display: none; }
+.nv-t { display: block; text-align: center; font-size: 12px; font-weight: 600; color: #3c4656; margin-top: 0; white-space: nowrap; }
+#sm-deck:not(.dk-tools) .nv-t { color: #e6ebf3; }
+/* each case tool comes with its small how-to page beside the diagram */
+.sm-tbody { display: flex; gap: 22px; align-items: stretch; }
+.sm-tbody > figure { flex: 1 1 0; min-width: 0; }
+.sm-how { flex: 0 0 300px; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: #f6f8fb; font-size: 13.5px; line-height: 1.5; color: #2a3342; overflow: auto; }
+.sm-how .how-h { margin: 0 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.sm-how ol { margin: 0 0 10px; padding-left: 20px; }
+.sm-how li { margin: 0 0 7px; padding-left: 2px; }
+.sm-how li::marker { color: var(--accent); font-weight: 700; }
+.sm-how p { margin: 0 0 8px; }
+.sm-how p b { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1px; }
+.sm-how .how-out b { color: #1f7a4d; }
+.sm-how .how-trap { margin: 0; }
+.sm-how .how-trap b { color: #b03a3a; }
+#cheat-summary .sm-show.js .sm-card.tool.on { height: min(calc(100vh - 120px), 700px); }
+#cheat-summary .sm-show.js .sm-card.tool.on .sm-tbody { flex: 1 1 0; min-height: 0; }
+#cheat-summary .sm-show.js .sm-card.tool.on .sm-how { margin-bottom: 54px; }
+#sm-deck.dk-tools .dk-slide .sm-tbody { flex: 1 1 0; min-height: 0; gap: 2cqw; }
+#sm-deck.dk-tools .dk-slide .sm-tbody > figure { height: 100%; }
+#sm-deck.dk-tools .dk-slide .sm-how { flex: 0 0 27%; font-size: max(12px, 1.05cqw); padding: 1.2cqw 1.4cqw; }
+#sm-deck.dk-tools .dk-slide .sm-how .how-h, #sm-deck.dk-tools .dk-slide .sm-how p b { font-size: max(10.5px, .85cqw); }
+@media (max-width: 900px) {
+  .sm-tbody { flex-direction: column; }
+  .sm-how { flex: none; }
+  #cheat-summary .sm-show.js .sm-card.tool.on { height: auto; }
+  #cheat-summary .sm-show.js .sm-card.tool.on .sm-tbody > figure { min-height: 320px; }
+  #cheat-summary .sm-show.js .sm-card.tool.on .sm-how { margin-bottom: 0; }
+}
+/* the intro in one view: six doors on a 3 x 2 grid that fills the screen under the title, every button visible */
+.lc-ap { --lb: #f2f6f9; --ll: #d3dde6; --la: #6f8aa3; }
+.lc-ap .lc-units b { color: #4f6f8f; }
+@media (min-width: 1000px) and (min-height: 620px) {
+  body.view-key #dl-title { font-size: clamp(48px, 8vh, 84px); line-height: 1; margin: 0; }
+  body.view-key p.dl-full { font-size: clamp(16px, 2.4vh, 22px); margin: 4px 0 14px; }
+  nav.land { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px;
+    height: calc(100vh - var(--land-top, 170px) - 16px); min-height: 520px; margin: 0 0 32px; }
+  nav.land a.land-c { min-height: 0; overflow: hidden; padding: 13px 15px 13px; gap: 5px; }
+  .land-c > b { font-size: clamp(16px, 2.3vh, 20px); }
+  .land-c .lc-t { font-size: 13px; line-height: 1.4; }
+  nav.land a.land-c.lc-tools { grid-column: auto; gap: 8px; }
+  nav.land a.land-c.lc-tools .lc-head b { font: 700 clamp(16px, 2.3vh, 20px)/1.2 var(--font-display); }
+  nav.land a.land-c.lc-tools .lc-minis { flex: 1; min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  nav.land a.land-c.lc-tools .lc-mini { min-height: 0; padding: 5px 5px 4px; gap: 3px; border-radius: 9px; }
+  nav.land a.land-c.lc-tools .lc-mf svg { height: 100%; max-height: none; }
+  nav.land a.land-c.lc-tools .lc-mt { font-size: 11.5px; }
+  .lc-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 2px 0 4px; }
+  .lc-phases .lp { font-size: 12.5px; padding: 5px 7px; align-items: flex-start; }
+  .lc-phases .lp i { font-size: 11.5px; }
+  .lc-units { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .lc-units span { font-size: 11px; padding: 3px 5px; }
+  .lc-stats { margin: 2px 0 4px; }
+  .lc-stats b { font-size: 21px; }
+  .land-c .lc-go { padding: 5px 12px; }
+}
+/* one view, tightened: short single-line tiles, four tool minis, buttons on one line */
+@media (min-width: 1000px) and (min-height: 620px) {
+  nav.land .lc-go { white-space: nowrap; }
+  nav.land a.land-c.lc-tools { gap: 5px; }
+  nav.land a.land-c.lc-tools .lc-minis { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 2px 0 4px; }
+  nav.land a.land-c.lc-tools .lc-mini:nth-child(n+5) { display: none; }
+  nav.land a.land-c.lc-tools .lc-mt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav.land a.land-c.lc-tools .lc-go { margin-top: 0; }
+  .lc-units span, .lc-phases .lp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lc-units span { display: block; }
+  .lc-phases { grid-template-columns: minmax(0, 1fr); }
+  .lc-phases .lp { display: flex; align-items: center; }
+  .lc-phases .lp > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .lc-phases .lp i { display: none; }
+  .land-c .lc-t .lc-fin { white-space: nowrap; }
+}
+@media (min-width: 1000px) and (min-height: 620px) {
+  .lc-ap .lc-units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  nav.land a.land-c.lc-tools .lc-mt { white-space: normal; line-height: 1.2; font-size: 11px; }
+}
+/* tool slide with its how-to page: the card grows to fit the page (no inner scroll); the drawing keeps its proportions and the acronym line sits right under it */
+#cheat-summary .sm-show.js .sm-card.tool.on { height: auto; min-height: min(calc(100vh - 120px), 640px); padding: 14px 18px 16px; }
+#cheat-summary .sm-show.js .sm-card.tool.on .sm-tbody { flex: 1 1 auto; gap: 18px; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure { justify-content: center; padding-bottom: 46px; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure svg { flex: 0 1 auto; height: auto; max-height: calc(100vh - 230px); }
+#cheat-summary .sm-show.js .sm-card.tool.on .sm-how { overflow: visible; margin-bottom: 46px; }
+.sm-how { flex-basis: 270px; font-size: 12.5px; line-height: 1.45; padding: 12px 14px; }
+.sm-how li { margin-bottom: 5px; }
+.sm-how p { margin-bottom: 6px; }
+/* the how-to is a section under the slide: steps on the left, what it gives, the usual mistake and the worked examples on the right */
+.sm-tbody { display: block; }
+.sm-how { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px 30px; flex: none; margin: 14px 0 0; padding: 16px 20px 14px;
+  border-radius: 12px; background: #f6f8fb; font-size: 13.5px; line-height: 1.5; overflow: visible; }
+.sm-how ol { margin: 0; }
+.sm-how .how-side p.sm-tex { margin: 10px 0 0; font-size: 12.5px; }
+#cheat-summary .sm-show.js .sm-card.tool.on { height: auto; min-height: 0; padding-bottom: 60px; }
+#cheat-summary .sm-show.js .sm-card.tool.on .sm-tbody { display: block; flex: none; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure { height: min(calc(100vh - 230px), 560px); padding: 0; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure svg { flex: 1 1 0; min-height: 0; height: auto; max-height: none; }
+#cheat-summary .sm-show.js .sm-card.tool.on .sm-how { margin-bottom: 0; }
+#sm-deck .dk-slide .sm-how { display: none; }
+@media (max-width: 900px) { .sm-how { grid-template-columns: minmax(0, 1fr); } #cheat-summary .sm-show.js .sm-card.tool.on figure { height: auto; min-height: 0; } }
+/* minimal slide header: one counter ("11 / 25"), a borderless full-screen icon */
+#cheat-summary .sm-show.js .sm-card.tool h4 .n { display: none; }
+#cheat-summary .sm-card.tool .sh-fs { border: 0; background: none; }
+#cheat-summary .sm-card.tool .sh-fs:hover { background: #eef2f8; }
+.sm-how .how-side p.sm-tex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sm-how .how-side p.sm-tex b { display: block; width: 100%; margin: 4px 0 0; }
+
+/* ---- Practice setup: the case selector (one case-book card per case, then the question banks), the optional filters
+   (collapsed) and a start bar that stays at the bottom of the screen while the setup is in view */
+.qs-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* every card has the same five parts in the same order: name and subtitle, tags, briefing, key question, question count */
+.qs-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0; text-align: left; font: inherit; color: inherit; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.qs-card:hover { border-color: #b9c8ea; box-shadow: 0 4px 14px rgba(30, 50, 110, .08); }
+.qs-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qs-card.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #f7f9ff; }
+.qs-card .qc-name b { display: block; font: 700 16px/1.25 var(--font-display); color: var(--fg); }
+.qs-card .qc-name span { display: block; margin-top: 1px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.qs-card .qc-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.qs-card .qc-brief:empty, .qs-card .qc-ask:empty { display: none; }
+.qs-card .qc-tags span { font: 600 11.5px/1.3 var(--font-body); color: #3f4858; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 2px 7px; }
+.qs-card.on .qc-tags span { border-color: #c9d6f3; }
+.qs-card .qc-brief { font-size: 13px; line-height: 1.45; color: #3a4556; }
+.qs-card .qc-ask { font-size: 13px; line-height: 1.4; color: var(--fg); }
+.qs-card .qc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 2px; font-size: 12px; color: var(--muted); }
+.qs-card .qc-foot .case-badge { margin: 0; font-size: 10px; padding: 1px 7px; }
+.qs-filt { margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.qs-filt > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font: 600 13.5px var(--font-body); color: var(--accent); }
+.qs-filt > summary::-webkit-details-marker { display: none; }
+.qs-filt > summary::before { content: ""; width: 5px; height: 5px; margin: 0 3px 0 1px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease; }
+.qs-filt[open] > summary { margin-bottom: 4px; }
+.qs-filt[open] > summary::before { transform: rotate(45deg); }
+.qs-filt > summary small { font: 700 11px/1 var(--font-body); color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 7px; }
+.qs-go { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 14px -18px -16px; padding: 12px 18px 14px;
+  background: #fff; border-top: 1px solid var(--line); border-radius: 0 0 13px 13px; }
+#cheat-quiz .qs-go .qbtn.qs-start { margin: 0; }
+.qs-go .qs-sum { margin: 0; }
+.qs-go .qs-note { flex-basis: 100%; margin: 0; }
+@media (max-width: 1060px) { .qs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .qs-cards { grid-template-columns: minmax(0, 1fr); } .qs-go .qs-sum { flex-basis: 100%; } }
+/* the EN/ES pill: a small flag beside its label, sized to the text, with a hairline so the white parts show on white */
+#view-switch .vs-lang { gap: 5px; }
+#view-switch .vs-flag { flex: none; display: block; border-radius: 1.5px; box-shadow: 0 0 0 1px rgba(23, 32, 46, .22); }
+/* phones: the view switch with the EN/ES pill and its flag fits beside the contents button (from 360px wide) */
+@media (max-width: 480px) {
+  #view-switch { right: max(8px, env(safe-area-inset-right, 0px)); }
+  #view-switch button { font-size: 12px; padding: 5px 7px; }
+  #view-switch .vs-lang { margin: 0 2px 0 3px; padding: 0 6px; gap: 4px; }
+}
+@media (max-width: 374px) { #view-switch button { font-size: 11.5px; padding: 5px 5px; } }
+/* case-book card: the case type as the eyebrow (like the landing cards), then the name; the tag row keeps only short facts (sector, time, points) */
+.qs-card .qc-type { display: block; font: 700 10.5px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qs-card .qc-tags span { white-space: nowrap; }
+.qs-card .qc-tags { gap: 3px; }
+.qs-card .qc-tags span { font-size: 11px; padding: 2px 6px; }
+/* five intro cards: Apuntes, Marco, Ficha on top; Práctica and a wide Herramientas card below, its four drawings in one row */
+@media (min-width: 1000px) and (min-height: 620px) {
+  nav.land a.land-c.lc-tools { grid-column: span 2; }
+  nav.land a.land-c.lc-tools .lc-minis { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+}
+@media (min-width: 1000px) and (min-height: 620px) {
+  nav.land a.land-c.lc-tools .lc-minis { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  nav.land a.land-c.lc-tools .lc-mini:nth-child(n+5) { display: flex; }
+  nav.land a.land-c.lc-tools .lc-mini:nth-child(n+9) { display: none; }
+}

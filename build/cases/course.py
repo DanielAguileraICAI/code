@@ -12,6 +12,9 @@ TERMO = dict(
     toc="Termoibérica (class case)",
     top=[9, 10],
     meta="International strategy and implementation, 10 points",
+    card=dict(sector="Heating and cooling", type="International strategy and implementation",
+              brief="A Valencian heat-pump maker entered Mexico, Chile and Morocco at once with its Spanish model, and two years later all three operations lose money.",
+              ask="Which international strategy, implementation plan and control system should the CEO bring to the board?"),
     source="The teacher's class case for 2026–27, in exam format (fictional company). Summarised and translated for this page; the exhibits keep the "
            "original figures. The PDF numbers the questions 1–7 and 9: there is no question 8, and the integrating question has no points printed "
            "(the other seven add up to 9, so it is taken as 1 point).",
@@ -243,6 +246,9 @@ MCD = dict(
     toc="McDonald's (class case)",
     top=[3, 9, 6],
     meta="External analysis, competitive position, international strategy, 10 points",
+    card=dict(sector="Fast food", type="External analysis and international strategy",
+              brief="The world's largest restaurant chain, almost all franchised, saw like-for-like sales fall as customers wanted healthier food and fast-casual chains and delivery apps grew.",
+              ask="Which trends threaten its advantage, and does its international strategy work?"),
     source="The class case of module 2. The three discussion questions are the course's; the case text itself is a copyrighted business-school case and is "
            "not reproduced. The context below uses only widely known public facts; points were added here for practice.",
     context=[
@@ -312,6 +318,9 @@ BULLI = dict(
     toc="elBulli (class case)",
     top=[2, 1],
     meta="Strategy basics, mission and stakeholders, 10 points",
+    card=dict(sector="Fine dining", type="Strategy basics and stakeholders",
+              brief="Ferran Adrià's restaurant, voted the world's best several times, lost money, lived off books, consulting and licences, and finally became a foundation.",
+              ask="Is elBulli a business, what is its strategy at each level, and where should it go?"),
     source="The class case of module 1: the questions are the ones the intro deck asks about elBulli; points were added here for practice. The context uses "
            "widely reported public facts.",
     context=[
@@ -378,6 +387,8 @@ SLIDES = dict(
     toc="Slide questions",
     top=[3, 4],
     meta="The quiz and discussion questions that appear in the decks, 4 points",
+    card=dict(type="Question bank",
+              brief="The quiz and discussion questions from the class slides, each with a worked answer."),
     source="Questions that appear on the course slides (units 2 and 3 of the course), translated. Answers written for this page.",
     questions=[
         dict(pts=1, topic="Value chain: primary activities",
@@ -411,6 +422,8 @@ THEORY = dict(
     toc="Theory quick check",
     top=[2, 3, 4, 6, 7, 9, 10],
     meta="Short theory questions like the ones the exam adds to the case, 10 points",
+    card=dict(type="Question bank",
+              brief="Ten short questions on definitions and distinctions, like the theory items the exam adds to a case."),
     source="New questions written for this page, built on the definitions the course expects (mission, vision, five forces, VRIO, generic strategies, "
            "Ansoff, the four international strategies, 7S, BSC).",
     questions=[

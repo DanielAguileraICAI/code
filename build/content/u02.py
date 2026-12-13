@@ -366,9 +366,9 @@ CHAPTERS = [
                "goals, resources and structure <b>fit</b> its industry (encaje empresa-sector).",
             rule="A firm creates value only if it earns more than the cost of the capital it uses.",
             fig=B.fig_val_frame("en"),
-            ft="The framework: the value stick, economic profit and fit",
+            ft="The framework: the value stick, who keeps the value created",
             side=["The stick splits value created into what each party keeps; economic profit asks if the firm's share pays for its capital; fit, if the firm suits its industry."],
-            cap="The three tests of value creation drawn without figures: the case below puts illustrative euros on each.",
+            cap="The value stick drawn without numbers: the case below puts illustrative euros on each band.",
             pts=[
                 ("Value created", "The value a firm creates is what its customers would be willing to pay for the offer minus the minimum its suppliers "
                  "of inputs, labour and capital would accept. It moves with two lines only: differentiation raises the willingness to pay, and cost "

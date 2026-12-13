@@ -804,14 +804,15 @@ W["en"].update(
     vs_lab=["Willingness to pay", "Price", "Cost", "Suppliers' floor"],
     vs_sl=["customer\nkeeps", "firm\nkeeps", "supplier\ngets"],
     vs_mv=["↑ differentiation", "↓ buyer power", "↑ supplier power", "↓ cost leadership"],
+    vs_mv2=["raises the most the customer would pay", "pushes the price down", "raises the cost", "lowers the cost"],
+    vs_read="Each band is what one party keeps. Value created = willingness to pay − suppliers' minimum.",
     vs_vc="value created", vs_own="suppliers' own cost",
     ep_t="Value for shareholders", ep_p="profit after tax", ep_c="capital charge", ep_gap="economic\nprofit < 0",
     ep_f="Economic profit = profit after tax − cost of capital × capital",
     fit_t="Firm–industry fit", fit_i="The industry", fit_f="The firm",
     fit_il=["Customers", "Competitors", "Suppliers"], fit_fl=["Goals and values", "Resources, capabilities", "Structure and systems"],
-    vf_desc="Description: left, the value stick from willingness to pay down to the suppliers' floor, cut by price and cost into what the customer, the "
-            "firm and the supplier keep, with the forces that move each line; top right, profit after tax against the capital charge; bottom right, the "
-            "industry's customers, competitors and suppliers matched with the firm's goals, resources and structure.",
+    vf_desc="Description: the value stick, from willingness to pay down to the suppliers' minimum, cut by price and cost into what the customer, the "
+            "firm and the supplier keep, with the lever that moves each line.",
     # case: who keeps the value created
     vp_t="Who keeps the value one diner creates (illustrative €)",
     vp_big=("€800 created", "willingness to pay €1,000 − suppliers' floor €200"),
@@ -848,14 +849,15 @@ W["es"].update(
     vs_lab=["Disposición a pagar", "Precio", "Coste", "Mínimo del proveedor"],
     vs_sl=["el cliente\nse queda", "la empresa\nse queda", "el proveedor\nrecibe"],
     vs_mv=["↑ diferenciación", "↓ poder del cliente", "↑ poder del proveedor", "↓ liderazgo en costes"],
+    vs_mv2=["sube lo máximo que pagaría el cliente", "empuja el precio hacia abajo", "sube el coste", "baja el coste"],
+    vs_read="Cada franja es lo que se queda cada uno. Valor creado = disposición a pagar − mínimo del proveedor.",
     vs_vc="valor creado", vs_own="coste propio del proveedor",
     ep_t="Valor para el accionista", ep_p="beneficio después\nde impuestos", ep_c="cargo por capital", ep_gap="beneficio\neconómico < 0",
     ep_f="Beneficio económico = beneficio después de impuestos − coste del capital × capital",
     fit_t="Encaje empresa–sector", fit_i="El sector", fit_f="La empresa",
     fit_il=["Clientes", "Competidores", "Proveedores"], fit_fl=["Objetivos y valores", "Recursos, capacidades", "Estructura y sistemas"],
-    vf_desc="Descripción: a la izquierda, el value stick desde la disposición a pagar hasta el mínimo del proveedor, cortado por el precio y el coste en lo que "
-            "se quedan el cliente, la empresa y el proveedor, con las fuerzas que mueven cada línea; arriba a la derecha, el beneficio después de impuestos "
-            "frente al cargo por capital; abajo a la derecha, los clientes, competidores y proveedores del sector frente a los objetivos, recursos y estructura de la empresa.",
+    vf_desc="Descripción: el value stick, desde la disposición a pagar hasta el mínimo del proveedor, cortado por el precio y el coste en lo que se "
+            "quedan el cliente, la empresa y el proveedor, con la palanca que mueve cada línea.",
     vp_t="Quién se queda el valor que crea un comensal (€ ilustrativos)",
     vp_big=("800 € creados", "disposición a pagar 1.000 € − mínimo del proveedor 200 €"),
     vp_why=("Por qué la parte de El Bulli es negativa", "el precio, 250 €, estaba por debajo del coste, 300 €, y los comensales habrían pagado 1.000 €"),
@@ -887,49 +889,28 @@ W["es"].update(
 
 
 def fig_val_frame(L):
-    """The framework: value stick (no numbers), economic profit and firm-industry fit; no company."""
+    """The framework: the value stick alone, no numbers. Willingness to pay down to the suppliers' floor, cut by price and
+    cost into the three shares, with the lever that moves each line and what it does."""
     w = W[L]
-    s = Svg(640, 334, w["vf_desc"])
-    s.text(170, 16, w["vs_t"], size=11.5, bold=True)
-    bx, bw = 112, 74
-    lv = [40, 112, 188, 252]
+    s = Svg(640, 372, w["vf_desc"])
+    s.text(320, 20, w["vs_t"], size=13, bold=True)
+    bx, bw = 250, 116
+    lv = [46, 134, 226, 300]
     tones = ["blue", "green", "orange"]
     for (top, bot), c in zip(zip(lv, lv[1:]), tones):
         s.rect(bx, top, bw, bot - top, fill=c + "_s", stroke=c, rx=0)
-    s.rect(bx, 252, bw, 40, fill="grey", stroke="line", rx=0)
+    s.rect(bx, 300, bw, 28, fill="grey", stroke="line", rx=0)
     for y, lab in zip(lv, w["vs_lab"]):
-        s.line(bx - 6, y, bx + bw, y, color="fg", sw=1.2)
-        s.text(bx - 9, y + 4, lab, size=9.5, anchor="end")
+        s.line(bx - 8, y, bx + bw, y, color="fg", sw=1.3)
+        s.text(bx - 12, y + 4, lab, size=11.5, anchor="end")
     for (top, bot), c, t in zip(zip(lv, lv[1:]), tones, w["vs_sl"]):
-        s.text(bx + bw / 2, (top + bot) / 2, t, size=9.5, color=c, bold=True, valign="middle")
-    for y, t, c in zip((40, 112, 188, 202), w["vs_mv"], ("purple", "red", "red", "blue")):
-        s.text(bx + bw + 7, y + 4, t, size=9.5, anchor="start", color=c, bold=True)
-    s.path("M%d,%d L%d,%d L%d,%d L%d,%d" % (312, 40, 318, 40, 318, 252, 312, 252), color="fg", sw=1.3)
-    s.vtext(328, 146, w["vs_vc"], size=10.5, color="fg")
-    rx = 352
-    s.line(rx - 10, 20, rx - 10, 320, color="light")
-    s.text(486, 16, w["ep_t"], size=11.5, bold=True)
-    base = 104
-    s.rect(rx + 20, base - 56, 60, 56, fill=C["green"], stroke=C["green"], rx=3, opacity=0.85)
-    s.rect(rx + 130, base - 72, 60, 72, fill=C["red"], stroke=C["red"], rx=3, opacity=0.85)
-    s.line(rx + 4, base, rx + 200, base, color="muted")
-    for j, t in enumerate(w["ep_p"].split("\n")):
-        s.text(rx + 50, base + 13 + 11 * j, t, size=9.5, color="muted")
-    s.text(rx + 160, base + 13, w["ep_c"], size=9.5, color="muted")
-    s.line(rx + 80, base - 56, rx + 204, base - 56, color="fg", dash="3 3")
-    s.arrow(rx + 200, base - 73, rx + 200, base - 57, color="red", sw=1.3, head="both")
-    for j, t in enumerate(w["ep_gap"].split("\n")):
-        s.text(rx + 207, base - 68 + 11 * j, t, size=9.5, bold=True, color="red", anchor="start")
-    s.box(rx, 136, 268, 36, w["ep_f"], tone="blue", size=9.5, pad=12)
-    s.line(rx - 4, 181, 620, 181, color="light")
-    s.text(486, 194, w["fit_t"], size=11.5, bold=True)
-    s.text(rx + 50, 210, w["fit_i"], size=10, bold=True, color="muted")
-    s.text(rx + 209, 210, w["fit_f"], size=10, bold=True, color="blue")
-    for i in range(3):
-        y = 218 + i * 38
-        s.box(rx, y, 100, 30, w["fit_il"][i], tone="grey", size=10)
-        s.box(rx + 150, y, 118, 30, w["fit_fl"][i], tone="blue", size=10)
-        s.arrow(rx + 102, y + 15, rx + 148, y + 15, color="green", sw=1.4, head="both")
+        s.text(bx + bw / 2, (top + bot) / 2, t, size=11.5, color=c, bold=True, valign="middle")
+    for y, t, t2, c in zip((46, 134, 220, 254), w["vs_mv"], w["vs_mv2"], ("purple", "red", "red", "blue")):
+        s.text(bx + bw + 12, y + 4, t, size=11.5, anchor="start", color=c, bold=True)
+        s.text(bx + bw + 12, y + 18, t2, size=10, anchor="start", color="muted")
+    s.path("M%d,%d L%d,%d L%d,%d L%d,%d" % (102, 46, 94, 46, 94, 300, 102, 300), color="fg", sw=1.4)
+    s.vtext(80, 173, w["vs_vc"], size=12, color="fg")
+    s.text(320, 356, w["vs_read"], size=10.5, color="fg")
     return s.render()
 
 
@@ -1491,4 +1472,320 @@ def ex_bmc_lean(L):
             s.text(470, y + 46, tag, size=9.5, bold=True, color="red" if i == 0 else "muted", anchor="start")
     s.box(20, 266, 600, 30, w["lr_kept"], tone="grey", size=10, pad=10)
     s.text(320, 314, w["lr_foot"], size=9.5, color="muted", italic=True)
+    return s.render()
+
+
+# ====================================================================== tool slides (Herramientas): one slide per tool
+# Unified tool style: canvas 640 wide, margins 20 left/right and 16 top/bottom, no title or footer inside the svg; headings 12 bold in
+# the block's tone, body 10.5, secondary 10 muted; boxes rx 7 with tone_s fill and tone stroke 1.2; flow arrows muted 1.4, 4px off edges.
+_ML, _MR, _MT, _MB, _G = 20, 620, 16, 16, 4
+
+
+def _blk(s, x, y, w_, h, tone="blue", solid=False, dash=False):
+    """A box in the unified style; grey is context."""
+    if solid:
+        s.rect(x, y, w_, h, fill=tone, stroke=tone, rx=7, sw=1.2)
+    elif tone == "grey":
+        s.rect(x, y, w_, h, fill="grey", stroke="line", rx=7, sw=1.2, dash=dash)
+    else:
+        s.rect(x, y, w_, h, fill=tone + "_s", stroke=tone, rx=7, sw=1.2, dash=dash)
+
+
+def _hd(s, x, y, t, tone="blue", anchor="start", solid=False):
+    s.text(x, y, t, size=12, bold=True, color="white" if solid else ("fg" if tone == "grey" else tone), anchor=anchor)
+
+
+def _lines(s, x, y, t, width, size=10.5, color="fg", bold=False, anchor="start", lh=None):
+    """Wrapped text from (x, y) baseline; returns the baseline after the last line."""
+    lh = lh or size * 1.28
+    for ln in wrap(t, width, size, bold):
+        s.text(x, y, ln, size=size, color=color, bold=bold, anchor=anchor)
+        y += lh
+    return y
+
+
+def _fit(t, size, w_, bold=False):
+    """Raise if a one-line label would be wider than w_ px (text_width runs about 4% short)."""
+    if text_width(t, size, bold) * 1.05 > w_:
+        raise ValueError("label too wide (%d > %d): %s" % (text_width(t, size, bold) * 1.05, w_, t))
+    return t
+
+
+def _flow(s, x1, y1, x2, y2, color="muted", **kw):
+    s.arrow(x1, y1, x2, y2, color=color, sw=1.4, **kw)
+
+
+W["en"].update(
+    # mission, vision, values and purpose: the chain from purpose to objectives, values across every level
+    tmv_rows=[("Purpose", "why the firm exists, beyond making money", "decades"), ("Vision", "where it wants to be", "10+ years"),
+              ("Mission", None, "today"), ("Objectives", "a figure and a date for each goal", "short term")],
+    tmv_mis3=["what", "for whom", "advantage"],
+    tmv_chain="the chain: each level makes the one above concrete",
+    tmv_val=("Values", "how the firm acts at every level", "few, and proved by decisions that cost something"),
+    tmv_desc="Mission, vision, values and purpose. The chain from top to bottom: purpose, why the firm exists beyond making money, for "
+             "decades; vision, where it wants to be in ten years or more; mission, what it does today, for whom and on what advantage; "
+             "objectives, a figure and a date for each goal; each level makes the one above concrete. The values, how the firm acts, run "
+             "beside every level.",
+    # stakeholders: Mitchell's classes, then the power-interest grid
+    tsk_att=[("Power", "can impose its will on the firm"), ("Legitimacy", "its claim is seen as proper"), ("Urgency", "its claim cannot wait")],
+    tsk_none="Outside all three circles: not a stakeholder",
+    tsk_head="Mitchell's classes",
+    tsk_tiers=["Definitive: all three", "Expectant: two", "Latent: one"],
+    tsk_rows=[(7, "Definitive", "attend to it first"), (4, "Dominant", "expects a formal say"), (5, "Dangerous", "may turn to coercion"),
+              (6, "Dependent", "needs a powerful ally"), (1, "Dormant", "could act if it gains a claim"),
+              (2, "Discretionary", "no pressure"), (3, "Demanding", "loud, but cannot impose")],
+    tsk_grid="Power-interest grid (Mendelow)",
+    tsk_q=["Keep satisfied", "Manage closely", "Monitor", "Keep informed"],
+    tsk_pow="power", tsk_int="interest", tsk_lo="low", tsk_hi="high",
+    tsk_desc="Stakeholders. Left, three overlapping circles, power, legitimacy and urgency, make seven numbered classes. Top right, Mitchell's "
+             "classes: definitive with all three attributes; dominant, dangerous and dependent with two; dormant, discretionary and "
+             "demanding with one. Bottom right, the power-interest grid (Mendelow) gives each group one action: keep satisfied (high power, "
+             "low interest), manage closely (both high), monitor (both low) or keep informed (low power, high interest).",
+    # Lean Startup: one build-measure-learn loop; learn is the decision, persevere or pivot
+    tlc_n=[("Ideas", "the riskiest hypothesis: do customers want it, and how will new ones arrive?"),
+           ("Minimum viable product", "the cheapest test that could prove the hypothesis wrong"),
+           ("Data", "one actionable metric against a threshold set before the test")],
+    tlc_v=["Build", "Measure", "Learn"],
+    tlc_q="Does it clear the threshold?",
+    tlc_yes="yes", tlc_no="no",
+    tlc_per=("Persevere", "test the next hypothesis"),
+    tlc_piv=("Pivot", "change one block of the model, keep the vision"),
+    tlc_blocks=["customer segment", "channel", "revenue model", "product"],
+    tlc_next="next turn",
+    tlc_desc="Lean Startup. The build-measure-learn loop: ideas, the riskiest hypothesis, are built into a minimum viable product, the "
+             "cheapest test that could prove it wrong; measuring it gives data, one actionable metric against a threshold set beforehand; "
+             "learning is the decision: if the result clears the threshold, persevere and test the next hypothesis; if not, pivot one block "
+             "of the model (customer segment, channel, revenue model or product) and keep the vision; both lead back to ideas for the next turn.",
+)
+W["es"].update(
+    tmv_rows=[("Propósito", "por qué existe la empresa, más allá del dinero", "décadas"), ("Visión", "adónde quiere llegar", "10+ años"),
+              ("Misión", None, "hoy"), ("Objetivos", "una cifra y una fecha para cada meta", "corto plazo")],
+    tmv_mis3=["qué", "para quién", "ventaja"],
+    tmv_chain="la cadena: cada nivel concreta el de arriba",
+    tmv_val=("Valores", "cómo actúa la empresa en todos los niveles", "pocos, y demostrados con decisiones que cuestan algo"),
+    tmv_desc="Misión, visión, valores y propósito. La cadena de arriba abajo: propósito, por qué existe la empresa más allá del dinero, "
+             "para décadas; visión, adónde quiere llegar en diez años o más; misión, qué hace hoy, para quién y con qué ventaja; objetivos, "
+             "una cifra y una fecha para cada meta; cada nivel concreta el de arriba. Los valores, cómo actúa la empresa, acompañan a todos "
+             "los niveles.",
+    tsk_att=[("Poder", "puede imponer su voluntad a la empresa"), ("Legitimidad", "su reclamación se ve como justa"),
+             ("Urgencia", "su reclamación no puede esperar")],
+    tsk_none="Fuera de los tres círculos: no es grupo de interés",
+    tsk_head="Clases de Mitchell",
+    tsk_tiers=["Definitivo: los tres", "Expectantes: dos", "Latentes: uno"],
+    tsk_rows=[(7, "Definitivo", "atenderlo primero"), (4, "Dominante", "espera voz formal"), (5, "Peligroso", "puede recurrir a la coacción"),
+              (6, "Dependiente", "necesita un aliado con poder"), (1, "Durmiente", "actuaría si gana una causa"),
+              (2, "Discrecional", "sin presión"), (3, "Exigente", "ruidoso, pero no se impone")],
+    tsk_grid="Matriz poder-interés (Mendelow)",
+    tsk_q=["Mantener satisfecho", "Gestionar de cerca", "Vigilar", "Mantener informado"],
+    tsk_pow="poder", tsk_int="interés", tsk_lo="bajo", tsk_hi="alto",
+    tsk_desc="Grupos de interés. A la izquierda, tres círculos superpuestos, poder, legitimidad y urgencia, forman siete clases numeradas. "
+             "Arriba a la derecha, las clases de Mitchell: definitivo con los tres atributos; dominante, peligroso y dependiente con dos; "
+             "durmiente, discrecional y exigente con uno. Abajo a la derecha, la matriz poder-interés (Mendelow) da a cada grupo una acción: "
+             "mantener satisfecho (poder alto, interés bajo), gestionar de cerca (los dos altos), vigilar (los dos bajos) o mantener informado "
+             "(poder bajo, interés alto).",
+    tlc_n=[("Ideas", "la hipótesis más arriesgada: ¿lo quieren los clientes y cómo llegarán los nuevos?"),
+           ("Producto mínimo viable", "la prueba más barata que pueda demostrar que la hipótesis es falsa"),
+           ("Datos", "una métrica accionable frente a un umbral fijado antes de la prueba")],
+    tlc_v=["Crear", "Medir", "Aprender"],
+    tlc_q="¿Supera el umbral?",
+    tlc_yes="sí", tlc_no="no",
+    tlc_per=("Perseverar", "probar la siguiente hipótesis"),
+    tlc_piv=("Pivotar", "cambiar un bloque del modelo, mantener la visión"),
+    tlc_blocks=["segmento de clientes", "canal", "modelo de ingresos", "producto"],
+    tlc_next="siguiente vuelta",
+    tlc_desc="Lean Startup. El ciclo crear-medir-aprender: las ideas, la hipótesis más arriesgada, se crean como producto mínimo viable, la "
+             "prueba más barata que pueda demostrar que es falsa; medirlo da datos, una métrica accionable frente a un umbral fijado antes; "
+             "aprender es la decisión: si el resultado supera el umbral, perseverar y probar la siguiente hipótesis; si no, pivotar un bloque "
+             "del modelo (segmento de clientes, canal, modelo de ingresos o producto) y mantener la visión; las dos vuelven a las ideas para "
+             "la siguiente vuelta.",
+)
+
+
+def tool_mvv(L):
+    """Tool slide: mission, vision, values and purpose drawn plainly as the chain purpose, vision, mission, objectives (each level makes
+    the one above concrete, with its time horizon), and the values beside every level."""
+    w = W[L]
+    s = Svg(640, 260, w["tmv_desc"])
+    rx0, rw, rh, gap = _ML, 440, 36, 26
+    vx = rx0 + rw + 24
+    col = rx0 + 12 + max(text_width(t, 12, True) for t, _, _ in w["tmv_rows"]) + 14
+    ys = [_MT + i * (rh + gap) for i in range(4)]
+    for y, (t, d, hz) in zip(ys, w["tmv_rows"]):
+        _blk(s, rx0, y, rw, rh, "blue")
+        _hd(s, rx0 + 12, y + 23, t)
+        s.text(rx0 + rw - 12, y + 22, hz, size=10, color="muted", anchor="end")
+        room = rx0 + rw - 12 - text_width(hz, 10) - 12 - col
+        if d:
+            s.text(col, y + 22, _fit(d, 10.5, room), size=10.5, anchor="start")
+        else:
+            cx = col
+            for c in w["tmv_mis3"]:
+                cx += s.pill(cx, y + 9, c, tone="white", size=10, h=19, pad=7) + 5
+            if cx - 5 > col + room:
+                raise ValueError("mission chips too wide")
+        # each level makes the one above concrete
+        if y != ys[-1]:
+            _flow(s, rx0 + 40, y + rh + _G, rx0 + 40, y + rh + gap - _G)
+    s.text(rx0 + 50, ys[0] + rh + gap / 2 + 4, w["tmv_chain"], size=10, color="muted", anchor="start")
+    # the values run beside every level: a purple block joined to each one
+    t, d, d2 = w["tmv_val"]
+    vy0, vy1 = ys[0], ys[-1] + rh
+    _blk(s, vx, vy0, _MR - vx, vy1 - vy0, "purple")
+    _hd(s, vx + 12, vy0 + 23, t, "purple")
+    yy = _lines(s, vx + 12, vy0 + 44, d, _MR - vx - 24)
+    _lines(s, vx + 12, yy + 4, d2, _MR - vx - 24, size=10, color="muted")
+    for y in ys:
+        s.line(rx0 + rw, y + rh / 2, vx, y + rh / 2, color="purple", sw=1.2, dash="3 3")
+    s.h = vy1 + _MB
+    return s.render()
+
+
+def _venn3(s, cx, cy, r):
+    for (dx, dy), c in zip(((-50, -42), (50, -42), (0, 42)), ("blue", "green", "orange")):
+        _venn(s, cx + dx, cy + dy, r, c)
+
+
+def _axes(s, x0, y0, x1, y1, ylab, xlab, lo, hi):
+    """Matrix axes in the unified place: y title left and rotated with low/high ticks, x ticks and title below."""
+    rows_mid = [(y0 + (y1 - y0) * 0.25), (y0 + (y1 - y0) * 0.75)]
+    s.text(x0 - 6, rows_mid[0] + 4, hi, size=10, color="muted", anchor="end")
+    s.text(x0 - 6, rows_mid[1] + 4, lo, size=10, color="muted", anchor="end")
+    tw = max(text_width(lo, 10), text_width(hi, 10))
+    s.vtext(x0 - 6 - tw - 10, (y0 + y1) / 2, ylab, size=10, color="muted", bold=False)
+    s.text(x0 + (x1 - x0) * 0.25, y1 + 14, lo, size=10, color="muted")
+    s.text(x0 + (x1 - x0) * 0.75, y1 + 14, hi, size=10, color="muted")
+    s.text((x0 + x1) / 2, y1 + 28, xlab, size=10, color="muted")
+    return y1 + 28
+
+
+LIST_STEP = 24   # numbered-ball lists: one ball per row on one centre line, 8 px clear between balls (r 8)
+
+
+def tool_stakeholders(L):
+    """Tool slide: stakeholders in one analysis; Mitchell's three attributes as circles and seven numbered classes (who matters),
+    then the power-interest grid (Mendelow) with one action per group."""
+    w = W[L]
+    s = Svg(640, 380, w["tsk_desc"])
+    cx, cy, r = 150, 188, 66
+    _venn3(s, cx, cy, r)
+    (p, pd), (lg, ld), (u, ud) = w["tsk_att"]
+    s.icon("bolt", _ML + 9, _MT + 10, size=18, color="blue")
+    _hd(s, _ML + 22, _MT + 15, p, "blue")
+    _lines(s, _ML, _MT + 31, pd, 116, size=10, color="muted")
+    lx = 284
+    s.icon("scale", lx - text_width(lg, 12, True) - 13, _MT + 10, size=18, color="green")
+    _hd(s, lx, _MT + 15, lg, "green", anchor="end")
+    _lines(s, lx, _MT + 31, ld, 116, size=10, color="muted", anchor="end")
+    uy = cy + 42 + r + 22
+    s.icon("clock", cx - text_width(u, 12, True) / 2 - 7, uy - 5, size=18, color="orange")
+    _hd(s, cx + 6, uy, u, "orange", anchor="middle")
+    s.text(cx, uy + 15, ud, size=10, color="muted")
+    s.text(_ML, uy + 38, w["tsk_none"], size=10, color="muted", anchor="start")
+    # numbered regions; the most attention (7) is the one solid mark
+    marks = {7: (cx, cy - 6, "solid_orange"), 4: (cx, cy - 62, "orange"), 5: (cx - 41, cy + 29, "orange"), 6: (cx + 41, cy + 29, "orange"),
+             1: (cx - 86, cy - 48, "grey"), 2: (cx + 86, cy - 48, "grey"), 3: (cx, cy + 76, "grey")}
+    for n, (x, y, tone) in marks.items():
+        s.circle(x, y, 10.5, tone=tone, text=str(n), size=10.5, bold=True)
+    # Mitchell's classes, most attention first
+    tier_of = {7: 0, 4: 1, 5: 1, 6: 1, 1: 2, 2: 2, 3: 2}
+    chip = {0: "solid_orange", 1: "orange", 2: "grey"}
+    px0 = 322
+    _hd(s, px0, _MT + 15, w["tsk_head"])
+    b, cur = _MT + 15, None    # one vertical rhythm: heading, tier labels and ball rows sit LIST_STEP apart (baselines)
+    nx = px0 + 22
+    dx = nx + max(text_width(n_, 10.5, True) for _, n_, _ in w["tsk_rows"]) + 10
+    for n, name, note in sorted(w["tsk_rows"]):     # 1 to 7 down the page: latent, expectant, definitive
+        t = tier_of[n]
+        if t != cur:
+            b += LIST_STEP
+            s.text(px0, b, w["tsk_tiers"][t], size=10, color="muted", bold=True, anchor="start")
+            cur = t
+        b += LIST_STEP
+        s.circle(px0 + 8, b - 4, 8, tone=chip[t], text=str(n), size=9.5, bold=True)
+        s.text(nx, b, name, size=10.5, bold=True, anchor="start")
+        s.text(dx, b, _fit(note, 10, _MR - dx), size=10, color="muted", anchor="start")
+    # then the power-interest grid: one action per group; its heading one step plus a section gap below
+    gy0 = b + LIST_STEP + 10 - 13
+    _hd(s, px0, gy0 + 13, w["tsk_grid"])
+    gx0 = px0 + 56
+    cw, ch, g = (_MR - gx0 - 4) / 2, 34, 4
+    cy0 = gy0 + 22
+    style = {0: ("orange", False), 1: ("orange", True), 2: ("grey", False), 3: ("blue", False)}
+    for k, name in enumerate(w["tsk_q"]):
+        x, y = gx0 + (k % 2) * (cw + g), cy0 + (k // 2) * (ch + g)
+        tone, solid = style[k]
+        _blk(s, x, y, cw, ch, tone, solid=solid)
+        s.text(x + cw / 2, y + ch / 2 + 4, _fit(name, 10.5, cw - 10, True), size=10.5, bold=True,
+               color="white" if solid else ("fg" if tone == "grey" else tone))
+    yb = _axes(s, gx0, cy0, gx0 + 2 * cw + g, cy0 + 2 * ch + g, w["tsk_pow"], w["tsk_int"], w["tsk_lo"], w["tsk_hi"])
+    s.h = max(yb, uy + 38) + _MB
+    return s.render()
+
+
+def tool_lean_cycle(L):
+    """Tool slide: Lean Startup as one loop; ideas, minimum viable product and data joined by build and measure, then learn as the
+    decision (persevere, or pivot one block and keep the vision), and both outcomes back to ideas for the next turn."""
+    w = W[L]
+    s = Svg(640, 360, w["tlc_desc"])
+    gap = 56
+    bw = (_MR - _ML - 2 * gap) / 3
+    xs = [_ML + i * (bw + gap) for i in range(3)]
+    heads = [wrap(t, bw - 24, 12, True) for t, _ in w["tlc_n"]]
+    bodies = [wrap(d, bw - 24, 10.5) for _, d in w["tlc_n"]]
+    bh = max(16 + 15 * len(h_) + 4 + 13.5 * len(b_) for h_, b_ in zip(heads, bodies)) + 4
+    y0 = _MT
+    for x, hl, bl in zip(xs, heads, bodies):
+        _blk(s, x, y0, bw, bh, "blue")
+        yy = y0 + 22
+        for ln in hl:
+            _hd(s, x + 12, yy, ln)
+            yy += 15
+        yy += 4
+        for ln in bl:
+            s.text(x + 12, yy, ln, size=10.5, anchor="start")
+            yy += 13.5
+    my = y0 + bh / 2
+    for i in range(2):
+        x1, x2 = xs[i] + bw + _G, xs[i + 1] - _G
+        _flow(s, x1, my, x2, my)
+        s.text((x1 + x2) / 2, my - 7, w["tlc_v"][i], size=10.5, bold=True)
+    # learn: the decision under the data
+    dcx, hw, hh = xs[2] + bw / 2, 78, 34
+    dcy = y0 + bh + 28 + hh
+    _flow(s, dcx, y0 + bh + _G, dcx, dcy - hh - _G)
+    s.text(dcx + 8, y0 + bh + 18, w["tlc_v"][2], size=10.5, bold=True, anchor="start")
+    s.polygon([(dcx - hw, dcy), (dcx, dcy - hh), (dcx + hw, dcy), (dcx, dcy + hh)], fill=C["blue_s"], stroke=C["blue"], sw=1.2)
+    qs = wrap(w["tlc_q"], 96, 10.5, True)
+    for j, ln in enumerate(qs):
+        s.text(dcx, dcy - (len(qs) - 1) * 6.5 + j * 13 + 4, ln, size=10.5, bold=True)
+    # yes: persevere
+    t, d = w["tlc_per"]
+    pw_ = 190
+    px_ = dcx - hw - 40 - pw_
+    ph = 50
+    py_ = dcy - ph / 2
+    _blk(s, px_, py_, pw_, ph, "green")
+    _hd(s, px_ + 12, py_ + 21, t, "green")
+    s.text(px_ + 12, py_ + 39, _fit(d, 10.5, pw_ - 20), size=10.5, anchor="start")
+    s.arrow(dcx - hw - _G, dcy, px_ + pw_ + _G, dcy, color="green", sw=1.4, label=w["tlc_yes"], lsize=10.5, lbold=True, loff=(0, -6))
+    # no: pivot one block of the model
+    t, d = w["tlc_piv"]
+    vy = dcy + hh + 26
+    vx = xs[0] + bw / 2 + 40
+    vh = 58
+    _blk(s, vx, vy, _MR - vx, vh, "orange")
+    s.arrow(dcx, dcy + hh + _G, dcx, vy - _G, color="red", sw=1.4, label=w["tlc_no"], lsize=10.5, lbold=True, loff=(8, 4), lanchor="start")
+    _hd(s, vx + 12, vy + 21, t, "orange")
+    s.text(vx + 20 + text_width(t, 12, True), vy + 21, _fit(d, 10.5, _MR - vx - 32 - text_width(t, 12, True)), size=10.5, anchor="start")
+    cx_ = vx + 12
+    for b in w["tlc_blocks"]:
+        cx_ += s.pill(cx_, vy + 31, b, tone="white", size=10, h=19, pad=7) + 5
+    if cx_ - 5 > _MR - 8:
+        raise ValueError("pivot chips too wide")
+    # both outcomes go back to ideas: the next turn
+    rx = xs[0] + bw / 2
+    s.path("M%s,%s L%s,%s" % (px_ - _G, dcy, rx, dcy), color="muted", sw=1.4)
+    s.path("M%s,%s L%s,%s L%s,%s" % (vx - _G, vy + vh / 2, rx, vy + vh / 2, rx, y0 + bh + _G), color="muted", sw=1.4, head="end")
+    s.text(rx - 8, (y0 + bh + dcy) / 2 + 4, w["tlc_next"], size=10, color="muted", anchor="end")
+    s.h = vy + vh + _MB
     return s.render()

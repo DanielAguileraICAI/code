@@ -1346,3 +1346,147 @@ def ex_bsc_base(L):
     s.legend(14, 297, w["leg"], size=10)
     s.text(14, 316, w["foot"], size=9.5, anchor="start", color="muted", italic=True)
     return s.render()
+
+
+# ====================================================================== tool slides (Herramientas): 7S and Balanced Scorecard
+# Unified tool style: margins 20/16, headings 12 bold in the block's tone, body 10.5, secondary 10 muted, boxes rx 7 with a 1.2
+# stroke, muted arrows; no title, subtitle or reading line inside the svg (the slide and its how-to carry them).
+import math
+from svg import wrap as _wrap
+
+W["en"].update(
+    tl_7s=("7S model", "Checks whether the seven pieces of the organisation fit each other and the strategy, around the shared "
+                       "values."),
+    tl_bsc=("Balanced Scorecard", "Links objectives in four perspectives by cause and effect, from learning and growth up to the "
+                                  "financial result, each with its indicator and target."),
+    t7=dict(names=["Strategy", "Structure", "Systems", "Style", "Staff", "Skills"], centre="Shared values",
+            hard="Hard S", soft="Soft S", weak="weakest link",
+            desc="Description: the 7S model as a hexagon around the shared values, every piece linked to every other. Left, the "
+                 "three hard S: strategy, structure and systems. Right, the three soft S: style, staff and skills. The link from "
+                 "strategy to style is drawn red and dashed, crossed out: the weakest link."),
+    tb=dict(layers=["Financial", "Customers", "Internal processes", "Learning and growth"],
+            objs=["more revenue per customer", "customers who buy again", "orders delivered in 24 h",
+                  "staff trained on the new system"],
+            lead="leading indicators",
+            card=[("indicator", "% of orders in 24 h"), ("current value", "62 %"),
+                  ("target with a date", "90 % by Dec 2027"), ("action", "a regional warehouse")],
+            desc="Description: the four perspectives stacked, learning and growth at the base, then internal processes, customers "
+                 "and financial at the top. One objective in each, linked upwards by cause and effect: staff trained on the new system, "
+                 "orders delivered in 24 h, customers who buy again, more revenue per customer. A bracket marks the lower three as "
+                 "leading indicators. The internal-process objective opens into its indicator, current value, target with a date and "
+                 "action."),
+)
+W["es"].update(
+    tl_7s=("Modelo de las 7S", "Comprueba si las siete piezas de la organización encajan entre sí y con la estrategia, alrededor de "
+                               "los valores compartidos."),
+    tl_bsc=("Balanced Scorecard", "Une objetivos de cuatro perspectivas por causa y efecto, del aprendizaje y crecimiento al "
+                                  "resultado financiero, cada uno con su indicador y su meta."),
+    t7=dict(names=["Estrategia", "Estructura", "Sistemas", "Estilo", "Personal", "Habilidades"], centre="Valores compartidos",
+            hard="S duras", soft="S blandas", weak="eslabón más débil",
+            desc="Descripción: el modelo de las 7S como un hexágono alrededor de los valores compartidos, con cada pieza unida a "
+                 "todas las demás. A la izquierda, las tres S duras: estrategia, estructura y sistemas. A la derecha, las tres S "
+                 "blandas: estilo, personal y habilidades. El vínculo de la estrategia con el estilo va en rojo, discontinuo y "
+                 "tachado: el eslabón más débil."),
+    tb=dict(layers=["Financiera", "Clientes", "Procesos internos", "Aprendizaje y crecimiento"],
+            objs=["más ingresos por cliente", "clientes que repiten", "pedidos entregados en 24 h",
+                  "plantilla formada en el sistema nuevo"],
+            lead="indicadores adelantados",
+            card=[("indicador", "% de pedidos en 24 h"), ("valor actual", "62 %"),
+                  ("meta con fecha", "90 % en dic. 2027"), ("acción", "un almacén regional")],
+            desc="Descripción: las cuatro perspectivas apiladas, aprendizaje y crecimiento en la base, luego procesos internos, "
+                 "clientes y financiera arriba. Un objetivo en cada una, unidos hacia arriba por causa y efecto: plantilla formada en "
+                 "el sistema nuevo, pedidos entregados en 24 h, clientes que repiten, más ingresos por cliente. Una llave marca las tres "
+                 "de abajo como indicadores adelantados. El objetivo de procesos internos se abre en su indicador, valor actual, meta "
+                 "con fecha y acción."),
+)
+
+
+def _para(s, x, y, text, width, size=10.5, color="fg", anchor="start", bold=False, lh=1.25):
+    """Wrapped text from baseline y (wrap a little narrow: the browser font runs wider than the estimate). Returns the next baseline."""
+    lines = _wrap(text, width * 0.92, size, bold)
+    s.text(x, y, "\n".join(lines), size=size, color=color, anchor=anchor, bold=bold, lh=lh)
+    return y + len(lines) * size * lh
+
+
+def _rim(cx, cy, r, tx, ty, gap=4):
+    """Point on a circle's rim towards (tx, ty), pushed `gap` px outside."""
+    dx, dy = tx - cx, ty - cy
+    d = math.hypot(dx, dy) or 1
+    return cx + dx / d * (r + gap), cy + dy / d * (r + gap)
+
+
+def tool_7s(L):
+    """Tool slide: the seven S as a hexagon around the shared values, every piece linked to every other; hard S left, soft S right,
+    and one link crossed out as the weakest link."""
+    w = W[L]["t7"]
+    s = Svg(640, 302, w["desc"])
+    cx, cy, r, R = 320, 151, 40, 50
+    pts = [(cx - 90, cy - 95), (cx - 180, cy), (cx - 90, cy + 95), (cx + 90, cy - 95), (cx + 180, cy), (cx + 90, cy + 95)]
+    weak = (0, 3)
+    for i in range(6):
+        for j in range(i + 1, 6):
+            if (i, j) == weak:
+                continue
+            (x1, y1), (x2, y2) = pts[i], pts[j]
+            s.line(*_rim(x1, y1, r, x2, y2, 0), *_rim(x2, y2, r, x1, y1, 0), color="line", sw=1.2)
+    for x, y in pts:
+        s.line(*_rim(x, y, r, cx, cy, 0), *_rim(cx, cy, R, x, y, 0), color="line", sw=1.2)
+    (x1, y1), (x2, y2) = pts[weak[0]], pts[weak[1]]
+    a, b = _rim(x1, y1, r, x2, y2), _rim(x2, y2, r, x1, y1)
+    s.line(*a, *b, color="red", sw=1.6, dash="5 4")
+    s.line(cx - 5, y1 - 5, cx + 5, y1 + 5, color="red", sw=1.8)
+    s.line(cx + 5, y1 - 5, cx - 5, y1 + 5, color="red", sw=1.8)
+    s.text(cx, y1 - 12, w["weak"], size=10.5, color="red", bold=True)
+    for k, ((x, y), t) in enumerate(zip(pts, w["names"])):
+        tone = "blue" if k < 3 else "purple"
+        s.circle(x, y, r, tone=tone, sw=1.2)
+        s.text(x, y, t, size=10.5, bold=True, color=tone, valign="middle")
+    s.circle(cx, cy, R, tone="purple", fill=C["purple"], stroke=C["purple"], sw=1.2)
+    n = len(_wrap(w["centre"], (2 * R - 10) * 0.92, 10.5, True))
+    _para(s, cx, cy + 4 - (n - 1) * 6.3, w["centre"], 2 * R - 10, size=10.5, color="#ffffff", anchor="middle", bold=True, lh=1.2)
+    s.text(20, cy + 4, w["hard"], size=12, bold=True, color="blue", anchor="start")
+    s.text(620, cy + 4, w["soft"], size=12, bold=True, color="purple", anchor="end")
+    return s.render()
+
+
+def tool_bsc(L):
+    """Tool slide: the four perspectives stacked, one objective each linked upwards by cause and effect, the lower three marked as
+    leading indicators, and one objective opened into indicator, current value, target with a date and action."""
+    w = W[L]["tb"]
+    s = Svg(640, 266, w["desc"])
+    LX, LW, LH, G, T = 44, 368, 50, 12, 16
+    OX, OW, OH = 228, 172, 34
+    ys = [T + i * (LH + G) for i in range(4)]
+    for i, (y, name, obj) in enumerate(zip(ys, w["layers"], w["objs"])):
+        s.rect(LX, y, LW, LH, fill="grey", stroke="line", rx=7, sw=1.2)
+        _para(s, LX + 12, y + LH / 2 + 4 - (6.5 if len(_wrap(name, 160 * 0.92, 12, True)) > 1 else 0), name, 160, size=12,
+              bold=True, lh=1.1)
+        oy = y + (LH - OH) / 2
+        if i == 0:
+            s.rect(OX, oy, OW, OH, fill="blue", stroke="blue", rx=7, sw=1.2)
+        else:
+            s.rect(OX, oy, OW, OH, fill="blue_s", stroke="blue", rx=7, sw=1.2)
+        n = len(_wrap(obj, (OW - 12) * 0.92, 10.5))
+        _para(s, OX + OW / 2, oy + OH / 2 + 4 - (n - 1) * 6.3, obj, OW - 12, color="#ffffff" if i == 0 else "fg",
+              anchor="middle", lh=1.2, bold=i == 0)
+        if i:
+            s.arrow(OX + OW / 2, oy - 4, OX + OW / 2, ys[i - 1] + (LH + OH) / 2 + 4, color="muted", sw=1.4)
+    # leading indicators: the lower three
+    by0, by1 = ys[1] + 4, ys[3] + LH - 4
+    s.path("M%s,%s H%s V%s H%s" % (LX - 6, by0, LX - 14, by1, LX - 6), color="muted", sw=1.2)
+    s.vtext(LX - 20, (by0 + by1) / 2, w["lead"], size=10, color="muted", bold=False)
+    # one objective opened: indicator, current value, target with a date, action
+    i = 2
+    oy = ys[i] + (LH - OH) / 2
+    CX, CW = 436, 184
+    rh = 46
+    cy0 = ys[i] + LH / 2 - 2 * rh
+    s.rect(CX, cy0, CW, 4 * rh, fill="blue_s", stroke="blue", rx=7, sw=1.2)
+    for k, (lab, val) in enumerate(w["card"]):
+        y = cy0 + k * rh
+        if k:
+            s.line(CX + 10, y, CX + CW - 10, y, color="line", sw=1)
+        s.text(CX + 12, y + 17, lab, size=10, color="muted", anchor="start")
+        _para(s, CX + 12, y + 33, val, CW - 24, lh=1.15)
+    s.line(OX + OW + 4, oy + OH / 2, CX - 4, oy + OH / 2, color="muted", sw=1.2, dash="4 3")
+    return s.render()
