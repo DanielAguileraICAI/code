@@ -281,3 +281,13 @@ body.pq-final #cheat-quiz.home-on #qz-home, body.pq-final #cheat-quiz > h1, body
 /* the EN/ES pill at the end of the view switch */
 #view-switch .vs-lang { display: inline-block; font: 700 12px var(--font-body); letter-spacing: .04em; color: var(--muted); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 9px; margin: 0 3px 0 6px; }
 #view-switch .vs-lang:hover, #view-switch .vs-lang:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+/* ---- Framework points and the case block: theory first, then the same tool applied to the case, each slide titled with the point it shows */
+section.part div.how.pts h4, section.part div.case h4.case-h { margin: 2px 0 10px; font: 700 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+section.part div.how.pts h4 { color: #2f5bd3; }
+section.part div.how.pts p { margin: 0 0 10px; font-size: 15px; line-height: 1.62; }
+section.part div.how.pts b.pt-l { color: #17202e; }
+section.part div.case { margin: 18px 0 14px; padding: 14px 16px 6px; border: 1px solid #f0d2bd; border-left: 4px solid #d9864f; border-radius: 12px; background: #fffaf6; }
+section.part div.case h4.case-h { color: #b8460f; }
+section.part div.case .case-ctx p { margin: 0 0 10px; font-size: 15px; line-height: 1.6; }
+section.part div.case figure.fig-box { background: #fff; }

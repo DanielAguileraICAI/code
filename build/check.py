@@ -52,8 +52,13 @@ def check_unit(m, ids):
         if len(strip_tags(ch.get("gl", ""))) > 140: W("%s: glance line long (%d chars)" % (w, len(ch["gl"])))
         for si, st in enumerate(ch["steps"], 1):
             ws = "%s step %d (%s)" % (w, si, st.get("id"))
-            for k in ("id", "title", "kp", "fig", "cap", "how", "sm", "rule"):
+            for k in ("id", "title", "kp", "fig", "cap", "sm", "rule"):
                 if not st.get(k): E("%s: missing %s" % (ws, k))
+            if not st.get("how") and not st.get("pts"): E("%s: missing how or pts" % ws)
+            for a, b in st.get("pts", []): check_html(ws + " pts", a + " " + b)
+            if st.get("case"):
+                for p in st["case"].get("ctx", []): check_html(ws + " case", p)
+                if not any(isinstance(f, dict) and f.get("case") for f in st.get("figs", [])): E("%s: case block with no case figures" % ws)
             if not st["id"].startswith("u%d-" % n): E("%s: id must start with u%d-" % (ws, n))
             if st["id"] in ids: E("%s: duplicate id" % ws)
             ids.add(st["id"])

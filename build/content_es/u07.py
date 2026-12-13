@@ -1,5 +1,6 @@
 """Unidad 7: crecimiento. Ansoff, integración vertical y costes de transacción, diversificación y parenting, crear/aliarse/comprar, fusiones y adquisiciones, reestructuración y abandono."""
 from svg import Svg, C
+import bilingual.u07 as B
 
 N = 7
 TITLE = "Crecimiento: Ansoff, integración, diversificación y fusiones y adquisiciones (M5, Disney)"
@@ -13,15 +14,6 @@ def _n(v, d=1):
     ent, _, dec = s.lstrip("-").partition(".")
     ent = "{:,}".format(int(ent)).replace(",", ".")
     return ("−" if neg else "") + ent + ("," + dec if dec else "")
-
-
-class _F:
-    """Formato para hbars/vbars (llaman a fmt.format(v))."""
-    def __init__(self, d=1, pre="", post=""):
-        self.d, self.pre, self.post = d, pre, post
-
-    def format(self, v):
-        return self.pre + _n(v, self.d) + self.post
 
 
 INTRO = [
@@ -63,37 +55,6 @@ SM_BIG = dict(
 
 
 # ------------------------------------------------------------------ 7.1 Ansoff
-def fig_ansoff():
-    s = Svg(640, 318, "Izquierda: matriz de Ansoff con ejemplos de Disney en cada celda. Derecha: cascada de la brecha de crecimiento de 100 M€ hoy a un objetivo de 150 M€: penetración +15, desarrollo de productos +12, desarrollo de mercados +15; queda una brecha de 8.")
-    s.text(255, 18, "Matriz producto-mercado de Ansoff (Disney)", size=11.5, bold=True)
-    s.matrix(110, 32, 290, 214, 2, 2,
-             [["más visitantes y más gasto por visitante en los parques actuales", "nuevas películas y series; Disney+ (2019) para las mismas familias"],
-              ["la fórmula del parque en el extranjero: Tokio 1983, París 1992, Hong Kong 2005, Shanghái 2016", "Disney Cruise Line (1998), relacionada a través de los personajes"]],
-             titles=[["1. Penetración en el mercado", "2. Desarrollo de productos"], ["3. Desarrollo de mercados", "4. Diversificación"]],
-             tones=[["green", "blue"], ["blue", "orange"]], size=10,
-             xticks=["Productos existentes", "Productos nuevos"], yticks=["Mercados\nexistentes", "Mercados\nnuevos"])
-    s.text(255, 286, "el riesgo y las capacidades nuevas crecen de la celda 1 a la 4", size=10, color="orange", italic=True)
-    s.arrow(112, 296, 398, 296, color="orange", sw=1.2)
-    # brecha de crecimiento
-    s.text(528, 18, "Brecha de crecimiento (M€, ficticio)", size=11.5, bold=True)
-    base, k = 252, 1.3
-    data = [("Hoy", 0, 100, "grey"), ("1", 100, 15, "green"), ("2", 115, 12, "blue"), ("3", 127, 15, "blue"),
-            ("Brecha", 142, 8, "red"), ("Meta", 0, 150, "dark")]
-    for i, (lab, start, v, tone) in enumerate(data):
-        bx = 432 + i * 32
-        col = {"grey": C["line"], "green": C["green"], "blue": C["blue"], "red": C["red"], "dark": C["fg"]}[tone]
-        top = base - (start + v) * k
-        s.rect(bx, top, 24, v * k, fill=col, stroke=col, rx=2, opacity=0.85 if tone != "red" else 0.55, dash="3 2" if tone == "red" else False)
-        txt = ("%d" % v) if lab in ("Hoy", "Meta", "Brecha") else "+%d" % v
-        s.text(bx + 12, top - 5, txt, size=10, bold=True, color="red" if tone == "red" else "fg")
-        s.text(bx + 12, base + 13, lab, size=10, color="red" if tone == "red" else "muted")
-        if i < len(data) - 1:
-            s.line(bx + 24, top, bx + 32, top, color="muted", dash="2 2")
-    s.line(428, base, 626, base, color="muted")
-    s.text(528, 284, "100 + 15 + 12 + 15 = 142: brecha de 8", size=10, color="fg")
-    s.text(528, 298, "→ diversificar, comprar o bajar la meta", size=10, color="red", bold=True)
-    return s.render()
-
 
 def mini_ansoff():
     s = Svg(200, 110, "Tres escalones crecientes: penetración, desarrollo de productos o mercados, diversificación; el riesgo sube en cada escalón.")
@@ -105,44 +66,6 @@ def mini_ansoff():
     s.text(46, 30, "riesgo ↑", size=10, color="red", bold=True)
     return s.render()
 
-
-# ------------------------------------------------------------------ 7.2 integración vertical
-def fig_integration():
-    s = Svg(640, 322, "Izquierda: qué incluyen los costes de transacción y los de administración. Derecha: coste de una pieza comprada o fabricada en dos escenarios; una pieza estándar sale más barata comprada, una específica sale más barata fabricada.")
-    s.box(20, 26, 196, 104, "búsqueda, negociación, contratación, supervisión, ejecución, inversiones específicas para un socio (riesgo de hold-up)",
-          title="Costes de transacción (Ct)", tone="orange", size=10.5, title_size=11.5)
-    s.box(20, 140, 196, 84, "coordinación y gastos generales, menos incentivos en una unidad interna, capital inmovilizado",
-          title="Costes de administración (Cadm)", tone="purple", size=10.5, title_size=11.5)
-    s.box(20, 234, 196, 72, "especificidad de los activos, incertidumbre, frecuencia de la transacción",
-          title="Ct sube con", tone="grey", size=10.5, title_size=11.5)
-    s.text(438, 16, "Coste por pieza (€): comprar fuera o fabricar dentro", size=11.5, bold=True)
-    base, k = 262, 1.6
-    scen = [(244, "A. Pieza estándar, mucha oferta", "(McDonald's y su carne)", 4, "Ct 4 < Cadm 10 → comprar"),
-            (436, "B. Pieza específica, poca oferta", "(fabricante de coches y motores)", 18, "Ct 18 > Cadm 10 → fabricar")]
-    for x0, t1, t2, ct, verdict in scen:
-        s.text(x0 + 92, 38, t1, size=10.5, bold=True)
-        s.text(x0 + 92, 52, t2, size=10, color="muted")
-        # barra de comprar
-        bx = x0 + 40
-        s.rect(bx, base - 96 * k, 46, 96 * k, fill="light", stroke="line", rx=2)
-        s.text(bx + 23, base - 48 * k, "precio\n96", size=10, color="muted", valign="middle")
-        s.rect(bx, base - (96 + ct) * k, 46, ct * k, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.9)
-        s.text(bx - 4, base - (96 + ct / 2) * k + 4, "Ct %d" % ct, size=10, color="orange", bold=True, anchor="end")
-        s.text(bx + 23, base - (96 + ct) * k - 5, "%d" % (96 + ct), size=11, bold=True)
-        s.text(bx + 23, base + 13, "Comprar", size=10.5, bold=True)
-        # barra de fabricar
-        mx = x0 + 104
-        s.rect(mx, base - 100 * k, 46, 100 * k, fill="light", stroke="line", rx=2)
-        s.text(mx + 23, base - 50 * k, "coste\npropio\n100", size=10, color="muted", valign="middle")
-        s.rect(mx, base - 110 * k, 46, 10 * k, fill=C["purple"], stroke=C["purple"], rx=2, opacity=0.9)
-        s.text(mx + 50, base - 105 * k + 4, "Cadm 10", size=10, color="purple", bold=True, anchor="start")
-        s.text(mx + 23, base - 110 * k - 5, "110", size=11, bold=True)
-        s.text(mx + 23, base + 13, "Fabricar", size=10.5, bold=True)
-        s.box(x0 + 14, 282, 160, 26, verdict, tone="green", size=10.5, bold=True)
-    s.line(236, base, 626, base, color="muted")
-    return s.render()
-
-
 def mini_integration():
     s = Svg(200, 110, "Un proveedor, la empresa y un distribuidor en fila; una flecha hacia el proveedor es integración hacia atrás y una flecha hacia el distribuidor es integración hacia delante.")
     for x, w, t, tone in [(6, 56, "Proveedor", "grey"), (72, 56, "Empresa", "solid_blue"), (134, 62, "Distribuidor", "grey")]:
@@ -152,37 +75,6 @@ def mini_integration():
     s.arrow(108, 70, 164, 70, color="green", curve=20, sw=1.5)
     s.text(136, 104, "hacia delante", size=9.5, color="green", bold=True)
     return s.render()
-
-
-# ------------------------------------------------------------------ 7.3 diversificación
-def fig_divers():
-    s = Svg(640, 346, "Izquierda: diversificación relacionada en Disney, un mismo fondo de personajes que alimenta cine, parques, productos de consumo, streaming y televisión mediante vínculos horizontales. Derecha: diversificación no relacionada, una oficina corporativa sobre negocios sin relación que aporta valor mediante parenting, reestructuración y gestión de la cartera. Abajo: la prueba 1 + 1 > 2 con números.")
-    s.text(165, 16, "Relacionada: vínculos horizontales (Disney)", size=11.5, bold=True, color="blue")
-    # un fondo compartido a la izquierda, cinco negocios a la derecha, un vínculo de doble sentido con cada uno
-    s.box(14, 30, 112, 160, "Disney, Pixar, Marvel, Star Wars", title="Personajes e historias", tone="solid_blue", size=10, title_size=11)
-    for i, t in enumerate(["Cine", "Parques y cruceros", "Productos de consumo", "Streaming y TV", "Juegos y licencias"]):
-        y = 30 + i * 34
-        s.box(176, y, 140, 24, t, tone="blue", size=10)
-        s.arrow(127, y + 12, 175, y + 12, color="blue", sw=1.2, head="both")
-    s.box(14, 204, 148, 64, "competencias y actividades compartidas: marca, personajes, marketing", title="Economías de alcance", tone="green", size=10, title_size=10.5)
-    s.box(168, 204, 148, 64, "poder de negociación conjunto; integración vertical", title="Poder de mercado", tone="green", size=10, title_size=10.5)
-    # no relacionada
-    s.text(480, 16, "No relacionada: vínculos verticales", size=11.5, bold=True, color="purple")
-    s.box(410, 28, 140, 32, "Oficina corporativa", tone="solid_dark", size=11, bold=True)
-    for i, t in enumerate(["Electrónica", "Servicios financieros", "Música"]):
-        x = 340 + i * 97
-        s.box(x, 100, 89, 34, t, tone="grey", size=10)
-        s.arrow(440 + i * 40, 61, x + 44.5, 99, color="purple", sw=1.2)
-    roles = [("Parenting", "funciones centrales competentes, saber hacer directivo"),
-             ("Reestructu-\nración", "de activos, capital y gestión"),
-             ("Cartera", "matriz BCG: caja de las vacas lecheras a estrellas y dilemas")]
-    for i, (t, d) in enumerate(roles):
-        s.box(340 + i * 97, 148, 89, 120, d, title=t, tone="purple", size=10, title_size=10.5)
-    s.box(14, 282, 612, 54, "Prueba 1 + 1 > 2: el negocio A vale 60 M€ y B 40 M€ por separado. Juntos, con un canal compartido, valen 110 M€:\n"
-          "sinergia de 10 M€ (10%). Si juntos solo valen 100 M€, el accionista no gana nada que no pudiera lograr\nteniendo acciones de los dos.",
-          tone="grey", size=10.5)
-    return s.render()
-
 
 def mini_divers():
     s = Svg(200, 110, "U invertida: los resultados suben de un negocio único a la diversificación relacionada y bajan con la no relacionada.")
@@ -198,59 +90,6 @@ def mini_divers():
     s.text(198, 103, "no relacionada", size=9.5, color="orange", bold=True, anchor="end")
     return s.render()
 
-
-# ------------------------------------------------------------------ 7.4 crear, aliarse o comprar
-def fig_modes():
-    s = Svg(640, 332, "Comparación de crear, aliarse y comprar según velocidad, control, coste, riesgo de integración y reversibilidad, con valoraciones en verde, naranja y rojo, y los ejemplos de Disney de cada uno.")
-    heads = [("Crear", "desarrollo interno", "blue"),
-             ("Aliarse", "alianzas y joint ventures (cooperación)", "purple"),
-             ("Comprar", "fusiones y adquisiciones", "orange")]
-    xs = [150, 310, 470]
-    for (t, d, tone), x in zip(heads, xs):
-        s.box(x, 6, 150, 48, d, title=t, tone=tone, size=9.5, title_size=12)
-    rows = [
-        ("Velocidad", [("lenta: años para crear capacidades", "red"), ("media: usa los activos del socio", "orange"), ("rápida: en el negocio desde el primer día", "green")]),
-        ("Control", [("total", "green"), ("compartido: exige confianza", "orange"), ("total por encima del 50% de las acciones", "green")]),
-        ("Coste y capital", [("repartido en el tiempo, sin prima", "green"), ("compartido con el socio", "green"), ("precio más una prima, a menudo > 30%", "red")]),
-        ("Riesgo de integración", [("ninguno: una sola cultura", "green"), ("conflictos con el socio, fuga de know-how", "orange"), ("choque cultural; la mayoría destruye valor", "red")]),
-        ("Reversibilidad", [("baja: inversión hundida", "orange"), ("alta: se deshace el acuerdo", "green"), ("baja: cuesta volver a vender", "red")]),
-    ]
-    for i, (lab, cells) in enumerate(rows):
-        y = 62 + i * 40
-        s.box(20, y, 122, 34, lab, tone="grey", bold=True, size=10.5)
-        for x, (t, tone) in zip(xs, cells):
-            s.box(x, y, 150, 34, t, tone=tone, size=10)
-    s.box(20, 266, 122, 58, "Disney", tone="solid_orange", bold=True, size=11.5)
-    ex = ["los parques de EE. UU.; Disney Cruise Line (1998)", "Tokyo Disneyland (licencia); Hong Kong y Shanghái (joint ventures)",
-          "Pixar 2006, Marvel 2009, Lucasfilm 2012, 21st Century Fox 2019"]
-    for x, t in zip(xs, ex):
-        s.box(x, 266, 150, 58, t, tone="white", size=10)
-    return s.render()
-
-
-def fig_alliances():
-    s = Svg(640, 348, "Siete tipos de cooperación de más laxa a más estrecha: contrato a largo plazo, franquicia, licencia, subcontratación, spin-off, consorcio y joint venture o UTE, cada uno con su definición y un ejemplo.")
-    s.text(330, 16, "Siete tipos de cooperación (alianzas), de más laxa a más estrecha", size=11.5, bold=True)
-    s.arrow(24, 30, 24, 334, color="purple", sw=1.4)
-    s.vtext(13, 182, "más activos compartidos y más compromiso", size=10, color="purple")
-    rows = [
-        ("Contrato a largo plazo", "dos empresas cooperan en una actividad concreta; no se crea una empresa nueva", "Eroski: envíos de dinero con Banesto y MoneyGram", "blue"),
-        ("Franquicia", "el franquiciado vende el producto o formato del franquiciador en una zona, a cambio de un canon (distribución, servicios, industrial)", "McDonald's: cerca del 95% de sus locales, franquiciados", "blue"),
-        ("Licencia", "el derecho a usar patentes, marcas, diseños o know-how, a cambio de un royalty", "Tokyo Disneyland; café Starbucks de Nestlé en tiendas (2018)", "blue"),
-        ("Subcontratación", "otra empresa hace parte del producto según tus indicaciones; tú respondes del producto final", "el montaje del iPhone por Foxconn", "blue"),
-        ("Spin-off", "la empresa apoya a sus empleados para crear una empresa nueva, que después le hace de proveedor", "un equipo interno de informática convertido en proveedor", "green"),
-        ("Consorcio", "varias empresas hacen juntas lo que ninguna podría hacer sola", "Airbus, nacido como consorcio europeo en 1970", "purple"),
-        ("Joint venture / UTE", "los socios crean una tercera empresa para la actividad común; una UTE es temporal, para un proyecto", "Inditex y Trent (Tata) en la India; Hong Kong Disneyland", "purple"),
-    ]
-    for i, (t, d, ex, tone) in enumerate(rows):
-        y = 28 + i * 45
-        s.circle(46, y + 20, 11, tone="solid_" + tone if tone != "purple" else "purple", text=str(i + 1), size=10.5, bold=True)
-        s.box(62, y, 128, 40, t, tone=tone, bold=True, size=10.5)
-        s.box(196, y, 266, 40, d, tone="white", size=10, align="start")
-        s.box(468, y, 156, 40, ex, tone="orange", size=9.5)
-    return s.render()
-
-
 def mini_modes():
     s = Svg(200, 110, "Una necesidad de crecer se divide en tres caminos: crear, aliarse o comprar.")
     s.box(4, 40, 58, 30, "necesidad\nde crecer", tone="grey", size=9.5, rx=5, pad=2)
@@ -259,73 +98,6 @@ def mini_modes():
         s.box(100, y, 96, 30, sub, title=t, tone=tone, size=9, title_size=10, rx=5, pad=2)
         s.arrow(63, 55, 98, y + 15, color="muted", sw=1.2)
     return s.render()
-
-
-# ------------------------------------------------------------------ 7.5 fusiones y adquisiciones
-def fig_ma():
-    s = Svg(640, 356, "Puente de sinergias: valor independiente de la empresa objetivo 200, más sinergias de costes 50 y de ingresos 20, menos costes de integración 15, da 255 para el comprador, frente a un precio de 270 con una prima del 35%. Los recuadros laterales calculan sinergias netas, prima y resultado. Abajo: control según participación, minoritario por debajo del 50%, mayoritario del 50 al 80%, absoluto por encima del 80%.")
-    s.text(232, 18, "¿Vale la operación lo que se paga? (M€, ficticio)", size=11.5, bold=True)
-    base, k = 252, 0.72
-    bars = [("Valor\nindependiente", 0, 200, "grey", "200"), ("+ Sinergias\nde costes", 200, 50, "green", "+50"),
-            ("+ Sinergias\nde ingresos", 250, 20, "green", "+20"), ("− Costes de\nintegración", 255, 15, "red", "−15"),
-            ("= Valor para\nel comprador", 0, 255, "blue", "255"), ("Precio pagado\n(prima 35%)", 0, 270, "price", "270")]
-    for i, (lab, start, v, tone, txt) in enumerate(bars):
-        bx = 40 + i * 66 + 11
-        if tone == "price":
-            s.rect(bx, base - 200 * k, 44, 200 * k, fill=C["line"], stroke=C["line"], rx=2)
-            s.rect(bx, base - 270 * k, 44, 70 * k, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.9)
-            s.text(bx + 22, base - 235 * k + 4, "+70", size=10, color="white", bold=True)
-            top = base - 270 * k
-        else:
-            col = {"grey": C["line"], "green": C["green"], "red": C["red"], "blue": C["blue"]}[tone]
-            top = base - (start + v) * k
-            s.rect(bx, top, 44, v * k, fill=col, stroke=col, rx=2, opacity=0.85)
-        s.text(bx + 22, top - 5, txt, size=10.5, bold=True, color="red" if tone == "red" else "fg")
-        s.text(bx + 22, base + 13, lab, size=9.5, color="muted")
-        if i < 3:
-            s.line(bx + 44, base - (start + v) * k, bx + 66, base - (start + v) * k, color="muted", dash="2 2")
-    s.line(30, base, 438, base, color="muted")
-    s.line(331, base - 255 * k, 425, base - 255 * k, color="red", dash="3 2")
-    s.text(437, base - 262 * k + 3, "−15", size=10.5, color="red", bold=True, anchor="start")
-    rx = 466
-    s.box(rx, 34, 158, 52, "50 + 20 − 15 = 55 M€", title="Sinergias netas", tone="blue", size=10.5, title_size=11)
-    s.box(rx, 92, 158, 52, "35% × 200 = 70 M€", title="Prima pagada", tone="orange", size=10.5, title_size=11)
-    s.box(rx, 150, 158, 52, "55 − 70 = **−15 M€** para los accionistas del comprador", title="Resultado", tone="red", size=10.5, title_size=11)
-    s.box(rx, 208, 158, 52, "55 / 200 = **27,5%**", title="Prima máxima", tone="green", size=10.5, title_size=11)
-    # franja de control
-    s.text(20, 318, "Control según el %", size=10.5, bold=True, anchor="start")
-    x0, w = 130, 490
-    segs = [(0, 50, "control minoritario", "grey"), (50, 80, "control mayoritario", "blue"), (80, 100, "absoluto", "solid_blue")]
-    for a, b, t, tone in segs:
-        s.box(x0 + w * a / 100, 302, w * (b - a) / 100, 24, t, tone=tone, size=10, bold=True, rx=3)
-    for v in (0, 50, 80, 100):
-        s.text(x0 + w * v / 100, 342, "%d%%" % v, size=10, color="muted")
-    return s.render()
-
-
-def fig_ma_tree():
-    s = Svg(640, 336, "El marco de fusiones y adquisiciones del autor: sinergias a la izquierda (costes, crecimiento, otras) y riesgos a la derecha (financieros, legales, competidores, operativos, cultura, tecnología), sobre el valor independiente.")
-    s.box(20, 8, 290, 30, "Sinergias: lo que suma la operación (+)", tone="solid_green", bold=True, size=11.5)
-    syn = [("Costes: economías de escala", "personal, edificios, transporte, distribución, producción, I+D; sistemas y back office"),
-           ("Crecimiento: acceso", "patentes, tecnología y nuevos productos; canales de venta (vender las dos gamas en las dos redes de tiendas); clientes; talento; nuevos países"),
-           ("Otras", "reputación, estabilidad, diversificación, nuevas capacidades")]
-    for i, (t, d) in enumerate(syn):
-        s.box(20, 48 + i * 76, 290, 68, d, title=t, tone="green", size=10, title_size=11)
-    s.box(330, 8, 290, 30, "Riesgos: lo que puede salir mal (−)", tone="solid_red", bold=True, size=11.5)
-    risks = [("Financieros", "precio pagado, financiación, errores al estimar flujos o sinergias, coste de oportunidad"),
-             ("Legales", "autoridades de competencia, permisos en mercados regulados, patentes"),
-             ("Competidores", "su reacción (bajadas de precio, captación de clientes); sustitutivos"),
-             ("Operativos", "integrar sistemas, producción, logística e I+D"),
-             ("Cultura y reputación", "motivación, salarios, nueva jerarquía, luchas de poder; clientes que se van; marca"),
-             ("Tecnológicos", "viabilidad, escalabilidad, riesgo de imitación o sustitución")]
-    for i, (t, d) in enumerate(risks):
-        x = 330 + (i % 2) * 148
-        y = 48 + (i // 2) * 76
-        s.box(x, y, 142, 68, d, title=t, tone="red", size=9.5, title_size=10.5)
-    s.box(20, 282, 600, 46, "**Primero, el valor independiente**: el mercado (fase, competidores, sustitutivos) y la empresa (cuota, resultados recientes, "
-          "ingresos y estructura de costes). Las sinergias se suman a él; los riesgos se descuentan.", tone="grey", size=10.5)
-    return s.render()
-
 
 def mini_ma():
     s = Svg(200, 110, "Dos barras: sinergias netas que valen el 27,5% del valor de la empresa objetivo frente a una prima pagada del 35%; la diferencia destruye valor.")
@@ -343,39 +115,6 @@ def mini_ma():
     s.text(160, 76, "destruido", size=9.5, color="red", bold=True)
     return s.render()
 
-
-# ------------------------------------------------------------------ 7.6 reestructuración y abandono
-def fig_restr():
-    s = Svg(640, 334, "Detonantes y causas a la izquierda; primero arreglar el negocio por dentro reestructurando activos, capital o gestión; si no basta, comparar las tres salidas: venta 40, cosecha con valor actual 34,4, liquidación 25; vender. Abajo: los descuentos de liquidación de Chevrolet y la venta de IBM a Lenovo.")
-    s.box(20, 26, 160, 56, "pérdidas; sin sinergias con el resto del grupo", title="Detonantes", tone="red", size=10, title_size=11)
-    s.box(20, 90, 160, 154, "dirección poco eficiente, exceso de crecimiento, estrategia competitiva inadecuada, altos costes, nuevos competidores, "
-          "cambios estructurales de la demanda", title="Causas", tone="grey", size=10, title_size=11)
-    s.arrow(182, 120, 206, 120, color="muted", sw=1.3)
-    s.text(300, 18, "1. Arreglarlo por dentro", size=11.5, bold=True, color="blue")
-    fixes = [("Activos", "vender activos improductivos"), ("Capital", "cambiar el mix de deuda y fondos propios"),
-             ("Gestión", "nuevo equipo, estructura y líneas de reporte (Disney, 2023)")]
-    for i, (t, d) in enumerate(fixes):
-        s.box(210, 26 + i * 74, 180, 66, d, title=t, tone="blue", size=10, title_size=11)
-    s.arrow(392, 120, 414, 120, color="red", sw=1.3, label="si no", lsize=10, loff=(0, -8))
-    s.text(520, 18, "2. O salir: el mayor valor (M€)", size=11.5, bold=True, color="red")
-    exits = [("Venta (OPV, a otra empresa, MBO)", 40.0, "green", "oferta de un comprador"),
-             ("Cosecha", 34.4, "orange", "VA al 10% de 15, 12, 9 y 6"),
-             ("Liquidación", 25.0, "grey", "vender los activos uno a uno")]
-    for i, (t, v, tone, sub) in enumerate(exits):
-        y = 34 + i * 50
-        s.text(420, y, t, size=10.5, bold=True, anchor="start")
-        col = C["line"] if tone == "grey" else C[tone]
-        s.rect(420, y + 6, v * 4, 16, fill=col, stroke=col, rx=3, opacity=0.9)
-        s.text(420 + v * 4 + 5, y + 18, _n(v), size=10.5, bold=True, anchor="start")
-        s.text(420, y + 36, sub, size=9.5, color="muted", anchor="start")
-    s.box(420, 188, 204, 56, "Vender: 40 > 34,4 > 25. Salir pronto: los compradores pagan antes de que el declive sea evidente.", tone="green", size=10.5)
-    s.box(20, 258, 300, 68, "La cosecha en la práctica: antes de dejar Europa a finales de 2015, Chevrolet vendía un Aveo de 12.605 € de tarifa por "
-          "8.605 € (−4.000 €, 32%).", tone="orange", size=10.5)
-    s.box(326, 258, 298, 68, "La venta en la práctica: IBM vendió su negocio de PC a Lenovo en 2005 y se centró en servicios y consultoría.",
-          tone="orange", size=10.5)
-    return s.render()
-
-
 def mini_restr():
     s = Svg(200, 110, "Un negocio con pérdidas se bifurca en dos opciones: arreglarlo (activos, capital, gestión) o abandonarlo (venta, cosecha, liquidación).")
     s.box(4, 38, 62, 34, "unidad con\npérdidas", tone="grey", size=9.5, rx=5, pad=2)
@@ -386,407 +125,6 @@ def mini_restr():
     return s.render()
 
 
-# ------------------------------------------------------------------ diapositivas de apoyo
-def fig_ansoff_calc():
-    s = Svg(640, 300, "Brecha de crecimiento de ParqueSol: 80 hoy más 10 de penetración, 8 de desarrollo de productos y 12 de desarrollo de mercados "
-                      "llegan a 110 frente a un objetivo de 120, una brecha de 10. Comprar boleras añadiría 15 de ingresos pero solo 3 de beneficio "
-                      "por un precio de 90, una rentabilidad del 3,3%.")
-    s.text(20, 18, "ParqueSol (ficticio): 80 M€ hoy, quiere 120 M€ en cuatro años (M€)", size=11.5, bold=True, anchor="start")
-    base, k, slot, bw = 236, 1.45, 62, 38
-    data = [("Hoy", "", 0, 80, "grey"), ("(a)", "penetración", 80, 10, "green"), ("(b)", "desarrollo\nproducto", 90, 8, "blue"),
-            ("(c)", "desarrollo\nmercado", 98, 12, "blue"), ("Brecha", "", 110, 10, "red"), ("Meta", "", 0, 120, "dark")]
-    for i, (lab, cell, start, v, tone) in enumerate(data):
-        x = 24 + i * slot + (slot - bw) / 2
-        c = {"grey": C["line"], "green": C["green"], "blue": C["blue"], "red": C["red"], "dark": C["fg"]}[tone]
-        top = base - (start + v) * k
-        s.rect(x, top, bw, v * k, fill=c, stroke=c, rx=2, opacity=0.55 if tone == "red" else 0.85, dash="3 2" if tone == "red" else False)
-        s.text(x + bw / 2, top - 5, ("+%d" % v) if lab.startswith("(") else "%d" % v, size=10.5, bold=True,
-               color="red" if tone == "red" else "fg")
-        s.text(x + bw / 2, base + 14, lab, size=10, bold=True, color="red" if tone == "red" else "fg")
-        if cell:
-            s.text(x + bw / 2, base + 26, cell, size=9.5, color=tone, lh=1.15)
-        if i < len(data) - 1:
-            s.line(x + bw, top, x + slot, top, color="muted", dash="2 2")
-    s.line(24, base, 24 + 6 * slot, base, color="muted")
-    s.text(20, 288, "80 + 10 + 8 + 12 = 110 M€: faltan 10 M€ para el objetivo", size=10.5, bold=True, color="red", anchor="start")
-    rx, rw = 410, 218
-    s.box(rx, 34, rw, 76, "Cierra la brecha (110 + 15 = 125), pero 15 × 20% de margen = **3 M€** de beneficio al año, por un precio de 90 M€",
-          title="Opción (d): comprar boleras, +15 M€", tone="orange", size=10, title_size=10.5, align="start")
-    s.box(rx, 118, rw, 58, "3 / 90 = **3,3%** al año, en la celda de más riesgo (diversificación no relacionada)", title="Rentabilidad sobre el precio",
-          tone="red", size=10, title_size=10.5, align="start")
-    s.box(rx, 184, rw, 92, "Hacer (a), (b) y (c) en ese orden. Después, bajar el objetivo a unos 110 M€ o buscar un movimiento relacionado que use "
-          "los personajes (licencias) en lugar de las boleras.", title="Recomendación", tone="green", size=10, title_size=10.5,
-          align="start")
-    return s.render()
-
-
-def fig_ansoff_levers():
-    s = Svg(640, 300, "Las palancas dentro de cada celda de Ansoff: penetración, desarrollo de productos, desarrollo de mercados y diversificación, "
-                      "con los movimientos de Disney, y el riesgo creciente de izquierda a derecha.")
-    cols = [("1. Penetración en el mercado", "mismo producto, mismo mercado", "green",
-             ["atraer a quien nunca compró la categoría", "quitar clientes a los rivales", "más visitas y más gasto por visitante (parques Disney)",
-              "comprar un rival para quedarse con sus clientes"]),
-            ("2. Desarrollo de productos", "producto nuevo, mismo mercado", "blue",
-             ["mejorar el producto tradicional", "ampliar la gama", "productos nuevos para las mismas familias: Disney+ (2019)"]),
-            ("3. Desarrollo de mercados", "mismo producto, mercado nuevo", "blue",
-             ["nuevos segmentos: tipo de cliente, renta", "nuevos canales y nuevos usos", "nuevas regiones: Tokio, París, Hong Kong, Shanghái"]),
-            ("4. Diversificación", "producto nuevo, mercado nuevo", "orange",
-             ["relacionada: comparte un recurso (7.3.1)", "no relacionada: solo la une el centro corporativo", "normalmente por adquisición o alianza (7.4.1)",
-              "Disney Cruise Line (1998)"])]
-    for i, (t, sub, tone, levers) in enumerate(cols):
-        x = 20 + i * 152
-        s.box(x, 12, 144, 58, sub, title=t, tone="solid_" + tone if tone != "blue" else "solid_blue", size=9.5, title_size=10.5)
-        for j, lv in enumerate(levers):
-            s.box(x, 76 + j * 44, 144, 40, lv, tone=tone, size=10)
-    s.arrow(20, 274, 620, 274, color="orange", sw=1.4, label="el riesgo y las capacidades nuevas crecen de la celda 1 a la 4",
-            lsize=10.5, lcolor="orange", loff=(0, -7))
-    s.text(320, 294, "Ansoff dice dónde crecer; el método (crear, aliarse o comprar) es otra decisión", size=9.5, color="muted", italic=True)
-    return s.render()
-
-
-def fig_integration_calc():
-    s = Svg(640, 322, "Fabricar o comprar 50.000 bisagras: comprar cuesta 100 más 30 de costes de transacción más 20 de entregas tardías, 150 en total; "
-                      "fabricar cuesta 60 de máquinas, 55 de materiales y mano de obra y 15 de coordinación, 130. Derecha: las rectas de coste según "
-                      "el volumen se cruzan en unas 27.800 bisagras.")
-    s.text(160, 18, "50.000 bisagras al año (miles de €)", size=11.5, bold=True)
-    base, k = 262, 1.2
-    stacks = [(30, "Comprar", [("2,00 € × 50.000 = 100", 100, C["line"], "fg"), ("búsqueda, control 30", 30, C["orange"], "#ffffff"),
-                               ("entregas tardías 20", 20, C["orange"], "#ffffff")], "150: 3,00 € cada una"),
-              (170, "Fabricar", [("máquinas 60", 60, C["light"], "fg"), ("material, personal 55", 55, C["line"], "fg"),
-                                 ("coordinación 15", 15, C["purple"], "#ffffff")], "130: 2,60 € cada una")]
-    for x, lab, segs, tot in stacks:
-        y = base
-        for t, v, c, tc in segs:
-            s.rect(x, y - v * k, 118, v * k, fill=c, stroke="#ffffff", rx=2, sw=1.5, opacity=0.9 if tc == "#ffffff" else None)
-            s.text(x + 59, y - v * k / 2 + 3.5, t, size=9.5, color=tc, bold=tc == "#ffffff")
-            y -= v * k
-        s.text(x + 59, y - 6, tot, size=10.5, bold=True)
-        s.text(x + 59, base + 15, lab, size=11, bold=True)
-    s.line(24, base, 294, base, color="muted")
-    s.box(30, 286, 264, 28, "Fabricar ahorra 150 − 130 = **20.000 €** (13%)", tone="green", size=10.5)
-    # gráfico del punto de cruce
-    X0, X1, Y0 = 356, 608, 262
-    s.text(482, 18, "Coste según volumen: dónde se cruzan", size=11.5, bold=True)
-
-    def px(q):
-        return X0 + (X1 - X0) * q / 60
-
-    def py(v):
-        return Y0 - v * 1.1
-    s.line(X0, Y0, X1, Y0, color="muted")
-    s.line(X0, Y0, X0, py(180), color="muted")
-    for q in (0, 20, 40, 60):
-        s.text(px(q), Y0 + 14, _n(q * 1000, 0), size=9.5, color="muted")
-    for v in (50, 100, 150):
-        s.text(X0 - 5, py(v) + 3, str(v), size=9.5, color="muted", anchor="end")
-        s.line(X0, py(v), X1, py(v), color="light", sw=0.8)
-    s.text(482, Y0 + 30, "bisagras al año", size=10, color="muted")
-    s.line(px(0), py(50), px(60), py(170), color="orange", sw=2)
-    s.line(px(0), py(75), px(60), py(141), color="purple", sw=2)
-    s.text(px(60) - 4, py(170) - 8, "Comprar = 50 + 2,00 × q", size=10, color="orange", bold=True, anchor="end")
-    s.text(px(60) - 4, 158, "Fabricar = 75 + 1,10 × q", size=10, color="purple", bold=True, anchor="end")
-    qx = 25 / 0.9
-    s.line(px(qx), py(50 + 2 * qx), px(qx), Y0, color="muted", dash="3 2")
-    s.circle(px(qx), py(50 + 2 * qx), 4, tone="solid_dark")
-    s.text(px(qx) - 8, py(50 + 2 * qx) - 10, "27.800", size=10, bold=True, anchor="end")
-    s.text(px(13), Y0 - 10, "comprar sale más barato", size=9.5, color="orange", italic=True)
-    s.text(px(46), Y0 - 10, "fabricar sale más barato", size=9.5, color="purple", italic=True)
-    s.circle(px(50), py(150), 3.5, tone="solid_orange")
-    s.circle(px(50), py(130), 3.5, tone="purple", fill=C["purple"])
-    s.text(482, 306, "Con 30.000: comprar 110, fabricar 108, casi igual", size=10, color="fg")
-    return s.render()
-
-
-def fig_integration_boundaries():
-    s = Svg(640, 296, "Dónde ponen sus límites tres empresas del curso: Inditex mantiene dentro el diseño, gran parte de la producción, la logística y sus "
-                      "tiendas; McDonald's compra la carne y franquicia la mayoría de los restaurantes; Disney pasó de licenciar películas a "
-                      "Netflix a su propio Disney+.")
-    W, G, X = 112, 20, 112
-
-    def row(y, items, h=44):
-        xs = []
-        for i, (t, tone) in enumerate(items):
-            x = X + i * (W + G)
-            s.box(x, y, W, h, t, tone=tone, size=10)
-            xs.append(x)
-            if i:
-                s.arrow(x - G + 1, y + h / 2, x - 1, y + h / 2, color="muted", sw=1.3)
-        return xs
-    s.text(14, 50, "Inditex", size=11.5, bold=True, anchor="start")
-    row(28, [("Diseño", "solid_blue"), ("Gran parte de la producción", "solid_blue"), ("Logística", "solid_blue"), ("Tiendas propias", "solid_blue")])
-    s.text(X, 88, "por qué: velocidad del diseño a la tienda (respuesta rápida, 4.2.1)", size=10, color="blue", italic=True, anchor="start")
-    s.text(14, 130, "McDonald's", size=11.5, bold=True, anchor="start")
-    row(108, [("Carne: comprada a muchos proveedores", "dashed"), ("Restaurantes: cerca del 95% franquiciados", "purple"), ("Marca, formato y menú", "solid_blue")])
-    s.text(X, 168, "por qué: la carne es un input estándar (Ct bajo); los franquiciados aportan capital", size=10, color="blue", italic=True, anchor="start")
-    s.text(14, 214, "Disney", size=11.5, bold=True, anchor="start")
-    s.box(X, 188, W, 66, "Estudios: películas y series", tone="solid_blue", size=10)
-    x2 = X + W + G
-    s.box(x2, 188, W, 30, "hasta 2017: licencias a Netflix", tone="dashed", size=9.5)
-    s.box(x2, 224, W, 30, "2019: Disney+", tone="solid_blue", size=10)
-    s.arrow(X + W + 1, 203, x2 - 1, 203, color="muted", sw=1.3, dash=True)
-    s.arrow(X + W + 1, 239, x2 - 1, 239, color="blue", sw=1.3)
-    s.box(x2 + W + G, 188, 2 * W + G, 66, "**Integración hacia delante**: Disney es ahora dueña de la relación con el espectador y de sus datos", tone="green", size=10)
-    s.legend(X, 282, [("solid_blue", "dentro de la empresa"), ("purple", "contrato (franquicia)"), ("dashed", "comprado en el mercado")], size=10)
-    return s.render()
-
-
-def fig_divers_tests():
-    s = Svg(640, 274, "Tres pruebas para entrar en un negocio que vale 40 por sí solo: el sector rinde un 12% frente a un coste de capital del 9%; "
-                      "el precio de 48 lleva una prima de 8; las actividades compartidas añaden sinergias por 10. Valor creado 40 + 10 − 48 = +2.")
-    s.text(320, 18, "Un grupo estudia comprar un negocio que vale 40 M€ por sí solo (ficticio, M€)", size=11.5, bold=True)
-    tests = [("1. Atractivo", "¿Merece la pena el sector? Rentabilidad del capital del 12% frente a un coste de capital del 9% (cinco fuerzas, 3.3.1)",
-              "la supera", "green"),
-             ("2. Coste de entrada", "¿Entrar cuesta menos de lo que crea? Precio de 48 M€ por 40 M€ de valor independiente: prima de 8 (20%)",
-              "ojo: −8", "orange"),
-             ("3. Mejor dentro", "¿Vale más dentro del grupo? Un canal compartido ahorra 0,6 M€ y suma 0,4 M€ al año: 1,0 / 0,10 = 10 M€",
-              "la supera: +10", "green")]
-    for i, (t, d, verdict, tone) in enumerate(tests):
-        x = 20 + i * 206
-        s.box(x, 32, 188, 108, d, title=t, tone="blue", size=10, title_size=11, align="start", valign="top")
-        s.pill(x + 94, 112, verdict, tone=tone, size=10, anchor="middle")
-        s.arrow(x + 94, 141, x + 94, 169, color="muted", sw=1.3)
-    s.box(20, 170, 600, 50, "Valor creado = independiente 40 + sinergias 10 − precio 48 = **+2 M€**. Supera la prueba por poco: cualquier precio por encima "
-          "de 50 M€ destruye valor.", tone="green", size=10.5)
-    s.text(20, 244, "Las pruebas 2 y 3 juntas son el puente de sinergias (7.5.1): prima frente a sinergias netas.", size=10, color="muted", anchor="start")
-    s.text(20, 262, "Diversificar porque sobra caja, o por prestigio, no supera la prueba 3.", size=10, color="muted", anchor="start")
-    return s.render()
-
-
-def fig_divers_bcg():
-    s = Svg(640, 300, "Gestión de la cartera por un centro corporativo no relacionado sobre una matriz BCG: la vaca lechera A genera 30, el centro da 10 a la "
-                      "estrella B y 12 al dilema C y se queda 8; el perro D se vende.")
-    X0, Y0, W, H = 78, 28, 300, 224
-    mx, my = X0 + W / 2, Y0 + H / 2
-    s.line(X0, Y0, X0 + W, Y0, color="line")
-    s.line(X0, Y0 + H, X0 + W, Y0 + H, color="line")
-    s.line(X0, Y0, X0, Y0 + H, color="line")
-    s.line(X0 + W, Y0, X0 + W, Y0 + H, color="line")
-    s.line(mx, Y0, mx, Y0 + H, color="line", dash="4 3")
-    s.line(X0, my, X0 + W, my, color="line", dash="4 3")
-    s.text(X0 + 8, Y0 + 16, "Estrellas", size=10.5, bold=True, color="muted", anchor="start")
-    s.text(X0 + W - 8, Y0 + 16, "Dilemas", size=10.5, bold=True, color="muted", anchor="end")
-    s.text(X0 + 8, Y0 + H - 8, "Vacas lecheras", size=10.5, bold=True, color="muted", anchor="start")
-    s.text(X0 + W - 8, Y0 + H - 8, "Perros", size=10.5, bold=True, color="muted", anchor="end")
-    s.text(X0 + W / 4, Y0 + H + 15, "alta", size=10, color="muted")
-    s.text(X0 + 3 * W / 4, Y0 + H + 15, "baja", size=10, color="muted")
-    s.text(mx, Y0 + H + 32, "Cuota de mercado relativa", size=11, bold=True)
-    s.vtext(X0 - 16, Y0 + H / 4, "alto", size=10, color="muted", bold=False)
-    s.vtext(X0 - 16, Y0 + 3 * H / 4, "bajo", size=10, color="muted", bold=False)
-    s.vtext(X0 - 34, my, "Crecimiento del mercado", size=11)
-    A, B, Cq, D = (150, 196, 30), (150, 82, 22), (300, 84, 17), (306, 196, 15)
-    s.circle(A[0], A[1], A[2], tone="solid_green", text="A", size=12, bold=True)
-    s.circle(B[0], B[1], B[2], tone="solid_blue", text="B", size=12, bold=True)
-    s.circle(Cq[0], Cq[1], Cq[2], tone="orange", text="C", size=12, bold=True)
-    s.circle(D[0], D[1], D[2], tone="grey", text="D", size=11, bold=True)
-    s.arrow(A[0], A[1] - A[2] - 1, B[0], B[1] + B[2] + 1, color="green", sw=1.8)
-    s.text(A[0] - 8, 137, "10 M€", size=10.5, bold=True, color="green", anchor="end")
-    dx, dy = Cq[0] - A[0], Cq[1] - A[1]
-    L = (dx * dx + dy * dy) ** 0.5
-    ux, uy = dx / L, dy / L
-    s.arrow(A[0] + ux * (A[2] + 1), A[1] + uy * (A[2] + 1), Cq[0] - ux * (Cq[2] + 1), Cq[1] - uy * (Cq[2] + 1), color="green", sw=1.8)
-    s.text(248, 150, "12 M€", size=10.5, bold=True, color="green", anchor="start")
-    s.arrow(D[0] + D[2] + 1, D[1], 372, D[1], color="red", sw=1.4, dash=True)
-    s.text(344, 184, "vender", size=10, bold=True, color="red")
-    rx, rw = 404, 224
-    s.text(rx, 30, "La caja que reparte el centro (M€, ficticio)", size=11, bold=True, anchor="start")
-    items = [("A, vaca lechera", "genera **+30**: mercado maduro, cuota alta", "green"),
-             ("B, estrella", "recibe **10** para mantener su cuota mientras crece el mercado", "blue"),
-             ("C, dilema", "recibe **12** para ganar cuota, o acabará siendo un perro", "orange"),
-             ("D, perro", "se vende o se cosecha (7.6.1); el centro se queda **8**", "grey")]
-    for i, (t, d, tone) in enumerate(items):
-        s.box(rx, 42 + i * 56, rw, 50, d, title=t, tone=tone, size=10, title_size=10.5, align="start")
-    return s.render()
-
-
-def fig_modes_calc():
-    s = Svg(640, 320, "PagoYa entra en México: crear cuesta 25 por 8 al año desde el año 4, VAN 35,1; una joint venture 50/50 cuesta 10 por 6 al "
-                      "año desde el año 2, VAN 44,5; comprar cuesta 70 por 10 al año desde el año 1, VAN 30,0. Tasa de descuento del 10%.")
-    s.text(20, 18, "PagoYa (fintech ficticia) entra en México: M€, descuento al 10%, beneficios perpetuos", size=11.5, bold=True, anchor="start")
-    heads = [("Crear", "blue"), ("Joint venture 50/50", "purple"), ("Comprar una fintech local", "orange")]
-    xs = [150, 310, 470]
-    for (t, tone), x in zip(heads, xs):
-        s.box(x, 30, 154, 28, t, tone="solid_" + tone if tone != "purple" else "purple", size=11, bold=True)
-    rows = [("Pago hoy", ["25 M€", "10 M€", "70 M€"]),
-            ("Beneficio para PagoYa", ["8 M€ al año desde el año 4", "la mitad de 12 M€ = 6 M€ al año desde el año 2", "10 M€ al año desde el año 1"]),
-            ("Valor al empezar los beneficios", ["8 / 0,10 = 80 en el año 3", "6 / 0,10 = 60 en el año 1", "10 / 0,10 = 100 hoy"]),
-            ("Descontado a hoy", ["80 / 1,1³ = 60,1", "60 / 1,1 = 54,5", "100"])]
-    for i, (lab, cells) in enumerate(rows):
-        y = 64 + i * 41
-        s.box(20, y, 124, 36, lab, tone="grey", size=10, bold=True)
-        for x, t in zip(xs, cells):
-            s.box(x, y, 154, 36, t, tone="white", size=10)
-    y = 64 + 4 * 41
-    s.box(20, y, 124, 36, "VAN", tone="grey", size=11, bold=True)
-    for x, t, tone in zip(xs, ["60,1 − 25 = **35,1 M€**", "54,5 − 10 = **44,5 M€**", "100 − 70 = **30,0 M€**"], ["grey", "green", "grey"]):
-        s.box(x, y, 154, 36, t, tone=tone, size=10.5)
-    s.box(20, 272, 604, 42, "**Joint venture**: el mayor valor, rápida y reversible, y el banco aporta licencias y clientes. Pactar una "
-          "opción de compra sobre la mitad del socio para más adelante.", tone="green", size=10, align="start")
-    return s.render()
-
-
-def fig_modes_disney():
-    s = Svg(640, 270, "Cronología de los parques de Disney y de cómo entró en cada uno: los parques de EE. UU., construidos por la propia empresa; Tokio 1983 por licencia; París "
-                      "1992 con accionistas externos, 100% propio desde 2017; Hong Kong 2005 y Shanghái 2016 como joint ventures.")
-    Y = 136
-
-    def px(yr):
-        return 40 + (yr - 1950) * 8.1
-    s.line(px(1950), Y, px(2020), Y, color="muted", sw=1.4)
-    for yr in (1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020):
-        s.line(px(yr), Y - 3, px(yr), Y + 3, color="muted")
-        s.text(px(yr), Y + 15, str(yr), size=9.5, color="muted")
-    ev = [(1955, 96, "up", "Parques de EE. UU. (1955, 1971)", "construidos por Disney", "solid_blue"),
-          (1983, 296, "down", "Tokio 1983", "licencia: una empresa japonesa es la dueña y paga royalties", "purple"),
-          (1992, 360, "up", "París 1992", "abrió con accionistas externos", "grey"),
-          (2005, 440, "down", "Hong Kong 2005", "joint venture con el Gobierno de Hong Kong", "purple"),
-          (2016, 556, "up", "Shanghái 2016", "joint venture con un grupo estatal de Shanghái", "purple"),
-          (2017, 572, "down", "París 2017", "Disney compra al resto: 100% propio", "orange")]
-    dot = {"solid_blue": C["blue"], "purple": C["purple"], "grey": C["muted"], "orange": C["orange"]}
-    for yr, cx, side, t, d, tone in ev:
-        x, w, bh = px(yr), 122, 62
-        bx = min(max(cx - w / 2, 8), 632 - w)
-        by = 30 if side == "up" else 176
-        y_axis, y_box = (Y - 5, by + bh + 1) if side == "up" else (Y + 5, by - 1)
-        if bx + 6 < x < bx + w - 6:     # guía recta
-            s.line(x, y_axis, x, y_box, color="muted", dash="2 2")
-        else:                            # guía en codo hasta el centro del recuadro
-            y_mid = (y_axis + y_box) / 2
-            s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (x, y_axis, x, y_mid, bx + w / 2, y_mid, bx + w / 2, y_box),
-                   color="muted", dash="2 2")
-        s.circle(x, Y, 4, tone="grey", fill=dot[tone], stroke=dot[tone])
-        s.box(bx, by, w, bh, d, title=t, tone=tone, size=9.5, title_size=10.5)
-    s.legend(14, 262, [("solid_blue", "crear"), ("purple", "aliarse (licencia, JV)"), ("orange", "comprar"), ("grey", "sociedad cotizada")], size=10)
-    return s.render()
-
-
-def fig_ma_calc():
-    s = Svg(640, 314, "Oferta de BuyCo por TargetCo: valor independiente 1.000, prima 300, sinergias netas 130, así que la operación destruye 170. "
-                      "El precio máximo es 22,60 por acción frente a una oferta de 26.")
-    s.text(20, 18, "BuyCo ofrece 26 € por acción de TargetCo: cotiza a 20 €, 50 M de acciones (ficticio)", size=11.5, bold=True, anchor="start")
-    steps = [("1. Valor independiente", "20 € × 50 M de acciones = **1.000 M€**", "grey"),
-             ("2. Prima ofrecida", "(26 − 20) / 20 = 30% de 1.000 = **300 M€**", "orange"),
-             ("3. Sinergias netas", "12 / 0,10 + 4 / 0,10 − 30 = 120 + 40 − 30 = **130 M€**", "green"),
-             ("4. Resultado para BuyCo", "130 − 300 = **−170 M€**: la operación destruye valor", "red")]
-    for i, (t, d, tone) in enumerate(steps):
-        s.box(20, 32 + i * 62, 318, 54, d, title=t, tone=tone, size=10.5, title_size=11, align="start")
-    # escala de precios
-    def py(p):
-        return 244 - (p - 19.8) * 28
-    bx = 452
-    s.text(540, 34, "Precio por acción", size=11, bold=True)
-    s.rect(bx, py(22.6), 34, py(20) - py(22.6), fill=C["green"], stroke=C["green"], rx=2, opacity=0.8)
-    s.rect(bx, py(26), 34, py(22.6) - py(26), fill=C["red"], stroke=C["red"], rx=2, opacity=0.75)
-    for p, num, lab, c in [(20, "20,00 €", "cotización", "fg"), (22.6, "22,60 €", "precio máximo", "green"), (26, "26,00 €", "oferta", "red")]:
-        s.line(bx - 26, py(p), bx, py(p), color="muted")
-        s.text(bx - 30, py(p) + 4, num, size=10.5, bold=True, color=c, anchor="end")
-        s.text(bx - 30, py(p) + 17, lab, size=9.5, color="muted", anchor="end")
-    s.text(bx + 42, (py(20) + py(22.6)) / 2 - 2, "+13% = 130 / 1.000:", size=10, color="green", bold=True, anchor="start")
-    s.text(bx + 42, (py(20) + py(22.6)) / 2 + 11, "el techo de las sinergias", size=10, color="green", anchor="start")
-    s.text(bx + 42, (py(22.6) + py(26)) / 2 - 2, "3,40 € × 50 M acciones", size=10, color="red", bold=True, anchor="start")
-    s.text(bx + 42, (py(22.6) + py(26)) / 2 + 11, "= 170 M€ de más", size=10, color="red", anchor="start")
-    s.box(360, 268, 268, 40, "Con el 60% de las acciones BuyCo tiene **control mayoritario** (50 a 80%), no absoluto.", tone="blue", size=10, align="start")
-    return s.render()
-
-
-def fig_ma_types():
-    s = Svg(640, 300, "Tres tipos de fusión: natural, en la que A y B forman una nueva empresa C; por absorción, en la que A absorbe a B; de escisión, "
-                      "en la que A segrega una unidad que se fusiona con B. Abajo: cómo se pagan las operaciones y los instrumentos para sociedades cotizadas.")
-    panels = [("Fusión natural", "A y B desaparecen en una nueva empresa C"),
-              ("Fusión por absorción", "B es absorbida y desaparece; A sobrevive"),
-              ("Fusión de escisión", "A segrega la unidad a, que se fusiona con B")]
-    for i, (t, d) in enumerate(panels):
-        x0 = 14 + i * 208
-        s.text(x0 + 100, 18, t, size=11, bold=True)
-        s.box(x0 + 8, 30, 70, 32, "A", tone="blue", size=12, bold=True)
-        s.box(x0 + 122, 30, 70, 32, "B", tone="orange", size=12, bold=True)
-        if i == 0:
-            s.box(x0 + 50, 112, 100, 36, "C (nueva)", tone="solid_green", size=11.5, bold=True)
-            s.arrow(x0 + 43, 63, x0 + 80, 111, color="muted", sw=1.3)
-            s.arrow(x0 + 157, 63, x0 + 120, 111, color="muted", sw=1.3)
-        elif i == 1:
-            s.box(x0 + 50, 112, 100, 36, "A (mayor)", tone="solid_blue", size=11.5, bold=True)
-            s.arrow(x0 + 43, 63, x0 + 80, 111, color="muted", sw=1.3)
-            s.arrow(x0 + 157, 63, x0 + 120, 111, color="muted", sw=1.3)
-        else:
-            s.box(x0 + 8, 112, 70, 36, "A (menor)", tone="blue", size=10.5, bold=True)
-            s.box(x0 + 102, 112, 90, 36, "B + unidad a", tone="solid_orange", size=10.5, bold=True)
-            s.arrow(x0 + 43, 63, x0 + 43, 111, color="muted", sw=1.3)
-            s.arrow(x0 + 157, 63, x0 + 157, 111, color="muted", sw=1.3)
-            s.arrow(x0 + 79, 56, x0 + 101, 116, color="orange", sw=1.3, dash=True)
-            s.text(x0 + 100, 76, "unidad a", size=9.5, color="orange", bold=True, anchor="start")
-        s.text(x0 + 100, 168, d, size=9.5, color="muted")
-    s.line(14, 184, 626, 184, color="light")
-    s.text(20, 204, "Cómo se paga y se lanza una adquisición", size=11, bold=True, anchor="start")
-    s.box(20, 214, 196, 72, "en efectivo, con deuda (préstamos sobre la empresa comprada) o con acciones del comprador", title="Pago", tone="grey", size=10, title_size=10.5)
-    s.box(222, 214, 196, 72, "una OPA a todos los accionistas de una empresa cotizada: la OPA de Orange sobre Jazztel", title="Empresa cotizada", tone="grey",
-          size=10, title_size=10.5)
-    s.box(424, 214, 202, 72, "menos del 50%, minoritario; del 50 al 80%, mayoritario; más del 80%, absoluto; vender acciones al público es una OPV",
-          title="Control según participación", tone="grey", size=10, title_size=10.5)
-    return s.render()
-
-
-def fig_restr_calc():
-    s = Svg(640, 300, "Una división sin beneficio: cosecharla da 8, 6 y 4 más 2 de los activos en tres años, un valor actual de "
-                      "16,7 al 10%; un rival ofrece 18; liquidar hoy da 12. Vender.")
-    s.text(170, 18, "Cosecha: caja por año y su valor actual (M€)", size=11.5, bold=True)
-    base, k = 150, 11
-    cols = [("Año 1", 8, 0, "÷ 1,1", "7,27"), ("Año 2", 6, 0, "÷ 1,1²", "4,96"), ("Año 3", 4, 2, "÷ 1,1³", "4,51")]
-    for i, (yr, cash, assets, f, pv) in enumerate(cols):
-        x = 50 + i * 96
-        s.rect(x, base - cash * k, 56, cash * k, fill=C["orange"], stroke=C["orange"], rx=2, opacity=0.85)
-        if assets:
-            s.rect(x, base - (cash + assets) * k, 56, assets * k, fill=C["line"], stroke=C["line"], rx=2)
-            s.text(x + 28, base - (cash + assets / 2) * k + 4, "activos 2", size=9.5, color="fg")
-        s.text(x + 28, base - (cash + assets) * k - 6, ("%d + %d" % (cash, assets)) if assets else str(cash), size=11, bold=True)
-        s.text(x + 28, base + 15, yr, size=10.5, color="muted")
-        s.text(x + 28, base + 34, f, size=10.5, color="fg")
-        s.box(x - 4, base + 42, 64, 26, pv, tone="orange", size=11, bold=True)
-    s.line(36, base, 306, base, color="muted")
-    s.box(36, 232, 270, 50, "VA = 7,27 + 4,96 + 4,51 = **16,7 M€**", tone="orange", size=11)
-    s.text(36, 296, "cosecha = no invertir, precios agresivos, sacar la caja, cerrar", size=9.5, color="muted", anchor="start")
-    # comparación
-    rx = 340
-    s.text(rx + 144, 18, "Comparar las opciones (M€)", size=11.5, bold=True)
-    s.hbars(rx, 34, 288, [("Venta a un rival", 18.0, "green"), ("Cosecha", 16.7, "orange"), ("Liquidación", 12.0, "grey")],
-            bar_h=22, gap=10, label_w=104, fmt=_F(1), size=10.5)
-    s.box(rx, 136, 288, 56, "**Vender**: 18 > 16,7 > 12, pero solo 1,3 M€ por encima de la cosecha: un pequeño error en las estimaciones cambia la respuesta.",
-          tone="green", size=10, align="start")
-    s.box(rx, 200, 288, 56, "Mantenerla no es una opción: necesita **5 M€ al año** de inversión y no da beneficio operativo.",
-          tone="red", size=10, align="start")
-    s.text(rx, 280, "Antes, revisar la causa: si es mala gestión, arreglarla", size=9.5, color="muted", anchor="start")
-    s.text(rx, 293, "por dentro puede valer más que cualquier salida.", size=9.5, color="muted", anchor="start")
-    return s.render()
-
-
-def fig_restr_causes():
-    s = Svg(640, 300, "Seis causas de un negocio con pérdidas y su remedio: la dirección poco eficiente, el exceso de crecimiento, la estrategia "
-                      "inadecuada y los altos costes suelen arreglarse por dentro; los nuevos competidores y una caída estructural de la demanda suelen llevar al abandono.")
-    s.text(20, 18, "Causa de las pérdidas", size=11, bold=True, anchor="start")
-    s.text(268, 18, "Remedio", size=11, bold=True, anchor="start")
-    rows = [("Dirección poco eficiente", "Gestión: nuevo equipo, estructura y líneas de reporte", "blue"),
-            ("Exceso de crecimiento", "Capital: deuda o fondos propios nuevos; vender activos no esenciales", "blue"),
-            ("Estrategia competitiva inadecuada", "Gestión, con una nueva estrategia genérica (6.1.1)", "blue"),
-            ("Altos costes", "Activos: vender los improductivos y recortar la base de costes", "blue"),
-            ("Nuevos competidores con ventaja", "Salir vendiendo mientras aún paguen", "red"),
-            ("Caída estructural de la demanda", "Cosechar o vender: la fase de declive (6.6.1)", "red")]
-    for i, (cause, remedy, tone) in enumerate(rows):
-        y = 28 + i * 40 + (14 if i >= 4 else 0)
-        s.box(20, y, 210, 32, cause, tone="grey", size=10.5)
-        s.arrow(231, y + 16, 267, y + 16, color=tone, sw=1.4)
-        s.box(268, y, 230, 32, remedy, tone=tone, size=10)
-    s.line(510, 28, 510, 180, color="blue", sw=2)
-    s.text(522, 92, "Arreglar dentro", size=11, bold=True, color="blue", anchor="start")
-    s.text(522, 108, "activos, capital,", size=10, color="blue", anchor="start")
-    s.text(522, 121, "gestión", size=10, color="blue", anchor="start")
-    s.line(510, 202, 510, 274, color="red", sw=2)
-    s.text(522, 228, "Salir", size=11, bold=True, color="red", anchor="start")
-    s.text(522, 244, "venta, cosecha,", size=10, color="red", anchor="start")
-    s.text(522, 257, "liquidación", size=10, color="red", anchor="start")
-    s.text(20, 294, "En el curso: las cuatro primeras suelen arreglarse por dentro; las dos últimas, a menudo no.", size=10, color="muted", anchor="start")
-    return s.render()
-
-
-# ------------------------------------------------------------------ capítulos
 CHAPTERS = [
     dict(
         title="Dónde crecer: la matriz producto-mercado de Ansoff",
@@ -796,48 +134,73 @@ CHAPTERS = [
         steps=[dict(
             id="u7-ansoff",
             title="Cuatro direcciones de crecimiento y la brecha de crecimiento",
-            kp="La matriz de Ansoff (matriz producto-mercado) cruza <b>productos existentes o nuevos</b> con <b>mercados existentes o nuevos</b>. Tres "
-               "celdas son de expansión: <b>penetración en el mercado</b>, <b>desarrollo de productos</b> y <b>desarrollo de mercados</b>; la cuarta, "
-               "la <b>diversificación</b>, supone productos nuevos para mercados nuevos. El riesgo y la necesidad de capacidades nuevas crecen al "
-               "alejarse de la celda 1.",
-            fig=fig_ansoff(),
-            ft="Las cuatro direcciones de Ansoff y la brecha de crecimiento",
-            side=["Lee la matriz de la celda 1 a la 4: cada paso que se aleja del producto y el mercado actuales exige más capacidades nuevas y conlleva más riesgo.",
-                  "La cascada mide cada celda; lo que las tres celdas de expansión dejan sin cubrir es la brecha para la diversificación o las fusiones y adquisiciones (7.3.1, 7.5.1)."],
-            figs=[dict(t="El cálculo: cerrar la brecha de crecimiento de ParqueSol", fig=fig_ansoff_calc(),
-                       cap="Ejemplo resuelto 1 de esta unidad: clasificar cada opción, sumar lo que aporta y juzgar la que cierra la brecha por su rentabilidad, no por sus ingresos.",
-                       side=["El mismo puente que la diapositiva principal: hoy más cada celda de Ansoff da el punto de llegada; el resto es la brecha.",
-                             "Juzga la opción que cierra la brecha por el beneficio por euro pagado: 3 / 90 = 3,3%, muy por debajo de cualquier coste de capital (VAN, 5.4.1)."]),
-                  dict(t="Dentro de cada celda de Ansoff: las palancas del crecimiento", fig=fig_ansoff_levers(),
-                       cap="Las palancas del curso para cada dirección, con los movimientos de Disney cuando los hay.",
-                       side=["Cada columna es una celda; los recuadros son las palancas que la hacen realidad. Úsalas para nombrar la opción que describe el caso.",
-                             "Comprar un rival para quedarse con sus clientes sigue siendo penetración: el método (7.4.1) no cambia la celda."])],
-            cap="Izquierda: las cuatro direcciones con los movimientos de Disney. Derecha: la brecha de crecimiento; lo que aportan las tres celdas de expansión se queda a 8 M€ del objetivo.",
-            how=[
-                "La <b>penetración</b> vende más de lo mismo en el mismo mercado: atraer a quien nunca compró la categoría, quitar clientes a los rivales, "
-                "aprovechar una ventaja en costes o comprar un rival para quedarse con su cartera de clientes. El <b>desarrollo de productos</b> lanza "
-                "productos nuevos o mejorados para los clientes actuales (innovación tecnológica, una gama más amplia). El <b>desarrollo de mercados</b> "
-                "lleva los productos actuales a nuevos segmentos (otros tipos de cliente, rentas o canales), nuevos usos o nuevas regiones. La "
-                "<b>diversificación</b> cambia las dos cosas y se trata en 7.3.1.",
-                "Disney ha usado las cuatro: más visitantes y más gasto por visitante en sus parques (penetración); nuevas películas y, en 2019, Disney+ "
-                "para las mismas familias (desarrollo de productos); la fórmula del parque en el extranjero, Tokio 1983, París 1992, Hong Kong 2005 y "
-                "Shanghái 2016 (desarrollo de mercados); y negocios nuevos como Disney Cruise Line en 1998 (diversificación, relacionada a través de los personajes).",
-                "Úsala con números mediante la <b>brecha de crecimiento</b> (figura, derecha). Una empresa con 100 M€ de ingresos quiere 150 M€ en tres años. "
-                "La penetración aporta 15 M€, el desarrollo de productos 12 M€ y el desarrollo de mercados 15 M€: 100 + 15 + 12 + 15 = 142 M€. Los 8 M€ que "
-                "faltan exigen un movimiento con más riesgo, diversificación o una adquisición, o bajar el objetivo.",
-                "En el examen, clasifica en una celda cada opción que ofrece el caso, mide lo que aporta con los datos de los anexos y propón un orden: "
-                "primero el crecimiento más barato y con menos riesgo. Después di cómo (crear, aliarse o comprar, 7.4.1).",
+            kp="La matriz de Ansoff (matriz producto-mercado) responde a la primera pregunta de la estrategia corporativa: <b>en qué dirección "
+               "crecer</b>. Cruza <b>productos existentes o nuevos</b> con <b>mercados existentes o nuevos</b>. Tres celdas son de expansión, "
+               "<b>penetración en el mercado</b>, <b>desarrollo de productos</b> y <b>desarrollo de mercados</b>; la cuarta, la "
+               "<b>diversificación</b>, supone productos nuevos para mercados nuevos. El riesgo y la necesidad de capacidades nuevas crecen al "
+               "alejarse de la celda 1, y la <b>brecha de crecimiento</b> muestra hasta dónde llegan las celdas más seguras.",
+            fig=B.fig_ansoff_frame("es"),
+            ft="El marco: producto × mercado y la brecha de crecimiento",
+            side=["La matriz nombra la dirección de cada paso; las barras suman lo que dan las tres celdas de expansión y dejan la brecha "
+                           "que solo cierra un riesgo mayor o una meta menor."],
+            cap="Las cuatro direcciones de Ansoff y la brecha de crecimiento, dibujadas sin cifras: el caso de abajo sitúa una empresa real en cada celda y mide su brecha.",
+            pts=[
+                ("Dos preguntas, cuatro direcciones", "Toda opción de crecimiento responde a dos preguntas: ¿vende la empresa un producto que ya "
+                 "fabrica o uno nuevo, y a clientes que ya atiende o a otros nuevos? Las respuestas dan cuatro direcciones, numeradas según lo que "
+                 "se alejan del negocio actual. La matriz dice dónde crecer, no cómo: el mismo movimiento puede hacerse con medios propios, con un "
+                 "socio o comprando (7.4.1), y el método nunca cambia la celda."),
+                ("Penetración en el mercado", "La penetración vende más de los mismos productos en el mismo mercado: gana a quien nunca compró la "
+                 "categoría, quita clientes a los rivales, aumenta cuánto y con qué frecuencia compra cada cliente o compra a un rival para quedarse "
+                 "con su clientela. Es la celda de menos riesgo porque usa lo que la empresa ya sabe hacer, pero la limita el tamaño del mercado: en "
+                 "un mercado maduro (6.6.1) cada punto de cuota se le quita a un rival que responde."),
+                ("Desarrollo de productos", "El desarrollo de productos ofrece productos nuevos o mejorados a los clientes que la empresa ya "
+                 "atiende, mediante innovación o una gama más amplia. Reutiliza la marca, el canal y el conocimiento del cliente, así que su riesgo "
+                 "está en el propio producto: la empresa debe dominar una tecnología o un proceso nuevos, y el producto nuevo puede canibalizar al "
+                 "antiguo en lugar de sumarse a él."),
+                ("Desarrollo de mercados", "El desarrollo de mercados lleva los productos actuales a segmentos, usos, canales o países nuevos. El "
+                 "producto está probado, así que el riesgo está en el mercado: clientes, normas y rivales distintos que la empresa aprende a "
+                 "conocer con un coste. Salir al exterior es el caso más grande y añade la distancia de 9.4.1 (CAGE); un país nuevo con el mismo "
+                 "producto es desarrollo de mercados, no diversificación."),
+                ("Diversificación", "La diversificación ofrece productos nuevos a mercados nuevos, así que la empresa debe aprender ambas cosas a la "
+                 "vez y es donde menos puede reutilizar. Por eso es la celda de más riesgo y la que con más frecuencia se aborda comprando. Que cree "
+                 "valor depende de si el negocio nuevo comparte recursos con los antiguos (relacionada) o solo un centro corporativo (no "
+                 "relacionada), el tema de 7.3.1."),
+                ("La brecha de crecimiento", "La brecha de crecimiento compara el objetivo con el punto al que llegará la empresa: objetivo − hoy − "
+                 "lo que aporta cada celda de expansión. Cada opción se mide con los datos del caso y se cuentan primero las más baratas y seguras; "
+                 "lo que falta debe venir de la diversificación, de una adquisición o de un objetivo menor. La opción que cubre la brecha se juzga "
+                 "después por su rentabilidad, no por los ingresos que añade, porque crecer comprando a cualquier precio destruye valor (7.5.1)."),
             ],
-            trap="Ansoff dice <b>dónde</b> crecer, no <b>cómo</b>: el mismo desarrollo de mercados puede ser orgánico, una alianza o una adquisición. Y un "
-                 "país nuevo con el mismo producto es desarrollo de mercados, no diversificación.",
-            more='<div class="tbl"><table><thead><tr><th>Celda</th><th>Producto</th><th>Mercado</th><th>Palancas típicas</th><th>Riesgo</th></tr></thead><tbody>'
-                 "<tr><td>Penetración en el mercado</td><td>Existente</td><td>Existente</td><td>Promoción, precio, fidelización, distribución, comprar la cartera de clientes de un rival</td><td>Bajo</td></tr>"
-                 "<tr><td>Desarrollo de productos</td><td>Nuevo</td><td>Existente</td><td>Innovación en productos tradicionales, una gama más amplia</td><td>Medio</td></tr>"
-                 "<tr><td>Desarrollo de mercados</td><td>Existente</td><td>Nuevo</td><td>Nuevos segmentos o canales, nuevos usos, nuevas regiones o países</td><td>Medio</td></tr>"
-                 "<tr><td>Diversificación</td><td>Nuevo</td><td>Nuevo</td><td>Negocios relacionados o no relacionados; normalmente por adquisición o alianza</td><td>Alto</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Penetración (mismo producto, mismo mercado) → desarrollo de productos / desarrollo de mercados → diversificación: el riesgo crece.",
-                "Brecha de crecimiento = objetivo − hoy − lo que aporta cada celda; el resto debe venir de la diversificación, de fusiones y adquisiciones o de un objetivo más bajo."],
+            how=["En un caso, sitúa cada opción en una celda, mide lo que aporta con los datos de los anexos y súmalo desde hoy. Recomienda primero "
+                 "las celdas de menos riesgo, muestra la brecha que queda y di cómo debería hacerse el movimiento más arriesgado (crear, aliarse o "
+                 "comprar, 7.4.1)."],
+            case=dict(name="The Walt Disney Company", ctx=[
+                "Disney nació en 1923 como estudio de animación; Mickey Mouse apareció en 1928 y Blancanieves, su primer largometraje, en 1937. "
+                "Abrió Disneyland en California en 1955 y Walt Disney World en Florida en 1971, y desde esas películas y esos parques ha crecido "
+                "en todas las direcciones de la matriz de Ansoff: más gasto por visitante en los mismos parques, películas nuevas y un servicio de "
+                "streaming para las mismas familias, la fórmula de los parques en otros países, y negocios nuevos como los cruceros y la "
+                "televisión. Cuando lo que podía hacer por sí misma no bastaba, compró: Pixar, Marvel, Lucasfilm y, en 2019, la mayor parte de "
+                "21st Century Fox. Los movimientos y las fechas de abajo son reales; el índice de crecimiento de la diapositiva de la brecha es "
+                "ilustrativo."]),
+            figs=[
+                dict(case=True, t="Las cuatro direcciones: el crecimiento de Disney desde 1955 llena todas las celdas de Ansoff", fig=B.ex_ansoff_grid("es"),
+                     cap="Un movimiento real de Disney en cada celda, con su fecha.",
+                     side=["Cada paso conserva algo que Disney ya tenía: los mismos parques y visitantes, las mismas familias, la misma fórmula de "
+                           "parque o los personajes de un negocio nuevo."]),
+                dict(case=True, t="El riesgo crece de la celda 1 a la 4: cuanto más lejos de sus parques, más tuvo que aprender Disney",
+                     fig=B.ex_ansoff_risk("es"),
+                     cap="Qué reutilizó cada movimiento, qué tuvo que aprender Disney y el riesgo que conllevó.",
+                     side=["La parte verde se encoge y la naranja crece de izquierda a derecha: el riesgo sigue a la parte de capacidades nuevas, "
+                           "no al tamaño del movimiento."]),
+                dict(case=True, t="La brecha de crecimiento: cuando sus celdas no crecían lo bastante rápido, Disney compró casi toda 21st Century Fox (2019)",
+                     fig=B.ex_ansoff_gap("es"),
+                     cap="Un puente de crecimiento ilustrativo para Disney (índice, hoy = 100) y la operación real que cubrió la brecha.",
+                     side=["El índice es ilustrativo; la lógica es la del curso: cuenta antes las celdas más baratas y juzga lo que cubre la brecha "
+                           "por su rentabilidad, no por sus ingresos (7.5.1)."]),
+            ],
+            trap="Ansoff dice <b>dónde</b> crecer, no <b>cómo</b>: el mismo desarrollo de mercados puede ser orgánico, una alianza o una adquisición. "
+                 "Y un país nuevo con el mismo producto es desarrollo de mercados, no diversificación.",
+            sm=["Penetración → desarrollo de productos o de mercados → diversificación: el riesgo y las capacidades nuevas crecen de la celda 1 a la 4.",
+                "Brecha de crecimiento = objetivo − hoy − lo que aporta cada celda. Disney llenó todas las celdas y compró Fox para el resto."],
             rule="Clasifica cada opción de crecimiento en Ansoff, mídela y empieza por las celdas de menos riesgo.",
         )],
     ),
@@ -849,53 +212,75 @@ CHAPTERS = [
         steps=[dict(
             id="u7-integration",
             title="Costes de transacción frente a costes de administración",
-            kp="La integración vertical lleva a la empresa actividades de sus proveedores (<b>hacia atrás</b>) o de sus clientes (<b>hacia delante</b>). "
-               "Toda transacción de mercado tiene <b>costes de transacción</b> (búsqueda, negociación, contratación, supervisión, ejecución e inversiones "
-               "específicas para la operación); hacerlo dentro tiene <b>costes de administración</b>. Si Ct &lt; Cadm, se compra en el mercado; si "
-               "Ct &gt; Cadm, se integra.",
-            fig=fig_integration(),
-            ft="Fabricar o comprar: costes de transacción frente a administración",
-            side=["Cada escenario apila el precio de mercado más Ct (Comprar) frente al coste propio más Cadm (Fabricar); gana la barra más baja.",
-                  "Ct sube con la especificidad de los activos, la incertidumbre y la frecuencia: la pieza específica del escenario B lleva Ct de 4 a 18."],
-            figs=[dict(t="El cálculo: fabricar o comprar 50.000 bisagras", fig=fig_integration_calc(),
-                       cap="Ejemplo resuelto de esta unidad: el coste completo de cada opción con 50.000 bisagras y el volumen al que cambia la respuesta.",
-                       side=["Ct − Cadm = 50 − 15 = 35.000 €, más que los 15.000 € en que la producción propia (115) supera al precio de mercado (100): fabricar.",
-                             "Fabricar arrastra el coste fijo de las máquinas, así que necesita volumen: lógica del punto muerto (5.2.1), aquí en unas 27.800 bisagras."]),
-                  dict(t="Dónde ponen el límite Inditex, McDonald's y Disney", fig=fig_integration_boundaries(),
-                       cap="Tres empresas del curso, tres respuestas a fabricar o comprar: integrar por velocidad, comprar los inputs estándar, integrar hacia delante por el cliente.",
-                       side=["En azul, lo que se hace dentro; en gris, lo que se compra en el mercado; en morado, un contrato intermedio (una franquicia).",
-                             "Disney+ es integración hacia delante: Disney dejó de vender películas a Netflix y asumió ella misma la relación con el espectador."])],
-            cap="Izquierda: qué incluye cada tipo de coste. Derecha: una pieza estándar sale más barata comprada (100 frente a 110); una pieza específica con "
-                "costes de transacción altos sale más barata fabricada (110 frente a 114).",
-            how=[
-                "El escenario A es un input estándar con muchos proveedores: precio de mercado de 96 € más 4 € de costes de transacción = 100 €, frente a "
-                "100 € de producción interna más 10 € de administración = 110 €. Comprar. El ejemplo del curso es McDonald's y la carne: un input estándar "
-                "con muchos proveedores, así que lo externaliza.",
-                "El escenario B es una pieza diseñada para un solo producto: pocos proveedores, inversiones que solo sirven para esta relación y el riesgo "
-                "de hold-up elevan los costes de transacción a 18 €, de modo que comprar cuesta 114 € frente a 110 € fabricarla. Integrar. Por eso los "
-                "fabricantes de coches hacen sus propios motores. Los costes de transacción suben con la <b>especificidad de los activos</b>, la "
-                "<b>incertidumbre</b> y la <b>frecuencia</b> de la transacción.",
-                "La integración también da poder de mercado (control de los inputs o del acceso a los clientes), pero añade rigidez: capital inmovilizado, "
-                "menos presión sobre la unidad interna y el riesgo de quedarse atado a una tecnología antigua. Disney se integró hacia delante cuando decidió "
-                "en 2017 dejar de licenciar sus nuevas películas a Netflix y lanzó Disney+ en 2019, quedándose con la relación con el espectador; Inditex "
-                "(Unidad 4) controla el diseño, gran parte de su producción, la logística y sus propias tiendas para ganar velocidad.",
-                "En el caso, ante «¿debe comprar a su proveedor o a su distribuidor?», enumera los costes de transacción con evidencias del caso (pocos "
-                "proveedores, problemas de calidad, entregas tardías, moldes específicos), estima los dos lados con los números de los anexos y decide. "
-                "Después añade el lado estratégico: ¿la integración protege una fuente de ventaja (6.2.1) o solo inmoviliza capital?",
+            kp="La integración vertical decide dónde está la frontera de la empresa a lo largo del sistema de valor: lleva dentro actividades de "
+               "sus proveedores (<b>hacia atrás</b>) o de sus clientes (<b>hacia delante</b>). Usar el mercado tiene <b>costes de transacción</b> "
+               "(Ct: búsqueda, negociación, contratos, supervisión, ejecución); hacerlo dentro tiene <b>costes de administración</b> (Cadm). Si "
+               "Ct &lt; Cadm, se compra en el mercado; si Ct &gt; Cadm, se integra.",
+            fig=B.fig_integ_frame("es"),
+            ft="El marco: la frontera de la empresa, y Ct frente a Cadm",
+            side=["A la izquierda, las dos direcciones del sistema de valor; a la derecha, un insumo comprado o fabricado: cada barra suma "
+                           "precio o coste y coste oculto; gana la más baja."],
+            cap="La integración vertical y la regla de fabricar o comprar, dibujadas sin cifras: el caso de abajo muestra hacia dónde se movió una empresa real y por qué.",
+            pts=[
+                ("Hacia atrás y hacia delante", "Todo producto recorre un sistema de valor (4.2.1): proveedores, la empresa, distribuidores y "
+                 "clientes finales. Integrarse hacia atrás lleva dentro una actividad del proveedor, para asegurar un insumo o su calidad; "
+                 "integrarse hacia delante asume la distribución o la venta, para acercarse al cliente y quedarse con ese margen. En ambos casos la "
+                 "pregunta es la misma: ¿vale más esta actividad gestionada por la empresa que comprada en el mercado?"),
+                ("Costes de transacción", "Comprar en el mercado cuesta más que el precio: la empresa debe buscar proveedores, negociar, redactar y "
+                 "supervisar contratos y hacerlos cumplir cuando algo falla. Estos costes de transacción crecen con tres factores: la especificidad "
+                 "de los activos (inversiones que solo sirven para esa relación y exponen a una de las partes al hold-up), la incertidumbre "
+                 "(resultados difíciles de definir o medir en un contrato) y la frecuencia (la misma operación repetida lo bastante como para "
+                 "justificar una estructura propia)."),
+                ("Costes de administración", "Hacer la actividad dentro también cuesta: coordinación y gastos generales, capital inmovilizado en "
+                 "activos que quizá no se usen del todo e incentivos más débiles, porque una unidad interna ya no tiene que ganarse el negocio "
+                 "frente al mercado. Integrarse añade además rigidez, porque la empresa puede quedar atada a una tecnología vieja, y un proveedor "
+                 "especializado con escala suele fabricar el insumo más barato de lo que podría la empresa."),
+                ("La regla de decisión", "Compara los dos costes completos: precio de mercado más costes de transacción frente a coste propio más "
+                 "costes de administración. Se compra cuando Ct &lt; Cadm y se fabrica cuando Ct &gt; Cadm. Un insumo estándar con muchos "
+                 "proveedores se compra, porque la competencia mantiene bajos el precio y los Ct; un insumo específico con pocos proveedores se "
+                 "fabrica, porque los Ct se disparan. Con volúmenes, el punto muerto (5.2.1) muestra dónde se cruzan las dos rectas de coste."),
+                ("La parte estratégica y las opciones intermedias", "La comparación de costes no es toda la respuesta: integrarse puede proteger una "
+                 "fuente de ventaja (6.2.1), como un insumo escaso o la relación con el cliente, o limitarse a inmovilizar capital. Entre el mercado "
+                 "y la jerarquía hay formas intermedias: los contratos a largo plazo, las licencias y las participaciones minoritarias conservan "
+                 "parte del control sin poseer toda la actividad (7.4.1)."),
             ],
-            trap="No compares solo el precio: el proveedor puede ser más barato que tu coste propio (tiene escala) y aun así integrar puede salir mejor si "
-                 "los costes de transacción son altos, como en el escenario B. Y la integración no es todo o nada: los contratos a largo plazo y las "
-                 "participaciones minoritarias son opciones intermedias.",
-            more='<div class="tbl"><table><thead><tr><th>Coste de transacción</th><th>Qué es</th><th>Señal en el caso</th></tr></thead><tbody>'
-                 "<tr><td>Búsqueda</td><td>Encontrar y evaluar proveedores o distribuidores</td><td>Pocos proveedores, mercados nuevos</td></tr>"
-                 "<tr><td>Negociación y contratación</td><td>Acordar precio, volúmenes y calidad y ponerlo por escrito</td><td>Especificaciones complejas, renegociaciones frecuentes</td></tr>"
-                 "<tr><td>Supervisión</td><td>Comprobar calidad, plazos y cumplimiento</td><td>Defectos, reclamaciones, entregas tardías</td></tr>"
-                 "<tr><td>Ejecución</td><td>Hacer cumplir a la otra parte; litigios</td><td>Pleitos, penalizaciones</td></tr>"
-                 "<tr><td>Inversiones específicas</td><td>Activos que solo sirven para esta relación (moldes, plantas dedicadas)</td><td>Riesgo de hold-up por la otra parte</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Hacia atrás (proveedor) o hacia delante (cliente). Integrar si los costes de transacción (búsqueda, negociación, contratación, supervisión, "
-                "ejecución, inversiones específicas) superan a los de administración.",
-                "McDonald's compra la carne (Ct &lt; Cadm); los fabricantes de coches hacen sus motores (Ct &gt; Cadm); Disney+ es integración hacia delante."],
+            how=["En un caso, enumera los costes de transacción con pruebas del caso (pocos proveedores, activos específicos, conflictos, retrasos en "
+                 "las entregas), estima los dos costes completos con las cifras de los anexos y decide. Después añade la parte estratégica: ¿poseer "
+                 "la actividad protege la ventaja o solo inmoviliza capital?"],
+            case=dict(name="The Walt Disney Company", ctx=[
+                "Las películas de Disney necesitan un flujo constante de personajes e historias, y la empresa ha trazado su frontera de forma "
+                "distinta en cada eslabón. Desde 1991 Pixar hacía películas de animación por ordenador que Disney financiaba y distribuía por "
+                "contrato; cuando en 2004 fracasaron las negociaciones para renovarlo, Disney compró Pixar en 2006 por unos 7.400 M$ en acciones, "
+                "y después compró Marvel (2009) y Lucasfilm (2012). Los juguetes van en sentido contrario: Disney cede la licencia de sus "
+                "personajes a fabricantes como Hasbro y Mattel y cobra un royalty. En el extremo del cliente avanzó hacia delante: en 2017 "
+                "anunció que sus estrenos dejarían Netflix, tomó el control de la tecnológica de streaming BAMTech y lanzó Disney+ en 2019."]),
+            figs=[
+                dict(t="El cálculo: fabricar o comprar 50.000 bisagras", fig=B.calc_hinges("es"),
+                     cap="Ejemplo resuelto 1 de esta unidad: el coste completo de comprar frente al de fabricar, y el volumen en el que se igualan.",
+                     side=["Cada coste completo es el precio o el coste propio más su coste oculto; las dos rectas se cruzan hacia las 27.800 "
+                           "bisagras, el punto muerto de 5.2.1."]),
+                dict(case=True, t="Hacia atrás y hacia delante: Disney compró a sus proveedores de contenido y se quedó con el camino hasta el espectador",
+                     fig=B.ex_integ_chain("es"),
+                     cap="El sistema de valor de Disney: lo que posee, lo que cede con licencia y lo que deja al mercado.",
+                     side=["Disney posee los eslabones donde se crean y se muestran sus personajes, y cede con licencia los que otros hacen más "
+                           "barato, como las fábricas de juguetes."]),
+                dict(case=True, t="Costes de transacción: Pixar puntuaba alto en los tres factores y la fabricación de juguetes, bajo",
+                     fig=B.ex_integ_drivers("es"),
+                     cap="Los tres factores de los costes de transacción, y el coste de administración, para las películas de Pixar y para los juguetes.",
+                     side=["Especificidad, incertidumbre y frecuencia altas encarecían el contrato con Pixar, y Disney compró; los juguetes son "
+                           "trabajo estándar para muchos fabricantes: licencia."]),
+                dict(case=True, t="Integración hacia delante: Disney dejó de ceder sus estrenos a Netflix y lanzó Disney+ (2019)",
+                     fig=B.ex_integ_forward("es"),
+                     cap="Ceder los estrenos a una plataforma frente a tener un servicio propio: lo que aporta y lo que cuesta cada opción.",
+                     side=["La licencia traía caja sin invertir, pero el espectador y los datos se quedaban en Netflix; Disney juzgó ese coste "
+                           "oculto mayor que el de gestionar su propio servicio."]),
+            ],
+            trap="No compares solo el precio: el proveedor puede ser más barato que tu coste propio (tiene escala) y aun así integrarse puede salir "
+                 "mejor si los costes de transacción son altos. Y la integración no es todo o nada: contratos a largo plazo, licencias y "
+                 "participaciones minoritarias quedan en medio.",
+            sm=["Hacia atrás (proveedor) o hacia delante (cliente). Integrar cuando los Ct (búsqueda, negociación, contratos, supervisión, "
+                "inversiones específicas) superan a los Cadm.",
+                "Disney compró Pixar, Marvel y Lucasfilm (hacia atrás), lanzó Disney+ (hacia delante) y cede la licencia de sus juguetes (mercado)."],
             rule="Comprar cuando Ct < Cadm, fabricar cuando Ct > Cadm; la especificidad de los activos es lo que dispara Ct.".replace("<", "&lt;").replace(">", "&gt;"),
         )],
     ),
@@ -907,51 +292,70 @@ CHAPTERS = [
         steps=[dict(
             id="u7-diversification",
             title="Sinergias horizontales frente a un centro que aporta valor",
-            kp="La diversificación debe crear <b>sinergia</b>: 1 + 1 &gt; 2. En la <b>diversificación relacionada</b> el valor sale de los vínculos "
-               "horizontales entre negocios: competencias básicas y actividades compartidas (economías de alcance) y poder de mercado. En la "
-               "<b>diversificación no relacionada</b> (conglomerados) sale de los vínculos verticales con la oficina corporativa: <b>parenting</b>, "
-               "<b>reestructuración</b> y <b>gestión de la cartera</b>. Los resultados suelen alcanzar su máximo con la diversificación relacionada.",
-            fig=fig_divers(),
-            ft="De dónde viene la sinergia: relacionada o no relacionada",
-            side=["A la izquierda, los vínculos van de lado entre negocios que comparten un recurso; a la derecha, solo bajan desde la oficina corporativa.",
-                  "El recuadro de abajo es la prueba para ambas: juntos deben valer más que por separado, con un número (1 + 1 &gt; 2)."],
-            figs=[dict(t="El cálculo: tres pruebas antes de entrar en un negocio", fig=fig_divers_tests(),
-                       cap="Las tres comprobaciones del texto, aplicadas con números a una adquisición ficticia.",
-                       side=["Sector atractivo, entrada más barata que el valor creado y una unidad que está mejor dentro del grupo: las tres deben superarse.",
-                             "La prueba del sector son las cinco fuerzas (3.3.1); la de estar mejor dentro es la sinergia a la que se puede poner un número."]),
-                  dict(t="Gestión de la cartera: el centro mueve la caja", fig=fig_divers_bcg(),
-                       cap="Un centro corporativo no relacionado en acción sobre una matriz BCG: la caja de la vaca lechera financia la estrella y el dilema; el perro se va.",
-                       side=["La misma matriz que en 4.5.1: el tamaño del círculo son los ingresos de la unidad y las flechas, la caja que mueve el centro.",
-                             "Es el papel de cartera de un centro no relacionado: solo aporta valor si asigna la caja mejor que el mercado de capitales."])],
-            cap="Izquierda: los negocios de Disney comparten un mismo fondo de personajes e historias. Derecha: un conglomerado cuyos únicos vínculos pasan por la "
-                "oficina corporativa. Abajo: los números que demuestran la sinergia.",
-            how=[
-                "Disney es diversificación relacionada: los mismos personajes e historias alimentan el cine, los parques temáticos y los cruceros, los productos "
-                "de consumo, los videojuegos, la televisión y el streaming. Una película de éxito aumenta las visitas a los parques y la venta de productos, y "
-                "los parques mantienen vivos a los personajes entre película y película. Los negocios comparten un recurso intangible (la marca y los "
-                "personajes) y actividades (marketing, licencias).",
-                "La diversificación no relacionada no comparte operaciones, así que la oficina corporativa debe aportar el valor por sí misma: funciones "
-                "centrales competentes y experiencia en gestión (<b>parenting</b>); la <b>reestructuración</b> de los negocios que compra, de activos (vender "
-                "los improductivos), capital (cambiar el mix de deuda y fondos propios) y gestión (nuevo equipo y estructura); y la <b>gestión de la cartera</b> "
-                "con la matriz BCG (Unidad 4) para llevar caja de las vacas lecheras a las estrellas y los dilemas. La imagen del curso es un grupo que "
-                "abarca electrónica, servicios financieros, cine y música.",
-                "Compruébalo con números: dos negocios que valen 60 M€ y 40 M€ por separado solo valen 110 M€ juntos si el recurso compartido ahorra costes o "
-                "añade ingresos por valor de 10 M€ (10%). Si el único vínculo es que el grupo financia a los dos, el accionista podría diversificar por su "
-                "cuenta comprando acciones de ambos: no hay sinergia, y por eso los conglomerados suelen cotizar con descuento.",
-                "En el caso, ante la pregunta de si entrar en un negocio nuevo: clasifícalo (¿relacionado a través de qué recurso?), nombra la sinergia y ponle "
-                "un número, y haz tres comprobaciones: ¿es atractivo el nuevo sector (cinco fuerzas)? ¿cuesta entrar menos que el valor que se va a crear? "
-                "¿estará el negocio mejor dentro del grupo que solo?",
+            kp="La diversificación añade negocios con productos nuevos en mercados nuevos, y solo crea valor si los negocios valen más juntos que "
+               "por separado. En la diversificación <b>relacionada</b> el valor sale de vínculos horizontales, recursos y actividades que los "
+               "negocios comparten; en la <b>no relacionada</b> no los hay, así que el valor debe aportarlo el <b>centro corporativo</b>, con "
+               "mejores funciones centrales, con la reestructuración o con el reparto de la caja.",
+            fig=B.fig_div_frame("es"),
+            ft="El marco: vínculos horizontales o un centro que aporta valor",
+            side=["A la izquierda, los vínculos unen negocios que comparten un recurso; a la derecha, solo bajan desde la oficina central. "
+                           "Abajo, la prueba que ambas deben superar."],
+            cap="La diversificación relacionada y la no relacionada y la prueba que comparten, dibujadas sin cifras: el caso de abajo muestra un grupo construido sobre un recurso.",
+            pts=[
+                ("La prueba: 1 + 1 &gt; 2", "Un grupo diversificado solo tiene sentido si cada negocio vale más dentro que fuera, y Porter lo "
+                 "convierte en tres pruebas. El sector nuevo debe ser atractivo (las cinco fuerzas, 3.3.1); el coste de entrar no debe comerse el "
+                 "beneficio futuro, que es donde falla una prima de adquisición alta (7.5.1); y el negocio debe estar mejor dentro del grupo, "
+                 "gracias a una sinergia a la que se pueda dar nombre y número."),
+                ("Diversificación relacionada", "Los negocios relacionados comparten recursos y actividades: una marca, una tecnología, un canal o "
+                 "una competencia. Compartir da economías de alcance, un mismo recurso al servicio de varios negocios con un coste total menor, y "
+                 "poder de mercado: negociación conjunta, subvenciones cruzadas entre negocios y la opción de integrarse verticalmente (7.2.1). El "
+                 "riesgo es sobrestimar el vínculo: compartir clientes o un nombre no es sinergia si no cambia costes o ingresos."),
+                ("Diversificación no relacionada: lo que aporta el centro", "Sin operaciones compartidas, la oficina corporativa debe aportar el "
+                 "valor por sí misma, con tres papeles. Como matriz (parenting) aporta funciones centrales competentes y saber hacer directivo; "
+                 "como reestructuradora compra negocios y sanea sus activos, su capital y su gestión (7.6.1); como gestora de la cartera mueve la "
+                 "caja entre ellos. Si no hace nada de esto mejor que los propios negocios o el mercado de capitales, el grupo vale menos que sus "
+                 "partes, y por eso los conglomerados suelen cotizar con descuento."),
+                ("Gestión de la cartera", "El papel de gestora de la cartera usa la matriz BCG (4.5.1): las vacas lecheras, con mucha cuota en "
+                 "mercados lentos, financian a las estrellas y a los dilemas que merece la pena apoyar, y los perros se arreglan o se venden. El "
+                 "centro solo aporta valor si reparte esa caja mejor de lo que lo harían los inversores comprando ellos mismos las acciones; si no, "
+                 "los accionistas podrían diversificar por su cuenta, sin coste."),
+                ("Motivos de los directivos", "A veces la diversificación se elige pensando en los directivos y no en los accionistas: crecer por "
+                 "crecer, el prestigio, una retribución mayor o repartir un riesgo que los inversores reparten más barato por su cuenta. Estos "
+                 "motivos no pasan la prueba de estar mejor dentro, y el curso los cuenta entre las razones habituales por las que la "
+                 "diversificación destruye valor."),
             ],
-            trap="Compartir clientes o un nombre no es sinergia si no cambia costes o ingresos. Y el curso advierte de los motivos de los directivos: el "
-                 "crecimiento por el crecimiento, el prestigio y la retribución de los ejecutivos pueden empujar una diversificación que destruye valor.",
-            more='<div class="tbl"><table><thead><tr><th></th><th>Relacionada</th><th>No relacionada</th></tr></thead><tbody>'
-                 "<tr><td>De dónde sale el valor</td><td>Vínculos horizontales entre negocios</td><td>Vínculos verticales con la oficina corporativa</td></tr>"
-                 "<tr><td>Mecanismos</td><td>Competencias básicas, actividades compartidas (economías de alcance), poder de mercado: negociación conjunta, integración vertical</td><td>Parenting, reestructuración de activos, capital y gestión, gestión de la cartera (BCG)</td></tr>"
-                 "<tr><td>Ejemplo</td><td>Disney: personajes en cine, parques, productos y streaming</td><td>Un grupo en electrónica, servicios financieros, cine y música</td></tr>"
-                 "<tr><td>Riesgo principal</td><td>Sinergias sobrestimadas o copiadas por los rivales</td><td>El centro añade coste pero no valor; descuento de conglomerado</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Relacionada: competencias y actividades compartidas (economías de alcance) y poder de mercado. Disney: personajes en cine, parques, productos y streaming.",
-                "No relacionada: parenting, reestructuración (activos, capital, gestión) y gestión de la cartera (BCG). Prueba: ¿valen más juntos que por separado?"],
+            how=["En un caso, clasifica el negocio nuevo (relacionado a través de qué recurso, o no relacionado), da nombre a la sinergia y ponle un "
+                 "número, y aplica las tres pruebas: un sector atractivo, un coste de entrada inferior al valor creado y un negocio que esté mejor "
+                 "dentro del grupo."],
+            case=dict(name="The Walt Disney Company", ctx=[
+                "Los negocios de Disney están unidos por un recurso: sus personajes e historias, desde Mickey Mouse y las princesas hasta los "
+                "personajes de Pixar, Marvel y Star Wars. Una película crea el personaje; los parques, los cruceros, los juguetes, los "
+                "videojuegos, los musicales, la televisión y Disney+ ganan dinero con él durante años y lo mantienen vivo entre película y "
+                "película. Frozen (2013) siguió ese camino, y Marvel, comprada en 2009 por unos 4.000 M$ en efectivo y acciones, se compró para "
+                "alimentarlo. El centro del grupo actúa además como gestor de la cartera y mueve caja de los parques y de los canales de "
+                "televisión para financiar las pérdidas del streaming."]),
+            figs=[
+                dict(case=True, t="Diversificación relacionada: un mismo fondo de personajes alimenta todos los negocios de Disney, como muestra Frozen (2013)",
+                     fig=B.ex_div_related("es"),
+                     cap="Los personajes como recurso compartido, y el recorrido de una película por el grupo.",
+                     side=["Cada negocio reutiliza un personaje que las películas ya han pagado, y eso son economías de alcance; el tamaño de "
+                           "Disney en licencias y parques añade poder de mercado."]),
+                dict(case=True, t="Tres pruebas: Marvel (2009) pasó la del atractivo y la de estar mejor dentro; el precio era la prueba a vigilar",
+                     fig=B.ex_div_tests("es"),
+                     cap="Las tres pruebas de Porter aplicadas a la compra de Marvel por Disney, con las pruebas de que estaba mejor dentro.",
+                     side=["Lo que vino después confirma la prueba de estar mejor dentro: los personajes de Marvel ganaron más en Disney, en cine, "
+                           "parques y Disney+, que Marvel por su cuenta."]),
+                dict(case=True, t="Gestión de la cartera: el centro de Disney movió caja de los parques y la televisión para cubrir las pérdidas del streaming",
+                     fig=B.ex_div_portfolio("es"),
+                     cap="Los principales negocios de Disney en la matriz BCG (posiciones leídas del caso, no datos de mercado) y la caja que movió el centro.",
+                     side=["Los parques son la vaca lechera y Disney+ el dilema; el centro solo aporta valor si financia la apuesta del streaming "
+                           "mejor de lo que lo harían los inversores."]),
+            ],
+            trap="Compartir clientes o un nombre no es sinergia si no cambia costes o ingresos. Y diversificar porque al grupo le sobra caja, o por "
+                 "prestigio, no pasa la prueba de estar mejor dentro.",
+            sm=["Relacionada: recursos y actividades compartidos (alcance, poder de mercado). No relacionada: un centro que aporta valor "
+                "(parenting, reestructuración, cartera).",
+                "Tres pruebas: sector atractivo, coste de entrada, estar mejor dentro. Disney: un fondo de personajes en todos sus negocios."],
             rule="Diversifica solo donde puedas nombrar el recurso compartido, o la habilidad del centro, y ponerle un número.",
         )],
     ),
@@ -963,49 +367,69 @@ CHAPTERS = [
         steps=[dict(
             id="u7-modes",
             title="Elegir el método de crecimiento y los siete tipos de alianza",
-            kp="El crecimiento puede ser <b>interno</b> (desarrollo interno: invertir en la propia estructura de la empresa) o <b>externo</b> (desarrollo "
-               "externo: fusiones y adquisiciones, o cooperación). Las alianzas son la vía intermedia: las empresas ponen en común recursos y capacidades "
-               "pero mantienen su personalidad jurídica y económica. La elección depende de la velocidad, el control, el coste, el riesgo de integración "
-               "y lo fácil que sea dar marcha atrás.",
-            fig=fig_modes(),
-            ft="Crear, aliarse o comprar: cinco criterios comparados",
-            side=["Lee una fila para comparar los métodos en un criterio: verde es una fortaleza, rojo una debilidad.",
-                  "Velocidad frente a control y reversibilidad es el dilema habitual; la última fila muestra que Disney usó los tres."],
-            cap="Los tres métodos comparados en cinco criterios (verde = fortaleza, rojo = debilidad), con los ejemplos de Disney.",
-            fig2=fig_alliances(),
-            ft2="Siete tipos de alianza, de más laxa a más estrecha",
-            side2=["El número ordena el vínculo del más laxo (un contrato sobre una actividad) al más estrecho (una empresa de propiedad conjunta).",
-                   "La licencia y la joint venture también son formas de entrar en un país (9.3.1): el mismo dilema entre control y compromiso."],
-            figs=[dict(t="El cálculo: crear, aliarse o comprar para PagoYa", fig=fig_modes_calc(),
-                       cap="Ejemplo resuelto de esta unidad: los tres métodos valorados con el VAN, con los beneficios como rentas perpetuas al 10%.",
-                       side=["Una renta perpetua vale beneficio / tasa un año antes del primer cobro; después se descuenta a hoy (VAN, 5.4.1).",
-                             "El valor es un criterio más: añade velocidad, control y reversibilidad de la primera diapositiva antes de recomendar."]),
-                  dict(t="Los parques de Disney: una fórmula, cuatro métodos de entrada", fig=fig_modes_disney(),
-                       cap="El mismo desarrollo de mercados (7.1.1) hecho de cuatro maneras a lo largo de sesenta años.",
-                       side=["Siempre la misma celda de Ansoff; lo que cambia es quién invierte, quién controla y quién se lleva el beneficio.",
-                             "La licencia (Tokio) no necesitó capital de Disney; las joint ventures repartieron la inversión con un socio local."])],
-            cap2="Los siete tipos de cooperación del curso, del más laxo (un contrato sobre una actividad) al más estrecho (una empresa de propiedad conjunta).",
-            how=[
-                "El desarrollo interno evita repartir beneficios con socios, combinar cadenas de valor y fusionar culturas, pero lleva mucho tiempo y exige "
-                "capacidades nuevas. Las adquisiciones son rápidas, y la velocidad importa en tecnología (Apple compró Siri en lugar de desarrollarlo), pero "
-                "cuestan una prima y conllevan riesgo de integración. Las alianzas dan acceso a mercados, dinero, experiencia en marketing, costes más bajos o "
-                "tecnología nueva con menos capital, si el socio tiene fortalezas complementarias y únicas y ambos están dispuestos a confiar el uno en el otro.",
-                "Los parques de Disney muestran toda la gama: los parques de EE. UU. se construyeron con medios propios; Tokyo Disneyland (1983) es una "
-                "licencia, propiedad de una empresa japonesa que lo gestiona y paga royalties a Disney; Hong Kong (2005) y Shanghái (2016) son joint ventures "
-                "con el Gobierno de Hong Kong y con un grupo estatal de Shanghái; Disneyland París pasó a ser 100% propio en 2017. Pixar (2006), Marvel (2009), "
-                "Lucasfilm (2012) y 21st Century Fox (2019) fueron adquisiciones: velocidad y activos creativos que no se podían crear.",
-                "Ponle números. Un mercado deja 20 M€ de beneficio al año. Comprar un actor local cuesta 120 M€ (40 M€ de ellos de prima) y captura el "
-                "beneficio desde el año 1. Crear cuesta 50 M€, pero lo captura desde el año 5, cuando los rivales ya se han quedado con los mejores clientes. "
-                "Una joint venture 50/50 cuesta 30 M€ y captura 10 M€ al año desde el año 1, con una opción para comprar después la parte del socio.",
-                "Después nombra con precisión el tipo de alianza (segunda figura): contrato a largo plazo, franquicia, licencia, subcontratación, spin-off, "
-                "consorcio o joint venture (la UTE es una temporal, para un proyecto). Starbucks usa varias: tiendas con licencia gestionadas por socios en "
-                "aeropuertos y en muchos países, y el acuerdo de 2018 por el que Nestlé vende café Starbucks en supermercados.",
+            kp="Una vez clara la dirección, la empresa elige el método de crecimiento: el <b>desarrollo interno</b> (crear con sus propios "
+               "recursos), una <b>alianza estratégica</b> (cooperar con socios que mantienen su personalidad jurídica) o una <b>fusión o "
+               "adquisición</b>. Ningún método es el mejor en general: cada uno gana en algunos de los cinco criterios, velocidad, control, coste "
+               "y capital, riesgo de integración y reversibilidad, y es el caso el que decide cuáles importan.",
+            fig=B.fig_modes_frame("es"),
+            ft="El marco: crear, aliarse o comprar según cinco criterios",
+            side=["Lee una fila para comparar los métodos en un criterio: verde es fortaleza y rojo, debilidad. Velocidad frente a control "
+                           "y reversibilidad es el dilema habitual."],
+            cap="Los tres métodos de crecimiento en los cinco criterios, dibujados sin empresas: el caso de abajo muestra qué criterio decidió cada elección real.",
+            pts=[
+                ("Crear: desarrollo interno", "Crear mantiene el control total y evita repartir beneficios, unir cadenas de valor o mezclar culturas, "
+                 "y reparte la inversión en el tiempo sin pagar prima. Su precio es el tiempo: las capacidades nuevas tardan años en desarrollarse, "
+                 "y en un mercado rápido los rivales se quedan antes con los mejores clientes. Encaja cuando la capacidad está cerca de lo que la "
+                 "empresa ya hace y la velocidad no es decisiva."),
+                ("Aliarse: alianzas", "Una alianza pone en común recursos y capacidades mientras cada socio mantiene su personalidad jurídica y "
+                 "económica. Da acceso a mercados, dinero, saber hacer, costes menores o tecnología con menos capital, y se puede deshacer. Funciona "
+                 "cuando el socio aporta fortalezas complementarias y difíciles de copiar y ambos confían el uno en el otro; falla por conflictos de "
+                 "control, beneficios que se reparten y saber hacer que se escapa hacia un futuro rival. El curso distingue siete tipos, de vínculo "
+                 "más laxo a más estrecho: contrato a largo plazo, franquicia, licencia, subcontratación, spin-off, consorcio y empresa mixta (joint "
+                 "venture), con la UTE como versión temporal."),
+                ("Comprar: fusiones y adquisiciones", "Comprar es el método más rápido y da el control total por encima de la mitad de las acciones "
+                 "(7.5.1), junto con recursos que no se podrían crear a tiempo. Sus costes llegan el primer día: una prima, a menudo superior al "
+                 "30%, y un riesgo de integración que está detrás de la mayoría de las operaciones fallidas. Encaja cuando la velocidad importa y "
+                 "la empresa comprada tiene algo único, siempre que el precio quede por debajo del valor que aporta."),
+                ("Los cinco criterios", "Velocidad, control, coste y capital, riesgo de integración y reversibilidad rara vez apuntan en la misma "
+                 "dirección, así que la elección es un compromiso: comprar es rápido pero caro y difícil de deshacer, crear da control pero es "
+                 "lento, y aliarse queda en medio. Pon números a las opciones cuando el caso lo permita, con el VAN (5.4.1), y después pondera los "
+                 "criterios que el caso subraya. El mismo compromiso vuelve cuando una empresa elige cómo entrar en un país (9.3.1)."),
             ],
-            trap="Una joint venture es una empresa nueva propiedad de los socios; un consorcio o un contrato a largo plazo no lo son. En una franquicia el "
-                 "franquiciado lleva todo el negocio con tu formato y paga cánones; en una licencia el licenciatario solo paga por usar un activo "
-                 "(una marca, una patente, un know-how).",
+            how=["En un caso, nombra las opciones, puntúalas en los cinco criterios con las pruebas del caso, valóralas cuando los anexos lo permitan "
+                 "y recomienda una con el criterio que la decide. Si es una alianza, nombra el tipo con precisión."],
+            case=dict(name="The Walt Disney Company", ctx=[
+                "Disney ha usado todos los métodos de crecimiento. Construyó por sí misma sus parques de Estados Unidos, Disneyland en 1955 y Walt "
+                "Disney World en 1971, y creó Disney+ dentro de casa sobre una tecnología de streaming que había comprado. Fuera eligió una fórmula "
+                "distinta para cada parque: Tokyo Disneyland (1983) es propiedad de una empresa japonesa que lo gestiona con licencia, Disneyland "
+                "París (1992) empezó como una sociedad cotizada con accionistas externos a los que Disney compró su parte en 2017, y Hong Kong "
+                "(2005) y Shanghái (2016) son empresas mixtas con el Gobierno de Hong Kong y con un grupo estatal de Shanghái. Para conseguir "
+                "personajes e historias compró empresas: Pixar, Marvel, Lucasfilm y la mayor parte de 21st Century Fox."]),
+            figs=[
+                dict(t="El cálculo: crear, aliarse o comprar para PagoYa", fig=B.calc_pagoya("es"),
+                     cap="Ejemplo resuelto 3 de esta unidad: los tres métodos valorados con el VAN, beneficios perpetuos al 10%.",
+                     side=["Una perpetuidad vale beneficio / tipo un año antes del primer pago; descuéntala a hoy y resta lo que pagas (5.4.1)."]),
+                dict(case=True, t="Los cinco criterios: Disney creó en casa, se alió en China y compró Marvel, cada vez por el criterio que importaba",
+                     fig=B.ex_modes_criteria("es"),
+                     cap="Tres elecciones reales de Disney puntuadas en los cinco criterios.",
+                     side=["Cada elección renunció a algo: el parque de Florida tardó años, Shanghái comparte el control con un socio estatal y "
+                           "Marvel costó una prima; cada una ganó en lo decisivo."]),
+                dict(case=True, t="Control frente a compromiso: Disney entró en cada mercado de parques con una fórmula distinta",
+                     fig=B.ex_modes_parks("es"),
+                     cap="Los parques de Disney en una línea de tiempo, coloreados según el método de entrada.",
+                     side=["La celda de Ansoff es la misma; cambia quién invierte, quién controla y quién se queda el beneficio, desde una licencia "
+                           "sin capital de Disney hasta la propiedad total."]),
+                dict(case=True, t="Siete tipos de alianza: Disney cede con licencia lo que un socio sabe gestionar y comparte una empresa cuando la inversión es grande",
+                     fig=B.ex_modes_alliances("es"),
+                     cap="Los siete tipos de alianza del curso, de más laxa a más estrecha, con el uso que hace Disney de cada uno.",
+                     side=["Disney usa los dos extremos de la escala: licencias y contratos si un socio puede hacer el trabajo, empresas mixtas si "
+                           "un mercado exige una gran inversión compartida."]),
+            ],
+            trap="Una empresa mixta es una empresa nueva propiedad de los socios; un consorcio o un contrato a largo plazo no lo son. En una "
+                 "franquicia el franquiciado lleva todo el negocio con tu formato; en una licencia solo paga por usar un activo.",
             sm=["Crear = control, lento; aliarse = compartido, más rápido, reversible; comprar = rápido, control total, prima y riesgo de integración.",
-                "Alianzas: contrato, franquicia, licencia, subcontratación, spin-off, consorcio, JV/UTE. Parques Disney: propios (EE. UU.), licencia (Tokio), JV (Hong Kong, Shanghái), 100% propio (París)."],
+                "Siete tipos de alianza: contrato, franquicia, licencia, subcontratación, spin-off, consorcio, empresa mixta/UTE. Parques Disney: "
+                "propios, con licencia, empresas mixtas."],
             rule="Elige el método por velocidad, control, coste y reversibilidad, y nombra con precisión el tipo de alianza.",
         )],
     ),
@@ -1017,55 +441,83 @@ CHAPTERS = [
         steps=[dict(
             id="u7-ma",
             title="¿Creará valor la operación? El puente de sinergias",
-            kp="En una <b>fusión</b> dos empresas se combinan en una sola entidad jurídica; en una <b>adquisición</b> una compra las acciones de otra y ambas "
-               "pueden seguir existiendo. El comprador suele pagar una <b>prima</b> sobre el valor de mercado, a menudo superior al 30%, y el curso cita que "
-               "entre el 70% y el 90% de las adquisiciones destruyen valor para los accionistas del comprador. Una operación solo funciona si las "
-               "<b>sinergias netas</b> superan la prima.",
-            fig=fig_ma(),
-            ft="El puente de sinergias: valor para el comprador frente al precio",
-            side=["Las barras suman desde el valor independiente de la empresa objetivo; la última barra es el precio. Si es más alta, la operación destruye valor.",
-                  "Las sinergias se valoran como rentas perpetuas: 5 M€ al año al 10% = 50 M€, la lógica del VAN de 5.4.1."],
-            cap="El puente de sinergias de una operación ficticia: la empresa objetivo vale 255 M€ para este comprador, que paga 270 M€. Abajo: qué control da cada participación.",
-            fig2=fig_ma_tree(),
-            ft2="La lista de comprobación de M&amp;A: sinergias y riesgos",
-            side2=["La izquierda suma valor y la derecha lo resta; ambas se apoyan en el valor independiente de abajo.",
-                   "Es la plantilla de los casos de M&amp;A de 12.2.1: valorar la empresa objetivo sola, sumar sinergias, descontar los riesgos y fijar el precio."],
-            figs=[dict(t="El cálculo: la oferta de BuyCo por TargetCo", fig=fig_ma_calc(),
-                       cap="Ejemplo resuelto de esta unidad: comparar la prima con las sinergias netas y hallar el precio máximo por acción.",
-                       side=["Prima y sinergias netas en la misma unidad (M€): 300 frente a 130. Precio máximo = 20 × (1 + 130 / 1.000) = 22,60 €.",
-                             "El 60% de las acciones da el control mayoritario, como en la franja de la primera diapositiva."]),
-                  dict(t="Tipos de fusión y cómo se paga una operación", fig=fig_ma_types(),
-                       cap="Los tres tipos de fusión del curso y los instrumentos para pagar y lanzar una adquisición.",
-                       side=["En una fusión queda una sola entidad jurídica; en una adquisición pueden seguir las dos, una dueña de las acciones de la otra.",
-                             "La escisión aparece dos veces en el curso: aquí como tipo de fusión, y el spin-off en 7.4.1 como alianza (los empleados crean un proveedor)."])],
-            cap2="Tu marco de M&A: sinergias y riesgos sobre el valor independiente. Úsalo como lista de comprobación en una pregunta de fusiones y adquisiciones.",
-            how=[
-                "Lee el puente. La empresa objetivo vale 200 M€ por sí sola. Unas sinergias de costes de 5 M€ al año valen 50 M€ (una renta perpetua al 10%: "
-                "5 / 0,10), las sinergias de ingresos de 2 M€ al año 20 M€, y los costes de integración son 15 M€: la empresa objetivo vale 255 M€ para este "
-                "comprador. Pagar una prima del 35% (270 M€) destruye 15 M€; la prima máxima es 55 / 200 = 27,5%.",
-                "Enumera sinergias y riesgos con tu marco (segunda figura). Sinergias: de costes (escala en personal, edificios, transporte, distribución, "
-                "producción, I+D), de crecimiento (acceso a patentes y tecnología, canales, clientes, talento) y otras (reputación, estabilidad, "
-                "diversificación). Riesgos: financieros (precio, financiación, estimaciones erróneas, coste de oportunidad), legales (autoridades de "
-                "competencia, permisos), reacción de los competidores, integración operativa, cultura y reputación, y tecnología.",
-                "Motivaciones que da el curso: velocidad, recursos que amplían la oferta, sinergias (competencias básicas, actividades compartidas, poder de "
-                "mercado), consolidación de un sector (Delta y Northwest en 2008, United y Continental en 2010) y entrada en nuevos segmentos. Limitaciones: "
-                "primas altas, rivales que copian las sinergias, el ego de los directivos y la cultura: Daimler y Chrysler se fusionaron en 1998 y se separaron "
-                "en 2007. Disney mantuvo la cultura creativa de Pixar tras comprarla en 2006, una de las razones por las que esa operación se cita como un éxito.",
-                "Tipos y control: una fusión puede ser natural (dos empresas crean una nueva), por absorción (una absorbe a la otra) o de escisión (una empresa "
-                "segrega una unidad que se fusiona con otra). Las adquisiciones se pagan en efectivo, con deuda o con acciones; en las empresas cotizadas el "
-                "instrumento es la OPA, como la de Orange sobre Jazztel, y la venta de acciones al público es una OPV. El control depende de la "
-                "participación: por debajo del 50%, minoritario; del 50 al 80%, mayoritario; por encima del 80%, absoluto.",
+            kp="En una <b>fusión</b> dos empresas se combinan en una sola entidad jurídica; en una <b>adquisición</b> una compra las acciones de "
+               "otra y ambas pueden seguir existiendo. El comprador suele pagar una <b>prima</b> sobre el valor de mercado, a menudo superior al "
+               "30%, y el curso cita que entre el 70% y el 90% de las adquisiciones destruyen valor para los accionistas del comprador. Una "
+               "operación solo crea valor si las <b>sinergias</b>, netas de los costes de integración, valen más que la prima.",
+            fig=B.fig_ma_frame("es"),
+            ft="El marco: el puente de sinergias y el control según la participación",
+            side=["Las barras suben del valor independiente de la empresa comprada a su valor para este comprador; si la barra del precio "
+                           "es más alta, la prima ha regalado las sinergias."],
+            cap="El puente de sinergias, las reglas que lo acompañan y el control que da cada participación, dibujados sin cifras: el caso de abajo los llena con operaciones reales.",
+            pts=[
+                ("Fusión o adquisición", "En una fusión queda una sola entidad jurídica: dos empresas crean una nueva (fusión pura), una absorbe a "
+                 "la otra (absorción) o una empresa separa una unidad que se fusiona con otra (escisión). En una adquisición el comprador toma una "
+                 "participación en la empresa comprada, que puede seguir como filial. Se paga en efectivo, con deuda o con acciones del comprador, y "
+                 "si la empresa cotiza el instrumento es una oferta pública de adquisición (OPA) a todos los accionistas. Los motivos que da el "
+                 "curso son la velocidad, recursos que el comprador no tiene, las sinergias, la concentración de un sector y la entrada en "
+                 "segmentos nuevos."),
+                ("Valor independiente", "El puente parte de lo que vale la empresa comprada por sí sola: su mercado y su fase, sus competidores y "
+                 "sustitutivos, su cuota y sus resultados recientes, valorados como cualquier inversión con los flujos de caja de 5.4.1. Si cotiza, "
+                 "la cotización es la primera referencia. Lo que la empresa podría lograr sin este comprador va aquí y no entre las sinergias, o el "
+                 "comprador paga dos veces por el mismo valor."),
+                ("Sinergias y costes de integración", "Las sinergias son el valor extra que solo se crea porque las dos empresas se unen. Las de "
+                 "costes salen de la escala en personal, edificios, distribución, producción e I+D, y son las más fiables; las de ingresos salen de "
+                 "vender los productos del otro, canales nuevos, tecnología o talento, y son las más difíciles de lograr. Ambas llegan más tarde y "
+                 "son inciertas, así que se valoran en valor actual (una perpetuidad de S al año vale S / r) y se restan los costes de integración "
+                 "de unir sistemas, personas y marcas."),
+                ("La prima y la regla del valor", "La prima es lo que se paga por encima del valor independiente, y se la llevan el primer día los "
+                 "accionistas de la empresa comprada. El comprador solo gana si las sinergias netas la superan, así que la prima máxima es sinergias "
+                 "netas / valor independiente, y de ella sale el precio máximo. Una guerra de ofertas sube la prima sin cambiar las sinergias: suele "
+                 "ganar quien más las ha sobrestimado, una de las razones por las que tantas adquisiciones destruyen valor."),
+                ("Riesgos", "La lista de comprobación pone los riesgos frente a las sinergias. Los financieros son el precio, su financiación y los "
+                 "errores al estimar flujos o sinergias; los legales, las autoridades de competencia y los permisos, que pueden obligar a vender o "
+                 "bloquear la operación; los rivales pueden pujar contra el comprador o copiar las sinergias; y los de integración están en las "
+                 "operaciones, la cultura y la tecnología, donde sistemas y líderes que chocan hacen perder a las personas por las que se pagó."),
+                ("Control según la participación y defensas", "Lo que controla el comprador depende de su participación: por debajo del 50%, una "
+                 "minoría con influencia pero sin mando; del 50% al 80%, control mayoritario que gestiona y consolida la empresa; por encima del "
+                 "80%, control absoluto. La empresa objetivo puede resistirse a una oferta hostil con defensas, el chantaje (greenmail: recomprar "
+                 "con prima las acciones del tiburón), los blindajes (grandes indemnizaciones a los directivos despedidos) o las píldoras venenosas "
+                 "(acciones nuevas baratas para los accionistas actuales si triunfa la oferta), que pueden proteger a los grupos de interés pero "
+                 "también atrincherar a los directivos frente a una buena oferta."),
             ],
-            trap="No cuentes sinergias que el comprador podría lograr sin comprar (bastaría un contrato de suministro) o que los rivales pueden copiar. La prima "
-                 "se paga el primer día, mientras que las sinergias llegan después y son inciertas: descuéntalas y resta los costes de integración.",
-            more='<div class="tbl"><table><thead><tr><th>Táctica antiadquisición</th><th>Cómo funciona</th><th>Problema</th></tr></thead><tbody>'
-                 "<tr><td>Chantaje (greenmail)</td><td>Un tiburón compra acciones suficientes para amenazar con tomar el control y obliga a la empresa a recomprárselas con prima</td><td>Se paga al tiburón con el dinero de los accionistas</td></tr>"
-                 "<tr><td>Blindajes (golden parachutes)</td><td>Indemnizaciones altas para los directivos que pierden el puesto tras una toma de control; reducen su incentivo a oponerse a la operación</td><td>Pueden premiar más a los directivos que a los accionistas</td></tr>"
-                 "<tr><td>Píldoras venenosas (poison pills)</td><td>Derechos de los accionistas actuales a comprar acciones baratas si triunfa una OPA hostil, lo que encarece mucho la empresa objetivo</td><td>Pueden atrincherar a la dirección frente a una buena oferta</td></tr>"
-                 "</tbody></table></div>"
-                 "<p>Estas tácticas pueden proteger a varios grupos de interés, no solo a los directivos, pero plantean cuestiones éticas cuando los directivos no actúan en el mejor interés de los accionistas.</p>",
-            sm=["Valor para el comprador = independiente + VA(sinergias de costes) + VA(sinergias de ingresos) − costes de integración; prima máxima = sinergias netas / valor independiente.",
-                "Riesgos: precio, financiación, legales, competidores, integración, cultura (Daimler y Chrysler). Control: &lt;50% minoritario, 50 a 80% mayoritario, &gt;80% absoluto."],
+            how=["En un caso, valora la empresa por sí sola, suma cada sinergia en valor actual, resta los costes de integración y compara el "
+                 "resultado con el precio: di si la operación crea valor, cuál es la prima máxima y qué riesgos de la lista podrían frenarla. "
+                 "Después indica el control que da la participación propuesta."],
+            case=dict(name="The Walt Disney Company", ctx=[
+                "Disney es uno de los compradores más activos de su sector, y sus grandes operaciones muestran cada parte del marco de fusiones y "
+                "adquisiciones. Compró Pixar en 2006 por unos 7.400 M$ en acciones, y Marvel en 2009 y Lucasfilm en 2012 por unos 4.000 M$ cada "
+                "una. Su mayor operación fue 21st Century Fox: Disney acordó en diciembre de 2017 comprar la mayor parte de los activos de cine, "
+                "televisión e internacionales de Fox, Comcast presentó en junio de 2018 una oferta mayor en efectivo, Disney subió la suya a "
+                "71.300 M$ en efectivo y acciones y Comcast se retiró; la operación se cerró en marzo de 2019. Con ella llegó la mayoría de Hulu, "
+                "que Disney llevó después al 100%. Los precios son los publicados; las alturas de las barras del puente de Pixar son ilustrativas."]),
+            figs=[
+                dict(case=True, t="Sinergias: Pixar valía más dentro de Disney que sola, por los parques, los productos y una Disney Animation renovada",
+                     fig=B.ex_ma_pixar("es"),
+                     cap="El puente de sinergias de Pixar (2006): fuentes reales de sinergia, alturas de barra ilustrativas.",
+                     side=["La operación se cita como un éxito porque lo que Disney obtuvo en parques, productos y con los líderes de Pixar en "
+                           "Disney Animation valió más que la prima pagada."]),
+                dict(case=True, t="La prima: una guerra de ofertas con Comcast subió el precio de Fox de unos 52.400 M$ a 71.300 M$",
+                     fig=B.ex_ma_fox_price("es"),
+                     cap="Las tres ofertas por 21st Century Fox (2017–2018) y lo que el precio extra supuso para la regla del valor.",
+                     side=["La guerra de ofertas añadió unos 19.000 M$ al precio y ninguna sinergia: a un 10% ilustrativo, eso solo igualaba las "
+                           "sinergias de costes que anunció Disney."]),
+                dict(case=True, t="Riesgos: la compra de Fox tocó las casillas legal, financiera y de competidores de la lista",
+                     fig=B.ex_ma_fox_risks("es"),
+                     cap="La lista de comprobación de fusiones y adquisiciones llena con la compra de Fox: las sinergias que esperaba Disney y los riesgos que trajo.",
+                     side=["Los reguladores obligaron a vender las 22 cadenas deportivas regionales de Fox y la oferta de Comcast fijó el precio: "
+                           "dos riesgos con coste antes de las sinergias."]),
+                dict(case=True, t="Control según la participación: la parte de Disney en Hulu pasó de cerca del 30% al 100% en catorce años",
+                     fig=B.ex_ma_hulu("es"),
+                     cap="La participación de Disney en Hulu sobre la franja de control, de minoritaria a absoluta.",
+                     side=["Como socio minoritario Disney debía ponerse de acuerdo con estudios rivales; con la mayoría en 2019 gestionó Hulu, y "
+                           "con el 100% pudo integrarlo en Disney+ sin nadie más."]),
+            ],
+            trap="No cuentes sinergias que el comprador podría lograr sin comprar, o que los rivales pueden copiar. La prima se paga el primer día, "
+                 "mientras que las sinergias llegan después y son inciertas: descuéntalas y resta los costes de integración.",
+            sm=["Valor para el comprador = independiente + VA(sinergias) − costes de integración; prima inferior a las sinergias netas. Control: "
+                "&lt;50% minoritario, 50 a 80% mayoritario, &gt;80% absoluto.",
+                "Disney: las sinergias de Pixar superaron su prima; la guerra de ofertas por Fox subió el precio en unos 19.000 M$."],
             rule="Paga una prima inferior a las sinergias netas, o retírate.",
         )],
     ),
@@ -1077,47 +529,74 @@ CHAPTERS = [
         steps=[dict(
             id="u7-restructuring",
             title="Arreglarlo o dejarlo",
-            kp="La reestructuración redefine el campo de actividad de la empresa. Sus razones son crear valor para el accionista, los mercados turbulentos y "
-               "la necesidad de centrarse en el negocio central; sus detonantes, los negocios con pérdidas o sin sinergias. Por dentro, el centro puede "
-               "reestructurar <b>activos</b>, <b>capital</b> o <b>gestión</b>; si no basta, opta por el abandono mediante <b>venta</b>, <b>cosecha</b> "
-               "o <b>liquidación</b>.",
-            fig=fig_restr(),
-            ft="Arreglar por dentro o salir: opciones de reestructuración",
-            side=["Lee de izquierda a derecha: diagnostica la causa, prueba los tres arreglos internos y solo entonces compara las salidas por su valor.",
-                  "La cosecha es un valor actual: 15, 12, 9 y 6 descontados al 10% dan 34,4, como en el VAN (5.4.1)."],
-            figs=[dict(t="El cálculo: vender, cosechar o liquidar una división", fig=fig_restr_calc(),
-                       cap="Ejemplo resuelto de esta unidad: descontar la caja de la cosecha año a año y compararla con la oferta y con el valor de los activos.",
-                       side=["La caja de cada año se divide entre 1,1 elevado a su año: 8 / 1,1 + 6 / 1,1² + 6 / 1,1³ = 16,7.",
-                             "Cuando dos salidas están tan cerca, revisa las estimaciones: la oferta de un comprador es segura, la caja de la cosecha no."]),
-                  dict(t="De la causa de las pérdidas al remedio", fig=fig_restr_causes(),
-                       cap="Cada causa que enumera el curso, con el tipo de reestructuración que le corresponde.",
-                       side=["Las filas azules suelen arreglarse dentro de la empresa; las rojas suelen acabar en abandono.",
-                             "Una caída estructural de la demanda es la fase de declive del ciclo de vida: cosechar o vender pronto (6.6.1)."])],
-            cap="Del diagnóstico a la decisión: arreglar lo que se pueda arreglar; si no, comparar las tres salidas y quedarse con la de mayor valor.",
-            how=[
-                "Empieza por el diagnóstico: ¿por qué pierde dinero el negocio? El curso enumera la dirección poco eficiente, el exceso de crecimiento, una "
-                "estrategia competitiva inadecuada, los altos costes, los nuevos competidores y los cambios estructurales de la demanda. Las cuatro primeras "
-                "suelen poder arreglarse por dentro; las dos últimas, a menudo no.",
-                "Arreglar por dentro: la reestructuración de activos vende los improductivos; la de capital cambia el mix de deuda y fondos propios (añadiendo "
-                "deuda o capital); la de gestión cambia el equipo directivo, la estructura y las líneas de reporte. La reorganización de Disney en 2023 en tres "
-                "segmentos (Disney Entertainment, ESPN y Parks, Experiences and Products), con unos 7.000 despidos, es una reestructuración de gestión y de costes.",
-                "Abandonar: <b>venta</b> (una OPV, una venta a otra empresa o al equipo directivo en un MBO), <b>cosecha</b> (dejar de invertir, precios "
-                "agresivos y sacar la caja antes de cerrar) o <b>liquidación</b> (vender los activos). Elige la que más valga: en la figura un comprador "
-                "ofrece 40 M€, la cosecha da 15 M€, 12 M€, 9 M€ y 6 M€ en cuatro años, un valor actual al 10% de 13,6 + 9,9 + 6,8 + 4,1 = 34,4 M€, y los "
-                "activos se venden por 25 M€. Vender.",
-                "En el caso: diagnostica la causa, di si puede arreglarse por dentro y con qué tipo de reestructuración, y si no, compara las tres salidas con "
-                "números. Añade el lado de las personas (Unidad 10): anunciar pronto la salida protege el precio de venta, pero exige un plan para la plantilla "
-                "y los clientes.",
+            kp="La reestructuración es lo contrario del crecimiento: la empresa redefine su campo de actividad cuando un negocio destruye valor. "
+               "Primero diagnostica por qué, después intenta arreglar el negocio por dentro reestructurando sus <b>activos</b>, su <b>capital</b> "
+               "o su <b>gestión</b>; si no basta, opta por el abandono mediante <b>venta</b>, <b>cosecha</b> o <b>liquidación</b>, la que más "
+               "valga.",
+            fig=B.fig_restr_frame("es"),
+            ft="El marco: diagnosticar, arreglar dentro o salir por el mayor valor",
+            side=["Lee de izquierda a derecha: la causa decide si el negocio se puede arreglar dentro, y solo cuando no se puede se comparan las "
+                  "tres salidas por el valor de cada una."],
+            cap="Del diagnóstico a la decisión, dibujado sin cifras: el caso de abajo muestra cada remedio y cada salida en un mismo grupo.",
+            pts=[
+                ("Diagnosticar la causa", "Los detonantes son las pérdidas o un negocio sin sinergias con el resto del grupo, pero el remedio "
+                 "depende de la causa. El curso cita la gestión ineficiente, un crecimiento por encima de la capacidad de la empresa, una "
+                 "estrategia competitiva equivocada, los costes altos, los rivales nuevos y una caída estructural de la demanda. Las cuatro "
+                 "primeras suelen poder arreglarse dentro; las dos últimas cambian el propio sector y a menudo piden una salida, como en la fase "
+                 "de declive del ciclo de vida (6.6.1)."),
+                ("Reestructurar activos y capital", "La reestructuración de activos vende o cierra los activos improductivos y recorta la base de "
+                 "costes, para que el negocio conserve solo lo que gana su coste de capital. La de capital cambia la mezcla de deuda y fondos "
+                 "propios: más fondos propios cuando la deuda pesa demasiado, más deuda cuando un negocio sólido puede soportarla. Ambas reparan las "
+                 "cifras pero no la razón por la que fallaron, así que no bastan si la causa era la estrategia o el mercado."),
+                ("Reestructurar la gestión", "La reestructuración de la gestión cambia el equipo directivo, la estructura y las líneas de reporte: "
+                 "quién controla cada presupuesto y quién responde de cada resultado. Es el remedio cuando la causa es una gestión ineficiente o una "
+                 "estructura que ya no encaja con la estrategia, la idea de que la estructura sigue a la estrategia (10.3.1). Es también el cambio "
+                 "más difícil, porque mueve poder y puestos de trabajo, y necesita la gestión del cambio de 10.4.1."),
+                ("Salir: venta, cosecha o liquidación", "La venta pasa el negocio a quien lo valora más: otra empresa, el público mediante una "
+                 "oferta pública de venta (OPV) o sus directivos en una compra por la dirección. La cosecha deja de invertir, fija precios para "
+                 "sacar el máximo de caja y deja que el negocio encoja antes de cerrarlo. La liquidación vende los activos uno a uno. La cosecha no "
+                 "rescata nada: saca la caja durante la caída y puede acelerar el declive."),
+                ("Elegir el mayor valor", "Las salidas se comparan como valores en la misma fecha: el precio de venta hoy, el valor actual de la caja "
+                 "de la cosecha (5.4.1) y lo que se obtiene por los activos. Elige el mayor, pero revisa las estimaciones cuando dos estén cerca, "
+                 "porque la oferta de un comprador es segura y la caja de la cosecha no, y comprueba qué da la unidad al resto del grupo: clientes "
+                 "compartidos, capacidad o una marca pueden irse con ella."),
             ],
-            trap="La cosecha no rescata un negocio: lo deja encoger a propósito mientras saca la caja, y puede acelerar el declive. Y la unidad con pérdidas no "
-                 "siempre es la que hay que dejar: comprueba antes si da a las demás sinergias (clientes compartidos, capacidad) que desaparecerían con ella.",
-            more='<div class="tbl"><table><thead><tr><th>Salida</th><th>Formas</th><th>Encaja cuando</th><th>Ejemplo</th></tr></thead><tbody>'
-                 "<tr><td>Venta</td><td>OPV, venta a otra empresa, venta al equipo directivo (MBO)</td><td>Alguien valora el negocio más que tú</td><td>El negocio de PC de IBM a Lenovo, 2005</td></tr>"
-                 "<tr><td>Cosecha</td><td>Sin inversión nueva, precios agresivos, sacar la caja antes de liquidar</td><td>Clientes fieles, declive lento, sin comprador</td><td>La liquidación de Chevrolet antes de dejar Europa, 2015</td></tr>"
-                 "<tr><td>Liquidación</td><td>Vender los activos uno a uno</td><td>Sin comprador y sin caja que cosechar</td><td>El último recurso</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Reestructurar activos (vender los improductivos), capital (mix de deuda y fondos propios) o gestión (equipo, estructura, líneas de reporte).",
-                "Abandonar mediante venta (OPV, venta a otra empresa, MBO), cosecha (sin inversión, sacar la caja) o liquidación; elegir el mayor valor: venta 40 M€ &gt; VA de la cosecha 34,4 M€ &gt; liquidación 25 M€."],
+            how=["En un caso, nombra la causa de las pérdidas con las pruebas del caso, di si puede arreglarse dentro y con qué tipo de "
+                 "reestructuración y, si no, valora las tres salidas y recomienda la mayor. Añade la parte de las personas: anunciar pronto una "
+                 "salida protege el precio, pero exige un plan para la plantilla y los clientes."],
+            case=dict(name="The Walt Disney Company", ctx=[
+                "Después de 2019 Disney afrontó varios problemas a la vez: el streaming perdía dinero cada año mientras Disney+ crecía, el abandono "
+                "de la televisión de pago (cord-cutting) reducía la audiencia de sus canales tradicionales y una reorganización de 2020 había "
+                "alejado las decisiones de presupuesto de quienes hacían los contenidos. Bob Iger volvió como consejero delegado en noviembre de "
+                "2022 y en 2023 reorganizó el grupo en tres segmentos, recortó unos 7.000 empleos y fijó un objetivo de ahorro de 5.500 M$; el "
+                "streaming tuvo su primer beneficio en 2024. Disney también ha salido de negocios: vendió Miramax en 2010, vendió las cadenas "
+                "deportivas regionales de Fox en 2019 por exigencia de los reguladores, cerró el estudio de animación Blue Sky en 2021 y en 2024 "
+                "integró su negocio en la India en una empresa mixta dirigida por Reliance."]),
+            figs=[
+                dict(t="El cálculo: vender, cosechar o liquidar una división", fig=B.calc_harvest("es"),
+                     cap="Ejemplo resuelto 6 de esta unidad: descuenta la caja de la cosecha año a año y compárala con la oferta y con el valor de los activos.",
+                     side=["La caja de cada año se divide por 1,1 elevado a su año: 7,27 + 4,96 + 4,51 = 16,7, algo menos que la oferta de 18 M€, "
+                           "así que vender gana por poco."]),
+                dict(case=True, t="Primero, el diagnóstico: cada problema de Disney después de 2020 pedía un remedio distinto",
+                     fig=B.ex_restr_diag("es"),
+                     cap="Cinco causas de la lista del curso, las pruebas en el caso de Disney y el remedio que eligió.",
+                     side=["Crecimiento desbordado, gestión y costes se arreglaron dentro; el declive de la televisión y los derechos perdidos en "
+                           "la India llevaron a la cosecha y a salir en parte."]),
+                dict(case=True, t="Reestructurar la gestión: en 2023 Disney devolvió los presupuestos a quienes hacen los contenidos",
+                     fig=B.ex_restr_mgmt("es"),
+                     cap="La estructura de Disney antes y después de la reorganización de 2023.",
+                     side=["En 2020 una unidad de distribución aparte decidía adónde iba cada contenido y con qué presupuesto; desde 2023 los "
+                           "líderes de cada segmento controlan ambas cosas."]),
+                dict(case=True, t="Salir: Disney vendió lo que otros valoraban más, cerró Blue Sky y explota sus canales de televisión para sacar caja",
+                     fig=B.ex_restr_exits("es"),
+                     cap="Las salidas de Disney ordenadas por los tres tipos del curso; leer los canales de televisión como una cosecha es una interpretación del caso.",
+                     side=["Cada salida sigue la regla del valor: venta cuando un comprador valoraba la unidad más que Disney, cierre cuando no "
+                           "quedaban ni comprador ni caja."]),
+            ],
+            trap="La cosecha no rescata un negocio: lo deja encoger mientras saca la caja. Y la unidad con pérdidas no siempre es la que hay que "
+                 "dejar: comprueba antes qué aporta al resto del grupo.",
+            sm=["Arreglar dentro: activos, capital o gestión. Salir: venta, cosecha o liquidación, la que más valga.",
+                "Disney 2023: tres segmentos, unos 7.000 empleos y 5.500 M$ de ahorro; vendió Miramax y las cadenas deportivas de Fox y cerró Blue Sky."],
             rule="Diagnostica la causa, arregla lo que se pueda y, si no se puede, sal por el mayor valor.",
         )],
     ),

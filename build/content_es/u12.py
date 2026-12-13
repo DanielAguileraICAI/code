@@ -2,6 +2,7 @@
 combinadas con las herramientas de CODE)."""
 import re
 from svg import Svg as _Svg
+import bilingual.u12 as B
 
 _NB = re.compile(r"(\d) (M€|€|M\b|h\b)")
 
@@ -48,7 +49,7 @@ INTRO = [
     "el tipo, dibuja el árbol y llena cada rama con una herramienta y una cifra.",
     "Todas las plantillas tienen las mismas partes: un <b>árbol de problemas</b> cuyas ramas no se solapan y juntas cubren la pregunta "
     "(MECE), la <b>herramienta de la asignatura</b> que responde a cada rama, las <b>cifras que hay que calcular</b> con los anexos, las "
-    "<b>preguntas típicas de examen</b> y un breve ejemplo resuelto. Termoibérica mezcla tres: entrada en mercados (México, Chile, "
+    "<b>preguntas típicas de examen</b>; cada plantilla se enseña primero, rama a rama, y después se aplica a un caso real y conocido. Termoibérica mezcla tres: entrada en mercados (México, Chile, "
     "Marruecos), fusiones y adquisiciones (la compra de Climas del Norte por 11 M€) y un plan que no da resultados (12.8).",
     "Usa los árboles como esqueleto, no como guion: dos o tres ramas respondidas con cifras del caso y una conclusión puntúan más que "
     "seis ramas nombradas sin datos.",
@@ -82,82 +83,9 @@ SM_BIG = dict(
 
 
 # ------------------------------------------------------------------ figura común: árbol de problemas
-def tree_fig(root, branches, label, rh=56, gap=7, hl=None):
-    """Árbol de problemas: pregunta raíz → ramas → herramienta de la asignatura → cifras que calcular."""
-    n = len(branches)
-    top = 30
-    tot = n * rh + (n - 1) * gap
-    s = Svg(640, top + tot + 8, label)
-    s.text(230, 18, "Rama: qué averiguar", size=10.5, bold=True, color="muted")
-    s.text(402, 18, "Herramienta (apartado)", size=10.5, bold=True, color="blue")
-    s.text(560, 18, "Cifras que calcular", size=10.5, bold=True, color="orange")
-    mid = top + tot / 2
-    s.box(6, mid - 58, 112, 116, root, tone="solid_blue", size=11.5, bold=True)
-    first, last = top + rh / 2, top + (n - 1) * (rh + gap) + rh / 2
-    s.line(118, mid, 130, mid, color="muted", sw=1.3)
-    s.line(130, first, 130, last, color="muted", sw=1.3)
-    for i, (name, sub, tool, num) in enumerate(branches):
-        y = top + i * (rh + gap)
-        cy = y + rh / 2
-        s.arrow(130, cy, 142, cy, color="muted", sw=1.3)
-        s.box(144, y, 172, rh, sub, title=name, tone="orange" if hl == i else "grey", size=10, title_size=10.5)
-        s.arrow(317, cy, 334, cy, color="blue", sw=1.3)
-        s.box(336, y, 132, rh, tool, tone="blue", size=10)
-        s.arrow(469, cy, 484, cy, color="orange", sw=1.3)
-        s.box(486, y, 148, rh, num, tone="orange", size=10)
-    return s.render()
 
 
-def col_label(s, x, y, t, size=10, color="muted"):
-    s.text(x, y, t, size=size, color=color)
-
-
-# ------------------------------------------------------------------ 12.1 entrada en un mercado
-def fig_entry_tree():
-    return tree_fig("¿Debe X entrar en el mercado Y, y cómo?", [
-        ("Mercado", "tamaño, crecimiento, segmentos, regulación", "PESTEL (3.2), tamaño de mercado (3.6), ciclo de vida (6.6)", "€ de mercado = unidades × precio; % de crecimiento anual"),
-        ("Competencia", "quién lidera, cómo reaccionará, sustitutivos", "cinco fuerzas (3.3), grupos estratégicos (3.5)", "cuota de los 3 primeros; nuestro precio frente a los rivales en %"),
-        ("Nuestro encaje", "canales, producto, socios, saber hacer", "VRIO (4.3), distancia CAGE (9.4)", "brechas de capacidades; distancia por país"),
-        ("Economía", "inversión, margen, tiempo hasta el beneficio", "punto muerto (5.2), VAN y plazo de recuperación (5.4)", "cuota de equilibrio = fijos / (margen unitario × unidades del mercado)"),
-        ("Modo de entrada", "crear, comprar, aliarse o licenciar", "modos de entrada (9.3), crear, aliarse o comprar (7.4)", "control frente a compromiso; precio de comprar frente a tiempo ganado"),
-        ("Riesgos", "país, barreras, reacción de los rivales", "PESTEL, DAFO (4.1)", "plazo de recuperación si la cuota es la mitad del plan"),
-    ], "Árbol de problemas de entrada en un mercado: mercado, competencia, encaje, economía, modo de entrada y riesgos, cada uno con su "
-       "herramienta de la asignatura y las cifras que calcular.",
-        hl=3)
-
-
-def fig_entry_numbers():
-    s = Svg(640, 304, "Ejemplo resuelto: dimensionamiento top-down de un mercado de 360 millones de euros; cuotas previstas del 2, 5 y 8 por "
-                      "ciento frente a una cuota de equilibrio del 10 por ciento con filial propia y del 4,2 por ciento con un distribuidor.")
-    s.text(150, 18, "1. Dimensionar el mercado (top-down)", size=11.5, bold=True)
-    rows = [("30 M de hogares", 280, "grey"), ("× 40% en el clima objetivo = 12 M", 256, "grey"),
-            ("× 3% compra una al año = 360.000 unidades", 232, "blue"), ("× 1.000 € = **360 M€ al año**", 208, "solid_blue")]
-    for i, (t, w, tone) in enumerate(rows):
-        s.box(150 - w / 2, 28 + i * 42, w, 34, t, tone=tone, size=10.5)
-    s.box(10, 204, 280, 92, "Unidades de equilibrio = costes fijos / contribución unitaria. Filial propia: 5,4 M€ / 150 € = 36.000 = "
-                            "**10,0%** de 360.000. Distribuidor: 1,5 M€ / 100 € = 15.000 = **4,2%**.", title="2. Cuota de equilibrio",
-          tone="white", size=10.5)
-    s.text(486, 18, "3. Cuota alcanzable frente a necesaria", size=11.5, bold=True)
-    base, k = 226, 15.0
-    s.line(340, base, 520, base, color="muted")
-    for i, v in enumerate([2, 5, 8]):
-        x = 352 + i * 58
-        h = v * k
-        s.rect(x, base - h, 40, h, fill="blue", stroke="blue", rx=3, opacity=0.85)
-        s.text(x + 20, base - h - 5, "%d%%" % v, size=10.5, bold=True)
-        s.text(x + 20, base + 14, "año %d" % (i + 1), size=10, color="muted")
-    y10, y42 = base - 10 * k, base - 4.17 * k
-    s.line(340, y10, 520, y10, color="red", dash="5 3", sw=1.6)
-    s.text(526, y10 - 2, "filial propia", size=10, color="red", anchor="start", bold=True)
-    s.text(526, y10 + 11, "equilibrio 10,0%", size=10, color="red", anchor="start")
-    s.line(340, y42, 520, y42, color="green", dash="5 3", sw=1.6)
-    s.text(526, y42 - 2, "distribuidor", size=10, color="green", anchor="start", bold=True)
-    s.text(526, y42 + 11, "equilibrio 4,2%", size=10, color="green", anchor="start")
-    s.box(340, 248, 292, 48, "Propia, año 3: (28.800 − 36.000) × 150 € = **−1,1 M€**. Distribuidor, año 2: 18.000 × 100 € − 1,5 M€ = "
-                             "**+0,3 M€**.", tone="green", size=10)
-    return s.render()
-
-
+# ------------------------------------------------------------------ mini figures (chapter openers)
 def mini_entry():
     s = Svg(200, 110, "La flecha de una empresa entra en la caja de un mercado; dentro, una barra de cuota que debe superar la marca del "
                       "punto muerto.")
@@ -173,50 +101,6 @@ def mini_entry():
     return s.render()
 
 
-# ------------------------------------------------------------------ 12.2 fusiones y adquisiciones
-def fig_ma_tree():
-    return tree_fig("¿Debe X comprar Y, y a qué precio?", [
-        ("Motivo", "por qué comprar: crecimiento, capacidades, poder de mercado", "Ansoff (7.1), crear, aliarse o comprar (7.4)", "tiempo y coste de lograrlo de forma orgánica"),
-        ("Valor independiente", "el mercado de la empresa objetivo y sus propios resultados", "cinco fuerzas (3.3), BCG/GE (4.5), árbol de rentabilidad (5.1)", "EBITDA × múltiplo del sector; tendencia del margen"),
-        ("Sinergias", "costes: personal, TI, centros, escala; ingresos: venta cruzada, nuevos mercados", "solapamiento de cadenas de valor (4.2), sinergias (7.5)", "VA = sinergia anual después de impuestos / tasa de descuento"),
-        ("Precio y financiación", "precio justo, prima, otros usos de la caja", "VAN (5.4), prima y defensas (7.5)", "precio máximo = independiente + VA sinergias − integración"),
-        ("Riesgos de integración", "cultura, personas, clientes, rivales, autoridad de competencia", "7S (10.2), Lewin (10.4), cinco fuerzas", "parte de las sinergias necesaria para cubrir la prima"),
-    ], "Árbol de problemas de fusiones y adquisiciones: motivo, valor independiente, sinergias, precio y financiación, riesgos de "
-       "integración, cada uno con su herramienta de la asignatura y sus cifras.", hl=3)
-
-
-def fig_ma_numbers():
-    s = Svg(640, 300, "Ejemplo resuelto en cascada: valor independiente 100, más 40 de sinergias de costes y 20 de sinergias de ingresos, "
-                      "menos 12 de costes de integración, da un valor máximo de 148; el precio pagado es 130, así que el comprador crea 18.")
-    s.text(220, 18, "Puente de valor, M€", size=11.5, bold=True)
-    base, k = 250, 1.3
-
-    def Y(v):
-        return base - v * k
-    cols = [("valor\nindependiente", 0, 100, "grey", "100"), ("sinergias\nde costes", 100, 140, "green", "+40"),
-            ("sinergias\nde ingresos", 140, 160, "green", "+20"), ("costes de\nintegración", 148, 160, "red", "−12"),
-            ("valor\nmáximo", 0, 148, "blue", "148"), ("precio\npagado", 0, 130, "orange", "130")]
-    for i, (lab, lo, hi, tone, val) in enumerate(cols):
-        x = 36 + i * 64
-        c = {"grey": "#8a95a8", "green": "#1f7a4d", "red": "#b03a3a", "blue": "#2f5bd3", "orange": "#b8460f"}[tone]
-        s.rect(x, Y(hi), 48, (hi - lo) * k, fill=c, stroke=c, rx=2, opacity=0.85)
-        s.text(x + 24, Y(hi) - 5, val, size=10.5, bold=True)
-        s.text(x + 24, base + 14, lab, size=10, color="muted")
-        if 0 < i < 5:
-            s.line(x - 16, Y(lo if tone != "red" else hi), x, Y(lo if tone != "red" else hi), color="muted", dash="2 2")
-    s.line(30, base, 412, base, color="muted")
-    s.line(340, Y(148), 420, Y(148), color="blue", dash="3 3")
-    s.arrow(414, Y(148), 414, Y(130), color="green", head="both", sw=1.5)
-    s.text(420, Y(140) - 2, "18 M€", size=10.5, color="green", anchor="start", bold=True)
-    s.text(420, Y(140) + 11, "creados", size=10, color="green", anchor="start")
-    s.box(470, 24, 164, 268, "Sinergias de costes: 4 M€ al año después de impuestos / 10% = **40 M€**\n\nSinergias de ingresos: 2 M€ / "
-                             "10% = **20 M€**\n\nIntegración, una sola vez: **−12 M€**\n\nPrecio máximo = 100 + 40 + 20 − 12 = "
-                             "**148 M€**\n\nOferta de 130 M€ (prima del 30%): **18 M€** para el comprador\n\nSolo la mitad de las "
-                             "sinergias de ingresos: **8 M€**", title="El cálculo",
-          tone="white", size=10, align="start", valign="top")
-    return s.render()
-
-
 def mini_ma():
     s = Svg(200, 110, "Dos círculos suman un círculo mayor con sinergias: uno más uno da más de dos solo si el precio es el adecuado.")
     s.circle(28, 48, 22, tone="blue", text="X", size=11, bold=True)
@@ -225,57 +109,6 @@ def mini_ma():
     s.text(110, 53, "=", size=14, bold=True)
     s.circle(156, 48, 34, tone="green", text="X+Y + sinergias", size=9.5, bold=True)
     s.text(100, 95, "precio < valor independiente\n+ sinergias netas", size=9, color="muted")
-    return s.render()
-
-
-# ------------------------------------------------------------------ 12.3 rentabilidad
-def fig_profit_tree():
-    return tree_fig("Los beneficios caen: ¿por qué y cómo arreglarlo?", [
-        ("¿Nosotros o el sector?", "¿sufren también los rivales?", "cinco fuerzas (3.3), benchmarking (4.4), ciclo de vida (6.6)", "nuestro margen frente al del sector; tendencia de la cuota"),
-        ("Ingresos", "clientes × frecuencia × gasto por compra", "árbol de rentabilidad (5.1), penetración de Ansoff (7.1)", "cambio de cada factor y su efecto en €"),
-        ("Costes variables", "materiales, envases, reparto, comisiones, energía", "cadena de valor (4.2), inductores de coste (6.2)", "coste unitario; cada coste en % de las ventas"),
-        ("Costes fijos", "alquiler, personal, amortización, gastos generales", "punto muerto (5.2), GAO (5.3)", "volumen de equilibrio; GAO = contribución / beneficio"),
-        ("Posicionamiento", "qué palancas encajan con cómo competimos", "estrategias genéricas (6.1), Bowman (6.4)", "volumen que necesita una bajada de precio para quedar igual"),
-        ("Inorgánico", "fusionarse o comprar para ganar escala", "sinergias de M&A (7.5)", "sinergias de costes en % de la brecha de beneficio"),
-    ], "Árbol de problemas de rentabilidad: sector o empresa, ingresos, costes variables, costes fijos, posicionamiento y opciones "
-       "inorgánicas.", hl=1)
-
-
-def fig_profit_numbers():
-    s = Svg(640, 300, "Ejemplo resuelto: árbol de rentabilidad con valores del año 1 y del año 2; caen las visitas por cliente y el gasto por "
-                      "visita; puente de beneficio de 3,0 a 1,0 millones de euros.")
-    s.text(196, 16, "Árbol de rentabilidad, M€ (año 1 → año 2)", size=11.5, bold=True)
-    leaves = [("Clientes", "100.000 → 100.000", "grey"), ("Visitas por cliente", "10 → 9", "red"), ("Gasto por visita", "20 € → 19 €", "red"),
-              ("Coste variable por visita", "11 € → 11 €", "grey"), ("Costes fijos", "6,0 M€ → 6,2 M€", "orange")]
-    ys = [28, 74, 120, 192, 238]
-    for (t, v, tone), y in zip(leaves, ys):
-        s.box(250, y, 140, 40, v, title=t, tone=tone, size=10, title_size=10)
-    s.box(122, 70, 104, 50, "20,0 → 17,1", title="Ingresos", tone="red", size=10.5)
-    s.box(122, 211, 104, 50, "17,0 → 16,1", title="Costes", tone="grey", size=10.5)
-    s.box(6, 138, 92, 54, "3,0 → 1,0", title="Beneficio", tone="solid_red", size=11)
-    for (a, kids) in [((226, 95), [48, 94, 140]), ((226, 236), [212, 258]), ((98, 165), [95, 236])]:
-        jx = a[0] + 12
-        s.line(a[0], a[1], jx, a[1], color="muted")
-        s.line(jx, min(kids), jx, max(kids), color="muted")
-        for ky in kids:
-            s.line(jx, ky, (250 if a[0] == 226 else 122), ky, color="muted")
-    s.text(8, 292, "ingresos = 100.000 × 9 × 19 €; variables = 900.000 visitas × 11 €", size=10, color="muted", anchor="start")
-    # puente
-    s.text(522, 16, "Puente de beneficio, M€", size=11.5, bold=True)
-    base, k = 220, 46.0
-
-    def Y(v):
-        return base - v * k
-    steps = [("año 1", 3.0, 0.0, "blue", "3,0"), ("visitas", 3.0, 2.1, "red", "−0,9"), ("gasto", 2.1, 1.2, "red", "−0,9"),
-             ("fijos", 1.2, 1.0, "red", "−0,2"), ("año 2", 1.0, 0.0, "blue", "1,0")]
-    for i, (lab, hi, lo, tone, val) in enumerate(steps):
-        x = 418 + i * 44
-        c = "#2f5bd3" if tone == "blue" else "#b03a3a"
-        s.rect(x, Y(hi), 32, max((hi - lo) * k, 2), fill=c, stroke=c, rx=2, opacity=0.85)
-        s.text(x + 16, Y(hi) - 5, val, size=10.5, bold=True)
-        s.text(x + 16, base + 14, lab, size=10, color="muted")
-    s.line(410, base, 632, base, color="muted")
-    s.box(410, 244, 222, 40, "1,8 de los 2,0 perdidos es comercial: menos visitas, menos gasto", tone="orange", size=10)
     return s.render()
 
 
@@ -300,50 +133,6 @@ def mini_profit():
     return s.render()
 
 
-# ------------------------------------------------------------------ 12.4 crecimiento
-def fig_growth_tree():
-    return tree_fig("¿Cómo crecemos de A € a B €?", [
-        ("Brecha de crecimiento", "objetivo frente a adonde nos lleva la inercia", "objetivos SMART (2.2)", "brecha = objetivo − base × (1\u00a0+\u00a0g)ⁿ"),
-        ("Dónde crecer", "mismos o nuevos productos, mismos o nuevos mercados", "Ansoff (7.1), tamaño de mercado (3.6)", "tamaño y crecimiento de cada opción"),
-        ("Qué negocios", "dónde poner el dinero", "BCG (4.5), McKinsey/GE (4.6)", "cuota relativa; crecimiento del mercado"),
-        ("Cómo", "orgánico, alianza o adquisición; integrar o diversificar", "métodos (7.4), integración (7.2), modos de entrada (9.3)", "coste, tiempo hasta los ingresos, control"),
-        ("¿Podemos hacerlo?", "capacidades, encaje con el centro (parenting), financiación", "VRIO (4.3), diversificación y parenting (7.3)", "inversión (capex) y VAN por iniciativa"),
-        ("Riesgos y secuencia", "qué primero, qué pasa si falla", "DAFO (4.1)", "€ ponderados por probabilidad = € × probabilidad"),
-    ], "Árbol de problemas de crecimiento: brecha de crecimiento, dónde crecer, qué negocios, cómo, viabilidad y riesgos, con "
-       "herramientas y cifras.", hl=0)
-
-
-def fig_growth_numbers():
-    s = Svg(640, 330, "Ejemplo resuelto: cascada de la brecha de crecimiento desde 200 millones de euros en 2026; la inercia añade 32, la "
-                      "penetración 20, los nuevos productos 25 y los nuevos mercados 21 ponderados por riesgo, hasta 298 frente a un "
-                      "objetivo de 300.")
-    s.text(290, 18, "Cerrar una brecha de crecimiento, M€ (2026 → 2031)", size=11.5, bold=True)
-    base, k = 246, 1.2
-
-    def Y(v):
-        return base - (v - 150) * k
-    cols = [("2026", 150, 200, "#8a95a8", "200"), ("inercia\n3% al año", 200, 232, "#c3ccd9", "+32"),
-            ("penetración", 232, 252, "#2f5bd3", "+20"), ("desarrollo\nde productos", 252, 277, "#2f5bd3", "+25"),
-            ("des. mercados\n30 × 70%", 277, 298, "#b8460f", "+21"), ("plan 2031", 150, 298, "#1f7a4d", "298")]
-    for i, (lab, lo, hi, c, val) in enumerate(cols):
-        x = 40 + i * 84
-        s.rect(x, Y(hi), 56, (hi - lo) * k, fill=c, stroke=c, rx=2, opacity=0.9)
-        s.text(x + 28, Y(hi) - 5, val, size=10.5, bold=True)
-        s.text(x + 28, base + 14, lab, size=10, color="muted")
-        if 0 < i < 5:
-            s.line(x - 28, Y(lo), x, Y(lo), color="muted", dash="2 2")
-    s.line(30, base, 530, base, color="muted")
-    s.text(30, base - 4, "≈", size=12, color="muted", anchor="end")
-    s.line(30, Y(300), 590, Y(300), color="red", dash="5 3", sw=1.5)
-    s.text(632, Y(300) - 4, "objetivo 300 M€", size=10.5, color="red", anchor="end", bold=True)
-    s.text(586, Y(232) + 4, "brecha 68 M€", size=10.5, color="orange", anchor="middle", bold=True)
-    s.arrow(586, Y(232) - 8, 586, Y(300) + 3, color="orange", sw=1.3)
-    s.box(30, 284, 602, 40, "Brecha = 300 − 200 × 1,03⁵ = 300 − 232 = **68 M€**. Opciones: 20 + 25 + 30 × 70% = **66 M€**: faltan "
-                            "2 M€, así que hay que añadir una opción pequeña o aceptar 298 M€. El eje empieza en 150 M€.",
-          tone="white", size=10.5)
-    return s.render()
-
-
 def mini_growth():
     s = Svg(200, 110, "Dos barras: hoy y objetivo; la barra del objetivo se llena con la inercia y tres opciones de Ansoff hasta una línea "
                       "discontinua de objetivo.")
@@ -357,41 +146,6 @@ def mini_growth():
     s.text(184, 34, "Ansoff", size=9, color="blue", anchor="middle", bold=True)
     s.arrow(70, 70, 112, 70, color="fg", sw=1.2)
     s.text(91, 63, "brecha", size=9, color="orange", bold=True)
-    return s.render()
-
-
-# ------------------------------------------------------------------ 12.5 modelos de negocio
-def fig_bm_tree():
-    return tree_fig("¿Modelo A o modelo B?", [
-        ("Lógica de ingresos", "quién paga, con qué frecuencia, cuánto y durante cuánto tiempo", "lienzo BMC (2.6), modelos de negocio digitales (8.1)", "ingresos por cliente y año"),
-        ("Lógica de costes", "captación, plataforma, fijo frente a variable", "economía unitaria (5.5), GAO (5.3)", "CAC; contribución por cliente; coste fijo"),
-        ("Valor del ciclo de vida", "retención y compras repetidas", "economía unitaria (5.5)", "LTV = contribución anual / abandono; LTV/CAC; recuperación"),
-        ("Escala y riesgo", "tamaño de equilibrio, modelo de los rivales, riesgo de plataforma", "cinco fuerzas (3.3), plataformas (8.2)", "clientes de equilibrio = fijos / contribución"),
-        ("Encaje estratégico", "¿encaja con cómo competimos y con lo que hacemos bien?", "estrategias genéricas (6.1), VRIO (4.3)", "capacidades que crear y su coste"),
-    ], "Árbol de comparación de modelos de negocio: lógica de ingresos, lógica de costes, valor del ciclo de vida, escala y riesgo, "
-       "encaje estratégico.", hl=2)
-
-
-def fig_bm_numbers():
-    s = Svg(640, 300, "Ejemplo resuelto: valor del ciclo de vida y coste de captación por cliente para una venta única (180 y 60), una "
-                      "suscripción (576 y 150) y la suscripción con un 40 por ciento de abandono (360 y 150).")
-    s.text(186, 18, "Por cliente: LTV frente a CAC (€)", size=11.5, bold=True)
-    s.legend(110, 40, [("solid_blue", "LTV"), ("solid_orange", "CAC")], size=10)
-    base, k = 236, 0.28
-    groups = [("A: venta única", 180, 60, "3,0×"), ("B: suscripción", 576, 150, "3,8×"), ("B, abandono 40%", 360, 150, "2,4×")]
-    for i, (lab, ltv, cac, r) in enumerate(groups):
-        x = 36 + i * 108
-        for j, (v, c) in enumerate([(ltv, "#2f5bd3"), (cac, "#b8460f")]):
-            s.rect(x + j * 42, base - v * k, 36, v * k, fill=c, stroke=c, rx=2, opacity=0.88)
-            s.text(x + j * 42 + 18, base - v * k - 5, "%d" % v, size=10.5, bold=True)
-        s.text(x + 39, base + 14, lab, size=10, color="muted")
-        s.pill(x + 39, base + 22, "LTV/CAC " + r, tone="green" if r != "2,4×" else "red", size=10, anchor="middle")
-    s.line(28, base, 356, base, color="muted")
-    s.box(372, 30, 262, 262, "**A**: 600 € × 30% = 180 €, una vez; CAC 60 € → LTV/CAC = 3,0; la caja vuelve con la venta.\n\n"
-                             "**B**: 20 € × 12 × 60% = 144 € al año; abandono del 25% → LTV = 144 / 0,25 = 576 €; CAC 150 € → 3,8; "
-                             "recuperación en 150 / 12 = 12,5 meses.\n\n**Punto muerto de B**: plataforma de 3 M€ / 144 € = 20.833 "
-                             "suscriptores.\n\n**Estrés**: abandono del 40% → LTV = 144 / 0,4 = 360 € → 2,4.", title="El cálculo",
-          tone="white", size=10, align="start", valign="top", pad=12)
     return s.render()
 
 
@@ -410,43 +164,6 @@ def mini_bm():
     return s.render()
 
 
-# ------------------------------------------------------------------ 12.6 operaciones
-def fig_ops_tree():
-    return tree_fig("¿Cómo reducimos costes o servimos mejor?", [
-        ("Demanda y pedidos", "clientes, volumen de pedidos, picos", "árbol de rentabilidad (5.1), tamaño de mercado (3.6)", "unidades por periodo; pico frente a media"),
-        ("Aprovisionamiento", "proveedores: cuántos y dónde; precio, calidad, disponibilidad", "poder de los proveedores (3.3), fabricar o comprar (7.2)", "peso de cada insumo en el coste de las ventas; ahorro al renegociar"),
-        ("Producción", "capacidad, eficiencia, envasado", "cadena de valor (4.2), inductores de coste (6.2)", "OEE = disponibilidad × rendimiento × calidad"),
-        ("Distribución", "transporte propio o externalizado; almacenaje; última milla", "costes de transacción (7.2), cadena de valor (4.2)", "coste por entrega; días de stock; % de daños"),
-        ("Nivel de servicio", "plazo de entrega, defectos, reclamaciones", "procesos del CMI (10.7)", "plazo de entrega; reclamaciones por cada 100; tasa de servicio"),
-    ], "Árbol de la cadena de suministro y las operaciones: demanda, aprovisionamiento, producción, distribución y nivel de servicio, con "
-       "herramientas y cifras.", hl=2)
-
-
-def fig_ops_numbers():
-    s = Svg(640, 270, "Ejemplo resuelto: cascada del OEE de 8.000 horas planificadas a 6.800 horas en marcha (disponibilidad del 85 por "
-                      "ciento), 5.440 horas efectivas (rendimiento del 80 por ciento) y 5.168 horas buenas (calidad del 95 por ciento): "
-                      "OEE del 64,6 por ciento.")
-    s.text(250, 18, "Adónde van las horas planificadas (cascada del OEE)", size=11.5, bold=True)
-    x0, W = 122, 260
-    rows = [("Tiempo planificado", 8000, None, "100%"), ("Disponibilidad 85%", 6800, "−1.200 h paradas, cambios de formato", "85%"),
-            ("Rendimiento 80%", 5440, "−1.360 h ciclos lentos", "68%"), ("Calidad 95%", 5168, "−272 h desechos, reprocesos", "64,6%")]
-    prev = 8000
-    for i, (lab, v, loss, pct) in enumerate(rows):
-        y = 32 + i * 50
-        w = W * v / 8000
-        s.text(x0 - 8, y + 16, lab, size=10.5, anchor="end", bold=True)
-        s.rect(x0, y, w, 30, fill="#2f5bd3" if i < 3 else "#1f7a4d", stroke="none", rx=3, opacity=0.88)
-        s.text(x0 + 8, y + 19, "%s h; %s" % (_n(v), pct), size=10.5, color="white", anchor="start", bold=True)
-        if loss:
-            lw = W * (prev - v) / 8000
-            s.rect(x0 + w, y, lw, 30, fill="red_s", stroke="red", rx=2, dash="3 2")
-            s.text(x0 + W + 8, y + 19, loss, size=10, color="red", anchor="start")
-        prev = v
-    s.box(122, 232, 510, 32, "OEE = 0,85 × 0,80 × 0,95 = **64,6%**. Rendimiento al 90% → 72,7%: **+12,5%** de producción buena, sin "
-                             "línea nueva.", tone="green", size=10.5)
-    return s.render()
-
-
 def mini_ops():
     s = Svg(200, 110, "Cadena de suministro de cuatro pasos (compra, fábrica, almacén, entrega) con un OEE del 65 por ciento bajo la "
                       "fábrica.")
@@ -459,46 +176,6 @@ def mini_ops():
     s.text(74, 74, "OEE 65%", size=10, color="orange", bold=True)
     s.text(74, 88, "D × R × C", size=9, color="muted")
     s.text(100, 16, "coste; tiempo; calidad por paso", size=9, color="muted")
-    return s.render()
-
-
-# ------------------------------------------------------------------ 12.7 lanzamiento
-def fig_launch_tree():
-    return tree_fig("¿Debemos lanzar X, y cómo?", [
-        ("Problema y cliente", "quién tiene el problema; cuánto paga hoy por resolverlo", "propuesta de valor, Lean Canvas (2.6)", "% de entrevistas con el problema; DAP"),
-        ("Tamaño de mercado", "TAM, SAM, SOM", "tamaño de mercado (3.6)", "SOM en € en el año 3"),
-        ("Producto y ventaja", "funciones, sustitutivos, por qué nosotros", "ERRC del océano azul (6.5), estrategias genéricas (6.1)", "precio frente a sustitutivos; € que ahorra el cliente"),
-        ("Economía unitaria", "CAC, LTV, punto muerto, caja", "economía unitaria (5.5), punto muerto (5.2)", "clientes de equilibrio; meses de caja"),
-        ("Salida al mercado", "primer segmento, canal, socios", "canales del lienzo BMC (2.6), modos de entrada (9.3)", "CAC por canal"),
-        ("Validar", "MVP, métrica, regla para pivotar", "Lean Startup (2.5)", "umbral para perseverar, iterar o pivotar"),
-    ], "Árbol de problemas de lanzamiento: problema y cliente, tamaño de mercado, ventaja del producto, economía unitaria, salida al "
-       "mercado y validación.", hl=5)
-
-
-def fig_launch_numbers():
-    s = Svg(640, 296, "Ejemplo resuelto: TAM de 720 millones de euros, SAM de 288 y SOM de 5,8 en el año 3, con un punto muerto de 8.000 "
-                      "comercios; ciclo crear-medir-aprender con umbrales para perseverar, iterar o pivotar.")
-    s.text(160, 18, "Dimensionarlo: TAM → SAM → SOM", size=11.5, bold=True)
-    s.rect(8, 28, 304, 232, fill="grey", stroke="line", rx=10)
-    s.text(18, 46, "TAM: 1,2 M comercios × 600 € al año = 720 M€", size=10.5, anchor="start", bold=True)
-    s.rect(24, 62, 272, 182, fill="blue_s", stroke="blue", rx=10)
-    s.text(34, 80, "SAM: 40% con datáfono y venta online", size=10.5, anchor="start", bold=True, color="blue")
-    s.text(34, 94, "= 480.000 comercios = 288 M€", size=10.5, anchor="start", color="blue")
-    s.rect(40, 110, 240, 120, fill="green_s", stroke="green", rx=10)
-    s.text(52, 130, "SOM, año 3: 2% del SAM", size=10.5, anchor="start", bold=True, color="green")
-    s.text(52, 145, "= 9.600 comercios = 5,8 M€", size=10.5, anchor="start", color="green")
-    s.text(52, 172, "Punto muerto: 2,4 M€ fijos / 300 €", size=10.5, anchor="start", color="red", bold=True)
-    s.text(52, 187, "de contribución = 8.000 comercios", size=10.5, anchor="start", color="red")
-    s.text(52, 210, "El SOM lo supera en 1.600 (un 20%)", size=10.5, anchor="start", color="fg")
-    s.text(160, 282, "Planifica con el SOM, nunca con el TAM", size=10.5, color="muted", italic=True)
-    s.text(478, 18, "Probarlo: crear → medir → aprender", size=11.5, bold=True)
-    s.box(330, 32, 140, 62, "MVP para 200 comercios piloto, 3 meses", title="Crear", tone="blue", size=10)
-    s.box(492, 112, 140, 62, "prueba gratuita → conversión a pago; abandono mensual", title="Medir", tone="blue", size=10)
-    s.box(330, 192, 140, 74, "≥8% perseverar\n4–8% iterar\n<4% pivotar", title="Aprender", tone="orange", size=10)
-    s.arrow(471, 63, 540, 110, color="fg", sw=1.5, curve=-14)
-    s.arrow(540, 176, 472, 226, color="fg", sw=1.5, curve=-14)
-    s.arrow(400, 190, 400, 96, color="fg", sw=1.5)
-    s.text(406, 147, "siguiente ciclo", size=10, color="muted", anchor="start")
     return s.render()
 
 
@@ -517,43 +194,6 @@ def mini_launch():
     return s.render()
 
 
-# ------------------------------------------------------------------ 12.8 reconducción
-def fig_turn_tree():
-    return tree_fig("El plan no da resultados: ¿por qué y qué hacemos ahora?", [
-        ("¿Dónde está la brecha?", "real frente a plan por unidad, producto, país", "leer los anexos (1.4), formulación × implantación (10.1)", "cumplimiento en %, margen por unidad, peso sobre el total"),
-        ("¿Estrategia errónea?", "¿encaja la estrategia con el mercado?", "cinco fuerzas (3.3), matriz de internacionalización (9.2)", "diferencia de precio frente a los rivales; pruebas de demanda"),
-        ("¿Ejecución errónea?", "estructura, sistemas, personas, estilo", "7S (10.2), estructura (10.3), liderazgo (10.5)", "plazo de entrega, rotación, reclamaciones, retrasos en las decisiones"),
-        ("Solución", "cambiar la estrategia, la organización, el modo, o salir", "Lewin (10.4), modos de entrada (9.3), abandono (7.6)", "un nuevo objetivo creíble; coste de salir frente a quedarse"),
-        ("Control", "cómo sabrá el consejo que funciona", "sistemas de control (10.6), CMI (10.7)", "de 5 a 8 KPI con metas; una regla de salida"),
-    ], "Árbol de problemas de reconducción: dónde está la brecha, estrategia errónea, ejecución errónea, solución y control, con "
-       "herramientas y cifras.", hl=2)
-
-
-def fig_turn_numbers():
-    s = Svg(640, 334, "Termoibérica como reconducción: cuatro etapas (diagnóstico, causa, solución y control) con las cifras del caso; "
-                      "debajo, una decisión por país: arreglar México, arreglar Chile, renegociar o salir de Marruecos.")
-    stages = [
-        ("1. ¿Dónde está la brecha?", "exterior 21 M€ frente a 42 M€ de plan (50%); México 52%, Chile 68%, Marruecos 28%; margen exterior −8,4%", "resultado: brecha localizada"),
-        ("2. ¿Por qué? (7S)", "estrategia nunca elegida; bonus por unidades; líder a tiempo parcial; 57 instaladores fuera frente a 1.400 en casa", "resultado: causas de fondo"),
-        ("3. Solución", "transnacional: una plataforma, gamas locales; división internacional; plan de Lewin; empresa mixta renegociada", "resultado: decisiones"),
-        ("4. Control (CMI)", "KPI adelantados (instaladores, plazo de entrega, reclamaciones) + margen; regla de salida por país", "resultado: cómo lo sabremos"),
-    ]
-    for i, (t, d, o) in enumerate(stages):
-        x = 6 + i * 158
-        s.box(x, 10, 146, 140, d, title=t, tone="solid_blue" if i == 0 else "blue", size=10.5)
-        s.text(x + 73, 168, o, size=10, color="blue", italic=True)
-        if i:
-            s.arrow(x - 11, 80, x - 1, 80, color="fg", sw=1.6)
-    s.text(320, 196, "Decisión por país: arreglar, cambiar el modo o salir", size=11.5, bold=True)
-    ctry = [("México: arreglar el producto", "52% del plan, −8,5%: producto equivocado. Gama de frío en la plataforma; estudiar el montaje regional; seguir si el margen es ≥0 en 2028", "orange"),
-            ("Chile: arreglar el servicio", "68% del plan, −3,2%: el producto encaja, el servicio falla. Repuestos en Santiago, academia de instaladores; plazo de entrega ≤4 semanas", "green"),
-            ("Marruecos: renegociar o salir", "28% del plan, −21%: conflicto con el socio. Equipo básico con la marca del socio y un royalty, o salir y exportar", "red")]
-    for i, (t, d, tone) in enumerate(ctry):
-        x = 6 + i * 212
-        s.box(x, 206, 204, 122, d, title=t, tone=tone, size=10.5)
-    return s.render()
-
-
 def mini_turn():
     s = Svg(200, 110, "Cuatro flechas en fila: brecha, 7S, cambio, CMI.")
     labels = [("brecha", "#2f5bd3"), ("7S", "#2f5bd3"), ("cambio", "#1f7a4d"), ("CMI", "#1f7a4d")]
@@ -567,404 +207,114 @@ def mini_turn():
     return s.render()
 
 
-# ------------------------------------------------------------------ diapositivas de apoyo (cálculos resueltos)
-BLUE_C, GREEN_C, ORANGE_C, RED_C, GREY_C = "#2f5bd3", "#1f7a4d", "#b8460f", "#b03a3a", "#8a95a8"
-
-
-def fig_entry_modes():
-    s = Svg(640, 300, "Beneficio por año de cada modo de entrada con cuotas del 2, 5 y 8 por ciento de un mercado de 360.000 unidades: la "
-                      "filial propia pierde 4,32, 2,70 y 1,08 millones de euros; el distribuidor pierde 0,78 y después gana 0,30 y 1,38.")
-    s.box(8, 8, 196, 40, "unidades = cuota × 360.000 al año", tone="grey", size=10.5)
-    s.box(222, 8, 196, 40, "**Filial propia**: unidades × 150 € − 5,4 M€", tone="blue", size=10.5)
-    s.box(436, 8, 196, 40, "**Distribuidor**: unidades × 100 € − 1,5 M€", tone="green", size=10.5)
-    s.legend(40, 76, [("solid_blue", "filial propia"), ("solid_green", "distribuidor")], size=10)
-    y0, k = 124, 22.0
-    data = [("año 1 (2%)", "7.200 unidades", -4.32, -0.78), ("año 2 (5%)", "18.000 unidades", -2.70, 0.30),
-            ("año 3 (8%)", "28.800 unidades", -1.08, 1.38)]
-    for i, (yr, un, a, b) in enumerate(data):
-        cx = 40 + 113 * i + 56
-        for j, (v, c) in enumerate([(a, BLUE_C), (b, GREEN_C)]):
-            x = cx - 37 + j * 40
-            h = abs(v) * k
-            top = y0 - h if v > 0 else y0
-            s.rect(x, top, 34, max(h, 1.5), fill=c, stroke=c, rx=2, opacity=0.88)
-            s.text(x + 17, (top - 5) if v > 0 else (y0 + h + 13), _n(v, 2, sign=True), size=10, bold=True)
-        s.text(cx, 250, yr, size=10, bold=True)
-        s.text(cx, 263, un, size=10, color="muted")
-    s.line(36, y0, 384, y0, color="muted")
-    s.text(40, 288, "Punto muerto: propia 36.000 unidades (10,0%), distribuidor 15.000 (4,2%)", size=10, color="muted", anchor="start")
-    s.box(400, 62, 232, 200, "Propia: 7.200 × 150 − 5,4 M = **−4,32**; después −2,70 y −1,08: **−8,1** en tres años.\n\n"
-                             "Distribuidor: 7.200 × 100 − 1,5 M = **−0,78**; después +0,30 y +1,38: **+0,9**.\n\n"
-                             "La propia supera al distribuidor solo por encima de (5,4 − 1,5) M€ / (150 € − 100 €) = **78.000 unidades, "
-                             "un 21,7% de cuota**: el control tiene un precio.", title="Tres años, M€", tone="white", size=10,
-          align="start", valign="top")
-    return s.render()
-
-
-def fig_entry_shop():
-    s = Svg(640, 264, "Punto muerto de una tienda de panadería-cafetería en Portugal: 6 euros por 60 por ciento son 3,60 de contribución "
-                      "por ticket; 300.000 de costes fijos entre 3,60 son 83.333 tickets al año, 232 al día, el 89 por ciento de los 260 "
-                      "que vende una tienda española madura.")
-    steps = [("Contribución por ticket", "6 € × 60% = **3,60 €**"), ("Tickets al año", "300.000 € / 3,60 € = **83.333**"),
-             ("Tickets al día", "83.333 / 360 días = 231,5, así que **232**"), ("Frente a España", "232 / 260 = **89%** de una tienda madura")]
-    for i, (t, b) in enumerate(steps):
-        x = 8 + i * 162
-        s.box(x, 12, 138, 62, b, title=t, tone="orange" if i == 3 else "blue", size=10.5, title_size=10.5)
-        if i:
-            s.arrow(x - 23, 43, x - 1, 43, color="fg", sw=1.4)
-    X = lambda v: 40 + v * 560 / 300.0
-    s.rect(X(0), 112, X(232) - X(0), 28, fill="red_s", stroke="red", rx=0)
-    s.rect(X(232), 112, X(300) - X(232), 28, fill="green_s", stroke="green", rx=0)
-    s.text((X(0) + X(232)) / 2, 126, "por debajo de 232 tickets al día la tienda pierde dinero", size=10.5, color="red", bold=True,
-           valign="middle")
-    s.text((X(260) + X(300)) / 2, 126, "beneficio", size=10.5, color="green", bold=True, valign="middle")
-    s.line(X(232), 98, X(232), 146, color="fg", sw=1.6)
-    s.line(X(260), 98, X(260), 146, color="green", sw=1.6, dash="4 2")
-    s.text(X(232) - 4, 106, "punto muerto 232", size=10.5, anchor="end", bold=True)
-    s.text(X(260) + 4, 106, "España madura: 260", size=10.5, anchor="start", bold=True, color="green")
-    for v in (0, 100, 200, 300):
-        s.text(X(v), 158, "%d" % v, size=10, color="muted")
-    s.text(X(100) + 50, 158, "tickets al día por tienda", size=10, color="muted", anchor="start")
-    s.text((X(232) + X(260)) / 2, 174, "28 tickets de margen (11%)", size=10, color="orange", bold=True)
-    s.box(8, 192, 624, 64, "Ajustado: una marca que nadie conoce en Portugal debe llegar al 89% de una tienda española madura desde el "
-                           "primer día. Abrir primero 5 tiendas en Lisboa, o franquiciar (el socio asume los 300.000 €), y decidir si se "
-                           "sigue según los tickets diarios a los seis meses.",
-          title="Qué significa", tone="green", size=10.5)
-    return s.render()
-
-
-def fig_ma_premium():
-    s = Svg(640, 290, "Prueba de la prima: el valor independiente es 20 por 8, 160 millones de euros, así que un precio de 200 millones lleva "
-                      "una prima de 40; unas sinergias de 5 millones al año valen 37,5 después de impuestos y 31,5 netas de integración; "
-                      "la prima las supera en 8,5.")
-    s.text(108, 16, "Lo que pide el vendedor", size=11, bold=True, color="orange")
-    s.text(324, 16, "Lo que crea la operación", size=11, bold=True, color="green")
-    s.box(8, 26, 200, 54, "EBITDA 20 M€ × 8 = **160 M€**", title="Valor independiente", tone="grey", size=10.5)
-    s.box(8, 100, 200, 54, "200 M€ − 160 M€ = **40 M€** (25%)", title="Prima pedida", tone="orange", size=10.5)
-    s.arrow(108, 81, 108, 99, color="fg", sw=1.4)
-    s.box(224, 26, 200, 54, "5 M€ × (1 − 25% de impuestos) = **3,75 M€** al año", title="Sinergias tras impuestos", tone="grey",
-          size=10.5)
-    s.box(224, 100, 200, 54, "3,75 / 10% = 37,5 M€; − 6 M€ de integración = **31,5 M€**", title="Valor actual, neto", tone="green",
-          size=10.5)
-    s.arrow(324, 81, 324, 99, color="fg", sw=1.4)
-    base, k = 154, 3.0
-    for x, v, c, lab in [(452, 40, RED_C, "prima"), (530, 31.5, GREEN_C, "sinergias netas")]:
-        s.rect(x, base - v * k, 52, v * k, fill=c, stroke=c, rx=2, opacity=0.88)
-        s.text(x + 26, base - v * k + 16, "%s M€" % _g(v), size=10.5, color="white", bold=True)
-        s.text(x + 26, base + 14, lab, size=10, color="muted")
-    s.line(444, base, 596, base, color="muted")
-    s.line(505, base - 120, 614, base - 120, color="red", dash="3 2")
-    s.line(583, base - 94.5, 614, base - 94.5, color="red", dash="3 2")
-    s.arrow(608, base - 119, 608, base - 95.5, color="red", head="both", sw=1.3)
-    s.text(602, base - 103, "8,5 M€", size=10.5, color="red", anchor="end", bold=True)
-    s.box(8, 180, 308, 102, "Prima de 40 M€ > sinergias netas de 31,5 M€: a 200 M€ el comprador entrega al vendedor **8,5 M€ más** de "
-                           "lo que crea la operación. La prima consume 40 / 31,5 = **127%** de las sinergias netas (por encima del 100% "
-                           "se destruye valor).",
-          title="Veredicto", tone="red", size=10.5)
-    s.box(324, 180, 308, 102, "Precio máximo = 160 + 31,5 = **191,5 M€**: negociar por debajo o retirarse. En el puente de valor la prima "
-                             "consumía 30 / 48 = 62,5% de las sinergias netas y el comprador se quedaba 18 M€.", title="Regla",
-          tone="green", size=10.5)
-    return s.render()
-
-
-def fig_price_cut():
-    s = Svg(640, 290, "Comprobación de una bajada de precio: a 20 euros por visita con 11 de coste variable la contribución es 9; tras una "
-                      "bajada del 10 por ciento es 7, así que las visitas deben subir un 28,6 por ciento para mantener la misma "
-                      "contribución; con un margen del 45 por ciento, bajadas del 5, 10, 20 y 30 por ciento necesitan un 12,5, 28,6, 80 "
-                      "y 200 por ciento más de volumen.")
-    s.box(8, 10, 290, 54, "variable 11 € → contribución de **9 €** por visita (45%)", title="Antes: 20 € por visita", tone="blue",
-          size=10.5)
-    s.box(8, 84, 290, 54, "variable 11 € → contribución de **7 €** por visita", title="Tras una bajada del 10%: 18 € por visita",
-          tone="orange", size=10.5)
-    s.box(8, 158, 290, 62, "1,0 M de visitas × 9 € = 9,0 M€ hoy; 9,0 M€ / 7 € = 1,29 M de visitas: 9 / 7 − 1 = **+28,6%**",
-          title="Visitas necesarias para quedar igual", tone="red", size=10.5)
-    s.arrow(153, 65, 153, 83, color="fg", sw=1.4)
-    s.arrow(153, 139, 153, 157, color="fg", sw=1.4)
-    s.text(320, 24, "Visitas extra según la bajada de precio (margen 45%)", size=10.5, bold=True, anchor="start")
-    s.hbars(320, 40, 312, [("bajada 5%", 12.5, "orange"), ("bajada 10%", 28.6, "red"), ("bajada 20%", 80, "red"),
-                           ("bajada 30%", 200, "red")],
-            bar_h=18, gap=9, label_w=70, vmax=200, fmt=_F(pre="+", g=True), unit="%", size=10.5)
-    s.text(320, 160, "volumen necesario = m / (m − bajada) − 1, con m = 45%", size=10.5, color="blue", anchor="start", bold=True)
-    s.text(320, 178, "bajada del 10%: 0,45 / 0,35 − 1 = 28,6%", size=10.5, color="muted", anchor="start")
-    s.box(8, 236, 624, 46, "Antes de recomendar una bajada de precio, pregúntate si las visitas pueden subir de verdad un 29%; si los "
-                           "rivales igualan la bajada, no subirán y el margen simplemente desaparece.", tone="white", size=10.5)
-    return s.render()
-
-
-def fig_dol_check():
-    s = Svg(640, 252, "Exposición a una caída de las ventas: unos ingresos de 50 millones de euros se dividen en costes variables 30, fijos "
-                      "15 y beneficio 5; una caída del volumen del 10 por ciento deja 27, 15 y 3. GAO de 4, ingresos de equilibrio de 37,5 "
-                      "millones, margen de seguridad del 25 por ciento.")
-    x0, k = 120, 6.4
-    rows = [("Hoy", 30, 15, 5, "ingresos 50 M€"), ("Volumen −10%", 27, 15, 3, "ingresos 45 M€")]
-    for i, (lab, v, f, p, tot) in enumerate(rows):
-        y = 16 + i * 46
-        s.text(x0 - 8, y + 15, lab, size=10.5, anchor="end", bold=True, valign="middle")
-        s.rect(x0, y, v * k, 30, fill=ORANGE_C, stroke="white", rx=0, opacity=0.88)
-        s.rect(x0 + v * k, y, f * k, 30, fill=BLUE_C, stroke="white", rx=0, opacity=0.88)
-        s.rect(x0 + (v + f) * k, y, p * k, 30, fill=GREEN_C, stroke="white", rx=0, opacity=0.88)
-        s.text(x0 + v * k / 2, y + 15, "variables %s M€" % _g(v), size=10.5, color="white", bold=True, valign="middle")
-        s.text(x0 + (v + f / 2) * k, y + 15, "fijos 15 M€", size=10.5, color="white", bold=True, valign="middle")
-        s.text(x0 + (v + f + p) * k + 6, y + 15, "beneficio %s M€; %s" % (_g(p), tot), size=10.5, color="green", bold=True,
-               anchor="start", valign="middle")
-    cards = [("GAO", "contribución / beneficio = 20 / 5 = **4**: volumen −10% → beneficio **−40%** (de 5 M€ a 3 M€)", "blue"),
-             ("Ingresos de equilibrio", "fijos / margen de contribución = 15 / 40% = **37,5 M€**", "grey"),
-             ("Margen de seguridad", "(50 − 37,5) / 50 = **25%**, que es 1 / GAO: una caída del 25% elimina el beneficio", "orange")]
-    for i, (t, b, tone) in enumerate(cards):
-        s.box(8 + i * 210, 118, 204, 78, b, title=t, tone=tone, size=10.5)
-    s.box(8, 206, 624, 38, "Palanca antes de cualquier bajada de precio: convertir costes fijos en variables (externalización, "
-                           "retribución variable) para bajar el GAO.",
-          tone="green", size=10.5)
-    return s.render()
-
-
-def fig_growth_ansoff():
-    s = Svg(640, 300, "Crecimiento de 80 a 120 millones de euros en cuatro años: la inercia al 4 por ciento llega a 93,6, una brecha de "
-                      "26,4; penetración 8 al 90 por ciento, desarrollo de productos 10 al 70 por ciento y desarrollo de mercados 20 al "
-                      "60 por ciento suman 26,2, a 0,2 del objetivo.")
-    cells = [["país nuevo: 20 M€ × 60% = **12,0 M€**", "no hace falta para cerrar esta brecha; la celda más arriesgada"],
-             ["más ventas a los clientes actuales: 8 M€ × 90% = **7,2 M€**", "nueva línea de producto: 10 M€ × 70% = **7,0 M€**"]]
-    titles = [["Desarrollo de mercados", "Diversificación"], ["Penetración", "Desarrollo de productos"]]
-    s.matrix(110, 10, 290, 186, 2, 2, cells, xticks=["productos actuales", "productos nuevos"], yticks=["mercados\nnuevos", "mercados\nactuales"],
-             tones=[["orange", "dashed"], ["blue", "blue"]], titles=titles, size=10.5)
-    x0, k = 110, 290 / 40.0
-    segs = [(80, 93.6, "#c3ccd9", "fg", "inercia +13,6"), (93.6, 100.8, BLUE_C, "white", "+7,2"),
-            (100.8, 107.8, BLUE_C, "white", "+7,0"), (107.8, 119.8, ORANGE_C, "white", "+12,0")]
-    for a, b, c, tc, lab in segs:
-        s.rect(x0 + (a - 80) * k, 244, (b - a) * k, 24, fill=c, stroke="white", rx=0, sw=1)
-        s.text(x0 + ((a + b) / 2 - 80) * k, 256, lab, size=10, color=tc, bold=True, valign="middle")
-    s.text(x0 - 6, 256, "80 M€ hoy", size=10.5, anchor="end", bold=True, valign="middle")
-    s.line(x0 + 290, 232, x0 + 290, 276, color="red", sw=1.6, dash="4 2")
-    s.text(x0 + 286, 240, "objetivo 120 M€", size=10.5, anchor="end", bold=True, color="red")
-    s.text(x0 + 286, 290, "se llega a 119,8 M€: faltan 0,2 M€", size=10.5, anchor="end", bold=True, color="red")
-    s.box(430, 10, 202, 214, "Inercia: 80 × 1,04⁴ = **93,6 M€**\n\nBrecha: 120 − 93,6 = **26,4 M€**\n\nOpciones ponderadas: 7,2 + 12,0 "
-                             "+ 7,0 = **26,2 M€**\n\nFaltan **0,2 M€**: sin margen de error\n\nEl país nuevo es 12 / 26,2 = **46%** de "
-                             "las opciones: su modo de entrada y su cuota de equilibrio deciden el plan", title="Las cuentas",
-          tone="white", size=10.5, align="start", valign="top")
-    return s.render()
-
-
-def fig_bm_gym():
-    s = Svg(640, 300, "Cadena de gimnasios: una cuota mensual da 20 euros de contribución al mes durante 25 meses, LTV de 500 frente a un "
-                      "CAC de 120 (4,2); un bono de 10 sesiones da 54 por bono por 2,5 bonos, LTV de 135 frente a un CAC de 30 (4,5); con "
-                      "un 6 por ciento de abandono el LTV de la cuota cae a 333 (2,8).")
-    cols = [("Cuota mensual", "blue", ["40 € al mes × 50% = **20 €** de contribución al mes", "permanencia 1 / 4% de abandono = **25 meses**",
-                                       "LTV = 25 × 20 € = **500 €**; CAC 120 €", "LTV/CAC = **4,2**; recuperación 120 / 20 = **6 meses**"]),
-            ("Bono de 10 sesiones", "green", ["90 € × 60% = **54 €** por bono", "1 bono + 1,5 más = **2,5 bonos**",
-                                              "LTV = 2,5 × 54 € = **135 €**; CAC 30 €", "LTV/CAC = **4,5**; se recupera **al instante**"])]
-    for j, (t, tone, rows) in enumerate(cols):
-        x = 8 + j * 220
-        s.text(x + 104, 16, t, size=11, bold=True, color=tone)
-        for i, b in enumerate(rows):
-            s.box(x, 26 + i * 50, 208, 42, b, tone=tone if i == 3 else "white", size=10.5)
-    s.legend(470, 16, [("solid_blue", "LTV"), ("solid_orange", "CAC")], size=10)
-    base, k = 226, 0.3
-    groups = [("socio", "abandono 4%", 500, 120, "4,2×", "green"), ("socio", "abandono 6%", 333, 120, "2,8×", "red"),
-              ("bono", "", 135, 30, "4,5×", "green")]
-    for i, (a, b, ltv, cac, ratio, tone) in enumerate(groups):
-        cx = 474 + i * 70
-        for j, (v, c) in enumerate([(ltv, BLUE_C), (cac, ORANGE_C)]):
-            x = cx - 24 + j * 25
-            s.rect(x, base - v * k, 22, v * k, fill=c, stroke=c, rx=2, opacity=0.88)
-            s.text(x + 11, base - v * k - 4, "%d" % v, size=10, bold=True)
-        s.text(cx, base + 13, a, size=10, color="muted")
-        if b:
-            s.text(cx, base + 25, b, size=10, color="muted")
-        s.pill(cx, base + 32, ratio, tone=tone, size=10, anchor="middle")
-    s.line(446, base, 636, base, color="muted")
-    s.box(8, 232, 428, 60, "Ratios parecidas, pero un socio vale 500 / 135 = **3,7×** lo que un cliente de bono. Elegir la cuota si la "
-                           "cadena puede financiar 6 meses de recuperación y mantener bajo el abandono.", title="Qué significa",
-          tone="orange", size=10.5)
-    return s.render()
-
-
-def fig_ops_line():
-    s = Svg(640, 306, "OEE antes y después: disponibilidad del 85, rendimiento del 85 y calidad del 96 por ciento dan un 69,4 por ciento; "
-                      "reducir las paradas a 480 horas y los desechos al 2 por ciento da 92, 85 y 98 por ciento, un 76,6 por ciento: "
-                      "4.598 horas buenas frente a las 4.578 necesarias para un 10 por ciento más de demanda.")
-    rows = [("Hoy", [("Disponibilidad", "6.000 h − 900 h de paradas: **85%**", "white"), ("Rendimiento", "**85%** de la velocidad nominal", "white"),
-                     ("Calidad", "4% de desechos: **96%**", "white"), ("OEE", "0,85 × 0,85 × 0,96 = **69,4%**", "orange")]),
-            ("Tras mejorar el mantenimiento y la calidad, misma línea", [("Disponibilidad", "paradas reducidas a 480 h: **92%**", "green"),
-                                                                         ("Rendimiento", "**85%**, sin cambios", "white"),
-                                                                         ("Calidad", "2% de desechos: **98%**", "green"),
-                                                                         ("OEE", "0,92 × 0,85 × 0,98 = **76,6%**", "green")])]
-    xs = [(8, 150), (182, 120), (326, 120), (470, 162)]
-    for r, (lab, cells) in enumerate(rows):
-        y = 26 + r * 82
-        s.text(8, y - 8, lab, size=11, bold=True, anchor="start", color="green" if r else "fg")
-        for (x, w), (t, b, tone) in zip(xs, cells):
-            s.box(x, y, w, 54, b, title=t, tone=tone, size=10.5, title_size=10.5)
-        for xo, op in [(170, "×"), (314, "×"), (458, "=")]:
-            s.text(xo, y + 27, op, size=14, bold=True, color="muted", valign="middle")
-    s.text(8, 196, "Horas buenas al año (6.000 h planificadas × OEE)", size=10.5, bold=True, anchor="start")
-    s.hbars(8, 206, 624, [("hoy", 4162, "orange"), ("necesarias, demanda +10%", 4578, "grey"), ("tras la mejora", 4598, "green")],
-            bar_h=16, gap=7, label_w=170, vmax=4598, fmt=_F(0), unit=" h", size=10.5)
-    s.text(8, 284, "4.598 / 4.162 = +10,5% de producción buena: cubre el +10% de demanda.\nMejorar el mantenimiento y la calidad "
-                   "antes de comprar una segunda línea.",
-           size=10.5, color="green", bold=True, anchor="start")
-    return s.render()
-
-
-def fig_launch_be():
-    s = Svg(640, 290, "Gráfico de punto muerto de la startup de software para comercios: ingresos de 600 euros por comercio, coste de 2,4 "
-                      "millones fijos más 300 por comercio; las líneas se cruzan en 8.000 comercios y 4,8 millones; el SOM del año 3, de "
-                      "9.600 comercios, gana 0,48 millones.")
-    X = lambda n: 60 + n * 340 / 12000.0
-    Y = lambda v: 250 - v * 220 / 7.2
-    s.line(60, 250, 404, 250, color="muted")
-    s.line(60, 250, 60, 26, color="muted")
-    for v, t in [(0, "0 €"), (2.4, "2,4 M€"), (4.8, "4,8 M€"), (7.2, "7,2 M€")]:
-        s.text(54, Y(v) + 4, t, size=10, color="muted", anchor="end")
-    for n, t in [(0, "0"), (4000, "4.000"), (8000, "8.000"), (12000, "12.000")]:
-        s.text(X(n), 264, t, size=10, color="muted")
-    s.text(X(9600), 278, "SOM 9.600", size=10, color="green", bold=True)
-    s.text(60, 282, "comercios que pagan →", size=10, color="muted", anchor="start")
-    s.line(X(0), Y(2.4), X(12000), Y(2.4), color="muted", dash="4 3")
-    s.line(X(0), Y(2.4), X(12000), Y(6.0), color="red", sw=2)
-    s.line(X(0), Y(0), X(12000), Y(7.2), color="blue", sw=2)
-    s.line(X(9600), 250, X(9600), Y(5.76), color="green", dash="3 2")
-    s.line(X(9600), Y(5.76), X(9600), Y(5.28), color="green", sw=4)
-    s.circle(X(8000), Y(4.8), 4, tone="solid_dark")
-    s.text(X(8000) - 8, Y(4.8) - 6, "punto muerto: 8.000 comercios, 4,8 M€", size=10, bold=True, anchor="end")
-    for i, (c, dash, t) in enumerate([("blue", False, "ingresos = 600 € × comercios"), ("red", False, "coste = 2,4 M€ + 300 € × comercios"),
-                                      ("muted", "4 3", "costes fijos 2,4 M€")]):
-        y = 40 + i * 16
-        s.line(70, y - 4, 90, y - 4, color=c, sw=2 if not dash else 1.2, dash=dash)
-        s.text(96, y, t, size=10, anchor="start", color=c if c != "muted" else "muted")
-    s.box(424, 10, 208, 272, "Precio de 600 € al año y contribución de 300 €, así que el coste variable es de 300 € por comercio\n\n"
-                             "Punto muerto = 2,4 M€ / 300 € = **8.000 comercios** (4,8 M€)\n\nSOM del año 3 = 2% de 480.000 = "
-                             "**9.600**: 9.600 × 300 € − 2,4 M€ = **+0,48 M€** (barra verde)\n\nCon el 1,5% del SAM = 7.200 comercios: "
-                             "**−0,24 M€**\n\nLa cuota del 2% es la hipótesis más arriesgada: el MVP debe ponerla a prueba",
-          title="El cálculo", tone="white", size=10.5, align="start", valign="top")
-    return s.render()
-
-
-def fig_turn_gap():
-    s = Svg(640, 300, "Termoibérica 2026, real frente a plan: México 12,4 de 24 (52 por ciento, margen de menos 8,5), Chile 6,1 de 9 (68, "
-                      "menos 3,2), Marruecos 2,5 de 9 (28, menos 21); beneficio por unidad: Iberia 19,4, exterior menos 1,78, grupo 17,6 "
-                      "sobre 213, un 8,3 por ciento.")
-    s.legend(30, 22, [("dashed", "plan 2026"), ("solid_orange", "real 2026")], size=10)
-    base, k = 168, 4.8
-    data = [("México", 24, 12.4, "52%", "−8,5%"), ("Chile", 9, 6.1, "68%", "−3,2%"), ("Marruecos", 9, 2.5, "28%", "−21%")]
-    for i, (c, plan, act, att, mg) in enumerate(data):
-        gx = 30 + i * 110
-        s.rect(gx + 14, base - plan * k, 38, plan * k, fill="white", stroke="muted", rx=2, dash="4 3")
-        s.text(gx + 33, base - plan * k - 5, _g(plan), size=10, color="muted", bold=True)
-        s.rect(gx + 56, base - act * k, 38, act * k, fill=ORANGE_C if i < 2 else RED_C, stroke="none", rx=2, opacity=0.9)
-        s.text(gx + 75, base - act * k - 5, _g(act), size=10, bold=True)
-        s.text(gx + 54, base + 14, c, size=10.5, bold=True)
-        s.text(gx + 54, base + 28, "%s del plan" % att, size=10, color="orange" if i < 2 else "red", bold=True)
-        s.text(gx + 54, base + 42, "margen %s" % mg, size=10, color="red")
-    s.line(26, base, 362, base, color="muted")
-    s.rect(380, 10, 252, 206, fill="white", stroke="line", rx=7)
-    s.text(392, 30, "Beneficio operativo por unidad, M€", size=10.5, bold=True, anchor="start")
-    lines = [("Iberia 192 × 10,1%", "+19,4", "green"), ("México 12,4 × −8,5%", "−1,05", "red"), ("Chile 6,1 × −3,2%", "−0,20", "red"),
-             ("Marruecos 2,5 × −21%", "−0,53", "red")]
-    for i, (a, b, c) in enumerate(lines):
-        y = 52 + i * 20
-        s.text(392, y, a, size=10.5, anchor="start")
-        s.text(620, y, b, size=10.5, anchor="end", bold=True, color=c)
-    s.line(392, 128, 620, 128, color="line")
-    s.text(392, 146, "Exterior: −1,78 sobre 21 M€", size=10.5, anchor="start")
-    s.text(620, 146, "−8,4%", size=10.5, anchor="end", bold=True, color="red")
-    s.text(392, 168, "Grupo: 17,6 sobre 213 M€", size=10.5, anchor="start")
-    s.text(620, 168, "8,3%", size=10.5, anchor="end", bold=True)
-    s.text(392, 190, "2023, antes del plan: 184 M€", size=10.5, anchor="start", color="muted")
-    s.text(620, 190, "9,8%", size=10.5, anchor="end", bold=True, color="muted")
-    s.box(8, 226, 624, 66, "El exterior vende 21 / 42 = **50%** del plan y pierde 1,8 M€; su peso en las ventas es 21 / 213 = **9,9%** "
-                           "frente al 18% previsto, mientras Iberia cumple el plan (101%). Todos los países están por debajo del plan y en "
-                           "pérdidas: Marruecos tiene la peor ratio, México la mayor pérdida en euros.", title="La brecha, localizada",
-          tone="orange", size=10.5)
-    return s.render()
-
-
-# ------------------------------------------------------------------ tabla
+# ------------------------------------------------------------------ table helper
 def qtable(rows):
     body = "".join("<tr><td>%s</td><td>%s</td></tr>" % r for r in rows)
     return ('<div class="tbl"><table><thead><tr><th>Pregunta típica de examen</th><th>Qué debe contener la respuesta</th></tr></thead><tbody>%s'
             "</tbody></table></div>" % body)
 
 
-# ------------------------------------------------------------------ capítulos
+# ------------------------------------------------------------------ chapters
+# Each step: the template taught as theory (figure drawn without a company), then one real case worked through it (figures in bilingual/u12.py).
 CHAPTERS = [
     dict(
         title="Entrada en un mercado",
-        lead="¿Debe la empresa entrar en un país o segmento nuevo, y cómo? La cifra decisiva es la cuota necesaria para llegar al punto muerto.",
+        lead="¿Debe la empresa entrar en un país o segmento nuevo, y cómo? La cifra decisiva es la cuota necesaria para llegar al punto "
+                     "muerto.",
         mini=mini_entry(),
         gl="Mercado, competencia, encaje, economía, modo, riesgos: entra donde la cuota que puedes ganar supera la cuota de equilibrio.",
         steps=[dict(
             id="u12-market-entry",
             title="Plantilla: ¿debe X entrar en el mercado Y, y cómo?",
-            kp="Un caso de entrada en un mercado pregunta si entrar y cómo. El árbol tiene seis ramas: el mercado, la competencia, nuestro "
-               "encaje, la economía, el modo de entrada y los riesgos. La cifra que suele decidir es la <b>cuota de equilibrio</b>: la cuota "
-               "de mercado necesaria para cubrir los costes fijos de estar allí, comparada con la cuota que la empresa puede ganar de forma "
-               "creíble.",
-            fig=fig_entry_tree(),
-            cap="El árbol de entrada en un mercado: cada rama con la herramienta de la asignatura que la responde y la cifra que calcular. "
-                "La rama económica (resaltada) suele decidir el caso.",
-            fig2=fig_entry_numbers(),
-            cap2="Ejemplo resuelto: dimensionar el mercado de arriba abajo, calcular la cuota de equilibrio de cada modo de entrada y "
-                 "compararla con la cuota que el plan puede ganar.",
-            ft='Árbol de problemas de entrada: seis ramas, herramientas y cifras',
-            side=[
-                'Lee cada fila de izquierda a derecha: la rama, la herramienta de la asignatura que la responde (apartado) y la cifra que calcular con los anexos.',
-                'La rama económica es el punto muerto (5.2.1) convertido en cuota: costes fijos / (margen unitario × unidades del mercado).',
-                'El encaje usa VRIO (4.3.1) y la distancia CAGE (9.4.1); la rama del modo usa los modos de entrada de 9.3.1.',
+            kp="Un caso de entrada en un mercado hace dos preguntas a la vez: si la empresa debe entrar en un país o segmento nuevo, y cómo. La "
+               "plantilla las responde en un orden fijo, porque cada rama alimenta a la siguiente: un mercado atractivo no vale nada si la "
+               "empresa no puede ganar en él, ganar no vale nada si la economía no compensa, y la economía depende del modo de entrada. La cifra "
+               "que suele decidir el caso es la <b>cuota de equilibrio</b>: la cuota de mercado necesaria para cubrir los costes fijos de estar "
+               "allí, comparada con la cuota que la empresa puede ganar de forma creíble.",
+            fig=B.fig_entry("es"),
+            ft="La plantilla de entrada: seis ramas, cada una con herramienta y cifra",
+            side=["Lee cada fila de izquierda a derecha: la pregunta, la herramienta de la asignatura que la responde y la cifra que hay que "
+                  "calcular con los anexos.",
+                  "Las tres primeras ramas deciden si entrar; las tres últimas, cómo, y si esa forma compensa."],
+            cap="La plantilla de entrada en un mercado dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de "
+                "decisión.",
+            pts=[
+                ("El mercado: tamaño, crecimiento y reglas", "Empieza por el tamaño y el crecimiento, porque fijan el premio: el valor del mercado, unidades × "
+                 "precio, estimado de arriba abajo o de abajo arriba como en 3.6.1, y su tasa de crecimiento, que además sitúa el mercado en su "
+                 "ciclo de vida (6.6.1). Un mercado joven crece deprisa pero todavía hay que enseñarle a comprar; uno maduro es grande pero está "
+                 "disputado. El PESTEL (3.2.1) añade las reglas del juego, desde los límites a la propiedad extranjera hasta los aranceles y los "
+                 "hábitos de consumo, y cada factor debe escribirse como oportunidad o amenaza con su efecto en las cifras, no como una lista."),
+                ("La competencia y su reacción", "El tamaño no es beneficio. Las cinco fuerzas (3.3.1) dicen cuánto del valor del mercado "
+                 "retienen los participantes: rivales locales fuertes, compradores poderosos o sustitutivos baratos reducen el margen que puede "
+                 "ganar un recién llegado. Los grupos estratégicos (3.5.1) sitúan después al entrante: a qué grupo se une y qué altura tienen las "
+                 "barreras de movilidad. La pregunta de futuro es la reacción de los que ya están, porque una guerra de precios el primer año "
+                 "cambia todas las cifras de la rama económica; la respuesta debe decir qué harán probablemente los rivales y por qué."),
+                ("Encaje: qué viaja y qué falta", "Una empresa gana fuera con lo que viaja. El VRIO (4.3.1) comprueba qué recursos siguen dando ventaja en "
+                 "el mercado nuevo: una marca o un proceso pueden viajar, una red local no. La distancia CAGE (9.4.1) mide lo que separa los dos "
+                 "mercados en cuatro ejes, cultural, administrativo, geográfico y económico, y cada distancia se convierte en un coste o en una "
+                 "adaptación. El resultado de esta rama es una lista corta de carencias de capacidades, cada una con la forma de cubrirla: "
+                 "adaptar, buscar un socio o crear."),
+                ("La economía: la cuota de equilibrio", "La rama económica convierte el análisis en una sola comparación. El punto muerto (5.2.1) da el volumen que cubre "
+                 "los costes fijos de estar en el mercado, costes fijos / contribución unitaria; dividido entre las unidades del mercado, se "
+                 "convierte en la cuota de equilibrio. El plazo de recuperación (payback) y el VAN (5.4.1) añaden el tiempo, porque una entrada "
+                 "suele perder dinero los primeros años. El veredicto compara la cuota de equilibrio con la cuota que la empresa puede ganar de "
+                 "forma creíble en el año 3, la que las ramas de competencia y encaje acaban de hacer plausible, y la contrasta con una referencia "
+                 "probada, como una unidad madura en el país de origen."),
+                ("El modo de entrada", "Los modos de entrada de 9.3.1 van de la exportación y la licencia, pasando por la franquicia y la empresa mixta "
+                 "(joint venture), a la adquisición y la filial propia: cada paso añade control y margen, pero también costes fijos, capital y "
+                 "riesgo. Por eso el modo cambia la economía: un socio soporta los costes fijos locales y se queda parte del margen, así que la "
+                 "cuota de equilibrio baja, y también el beneficio con mucho volumen. La elección sigue la lógica de crear, aliarse o comprar "
+                 "(7.4.1): aliarse donde falta conocimiento local o permiso, poseer donde el control importa y el volumen lo paga, y planificar el "
+                 "paso de uno a otro."),
+                ("Los riesgos y la decisión", "La última rama enumera lo que rompería el plan, normas del país, barreras que suben una "
+                 "vez dentro, la reacción de los rivales, y somete la economía a esas pruebas, por ejemplo el plazo de recuperación con la mitad "
+                 "de la cuota prevista. El DAFO (4.1.1) sirve aquí como resumen de las ramas anteriores, no como una lista nueva. La decisión "
+                 "sigue la regla: entra si la cuota que la empresa puede ganar supera la cuota de equilibrio de un modo que pueda sostener, con "
+                 "ese modo, un KPI y una fecha para comprobarlo; si el margen es estrecho, empieza con un piloto."),
             ],
-            ft2='Ejemplo resuelto: tamaño del mercado y cuota de equilibrio por modo',
-            side2=[
-                'Dimensionamiento top-down como en 3.6.1: hogares × peso en el clima × tasa de compra × precio = 360 M€ al año.',
-                'Línea roja: la cuota que necesita una filial propia (10%); verde: un distribuidor (4,2%). Barras: la cuota que el plan puede ganar.',
-                'Menos costes fijos bajan la cuota de equilibrio: la misma lógica que el apalancamiento operativo (5.3.1).',
-            ],
+            how=["Para usar la plantilla en un caso, dibuja las seis ramas antes de leer los anexos en detalle, responde las que los anexos "
+                 "alimentan con una cifra cada una y termina con las dos cuotas comparadas y un modo elegido. Dos ramas respondidas con cifras "
+                 "del caso y una decisión puntúan más que seis ramas nombradas sin datos."],
+            case=dict(name="Starbucks en China", ctx=[
+                "Starbucks abrió su primera tienda en China continental en Pekín en 1999, en un país que bebía té, donde el café era un lujo y la "
+                "mayoría tomaba unas pocas tazas al año. Los minoristas extranjeros se enfrentaban entonces a normas estrictas de propiedad, así "
+                "que entró región a región con socios locales, licenciatarios y empresas mixtas en el norte, el este y el sur, y adaptó las "
+                "tiendas: más asientos, bebidas con té y comida local. A medida que cada región crecía compró la parte de sus socios; en 2017 pagó "
+                "unos 1.300 M$ por la mitad que no tenía de la empresa mixta del este de China, unas 1.300 tiendas, y desde entonces gestiona "
+                "todas las tiendas del país. China se convirtió en su segundo mercado, aunque desde 2017 rivales basados en una app, como Luckin "
+                "Coffee, compitieron con dureza en precio. Los precios, costes y número de tiendas de las diapositivas económicas son "
+                "ilustrativos, elegidos para que se vea cada punto de la plantilla."]),
             figs=[
-                dict(t='Beneficio por año: filial propia frente a distribuidor', fig=fig_entry_modes(),
-                     cap='Las mismas cuotas de mercado pasan por los dos modos de entrada año a año, con la cuota a partir de la cual '
-                         'compensa tener filial propia.',
-                     side=[
-                         'Cada barra es unidades × margen unitario − costes fijos, con las cuotas de la diapositiva anterior (2%, 5%, 8%).',
-                         'El control propio cuesta aquí 8,1 M€ en tres años; primero un distribuidor y una filial propia por encima del 21,7% es una secuencia habitual (9.3.1).',
-                         'Termoibérica usó tres modos a la vez: una adquisición en México, una filial propia en Chile y una empresa mixta al 50% en Marruecos (12.8.1).',
-                     ]),
-                dict(t='Punto muerto por tienda: la prueba de Portugal, 232 tickets al día', fig=fig_entry_shop(),
-                     cap='Ejemplo resuelto 1 de esta unidad: tickets diarios de equilibrio de una tienda nueva frente a lo que vende una '
-                         'tienda madura del mercado de origen.',
-                     side=[
-                         'La misma fórmula que en 5.2.1, por tienda y por día: costes fijos / contribución por ticket / días de apertura.',
-                         'Compara el punto muerto con una referencia probada (las tiendas españolas), no con la esperanza: un 89% deja poco margen.',
-                         'La franquicia traslada al socio los 300.000 € de costes fijos: la disyuntiva entre modos de entrada de 9.3.1 en una cifra.',
-                     ]),
+                dict(case=True, t="La plantilla rellena: Starbucks entra con socios, región a región", fig=B.ex_entry_tree("es"),
+                     cap="Cada rama de la plantilla respondida con los datos de la entrada de Starbucks en China, y la decisión a la que llevan.",
+                     side=["Las tres primeras ramas dicen que entre; la economía y el modo dicen cómo: primero las grandes ciudades, primero "
+                           "socios, tiendas propias cuando la región tiene volumen."]),
+                dict(case=True, t="¿Podemos ganar allí? CAGE: tres distancias altas, cada una con su respuesta", fig=B.ex_entry_cage("es"),
+                     cap="Las cuatro distancias CAGE entre EE. UU. y China en 1999 y cómo respondió Starbucks a cada una.",
+                     side=["La distancia no impidió la entrada: le dio forma. Cada distancia alta se convirtió en una adaptación de la tienda o "
+                           "en un socio (9.4.1)."]),
+                dict(case=True, t="¿Compensa? Una tienda llega al punto muerto con 360 bebidas al día", fig=B.ex_entry_store("es"),
+                     cap="Punto muerto de una tienda por día, comparado con lo que vende una tienda madura (cifras ilustrativas).",
+                     side=["La cuota de equilibrio a escala de tienda: costes fijos / contribución, por día, comparada con una referencia "
+                           "probada y no con la esperanza (5.2.1)."]),
+                dict(case=True, t="¿Cómo entrar? Con socio por debajo de 250 tiendas, propias por encima", fig=B.ex_entry_mode("es"),
+                     cap="Beneficio de Starbucks en una región con un socio o con tiendas propias, según el número de tiendas (ilustrativo).",
+                     side=["El dilema de 9.3.1: el socio no tiene costes fijos regionales y las tiendas propias dan el doble de margen. La "
+                           "compra del este de China con 1.300 tiendas lo siguió."]),
             ],
-            how=[
-                "Dibuja el árbol antes de leer los anexos en detalle y asigna una herramienta de la asignatura a cada rama: PESTEL y tamaño "
-                "de mercado para el mercado; las cinco fuerzas para la competencia; VRIO y la distancia CAGE para el encaje de la empresa; el "
-                "punto muerto y el VAN para la economía; los modos de entrada de la unidad 9 (exportación, licencia, franquicia, empresa "
-                "mixta (joint venture), adquisición, filial propia) para el cómo; un DAFO breve para los riesgos. Responde las ramas que "
-                "alimentan los anexos y salta las que no tienen datos.",
-                "Ejemplo resuelto (segunda figura): 30 millones de hogares, un 40% en el clima objetivo y un 3% que compra una unidad cada "
-                "año: 360.000 unidades × 1.000 € = 360 M€ al año. Una filial propia cuesta 5,4 M€ al año y gana 150 € por unidad, así que "
-                "llega al punto muerto con 5,4 M / 150 = 36.000 unidades = 10,0% de cuota. El plan alcanza el 8% en el año 3: todavía una "
-                "pérdida de (28.800 − 36.000) × 150 € = −1,1 M€. Con un distribuidor el coste fijo baja a 1,5 M€ y el margen unitario a "
-                "100 €: punto muerto en 15.000 unidades = 4,2%, rentable desde el año 2 (18.000 × 100 € − 1,5 M€ = +0,3 M€). Las cifras "
-                "eligen el modo de entrada.",
-                "Preguntas típicas de examen: «¿Es atractivo el país Y?» (PESTEL, cinco fuerzas, tamaño y crecimiento), «¿Qué modo de "
-                "entrada?» (control, compromiso de recursos, velocidad y riesgo de cada modo, ver 9.3), «¿Se ejecutó bien la entrada?» "
-                "(Termoibérica: una adquisición en México, una filial propia en Chile, una empresa mixta al 50% en Marruecos). Una referencia "
-                "pública: Walmart salió de Alemania en 2006 tras años de pérdidas frente a fuertes cadenas de descuento locales, con un modelo "
-                "que no encajaba con los hábitos del país; el tamaño por sí solo no gana fuera.",
-            ],
-            trap="No respondas «sí, el mercado es grande». Un mercado grande con rivales locales fuertes y una cuota de equilibrio alta es una "
-                 "mala entrada; uno pequeño donde la empresa puede ganar un 20% puede ser bueno. Compara siempre la cuota que necesitas con "
-                 "la que puedes ganar.",
+            trap="No respondas «sí, el mercado es grande». China era enorme en 1999, pero el caso dependía de la cuota que Starbucks podía ganar "
+                 "tienda a tienda y del modo que le permitía soportar los costes fijos: un mercado grande con una cuota de equilibrio alta es "
+                 "una mala entrada.",
             more=qtable([
                 ("¿Es atractivo el mercado Y?", "Tamaño y crecimiento con cifras, factores PESTEL como oportunidades o amenazas, las cinco fuerzas con un veredicto"),
                 ("¿Debe entrar la empresa?", "Cuota de equilibrio frente a una cuota creíble en el año 3, plazo de recuperación (payback) y brechas de capacidades (VRIO, CAGE)"),
                 ("¿Qué modo de entrada?", "Cada modo según control, recursos comprometidos, velocidad y riesgo; el que respaldan las cifras y las capacidades"),
                 ("¿Fue acertado el modo de entrada? (Termoibérica)", "Por país: qué aportó el modo (velocidad, control, activos locales) y qué salió mal; una alternativa con su motivo"),
             ]),
-            sm=["Mercado (PESTEL, tamaño) → competencia (cinco fuerzas) → encaje (VRIO, CAGE) → economía (cuota de equilibrio, VAN) → modo (9.3) → riesgos.",
-                "Cuota de equilibrio = costes fijos / (contribución unitaria × unidades del mercado); compárala con una cuota creíble en el año 3.",
-                "Menos costes fijos (distribuidor, socio) bajan la cuota de equilibrio: las cifras eligen el modo."],
+            sm=["Mercado → competencia → encaje (VRIO, CAGE) → economía (cuota de equilibrio) → modo (9.3.1) → riesgos; la decisión compara la "
+                "cuota que puedes ganar con la que necesitas.",
+                "Starbucks en China: distancias resueltas con adaptaciones y socios; socios mientras la región era pequeña, tiendas propias "
+                "cuando el volumen las pagaba."],
             rule="Entra solo donde la cuota que puedes ganar supera la que necesitas.",
         )],
     ),
@@ -972,68 +322,95 @@ CHAPTERS = [
         title="Fusiones y adquisiciones: comprar una empresa",
         lead="¿Debe la empresa comprar, y cuánto puede pagar? La respuesta es un puente de valor y un plan de integración.",
         mini=mini_ma(),
-        gl="Precio máximo = valor independiente + VA de las sinergias − costes de integración; la integración decide si llegan las sinergias.",
+        gl="Precio máximo = valor independiente + VA de las sinergias − costes de integración; la integración decide si llegan las "
+                   "sinergias.",
         steps=[dict(
             id="u12-ma",
             title="Plantilla: ¿debe X comprar Y, y a qué precio?",
-            kp="Un caso de adquisición pregunta si comprar y a qué precio. El árbol: el motivo estratégico, el valor independiente "
-               "(standalone) de la empresa objetivo, las sinergias, el precio y la financiación, y los riesgos de integración. La ecuación "
-               "central: <b>precio máximo = valor independiente + valor actual de las sinergias − costes de integración</b>; la prima pagada "
-               "debe quedar por debajo de las sinergias netas.",
-            fig=fig_ma_tree(),
-            cap="El árbol de fusiones y adquisiciones con la herramienta y la cifra de cada rama; el precio y la financiación (resaltada) es "
-                "donde se juntan las cifras.",
-            fig2=fig_ma_numbers(),
-            cap2="Ejemplo resuelto: el puente de valor desde el valor independiente hasta el precio máximo, frente al precio pagado.",
-            ft='Árbol de problemas de M&A: motivo, valor, sinergias, precio, riesgos',
-            side=[
-                'El precio y la financiación (resaltada) es donde se juntan las ramas: el valor independiente más las sinergias netas fija el techo.',
-                'Primero el motivo: comprar debe ser mejor que crear o aliarse (7.4.1); los tipos de sinergia son los de 7.5.1.',
-                'Los riesgos de integración se responden con las 7S (10.2.1) y Lewin (10.4.1): ahí fracasan la mayoría de las operaciones.',
+            kp="Un caso de fusiones y adquisiciones (M&amp;A) pregunta si comprar una empresa y a qué precio. La plantilla separa las dos "
+               "preguntas: primero, si comprar es la forma correcta de llegar al objetivo; después, cuánto vale la empresa objetivo para este "
+               "comprador, su valor por sí sola más las sinergias que el comprador puede añadir, menos lo que cuesta combinarlas. La cifra que "
+               "decide es el <b>precio máximo (de abandono)</b>: por encima, el comprador regala a los accionistas de la empresa objetivo todas "
+               "las sinergias, y más.",
+            fig=B.fig_ma("es"),
+            ft="La plantilla de M&amp;A: cinco ramas, cada una con herramienta y cifra",
+            side=["La primera rama pregunta si comprar; las tres siguientes construyen el precio; la última, qué podría hacer fracasar la "
+                  "operación después de firmarla.",
+                  "Precio máximo = valor independiente + VA de las sinergias − costes de integración (7.5.1)."],
+            cap="La plantilla de fusiones y adquisiciones dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla "
+                "de decisión.",
+            pts=[
+                ("Comprar, crear o aliarse", "Una adquisición es una de las tres formas de conseguir una capacidad, y la más cara: crear, "
+                 "aliarse o comprar (7.4.1). Comprar gana cuando la rapidez importa, cuando la capacidad es difícil de crear y cuando existe una "
+                 "empresa adecuada; aliarse gana cuando la necesidad es parcial o incierta; crear gana cuando el control y el aprendizaje pesan "
+                 "más que el tiempo. La rama parte del objetivo en términos de Ansoff (7.1.1), más del mismo mercado, un mercado nuevo o un "
+                 "producto nuevo, y pregunta cuánto costaría y cuánto tardaría crearlo, porque esa es la referencia que el precio debe batir."),
+                ("El valor independiente", "El valor independiente (standalone) es lo que vale la empresa objetivo tal como está, gestionada "
+                 "por sus dueños actuales: su mercado (cinco fuerzas, 3.3.1), la posición de sus negocios (BCG y GE, 4.5.1 y 4.6.1) y sus flujos "
+                 "de caja (VAN, 5.4.1). En un caso suele estimarse con un múltiplo, EBITDA × el múltiplo del sector, o con la cotización antes de "
+                 "cualquier oferta. Es el suelo de la negociación: los accionistas no venderán por menos, así que todo lo que se pague por encima, "
+                 "la prima, tiene que salir de las sinergias."),
+                ("Las sinergias", "Las sinergias son el valor adicional que crea combinar las dos empresas. Las de costes salen de los "
+                 "solapamientos en la cadena de valor (4.2.1), una sola sede, compras conjuntas, distribución compartida; son bastante seguras y "
+                 "rápidas. Las de ingresos salen de vender más juntas, con ventas cruzadas, canales nuevos o paquetes; suelen ser mayores pero más "
+                 "lentas e inciertas, así que merecen una probabilidad menor. Cada sinergia vale su valor actual, importe anual tras impuestos / "
+                 "tasa de descuento (7.5.1), y una buena respuesta muestra por separado las de costes y las de ingresos."),
+                ("El precio máximo", "El precio máximo suma el puente de valor: valor independiente + VA de las sinergias − "
+                 "costes de integración, los costes únicos de unir sistemas, personas y marcas. Cualquier precio por debajo reparte las sinergias "
+                 "entre los dos grupos de accionistas; un precio por encima destruye valor para el comprador por buena que sea la estrategia. La "
+                 "prima tiene, por tanto, un techo, y una puja es el momento en que suele cruzarse: la maldición del ganador es pagar más de lo "
+                 "que valen las sinergias porque un rival ha pujado."),
+                ("Los riesgos tras la firma, y la decisión", "La mayoría de las operaciones fracasan después de firmarse, no al firmarlas. Los "
+                 "reguladores pueden bloquearlas o exigir ventas de activos; la financiación puede tensar el balance del comprador; la integración "
+                 "es donde se ganan o se pierden las sinergias, porque dos culturas, estructuras y sistemas tienen que convertirse en uno (7S, "
+                 "10.2.1) y el cambio hay que gestionarlo (Lewin, 10.4.1); rivales y clientes también reaccionan (3.3.1). La decisión sigue la "
+                 "regla: comprar solo por debajo del precio máximo, con un plan de quién integra qué, y tratar las sinergias de ingresos como la "
+                 "parte incierta del valor."),
             ],
-            ft2='Ejemplo resuelto: puente de valor de 100 M€ a un techo de 148 M€',
-            side2=[
-                'Lee las barras de izquierda a derecha: valor independiente, más el VA de cada sinergia, menos los costes de integración, que se pagan una vez.',
-                'VA de una sinergia = importe anual después de impuestos / tasa de descuento, una renta perpetua como en el VAN de 5.4.1.',
-                "La diferencia entre el valor máximo (148) y el precio (130) es lo que se quedan los accionistas del comprador: 18 M€.",
-            ],
+            how=["Para usar la plantilla en un caso, responde por qué comprar antes de cuánto pagar, construye el puente de valor con los anexos "
+                 "(valor independiente, sinergias tras impuestos a una tasa de descuento, costes de integración) y compara el precio con el "
+                 "precio máximo; después nombra los dos o tres riesgos que borrarían las sinergias."],
+            case=dict(name="Disney y 21st Century Fox", ctx=[
+                "En diciembre de 2017 Disney acordó comprar la mayor parte de 21st Century Fox, el grupo de cine y televisión de Rupert Murdoch, "
+                "por 52.400 M$ en acciones de Disney. Los activos eran el estudio 20th Century Fox (Avatar, X-Men y, en televisión, Los Simpson), "
+                "los canales FX y National Geographic, Star India, el 30% del servicio de streaming Hulu y el 39% de la cadena británica Sky. "
+                "Disney preparaba su propio servicio de streaming, Disney+, y había decidido dejar de licenciar sus películas a Netflix. En junio "
+                "de 2018 Comcast ofreció 65.000 M$ en efectivo y Disney respondió con 71.300 M$ en efectivo y acciones; Comcast se retiró en "
+                "julio y la operación se cerró en marzo de 2019. Para obtener la aprobación, Disney tuvo que vender las 22 cadenas deportivas "
+                "regionales de Fox, y anunció unos 2.000 M$ anuales de ahorro de costes. La tasa de descuento y el coste de integración de la "
+                "diapositiva del precio son ilustrativos."]),
             figs=[
-                dict(t='Prueba de la prima: ¿son demasiado 200 M€ por la empresa objetivo?', fig=fig_ma_premium(),
-                     cap='Ejemplo resuelto 2 de esta unidad: la prima pedida frente a las sinergias netas, y el precio máximo que resulta.',
-                     side=[
-                         "El valor independiente sale de un múltiplo del EBITDA, como en la segunda rama del árbol; la prima es el precio por encima de él.",
-                         'Si la prima consume más del 100% de las sinergias netas, el vendedor se lleva todo el valor y más.',
-                         'La misma prueba que el puente de sinergias de 7.5.1: el precio debe quedar por debajo del valor independiente más las sinergias netas.',
-                     ]),
+                dict(case=True, t="La plantilla rellena: Disney tenía que comprar, pero pagó cerca del límite", fig=B.ex_ma_tree("es"),
+                     cap="Cada rama de la plantilla respondida con los datos de la compra de 21st Century Fox por Disney, y la decisión.",
+                     side=["Un motivo sólido y unos activos valiosos justificaban comprar; la puja con Comcast llevó el precio cerca de la línea "
+                           "del precio máximo."]),
+                dict(case=True, t="¿Por qué comprar? Ni crear ni licenciar llenaba Disney+ en 2019", fig=B.ex_ma_modes("es"),
+                     cap="Crear, aliarse o comprar comparados para el objetivo de Disney: un gran catálogo para su propio servicio de streaming.",
+                     side=["La prueba de 7.4.1: la rapidez y el control pesaban más que el coste y existía una empresa objetivo; licenciar se "
+                           "cerraba, porque cada estudio guardaba sus títulos."]),
+                dict(case=True, t="¿Cuánto podemos pagar? Unos 70.000 M$: Disney pagó 1.100 M$ más", fig=B.ex_ma_price("es"),
+                     cap="Un puente de valor para Fox: el primer precio pactado, más las sinergias de costes a valor actual, menos la integración "
+                         "(tasa de descuento y coste de integración ilustrativos).",
+                     side=["Las sinergias de costes solas llevan el precio máximo a unos 70.000 M$; los últimos 1.100 M$ de los 71.300 M$ tenían "
+                           "que salir de las de ingresos, las menos seguras."]),
+                dict(case=True, t="¿Qué podría romperla? Ventas forzosas e integración; el streaming compensó", fig=B.ex_ma_after("es"),
+                     cap="La rama de riesgos de la plantilla revisada tras el cierre, de 2019 a 2021.",
+                     side=["Aparecieron todos los riesgos de la plantilla: ventas forzosas, pérdidas de integración y un estudio cerrado; la "
+                           "sinergia de ingresos, Disney+, llegó deprisa."]),
             ],
-            how=[
-                "Empieza por el porqué: ¿es mejor comprar que crear o aliarse (7.4)? Comprar es rápido y da control, pero es caro y difícil "
-                "de integrar. Después valora la empresa objetivo por sí sola: su mercado (cinco fuerzas, crecimiento), su posición (cuota, "
-                "BCG o GE) y sus beneficios (árbol de rentabilidad, EBITDA × un múltiplo del sector). Después enumera las sinergias por tipo, "
-                "como en tu marco: de costes (personal, TI, centros, escala de compras), de ingresos (vender las dos gamas en las dos redes, "
-                "países nuevos) y otras (reputación, estabilidad, diversificación).",
-                "Ejemplo resuelto (segunda figura): valor independiente de 100 M€. Unas sinergias de costes de 4 M€ al año después de "
-                "impuestos con una tasa de descuento del 10% valen 4 / 0,10 = 40 M€; unas sinergias de ingresos de 2 M€ al año, 20 M€; unos "
-                "costes de integración de 12 M€. Precio máximo = 100 + 40 + 20 − 12 = 148 M€. Una oferta con una prima del 30% (130 M€) deja "
-                "18 M€ a los accionistas del comprador; si solo llega la mitad de las sinergias de ingresos, 8 M€. Las sinergias de ingresos "
-                "son las menos seguras, así que hay que ponderarlas a la baja.",
-                "Preguntas típicas de examen: «¿Debe X comprar Y?», «¿Qué sinergias hay?», «¿Cuáles son los riesgos?», «¿Cómo la "
-                "integrarías?». La integración es donde fracasan la mayoría de las operaciones: usa las 7S (dos culturas, dos sistemas, quién "
-                "manda) y Lewin. Termoibérica compró Climas del Norte por 11 M€ por velocidad y por su red de promotores, y después le dio un "
-                "producto que esos promotores no querían: un motivo sólido y una mala integración. Las compras de Pixar (2006), Marvel (2009) "
-                "y Lucasfilm (2012) por parte de Disney son la referencia del curso para comprar capacidades y contenidos en vez de crearlos.",
-            ],
-            trap="Si pagas una prima igual a todas las sinergias, todo el valor va a los accionistas del vendedor. Y no cuentes las sinergias "
-                 "de ingresos al 100%: dependen de los clientes, de los rivales y de una integración sin problemas.",
+            trap="No confundas una buena estrategia con una buena operación. Los motivos de Disney para comprar Fox eran sólidos, pero el precio "
+                 "es otra pregunta: por encima del precio máximo incluso la adquisición correcta destruye valor, y una puja es cuando los "
+                 "compradores lo cruzan.",
             more=qtable([
                 ("¿Debe la empresa comprar Y?", "Motivo frente a crear o aliarse; valor independiente; sinergias netas frente a la prima; veredicto con un precio máximo"),
                 ("¿Qué sinergias hay?", "De costes, de ingresos y otras, cada una con una cifra en € o al menos un orden de magnitud, y su probabilidad"),
                 ("¿Cuáles son los riesgos?", "Pagar de más, financiación, integración (cultura, personas, sistemas), reacción de clientes y rivales, autoridades de competencia"),
                 ("¿Cómo la integrarías?", "Quién lidera, qué se fusiona y qué se mantiene separado, 7S de la empresa combinada, plan de Lewin con fechas"),
             ]),
-            sm=["Motivo (crear, aliarse o comprar) → valor independiente → sinergias (costes, ingresos, otras) → precio → riesgos de integración.",
-                "Precio máximo = independiente + VA de las sinergias − integración; VA = sinergia anual después de impuestos / tasa de descuento.",
-                "La integración (7S, Lewin) decide si llegan las sinergias."],
+            sm=["Por qué comprar (7.4.1) → valor independiente → sinergias a VA → precio máximo = independiente + VA de las sinergias − "
+                "integración → riesgos tras el cierre.",
+                "Disney y Fox: la única vía a un catálogo a tiempo, comprado cerca del precio máximo tras la oferta de Comcast; su valor depende "
+                "de Disney+."],
             rule="Paga menos que el valor independiente más las sinergias netas, y planifica la integración.",
         )],
     ),
@@ -1045,75 +422,88 @@ CHAPTERS = [
         steps=[dict(
             id="u12-profitability",
             title="Plantilla: los beneficios caen, ¿por qué y cómo arreglarlo?",
-            kp="Un caso de rentabilidad pregunta por qué caen los beneficios y cómo subirlos. Primero comprueba si sufre todo el sector o "
-               "solo la empresa; después divide el beneficio en ingresos (clientes × frecuencia × gasto) y costes (fijos y variables) hasta "
-               "encontrar el factor que se movió. Solo entonces propón palancas, y solo las que encajan con la estrategia competitiva de la "
-               "empresa.",
-            fig=fig_profit_tree(),
-            cap="El árbol de rentabilidad de tu marco, con la herramienta de la asignatura y la cifra de cada rama. Los ingresos (resaltados) "
-                "son donde la mayoría de los casos de examen esconden la causa.",
-            fig2=fig_profit_numbers(),
-            cap2="Ejemplo resuelto: el árbol de rentabilidad con los valores del año 1 y del año 2 (izquierda) y el puente de beneficio factor "
-                 "a factor (derecha).",
-            ft='Árbol de problemas de rentabilidad: el nodo que se movió',
-            side=[
-                'Primera rama, ¿nosotros o el sector? El benchmarking (4.4.1) y las cinco fuerzas (3.3.1) dicen si los rivales también sufren.',
-                'Los ingresos (resaltados) se dividen como en el árbol de rentabilidad de 5.1.1: clientes × frecuencia × gasto por compra.',
-                'Las palancas van al final y deben encajar con la estrategia genérica (6.1.1): quien se diferencia rara vez empieza bajando precios.',
+            kp="Un caso de rentabilidad parte de un síntoma, el beneficio cae, y pide la causa y el remedio. La plantilla es un diagnóstico "
+               "antes de una receta: primero descarta que sea todo el sector, después descompone el beneficio en sus inductores para encontrar "
+               "el nodo que se movió y solo entonces elige palancas, que deben encajar con cómo compite la empresa. La herramienta central es el "
+               "<b>árbol de rentabilidad</b>: beneficio = ingresos − costes, ingresos = clientes × frecuencia × gasto, costes = coste variable "
+               "unitario × unidades + costes fijos.",
+            fig=B.fig_profit("es"),
+            ft="La plantilla de rentabilidad: primero diagnosticar, luego palancas",
+            side=["Las tres primeras ramas diagnostican adónde fue el beneficio; las dos últimas recetan: palancas que encajen con la "
+                  "estrategia, y escala si falta.",
+                  "Solo vale la pena proponer una palanca que actúe sobre el nodo que se movió, con su efecto en €."],
+            cap="La plantilla de rentabilidad dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
+            pts=[
+                ("Nosotros o todo el sector", "La primera pregunta separa dos casos muy distintos. Si los márgenes de los rivales también "
+                 "caen, la causa está en el sector, un entrante nuevo, un sustitutivo, compradores con más poder o un ciclo de vida que madura "
+                 "(cinco fuerzas, 3.3.1; 6.6.1), y la respuesta es estratégica. Si los rivales ganan dinero y la empresa no, la causa está dentro, "
+                 "y el benchmarking (4.4.1) con el rival más cercano señala dónde: precio, volumen, coste unitario o mezcla. Basta una comparación "
+                 "de márgenes y cuotas para saber en qué caso estás."),
+                ("El inductor de ingresos que cayó", "El árbol de rentabilidad (5.1.1) divide los ingresos en clientes × frecuencia × gasto (o "
+                 "unidades × precio), y el cambio de cada inductor se multiplica hasta su efecto en euros. Se trata de encontrar el nodo que se "
+                 "movió, porque cada nodo tiene causas distintas: menos clientes es un problema de atracción o de rivales; un precio menor, de "
+                 "posicionamiento o de poder de los compradores. Un puente del beneficio del año pasado al de este año, inductor a inductor, hace "
+                 "visible el diagnóstico."),
+                ("Los inductores de coste y el apalancamiento operativo", "Los costes se dividen en variables por unidad y fijos en total, y cada uno se sigue hasta sus "
+                 "inductores en la cadena de valor (4.2.1; inductores de coste, 6.2.1): precios de los insumos, escala, uso de la capacidad, "
+                 "salarios. La división explica además por qué pequeños cambios de volumen o de precio producen grandes oscilaciones del "
+                 "beneficio: el grado de apalancamiento operativo, GAO = contribución / beneficio (5.3.1), multiplica cualquier cambio de las "
+                 "ventas en un cambio mayor del beneficio cuando los costes fijos son altos, en los dos sentidos."),
+                ("Palancas que encajan con la estrategia", "Las palancas se eligen después para el nodo que se movió, y deben encajar con la "
+                 "estrategia genérica (6.1.1). Un líder en costes protege su ventaja de coste y puede quitar molestias que cuestan poco; un "
+                 "diferenciador protege aquello por lo que pagan los compradores y solo recorta donde no se nota. Una bajada de precio necesita la "
+                 "prueba del volumen, volumen necesario = margen / (margen − bajada) − 1, y el reloj de Bowman (6.4.1) avisa de que bajar precio "
+                 "sin ventaja de coste lleva hacia las rutas que fracasan."),
+                ("Comprar escala, y la decisión", "Cuando la causa es estructural, falta de escala en un sector que se concentra, una fusión puede "
+                 "bajar costes más deprisa que cualquier palanca interna, y se aplica la plantilla de fusiones y adquisiciones (12.2.1), con las "
+                 "sinergias de costes comparadas con la brecha de beneficio. La decisión sigue la regla: actúa sobre el nodo que se movió con dos "
+                 "o tres palancas que encajen con la estrategia, cada una con su efecto en euros y un KPI, y nunca recortes costes para curar un "
+                 "problema de ingresos."),
             ],
-            ft2='Ejemplo resuelto: árbol y puente de beneficio, de 3,0 a 1,0 M€',
-            side2=[
-                'Las hojas rojas se movieron: visitas por cliente y gasto por visita. Las grises no cambiaron, así que no son la causa.',
-                'El puente valora cada factor: −0,9 visitas, −0,9 gasto, −0,2 fijos. 1,8 de los 2,0 perdidos es comercial.',
-                "El mismo desglose que el árbol de rentabilidad de Café Brisa en 5.1.1.",
-            ],
+            how=["Para usar la plantilla en un caso, compara primero el margen de la empresa con el de un rival, reconstruye después el árbol de "
+                 "rentabilidad de dos años con los anexos y encuentra el nodo que se movió; propón dos o tres palancas sobre ese nodo, cada una "
+                 "con su efecto en €, y comprueba que encajan con la estrategia."],
+            case=dict(name="Ryanair, de 2013 a 2015", ctx=[
+                "Ryanair es la mayor aerolínea de bajo coste de Europa y su líder en costes. En el otoño de 2013 lanzó dos avisos de beneficios: "
+                "para llenar los aviones había bajado tarifas, y el beneficio neto del ejercicio a marzo de 2014 cayó un 8%, hasta 523 M€, su "
+                "primera caída en cinco años, mientras easyJet, con asientos asignados y aeropuertos principales, presentaba beneficios récord. "
+                "Clientes y prensa se quejaban de los cargos y las formas de Ryanair, y su consejero delegado reconoció que la aerolínea debía "
+                "dejar de molestar a los clientes sin motivo. La respuesta fue un programa llamado Always Getting Better: asiento asignado, un "
+                "segundo bulto de mano gratis, menos cargos, web y app nuevas, una tarifa Business Plus y más vuelos a aeropuertos principales. "
+                "En el ejercicio a marzo de 2015 Ryanair transportó un 11% más de pasajeros, llenó el 88% de sus asientos y subió el beneficio "
+                "un 66%, hasta 867 M€. La Comisión Europea había bloqueado sus ofertas por Aer Lingus en 2007 y 2013. El beneficio por pasajero "
+                "se calcula con los totales publicados."]),
             figs=[
-                dict(t='Comprobar una bajada de precio: el volumen para quedar igual', fig=fig_price_cut(),
-                     cap='Una bajada del 10% en el ejemplo resuelto y después el volumen extra que necesita cualquier bajada cuando el '
-                         'margen de contribución es del 45%.',
-                     side=[
-                         'La contribución perdida por visita debe recuperarse en volumen: necesario = m / (m − bajada) − 1.',
-                         "La filial mexicana de Termoibérica compró volumen con descuentos del 30% y acabó con un margen del −8,5% (12.8.1).",
-                         "La reacción de los rivales lo decide: con una rivalidad fuerte (3.3.1), una bajada igualada no trae ningún volumen extra.",
-                     ]),
-                dict(t='Comprobar la exposición: GAO de 4 y margen de seguridad del 25%', fig=fig_dol_check(),
-                     cap='Ejemplo resuelto 3 de esta unidad: cómo una caída del volumen del 10% se convierte en una caída del beneficio '
-                         'del 40%, y cuánto pueden caer las ventas antes de entrar en pérdidas.',
-                     side=[
-                         'GAO (grado de apalancamiento operativo) = contribución / beneficio (5.3.1): con estos costes fijos, cada 1% de volumen mueve el beneficio un 4%.',
-                         'Margen de seguridad = (ventas − ventas de equilibrio) / ventas = 1 / GAO; ventas de equilibrio como en 5.2.1.',
-                         'Los sectores con un 70% de costes fijos, más o menos, conviven con un GAO alto: aerolíneas (11.1.1) y logística (11.2.1).',
-                     ]),
+                dict(case=True, t="La plantilla rellena: la caída de Ryanair era suya, y de ingresos", fig=B.ex_profit_tree("es"),
+                     cap="Cada rama de la plantilla respondida con los datos de la caída del beneficio de Ryanair en 2013–2014, y la decisión.",
+                     side=["Los rivales prosperaban, así que la causa estaba dentro; los pasajeros crecían, así que el nodo que se movió fue la "
+                           "tarifa; las palancas debían mantener el coste."]),
+                dict(case=True, t="¿Qué inductor de ingresos cayó? El beneficio por pasajero, no los pasajeros", fig=B.ex_profit_pax("es"),
+                     cap="El beneficio de Ryanair dividido en pasajeros × beneficio por pasajero, ejercicios a marzo de 2013 a 2015 (con los "
+                         "totales publicados).",
+                     side=["El árbol con dos nodos: pasajeros +3%, beneficio por pasajero −11%; el remedio debía actuar sobre la tarifa y los "
+                           "motivos para elegir Ryanair."]),
+                dict(case=True, t="¿Qué inductor de costes subió? Los fijos amplificaron la caída y la subida", fig=B.ex_profit_dol("es"),
+                     cap="Variación de los pasajeros y del beneficio neto, ejercicios a marzo de 2014 y 2015.",
+                     side=["El apalancamiento operativo (5.3.1): con casi todos los costes pagados por vuelo, el beneficio se mueve unas seis "
+                           "veces más que el volumen, en los dos sentidos."]),
+                dict(case=True, t="¿Qué palancas encajan? Arreglos baratos que mantuvieron el coste más bajo", fig=B.ex_profit_levers("es"),
+                     cap="Las palancas de Always Getting Better, el nodo del árbol que mueve cada una y lo que costó.",
+                     side=["Palancas de un líder en costes (6.1.1): quitar molestias que cuestan poco, añadir ingresos por pasajero y no tocar "
+                           "la ventaja de coste."]),
             ],
-            how=[
-                "Paso uno, ¿nosotros o el sector?: compara el margen de la empresa con el de sus rivales (benchmarking, cinco fuerzas, ciclo "
-                "de vida). Si caen todos, la causa es externa (nuevos entrantes, sustitutivos, una guerra de precios) y la respuesta es "
-                "estratégica; si solo cae la empresa, la causa es interna. Paso dos, el árbol de rentabilidad (5.1): ingresos = clientes × "
-                "compras por cliente × gasto por compra; costes = fijos + variable unitario × unidades. Compara cada nodo en el tiempo o "
-                "frente a un rival.",
-                "Ejemplo resuelto (segunda figura): los clientes se mantienen en 100.000, las visitas por cliente bajan de 10 a 9 y el gasto "
-                "por visita de 20 € a 19 €; el coste variable sigue en 11 € por visita y los costes fijos suben de 6,0 M€ a 6,2 M€. El "
-                "beneficio cae de 3,0 M€ a 1,0 M€: −0,9 por menos visitas (100.000 visitas × 9 € de contribución perdida), −0,9 por menor "
-                "gasto (900.000 visitas × 1 €) y −0,2 por los costes fijos. El problema es comercial; recortar costes trataría el nodo "
-                "equivocado.",
-                "Las palancas deben encajar con la estrategia (6.1, 6.4): quien se diferencia sube la frecuencia y el gasto (fidelización, "
-                "packs, venta cruzada, versiones premium) antes de bajar precios; un líder en costes ataca los costes unitarios (compras, "
-                "escala, procesos). Comprueba cualquier bajada de precio: una bajada del 10% lleva la contribución por visita de 9 € a 7 €, "
-                "así que las visitas deben subir 9 / 7 − 1 = 29% solo para quedar igual. La filial mexicana de Termoibérica es la "
-                "advertencia: el volumen comprado con descuentos del 30% acabó en un margen del −8,5%. Preguntas típicas de examen: «¿Por "
-                "qué ha caído el margen?», «Propón tres medidas», «¿Es buena idea bajar el precio?».",
-            ],
-            trap="No saltes a «recortar costes». Encuentra primero el factor que se movió y vigila el denominador: un margen en % que cae "
-                 "puede venir de costes más altos o de precios más bajos, y necesitan remedios opuestos.",
+            trap="No recortes costes para curar un problema de ingresos. Ryanair ya tenía los costes más bajos de Europa; su beneficio cayó porque "
+                 "bajaron las tarifas y los motivos para elegirla, así que las palancas tenían que recuperar clientes sin renunciar a la ventaja "
+                 "de coste.",
             more=qtable([
                 ("¿Por qué han caído los beneficios?", "Comprobación sector frente a empresa; árbol de rentabilidad con cifras; un puente del beneficio del año pasado al de este año"),
                 ("Propón medidas para mejorar la rentabilidad", "Dos o tres palancas sobre el nodo que se movió, cada una con su efecto en € y su encaje con la estrategia"),
                 ("¿Es buena idea bajar el precio?", "Volumen necesario = contribución antigua / contribución nueva − 1; elasticidad; reacción de los rivales (cinco fuerzas)"),
                 ("¿Está la empresa demasiado expuesta a una caída de las ventas?", "GAO = contribución / beneficio; volumen de equilibrio y margen de seguridad"),
             ]),
-            sm=["¿Nosotros o el sector? (benchmarking, cinco fuerzas) → árbol de ingresos → costes variables → costes fijos → palancas que encajan con la estrategia.",
-                "Puente del cambio de beneficio factor a factor: volumen, precio o gasto, coste variable, coste fijo.",
-                "Una bajada de precio del 10% con un margen de contribución del 45% necesita un +29% de volumen solo para quedar igual."],
+            sm=["Nosotros o el sector (benchmarking) → árbol de rentabilidad: nodo de ingresos o de costes → palancas que encajan → escala "
+                "(12.2.1); el GAO explica por qué el beneficio oscila más que las ventas.",
+                "Ryanair 2014: pasajeros +3%, beneficio por pasajero −11%, beneficio −8%; molestias fuera, coste intacto: beneficio +66% en 2015."],
             rule="Encuentra el nodo que se movió antes de proponer una palanca.",
         )],
     ),
@@ -1125,64 +515,87 @@ CHAPTERS = [
         steps=[dict(
             id="u12-growth",
             title="Plantilla: ¿cómo crecemos de A € a B €?",
-            kp="Un caso de crecimiento pregunta cómo pasar de los ingresos de hoy a un objetivo. Mide la <b>brecha de crecimiento</b> entre "
-               "el objetivo y adonde lleva la inercia, y después llénala con opciones de la matriz de Ansoff (penetración, desarrollo de "
-               "productos, desarrollo de mercados, diversificación), cada una dimensionada, ponderada por riesgo y con un método (orgánico, "
-               "alianza o adquisición).",
-            fig=fig_growth_tree(),
-            cap="El árbol de crecimiento con la herramienta y la cifra de cada rama; la brecha de crecimiento (resaltada) enmarca todo lo demás.",
-            fig2=fig_growth_numbers(),
-            cap2="Ejemplo resuelto: la inercia y tres opciones de Ansoff llenan una brecha de 68 M€ hasta un objetivo de 300 M€.",
-            ft='Árbol de crecimiento: la brecha, dónde, qué negocios, cómo, riesgos',
-            side=[
-                'La brecha de crecimiento (resaltada) enmarca el caso: el objetivo menos adonde llevan los ingresos solo con la inercia.',
-                'Dónde crecer usa Ansoff (7.1.1); qué negocios reciben el dinero, la BCG (4.5.1) y la McKinsey/GE (4.6.1).',
-                'Cómo: orgánico, alianza o adquisición (7.4.1); para países nuevos, los modos de entrada de 9.3.1.',
+            kp="Un caso de crecimiento da un objetivo, llegar de A € a B € en una fecha, y pregunta cómo. La plantilla convierte el objetivo en "
+               "una <b>brecha de crecimiento</b>: la parte del objetivo que el negocio actual no alcanzará por su propia inercia. El resto de la "
+               "plantilla llena esa brecha con opciones, cada una dimensionada en euros y ponderada por su probabilidad, financiadas donde la "
+               "posición de la empresa es más fuerte y seguidas de una forma que la empresa pueda sostener.",
+            fig=B.fig_growth("es"),
+            ft="La plantilla de crecimiento: medir la brecha y llenarla con opciones",
+            side=["La primera rama mide la brecha; las tres siguientes eligen dónde, con qué negocios y cómo crecer; la última comprueba si la "
+                  "empresa puede hacerlo.",
+                  "Las opciones se suman, primero las más seguras, hasta que su valor ponderado cubre la brecha."],
+            cap="La plantilla de crecimiento dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
+            pts=[
+                ("La brecha de crecimiento", "El objetivo tiene que ser primero un objetivo SMART (2.2.1): una cifra y una fecha. "
+                 "Después se calcula adónde va el negocio sin hacer nada nuevo, su inercia, base × (1 + g)ⁿ, con g el crecimiento de sus "
+                 "mercados. La brecha de crecimiento es el objetivo menos la inercia, y es el tamaño del problema que la estrategia debe "
+                 "resolver: un objetivo que parece ambicioso puede esconder una brecha pequeña si el mercado crece deprisa, y uno modesto, una "
+                 "brecha grande si el mercado está parado."),
+                ("Dónde crecer: Ansoff", "La matriz de Ansoff (7.1.1) enumera dónde buscar: penetración en el mercado, más de lo mismo a los "
+                 "mismos clientes; desarrollo de mercados, los mismos productos a clientes o países nuevos; desarrollo de productos, productos "
+                 "nuevos para los clientes actuales; y diversificación, las dos cosas nuevas. El riesgo sube de la penetración a la "
+                 "diversificación, así que cada opción se dimensiona, € si sale bien, con el tamaño de mercado (3.6.1), y se pondera con una "
+                 "probabilidad que baja cuanto más se aleja de lo que la empresa conoce."),
+                ("Financiar los negocios mejor situados", "En una empresa con varios negocios el dinero debe ir a las unidades mejor situadas en los "
+                 "mercados más atractivos. La matriz BCG (4.5.1) cruza el crecimiento del mercado con la cuota relativa; la matriz McKinsey/GE "
+                 "(4.6.1) cruza el atractivo del mercado con la fuerza competitiva, con más factores. Las dos dan un veredicto por unidad, "
+                 "invertir, mantener, cosechar o desinvertir, y el plan de crecimiento saca caja de las unidades que se cosechan y la pone en las "
+                 "que deben crecer."),
+                ("Cómo crecer: crear, aliarse o comprar", "Cada opción puede seguirse de forma orgánica, con una alianza o con una adquisición (crear, aliarse o "
+                 "comprar, 7.4.1). Crear conserva el control y cuesta menos, pero es lento; comprar es rápido, pero caro y arriesgado; una alianza "
+                 "reparte las dos cosas. En el exterior la misma elección aparece como los modos de entrada de 9.3.1. La regla práctica: comprar "
+                 "lo que se necesita deprisa, aliarse para lo que no se puede hacer solo, crear lo que hay que controlar."),
+                ("Viabilidad y decisión", "La última rama comprueba la viabilidad: las capacidades que necesita cada opción (VRIO, 4.3.1), lo "
+                 "que el centro corporativo puede aportarle (parenting, 7.3.1) y la financiación, con el VAN de cada opción (5.4.1). La decisión "
+                 "sigue la regla: suma opciones ponderadas por probabilidad, primero las más seguras, hasta cubrir la brecha; entra en "
+                 "diversificación solo donde una capacidad la una al negocio principal; y ten un plan B para la opción mayor, porque es la que más "
+                 "riesgo lleva."),
             ],
-            ft2='Ejemplo resuelto: cerrar una brecha de 68 M€ hasta 300 M€',
-            side2=[
-                'Las barras grises son la inercia (3% al año durante cinco años); las de color son opciones de Ansoff ponderadas por riesgo.',
-                'El desarrollo de mercados cuenta 30 M€ × 70% = 21 M€: pondera cada opción por su probabilidad antes de sumar.',
-                'Faltan 2 M€: añade una opción pequeña o acepta 298 M€. Un objetivo que ningún conjunto de opciones alcanza no es SMART (2.2.1).',
-            ],
+            how=["Para usar la plantilla en un caso, calcula primero la inercia y la brecha, coloca las opciones del caso en las casillas de "
+                 "Ansoff con una cifra en € y una probabilidad cada una, súmalas hasta cubrir la brecha y di cómo se seguirá cada una: un "
+                 "objetivo sin las cuentas de la brecha es solo un deseo."],
+            case=dict(name="Los servicios de Apple, de 2016 a 2020", ctx=[
+                "En enero de 2017, con las ventas del iPhone estancadas, Apple fijó una meta pública: duplicar sus ingresos por servicios, 24.300 "
+                "M$ en el ejercicio 2016, para 2020, cerca de un 19% anual. Los servicios eran la App Store, el almacenamiento iCloud, AppleCare, "
+                "Apple Pay y Apple Music, lanzado en 2015 después de comprar Beats en 2014 por unos 3.000 M$. Para llegar a la meta, Apple vendió "
+                "más servicios a sus propios usuarios, lanzó otros nuevos en 2019, Apple Arcade, Apple TV+, News+ y la Apple Card, emitida con "
+                "Goldman Sachs, los agrupó como Apple One en 2020 y ofreció Apple Music y su app de TV en aparatos de otras marcas. En 2020 había "
+                "unos 1.500 millones de aparatos de Apple en uso, y los servicios daban un margen bruto de unos dos tercios, cerca del doble que "
+                "su hardware. Los ingresos por servicios llegaron a 53.800 M$ en el ejercicio 2020. La tasa de inercia y el tamaño y la "
+                "probabilidad de cada opción son ilustrativos."]),
             figs=[
-                dict(t='Opciones de Ansoff dimensionadas y ponderadas: de 80 a 120 M€', fig=fig_growth_ansoff(),
-                     cap='Ejemplo resuelto 4 de esta unidad: cada opción en la matriz de Ansoff con su valor ponderado por riesgo, y la '
-                         'barra de hoy al objetivo.',
-                     side=[
-                         'Cada celda: euros si sale bien × probabilidad. El riesgo sube de la penetración (abajo a la izquierda) a la diversificación (7.1.1).',
-                         'La diversificación queda vacía: solo se va allí con un vínculo de capacidades (7.3.1) cuando las celdas más seguras no llenan la brecha.',
-                         'El país nuevo aporta el 46% de las opciones: aplícale la plantilla de entrada en un mercado (12.1.1).',
-                     ]),
+                dict(case=True, t="La plantilla rellena: Apple crece en servicios desde su base instalada", fig=B.ex_growth_tree("es"),
+                     cap="Cada rama de la plantilla respondida con los datos del impulso de Apple a los servicios, y la decisión.",
+                     side=["La brecha era grande, pero la base era la capacidad: 1.500 millones de aparatos hacían de vender más a los usuarios "
+                           "actuales la opción mayor y más segura."]),
+                dict(case=True, t="¿Cuánto mide la brecha? Unos 13.000 M$ por encima de la inercia en 2020", fig=B.ex_growth_gap("es"),
+                     cap="Ingresos por servicios de Apple del ejercicio 2016 a la meta de 2020: la inercia, las opciones ponderadas "
+                         "(ilustrativo) y el resultado publicado.",
+                     side=["La inercia cubre menos de la mitad del aumento; las opciones tenían que llenar 13.000 M$, y los 53.800 M$ "
+                           "publicados muestran que lo hicieron, con margen."]),
+                dict(case=True, t="¿Dónde podemos crecer? Tres casillas de Ansoff, primero la penetración", fig=B.ex_growth_ansoff("es"),
+                     cap="Las opciones de servicios de Apple en la matriz de Ansoff, cada una dimensionada y ponderada por su probabilidad "
+                         "(ilustrativo).",
+                     side=["La casilla más segura, la penetración, es la que más pesa; la diversificación no hacía falta para cerrar la brecha, "
+                           "así que queda vacía (7.1.1)."]),
+                dict(case=True, t="¿Cómo crecemos? Comprar por rapidez, aliarse por licencias, crear por control", fig=B.ex_growth_modes("es"),
+                     cap="Los servicios nuevos de Apple y el método por el que llegó cada uno.",
+                     side=["Cada método cubrió una carencia distinta: Beats dio a Apple Music un arranque rápido, Goldman Sachs una licencia "
+                           "bancaria, sus equipos las plataformas que debe controlar."]),
             ],
-            how=[
-                "Primero la brecha: con unos ingresos de 200 M€, una inercia del 3% al año y un objetivo de 300 M€ en cinco años, la inercia "
-                "da 200 × 1,03⁵ = 232 M€ y la brecha es de 68 M€. Después enumera opciones en la matriz de Ansoff (7.1), de menos a más "
-                "arriesgada: penetración (más de lo mismo a los mismos clientes), desarrollo de productos, desarrollo de mercados (países o "
-                "segmentos nuevos, unidad 9) y diversificación (7.3). Dimensiona cada una con el tamaño de mercado (3.6) y una cuota creíble.",
-                "Pondera cada opción por su probabilidad y súmalas hasta cerrar la brecha (segunda figura): penetración 20 M€, productos "
-                "nuevos 25 M€, mercados nuevos 30 M€ × 70% = 21 M€, en total 66 M€ frente a una brecha de 68 M€. Después elige el método "
-                "(7.4): orgánico cuando la empresa tiene las capacidades y el tiempo, una alianza cuando necesita los activos de un socio y "
-                "quiere compartir el riesgo, una adquisición cuando la velocidad importa y existe una empresa objetivo. Comprueba el encaje "
-                "con la cartera (BCG, GE), las capacidades (VRIO) y la financiación (VAN por iniciativa).",
-                "Preguntas típicas de examen: «¿Qué opciones de crecimiento tiene la empresa?» (Ansoff con ejemplos del caso), «¿Orgánico o "
-                "adquisición?», «¿Qué negocios deben recibir la inversión?» (cartera). Referencias públicas: Amazon empezó vendiendo libros "
-                "por internet en 1995 y después añadió categorías (desarrollo de productos), países (desarrollo de mercados) y servicios en la "
-                "nube con AWS (diversificación); Inditex creció sobre todo por desarrollo de mercados, llevando la misma fórmula de Zara de un "
-                "país a otro.",
-            ],
-            trap="No recites las cuatro celdas de Ansoff como teoría: cada opción necesita un tamaño en euros, una probabilidad, un método y "
-                 "un motivo por el que la empresa puede ganarla. La diversificación es la celda más arriesgada: justifica el vínculo con las "
-                 "capacidades actuales.",
+            trap="No enumeres las cuatro casillas de Ansoff sin cifras. El caso pregunta si las opciones cierran la brecha: dimensiona cada una, "
+                 "pondérala por su probabilidad y súmalas; la meta de Apple era creíble porque vender más a su propia base era a la vez la "
+                 "opción mayor y la más segura.",
             more=qtable([
                 ("¿Qué opciones de crecimiento tiene la empresa?", "Ansoff con un ejemplo del caso por celda, cada uno dimensionado en € y ordenado por riesgo"),
                 ("¿Orgánico, alianza o adquisición?", "Control, velocidad, coste y riesgo de cada método para la opción elegida; las capacidades que le faltan a la empresa"),
                 ("¿Qué negocios deben financiarse?", "Posición BCG o GE de cada unidad, con cifras; invertir, mantener, cosechar o desinvertir"),
                 ("¿Es realista el objetivo de crecimiento?", "Brecha frente a inercia; opciones ponderadas por riesgo; qué tiene que cumplirse en cada una"),
             ]),
-            sm=["Brecha = objetivo − base × (1 + g)ⁿ; llénala con opciones de Ansoff, cada una dimensionada y ponderada por riesgo.",
-                "Después el método: orgánico, alianza o adquisición (control, velocidad, coste, riesgo).",
-                "Comprueba el encaje: cartera (BCG, GE), capacidades (VRIO), financiación (VAN)."],
+            sm=["Brecha = objetivo − inercia → opciones de Ansoff, cada una € × probabilidad → financiar las unidades mejor situadas (BCG, GE) → "
+                "crear, aliarse o comprar → viabilidad.",
+                "Servicios de Apple: duplicar 24.300 M$ para 2020; primero la base instalada, después servicios nuevos; 53.800 M$ en el "
+                "ejercicio 2020."],
             rule="Mide la brecha y llénala con opciones dimensionadas, ponderadas y viables.",
         )],
     ),
@@ -1194,129 +607,168 @@ CHAPTERS = [
         steps=[dict(
             id="u12-business-models",
             title="Plantilla: ¿modelo A o modelo B?",
-            kp="Un caso de modelo de negocio compara dos formas de ganar dinero (venta de un producto o suscripción, stock propio o "
-               "marketplace, tiendas propias o franquicias). Compáralos por la lógica de ingresos, la lógica de costes, el valor del ciclo de "
-               "vida frente al coste de captación, la escalabilidad y el riesgo, y el encaje con la estrategia. Las ratios clave: "
-               "<b>LTV/CAC</b>, el plazo de recuperación en meses y los clientes de equilibrio.",
-            fig=fig_bm_tree(),
-            cap="El árbol de modelos de negocio con la herramienta y la cifra de cada rama; el valor del ciclo de vida (resaltado) suele decidirlo.",
-            fig2=fig_bm_numbers(),
-            cap2="Ejemplo resuelto: una venta única frente a una suscripción, por cliente, con una prueba de estrés del abandono.",
-            ft='Árbol de modelos de negocio: ingresos, costes, LTV, escala, encaje',
-            side=[
-                'Describe cada modelo con el lienzo (2.6.1) o los modelos del MIT CISR (8.1.1) antes de ponerle cifras.',
-                'El valor del ciclo de vida (resaltado) suele decidirlo: LTV = contribución anual / abandono, como en 5.5.1.',
-                'Escala y riesgo: clientes de equilibrio = costes fijos / contribución por cliente (5.2.1).',
+            kp="Un caso de modelos de negocio compara dos formas de ganar dinero con los mismos clientes: vender una vez o por suscripción, "
+               "poseer o licenciar, un producto o una plataforma. La plantilla los compara <b>por cliente</b>, porque es ahí donde se "
+               "diferencian: lo que paga y cuesta cada cliente, cuánto tiempo se queda y, por tanto, lo que vale a lo largo de su vida, el "
+               "<b>valor de vida del cliente</b> (LTV), frente a lo que cuesta captarlo (CAC). Después pregunta qué tamaño debe alcanzar el "
+               "negocio, qué riesgo tiene el cambio y qué modelo encaja con cómo compite la empresa.",
+            fig=B.fig_bm("es"),
+            ft="La plantilla de modelos de negocio: compararlos cliente a cliente",
+            side=["Las tres primeras ramas construyen la economía por cliente de cada modelo; las dos últimas comprueban la escala, la "
+                  "transición y el encaje con la estrategia.",
+                  "LTV = contribución anual por cliente / abandono; un LTV/CAC de 3 o más es sano (5.5.1)."],
+            cap="La plantilla de modelos de negocio dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
+            pts=[
+                ("Cómo gana dinero cada modelo", "Describe cada modelo con el lienzo de modelo de negocio (2.6.1), o sitúalo en la matriz de "
+                 "modelos de negocio digitales (DBM, 8.1.1): quién paga, por qué, con qué frecuencia y por qué canal. El resultado es el ingreso "
+                 "por cliente y año de cada modelo. Dos modelos con los mismos clientes pueden diferir por completo aquí: una venta única gana "
+                 "mucho una vez y poco después; una suscripción, menos cada periodo, mientras el cliente siga."),
+                ("Qué cuesta cada modelo", "El lado del coste tiene tres partes: el coste de captar un cliente (CAC), el de atenderlo cada año "
+                 "y el coste fijo de la plataforma. La economía unitaria (5.5.1) los convierte en una contribución por cliente y año. La división "
+                 "entre costes fijos y variables fija también el apalancamiento operativo de cada modelo (GAO, 5.3.1): una plataforma con costes "
+                 "fijos altos y casi ningún coste por cliente adicional es muy rentable cuando es grande y frágil mientras es pequeña."),
+                ("Lo que vale un cliente", "El valor de vida une las dos cosas: LTV = contribución anual / abandono, ya que una tasa de "
+                 "abandono (churn) del 10% anual significa que un cliente se queda diez años de media. Comparar el LTV con el CAC da el veredicto "
+                 "por cliente: 3 o más es sano; por debajo de 1, cada cliente nuevo destruye valor. El abandono es la hipótesis clave, porque el "
+                 "LTV es inversamente proporcional a él: duplicar el abandono reduce a la mitad el valor de cada cliente, así que la comparación "
+                 "debe repetirse siempre con un abandono mayor."),
+                ("La escala y los riesgos del cambio", "Los costes fijos fijan después la escala: clientes de equilibrio = costes fijos / contribución "
+                 "por cliente (5.2.1). Cambiar de modelo tiene un coste de transición: los ingresos que llegaban de golpe llegan ahora a lo largo "
+                 "de años, así que la empresa ve un bache de ingresos y de caja antes de que la base se reconstruya. Las plataformas (8.2.1) "
+                 "añaden sus propios riesgos, alcanzar la masa crítica y depender de las reglas de otra plataforma, y los rivales pueden "
+                 "aprovechar el cambio para llevarse clientes."),
+                ("Encaje con la estrategia, y la decisión", "El modelo debe encajar con la estrategia (6.1.1) y con los recursos (VRIO, 4.3.1): "
+                 "una suscripción encaja con un producto que se usa a menudo, con costes de cambio altos, de una empresa capaz de seguir "
+                 "mejorándolo; una venta única, con un producto que se compra rara vez. La decisión sigue la regla: elige el modelo con mejor "
+                 "LTV/CAC que la empresa pueda financiar durante la transición, después de estresar el abandono, su hipótesis clave, y nombra las "
+                 "capacidades que hay que crear."),
             ],
-            ft2='Ejemplo resuelto: LTV frente a CAC, venta única o suscripción',
-            side2=[
-                'Barras azules: lo que vale un cliente durante su vida; naranjas: lo que cuesta ganar uno. La ratio está en la etiqueta.',
-                'La suscripción con un 40% de abandono: el LTV baja de 576 € a 360 € y la ratio a 2,4. El abandono es la hipótesis que hay que estresar.',
-                'La economía de las suscripciones y las plataformas está en 8.2.1; Netflix y Adobe son las referencias públicas.',
-            ],
+            how=["Para usar la plantilla en un caso, construye una tabla por cliente de cada modelo (ingresos, contribución, abandono, LTV, CAC), "
+                 "repítela con un abandono peor y comprueba después la escala, la caja necesaria durante el cambio y el encaje con la estrategia "
+                 "antes de recomendar uno."],
+            case=dict(name="Adobe: de Creative Suite a Creative Cloud", ctx=[
+                "Hasta 2012 Adobe vendía su software de diseño, Photoshop, Illustrator o InDesign entre otros, como licencias de Creative Suite: "
+                "el cliente pagaba una vez, hasta unos 2.600 $ por la colección completa, y luego decidía si comprar cada actualización de pago; "
+                "muchos se saltaban varias, y las copias piratas eran habituales. En 2012 Adobe lanzó Creative Cloud, las mismas herramientas "
+                "por una cuota mensual, unos 50 $ por todas, con almacenamiento en la nube y actualizaciones continuas, y en mayo de 2013 dejó de "
+                "vender versiones nuevas de Creative Suite. Los usuarios protestaron con una petición en línea que reunió decenas de miles de "
+                "firmas, y los ingresos cayeron un 8% en el ejercicio 2013, hasta 4.060 M$, porque lo que antes llegaba de golpe empezó a llegar "
+                "mes a mes. Desde 2015 los ingresos crecieron deprisa y llegaron a 7.300 M$ en el ejercicio 2017. El patrón de actualizaciones, "
+                "el margen y las tasas de abandono de las diapositivas de valor de vida son ilustrativos."]),
             figs=[
-                dict(t='¿Cuota o bono? Una cadena de gimnasios, por cliente', fig=fig_bm_gym(),
-                     cap='Ejemplo resuelto 6 de esta unidad: los dos modelos calculados por cliente, con una prueba de estrés del '
-                         'abandono para la cuota.',
-                     side=[
-                         'Columnas: el cálculo paso a paso. Barras: LTV frente a CAC en cada caso, con la ratio debajo.',
-                         'Una ratio cercana a 4 es sana en los dos (a partir de 3, más o menos, 5.5.1); después deciden el valor por cliente y el calendario de caja.',
-                         'Con un 6% de abandono mensual un socio se queda 16,7 meses, no 25: la retención es el KPI del cuadro de mando integral (Balanced Scorecard, 10.7.1).',
-                     ]),
+                dict(case=True, t="La plantilla rellena: la suscripción gana si los diseñadores se quedan", fig=B.ex_bm_tree("es"),
+                     cap="Cada rama de la plantilla respondida con la elección de Adobe entre licencias y suscripciones, y la decisión.",
+                     side=["Las ramas por cliente favorecen la suscripción porque el abandono es bajo; la rama de riesgo muestra su precio, un "
+                           "bache de ingresos que Adobe tuvo que financiar."]),
+                dict(case=True, t="¿Cuánto vale un cliente? Más con suscripción, mientras el abandono sea bajo", fig=B.ex_bm_ltv("es"),
+                     cap="Valor de vida de un cliente con cada modelo y dos tasas de abandono (ilustrativo).",
+                     side=["LTV = contribución / abandono: al 10% el suscriptor vale 1,6 veces el comprador de licencia, al 20% algo menos; la "
+                           "elección depende del abandono (5.5.1)."]),
+                dict(case=True, t="Tamaño y riesgo: el cambio cuesta un bache antes de crecer", fig=B.ex_bm_dip("es"),
+                     cap="A la izquierda, ingresos acumulados de un cliente con cada modelo (ilustrativo). A la derecha, ingresos publicados "
+                         "de Adobe, ejercicios 2011 a 2017.",
+                     side=["El riesgo de transición en cifras: los ingresos cayeron un 8% en el ejercicio 2013 mientras la base cambiaba, y "
+                           "subieron un 80% en cuatro años al acumularse suscriptores."]),
             ],
-            how=[
-                "Describe cada modelo en el lienzo de modelo de negocio (2.6) o, si es digital, con los modelos del MIT CISR (8.1): quién "
-                "paga, por qué, con qué frecuencia y por qué canal. Después pon cifras a un cliente de cada modelo: ingresos al año, margen de "
-                "contribución, coste de adquisición de cliente (CAC) y cuánto tiempo se queda el cliente (abandono).",
-                "Ejemplo resuelto (segunda figura): el modelo A vende un aparato de 600 € con un margen del 30%: 180 € por cliente, una sola "
-                "vez, con un CAC de 60 € (LTV/CAC = 3,0, caja en la venta). El modelo B cobra 20 € al mes con un margen del 60%: 144 € al "
-                "año; con un abandono anual del 25%, un cliente se queda cuatro años, así que LTV = 144 / 0,25 = 576 € con un CAC de 150 € "
-                "(3,8), pero el CAC se recupera solo al cabo de 150 / 12 = 12,5 meses. Con una plataforma de 3 M€, B llega al punto muerto con "
-                "3 M / 144 = 20.833 suscriptores; si el abandono sube al 40%, el LTV cae a 360 € y la ratio a 2,4. B crea más valor por "
-                "cliente, pero necesita caja y es muy sensible al abandono.",
-                "Preguntas típicas de examen: «Compara los dos modelos», «¿Cuál debe adoptar la empresa?», «¿Qué riesgos tiene pasar a B?». "
-                "Añade la visión competitiva: qué modelo usan los rivales y cómo reaccionarán (cinco fuerzas, plataformas 8.2). Referencias "
-                "públicas: Netflix pasó del envío de DVD por correo a las suscripciones de streaming, y Adobe pasó su Creative Suite de "
-                "licencias a la suscripción Creative Cloud en 2013.",
-            ],
-            trap="No compares el ingreso por venta: una suscripción parece pequeña al mes y grande a lo largo de toda la relación. Compara el "
-                 "valor de un cliente (LTV) con lo que cuesta ganarlo (CAC), y la caja necesaria mientras crece la base.",
+            trap="No compares el precio de una licencia con un mes de suscripción. Compara lo que vale un cliente a lo largo de su vida con cada "
+                 "modelo, y pruébalo con un abandono mayor: la suscripción solo es mejor mientras los clientes se quedan.",
             more=qtable([
                 ("Compara los dos modelos de negocio", "Descripción de cada uno con el lienzo o la DBM; economía por cliente; LTV/CAC y plazo de recuperación lado a lado"),
                 ("¿Qué modelo debe adoptar la empresa?", "El de mejor LTV/CAC que la empresa pueda financiar y ejecutar; la hipótesis clave y su prueba de estrés"),
                 ("¿Qué riesgos tiene el nuevo modelo?", "Abandono, necesidades de caja, canibalización del modelo antiguo, reacción de los rivales, dependencia de plataformas"),
             ]),
-            sm=["Por cliente: ingresos al año, contribución, CAC, abandono → LTV = contribución anual / abandono.",
-                "Compara LTV/CAC (a partir de 3, más o menos, es sano), plazo de recuperación en meses y clientes de equilibrio = fijos / contribución.",
-                "Estresa la hipótesis clave (el abandono) y añade cómo reaccionarán los rivales."],
+            sm=["Por cliente: ingresos, coste, LTV = contribución / abandono, LTV/CAC → escala (clientes de equilibrio) y bache de transición → "
+                "encaje con la estrategia.",
+                "Adobe 2013: solo suscripción; ingresos −8% en el ejercicio 2013 y de 4.060 M$ a 7.300 M$ en 2017, porque los diseñadores se "
+                "quedaron."],
             rule="Compara modelos por cliente: LTV frente a CAC, y después caja y riesgo.",
         )],
     ),
     dict(
         title="Cadena de suministro y operaciones (OEE)",
         lead="Problemas de coste o de servicio a lo largo de la cadena: sigue el flujo de los pedidos a la entrega y busca primero la "
-             "capacidad oculta.",
+                     "capacidad oculta.",
         mini=mini_ops(),
-        gl="Pedidos → aprovisionamiento → producción → distribución; OEE = disponibilidad × rendimiento × calidad muestra la capacidad oculta.",
+        gl="Pedidos → aprovisionamiento → producción → distribución; OEE = disponibilidad × rendimiento × calidad muestra la capacidad "
+                   "oculta.",
         steps=[dict(
             id="u12-operations",
             title="Plantilla: ¿cómo reducimos costes o servimos mejor?",
-            kp="Un caso de operaciones pregunta cómo reducir costes o mejorar el servicio a lo largo de la cadena de suministro: demanda, "
-               "aprovisionamiento, producción y distribución. En producción la cifra clave es el <b>OEE</b> (eficiencia global del equipo) "
-               "= disponibilidad × rendimiento × calidad: la parte del tiempo planificado que produce unidades buenas.",
-            fig=fig_ops_tree(),
-            cap="El árbol de la cadena de suministro de tu marco con la herramienta y la cifra de cada rama; la producción (resaltada) "
-                "contiene el OEE.",
-            fig2=fig_ops_numbers(),
-            cap2="Ejemplo resuelto: cómo 8.000 horas planificadas se quedan en 5.168 horas buenas, y cuánto vale un mejor rendimiento.",
-            ft='Árbol de operaciones: demanda, compras, producción, distribución',
-            side=[
-                'Sigue el flujo físico, como en la cadena de valor (4.2.1): en cada etapa pregunta coste por unidad, tiempo y calidad.',
-                'La producción (resaltada) contiene el OEE; el aprovisionamiento usa el poder de los proveedores (3.3.1); fabricar o comprar, los costes de transacción (7.2.1).',
-                'El nivel de servicio alimenta la perspectiva de procesos internos de un cuadro de mando integral (10.7.1).',
+            kp="Un caso de operaciones pregunta cómo reducir costes o servir mejor a los clientes, y la plantilla sigue el flujo del producto: "
+               "demanda, aprovisionamiento, producción, distribución y servicio. En cada etapa busca el <b>cuello de botella</b>, el paso que "
+               "limita todo el flujo, porque la capacidad extra en cualquier otro sitio se desperdicia. En producción la medida es el <b>OEE</b> "
+               "(eficiencia global del equipo), disponibilidad × rendimiento × calidad, la parte del tiempo planificado que produce unidades "
+               "buenas: un OEE bajo significa capacidad oculta que se puede recuperar antes de comprar más.",
+            fig=B.fig_ops("es"),
+            ft="Plantilla de operaciones: sigue el flujo y halla el cuello de botella",
+            side=["Las filas siguen el producto del pedido al cliente; el caso suele decidirse en la etapa donde se para el flujo.",
+                  "OEE = disponibilidad × rendimiento × calidad: subirlo libera capacidad sin invertir."],
+            cap="La plantilla de operaciones dibujada sin empresa: una fila por etapa del flujo, con su herramienta y su cifra, y la regla de "
+                "decisión.",
+            pts=[
+                ("La demanda que atender", "Las operaciones parten de la demanda: unidades por periodo, sus picos y los pedidos "
+                 "pendientes, leídos del árbol de rentabilidad (5.1.1) o dimensionados como en 3.6.1. La diferencia entre la demanda y la "
+                 "capacidad que la empresa puede entregar es el problema que resolver, y los picos importan tanto como la media, porque una planta "
+                 "dimensionada para la media falla en cada pico. Una cartera de pedidos pendientes es la señal más clara de que la restricción "
+                 "está en la oferta, no en el mercado."),
+                ("Aprovisionamiento: comprar mejor", "El aprovisionamiento es la primera etapa del flujo. El poder de los proveedores (3.3.1) dice cuánto "
+                 "margen hay para negociar: pocos proveedores de un insumo crítico controlan el margen y los plazos. Fabricar o comprar (7.2.1) "
+                 "pregunta si una etapa debe hacerse dentro, cuando es específica, incierta y frecuente, o comprarse fuera. La cifra que calcular "
+                 "es el peso de cada insumo en el coste de ventas, porque unos pocos insumos suelen llevarse la mayor parte."),
+                ("Producción: dónde se pierde capacidad", "La producción es donde suele estar la capacidad oculta. El OEE divide las pérdidas "
+                 "en tres: disponibilidad (paradas, averías, cambios de formato), rendimiento (ciclos más lentos de lo diseñado) y calidad "
+                 "(defectos y retoques). Multiplicadas, muestran cuánta capacidad nominal se convierte en unidades buenas; un OEE del 60% "
+                 "significa que el 40% de la capacidad se paga y se pierde. Cada pérdida es un inductor de coste de la cadena de valor (4.2.1; "
+                 "6.2.1) con su propio remedio, y en la etapa cuello de botella es donde más vale cada punto de OEE."),
+                ("Distribución: llegar al cliente", "La distribución abarca almacén, transporte y última milla. Los costes de transacción "
+                 "(7.2.1) deciden de nuevo qué hacer dentro: una actividad específica y frecuente, como entregar a los clientes propios, puede "
+                 "merecer la pena tenerla; una estándar sale más barata externalizada. Sus cifras son el coste por entrega, los días de stock y el "
+                 "porcentaje de producto dañado, y a menudo se convierte en el siguiente cuello de botella cuando la producción se arregla."),
+                ("El servicio, y la decisión", "La última etapa es lo que ve el cliente: plazo de entrega, tasa de servicio, defectos y "
+                 "reclamaciones, los indicadores de procesos del cuadro de mando integral (10.7.1). La decisión sigue la regla: alivia el cuello "
+                 "de botella y sube el OEE antes de comprar capacidad; invierte solo cuando la capacidad oculta no cierra la brecha, de la forma "
+                 "más rápida disponible, y comprueba el VAN de la inversión (5.4.1). Después vigila la etapa siguiente, porque el cuello de "
+                 "botella se mueve."),
             ],
-            ft2='Ejemplo resuelto: cascada del OEE hasta 5.168 horas buenas',
-            side2=[
-                'Cada fila quita una pérdida: paradas (disponibilidad), ciclos lentos (rendimiento), desechos (calidad). En verde, las horas buenas.',
-                'OEE = 0,85 × 0,80 × 0,95 = 64,6%; se suele citar un 85% como nivel de clase mundial, así que aquí hay capacidad oculta.',
-                'El OEE también aparece con los KPI de planta de 5.6.1.',
-            ],
+            how=["Para usar la plantilla en un caso, recorre el flujo de la demanda al servicio con una cifra por etapa, encuentra la etapa que "
+                 "limita la producción, calcula su OEE y la capacidad que liberaría una mejora realista, y solo entonces compárala con capacidad "
+                 "nueva."],
+            case=dict(name="El Model 3 de Tesla, 2017–2018", ctx=[
+                "Tesla presentó el Model 3, su primer coche para el gran público, en marzo de 2016 y recibió unas 325.000 reservas la primera "
+                "semana. La producción empezó en julio de 2017 con la promesa de 5.000 coches por semana a finales de año, pero Tesla fabricó 260 "
+                "en el tercer trimestre y 2.425 en el cuarto. La línea de módulos de batería de su Gigafactory de Nevada fue lenta al principio, y "
+                "el montaje final de Fremont dependía de tanta automatización que los robots se paraban o iban lentos; Tesla paró las líneas en "
+                "febrero y abril de 2018 para arreglarlas, y su consejero delegado admitió que el exceso de automatización había sido un error. "
+                "Tesla quitó robots, devolvió personas a algunos puestos y en junio de 2018 añadió una tercera línea de montaje en una carpa junto "
+                "a la fábrica. La última semana de junio fabricó unos 5.000 Model 3; la producción pasó de 9.766 coches en el primer trimestre de "
+                "2018 a 53.239 en el tercero, cuando entregar los coches se convirtió en el siguiente cuello de botella. Los OEE de las "
+                "diapositivas son ilustrativos."]),
             figs=[
-                dict(t='¿Segunda línea o mejor OEE? Antes y después', fig=fig_ops_line(),
-                     cap='Ejemplo resuelto 5 de esta unidad: el OEE de una línea antes y después de corregir paradas y desechos, frente '
-                         'a un 10% más de demanda.',
-                     side=[
-                         'Fila de arriba, hoy; fila de abajo, tras la mejora: solo cambian la disponibilidad y la calidad; las celdas verdes son las palancas.',
-                         'Horas buenas = horas planificadas × OEE: 4.162 hoy y 4.598 después, más que las 4.578 que necesita una demanda un 10% mayor.',
-                         'Capacidad oculta antes que inversión: una segunda línea pasa a la prueba del VAN (5.4.1) solo si el OEE no puede cerrar la brecha.',
-                     ]),
+                dict(case=True, t="La plantilla rellena: el cuello de botella era la propia línea de Tesla", fig=B.ex_ops_tree("es"),
+                     cap="Cada etapa de la plantilla respondida con los datos de la subida de producción del Model 3, y la decisión.",
+                     side=["La demanda no era el problema: el flujo se paraba en producción y después pasó a la distribución, porque un cuello "
+                           "de botella se mueve cuando se alivia."]),
+                dict(case=True, t="¿Dónde pierde capacidad la producción? Un OEE del 42% ocultaba media línea", fig=B.ex_ops_oee("es"),
+                     cap="Una cascada de OEE de la línea del Model 3 en la primavera de 2018 (tasas ilustrativas).",
+                     side=["Paradas, ciclos lentos de los robots y retoques se llevan cada uno una parte; subir solo el rendimiento añadiría 600 "
+                           "coches por semana sin línea nueva."]),
+                dict(case=True, t="La decisión: arreglar primero las líneas y luego añadir capacidad rápida", fig=B.ex_ops_ramp("es"),
+                     cap="Producción del Model 3 por trimestre según lo publicado, con los arreglos y la línea en carpa; OEE antes y después "
+                         "ilustrativos.",
+                     side=["La capacidad recuperada sostuvo la mayor parte de la subida; la línea en carpa añadió el resto, rápido y barato: la "
+                           "regla de la plantilla, en ese orden."]),
             ],
-            how=[
-                "Sigue el flujo, como en la cadena de valor (4.2): pedidos (cuántos, cuánto varían), aprovisionamiento (cuántos proveedores "
-                "y dónde; precio, calidad, disponibilidad; el poder de los proveedores de las cinco fuerzas), producción (capacidad, "
-                "eficiencia, envasado) y distribución (transporte propio o externalizado, coste de almacenaje, daños, última milla). En cada "
-                "etapa pregunta coste por unidad, tiempo y calidad. Las decisiones de fabricar o comprar usan los costes de transacción (7.2).",
-                "Ejemplo resuelto (segunda figura): una línea planificada para 8.000 horas funciona 6.800 (disponibilidad del 85%), al 80% de "
-                "su velocidad nominal (rendimiento) y con un 5% de desechos (calidad del 95%): OEE = 0,85 × 0,80 × 0,95 = 64,6%. Subir el "
-                "rendimiento al 90% da un 72,7%, un 12,5% más de producción buena sin una línea nueva. Se suele citar un OEE de clase mundial "
-                "en torno al 85%: la diferencia muestra cuánta capacidad hay oculta en la planta antes de cualquier inversión.",
-                "Preguntas típicas de examen: «¿Cómo puede la empresa reducir sus costes operativos?», «¿Debe externalizar la logística?», "
-                "«¿Por qué llegan tarde las entregas?». Une la respuesta a la estrategia competitiva: un líder en costes empuja el OEE y la "
-                "escala de compras; quien se diferencia paga por velocidad y fiabilidad. El problema chileno de Termoibérica es de "
-                "distribución: de 10 a 14 semanas desde Paterna y sin repuestos en el país. Inditex es la referencia pública de velocidad: "
-                "buena parte de su producción se fabrica cerca de España y las tiendas reciben género nuevo dos veces por semana.",
-            ],
-            trap="No conviertas directamente la capacidad ociosa en ingresos: una planta con un OEE del 65% puede fabricar más, pero venderlo "
-                 "puede exigir precios más bajos. Y no recortes el stock a ciegas: en un negocio de servicio, los repuestos en el país son lo "
-                 "que retiene a los clientes (Termoibérica, Chile).",
+            trap="No respondas a un problema de capacidad construyendo primero una planta. Las líneas de Tesla podían fabricar mucho más de lo que "
+                 "fabricaban; el remedio más barato y rápido era quitar las pérdidas en el cuello de botella, y la línea nueva vino después.",
             more=qtable([
                 ("¿Cómo se pueden reducir los costes operativos?", "Coste por etapa de la cadena; OEE antes que inversión; compras (poder de los proveedores, renegociación); cada palanca en €"),
                 ("¿Fabricar o comprar (externalizar la logística)?", "Costes de transacción: especificidad de los activos, incertidumbre, frecuencia; coste por entrega propio frente a externalizado; control perdido"),
                 ("¿Por qué es malo el servicio?", "Plazo de entrega y reclamaciones por etapa; dónde está el retraso; política de stock y repuestos; indicadores de procesos del CMI"),
             ]),
-            sm=["Pedidos → aprovisionamiento → producción → distribución; en cada etapa: coste por unidad, tiempo, calidad.",
-                "OEE = disponibilidad × rendimiento × calidad; 0,85 × 0,80 × 0,95 = 64,6%.",
-                "Fabricar o comprar con los costes de transacción; poder de los proveedores con las cinco fuerzas."],
+            sm=["Demanda → aprovisionamiento (poder de proveedores, fabricar o comprar) → producción (OEE = D × R × C) → distribución → "
+                "servicio; alivia el cuello de botella antes de invertir.",
+                "Model 3 de Tesla: 2.425 coches en el T4 de 2017; menos automatización y menos paradas, luego una línea en carpa: 5.000 por "
+                "semana a finales de junio de 2018."],
             rule="Busca la capacidad oculta (OEE) antes de comprar capacidad nueva.",
         )],
     ),
@@ -1328,135 +780,178 @@ CHAPTERS = [
         steps=[dict(
             id="u12-launch",
             title="Plantilla: ¿debemos lanzar X, y cómo?",
-            kp="Un caso de lanzamiento pregunta si un producto nuevo o una startup tiene sentido y cómo probarlo de forma barata. El árbol: "
-               "el problema y el cliente, el tamaño del mercado (TAM, SAM, SOM), la ventaja del producto, la economía unitaria, la salida "
-               "al mercado y el plan de validación. La respuesta de Lean Startup es poner a prueba la hipótesis más arriesgada con un "
-               "<b>MVP</b> (producto mínimo viable) y un umbral que diga perseverar o pivotar.",
-            fig=fig_launch_tree(),
-            cap="El árbol de lanzamiento con la herramienta y la cifra de cada rama; la validación (resaltada) es lo que añade el módulo de "
-                "Lean Startup de la asignatura.",
-            fig2=fig_launch_numbers(),
-            cap2="Ejemplo resuelto: dimensionar la oportunidad en tres capas frente al punto muerto (izquierda) y probarla con un MVP y "
-                 "umbrales fijados de antemano (derecha).",
-            ft='Árbol de lanzamiento: problema, tamaño, ventaja, economía, prueba',
-            side=[
-                'La validación (resaltada) es el paso de Lean Startup (2.5.1): un MVP y un umbral fijado antes de la prueba.',
-                'El tamaño de mercado en tres capas, TAM, SAM y SOM, con los métodos de dimensionamiento de 3.6.1.',
-                'La ventaja del producto frente a los sustitutivos: el lienzo estratégico y el ERRC del océano azul (6.5.1).',
+            kp="Un caso de lanzamiento pregunta si un producto nuevo o una startup debe seguir adelante, y cómo. Su incertidumbre no está en "
+               "las cifras de un negocio que ya existe, sino en hipótesis que nadie ha probado todavía: que el problema existe, que los clientes "
+               "pagarán, que se les puede llegar con un coste razonable. La plantilla comprueba el problema, el mercado y la ventaja, después la "
+               "<b>economía unitaria</b> y el camino a los primeros clientes, y termina con la prueba más barata de la hipótesis más "
+               "arriesgada, el <b>MVP (producto mínimo viable)</b>.",
+            fig=B.fig_launch("es"),
+            ft="La plantilla de lanzamiento: del problema a la prueba más barata",
+            side=["Las tres primeras ramas ponen a prueba la idea; las dos siguientes, el negocio; la última convierte la hipótesis más "
+                  "arriesgada en un experimento.",
+                  "Planifica sobre el SOM, la cuota que puedes ganar, nunca sobre el TAM."],
+            cap="La plantilla de lanzamiento dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
+            pts=[
+                ("El problema y quién lo tiene", "Un lanzamiento parte de un problema, no de un producto. El Lean Canvas (2.6.1) pone arriba el "
+                 "problema, el segmento que lo tiene y la forma en que se resuelve hoy, porque si nadie tiene el problema nada más importa. La "
+                 "prueba es el porcentaje de clientes entrevistados que describen el problema sin que se lo sugieran y lo que pagarían por "
+                 "resolverlo (DAP, disposición a pagar); la forma en que lo resuelven hoy es el verdadero competidor."),
+                ("Tamaño del mercado: TAM, SAM, SOM", "El tamaño de mercado (3.6.1) va en tres pasos: el TAM, todos los que podrían usar el "
+                 "producto; el SAM, la parte que el modelo de negocio puede atender; y el SOM, la cuota que la empresa puede ganar de forma "
+                 "realista en sus primeros años. Solo el SOM paga las facturas, así que el plan se construye sobre él, en euros en el año 3, y en "
+                 "un modelo en el que pagan pocos cuenta la parte que paga: un TAM enorme con una parte de pago diminuta puede ser un negocio "
+                 "pequeño."),
+                ("La ventaja frente a los sustitutivos", "La ventaja se mide frente a los sustitutivos que los clientes usan hoy, no frente a un ideal. La "
+                 "matriz ERRC (6.5.1) muestra qué elimina, reduce, incrementa y crea la oferta nueva frente a ellos, y las estrategias genéricas "
+                 "(6.1.1) dicen si compite en precio o en singularidad. La cifra es el precio frente a los sustitutivos, o el dinero y el tiempo "
+                 "que ahorra el cliente."),
+                ("La economía unitaria", "La economía unitaria (5.5.1) pregunta qué aporta y qué cuesta un cliente: el CAC, la "
+                 "contribución anual y el LTV. El punto muerto (5.2.1) da el número de clientes que cubre los costes fijos, y la caja del banco, "
+                 "los meses que quedan antes de que se acabe el dinero. En un modelo freemium el cálculo se hace por cliente de pago, porque los "
+                 "usuarios gratuitos solo cuestan."),
+                ("Llegar a los primeros clientes", "El bloque de canales del lienzo (2.6.1) elige el primer segmento, los pioneros que más "
+                 "sufren el problema, y el canal que llega a ellos, con un CAC por canal; los socios pueden bajar el CAC prestando sus clientes. "
+                 "Un producto cuyo CAC supera lo que sus clientes pagan a lo largo de su vida no puede crecer gastando más: necesita un canal más "
+                 "barato."),
+                ("Una prueba barata, y la decisión", "Lean Startup (2.5.1) convierte la hipótesis más arriesgada en un experimento: crear lo más "
+                 "pequeño que la pruebe (el MVP), medir una métrica frente a un umbral fijado antes de la prueba y aprender: perseverar, iterar o "
+                 "pivotar. La decisión sigue la regla: lanza a escala solo cuando el SOM supere los clientes de equilibrio y el MVP supere su "
+                 "umbral; si no, itera sobre la hipótesis que falló."),
             ],
-            ft2='Ejemplo resuelto: TAM, SAM, SOM y los umbrales del MVP',
-            side2=[
-                'Cajas anidadas: el TAM, después la parte que el modelo puede atender (SAM) y luego la cuota que puede ganar en el año 3 (SOM).',
-                'Comercios de equilibrio = costes fijos / contribución por comercio (5.2.1): 8.000, por debajo del SOM de 9.600.',
-                'Derecha: crear, medir, aprender con umbrales fijos: perseverar con un 8% o más, iterar entre el 4% y el 8%, pivotar por debajo del 4%.',
-            ],
+            how=["Para usar la plantilla en un caso, nombra primero la hipótesis más arriesgada, dimensiona después el SOM frente a los clientes "
+                 "de equilibrio, calcula el CAC y el LTV por cliente de pago y propón un MVP con su métrica y sus umbrales."],
+            case=dict(name="Dropbox, 2007–2010", ctx=[
+                "Dropbox nació en 2007, cuando su fundador, entonces un estudiante que olvidaba una y otra vez su memoria USB, escribió un "
+                "programa para mantener los archivos sincronizados entre ordenadores y entró con un socio en el programa de startups Y "
+                "Combinator. Un servicio de sincronización que funcione en todos los sistemas es difícil de construir, así que antes de "
+                "terminarlo publicaron un vídeo de tres minutos del prototipo dirigido a los pioneros: la lista de espera de la beta pasó de unas "
+                "5.000 personas a 75.000 en una noche. Dropbox se lanzó en 2008 en freemium, 2 GB gratis y más espacio de pago. La publicidad en "
+                "buscadores le costaba de 233 a 388 $ ganar un cliente de pago de un producto que costaba 99 $ al año, así que la cambió por un "
+                "programa de recomendación que daba espacio gratis al usuario y al amigo, y que subió las altas un 60% de forma permanente. Los "
+                "usuarios pasaron de unos 100.000 en 2008 a unos 4 millones a principios de 2010. Al salir a bolsa en 2018 tenía más de 500 "
+                "millones de usuarios registrados, unos 11 millones de pago, y 1.100 M$ de ingresos en 2017. Los umbrales de la prueba son "
+                "ilustrativos."]),
             figs=[
-                dict(t='Gráfico de punto muerto: 8.000 comercios frente a un SOM de 9.600', fig=fig_launch_be(),
-                     cap="Las líneas de ingresos y costes de la startup: dónde se cruzan, y qué ganan el SOM del año 3 y una cuota menor.",
-                     side=[
-                         'Azul: ingresos; rojo: coste total (2,4 M€ fijos más 300 € por comercio). A la derecha de 8.000 comercios, la distancia entre ambas es beneficio.',
-                         'Solo 1.600 comercios de margen: con el 1,5% del SAM en vez del 2%, la startup pierde 0,24 M€ al año.',
-                         'El mismo gráfico que en 5.2.1; la hipótesis de cuota es lo que el MVP y sus umbrales (2.5.1) deben demostrar.',
-                     ]),
+                dict(case=True, t="La plantilla rellena: un problema real, una prueba barata, un canal viral", fig=B.ex_launch_tree("es"),
+                     cap="Cada rama de la plantilla respondida con los datos del lanzamiento de Dropbox, y la decisión.",
+                     side=["Solo una rama dijo que no, la publicidad en buscadores; la decisión cambió el canal, no el producto."]),
+                dict(case=True, t="¿Es el mercado bastante grande? Planificar sobre los que pagan: un 2%", fig=B.ex_launch_som("es"),
+                     cap="Usuarios, clientes de pago e ingresos de Dropbox al salir a bolsa en 2018.",
+                     side=["El TAM parecía todo el que tuviera un ordenador; la parte que pagaba eran unos 11 millones de personas, así que el "
+                           "punto muerto y el LTV se calculan por cliente de pago."]),
+                dict(case=True, t="¿Cómo captar primeros clientes? Los anuncios costaban más que el cliente", fig=B.ex_launch_cac("es"),
+                     cap="Coste de ganar un cliente de pago con publicidad en buscadores y con recomendaciones, frente al precio anual.",
+                     side=["Un CAC de 2,4 a 3,9 años de ingresos hunde un producto freemium; una recomendación que cuesta un poco de "
+                           "almacenamiento convierte a los usuarios en el canal."]),
+                dict(case=True, t="Probarlo barato: un vídeo puso a prueba la demanda antes que el producto", fig=B.ex_launch_mvp("es"),
+                     cap="La primera vuelta crear, medir, aprender de Dropbox (umbrales ilustrativos).",
+                     side=["El MVP probó la hipótesis más arriesgada, la demanda, por el coste de un vídeo; el resultado fijó la vuelta "
+                           "siguiente: construir el producto (2.5.1)."]),
             ],
-            how=[
-                "Empieza por el problema del cliente y la propuesta de valor (Lean Canvas, 2.6): quién tiene el problema, cómo lo resuelve "
-                "hoy, cuánto pagaría. Dimensiona el mercado en tres capas: TAM (todos los que podrían comprar), SAM (los que el modelo y el "
-                "canal pueden alcanzar) y SOM (la cuota que la empresa puede ganar en tres años). Sitúa el producto frente a los sustitutivos "
-                "con el lienzo estratégico y el ERRC (6.5).",
-                "Ejemplo resuelto (segunda figura): 1,2 millones de pequeños comercios × 600 € al año = 720 M€ de TAM; el 40% tiene datáfono "
-                "y vende online: SAM de 288 M€; el 2% del SAM en el año 3 = 9.600 comercios = 5,8 M€ de SOM. Con 2,4 M€ de costes fijos y "
-                "300 € de contribución por comercio al año, el punto muerto está en 8.000 comercios: el SOM lo supera en un 20%. El MVP: 200 "
-                "comercios piloto durante tres meses; perseverar si al menos el 8% de las pruebas gratuitas pasa a pago, iterar entre el 4% y "
-                "el 8%, pivotar por debajo del 4%.",
-                "Preguntas típicas de examen: «¿Es viable el modelo de negocio?», «¿Cómo lo validarías antes de invertir?» (crear, medir, "
-                "aprender; MVP; 2.5), «¿Qué tipo de innovación es?». Un MVP público clásico: Zappos probó la demanda de zapatos por internet "
-                "publicando fotos de zapatos de tiendas locales y comprando un par solo cuando llegaba un pedido. El Bulli, el caso del curso "
-                "del módulo 1, es la lección contraria: una innovación de primer nivel mundial que el restaurante, por sí solo, no conseguía "
-                "pagar.",
-            ],
-            trap="El TAM no es tu mercado. Basa el plan en el SOM, muestra por qué esa cuota es creíble (canal, CAC) y di qué resultado del "
-                 "MVP te haría parar: una prueba sin umbral de salida no es una prueba.",
+            trap="No planifiques sobre el TAM. Cualquiera con un ordenador podía usar Dropbox, pero solo un 2% pagó: el punto muerto, el LTV y el "
+                 "CAC que un canal puede permitirse deben calcularse por cliente de pago.",
             more=qtable([
                 ("¿Es viable el negocio?", "Pruebas del problema y de la disposición a pagar (DAP); SOM frente a clientes de equilibrio; LTV/CAC; meses de caja"),
                 ("¿Cómo lo validarías?", "La hipótesis más arriesgada, el MVP que la pone a prueba, la métrica y los umbrales para perseverar, iterar o pivotar"),
                 ("¿Cómo debe llegar a los clientes?", "Primer segmento, canal y CAC por canal; socios (socios clave del lienzo)"),
             ]),
-            sm=["Problema → TAM/SAM/SOM → ventaja frente a sustitutivos → economía unitaria → canal → MVP con un umbral.",
-                "Clientes de equilibrio = costes fijos / contribución por cliente; compáralos con el SOM.",
-                "Perseverar, iterar o pivotar según una cifra fijada antes de la prueba."],
+            sm=["Problema → mercado (TAM, SAM, SOM) → ventaja → economía unitaria (CAC, LTV, clientes de equilibrio) → primeros clientes → MVP "
+                "con umbrales fijados antes.",
+                "Dropbox: un vídeo como MVP (de 5.000 a 75.000 altas), freemium, recomendaciones en vez de anuncios (CAC de 233–388 $ frente a "
+                "99 $); paga un 2%."],
             rule="Dimensiona el SOM, no el TAM, y pon a prueba primero la hipótesis más arriesgada.",
         )],
     ),
     dict(
         title="Un plan que no da resultados",
-        lead="El tipo de caso de Termoibérica: diagnostica la brecha, averigua si falló la estrategia o la ejecución, corrige ambas y "
-             "después mide.",
+        lead="El tipo de caso de Termoibérica: diagnostica la brecha, averigua si falló la estrategia o la ejecución, corrige ambas y después "
+                     "mide.",
         mini=mini_turn(),
-        gl="Real frente a plan → estrategia o ejecución (7S) → corrección de la estrategia y plan de cambio → cuadro de mando con regla de salida.",
+        gl="Real frente a plan → estrategia o ejecución (7S) → corrección de la estrategia y plan de cambio → cuadro de mando con regla de "
+                   "salida.",
         steps=[dict(
             id="u12-turnaround",
             title="Plantilla: el plan no da resultados, ¿por qué y qué hacemos ahora?",
-            kp="El tipo de caso de Termoibérica: un plan aprobado hace años no da resultados. La plantilla tiene cuatro pasos: "
-               "<b>diagnosticar</b> la brecha (real frente a plan por unidad), encontrar la <b>causa</b> (estrategia errónea, ejecución "
-               "errónea o ambas, con las 7S), <b>corregirla</b> (una decisión estratégica y un plan de implantación) y <b>controlarla</b> (un "
-               "cuadro de mando con metas y una regla de salida por unidad).",
-            fig=fig_turn_tree(),
-            cap="El árbol de reconducción (turnaround) con la herramienta y la cifra de cada rama; la ejecución (resaltada) es donde el caso "
-                "Termoibérica pone la mayoría de sus puntos.",
-            fig2=fig_turn_numbers(),
-            cap2="Termoibérica pasada por la plantilla: cuatro etapas con las cifras del caso y una decisión para cada país.",
-            ft='Árbol de reconducción: brecha, estrategia o ejecución, solución',
-            side=[
-                'La ejecución (resaltada) es donde Termoibérica pone más puntos: las 7S (10.2.1) encuentran los eslabones débiles.',
-                'El encaje de la estrategia se comprueba con las cinco fuerzas (3.3.1) y la matriz de internacionalización (9.2.1).',
-                'El control cierra el ciclo: sistemas de control (10.6.1) y un cuadro de mando integral con una regla de salida (10.7.1).',
+            kp="La última plantilla es la que suele pedir la pregunta integradora del examen: un plan que no da resultados. Su núcleo es una "
+               "separación: antes de decidir nada, averigua si el plan falló porque la <b>estrategia</b> era equivocada o porque se "
+               "<b>ejecutó</b> mal, los dos ejes de la matriz formulación × implantación (10.1.1). Los remedios son completamente distintos: una "
+               "estrategia equivocada hay que cambiarla; una buena mal ejecutada, repararla; y una unidad que no se puede salvar, cerrarla. "
+               "Después, cada decisión se liga a un KPI que el consejo pueda seguir.",
+            fig=B.fig_turn("es"),
+            ft="La plantilla de un plan que falla: separar estrategia y ejecución",
+            side=["Localiza primero la desviación y comprueba por separado estrategia y ejecución; solo entonces elige qué cambiar, reparar o "
+                  "cerrar, y cómo lo sabrá el consejo.",
+                  "Los cuadrantes de 10.1.1: éxito, problema, rescate o ruina, fracaso."],
+            cap="La plantilla de un plan que no da resultados dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla "
+                "de decisión.",
+            pts=[
+                ("Localizar la desviación", "Un plan que falla se empieza localizando el problema: real frente a plan, unidad a unidad, "
+                 "producto a producto, país a país, tal como lo muestran los anexos (1.4.1). El cumplimiento = real / plan y el margen de cada "
+                 "unidad suelen revelar que la desviación está concentrada, en unos pocos países, en las tiendas más nuevas o en una línea de "
+                 "producto. Localizarla evita el error más común: tratar a toda la empresa de una enfermedad que está en una parte de ella."),
+                ("Estrategia equivocada o ejecución deficiente", "La matriz formulación × implantación (10.1.1) cruza la calidad de la estrategia con la "
+                 "calidad de su ejecución: éxito cuando las dos son buenas, problema cuando una buena estrategia se ejecuta mal, rescate o ruina "
+                 "cuando una buena ejecución sostiene una mala estrategia, fracaso cuando las dos son malas. La estrategia se contrasta con el "
+                 "mercado (cinco fuerzas, 3.3.1): ¿sigue encajando la posición?, ¿aguantan precios y cuotas frente a los rivales? La ejecución, "
+                 "con las 7S (10.2.1) y la estructura (10.3.1): ¿están alineados con la estrategia los sistemas, las personas, las habilidades y "
+                 "el estilo?"),
+                ("Qué corregir: cambiar, reparar o salir", "La respuesta depende del cuadrante. Una estrategia equivocada se cambia; una buena mal ejecutada se repara a "
+                 "través de las S débiles, con un plan de cambio (Lewin, 10.4.1): descongelación, cambio, recongelación. Las unidades que no se "
+                 "pueden salvar se cierran o se venden (salida, 7.6.1), comparando el coste de salir con el de quedarse, y un modo de entrada que "
+                 "no funciona puede cambiarse (9.3.1). La mayoría de los rescates reales combinan las tres cosas."),
+                ("Cómo lo sabrá el consejo", "Cada decisión necesita una medida. Los sistemas de control (10.6.1) y el cuadro de "
+                 "mando integral (10.7.1) convierten el plan en cinco a ocho KPI, cada uno con una meta y una fecha, que mezclan indicadores "
+                 "adelantados, como las visitas de clientes, la satisfacción o la rotación de personal, con otros retrasados, como el margen y el "
+                 "beneficio. Una regla de salida, el nivel al que se cierra una unidad o un proyecto, mantiene honesto el plan."),
+                ("La decisión: la propuesta del consejero delegado", "La respuesta integradora es una propuesta con la voz del consejero "
+                 "delegado: el diagnóstico en una frase, el cuadrante, tres decisiones con fechas (qué se cambia, qué se repara, qué se cierra), "
+                 "un objetivo revisado con sus cuentas y los KPI. La regla que hay detrás: separa estrategia y ejecución antes de decidir, cambia "
+                 "lo que no encaja, arregla lo que se ejecuta mal, sal de lo que no se puede salvar y liga cada decisión a un KPI."),
             ],
-            ft2='Termoibérica en la plantilla: brecha, 7S, solución, control',
-            side2=[
-                'Arriba: las cuatro etapas con las cifras del caso. Abajo: una decisión por país, porque cada uno falló de forma distinta.',
-                'La matriz de 10.1.1 sitúa el caso: una estrategia que no encajaba, mal ejecutada.',
-                'El abandono y el cambio de modo vienen de 7.6.1 y 9.3.1; el plan de cambio sigue a Lewin (10.4.1).',
-            ],
+            how=["Para usar la plantilla en un caso, reconstruye el real frente al plan por unidad para localizar la desviación, sitúa la empresa "
+                 "en la matriz con pruebas en los dos ejes, usa las 7S para el lado de la ejecución y termina con tres decisiones con fecha y "
+                 "sus KPI."],
+            case=dict(name="Starbucks, 2007–2010", ctx=[
+                "En 2006 Starbucks anunció una meta a largo plazo de 40.000 tiendas en el mundo y abría varias tiendas al día. En febrero de 2007 "
+                "su presidente, Howard Schultz, advirtió en un memorando interno de que el crecimiento había diluido la experiencia: las máquinas "
+                "de espresso automáticas tapaban la vista del barista, las bolsas selladas hacían que el café ya no se moliera en la tienda y "
+                "las tiendas se habían vuelto iguales. Desde finales de 2007 cayeron las visitas a las tiendas de EE. UU., y en enero de 2008 "
+                "Schultz volvió como consejero delegado. Frenó las aperturas, cerró 600 tiendas en EE. UU., cerca del 70% abiertas desde 2006, y "
+                "61 de las 84 de Australia, cerró unas 7.100 tiendas estadounidenses una tarde para volver a formar a los baristas, lanzó Pike "
+                "Place Roast, molido en la tienda, instaló máquinas de espresso más bajas, añadió un programa de fidelización y reunió a unos "
+                "10.000 encargados en Nueva Orleans. El beneficio neto cayó de 673 M$ en el ejercicio 2007 a 316 M$ en 2008, y llegó a un récord "
+                "de 946 M$ en el ejercicio 2010."]),
             figs=[
-                dict(t="La brecha de Termoibérica, unidad a unidad: plan, real, beneficio", fig=fig_turn_gap(),
-                     cap='El paso de diagnóstico con las cifras del caso: cumplimiento y margen por país, y el beneficio que cada unidad '
-                         'suma o resta.',
-                     side=[
-                         'Barras discontinuas: plan; macizas: real. Cumplimiento = real / plan, el primer cálculo de 1.4.1.',
-                         "Beneficio por unidad = ventas × margen: los tres países restan 1,8 M€ a los 19,4 M€ de Iberia.",
-                         'El exterior pesa un 9,9% de las ventas frente al 18% previsto y al objetivo del 30% para 2027 (1.4.1, 10.7.1).',
-                     ]),
+                dict(case=True, t="La plantilla rellena: buena estrategia, plan excesivo, ejecución diluida", fig=B.ex_turn_tree("es"),
+                     cap="Cada rama de la plantilla respondida con los datos de Starbucks entre 2007 y 2010, y la decisión.",
+                     side=["La posición seguía encajando con el mercado; el plan la desbordó y la ejecución diluyó la experiencia: mantener la "
+                           "estrategia, recortar el plan, arreglar las tiendas."]),
+                dict(case=True, t="¿Dónde está la desviación? En las tiendas nuevas de EE. UU.", fig=B.ex_turn_gap("es"),
+                     cap="Beneficio neto y número de tiendas de Starbucks, ejercicios 2006 a 2010 (publicados, redondeados).",
+                     side=["Las tiendas crecieron un tercio y el beneficio cayó un 44%: cada tienda ganaba menos, y la mayoría de las cerradas "
+                           "en 2008 estaban entre las más nuevas."]),
+                dict(case=True, t="¿Estrategia o ejecución? Las 7S señalan a la ejecución", fig=B.ex_turn_7s("es"),
+                     cap="Las 7S aplicadas a Starbucks en 2007, con las pruebas de cada S.",
+                     side=["Sistemas, valores compartidos y habilidades eran los eslabones débiles y la meta de crecimiento tensaba el resto: "
+                           "el cuadrante problema de 10.1.1."]),
+                dict(case=True, t="¿Qué corregimos y cómo lo sabrá el consejo? Un KPI por decisión", fig=B.ex_turn_fix("es"),
+                     cap="Las decisiones de Starbucks en 2008 ordenadas por la causa que tratan, con el KPI que sigue cada una.",
+                     side=["Cada decisión responde a una causa y tiene su propio indicador; las visitas y las ventas comparables se vigilan "
+                           "antes que el beneficio (10.6.1)."]),
             ],
-            how=[
-                "Diagnostica con tres cálculos (1.4): cumplimiento = real / plan por unidad (México 12,4 / 24 = 52%, Chile 68%, Marruecos "
-                "28%, Iberia 101%), margen por unidad (−8,5%, −3,2%, −21%; −8,4% para los tres juntos) y peso sobre el total (exterior 21 / "
-                "213 = 9,9% frente al 18% previsto). Añade las señales no financieras: plazo de entrega, reclamaciones, rotación de personal, "
-                "instaladores certificados. Después sitúa el caso en la matriz formulación × implantación (10.1).",
-                "Causa: contrasta la estrategia con el mercado y la ejecución con las 7S. La estrategia <b>internacional</b> de facto de "
-                "Termoibérica (replicar España desde Paterna, sin adaptación) se encontró con una presión alta por costes y por adaptación "
-                "local en México y Marruecos y media en Chile (9.2); la ejecución falló en estructura, sistemas y habilidades (10.2). "
-                "Solución: una estrategia <b>transnacional</b> explícita (plataforma, marca, calidad y programa de instaladores comunes; gama, "
-                "montaje y servicio adaptados a cada país), una división internacional con un responsable a tiempo completo, un plan de Lewin "
-                "y una decisión por país: arreglar, cambiar el modo o salir.",
-                "Control: un cuadro de mando integral con indicadores adelantados (instaladores, plazo de entrega, reclamaciones) y "
-                "financieros (margen, descuento), un nuevo objetivo que los indicadores adelantados puedan sostener (por ejemplo, 28 M€ en el "
-                "exterior en 2027 y 35 M€ en 2028, ver 10.7) y una regla de salida por país. Preguntas típicas de examen: «¿Por qué falla el "
-                "plan?», «Aplica las 7S», «Diseña un CMI», «¿Qué debe proponer el consejero delegado al consejo?». La última es la pregunta "
-                "integradora: una página con la estrategia, tres decisiones inmediatas, el nuevo objetivo y cinco KPI.",
-            ],
-            trap="No saltes a «cerrar los países con pérdidas» o «cambiar a las personas». Separa primero la estrategia de la ejecución: una "
-                 "unidad que encaja con la estrategia pero está mal gestionada (Chile) merece una corrección, mientras que otra cuyo montaje "
-                 "no funciona (la empresa mixta marroquí tal como se diseñó) puede necesitar un modo nuevo o la salida.",
+            trap="No cambies la estrategia cuando lo que falló fue la ejecución. Starbucks no dejó de ser una experiencia de café prémium: arregló "
+                 "las tiendas, frenó el plan y cerró las unidades que no se podían salvar, y el beneficio récord de 2010 salió de la misma "
+                 "estrategia.",
             more=qtable([
                 ("¿Por qué falla el plan?", "Real frente a plan por unidad; cuadrante de la matriz con evidencia en los dos ejes; las dos o tres causas de fondo"),
                 ("Aplica las 7S", "Una línea por cada S con evidencia del caso y lo que debería ser; el eslabón más débil con su motivo"),
                 ("Diseña un sistema de control / CMI", "Cuatro perspectivas, objetivos con indicadores y metas, mapa de causa y efecto, el incentivo que corrige"),
                 ("Pregunta integradora: la propuesta del consejero delegado", "La estrategia en una frase; tres decisiones con fechas; un nuevo objetivo con sus cuentas; cinco KPI"),
             ]),
-            sm=["Diagnosticar (real / plan, margen, peso, señales) → causa (estrategia frente a ejecución; 7S) → corrección (estrategia + Lewin + decisión por unidad) → control (CMI, regla de salida).",
-                "Termoibérica: 52% / 68% / 28% del plan; margen del −8,4% en el exterior; una estrategia internacional donde hacía falta una transnacional.",
-                "Termina con un nuevo objetivo creíble ligado a indicadores adelantados."],
+            sm=["Desviación por unidad → estrategia o ejecución (matriz 10.1.1, 7S) → cambiar, reparar o salir → KPI con metas y regla de salida "
+                "→ la propuesta del consejero delegado.",
+                "Starbucks 2008, cuadrante problema: menos aperturas, 600 cierres en EE. UU., baristas reformados; beneficio de 316 M$ (2008) a "
+                "un récord de 946 M$ (2010)."],
             rule="Diagnostica, encuentra la causa, corrige y después mide: en ese orden.",
         )],
     ),

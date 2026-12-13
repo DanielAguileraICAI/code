@@ -1,5 +1,6 @@
 """Unit 1: the exam case, map and method. (Exemplar unit: the other units follow this layout.)"""
-from svg import Svg, C, TONES
+from svg import Svg
+import bilingual.u01 as B
 
 N = 1
 TITLE = "The exam case: map and method"
@@ -11,7 +12,8 @@ INTRO = [
     "need at least 5 out of 10.",
     "This unit is the map. It shows where each tool sits in the strategy process, how your consulting framework (market, competition, customers, "
     "company, profitability, go-to-market and risks) translates into the CODE tools, how to read the exhibits and how to write an answer that "
-    "scores: conclusion, arguments backed by case numbers, recommendation.",
+    "scores: conclusion, arguments backed by case numbers, recommendation. Each method is taught first and then applied to a course "
+    "case: El Bulli (module 1) for what strategy is and its levels, McDonald's (module 2) for the factor tree, the exhibits and the answer.",
     "Units 2 to 10 follow the ten course modules and their cases (El Bulli, McDonald's, Inditex, Starbucks, Disney, Netflix, Ikea, Glovo, Amazon "
     "and Mapfre). Unit 5 adds the numbers the course takes for granted, Unit 11 sums up what drives each industry and Unit 12 gives a template "
     "for each type of case.",
@@ -75,29 +77,6 @@ def mini_process():
     return s.render()
 
 
-def fig_levels():
-    s = Svg(640, 270, "Three levels of strategy stacked: corporate, competitive and functional, with the question each answers and the Termoibérica example.")
-    s.text(105, 18, "Level", size=11, color="muted", bold=True)
-    s.text(305, 18, "The question it answers", size=11, color="muted", bold=True)
-    s.text(520, 18, "Example: Termoibérica", size=11, color="muted", bold=True)
-    rows = [
-        ("Corporate", "solid_blue", "Which businesses and countries is the company in?",
-         "Go beyond Iberia: Mexico, Chile and Morocco (30% of revenue abroad by 2027)"),
-        ("Competitive\n(business)", "solid_orange", "How does it win in each business against rivals?",
-         "Differentiation: a reliable, efficient unit plus a network of 1,400 certified installers"),
-        ("Functional", "solid_green", "How does each area (operations, marketing, HR, finance) support it?",
-         "Train and certify installers, stock spare parts, ERP and country managers' incentives"),
-    ]
-    for i, (lvl, tone, q, ex) in enumerate(rows):
-        y = 30 + i * 80
-        s.box(20 + i * 12, y, 170 - i * 24, 58, lvl, tone=tone, size=13, bold=True)
-        s.box(210, y, 190, 58, q, tone="white", size=11.5)
-        s.box(415, y, 205, 58, ex, tone="grey", size=11)
-        s.arrow(190 - i * 12, y + 29, 208, y + 29, color="muted", sw=1.2)
-        if i < 2:
-            s.arrow(105, y + 60, 105, y + 78, color="fg", sw=1.4, label="frames", loff=(8, 4), lsize=10, lanchor="start")
-    return s.render()
-
 
 def mini_levels():
     s = Svg(200, 110, "Three stacked bands: corporate (where), competitive (how to win), functional (how each area supports).")
@@ -142,49 +121,6 @@ def mini_tree():
         s.box(4, y, 78, 20, a, tone="grey", size=9.5, rx=5)
         s.box(116, y, 80, 20, b, tone="blue", size=9.5, bold=True, rx=5)
         s.arrow(84, y + 10, 114, y + 10, color="blue", sw=1.2)
-    return s.render()
-
-
-COUNTRIES = [("Spain and\nPortugal", 192.0, 190.0), ("Mexico", 12.4, 24.0), ("Chile", 6.1, 9.0), ("Morocco", 2.5, 9.0)]
-
-
-def fig_exhibits():
-    s = Svg(640, 320, "Left: 2026 plan attainment by country (actual over plan): 101, 52, 68 and 28 percent. Right: non-financial signals by country.")
-    s.text(160, 18, "2026 sales / 2026 plan", size=11.5, bold=True)
-    x0, base, top = 30, 250, 40
-    hmax = base - top
-    y100 = base - hmax * 100 / 110
-    for i, (p, real, plan) in enumerate(COUNTRIES):
-        pct = 100 * real / plan
-        c = "#1f7a4d" if pct >= 100 else ("#b8460f" if pct >= 50 else "#b03a3a")
-        bx = x0 + 10 + i * 72
-        bh = hmax * pct / 110
-        s.rect(bx, base - bh, 48, bh, fill=c, stroke=c, rx=3, opacity=0.85)
-        s.text(bx + 24, base - bh - 6, "%d%%" % round(pct), size=12, bold=True)
-        s.text(bx + 24, base + 14, p, size=10.5, color="muted")
-        s.text(bx + 24, base + (40 if "\n" in p else 28), "%g / %d" % (real, plan), size=10, color="muted")
-    s.line(x0, base, x0 + 296, base, color="muted")
-    s.line(x0, y100, x0 + 296, y100, color="fg", dash="5 3")
-    s.text(x0 + 298, y100 + 4, "plan", size=10, color="fg", anchor="start")
-    rx = 352
-    s.text(rx + 134, 18, "Signals that explain it", size=11.5, bold=True)
-    for j, h in enumerate(["Ib.", "Mex.", "Chile", "Mor."]):
-        s.text(rx + 130 + j * 40, 40, h, size=10.5, color="muted", bold=True)
-    rows = [
-        ("Operating margin", ["10.1%", "−8.5%", "−3.2%", "−21%"], [0, 1, 1, 1]),
-        ("Lead time (weeks)", ["2", "6", "12", "5"], [0, 1, 1, 1]),
-        ("Certified installers", ["1,400", "35", "22", "0"], [0, 1, 1, 1]),
-        ("Claims per 100", ["1.1", "4.8", "2.6", "n/a"], [0, 1, 1, 0]),
-        ("Staff turnover", ["4%", "31%", "18%", "n/a"], [0, 1, 1, 0]),
-    ]
-    for i, (lab, vals, bad) in enumerate(rows):
-        y = 52 + i * 34
-        s.rect(rx, y, 268, 28, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=4)
-        s.text(rx + 6, y + 18, lab, size=10.5, anchor="start")
-        for j, v in enumerate(vals):
-            s.text(rx + 130 + j * 40, y + 18, v, size=10.5, bold=bool(bad[j]), color="red" if bad[j] else "fg")
-    s.box(rx, 228, 268, 52, "Outside Iberia: €21.0m of €213.0m = **9.9%**, against 18% in the 2026 plan and 30% set for 2027",
-          tone="orange", size=10.5)
     return s.render()
 
 
@@ -241,205 +177,6 @@ def mini_answer():
     return s.render()
 
 
-# ------------------------------------------------------------------ backup slides
-def _step(s, x, y, w, h, n, text, tone="white", ntone="solid_blue", size=10.5):
-    """A numbered calculation step: a box with a number disc on the left and wrapped text."""
-    f, st, _ = TONES[tone]
-    s.rect(x, y, w, h, fill=f, stroke=st, rx=7)
-    s.circle(x + 17, y + h / 2, 10, tone=ntone, text=n, size=10.5, bold=True)
-    s.box(x + 30, y, w - 32, h, text, tone="none", size=size, align="start", pad=4)
-
-
-def fig_termo_process():
-    s = Svg(640, 232, "Termoibérica's plan through the four phases: a sound 2022 analysis, a target of 30 percent of revenue abroad by 2027, "
-                      "an implementation copied from Spain, and 2026 control showing 9.9 percent abroad against 18 percent planned, which "
-                      "sends the company back to analysis.")
-    ph = [("1. Analysis, 2022", "23% share of the Iberian market; Asian rivals 20% cheaper", "blue", "✓ sound diagnosis", "green"),
-          ("2. Formulation", "go abroad to Mexico, Chile and Morocco: 30% of revenue outside Iberia by 2027", "orange", "! target too high", "orange"),
-          ("3. Implementation", "structure, systems and incentives copied from Spain; decisions taken in Paterna", "red", "✗ where it broke", "red"),
-          ("4. Control, 2026", "abroad is 9.9% of sales against 18% planned; all three subsidiaries lose money", "grey", "→ back to analysis", "blue")]
-    w, gap = 132, 24
-    for i, (t, b, tone, verdict, vt) in enumerate(ph):
-        x = 20 + i * (w + gap)
-        s.pill(x + w / 2, 10, verdict, tone=vt, size=10.5, anchor="middle")
-        s.box(x, 40, w, 110, b, title=t, tone=tone, size=10.5, title_size=11, valign="top")
-        if i:
-            s.arrow(x - gap + 1, 95, x - 1, 95, color="fg", sw=1.4)
-    xa, xc = 20 + w / 2, 20 + 3 * (w + gap) + w / 2
-    s.path("M%s,151 L%s,180 L%s,180 L%s,151" % (xc, xc, xa, xa), color="red", sw=1.5, dash="5 3", head="end")
-    s.text(320, 200, "control: 9.9% against 18% → diagnose why with the 7S (10.2.1) and correct", size=10.5, color="red")
-    s.text(320, 222, "The diagnosis was right; the plan failed in implementation (10.1.1).", size=10.5, color="muted", italic=True)
-    return s.render()
-
-
-def fig_inditex_levels():
-    s = Svg(640, 280, "Inditex at three levels: the group decides which brands and countries; Zara competes on differentiation and Lefties "
-                      "on low prices; each brand's functions are tuned to its way of competing.")
-    for t, tone, y, h in [("Corporate", "solid_blue", 14, 50), ("Competitive", "solid_orange", 96, 74), ("Functional", "solid_green", 204, 62)]:
-        s.box(20, y, 110, h, t, tone=tone, size=12, bold=True)
-    s.box(150, 14, 470, 50, "Inditex group: which brands and formats, in which countries, and what they share", tone="blue", size=11.5)
-    biz = [(150, "Zara", "Differentiation: the latest fashion in stores within weeks, through a quick-response chain",
-            "design, sourcing and logistics tuned to speed (4.2.1)"),
-           (395, "Lefties", "Cost leadership: low prices for price-sensitive shoppers",
-            "sourcing, stores and marketing tuned to low cost")]
-    s.line(385, 64, 385, 80, color="muted", sw=1.3)
-    s.line(262.5, 80, 507.5, 80, color="muted", sw=1.3)
-    for x, n, comp, fn in biz:
-        s.line(x + 112.5, 80, x + 112.5, 96, color="muted", sw=1.3)
-        s.box(x, 96, 225, 74, comp, title=n, tone="orange", size=10.5, title_size=11.5)
-        s.line(x + 112.5, 170, x + 112.5, 204, color="muted", sw=1.3)
-        s.box(x, 204, 225, 62, fn, title=n + ": functions", tone="green", size=10.5, title_size=11)
-    return s.render()
-
-
-def fig_question_triage():
-    s = Svg(640, 292, "Five Termoibérica case questions sorted by level: buying the distributor and closing Morocco are corporate; competing "
-                      "against Asian manufacturers and in Chile are competitive; the country managers' bonus is functional.")
-    qs = ["Should Termoibérica buy its distributor?", "Should it close Morocco?",
-          "How does it compete against Asian manufacturers?", "How should it compete in Chile against well-known brands?",
-          "Which indicators should drive the country managers' bonus?"]
-    lv = [(14, 90, "Corporate", "which businesses and countries: Ansoff, integration and exit (Unit 7), entry mode (Unit 9)", "solid_blue", "blue"),
-          (114, 90, "Competitive", "how this business wins: cost, differentiation, Bowman, blue ocean (Unit 6)", "solid_orange", "orange"),
-          (214, 48, "Functional", "how each area supports it: incentives, control, BSC (Unit 10)", "solid_green", "green")]
-    for y, h, t, b, tone, _ in lv:
-        s.box(410, y, 210, h, b, title=t, tone=tone, size=10.5, title_size=11.5)
-    for i, q in enumerate(qs):
-        y = 14 + i * 50
-        s.box(20, y, 300, 40, q, tone="white", size=10.5)
-        c = lv[0 if i < 2 else (1 if i < 4 else 2)][5]
-        s.arrow(321, y + 20, 409, y + 20, color=c, sw=1.4)
-    s.text(320, 284, "Find the level first: it tells you which unit and which tool to open.", size=10.5, color="muted", italic=True)
-    return s.render()
-
-
-def fig_mexico_tree():
-    s = Svg(640, 294, "Termoibérica's Mexico question through six branches of the case framework: market, competition, customers, company, "
-                      "profitability and execution, each with its case evidence and the course tool that turns it into an argument.")
-    rows = [("Market", "127 V grid, NOM certification, demand for cooling", "PESTEL\n3.2.1"),
-            ("Competition", "Asian rivals 20% cheaper; Mexico calls for lower costs", "Five forces\n3.3.1"),
-            ("Customers", "one European catalogue: expensive and oversized for Mexico", "Intl. matrix\n9.2.1"),
-            ("Company", "35 certified installers against 1,400 in Iberia", "VRIO\n4.3.1"),
-            ("Profitability", "€12.4m sold, 52% of plan; margin −8.5% = −€1.05m", "Profit tree\n5.1.1"),
-            ("Execution", "staff turnover 31%; 4.8 claims per 100 units", "7S\n10.2.1")]
-    top, rh, gap = 14, 38, 8
-    mids = [top + i * (rh + gap) + rh / 2 for i in range(len(rows))]
-    mid = (mids[0] + mids[-1]) / 2
-    s.box(20, mid - 32, 116, 64, "Mexico: fix it or leave?", tone="solid_orange", size=12, bold=True)
-    s.line(136, mid, 151, mid, color="muted", sw=1.3)
-    s.line(151, mids[0], 151, mids[-1], color="muted", sw=1.3)
-    for i, (b, ev, tool) in enumerate(rows):
-        y = top + i * (rh + gap)
-        s.line(151, mids[i], 166, mids[i], color="muted", sw=1.3)
-        s.box(166, y, 120, rh, b, tone="grey", size=11, bold=True)
-        s.box(300, y, 190, rh, ev, tone="orange", size=10)
-        s.arrow(491, mids[i], 505, mids[i], color="blue", sw=1.3)
-        s.box(506, y, 114, rh, tool, tone="blue", size=10.5, bold=True)
-    return s.render()
-
-
-def fig_share_calc():
-    s = Svg(640, 300, "Five steps from the exhibit: sales abroad are 21.0 million, 9.9 percent of 213; a 30 percent share with Iberia at 192 "
-                      "million needs 82.3 million abroad, 3.9 times today's; stacked bars compare 2026 with the target.")
-    steps = [("1", "Abroad 2026 = 12.4 + 6.1 + 2.5 = **€21.0m**", "white", "solid_blue"),
-             ("2", "Share abroad = 21.0 / 213.0 = **9.9%**, against 18% in the plan", "white", "solid_blue"),
-             ("3", "At 30% abroad, Iberia is 70%: total = 192 / 0.7 = **€274.3m**", "white", "solid_blue"),
-             ("4", "Abroad needed = 274.3 − 192 = **€82.3m**", "white", "solid_blue"),
-             ("5", "82.3 / 21.0 = **×3.9** today's sales abroad: not reachable by 2027", "red", "solid_red")]
-    for i, (n, t, tone, nt) in enumerate(steps):
-        _step(s, 20, 14 + i * 52, 370, 44, n, t, tone=tone, ntone=nt)
-    s.text(515, 18, "Sales, €m", size=11.5, bold=True)
-    base, k = 268, 0.72
-    for x, ab, lab, share, c in [(440, 21.0, "2026 actual", "9.9%", C["orange"]), (540, 82.3, "30% target", "30%", C["red"])]:
-        hi = 192 * k
-        s.rect(x, base - hi, 60, hi, fill=C["blue"], stroke=C["blue"], rx=0, opacity=0.85)
-        s.text(x + 30, base - hi / 2 - 4, "Iberia", size=10.5, bold=True, color="#ffffff")
-        s.text(x + 30, base - hi / 2 + 11, "192", size=10.5, bold=True, color="#ffffff")
-        ha = ab * k
-        s.rect(x, base - hi - ha, 60, ha, fill=c, stroke=c, rx=0, opacity=0.85)
-        s.text(x + 30, base - hi - ha - 20, "abroad %.1f" % ab, size=10.5, bold=True, color=c)
-        s.text(x + 30, base - hi - ha - 6, share, size=10.5, color=c)
-        s.text(x + 30, base + 16, lab, size=10.5, color="muted")
-    s.line(430, base, 610, base, color="muted")
-    return s.render()
-
-
-def fig_profit_country():
-    s = Svg(640, 290, "Operating profit by country in 2026: Iberia 192 million at 10.1 percent earns 19.4 million; Mexico, Chile and Morocco "
-                      "lose 1.05, 0.20 and 0.53 million; the group earns 17.6 million, 8.3 percent of sales.")
-    s.text(28, 18, "Country", size=10.5, bold=True, color="muted", anchor="start")
-    s.text(180, 18, "Sales €m", size=10.5, bold=True, color="muted", anchor="end")
-    s.text(330, 18, "Operating margin", size=10.5, bold=True, color="muted")
-    s.text(462, 18, "Sales × margin", size=10.5, bold=True, color="muted", anchor="start")
-    s.text(612, 18, "Profit €m", size=10.5, bold=True, color="muted", anchor="end")
-    rows = [("Spain and Portugal", 192.0, 10.1, "+19.4"), ("Mexico", 12.4, -8.5, "−1.05"), ("Chile", 6.1, -3.2, "−0.20"),
-            ("Morocco", 2.5, -21.0, "−0.53")]
-    z, k = 355, 4.5
-    for i, (c, sales, m, p) in enumerate(rows):
-        y = 28 + i * 42
-        s.rect(20, y, 600, 36, fill="grey" if i % 2 == 0 else "white", stroke="light", rx=5)
-        s.text(28, y + 23, c, size=10.5, bold=True, anchor="start")
-        s.text(180, y + 23, "%g" % sales, size=10.5, anchor="end")
-        col = C["green"] if m > 0 else C["red"]
-        bx = z if m > 0 else z + m * k
-        s.rect(bx, y + 10, abs(m) * k, 16, fill=col, stroke=col, rx=2, opacity=0.85)
-        lab = ("%+.1f%%" % m).replace("-", "−")
-        if m > 0:
-            s.text(z + m * k + 5, y + 23, lab, size=10.5, bold=True, anchor="start", color=col)
-        else:
-            s.text(z + m * k - 5, y + 23, lab, size=10.5, bold=True, anchor="end", color=col)
-        s.text(462, y + 23, ("%g × %g%%" % (sales, m)).replace("-", "−"), size=10.5, anchor="start", color="muted")
-        s.text(612, y + 23, p, size=11, bold=True, anchor="end", color=col)
-    s.line(z, 26, z, 194, color="fg", dash="3 3")
-    s.box(20, 204, 600, 34, "Abroad: −1.05 − 0.20 − 0.53 = **−€1.78m** on €21.0m of sales: every subsidiary loses money", tone="red", size=10.5)
-    s.box(20, 246, 600, 38, "Group: 19.4 − 1.8 = **€17.6m** on €213m = **8.3%**, against 10.1% for Iberia alone: going abroad costs 1.8 "
-                            "points of margin", tone="blue", size=10.5)
-    return s.render()
-
-
-def fig_answer_built():
-    s = Svg(640, 312, "A full answer to the Termoibérica question: a one-sentence conclusion, three arguments from the internationalisation "
-                      "matrix with their evidence and implication, and a recommendation with what, how, when and a KPI.")
-    s.box(100, 8, 440, 50, "Conclusion: Termoibérica has followed an international strategy, the Paterna model copied into markets that "
-                           "needed adaptation and lower costs", tone="solid_blue", size=11)
-    args = [("Adaptation pressure is high", "127 V grid, NOM certification, demand for cooling",
-             "so one European catalogue sells 52% of plan in Mexico"),
-            ("Cost pressure is high", "Mexico and Morocco need lower costs; everything is still made in Paterna",
-             "so it is not a global strategy either"),
-            ("Decisions sit in Paterna", "a cooling-only unit took seven months and was turned down",
-             "so the subsidiaries cannot adapt")]
-    for i, (t, ev, so) in enumerate(args):
-        x = 20 + i * 205
-        s.line(320, 58, x + 95, 82, color="blue", sw=1.2)
-        s.box(x, 82, 190, 76, ev, title=t, tone="blue", size=10.5, title_size=11)
-        s.arrow(x + 95, 159, x + 95, 171, color="fg", sw=1.3)
-        s.box(x, 172, 190, 44, so, tone="orange", size=10.5)
-    s.box(20, 232, 600, 72, "**Recommendation:** move to a transnational strategy: a common component platform in Paterna, a cooling-only "
-                            "range for Mexico in 2027 and spare-parts stock in Santiago within six months. KPI: Chilean lead time under 4 "
-                            "weeks by the end of 2027.", tone="green", size=10.5, pad=16)
-    return s.render()
-
-
-def fig_answer_rewrite():
-    s = Svg(640, 322, "The same claim written twice and checked against five criteria: the weak sentence misses conclusion, tool, evidence, "
-                      "number and implication; the strong answer has all five.")
-    s.box(140, 8, 170, 66, "“Termoibérica's strategy is international because it exports.”", title="Weak", tone="red", size=10.5,
-          title_size=11)
-    s.box(320, 8, 300, 66, "“In practice Termoibérica has followed an international strategy: it replicated the Paterna model…”",
-          title="Strong", tone="green", size=10.5, title_size=11)
-    crit = [("Conclusion", "a label, not a position", "a position the marker can check"),
-            ("Tool", "none named", "internationalisation matrix (9.2.1)"),
-            ("Evidence", "“it exports”", "same catalogue, manual and points programme; decisions in Paterna"),
-            ("Number", "none", "Mexico sells 52% of plan, Morocco 28%"),
-            ("Implication", "none", "saves adaptation costs, but the product does not fit and costs stay high")]
-    for i, (c, weak, strong) in enumerate(crit):
-        y = 84 + i * 46
-        s.box(20, y, 110, 40, c, tone="solid_dark", size=11, bold=True)
-        for x, w, ok, t in [(140, 170, False, weak), (320, 300, True, strong)]:
-            s.rect(x, y, w, 40, fill="white", stroke="line", rx=6)
-            s.text(x + 14, y + 25, "✓" if ok else "✗", size=14, bold=True, color="green" if ok else "red")
-            s.box(x + 26, y, w - 30, 40, t, tone="none", size=10.5, align="start", pad=6)
-    return s.render()
-
 
 # ------------------------------------------------------------------ chapters
 CHAPTERS = [
@@ -450,47 +187,67 @@ CHAPTERS = [
         gl="Analysis (where are we?) → formulation (where to, and how?) → implementation (how, and with what control?).",
         steps=[dict(
             id="u1-process",
-            title="From analysis to implementation: where each tool lives",
-            kp="Strategic management is a process in three phases: <b>analysis</b> (where are we?), <b>formulation</b> (where are we going and how?) and "
-               "<b>implementation</b> (how do we make it real and keep it on track?). Mission, vision and objectives sit above; control sits below and "
-               "feeds information back to the start.",
+            title="What strategy is: three phases and one loop",
+            kp="A <b>strategy</b> (estrategia) is the set of decisions that take a company from where it is to where it wants to be, with an "
+               "advantage over its rivals that lasts. <b>Strategic management</b> (dirección estratégica) turns those decisions into a process in "
+               "three phases: <b>analysis</b> (where are we?), <b>formulation</b> (where do we want to go, and how?) and <b>implementation</b> "
+               "(how do we get there and stay on course?), under a mission and objectives that set the direction and with control closing the "
+               "loop. Every course tool lives in one phase, so placing a case question in its phase is the first step of any answer.",
             fig=fig_process(),
-            ft="The strategy process: three phases and their tools",
-            side=["Read left to right: analysis, formulation, implementation; mission and objectives sit on top (Unit 2, 2.1.1).",
-                  "The SWOT (4.1.1) closes the analysis and opens the options for formulation.",
-                  "The red loop is control: the Balanced Scorecard (10.7.1) tells you whether to go back to analysis."],
+            ft="The framework: three phases under the mission, closed by control",
+            side=["Read left to right: each phase answers its own question with its own tools. The mission sets the direction from above; "
+                  "the red loop feeds results back to analysis."],
+            cap="The strategy process with the course tools in each phase, drawn without a company: the case below fills it in.",
+            pts=[
+                ("Mission and objectives", "Above the three phases sit the mission, vision and values, which say what the company is for, and the "
+                 "objectives, which turn that purpose into targets with a number and a date (2.1.1, 2.2.1). They are the yardstick for everything "
+                 "below: an option that makes money but betrays the mission is a poor strategy, and an objective that the analysis shows to be "
+                 "out of reach has to be rewritten before any strategy can be judged against it."),
+                ("Analysis", "Analysis asks where the company stands. Outside, it reads the general environment and the industry (PESTEL, five "
+                 "forces, strategic groups, Unit 3); inside, it looks for what the company does better than its rivals and what it lacks (value "
+                 "chain, VRIO, portfolios, Unit 4), with the numbers of Unit 5 to measure both. It ends in a SWOT (4.1.1), the bridge to the next "
+                 "phase, because crossing strengths and weaknesses with opportunities and threats produces the options to choose from. An analysis "
+                 "that lists facts without saying what they mean for the decision has not finished its job."),
+                ("Formulation", "Formulation chooses among those options: where the company competes and how it grows (corporate strategy, Units "
+                 "7 and 9), how each business wins against its rivals (competitive strategy, Unit 6), and how technology, sustainability and talent "
+                 "help (Unit 8). A sound formulation picks one option and gives up the others, and it can be traced back to the analysis: it "
+                 "exploits a strength, answers a threat or closes a gap the SWOT revealed. 1.2.1 shows the three levels at which these choices "
+                 "are made."),
+                ("Implementation", "Implementation makes the chosen strategy real through structure, people, systems, culture and leadership "
+                 "(Unit 10; the 7S in 10.2.1). It is where most strategies fail, because a sound choice carried out by an organisation built for "
+                 "the old one produces the same results as a poor choice. The formulation × implementation matrix (10.1.1) separates the two "
+                 "causes, and the difference matters in a case: one calls for a new strategy, the other for fixing how the current one is executed."),
+                ("Control", "Control compares what happened with what the objectives promised and sends the gap back to the start: a new analysis "
+                 "and, if needed, a new formulation. It needs indicators fixed in advance, financial and non-financial, which is what the Balanced "
+                 "Scorecard organises (10.7.1). The loop is what makes strategy a process rather than a plan written once: the environment "
+                 "changes, the company learns, and the strategy is revised."),
+            ],
+            how=["To use the framework in a case, place each question in its phase before answering: “which trends matter?” is analysis, “what "
+                 "should it do?” is formulation, “why is the plan not working?” is implementation and control. The phase tells you which tools to "
+                 "open, what you can take as given from earlier questions, and how the answer must end: with a diagnosis, a choice or a correction."],
+            case=dict(name="El Bulli", ctx=[
+                "El Bulli, chef Ferran Adrià's restaurant at Cala Montjoi near Roses, on the Costa Brava, was named the best restaurant in the "
+                "world five times in the 2000s and held three Michelin stars. It opened about half the year, for dinner only, serving some fifty "
+                "diners a night a tasting menu of dozens of small dishes, with new creations every season; the rest of the year the team created "
+                "in a workshop in Barcelona. Demand was enormous, about two million booking requests for some 8,000 seats a season, yet the "
+                "restaurant did not pay its way: the company lived off books, talks and consulting for food companies. In 2011 it closed as a "
+                "restaurant and became a foundation devoted to creativity. The course uses it to ask the three questions of every strategy: where "
+                "are we now, where do we want to go, and how do we get there?"]),
             figs=[
-                dict(t="Termoibérica through the process: where it broke", fig=fig_termo_process(),
-                     cap="The class case phase by phase: a sound diagnosis, a target that was too high and an implementation copied from "
-                         "Spain; control sends it back to analysis.",
-                     side=["Read the pills on top: the red phase is where the case says the plan failed.",
-                           "Good formulation with poor implementation is one quadrant of the formulation × implementation matrix (10.1.1).",
-                           "The target fails the A of SMART once you do the arithmetic (2.2.1)."]),
+                dict(case=True, t="The process applied: El Bulli's three course questions are its three phases", fig=B.ex_bulli_process("en"),
+                     cap="El Bulli's strategy process up to 2011, read from the case: each phase answers one of the course questions.",
+                     side=["The diagnosis is the paradox of the case: about 250 requests for every seat, yet a restaurant that loses money. The 2011 "
+                           "choice answers it without touching the mission."]),
+                dict(case=True, t="Formulation: El Bulli's SWOT opens three options, and the mission picks one", fig=B.ex_bulli_options("en"),
+                     cap="El Bulli's SWOT before 2011 and three options it opens, each tested against the mission and the money (the options are "
+                         "an analyst's reading of the case).",
+                     side=["Only option C passes the mission test without option A's losses; its open question, funding, moves on to "
+                           "implementation. The SWOT and its crossings are taught in 4.1.1."]),
             ],
-            cap="The three phases with the course tools in each. Control closes the loop: if the indicators fail, you go back to analysis.",
-            how=[
-                "In the exam every question lives in one phase. “Which trends affect the company?” is external analysis; “which strategy should it follow?” "
-                "is formulation; “why is the plan not working?” is implementation. Placing the question tells you which tool to use and what you do not need to repeat.",
-                "The <b>SWOT</b> (DAFO) is the bridge: it sums up the analysis (opportunities and threats outside, strengths and weaknesses inside) and its "
-                "crossings give the options for formulation. A well-formulated strategy can still fail through poor implementation; Unit 10 shows this "
-                "with the formulation × implementation matrix.",
-                "Termoibérica is a textbook example: the 2022 analysis (a 23% share of the Iberian market and Asian rivals 20% cheaper) led to a "
-                "formulation (30% of revenue abroad by 2027) that failed in implementation: structure, systems and incentives copied from Spain.",
-            ],
-            trap="Do not recommend a strategy without first saying why (analysis), and do not leave it without saying how it is implemented and measured. "
-                 "An answer that describes the tool without applying it to the case scores like a definition.",
-            more='<div class="tbl"><table><thead><tr><th>Phase</th><th>Typical case question</th><th>Tools</th><th>Unit</th></tr></thead><tbody>'
-                 "<tr><td>Starting point</td><td>What does the company want to be? Whom must it answer to?</td><td>Mission, vision, values, SMART objectives and OKRs, stakeholders</td><td>2</td></tr>"
-                 "<tr><td>External analysis</td><td>Which trends affect it? Is the industry attractive?</td><td>PESTEL, five forces, Diamond, strategic groups, life cycle</td><td>3, 6</td></tr>"
-                 "<tr><td>Internal analysis</td><td>What is it good at? Which businesses matter?</td><td>Value chain, VRIO, benchmarking, BCG, GE, ADL, the numbers</td><td>4, 5</td></tr>"
-                 "<tr><td>Competitive formulation</td><td>How should it compete?</td><td>Generic strategies, Bowman, blue ocean</td><td>6</td></tr>"
-                 "<tr><td>Corporate formulation</td><td>Where to grow? Build, ally or buy?</td><td>Ansoff, vertical integration, diversification, M&amp;A, alliances</td><td>7</td></tr>"
-                 "<tr><td>Levers</td><td>What do technology, sustainability or talent change?</td><td>Digital business models, ESG, materiality, HR cycle</td><td>8</td></tr>"
-                 "<tr><td>International</td><td>Which international strategy? How to enter?</td><td>Internationalisation matrix, entry modes, CAGE, ADDING</td><td>9</td></tr>"
-                 "<tr><td>Implementation and control</td><td>Why is it not working? How is it measured?</td><td>7S, structure, Lewin, leadership, BSC, control</td><td>10</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Analysis → formulation → implementation, with mission and objectives on top and control closing the loop.",
-                "The <b>SWOT</b> sums up the analysis and opens the options; the <b>BSC</b> and control systems show whether implementation works."],
+            trap="Do not recommend a strategy without saying why (analysis), and do not leave it without saying how it is carried out and measured "
+                 "(implementation and control). Describing the phases without placing the case in them scores like a definition.",
+            sm=["Analysis → formulation → implementation, with the mission and objectives on top and control closing the loop.",
+                "El Bulli: the course's three questions (where are we, where to go, how to get there) are the three phases."],
             rule="Place each question in its phase before choosing the tool.",
         )],
     ),
@@ -502,40 +259,65 @@ CHAPTERS = [
         steps=[dict(
             id="u1-levels",
             title="Corporate, competitive and functional: three different questions",
-            kp="<b>Corporate</b> strategy decides which businesses and markets the company is in; <b>competitive</b> (business) strategy decides how it "
-               "wins in each one; <b>functional</b> strategy decides how each area (operations, marketing, HR, finance) supports that way of competing.",
-            fig=fig_levels(),
-            ft="Three levels of strategy: Termoibérica at each one",
-            side=["Each band answers its own question; the arrows show that each level frames the one below.",
-                  "Corporate tools: Ansoff and M&amp;A (7.1.1, 7.5.1). Competitive: generic strategies (6.1.1). Functional: control (10.6.1)."],
+            kp="Strategy is decided at three <b>levels</b> that answer different questions. <b>Corporate</b> strategy decides which businesses and "
+               "markets the company is in and how resources flow among them; <b>competitive</b> (business) strategy decides how each business wins "
+               "against its rivals; <b>functional</b> strategy decides how each area (operations, marketing, people, finance) supports that way of "
+               "competing. Telling them apart matters because each level has its own tools, and an answer given at the wrong level misses the question.",
+            fig=B.fig_levels("en"),
+            ft="The framework: three levels, each with its question and its tools",
+            side=["Read each row left to right: the level, its question, the decisions it takes and its tools. Each level frames the one below "
+                  "and depends on it."],
+            cap="The three levels of strategy with the question each answers, drawn without a company: the case below fills them in.",
+            pts=[
+                ("Corporate strategy", "The corporate level looks at the company as a portfolio: which industries and countries it is in, whether "
+                 "to grow, integrate, diversify or leave, and how money and talent are spread among the businesses. Its tools are Ansoff and the "
+                 "methods of growth (7.1.1, 7.4.1), vertical integration (7.2.1), diversification (7.3.1), the portfolio matrices (4.5.1, 4.6.1) and "
+                 "international strategy (Unit 9). It is decided at the top, and its test is whether the whole is worth more than the businesses "
+                 "would be apart."),
+                ("Competitive strategy", "The competitive level works inside one business: how it earns more than its rivals, through a lower cost "
+                 "or through something unique that buyers pay for, across the market or in a niche (6.1.1). Its tools are Porter's generic "
+                 "strategies, Bowman's clock and the blue ocean (Unit 6), backed by the value chain and VRIO (Unit 4). Because it is set business "
+                 "by business, a group with several businesses can run a different competitive strategy in each, and should not force one on all."),
+                ("Functional strategy", "The functional level turns the way of competing into what each area does every day: what operations "
+                 "makes and how, what marketing promises, whom HR hires and how it pays them, how finance funds it all. Functional choices are "
+                 "where a strategy becomes visible and where most of its cost sits. They are also the first place to look when a strategy that "
+                 "looks right on paper does not deliver (7S, 10.2.1; control, 10.6.1)."),
+                ("How the levels fit", "Each level frames the one below and depends on it: the corporate choice of a business sets the arena, "
+                 "the competitive strategy sets what must be excellent, and the functions must deliver exactly that. The fit runs both ways. A "
+                 "differentiation strategy carried out by functions tuned for low cost fails, and a business whose functions deliver the strategy "
+                 "at a cost it cannot recover needs an answer from the level above. In a case, check the chain from top to bottom."),
+            ],
+            how=["To use the framework, read the verb of the question: enter, buy, leave or grow point to the corporate level; compete, position "
+                 "or win point to the competitive level; organise, hire, pay or measure point to the functional level. Answer at that level with "
+                 "its tools, then check in one line that the levels above and below are consistent with your answer."],
+            case=dict(name="El Bulli", ctx=[
+                "El Bulli was more than a restaurant. Around the dining room at Cala Montjoi the company ran a creative workshop in Barcelona, "
+                "published books on its dishes, gave talks and advised food companies, and much of its income came from these activities rather "
+                "than from the restaurant. The restaurant itself competed on uniqueness alone: a tasting menu of new creations each season for a "
+                "few thousand gastronomes a year, with demand far above its seats and a large kitchen team, many of them trainees. In 2011 the "
+                "company took the largest decision of all, to stop serving dinners and become a foundation, which changed every level at once."]),
             figs=[
-                dict(t="One group, two competitive strategies: Inditex", fig=fig_inditex_levels(),
-                     cap="One corporate level and one competitive strategy per business: Zara competes on fashion and speed, Lefties on "
-                         "low prices; the functions of each follow its way of competing.",
-                     side=["Read top-down: the group decides the portfolio; each brand decides how it wins.",
-                           "Choosing and funding the brands is a portfolio question: BCG and GE matrices (4.5.1, 4.6.1).",
-                           "Zara's quick-response chain is analysed with the value chain in 4.2.1."]),
-                dict(t="Sorting case questions by level", fig=fig_question_triage(),
-                     cap="Five Termoibérica questions placed in their level; the level tells you which unit and tool to open.",
-                     side=["Look at the verb: buy, close, enter → corporate; compete, win → competitive; bonus, indicators → functional.",
-                           "A corporate answer names the country, the entry mode and the fit with the group (9.3.1, 7.4.1).",
-                           "Functional questions are usually about implementation: 7S and control (10.2.1, 10.6.1)."]),
+                dict(case=True, t="Three levels at El Bulli: a small portfolio, one way to win, functions built for creation",
+                     fig=B.ex_bulli_levels("en"),
+                     cap="El Bulli before 2011 at each level, from the case: the restaurant was one business in a small portfolio.",
+                     side=["The corporate row explains the paradox of 1.1.1: the restaurant brought the fame, and the other businesses brought the "
+                           "income that kept it open."]),
+                dict(case=True, t="How the levels fit: functions built for creation cost more than the menu earned, so the fix was corporate",
+                     fig=B.ex_bulli_fit("en"),
+                     cap="One competitive choice followed down to the functions and their cost, then back up to the corporate answer.",
+                     side=["The fit worked perfectly downwards and still failed on money: a level can only be judged with the others, which is "
+                           "why the 2011 answer was corporate."]),
+                dict(case=True, t="Reading the verb: five El Bulli questions sorted into their level", fig=B.ex_bulli_triage("en"),
+                     cap="Five questions an exam could ask about El Bulli, each placed in its level; the level tells you which unit and tool to open.",
+                     side=["Pricing is competitive because price is part of the position (Bowman's clock, 6.4.1); stopping dinners is "
+                           "corporate because it changes the businesses the company is in."]),
             ],
-            cap="The three levels with their question and the Termoibérica example. Each level frames the one below; if the level below does not follow, the one above fails.",
-            how=[
-                "The same company decides at all three levels at once. Disney decides to enter streaming (corporate), how to compete there with its own "
-                "catalogue (competitive) and how to produce and distribute the content (functional).",
-                "In the case, identify which level the question targets: “should it buy its distributor?” is corporate (vertical integration, Unit 7); "
-                "“how does it compete against Asian manufacturers?” is competitive (Unit 6); “which indicators should drive the country managers' bonus?” "
-                "is functional and about implementation (Unit 10).",
-                "Typical mistake: answering a corporate question with a competitive answer. If you are asked whether to go into Mexico, “differentiation” "
-                "is not enough: you have to argue the country, the entry mode and how it fits the rest of the group.",
-            ],
-            trap="Competitive strategy is defined for each business unit, not for the group: a diversified group can run one business on cost leadership "
-                 "and another on differentiation (Inditex: Zara versus Lefties).",
-            sm=["<b>Corporate</b>: which businesses and countries (Ansoff, integration, diversification, internationalisation).",
-                "<b>Competitive</b>: how each business wins (cost, differentiation, focus, blue ocean).",
-                "<b>Functional</b>: how each area supports it; systems, incentives and indicators live here."],
+            trap="Competitive strategy is set for each business, not for the group: a group can run one business on low cost and another on "
+                 "differentiation. And a corporate question (enter, buy, close) is not answered with a competitive strategy: it needs the business, "
+                 "the mode and the fit with the rest of the group.",
+            sm=["<b>Corporate</b>: which businesses and countries; <b>competitive</b>: how each business wins; <b>functional</b>: how each area "
+                "supports it.",
+                "El Bulli: a small portfolio, a restaurant run on differentiation focus, functions built for creation; 2011 was a corporate decision."],
             rule="Corporate = where; competitive = how to win; functional = how each area supports.",
         )],
     ),
@@ -547,33 +329,67 @@ CHAPTERS = [
         steps=[dict(
             id="u1-tree",
             title="From the factor tree to the course tools",
-            kp="A consulting case opens with a factor tree: market, competition, customers, company, product, profitability, go-to-market and risks. "
-               "CODE asks for the same thing with an author's name attached: each branch has its course tool, and naming it properly is part of the grade.",
+            kp="A consulting case opens with a <b>factor tree</b> (árbol de factores): the question at the root, split into branches that do not "
+               "overlap and together cover everything that could explain the answer (MECE): market, competition, customers, company, portfolio, "
+               "profitability, growth and execution. CODE asks for the same thinking with the course's names attached: each branch has a course "
+               "tool that turns it into an argument, and naming and applying that tool is part of the grade.",
             fig=fig_tree(),
-            ft="Consulting framework branches and their CODE tools",
-            side=["Each row is one branch of your framework; the blue box is the course tool the marker wants named.",
-                  "The right column says where to study the tool; Unit 12 (12.1.1 to 12.8.1) has one template per type of case."],
+            ft="The framework: each branch of the factor tree and its course tool",
+            side=["Each row is one branch of the tree, the course tool that analyses it and the unit that teaches it. Unit 12 (12.1.1 to 12.8.1) "
+                  "gives one tree per type of case."],
+            cap="The branches of a consulting factor tree and the CODE tool for each, drawn without a company: the case below fills them in.",
+            pts=[
+                ("The root: the question", "The tree starts from the exact question the case asks, written as a decision (should the company do "
+                 "X?) or as a problem (why are profits falling?). A precise root decides which branches matter: a question about entering a market "
+                 "starts from the market and the competition, a question about falling profits starts from the profit tree. Rewriting the question "
+                 "in one line before drawing anything is the cheapest way to avoid answering a different one."),
+                ("MECE branches", "The branches must be mutually exclusive, so that the same fact is not argued twice, and collectively "
+                 "exhaustive, so that no cause is left out. The standard split goes from outside to inside: the market and its trends, the "
+                 "competition, the customers, then the company, its portfolio and its numbers, and finally growth and execution. It mirrors the "
+                 "strategy process (1.1.1): the first branches are external analysis, the middle ones internal analysis, the last ones formulation "
+                 "and implementation."),
+                ("A tool for each branch", "Each branch has a course tool that analyses it with a recognised logic: PESTEL and the life cycle for "
+                 "the market (3.2.1, 6.6.1), the five forces and strategic groups for the competition (3.3.1, 3.5.1), the value curve for the "
+                 "customers (6.5.1), the value chain and VRIO for the company (4.2.1, 4.3.1), the BCG and GE matrices for the portfolio (4.5.1, "
+                 "4.6.1), the profit tree and break-even for profitability (5.1.1, 5.2.1), Ansoff and the entry modes for growth (7.1.1, 9.3.1), and "
+                 "the 7S and the Balanced Scorecard for execution (10.2.1, 10.7.1). Naming the tool tells the marker which logic you apply; "
+                 "applying it shows that you understand it."),
+                ("Evidence on every branch", "A branch scores only when it carries evidence from the case, ideally a number you have transformed: "
+                 "a growth rate, a share, a gap against a rival. A branch without evidence is only a hypothesis, and a branch whose evidence points "
+                 "nowhere is noise. The exhibits are where most of the evidence comes from, and 1.4.1 shows the three calculations that extract it."),
+                ("Prune and conclude", "The tree is a thinking tool, not the answer. Once each branch has its evidence, keep the two or three that "
+                 "decide the question and move the rest to where they help: the size of the problem to the conclusion, the practical obstacles to "
+                 "the recommendation. The branches that survive become the arguments of the answer pyramid (1.5.1); a tour of every branch with "
+                 "every tool scores like a list of definitions."),
+            ],
+            how=["In the exam, sketch the tree in the margin in two minutes: the question at the root, the branches that apply, the tool for each "
+                 "and the case evidence you will use. Then write only the branches that decide the answer, each named with its tool."],
+            case=dict(name="McDonald's", ctx=[
+                "In 2015 McDonald's, the world's largest restaurant chain, was in its worst slump in years. Net income fell by about 15% in 2014 and "
+                "US like-for-like sales fell that year for the first time since 2002, while its shares lagged far behind the stock market. The "
+                "causes ran through the whole business: diners, young adults above all, moved to fast-casual chains with fresher food; Burger King "
+                "and Wendy's competed harder; the menu had swollen to 121 items and slowed service; and customers rated McDonald's last among the "
+                "big chains for satisfaction. A new chief executive took over that year to turn it around. The course asks three questions about "
+                "the case: which trends threaten its advantage, how it is positioned against its rivals, and which international strategy it follows."]),
             figs=[
-                dict(t="The framework applied: Termoibérica in Mexico", fig=fig_mexico_tree(),
-                     cap="One question, six branches: the case evidence for each branch and the course tool that turns it into an argument.",
-                     side=["Read each row left to right: branch, case evidence, tool. The evidence is what makes the argument score.",
-                           "Profitability: 12.4 × (−8.5%) = −€1.05m, the same calculation as the exhibits in 1.4.1.",
-                           "Company and execution both point to implementation: the 7S (10.2.1) is the natural next step."]),
+                dict(case=True, t="The tree applied: McDonald's positioning question in six branches, each with its evidence and tool",
+                     fig=B.ex_mcd_tree("en"),
+                     cap="McDonald's in 2015: the root is the case's second question plus what to change; every figure comes from the case.",
+                     side=["Read each row left to right: branch, evidence, tool. The evidence is what makes a branch score; the tool tells the "
+                           "marker which logic you apply."]),
+                dict(case=True, t="The root decides the branches: McDonald's three course questions open three different trees",
+                     fig=B.ex_mcd_roots("en"),
+                     cap="The three course questions on McDonald's, each with its phase or level, the branches it needs, its tools and its evidence.",
+                     side=["Question 1 stays in external analysis, question 2 works at the competitive level and question 3 at the corporate level "
+                           "(1.2.1): the tools follow from that."]),
+                dict(case=True, t="Prune and conclude: three of McDonald's six branches decide the positioning question", fig=B.ex_mcd_prune("en"),
+                     cap="The six branches judged for question 2: three become arguments; the others go to the conclusion, the recommendation or a "
+                         "line of context.",
+                     side=["The market is growing, so it cannot explain the fall in McDonald's own visits: the evidence points inside the company "
+                           "and to its rivals."]),
             ],
-            cap="Left: the branches of your case framework. Right: the CODE tool that answers the same question and the unit that explains it.",
-            how=[
-                "Your framework splits the problem into branches that do not overlap (MECE). In CODE the branches are the same, but the marker expects the "
-                "tool and its logic: not “competition is strong” but “rivalry is high because there is excess capacity and the product is seen as identical” (five forces).",
-                "What the course adds to your framework: purpose and stakeholders (U2), PESTEL and the Diamond (U3), value chain, VRIO and portfolio "
-                "matrices (U4), generic strategies, Bowman and blue ocean (U6), Ansoff, transaction costs and diversification (U7), digital models, ESG "
-                "and talent (U8), the internationalisation matrix, CAGE and ADDING (U9), and the 7S, Lewin, BSC and control (U10).",
-                "What your framework adds to the course: numbers. Revenue = customers × frequency × price, fixed and variable costs, break-even, NPV and "
-                "market sizing turn an opinion into an argument. Unit 5 gathers them; Unit 11 brings what drives each industry.",
-                'The <a href="#cheat-frame">Framework</a> tab puts both on one zoomable map: every branch of the interview framework and every course '
-                "tool, plus the industries and the case types. Each tool node shows its diagram and opens the step that teaches it.",
-            ],
-            trap="Do not put every tool into every answer. Pick the one that answers the question, apply it with case data and conclude: a list of "
-                 "tools without a conclusion scores like a definition.",
+            trap="Do not put every tool into every answer. Pick the branches that decide the question, apply their tools with case data and "
+                 "conclude: a tour of the whole tree scores like a list of definitions.",
             more='<div class="tbl"><table><thead><tr><th>If the question says…</th><th>Use</th></tr></thead><tbody>'
                  "<tr><td>“trends”, “environment”, “external factors”</td><td>PESTEL with the impact of each factor (opportunity or threat) and the strategic profile</td></tr>"
                  "<tr><td>“industry attractiveness”, “industry profitability”</td><td>Porter's five forces, each force with its reason</td></tr>"
@@ -588,8 +404,8 @@ CHAPTERS = [
                  "<tr><td>“indicators”, “how will the board know it is on track”</td><td>Balanced Scorecard and strategy map</td></tr>"
                  "<tr><td>“is it profitable?”, “is the investment worth it?”</td><td>Profit tree, break-even, NPV and payback</td></tr>"
                  "</tbody></table></div>",
-            sm=["Market → PESTEL and life cycle; competition → five forces; customers → value proposition and blue ocean.",
-                "Company → value chain and VRIO; portfolio → BCG and GE; profitability → profit tree and break-even; growth → Ansoff and entry modes; execution → 7S and BSC."],
+            sm=["Root = the question; MECE branches from outside in; one course tool per branch, each with case evidence; prune to two or three.",
+                "McDonald's: of six branches, company, competition and customers decide the positioning question."],
             rule="Framework branch → course tool → case data → conclusion.",
         )],
     ),
@@ -600,42 +416,71 @@ CHAPTERS = [
         gl="Actual / plan, share of the total and non-financial signals: at Termoibérica the problem is abroad, not in Spain.",
         steps=[dict(
             id="u1-exhibits",
-            title="Actual versus plan: where Termoibérica's problem is",
-            kp="Before writing, calculate three things from the exhibits: the <b>variance</b> against plan, the <b>share</b> of each part in the total "
-               "and the <b>non-financial signals</b> (lead time, turnover, claims) that explain the variance.",
-            fig=fig_exhibits(),
-            ft="Termoibérica 2026: plan attainment and warning signals",
-            side=["Left: actual / plan by country, with the dashed line at 100%. Right: the signals in red explain the gaps.",
-                  "Use the signals as evidence in the 7S (10.2.1) and as indicators in the Balanced Scorecard (10.7.1)."],
+            title="From the table to the diagnosis: three calculations",
+            kp="The <b>exhibits</b> (anexos) hold the numbers the answer must use, but a table is not an argument until it is transformed. Three "
+               "calculations do most of the work: the <b>change</b> against a reference (last year, the plan, a rival, the market), the "
+               "<b>proportion</b> that puts each figure in context (a margin, each part's weight in the total) and the <b>non-financial "
+               "signals</b> (satisfaction, service time, staff turnover) that explain why the money moved. Done before writing, they turn the "
+               "exhibits into a diagnosis.",
+            fig=B.fig_exhibits("en"),
+            ft="The framework: three calculations turn an exhibit into a diagnosis",
+            side=["Read left to right: the raw table, the three calculations, the diagnosis they give. Check units, years and sources first; each "
+                  "result becomes evidence in an argument."],
+            cap="The three calculations that turn an exhibit into a diagnosis, drawn without a company: the case below applies them.",
+            pts=[
+                ("Change against a reference", "A number alone says nothing; against a reference it says whether things are getting better or "
+                 "worse, and by how much. The reference can be last year (growth), the plan or objective (variance, desviación), or a rival or the "
+                 "market (relative performance), and the question decides which: a question about the plan needs actual against plan, a question "
+                 "about position needs the company against its rivals. The change is (new − reference) / reference, and a fall in one line is "
+                 "traced to the lines that cause it, as in the profit tree (5.1.1)."),
+                ("Proportion: shares and margins", "Ratios put figures in proportion: profit over sales gives the margin, each part over the total "
+                 "gives its weight, sales over stores or customers gives the productivity of each. They show what absolute numbers hide: a "
+                 "business can grow its sales while its margin shrinks, or a small unit can lose most of the money. They also make firms of "
+                 "different sizes comparable, which is why the course's numbers (5.6.1) are mostly ratios."),
+                ("Non-financial signals", "Financial results are the end of a chain that starts with customers and operations. Satisfaction "
+                 "scores, service times, complaints, staff turnover and market share move first and explain why the money moved. They are the "
+                 "evidence for implementation questions (7S, 10.2.1) and the indicators of the Balanced Scorecard (10.7.1); a diagnosis that stops "
+                 "at the financial numbers describes the symptom, not the cause."),
+                ("From numbers to a diagnosis", "The three calculations end in one sentence: where the problem is, how big it is and why. Every "
+                 "number in that sentence should be one you calculated, not one you copied, and it should point to a decision. Check the units, "
+                 "years and sources before using a figure, and round sensibly: the marker wants the reasoning, not the decimals."),
+            ],
+            how=["In the exam, spend the first minutes with the exhibits and a calculator: two or three changes against the right reference, one or "
+                 "two ratios, and the signals that explain them. Write each result next to the question it answers, so that it ends up as evidence "
+                 "in an argument."],
+            case=dict(name="McDonald's", ctx=[
+                "The McDonald's case closes with eleven exhibits: the share price against the stock market, five years of financial data, monthly "
+                "US sales, the size of the US quick-service market, economic and food-price series, the growth of the menu and the customer "
+                "satisfaction scores of the restaurant chains. Together they hold the evidence for every course question, but only once they are "
+                "transformed. The financial data cover the whole company in millions of dollars; the satisfaction scores run from 0 to 100."]),
             figs=[
-                dict(t="The calculation: share abroad and the 2027 gap", fig=fig_share_calc(),
-                     cap="From the exhibit to the diagnosis in five steps: sales abroad are 9.9% of the total, and 30% would need €82.3m "
-                         "abroad, almost four times today's.",
-                     side=["Step 3 uses Iberia's share: if abroad must be 30%, Iberia is 70%, so the total is Iberia / 0.7.",
-                           "With Iberia growing 2% the need is €83.9m (2.2.1); either way it is about four times today's sales abroad.",
-                           "In the bars, the slice on top must almost quadruple while Iberia stays the same."]),
-                dict(t="Operating profit by country, 2026", fig=fig_profit_country(),
-                     cap="Sales × operating margin by country: Iberia earns €19.4m, the three subsidiaries lose €1.8m together and the "
-                         "group margin falls to 8.3%.",
-                     side=["Bars show the margin; the columns on the right turn it into euros with sales × margin.",
-                           "Going abroad costs 1.8 points of group margin while bringing in 9.9% of sales.",
-                           "Same drill-down as the profit tree (5.1.1): find the branch that loses the money."]),
+                dict(case=True, t="The calculations applied: McDonald's exhibits give one diagnosis, a slump of its own", fig=B.ex_mcd_diag("en"),
+                     cap="Four exhibits of the McDonald's case through the three calculations, ending in one sentence.",
+                     side=["Each box in the middle holds numbers the case does not print: they had to be calculated. That is what turns the "
+                           "exhibits into evidence."]),
+                dict(case=True, t="Change against a reference: McDonald's net income falls 14.8% and its shares trail the market by 31 points",
+                     fig=B.ex_mcd_change("en"),
+                     cap="Exhibit 2 as yearly changes, and the results against two other references: the company's own goal and the stock market "
+                         "(Exhibit 1).",
+                     side=["Three references, one conclusion: worse than last year, below its own goal and far behind the market. The problem is "
+                           "not the economy; it is McDonald's."]),
+                dict(case=True, t="Proportion: McDonald's net margin falls from 19.9% to 17.3% because costs do not fall with sales",
+                     fig=B.ex_mcd_ratio("en"),
+                     cap="Net margin by year from Exhibit 2, and the 2014 change broken down: sales and costs did not move together.",
+                     side=["Losing $665m of sales cost $828m of net income: costs stayed while sales fell, the operating leverage of 5.3.1. "
+                           "Costs not shown in the exhibit rose too."]),
+                dict(case=True, t="Signals: a 121-item menu slowed McDonald's down, and its customers rate it last (67)",
+                     fig=B.ex_mcd_signals("en"),
+                     cap="Exhibit 11's satisfaction scores for 2015 and the chain of signals the case gives, from the menu to the sales.",
+                     side=["The signals explain the money: a longer menu slows the kitchen, slower service lowers satisfaction, unhappy customers "
+                           "come less often. Each link is a case figure."]),
             ],
-            cap="Exhibit 1 of the Termoibérica case turned into a diagnosis: plan attainment by country (left) and the signals that explain it (right).",
-            how=[
-                "Attainment = actual / plan: Mexico 12.4 / 24 = 52%, Chile 6.1 / 9 = 68%, Morocco 2.5 / 9 = 28%; Spain and Portugal 192 / 190 = 101%. "
-                "The home market is not the problem: it is abroad.",
-                "International share: (12.4 + 6.1 + 2.5) / 213 = 9.9% of sales, against 18% planned for 2026. To reach 30% with Iberia at €192m, sales "
-                "abroad would have to be 192 × 0.3 / 0.7 = €82m: almost four times today's. That is why the target is no longer reachable.",
-                "The signals explain why: Mexico has the highest staff turnover (31%) and more claims (4.8 per 100 units), Chile the worst lead time "
-                "(12 weeks) and Morocco no certified installers at all. These are symptoms of implementation, not of the market: you will use them in the 7S and the BSC.",
-            ],
-            trap="Do not copy the table into your answer: transform the data (percentages, differences, ratios) and say what they mean. “Mexico sells 12.4” "
-                 "is not analysis; “Mexico sells half of plan and loses 8.5% on sales” is.",
-            sm=["<b>Actual / plan</b>: Mexico 52%, Chile 68%, Morocco 28%, Iberia 101%.",
-                "<b>Share</b>: abroad = 21 / 213 = 9.9% (plan 18%); 30% would need €82m abroad.",
-                "<b>Signals</b>: lead time, installers, claims and turnover explain the variance."],
-            rule="Three calculations before writing: actual / plan, share of the total and non-financial signals.",
+            trap="Do not copy the table into your answer: transform it and say what it means. “Sales were $27,441m” is not analysis; “sales fell "
+                 "2.4% and net income 14.8%, so costs did not follow sales” is.",
+            sm=["<b>Change</b> against the right reference, <b>proportion</b> (margins, shares) and the <b>signals</b> that explain the money; then "
+                "one diagnosis sentence.",
+                "McDonald's: net income −14.8% in 2014, net margin 19.9% → 17.3%, satisfaction last (67): a slump of its own."],
+            rule="Three calculations before writing: change, proportion and signals.",
         )],
     ),
     dict(
@@ -646,41 +491,56 @@ CHAPTERS = [
         steps=[dict(
             id="u1-answer",
             title="The answer pyramid",
-            kp="A good case answer starts with the conclusion, supports it with two or three arguments that do not overlap and backs each argument with "
-               "a tool and a number from the case. It ends with a concrete recommendation: what, how, when and with which indicator.",
+            kp="A case answer is read by a marker who wants to know, from the first line, what you conclude. The <b>answer pyramid</b> (pirámide "
+               "de la respuesta, from the consultants' pyramid principle) puts the conclusion on top, supports it with two or three arguments that "
+               "do not overlap, rests each argument on a course tool and a number from the case, and ends with a recommendation: what, how, when "
+               "and with which indicator. The structure is part of the grade because it shows the reasoning, not only the result.",
             fig=fig_answer(),
-            ft="The answer pyramid, and each argument in three beats",
-            side=["Left: write top-down, conclusion first; arguments do not overlap and each rests on case data.",
-                  "Right: every argument has three beats: the tool, a case number and the “so…” for the decision.",
-                  "The recommendation needs a KPI with a target: borrow it from the Balanced Scorecard (10.7.1)."],
+            ft="The framework: conclusion, arguments, evidence and recommendation",
+            side=["Left: write top-down, conclusion first, with arguments that do not overlap and rest on case data. Right: every argument in "
+                  "three beats: tool, case number, “so…”."],
+            cap="The answer pyramid and the three beats of each argument, drawn without a company: the case below fills them in.",
+            pts=[
+                ("Conclusion first", "The first sentence answers the question as asked, with a position the marker can check: not a topic but a "
+                 "claim that could be wrong. Writing it first forces you to decide before you write, and lets the marker read every later "
+                 "paragraph as support for it. If the question has several parts, each part gets its own conclusion, in the order asked."),
+                ("Two or three arguments", "The arguments are the reasons the conclusion is true. They must not overlap, so that each one adds "
+                 "something, and together they must be enough to carry the conclusion. Two or three is the right number: one looks thin, five "
+                 "dilute the strongest. The branches of the factor tree that survived pruning (1.3.1) are usually the arguments."),
+                ("Tool, data, implication", "Each argument is written in three beats: the course tool and what it says; the case evidence that "
+                 "applies it, ideally a number you calculated from the exhibits (1.4.1); and the implication, the “so…” that ties it back to the "
+                 "conclusion. A tool without data is a definition, data without a tool is a description, and either one without an implication "
+                 "leaves the marker to finish the reasoning."),
+                ("Recommendation", "The answer ends with what the company should do: the action, how it is carried out, by when, and the "
+                 "indicator with a target that will show it is working. The indicator links the answer to control (10.6.1, 10.7.1) and makes the "
+                 "recommendation testable. A recommendation that could be given to any company (“improve quality”) scores little; one that names "
+                 "the lever, the date and the number scores in full."),
+            ],
+            how=["In the exam, write the conclusion sentence before anything else, then one short paragraph per argument (tool, case number, "
+                 "so…), then the recommendation. Spend the time a question is worth: a two-point question deserves twice the words of a one-point one."],
+            case=dict(name="McDonald's", ctx=[
+                "The second course question on McDonald's asks how it is positioned against its main competitors. The case gives what the answer "
+                "needs: its traditional strength (fast, cheap and consistent food from a network that buys at a scale no rival matches), the rivals "
+                "on each side (Burger King and Wendy's in fast food; Chipotle, Panera and premium burgers such as Shake Shack in fast casual) and "
+                "the figures that show what went wrong: a menu grown to 121 items, a drive-through almost a minute slower than Wendy's, the lowest "
+                "customer satisfaction among the big chains and fewer visits from young adults. Five items still make about 30% of its sales. The "
+                "recommendation below is one defensible option, not the case's solution."]),
             figs=[
-                dict(t="A full answer, built: Termoibérica's international strategy", fig=fig_answer_built(),
-                     cap="The pyramid filled in: one conclusion, three arguments from the internationalisation matrix, each with its "
-                         "evidence and its “so…”, and a dated recommendation.",
-                     side=["Each column is one argument: blue holds the claim and its evidence, orange what it means for the decision.",
-                           "The tool is the internationalisation matrix (9.2.1): pressure for low cost against pressure for local adaptation.",
-                           "The KPI, Chilean lead time under 4 weeks, is the kind of indicator the BSC tracks (10.7.1)."]),
-                dict(t="From a weak sentence to a scoring answer", fig=fig_answer_rewrite(),
+                dict(case=True, t="The pyramid filled: McDonald's is stuck in the middle, in three arguments and a dated recommendation",
+                     fig=B.ex_mcd_pyramid("en"),
+                     cap="An answer to McDonald's question 2 built with the pyramid; the recommendation is one defensible option.",
+                     side=["The three arguments are the three branches kept in 1.3.1. Blue holds the tool and its evidence, orange what it means; "
+                           "the KPIs make the recommendation testable."]),
+                dict(case=True, t="Tool, data, implication: one McDonald's argument written weak and strong", fig=B.ex_mcd_rewrite("en"),
                      cap="The same claim written twice and checked against five criteria: the strong version adds the tool, the evidence, a "
                          "number and the implication.",
-                     side=["Read row by row: each criterion the weak answer misses costs marks.",
-                           "The full strong answer is worked example 5 of this unit (1.6.1).",
-                           "“Exports” describes an activity; “international strategy” is a quadrant of the matrix (9.2.1) and needs evidence."]),
+                     side=["Read row by row: each criterion the weak sentence misses costs marks. The strong one can be checked against the case, "
+                           "line by line."]),
             ],
-            cap="Left: the pyramid (conclusion on top, non-overlapping arguments, data at the bottom, recommendation at the end). Right: each argument is written in three beats.",
-            how=[
-                "The answer in one sentence goes first: “In practice Termoibérica has followed an international strategy: it replicated the Spanish model from Paterna (same catalogue, "
-                "processes and decisions) in markets that called for local adaptation and lower costs.” The marker knows from the first line what you are arguing.",
-                "Each argument follows tool → data → implication: “Pressure for local adaptation in Mexico is high (127 V grid, NOM certification, demand for "
-                "cooling); with a single European catalogue the product arrives expensive and oversized, so it sells 52% of plan.”",
-                "The recommendation says what, how, when and how it is measured: “Move to a transnational strategy: a common component platform in Paterna, a "
-                "cooling-only range for Mexico in 2027 and spare-parts stock in Santiago within six months; indicator: Chilean lead time under 4 weeks by the end of 2027.”",
-            ],
-            trap="Answer what is asked, in the order it is asked: if the question has three parts (explain, place, justify with three pieces of evidence), "
-                 "write three blocks and give exactly three pieces of evidence.",
-            sm=["Conclusion in the first sentence; two or three arguments that do not overlap.",
-                "Each argument: tool → case number → “so…”.",
-                "Recommendation with what, how, when and an indicator with a target."],
+            trap="Answer what is asked, in the order it is asked: if the question has three parts (explain, place, justify with three pieces of "
+                 "evidence), write three blocks and give exactly three pieces of evidence.",
+            sm=["Conclusion in the first sentence; two or three arguments that do not overlap, each tool → case number → “so…”.",
+                "Recommendation with what, how, when and a KPI with a target. McDonald's: stuck in the middle; back to speed and value."],
             rule="Conclusion first; always finish with what, how, when and a KPI.",
         )],
     ),

@@ -6,81 +6,232 @@
 # " [L]" on a first-level branch puts it on the left. Lines starting with # are comments.
 Analysing a business case
   How to attack the case | which question, which tool, which number, which answer?
-    Three phases of strategy | analysis, formulation, implementation @u1-process @u1-process-f2
-      Analysis | where are we? environment, industry, company
-      Formulation | where are we going, and how will we win?
-      Implementation | how do we make it real and keep it on track?
-      Mission and objectives on top | they set the direction for all three phases
-      Control closes the loop | results feed back into the next analysis
-    Three levels of strategy | corporate = where, competitive = how to win @u1-levels @u1-levels-f2 @u1-levels-f3
-      Corporate | which businesses and countries the group is in
-      Competitive (business) | how each business wins: lower cost or uniqueness
-      Functional | how operations, marketing, HR and finance support it
-      One competitive strategy per business | a group can mix them: Zara vs Lefties
+    Three phases of strategy | analysis, formulation, implementation, closed by control @u1-process @u1-process-f2
+      Mission and objectives | the purpose above the phases and the yardstick for every choice
+        Mission, vision, values | what the company is for and what it will not trade (2.1.1)
+        Objectives | the purpose turned into a figure and a date (2.2.1)
+        The test | an option that breaks the mission is a bad strategy, however profitable
+      Analysis | where are we? outside, inside, then a SWOT
+        External | PESTEL, five forces, strategic groups (Unit 3)
+        Internal | value chain, VRIO, portfolios, financial ratios (Units 4, 5)
+        SWOT | the bridge: crossing its four boxes produces the options (4.1.1)
+      Formulation | choose one option and give up the others @u1-process-f3
+        Corporate | where to compete and how to grow (Units 7, 9)
+        Competitive | how each business beats its rivals (Unit 6)
+        Levers | technology, sustainability and talent (Unit 8)
+        Traceable | each choice uses a strength, meets a threat or closes a gap
+      Implementation | structure, people, systems, culture and leadership (Unit 10)
+        Where strategies fail | a good choice run by an organisation built for the old one
+        Formulation × implementation | separates a bad choice from bad execution (10.1.1)
+      Control | compare results with the objectives and loop back
+        Indicators set in advance | financial and non-financial, ordered by the BSC (10.7.1)
+        The loop | a gap sends the firm back to analysis and, if needed, a new formulation
+    Three levels of strategy | corporate = where, competitive = how to win, functional = how each area supports it @u1-levels @u1-levels-f2
+      Corporate strategy | which businesses and countries, and how resources are shared
+        Decisions | grow, integrate, diversify or exit; allocate money and talent
+        Tools | Ansoff, vertical integration, diversification, portfolio matrices (Units 4, 7, 9)
+        The test | the whole is worth more than the businesses apart
+      Competitive strategy | how each business wins against its rivals
+        Decisions | lower cost or uniqueness, whole market or a niche (6.1.1)
+        Tools | generic strategies, Bowman's clock, blue ocean (Unit 6)
+        Business by business | a group can run a different strategy in each business
+      Functional strategy | what each area does every day to deliver the position
+        Areas | operations, marketing, HR and finance
+        Where strategy shows | most of its cost sits in functional decisions
+        First place to look | when a sound strategy fails to deliver (7S, 10.2.1)
+      How the levels fit | each level frames the one below and depends on it @u1-levels-f3
+        Top down | the corporate choice sets the arena; competitive sets what to excel at
+        Both ways | functions built for low cost sink a differentiation strategy
+        A cost that does not pay | is fixed one level up, in the corporate choice
+        Reading the verb | the verb of the question names its level @u1-levels-f4
+          Corporate | enter, buy, exit, grow
+          Competitive | compete, position, win, set the price
+          Functional | organise, hire, pay, measure
     Factor tree to course tools | each branch of your tree has a course tool @u1-tree @u1-tree-f2
-      Pick the tool that answers the question | not every tool in every answer
-      Name it properly | naming the author's tool is part of the grade
-      Apply it with case data | numbers from the exhibits, not definitions
-      Conclude with a so-what | a list of tools without a verdict scores low
-    Read the exhibits first | three calculations before writing a word @u1-exhibits @u1-exhibits-f2 @u1-exhibits-f3
-      Actual ÷ plan, unit by unit | where is the gap?
-      Share of the total | how much does each unit weigh?
-      Non-financial signals | lead time, staff turnover, claims explain the gap
-      Transform the data | percentages and ratios, never copy the table
-    Write the answer (pyramid) | conclusion first, then arguments, then actions @u1-answer @u1-answer-f2 @u1-answer-f3
-      Conclusion in the first sentence | answer the question asked, straight away
-      Two or three arguments | they must not overlap
-      Each argument: tool, number, so-what | e.g. five forces, rivalry 4 of 5, so margins fall
-      Recommendation | what, how, when, and a KPI with a target
-      Answer in the order asked | a question in three parts gets three blocks
+      The root: the question | the exact case question, written as a decision or a problem @u1-tree-f3
+        Decision or problem | should the firm do X? or why are profits falling?
+        The root picks the branches | entry: market and rivals; falling profits: profit tree
+        Rewrite it in one line | the cheapest way not to answer another question
+      MECE branches | no overlap and nothing left out
+        Mutually exclusive | no fact argued twice
+        Collectively exhaustive | no cause left out
+        Outside in | market, competition, customers, then the firm, its numbers, growth and execution
+      A tool for each branch | the course name tells the marker which logic you apply
+        External branches | PESTEL, life cycle, five forces, strategic groups, value curve
+        Internal branches | value chain, VRIO, BCG and GE, profit tree, break-even
+        Growth and execution | Ansoff, entry modes, 7S, balanced scorecard
+      Evidence on every branch | a case figure you have transformed
+        Good evidence | a growth rate, a share, a gap against a rival
+        Without it | a branch is a hypothesis; evidence that points nowhere is noise
+        Source | mostly the exhibits (1.4.1)
+      Prune and conclude | keep the two or three branches that decide the question @u1-tree-f4
+        Survivors | become the arguments of the answer pyramid (1.5.1)
+        The rest | size of the problem to the conclusion; obstacles to the recommendation
+        The trap | every branch with every tool scores as a list of definitions
+    Read the exhibits first | three calculations before writing a word @u1-exhibits @u1-exhibits-f2
+      Change against a reference | (new − reference) / reference @u1-exhibits-f3
+        Previous year | growth
+        Plan or objective | variance
+        Rival or market | relative performance
+        Trace it down | a fall in one line comes from the lines that cause it (5.1.1)
+      Proportion: shares and margins | each figure in proportion to another @u1-exhibits-f4
+        Margin | profit / sales
+        Share | each part / the total
+        Productivity | sales per store or per customer
+        Why it matters | sales can grow while the margin narrows (5.6.1)
+      Non-financial signals | they move first and explain the money @u1-exhibits-f5
+        The signals | satisfaction, service times, complaints, staff turnover, market share
+        Where they serve | implementation questions (7S) and BSC indicators (10.7.1)
+        Without them | the diagnosis describes the symptom, not the cause
+      From numbers to a diagnosis | one sentence: where, how big and why
+        Calculated, not copied | every figure in the sentence points to a decision
+        Check first | units, years and sources
+        Round sensibly | the marker wants the reasoning, not the decimals
+    Write the answer (pyramid) | conclusion first, then arguments, then the recommendation @u1-answer @u1-answer-f2
+      Conclusion first | answer the question as asked, with a position that could be wrong
+        A claim, not a topic | the marker can check it
+        Decide before writing | every later paragraph reads as support
+        Several parts | one conclusion per part, in the order asked
+      Two or three arguments | the reasons the conclusion is true
+        No overlap | each one adds something
+        Enough together | they carry the conclusion
+        Where they come from | the branches that survived pruning (1.3.1)
+      Tool, data, implication | each argument in three steps @u1-answer-f3
+        Tool | the course model and what it says
+        Data | case evidence, ideally a figure computed from the exhibits (1.4.1)
+        Implication | the therefore that ties it to the conclusion
+        What is missing | a tool alone is a definition; data alone is a description
+      Recommendation | what, how, by when, and the indicator with its target
+        The indicator | ties the answer to control (10.6.1, 10.7.1)
+        Specific | names the lever, the date and the figure
+        Generic | improve quality fits any firm and scores little
   General environment | which outside trends help or hurt this company?
     Two layers of environment | general (macro) vs specific (the industry) @u3-environments @u3-environments-f2
-      General environment | macro trends no firm controls: PESTEL
-      Specific environment | rivals, customers, suppliers, entrants, substitutes
+      General environment | macro trends that hit every rival alike; no firm controls them
+        What it holds | politics, economy, society, technology, ecology and law
+        Its tools | PESTEL and the strategic profile (3.2.1); the Diamond for places (3.4.1)
+        The question to ask | how does the trend move this industry's demand and costs?
+      Specific environment | the industry: rivals, buyers, suppliers, entrants, substitutes
+        Where the firm has leverage | it can bargain, differentiate or raise barriers
+        Its tools | five forces (3.3.1), strategic groups (3.5.1), market sizing (3.6.1)
       Draw the boundary first | which industry, which segment, which geography
-      Keep watch | scanning and monitoring feed the forecasts
-    PESTEL and strategic profile | score each factor and join the dots @u3-pestel @u3-pestel-f2
-      Political | stability, trade policy, subsidies
-      Economic | GDP, inflation, interest and exchange rates
-      Social | demographics, tastes, health
-      Technological | digital, automation, R&D
-      Ecological | climate, resources, emissions rules
-      Legal | labour, competition and consumer law
-      Strategic profile (perfil estratégico) | each factor from very negative (MN) to very positive (MP)
-      For whom and why? | a trend threatens one firm and helps another
-    Porter's Diamond | why does this country breed winners in the industry? @u3-diamond @u3-diamond-f2
+        Too broad or too narrow | “food” makes every trend relevant; too narrow hides substitutes
+        The test | a rival sells the same product to the same customers; a substitute does the same job
+        Beyond both layers | the non-relevant environment, left out of the analysis
+      Scanning and monitoring | catch signals early, then follow the trends spotted @u3-environments-f3
+        Hard trends | measurable facts already happening: a forecast with a number
+        Soft trends | probable events: a scenario and a response ready
+        The impact chain | trend → industry → company → evidence
+      Competitive intelligence | rivals' strengths, weaknesses and next moves
+        Public sources only | reports, job ads, prices, permits, patents
+        Its output | forecasts and scenarios become the O and T of the SWOT (4.1.1)
+    PESTEL and strategic profile | score each factor for the firm and join the dots @u3-pestel @u3-pestel-f2
+      Six dimensions | a checklist so nothing is missed, not a table to fill
+        Political and economic | regulation and trade policy; growth, inflation, interest and exchange rates
+        Socio-cultural and technological | demography, habits, health; new technologies, automation
+        Ecological and legal | climate, resources, emissions; labour, consumer and competition law
+      Scope and key variables | fix the geography and the horizon; one or two variables per dimension
+        Key, not generic | a variable that moves this industry's revenue or costs
+        Five to eight variables | enough to see the shape
+      Scoring from MN to MP | very negative (−2) to very positive (+2), for the company @u3-pestel-f4
+        Direction and strength | −2 threatens the model; −1 raises a cost or trims demand
+        Evidence | each score rests on a fact, or it is an opinion
+        For whom and why? | the same trends: −2 for McDonald's, +4 for Chipotle
+      Reading the profile | the shape matters more than the sum @u3-pestel-f3
+        Two totals and the net | opportunities and threats can cancel out
+        The extremes | ride the strongest opportunity, neutralise the strongest threat
+      From profile to SWOT | the scored variables become the O and T (4.1.1)
+        Ranked by score | the extremes lead the SWOT
+        Cross with strengths and weaknesses | the first strategic options
+    Porter's Diamond | why does this place breed winners in the industry? @u3-diamond @u3-diamond-f2
       Factor conditions | advanced, specialised inputs, not cheap labour
+        Basic or advanced | inherited inputs are found elsewhere; built ones are hard to copy
+        Scarcity can help | missing basic factors force firms to innovate
       Demand conditions | demanding home buyers who anticipate world demand
-      Related and supporting industries | competitive suppliers nearby: clusters
-      Firm strategy, structure and rivalry | strong rivalry at home
-      Government and chance | act on all four determinants
+        Quality over size | sophisticated buyers who complain early
+        Ahead of the world | firms arrive abroad with the right product
+      Related and supporting industries | competitive suppliers and complements nearby
+        The test | do the local suppliers export?
+        What they give | fast inputs, joint work on new techniques, ideas
+      Firm strategy, structure and rivalry | strong rivalry at home @u3-diamond-f3
+        Rivals next door | no excuses: they push each other on cost and design
+        A self-reinforcing loop | each vertex feeds the next, so the system lasts
+      Government and chance | act on the four determinants from outside
+        Government | education, research, standards, infrastructure, export support
+        Chance | crises, booms, price shocks and inventions open or close windows
+      Clusters | firms, suppliers and institutions of one activity in one place
+        Why a cluster pays | productivity, innovation and new firms
+        Scoring a location | each vertex from 1 to 5; act on the weakest @u3-diamond-f4
+          Cheap labour is not enough | one basic factor, no system
+          The weakest vertex | where a firm or a government acts first
+        Locating abroad | the same clusters weigh in (9.1.1)
   Market and industry | how big is it, how fast does it grow, who wins?
     Size and growth (market sizing) | € and units a year, growth rate, what we can win @u3-sizing @u3-sizing-f2
-      Top-down | customers × frequency × spend per purchase
+      Top-down | population × share in the segment × share who buy × frequency × price
+        Quick, with public data | but each percentage is a guess
+        Errors multiply | state the source of every number
       Bottom-up | outlets × volume per outlet × price
+        Data in the case | stores, capacity, sales per site
+        Measures supply | it misses demand nobody serves yet
       Triangulate | if both estimates are close, the number is credible
-      TAM, SAM, SOM | total market, the part we can serve, the part we can win
-      Growth rate (CAGR) | how fast it grows; the stage is read in the life cycle
-      Industry margins | how profitable is the average player?
+        A gap under 20–30% | take a round figure in between
+        A larger gap | find the wrong assumption: frequency or share of buyers
+        A third check | the leader's sales divided by its market share
+      TAM, SAM, SOM | total market, the part we can serve, the part we can win @u3-sizing-f3
+        A newcomer | plans on its SOM, not on the TAM
+        An incumbent | its SOM is what it can hold; to grow, it widens the SAM
+      Growth rate (CAGR) | (end / start)^(1/years) − 1 @u3-sizing-f4
+        Projection | size × (1 + g)ⁿ
+        Look inside the total | one segment can grow while another shrinks
+        The stage | read it in the life cycle
     Five forces (5 fuerzas de Porter) | how much profit does the industry leave? @u3-five-forces @u3-five-forces-f2
-      Threat of new entrants | how high are the barriers to entry?
-        Legal, regulation and standards
-        Capital needed to enter
-        Infrastructure and technology
-        Patents
-        Access to sales channels
-        Talent
-      Rivalry | concentration, growth, fixed costs, exit barriers
-      Threat of substitutes | other products that do the same job for the buyer
-      Buyer power | concentration, switching costs, information
-      Supplier power | concentration, uniqueness, forward integration
+      Threat of new entrants | new capacity forces incumbents to keep prices low
+        Entry barriers | how high are they?
+          Legal, regulation and standards | licences and rules raise the cost of entry
+          Capital, infrastructure and technology | what it takes to start
+          Access to sales channels | sites, shelf space, platforms
+          Patents and talent | protected know-how and scarce people
+        Expected reaction | incumbents that fight back deter entry
+        Where it fails | a new format goes around the barriers
+      Supplier power | suppliers raise prices or cut quality @u3-five-forces-f3
+        Drivers | few sellers, a critical or unique input, costly switching, forward integration
+        Is the industry vital to them? | a key customer has the upper hand
+        A macro shock is not power | a drought or a tax hits every buyer: it goes in the PESTEL
+      Buyer power | buyers push prices down or ask for more
+        Drivers | few or large buyers, a standard product, free switching, backward integration
+        Identify the buyer | the supermarket chain, not the shopper
+        Many small buyers | strong together when switching is free and prices are visible
+      Threat of substitutes | another industry does the same job for the buyer @u3-five-forces-f4
+        A price ceiling | the better their price-performance, the lower the ceiling
+        Easy to miss | define the industry first
+      Rivalry | price wars, promotions and launches eat the profit @u3-five-forces-f5
+        Drivers | many equal rivals, slow growth, high fixed costs, little differentiation, exit barriers
+        Concentration | CR4 adds the top four shares; the HHI adds the squared shares
+        Concentrated is not calm | slow growth can still mean a fierce fight
       Conclude on attractiveness | the stronger the forces, the lower the profit
-    Competitors and strategic groups | who are the real rivals, and how do they play? @u3-groups @u3-groups-f2 @u3-groups-f3
-      Market shares and structure | monopoly, oligopoly or fragmented; who holds what
-      How rivals make money | their business model, price and cost per unit
-      Strategic group map | rivals on two dimensions that do not move together
-      Mobility barriers | protect each group as entry barriers protect an industry
+        Score each force 1 to 5 | with its driver, evidence and trend
+        Industry margins | the average rates the industry; the strongest force shows where profit leaks
+        Key success factors | what a firm must master to earn money despite the forces
+    Competitors and strategic groups | who are the real rivals, and how do they play? @u3-groups @u3-groups-f2
+      Strategic groups | firms with similar strategies on the key dimensions
+        Rivalry inside the group | same customers, same weapons
+        Market shares and structure | monopoly, oligopoly or fragmented; who holds what
+        Direct and indirect rivals | the group and its neighbours
+      Strategic group map | two dimensions that do not move together
+        Good axes | price and range, price and scope: cost or differentiation, broad or narrow (6.1.1)
+        Bad axes | price and quality: every firm falls on one diagonal
+        Bubbles | sized by sales when the data exist
+      Mobility barriers | protect each group as entry barriers protect an industry @u3-groups-f3
+        What they are | brand and credibility, operations, specific assets, channels, scale
+        Moving needs new resources | test them with VRIO (4.3.1)
+        Empty spaces | an opportunity nobody saw or a position nobody wants
+      Competitor analysis (Porter) | read the closest rival in depth @u3-groups-f4
+        Four components | future goals, current strategy, assumptions, capabilities
+        How rivals make money | their business model, price and cost per unit
+        Response profile | satisfied? next move? weak spot? what provokes it?
       Competitive intelligence | public signals, then anticipate the next move
+        The loop | collect, interpret, anticipate, act first
+        Ethics | public sources only; never misrepresent yourself
   Customers | who buys, what do they value, what will they pay?
     Segments | which groups differ in needs, price or rules?
       Product type | which version or use they buy
@@ -97,73 +248,170 @@ Analysing a business case
       Cost savings for the customer
       A problem solved | health, tech, fun
   Purpose and stakeholders | what is the firm for, and whom must it satisfy?
-    Mission, vision, values, purpose | vision inspires, mission defines, values guide @u2-mvv @u2-mvv-f2 @u2-mvv-f3
-      Vision (visión) | the future the company wants to reach
-      Mission (misión) | what it does, for whom, on what advantage
-      Values (valores) | how it behaves
-      Purpose (propósito) | why it exists beyond profit
-      Assess a mission | its three elements, fit with stakeholders, fit with the case
-    Objectives (SMART, OKR) | turn the mission into numbers and dates @u2-objectives @u2-objectives-f2 @u2-objectives-f3
-      SMART | specific, measurable, achievable, relevant, time-bound
-      OKR | one qualitative objective plus 2 to 5 measurable key results
-      Cascade | purpose → objectives → strategy → KPIs
-      Check the arithmetic | achievable must be shown with numbers
-      A key result is an outcome | "200 certified installers", not "run a training"
-    Stakeholders (grupos de interés) | who can shape the firm, and how much? @u2-stakeholders @u2-stakeholders-f2 @u2-stakeholders-f3 @u2-stakeholders-f4
-      Who they are | shareholders, staff, customers, suppliers, banks, state, society
-      Mitchell: power, legitimacy, urgency | rank each group by how many it has
-        All three: definitive | crucial, attend to them first
-        Two: expectant | dominant, dangerous or dependent
-        One: latent | dormant, discretionary or demanding
-      Power–interest grid | turn the ranking into actions
+    Mission, vision, values, purpose | vision inspires, mission defines, values guide @u2-mvv @u2-mvv-f2
+      Purpose and vision | why it matters and where it wants to be in ten years
+        Long term and broad | orients choices rather than being measured
+        It must rule something out | a vision any firm could sign orients nothing
+        A destination, not today | confusing it with the mission is the classic error
+      Mission | today's reason to exist @u2-mvv-f3
+        Three elements | what it does, for whom, on what advantage (VRIO, 4.3.1)
+        Speaks to the key stakeholders | owners, customers, staff (2.3.1)
+        Where it fails | names an outcome, or could belong to any rival
+        Not set in stone | rewrite it when the competitive conditions change
+      Values | how it behaves when no rule says what to do @u2-mvv-f4
+        Few, and proved by decisions | ideally decisions that cost something
+        Culture carries them | the shared values of the 7S (10.2.1)
+        Where it fails | a value no decision reflects is decoration
+      Strategic objectives | what it will measure, how much, by when
+        Indicator, amount, date | financial or not, and stretching
+        Benchmark for incentives | so they need the SMART check (2.2.1)
+        Traceable | each one serves an element of the mission
+      Coherence | the chain read down and up @u2-mvv-f5
+        Read down | each level makes the one above concrete
+        Read up | every objective and decision traces back to the mission
+        When the environment changes | rewrite mission and objectives; keep purpose and values
+    Objectives (SMART, OKR) | turn the mission into numbers and dates @u2-objectives @u2-objectives-f2
+      Strategic objectives | quantify the mission: what, how much, by when
+        Financial or not | revenue, margin, share, quality, people
+        They should stretch | not a description of what would happen anyway
+        Reference for incentives and control | people pursue what they are measured on (10.6.1)
+      The SMART check | specific, measurable, achievable, relevant, time-bound @u2-objectives-f3
+        Read in the wording | specific, measurable, time-bound
+        Needs analysis | achievable: compute the growth; relevant: trace it to the mission
+        Achievable is not easy | a target nobody believes stops steering behaviour
+      OKRs | one qualitative objective and 2 to 5 key results a quarter @u2-objectives-f4
+        Score each key result | (reached − start) / (target − start), from 0 to 1
+        Read the average | 0.6 to 0.7 is a good stretch; 1.0 every quarter is too easy
+        FAST goals | frequently discussed, ambitious, specific, transparent
+      Key results, initiatives and KPIs | three things often confused
+        Key result | an outcome that proves the objective is met
+        Initiative | a task: done or not done, never scored
+        KPI | watched all the time; the Balanced Scorecard links them (10.7.1)
+      What gets measured gets done | a single number is hit at the expense of the rest @u2-objectives-f5
+        The failure | volume at the expense of margin, speed at the expense of quality
+        The defence | key results that guard each other
+        Incentives on the whole set | not on one figure (10.6.1)
+    Stakeholders (grupos de interés) | who can shape the firm, and how much? @u2-stakeholders @u2-stakeholders-f2
+      Who the stakeholders are | groups with their own goals, inside and outside
+        Inside | shareholders, managers, workers
+        Outside | customers, suppliers, lenders, the state, community, society
+        A coalition | the direction is negotiated; ignored groups resist (10.4.1)
+      Power | the ability to impose one's will
+        Sources | ownership, a scarce resource, the law, the capacity to disrupt
+        It settles conflicts | the group with more power gets its way (3.3.1)
+        Not fixed | organising or finding a lever creates it
+      Legitimacy | the claim is seen as proper
+        Sources | a contract, a right, a moral claim, the risk it bears
+        Without power | it can be overruled, at a cost in reputation
+      Urgency | the claim calls for immediate attention @u2-stakeholders-f4
+        It appears with an event | a closure, a crisis, a deadline
+        The most volatile attribute | the classes move with it
+        Redraw the map | at every stage of a change
+      Seven classes | one, two or three attributes
+        All three: definitive | attend to them first
+        Two: expectant | dominant, dangerous, dependent
+        One: latent | dormant, discretionary, demanding
+        Empty classes | say so: not every class has a member
+      Power–interest grid | one action per group (Mendelow) @u2-stakeholders-f3
         High power | high interest: manage closely; low interest: keep satisfied
         Low power | high interest: keep informed; low interest: monitor
-      Urgency comes and goes | a strike can make a latent group definitive
-    Value creation (creación de valor) | who captures the value, and does the firm fit? @u2-value @u2-value-f2 @u2-value-f3 @u2-value-f4
-      Value created = WTP − cost | willingness to pay minus cost: the value stick
-      Split: customers, firm, suppliers | the price and the input cost decide who gets what
-      Economic profit | profit − cost of capital: accounting profit is not value
-      Firm–industry fit (encaje estratégico) | goals, resources, structure vs the industry
+        Watch the movers | groups gaining power need closer management
+    Value creation (creación de valor) | who captures the value, and does the firm fit? @u2-value @u2-value-f2
+      Value created | willingness to pay − suppliers' floor
+        Two lines move it | differentiation raises willingness to pay; efficiency lowers cost
+        Created is not captured | a firm can create value and keep none of it
+      Value captured | price and cost split the value
+        Three slices | customer: WTP − price; firm: price − cost; suppliers: cost − floor
+        Bargaining power decides | powerful buyers and suppliers squeeze the firm (3.3.1)
+        Widen the firm's slice | raise willingness to pay or lower cost (6.1.1)
+      Economic profit | profit after tax − cost of capital × capital @u2-value-f3
+        Capital has a cost | what owners could earn elsewhere at similar risk
+        Accounting profit is not value | positive economic profit is
+        Benchmark price | the price that earns the cost of capital
+      Firm–industry fit | goals, resources and structure against the industry @u2-value-f4
+        Industry side | customers, competitors, suppliers
+        Firm side | goals and values, resources and capabilities, structure and systems
+        A misfit is a diagnosis | change the firm or move it to where it fits (10.3.1)
   Inside the company | what does it have, and do better than rivals?
-    Resources, capabilities and VRIO | which assets give a lasting edge? @u4-vrio @u4-vrio-f2 @u4-vrio-f3
-      Tangible resources | physical, financial, technological, organisational
-        Financial | cash, liquidity, cost of debt, borrowing capacity
-        Physical | plants, stores, machinery, infrastructure
-        Technological | patents
-        Organisational | planning and control systems
-      Intangible resources | human, innovation, reputation
-        Human | staff, know-how, trust, teamwork, culture
-        Innovation | ideas, design skills, R&D
-        Reputation | brand, image, reliability
-        Relationships | suppliers, distributors, partners
-      Capabilities (capacidades) | the skill of combining resources into results
-      VRIO test, one resource at a time | the first "no" names the outcome
-        Valuable? no → disadvantage
-        Rare? no → competitive parity
-        Hard to imitate? no → temporary advantage | uniqueness, path dependence, causal ambiguity, social complexity
-        Organised? yes → sustained advantage | the firm is set up to exploit it
+    Resources, capabilities and VRIO | which assets give a lasting edge? @u4-vrio @u4-vrio-f3
+      Resources | what the firm owns or controls
+        Tangible | plants, stores, logistics centres, systems, cash
+        Intangible | brands, reputation, know-how, relationships, culture
+        Why intangibles matter | harder to buy or copy, rarely on the balance sheet
+      Capabilities | the ability to combine resources into results @u4-vrio-f2
+        Routines | repeated ways people coordinate across activities
+        In the links | often sits in the links of the value chain (4.2.1)
+        The capability passes the test | ordinary resources can make an extraordinary capability
+      The VRIO questions | in order, one resource at a time; the first no names the outcome
+        Valuable? | no: competitive disadvantage
+        Rare? | no: competitive parity
+        Hard to imitate? | no: temporary advantage (no substitute: the N of VRIN)
+        Organised? | no: unused advantage; four yeses: sustained advantage
+      Sources of inimitability | why rivals cannot copy it @u4-vrio-f4
+        Physical uniqueness | a location, a licence
+        Path dependence | built over a long history that cannot be bought quickly
+        Causal ambiguity | rivals cannot tell which part makes it work
+        Social complexity | trust, culture and relationships
+      Organisation | is the firm set up to capture the value?
+        What it covers | structure, systems, incentives, culture (7S, 10.2.1)
+        When it fails | the fix is organisational, not a new resource
     Benchmarking | how far are we from the best, in euros? @u4-benchmarking @u4-benchmarking-f2
-      Competitive | against the best rival
-      Internal | against the best unit in the group
-      Functional or generic | the best firm at that function, any industry
-      Value the gap in € | then set a target and a date
-      Learn how they do it | adapt it, never copy it
+      Choose the KPI | a process that matters for the strategy
+        KPIs (5.6.1) | lead time, unit cost, full-price share, stock turns
+        The trap | a KPI chosen because its data are easy to find
+      Choose the reference | three kinds of best
+        Competitive | the best direct rival, often in the strategic group (3.5.1)
+        Internal | the best unit of the group: the data are at hand
+        Functional | the best at a function in any industry: the largest leaps
+        Getting the data | buy, exchange in an alliance, merge, hire people who know
+      Measure the gap in euros | KPI gap × volume × € per unit of KPI @u4-benchmarking-f3
+        Why euros | ranks the gaps and justifies the investment
+        Dated target | tracked in the Balanced Scorecard (10.7.1)
+      Learn how, then adapt | the best's result comes from a system @u4-benchmarking-f4
+        Understand the mechanism | what produces the gap, not what is visible
+        Adapt, do not copy | neither imitation nor plagiarism: causal ambiguity (4.3.1)
     Current choices | how is the company positioned today?
       Price position | against rivals
       Countries served | and geopolitical exposure
-    SWOT and cross-SWOT (DAFO) | sums up inside and outside, opens the options @u4-swot @u4-swot-f2
-      Strengths and weaknesses | inside, relative to rivals
-      Opportunities and threats | outside, from PESTEL and the five forces
-      SO: offensive | use strengths to seize opportunities
-      ST: defensive | use strengths to block threats
-      WO: reorientation | fix weaknesses to seize opportunities
-      WT: survival | limit the damage where weak and threatened
+    SWOT and cross-SWOT (DAFO) | sums up inside and outside, then crosses them into options @u4-swot @u4-swot-f2
+      Strengths and weaknesses | inside, and relative to rivals
+        Evidence | value chain, VRIO, benchmarking and the numbers (4.2.1 to 4.4.1)
+        Relative, not absolute | a strength every rival also has is not a strength
+        One case figure per item | an item without a number is an opinion
+      Opportunities and threats | outside trends the firm does not control
+        Sources | PESTEL (3.2.1) and the five forces (3.3.1)
+        One trend, two readings | a new rule threatens laggards and favours whoever complies
+        Never a fact about the firm | “the market grows 12%” is O; “we hold 23%” is S
+      The four crossings | each cell uses its row to answer its column @u4-swot-f3
+        SO offensive | a strength seizes an opportunity: expand, launch, enter
+        ST defensive | a strength blunts a threat: differentiate, defend share
+        WO reorientation | fix a weakness to seize an opportunity: ally, acquire, train (7.4.1)
+        WT survival | limit the damage: cut exposure, restructure, exit (7.6.1)
+      Limits of the tool | a starting point, not an action plan
+        Lists, does not choose | the numbers and later units choose among the options
+        A strength is not yet an advantage | it still has to pass VRIO (4.3.1)
+        Static and narrow | a snapshot of a moving target, along one dimension
   Value chain and operations | which activities make the margin, and how to run them?
     Porter's value chain (cadena de valor) | nine activities; margin = value − their cost @u4-value-chain @u4-value-chain-f2
-      Primary activities | inbound, operations, outbound, marketing and sales, service
-      Support activities | infrastructure, HR, technology, procurement
-      Margin | what buyers pay minus the cost of all nine activities
-      Links between activities | where the hard-to-copy advantage often sits
+      Primary activities | follow the product from its inputs to the buyer
+        Inbound, operations, outbound | receive the inputs, make the product, deliver it
+        Marketing and sales, service | get buyers to choose and pay, keep the value after the sale
+        Weight varies by industry | fashion retail: logistics and stores; software: service
+      Support activities | run across the whole chain
+        Procurement, technology | how inputs are bought; R&D, design, IT
+        HR, firm infrastructure | people and incentives; planning, finance, systems
+        Easy to overlook | an organisational strength often hides here (7S, 10.2.1)
+      Margin | value buyers pay − cost of the nine activities @u4-value-chain-f3
+        Two ways to raise it | lower an activity's cost or raise what buyers pay
+        Read both sides | a dearer activity pays if it adds more value than it costs
+        Cost drivers | scale, experience, location (6.2.1)
+      Links | how one activity is run changes another's cost or value @u4-value-chain-f4
+        Inside the firm | better design cuts service costs; fast logistics cuts markdowns
+        Outside the firm | suppliers' and buyers' chains: integration decisions (7.2.1)
+        Hard to copy | a rival must copy the whole system (4.3.1)
+      Costing the chain | cost per activity against a rival or a benchmark
+        Assign and compare | activity by activity, with revenue per unit
+        Diagnosis | where the firm is dearer and whether the extra cost buys a higher price
     Demand (orders) | how many customers, and how big are their orders?
       Customers served
       Order volume and size
@@ -175,7 +423,7 @@ Analysing a business case
       Raw material quality
       Raw material availability
     Production (OEE) | how much of the planned time makes good units?
-      OEE = A × P × Q | availability × performance × quality: hidden capacity first @u5-kpis-f2
+      OEE = A × P × Q | availability × performance × quality: hidden capacity first
       Availability | running time vs planned: breakdowns, changeovers
       Performance | speed vs rated speed: slow cycles, small stops
       Quality | good units vs all units: scrap and rework
@@ -199,357 +447,1005 @@ Analysing a business case
       Reverse logistics | returns and end-of-life management
       Storage | storage costs; damage: expiry, defects
   Profitability and the numbers | where does profit come from, and does it pay?
-    Profit tree (árbol de rentabilidad) | profit = customers × frequency × spend − costs @u5-profit-tree @u5-profit-tree-f2 @u5-profit-tree-f3
-      More customers | how do we win more buyers?
-        New products
-        New target segments | groups we do not serve yet
-        Awareness and marketing | do they know us?
-        Perceived quality | do they believe it is good?
-        Features and price vs the market
-        Customer experience
-        Distribution channels | online, own stores, retailers, local shops
-        Capacity | can the sites serve more?
-          New sites
-          More customers per site
-          More sales per m²
-          More footfall
-          Higher conversion rate
-      Higher spend per customer | how do we sell more on each visit?
-        Complementary products and services
-        Bundles and offers | mix and match, 2 for 1
-        Cross-selling (add-ons) | recommendations at check-out, trained staff
-        Up-selling | +€1 for double size; choose your seat, check a bag
-        Premium image | premium lines, branding, collaborations
-      Higher frequency | how do we make them buy more often?
-        Loyalty programmes
-        Seasonality | when do they buy?
-          Nature of the industry | tourism, education, audit
-          Seasonal products
-          Limited editions
-          Product rotation
-        Payment schedule | subscription vs one-off payment
-        Discounts on repeat purchases
-      Fixed costs | do not change with volume in the short run
-        Rent
-        Insurance
-        Machinery | maintenance, replacement, depreciation
-        Buildings | maintenance, depreciation
-        Overheads | salaries, debt service, consultants, software
-        Security
-        R&D
-      Variable costs | rise with every unit sold
-        COGS | raw materials, transformation, waste and defects, quality control
-        Packaging
-        Distribution | transport, storage, damaged goods
-        Sales commissions
-        Utilities | electricity, water, gas
-        Fuel
-      Follow the branch that moved | vs last year, the plan or a rival, down to one driver
-    Break-even (punto muerto) | how many units cover the fixed costs? @u5-breakeven @u5-breakeven-f2 @u5-breakeven-f3
-      Unit contribution | price − variable cost: materials, production, transport
-      Break-even = fixed ÷ unit contribution | the volume where revenue = total cost
-      Margin of safety | how far the expected volume sits above break-even
-      A price cut needs more volume | old contribution ÷ new contribution − 1
-    Operating leverage (DOL) | how hard does profit swing with sales? @u5-dol @u5-dol-f2 @u5-dol-f3
-      DOL = contribution ÷ EBIT | = % change in EBIT ÷ % change in sales
-      High fixed costs, high DOL | fill the capacity, fear the downturn
-      Lower it | turn fixed into variable: outsourcing, franchising, leasing
-    Investment appraisal | does the project pay back and create value? @u5-npv @u5-npv-f2 @u5-npv-f3
-      Payback | years until cumulative cash turns positive
-      NPV (VAN) | discounted cash flows − investment; above 0 creates value
-      IRR (TIR) | the rate that makes NPV zero; accept if above cost of capital
-      Discount cash flows | not accounting profits
+    Profit tree (árbol de rentabilidad) | profit = customers × frequency × ticket − costs @u5-profit-tree @u5-profit-tree-f2
+      Revenue or costs | first split: a market problem or an operations problem
+        Revenue fell | customers, visits or ticket: look outside, five forces (3.3.1)
+        Costs rose | variable or fixed: look inside, value chain (4.2.1)
+      Customers × frequency × ticket | three drivers that multiply: each moves on its own
+        More customers | how do we win more buyers?
+          Offer | what we sell and how good it looks
+            New products | widen the range
+            New target segments | groups we do not serve yet
+            Perceived quality | do they believe it is good?
+            Features and price vs the market | value for money against rivals
+          Reach | do they know us and can they buy?
+            Awareness and marketing | do they know us?
+            Customer experience | do they want to come back?
+            Distribution channels | online, own stores, retailers, local shops
+          Capacity | can the sites serve more?
+            New sites | more stores or plants
+            More customers per site | fill the existing ones
+            More sales per m² | use the space better
+            More footfall | bring people to the door
+            Higher conversion rate | turn visitors into buyers
+        Higher frequency | how do we make them buy more often?
+          Loyalty programmes | points, rewards, member offers
+          Seasonality | when do they buy?
+            Nature of the industry | tourism, education, audit
+            Seasonal products | a reason to come back each season
+            Limited editions | scarcity brings visits
+            Product rotation | something new on each visit
+          Payment schedule | subscription vs one-off payment
+          Discounts on repeat purchases | reward the next visit
+        Higher spend per customer | how do we sell more on each visit?
+          Complementary products and services | the food with the coffee
+          Bundles and offers | mix and match, 2 for 1
+          Cross-selling (add-ons) | recommendations at check-out, trained staff
+          Up-selling | +€1 for double size; choose your seat, check a bag
+          Premium image | premium lines, branding, collaborations
+      Variable and fixed costs | they behave differently when volume moves
+        Variable costs | rise with every unit sold
+          COGS | raw materials, transformation, waste and defects, quality control
+          Packaging | cups, lids, bags, boxes
+          Distribution | transport, storage, damaged goods
+          Sales commissions | and card fees
+          Utilities | electricity, water, gas
+          Fuel | per trip and per delivery
+        Fixed costs | do not change with volume in the short run
+          Rent | paid whatever the traffic
+          Insurance | yearly premiums
+          Machinery | maintenance, replacement, depreciation
+          Buildings | maintenance, depreciation
+          Overheads | salaries, debt service, consultants, software
+          Security | guards and systems
+          R&D | new products and processes
+        Contribution = price − variable cost | what each unit adds: the link to break-even (5.2.1)
+      Follow the branch that moved | vs last year, the plan or a rival, down to one driver @u5-profit-tree-f3
+        Volume effect | change in units × old contribution per unit
+        Ticket effect | change in ticket × new units
+        The effects add up | to the change in profit; if not, something counts twice
+        MECE | mutually exclusive, collectively exhaustive
+      From the leaf to the lever | price each lever in profit a year @u5-profit-tree-f4
+        Price the lever | one more visit, one more customer, ten cents on the ticket
+        Rank the levers | which ones can close the gap?
+        Match the leaf | a lever that misses the leaf that moved rarely fixes it
+    Break-even (punto muerto) | how many units cover the fixed costs? @u5-breakeven @u5-breakeven-f2
+      Fixed and variable costs | classify them for the decision at hand
+        Fixed | rent, manager, equipment: stay within a range of volume
+        Variable | coffee, milk, cups, card fees: one more unit, one more cost
+        In between | staff hours: fixed short term, adjustable to traffic
+      Contribution margin | price − variable cost per unit @u5-breakeven-f3
+        Contribution ratio | contribution ÷ price: what is left of each euro
+        What a sale is worth | a lost sale costs its contribution, not its price
+        Discounts | come straight out of the contribution
+      Break-even point | the volume where revenue = total cost
+        In units | fixed costs ÷ unit contribution
+        In revenue | fixed costs ÷ contribution ratio
+        Assumptions | constant price and unit cost, no jump in fixed costs
+      Margin of safety | (expected − break-even) ÷ expected
+        Read it | 5% is fragile, 30% is comfortable
+        = 1 ÷ DOL | the cushion of operating leverage (5.3.1)
+      Testing a price change | old contribution ÷ new contribution − 1
+        Required volume | old volume × old contribution ÷ new contribution
+        Always more than the cut | the cut comes entirely out of the contribution
+        Price wars | costliest where the contribution is thin (6.4.1)
+    Operating leverage (DOL) | how hard does profit swing with sales? @u5-dol @u5-dol-f2
+      DOL = contribution ÷ EBIT | = % change in EBIT ÷ % change in sales @u5-dol-f3
+        Why it multiplies | contribution moves with sales, fixed costs do not
+        From a cost structure | contribution ÷ EBIT at today's volume
+        From two years of results | implied DOL = %ΔEBIT ÷ %Δsales
+      Fixed costs make the lever | the larger the fixed share, the higher the DOL
+        High DOL | airlines, hotels, steel, software, leased stores
+        Low DOL | distributors, consultancies paid by the hour, franchisors
+        Both ways | it multiplies growth as well as decline
+      The cushion: 1 ÷ DOL | the fall in sales that wipes out EBIT
+        = margin of safety | break-even seen from the other side (5.2.1)
+        DOL of 5 | sales can fall 20% before EBIT reaches zero
+      Distance to break-even | the DOL depends on the volume @u5-dol-f4
+        Near break-even | EBIT is tiny and the DOL explodes
+        Far above it | the DOL tends to 1
+        Say the volume | and expect it to jump in a downturn
+      Lowering the DOL | turn fixed costs into variable ones @u5-dol-f5
+        How | outsourcing, renting, hourly staff, revenue sharing
+        Franchise or license | the partner carries the outlet's fixed costs (9.3.1)
+        The price | a smaller share of the upside
+    Investment appraisal | does the project pay back and create value? @u5-npv @u5-npv-f2
+      Cash flows, not profits | the cash of each year, incremental only
+        Investment | at the start
+        Operating cash flow | profit after tax, before depreciation
+        Working capital and capex | extra needs are subtracted
+        Sunk costs and cannibalisation | ignore money already spent; count sales taken from your own products
+      Payback | years until cumulative cash turns positive @u5-npv-f4
+        Interpolate | years before + amount left ÷ that year's cash flow
+        Measures exposure | how long the money is at risk
+        Blind spots | no time value, nothing after the payback year
+      NPV | discounted cash flows − investment: above 0 creates value
+        Cost of capital | what investors could earn elsewhere at the same risk
+        Decision rule | accept if positive; between exclusive projects, the highest
+        Sensitivity | test a higher rate and lower cash flows
+      IRR | the rate that makes NPV zero @u5-npv-f3
+        Accept | if above the cost of capital
+        Find it | two rates either side of zero NPV, then interpolate
+        Limit | blind to size: NPV decides between exclusive projects
+      What the numbers miss | forecasts, options, strategic fit
+        Break-even of the forecast | the fall in cash that brings NPV to zero
+        Strategic value | options to expand, learning, a rival investing
+        Fit | weigh it with the strategy (Units 6 and 7)
     Unit economics (CAC, LTV, churn) | does each new customer create value? @u5-unit-economics @u5-unit-economics-f2
       CAC | acquisition spend ÷ new customers won
-      Churn | share of customers lost per period; life = 1 ÷ churn
-      LTV | margin per customer per period ÷ churn
-      LTV ÷ CAC above 3 | and the CAC paid back quickly
-    Margins and returns (KPIs) | which line of the P&L, or of capital, moved? @u5-kpis @u5-kpis-f3
-      Margins | gross, EBITDA, EBIT, net: each over revenue
-      Returns | ROA, ROE, ROI: profit over capital
-      DuPont | ROE = net margin × asset turnover × leverage
+        What counts | ads, sales staff, referral bonuses, welcome offers, free products
+        Blended or paid | the honest figure uses paid channels and the customers they brought
+      Churn and average life | share lost per period; life = 1 ÷ churn
+        5% a month | 20 months of life
+        From 5% to 4% | life a quarter longer
+        Read cohorts | not the whole base, where old loyal customers hide the leavers
+      LTV | margin per period ÷ churn
+        Margin, not revenue | revenue overstates it by the whole product cost
+        Discount long lives | as in NPV (5.4.1)
+      LTV ÷ CAC and CAC payback | above 3; CAC back within a year
+        Below 1 | each new customer destroys value
+        CAC payback | CAC ÷ monthly margin
+      Levers | churn, margin, CAC, cost to serve @u5-unit-economics-f3
+        Retention | usually the strongest lever
+        Margin | price, mix, frequency
+        CAC | referrals, cheaper channels, conversion
+        Growth bought with discounts | raises CAC and churn at once (8.2.1)
+    Margins and returns (KPIs) | which line of the P&L, or of capital, moved? @u5-kpis @u5-kpis-f2
+      The margin ladder | each subtotal ÷ revenue
+        Gross margin | revenue − cost of goods: product and purchasing
+        EBITDA margin | after operating costs: stores, staff, overheads
+        EBIT margin | after depreciation and amortisation
+        Net margin | after interest and tax
+        Compare | with the firm's history and its rivals (4.4.1)
+      EBITDA | a proxy for operating cash
+        Use | compare firms with different financing and asset ages
+        Limit | leaves out the capital the business needs: read it with capex
+      Returns on capital | profit ÷ capital
+        ROA | net income ÷ total assets
+        ROE | net income ÷ equity
+        ROI | profit from an investment ÷ the investment
+        Against the cost of capital | a return below it destroys value
+      DuPont | ROE = net margin × asset turnover × leverage @u5-kpis-f3
+        Net margin × asset turnover | = ROA: the business itself
+        Leverage | assets ÷ equity: the part that comes from debt
+        Same ROE, different firms | luxury brand vs discounter, sound vs indebted
+        Negative equity | ROE is meaningless: read ROA
+      OEE | availability × performance × quality @u5-kpis-f4
+        Availability | breakdowns, changeovers
+        Performance | slow running, short stops
+        Quality | defects, rework
+        Hidden capacity | before new investment (12.6.1)
   Competitive strategy | how will the firm beat its rivals? [L]
     Choose a position (generic strategies) | low cost or uniqueness, whole market or a niche @u6-generic @u6-generic-f2
-      Two levers: margin = price − unit cost | advantage = a lasting margin above rivals
-      Cost leadership (liderazgo en costes) | lowest cost in the industry, price near average
-        How | scale, experience, efficient processes, tight cost control
-        Course examples | McDonald's, Primark, Ryanair
-        Prove it | unit cost clearly below rivals at a similar price
-      Differentiation (diferenciación) | something unique that buyers pay more for
-        How | brand, technology, innovation, service, dealer network
-        Course examples | Apple, Crocs, Starbucks
-        Prove it | a premium price above the extra cost of uniqueness
-      Cost focus | lowest cost for one segment or region
-        Course example | Ikea: style at a low price for young homes
-      Differentiation focus | uniqueness for a narrow, demanding niche
-        Course example | Rolls-Royce: luxury for a very rich segment
-      Stuck in the middle | neither cheapest nor unique: the lowest profit
-        Way out | choose: cut cost or justify a premium
-    Where the advantage comes from | cost drivers vs uniqueness drivers, activity by activity @u6-sources @u6-sources-f2 @u6-sources-f3
-      Cost drivers | scale, location, simple design, lean overheads
-      Experience curve: −20% per doubling | on an 80% curve; why cost leaders chase share
-      Uniqueness drivers | better inputs, few defects, innovation, image, service
-      Four building blocks | efficiency, quality, innovation, customer responsiveness
-      Digital levers | lower transaction costs, mass customisation, online niches
-      Tie each driver to an activity | and to a fact from the case
-    Does it protect the margin? | each position against the five forces @u6-risks @u6-risks-f2 @u6-risks-f3
-      Cost leadership defends through price | survives price wars, resists strong buyers
-      Risks of cost leadership | imitation, dearer inputs, obsolete experience, rigidity
-      Differentiation defends through loyalty | fewer real alternatives, higher barriers
-      Risks of differentiation | premium too high, uniqueness not valued, imitation
-      Risks of focus | the niche shrinks, broad rivals move in
+      Two levers: margin = price − unit cost | the only two ways to beat rivals; the gap must last @u6-generic-f3
+        Win on cost | a price near rivals', a unit cost well below
+        Win on price | a premium above the extra cost of being unique
+      Cost leadership | lowest cost in the industry, price near the average @u6-generic-f4
+        Where the cost gap comes from | built activity by activity in the value chain
+          Scale | fixed costs spread over more units, buying power
+          Experience curve | −20% unit cost per doubling of output (80% curve)
+          Lean process | strip out what the average buyer does not value
+        Prove it | unit cost well below rivals' at a similar price
+        Where it fails | imitation, dearer inputs, an obsolete curve, a product buyers reject
+      Differentiation | something unique that buyers pay more for @u6-generic-f5
+        Where the uniqueness comes from | inputs, quality, innovation, image, service
+        Prove it | the premium exceeds the extra cost of uniqueness
+        Why it protects the margin | loyal buyers: less rivalry and less buyer power
+        Where it fails | a premium too high, uniqueness not valued, imitation
+      Focus | cost or uniqueness for one segment that broad rivals serve badly
+        Cost focus | the cheapest offer for one segment
+        Differentiation focus | uniqueness for a narrow, demanding niche
+        Where it fails | the niche shrinks or a broad rival adapts
+      Stuck in the middle | average price, above-average cost: the lowest margin @u6-generic-f6
+        Why it loses | no cost cushion and no loyal buyers when prices fall
+        Way out | choose: cut cost to the leader's level or justify a premium
+    Where the advantage comes from | cost drivers vs uniqueness drivers, activity by activity @u6-sources @u6-sources-f3
+      The chain locates the advantage | the strategy names the gap; the value chain shows where it is built
+        Margin = what buyers pay − cost of all activities | nine activities, each a cost and a possible source of value
+        Prove, do not assert | a cost gap or premium is the sum of small gaps, activity by activity
+        Hard to copy | rivals must match a whole system of activities (VRIO, 4.3.1)
+      Cost drivers | structural factors that set the cost of an activity
+        The drivers | scale, capacity use, location, product and process design, lean overheads
+        Why the leader narrows its offer | each option removed is a cost it no longer carries
+        Where it fails | a driver every large rival also has is parity, not leadership
+      The experience curve | −20% unit cost per doubling of cumulative output (80% curve) @u6-sources-f2
+        The arithmetic | €100 at 1,000 units, €80 at 2,000, €64 at 4,000, €51 at 8,000
+        Why leaders chase share | the largest cumulative volume has the lowest cost (BCG, 4.5.1)
+        Where it fails | a new technology starts a new curve; the volume race makes the firm rigid
+      Uniqueness drivers | what makes an activity worth more to the buyer
+        The drivers | inputs, few defects, features, image, location, service
+        Four building blocks | efficiency, quality, innovation, responsiveness to customers
+        The test | the premium they earn must exceed what they cost (6.1.1)
+        What lasts | several activities that reinforce one another, not one feature
+      Linkages and trade-offs | a choice in one activity changes the cost or value of another @u6-sources-f4
+        Low cost or uniqueness, rarely both | each activity is run for one of the two
+        Save out of sight | a differentiator controls cost where buyers do not look
+        A visible saving is a price rise | test it against the share of buyers the firm can lose (5.2.1)
+      Digital levers | technology adds levers to all three strategies
+        Cost | orders and payments without staff, fewer intermediaries
+        Differentiation and focus | mass customisation, personal offers, scattered niches reached online
+        Where it fails | rivals buy the same tools; speed can crowd out the experience
+    Does it protect the margin? | each position against the five forces, and how it fails @u6-risks @u6-risks-f2
+      Cost leadership defends through price | it survives the price war it can start
+        Rivals and buyers | prices can be pushed down only to the next rival's cost
+        Entrants and suppliers | scale and experience as a cost barrier; room to absorb dearer inputs
+        It lasts as long as the cost gap | every defence rests on it
+      Differentiation defends through loyalty | fewer real alternatives, less price comparison
+        Rivals and buyers | loyal buyers soften rivalry and buyer power
+        Entrants and suppliers | brand loyalty as a barrier; the margin absorbs supplier rises
+        It lives in the buyer's perception | under attack, defend the experience, not the price
+      Focus defends through fit | a value chain built for one segment
+        Inside the niche | it borrows a lower cost or a uniqueness the segment pays for
+        Weak spot | small volumes buy on worse terms
+      Risks of cost leadership | the cost gap closes or stops mattering
+        Imitation and scale | rivals copy the process or match the volume
+        Dearer inputs, new technology | one cheap input is fragile; a new curve makes experience worthless
+        Rigidity | volume and standard products blind the firm to new demand
+      Risks of differentiation | the premium grows larger than the difference buyers see @u6-risks-f3
+        Imitation and substitutes | most of the value for less: they usually breach first
+        Premium too high | a recession makes it sudden
+        Dilution | line extensions or fast growth blur the brand
+        The break point | premium below the extra cost of uniqueness: less per unit than the cost leader
+      Risks of focus | a narrow defence that must be renewed
+        Too small for scale | the cost edge erodes
+        Broad rivals or new niches | broad rivals adapt; focused entrants split the segment
+        The niche shrinks | demand moves elsewhere
     Price-value routes (Bowman's clock) | price vs perceived added value: eight routes @u6-bowman @u6-bowman-f2
-      Routes 1 and 2: no frills, low price | price-based; valid for price-sensitive buyers
-      Route 3: hybrid | more value at a lower price (Ikea)
-      Route 4: differentiation | more value at a similar or higher price
-      Route 5: focused differentiation | much more value for a premium
-      Routes 6, 7, 8: likely failure | higher price or less value, nothing in return
-      Place each rival with indices | market = 100; say which way it drifts
-    Make rivals irrelevant (blue ocean) | eliminate, reduce, raise, create (ERRC) @u6-blue-ocean @u6-blue-ocean-f2
-      Red ocean | existing market where rivals fight on the same factors
-      Strategy canvas | each player's value curve across the factors
-      Eliminate and reduce | what costs but adds little value: cost falls
-      Raise and create | what buyers value and nobody offers: value rises
-      Look at non-customers | about to leave, refusing, or never considered
-      Course example | Wii: motion control, family play, no film playback
-    Read the industry's stage (life cycle) | emerging, growth, maturity, decline @u6-life-cycle @u6-life-cycle-f2 @u6-life-cycle-f3
-      Emerging | shape the industry, time the entry, manage risk
-      Growth | build the brand and the capacity
-      Maturity | cost, service, segments, or redirect: diversify, go abroad
-      Decline | leadership, niche, harvest or quick divestment
-      Harvest or sell now? | PV of the remaining cash vs the offer today
-      Maturity is not decline | decline = a permanent fall in demand
+      Two axes, judged by the buyer | price and perceived added value, relative to the market average
+        Perceived value | quality, image, service, convenience as the buyer sees them, not real cost
+        Routes are directions | away from the average; the average moves when rivals move
+      Price-based routes (1 and 2) | no frills, or the same value for less
+        Route 1: no frills | the lowest price for price-only buyers: valid, not a failure
+        Route 2: low price | similar value at a lower price
+        Needs cost leadership | without the lowest cost, a price war it cannot win
+      The hybrid route (3) | more value at a lower price
+        When it works | the same choices cut cost and add value
+        Who takes it | fast-growing challengers; hard for incumbents to answer
+      Differentiation routes (4 and 5) | more value at a similar or higher price
+        Route 4 | the broad market; value gap at least as large as the price gap
+        Route 5 | one segment, much more value at a clear premium
+        Where it fails | copied or diluted value slides it to route 6 at the same price
+      Failure routes (6, 7 and 8) | more price or less value for nothing
+        Route 6 | price up, same value: works only if rivals follow
+        Route 7 | price up, value down: only a monopoly sustains it
+        Route 8 | less value at the same price: loses share once buyers notice
+        Firms drift, rarely choose | read the clock over time
+      Value for money | perceived value index / price index (market = 100) @u6-bowman-f3
+        Above 1 | buyers get more than they pay for: the firm gains share
+        Below 1 | in or near the failure zone
+        Link to Porter | a price index above 100 is fine if the value index is higher still
+    Make rivals irrelevant (blue ocean) | value innovation: eliminate, reduce, raise, create (ERRC) @u6-blue-ocean @u6-blue-ocean-f2
+      Red ocean and value innovation | change the factors instead of trading value against cost
+        Red ocean | given factors; one firm's gain in share is another's loss
+        Value innovation | lower cost and higher buyer value at the same time
+        The aim | a new curve that brings new demand, not a better score on rivals' curve
+      The strategy canvas | factors on the axis, one value curve per player
+        Curves alike | a red ocean that competes on degree, not on kind
+        A strong new curve | focus, divergence and a tagline
+      Eliminate and reduce | lower the cost structure @u6-blue-ocean-f3
+        Eliminate | factors the industry takes for granted
+        Reduce | factors well below the industry standard
+        Target | what rivals over-deliver because they benchmark each other
+        Without them | a costlier differentiation in the same red ocean
+      Raise and create | raise buyer value
+        Raise | factors well above the industry standard
+        Create | factors the industry has never offered
+        Without them | a cheaper copy: a price war by another name
+      Non-customers and imitation | where new demand comes from, and how long it lasts
+        Three tiers of non-customers | about to leave, refusing, never considered
+        Growth without taking share | what makes the ocean blue
+        Temporary | rivals copy a profitable curve: defend it (6.3.1) or redraw it
+    Read the industry's stage (life cycle) | emerging, growth, maturity, decline @u6-life-cycle @u6-life-cycle-f4
+      Emerging | a new industry whose shape is still uncertain
+        Features | high start-up costs, slow demand, uncertain technology and standards
+        Shape the industry | standards, prices, the way the product is sold
+        Time the entry | first mover gains image, learning, inputs; follower learns from mistakes
+        Manage risk | strict finances and flexibility
+      Growth | sales grow fast, with room for all
+        Compete for new buyers | not for rivals' customers
+        Build brand and capacity | a differentiated offer and demand for one's own brand
+        Cheap share now | a cost advantage later through the experience curve (6.2.1)
+      Maturity | growth only from rivals' share
+        Features | excess capacity, standard products, expert price-sensitive buyers, foreign rivals
+        Win | lower cost, better service or the most profitable segment
+        Or redirect | abroad, new products, acquisitions, diversification (7.1.1)
+      Decline | a permanent fall in demand @u6-life-cycle-f2 @u6-life-cycle-f5
+        Not a recession | a recession ends, and maturity is not decline either
+        Favourable decline | slow, predictable, steady pockets, low exit barriers: lead or keep a niche
+        Unfavourable decline | fast, uncertain, rivals locked in: quick divestment, early
+      Harvest or sell | PV of the remaining cash vs the offer today @u6-life-cycle-f3
+        Harvest | minimum investment, take the cash while the business shrinks
+        Sell | a buyer's price today
+        The comparison | discounted harvest cash plus final asset sale vs the offer (5.4.1)
+        Where it fails | a fast decline erodes the harvest; harvesting can speed it up
   Corporate strategy | which businesses should the group be in, and own? [L]
-    Portfolio: BCG matrix | market growth × relative share: where does cash go? @u4-bcg @u4-bcg-f2
-      Stars (estrellas) | high growth, high share: invest to keep the lead
-      Cash cows (vacas lecheras) | low growth, high share: fund the others
-      Question marks (dilemas) | high growth, low share: back only a few
-      Dogs (perros) | low growth, low share: harvest or sell
-      Relative share | our sales ÷ largest rival's; cut-off 1 (growth cut-off about 10%)
-    Portfolio: GE–McKinsey matrix | industry attractiveness × competitive position @u4-ge @u4-ge-f2
-      Weighted scores on each axis | attractiveness is external, position internal
-      Invest and grow | attractive industry, strong position
-      Selective investment | the middle cells
-      Harvest or divest | unattractive industry, weak position
-      Circle = market size | the slice is our share of it
+    Portfolio: BCG matrix | market growth × relative share: where does cash go? @u4-bcg @u4-bcg-f3
+      Relative share and market growth | the two numbers that place a business @u4-bcg-f2
+        Relative share | our sales ÷ the largest rival's (÷ the second if we lead); log scale, cut at 1
+        Market growth | the market's, not ours; cut near 10% a year
+        Circle area | the business's sales
+      Stars | high growth, high share
+        Cash | roughly balanced
+        Strategy | invest to hold the lead; a cow once the market slows
+      Cash cows | low growth, high share
+        Cash | a large surplus: experience curve, little investment
+        Strategy | hold, keep costs low, fund the rest of the group
+      Question marks | high growth, low share
+        Cash | consumes a lot just to keep up
+        Strategy | back a few (build, ally or buy, 7.4.1), drop the rest
+      Dogs | low growth, low share @u4-bcg-f4
+        Options | harvest, refocus on a niche, sell or fold into another business (7.6.1)
+        Check first | share is not profit: the matrix flags, it does not decide
+      Balance and limits | cows fund stars and a few chosen question marks
+        Two variables only | share is not profit; the market definition changes the result
+        Missing criteria | added by GE (4.6.1) and ADL (4.7.1)
+    Portfolio: GE–McKinsey matrix | industry attractiveness × competitive position @u4-ge @u4-ge-f3
+      Industry attractiveness | the external axis
+        Factors | size, growth, margins, rivalry, barriers, risk
+        Sources | five forces (3.3.1), PESTEL (3.2.1)
+        Growth is one factor | a large, profitable, slow market can score high
+      Competitive position | the internal axis
+        Factors | relative share, brand, quality, cost, distribution
+        Sources | value chain, VRIO, benchmarking (4.2.1 to 4.4.1)
+      Weighted scoring | Σ weight × score (1 to 5), weights adding up to 1 @u4-ge-f2
+        Cut-offs | low below 2.33, high above 3.67
+        A result, not an opinion | explicit factors and weights can be discussed
+      Three zones | along the diagonals
+        Invest and grow | top-left corner: attractive industry, strong business
+        Selective | the diagonal: invest only for a clear purpose
+        Harvest or divest | bottom-right corner: take the cash or exit (7.6.1)
+      GE against BCG | richer axes, so the two can disagree @u4-ge-f4
+        Why they differ | size, margins and brand count, not only growth and share
+        Its price | subjective factors, weights and scores
     Portfolio: ADL matrix | industry maturity × competitive position @u4-adl @u4-adl-f2
-      Maturity | embryonic, growth, maturity, ageing
-      Position | dominant, strong, favourable, weak, marginal
-      Zones | natural development, selective development, withdrawal
-      Two risks | maturity lowers industry risk, position lowers competitive risk
-    Where to grow (Ansoff) | same or new products × same or new markets @u7-ansoff @u7-ansoff-f2 @u7-ansoff-f3
-      Market penetration | same product, same market: lowest risk
-      Product development | new product, same market
-      Market development | same product, new market or country
-      Diversification (diversificación) | new product, new market: related or not? @u7-diversification @u7-diversification-f2 @u7-diversification-f3
-        Related | shared competences, economies of scope, market power
-        Unrelated | parenting, restructuring, portfolio management
-        Test | is it worth more together than apart?
-        Managerial motives | growth, prestige and pay can destroy value
-      Growth gap | target − today − what each cell adds
-    Make or buy (vertical integration) | integrate when transaction costs exceed admin costs @u7-integration @u7-integration-f2 @u7-integration-f3
-      Backward integration | into the suppliers' activities
-      Forward integration | into the customers' activities
-      Ct < Cadm: buy; Ct > Cadm: make | Ct = transaction costs, Cadm = administration
-      Asset specificity | specific investments push transaction costs up
-      Outsourcing trade-off | cheaper labour vs transport costs and loss of control
-      In-between options | long-term contracts, minority stakes
-    Restructure or exit (reestructuración) | fix assets, capital or management, or leave @u7-restructuring @u7-restructuring-f2 @u7-restructuring-f3
-      Restructure assets | sell the unproductive ones
-      Restructure capital | change the debt–equity mix
-      Restructure management | team, structure, reporting lines
-      Exit by sale | IPO, trade sale, management buy-out
-      Harvest | no new investment, take the cash
-      Liquidation | close and sell the assets
-      Pick the highest value | sale vs PV of harvest vs liquidation
+      Industry maturity | the industry's stage in its life cycle (6.6.1)
+        Four stages | embryonic, growth, maturity, ageing
+        Judged by | growth, stable technology and shares, rivals, barriers
+        Not the firm's growth | the stage of the whole industry
+      Competitive position | five levels
+        Dominant, strong | sets the rules; follows its own strategy
+        Favourable | strengths in some segments
+        Weak, marginal | cannot sustain its results; barely viable
+      The two risks | industry risk and competitive risk @u4-adl-f3
+        Industry risk | highest in young industries, lowest in mature ones
+        Competitive risk | highest for weak and marginal positions
+      Three zones | the strategy the business can afford
+        Zone I: natural development | invest to grow, or hold the lead and generate cash
+        Zone II: selective development | improve, find a niche, prove it with a deadline
+        Zone III: withdrawal | harvest, sell or close (7.6.1)
+      ADL against BCG and GE | maturity replaces market growth
+        What it adds | a reading of risk
+        Shared limits | two dimensions, a static picture, only indicative
+    Where to grow (Ansoff) | same or new products × same or new markets @u7-ansoff @u7-ansoff-f2
+      Two questions, four directions | product × market: the cell says where, not how @u7-ansoff-f3
+        Four cells | penetration, product development, market development, diversification
+        Risk order | new capabilities and risk rise from cell 1 to cell 4
+        Where, not how | building, allying or buying does not change the cell (7.4.1)
+      Market penetration | same product, same market: the lowest risk
+        Levers | non-buyers, rivals' customers, more use per customer, buying a rival
+        Limit | the size of the market; in a mature one rivals fight back (6.6.1)
+      Product development | a new product for today's customers
+        What it reuses | brand, channel, knowledge of the customer
+        Where it fails | a new technology to master; it can cannibalise the old product
+      Market development | today's product in a new segment, use, channel or country
+        What it reuses | a proven product
+        Where it fails | new customers, rules and rivals; abroad, the CAGE distance (9.4.1)
+      Diversification | new product, new market: the riskiest cell
+        Why the riskiest | it learns both at once and reuses the least
+        How it is entered | most often by acquisition
+        Related or unrelated | shared resources, or only a corporate office (7.3.1)
+      The growth gap | target − today − what each cell adds @u7-ansoff-f4
+        Count the safe cells first | size each option with the case data
+        What remains | diversify, acquire or lower the target
+        Judge the filler | on its return, not its revenue (7.5.1)
+    Diversification: related or unrelated | worth more together than apart? @u7-diversification @u7-diversification-f2
+      The test: 1 + 1 > 2 | Porter's three tests @u7-diversification-f3
+        Attractiveness | the new industry passes the five forces (3.3.1)
+        Cost of entry | the price must not swallow the future profit (7.5.1)
+        Better-off | a synergy you can name and put a number on
+      Related diversification | horizontal links: shared resources and activities
+        Economies of scope | one resource serves several businesses at a lower total cost
+        Market power | joint bargaining, cross-subsidies, vertical integration (7.2.1)
+        Where it fails | shared customers or a shared name are not synergy by themselves
+      Unrelated diversification: what the parent adds | vertical links from the corporate office
+        Parenting | competent central functions and management know-how
+        Restructuring | fixes the assets, capital and management it buys (7.6.1)
+        Conglomerate discount | a parent that adds nothing is worth less than its parts
+      Portfolio management | the centre moves cash with the BCG matrix (4.5.1) @u7-diversification-f4
+        Cash cows fund | the stars and the question marks worth backing
+        Dogs | fixed or sold
+        The test | allocate cash better than investors would
+      Managerial motives | growth, prestige and pay fail the better-off test
+        Spreading risk | investors can spread it more cheaply themselves
+        Value destroyed | a common reason why diversification fails
+    Make or buy (vertical integration) | integrate when transaction costs exceed admin costs @u7-integration @u7-integration-f3
+      Backward and forward | where the firm's boundary sits in the value system (4.2.1) @u7-integration-f5
+        Backward | into the suppliers' activities: secure an input or its quality
+        Forward | into distribution or the sale: closer to the customer, and its margin
+      Transaction costs (Ct) | the hidden cost of using the market @u7-integration-f4
+        What they are | search, negotiation, contracts, monitoring, enforcement
+        Asset specificity | deal-specific investments invite hold-up
+        Uncertainty | results hard to define or measure in a contract
+        Frequency | a deal repeated often enough to justify a structure
+      Administration costs (Cadm) | the cost of doing it inside
+        Overheads and capital | coordination, assets not fully used
+        Weaker incentives | the in-house unit no longer competes for the work
+        Rigidity | locked into an old technology; a supplier with scale is cheaper
+      The decision rule | Ct < Cadm: buy; Ct > Cadm: make @u7-integration-f2
+        Full costs | price + Ct against own cost + Cadm
+        Standard or specific input | many suppliers: buy; few suppliers: make
+        With volumes | the break-even shows where the cost lines cross (5.2.1)
+      Strategic side and in-between options | protect the advantage, or only tie up capital?
+        Protect the advantage | a scarce input or the customer relationship (6.2.1)
+        In-between options | long-term contracts, licences, minority stakes (7.4.1)
+    Restructure or exit (reestructuración) | fix assets, capital or management, or leave @u7-restructuring @u7-restructuring-f3
+      Diagnose the cause | the remedy depends on why the business loses money
+        Triggers | losses, no synergies with the group
+        Usually fixable inside | inefficient management, overstretched growth, wrong strategy, high costs
+        Often structural | new rivals, a lasting fall in demand (6.6.1)
+      Restructure assets and capital | repair the numbers
+        Assets | sell or close the unproductive ones, cut the cost base
+        Capital | change the debt–equity mix
+        Where it fails | the cause was the strategy or the market
+      Restructure management | team, structure and reporting lines @u7-restructuring-f4
+        Who controls what | which budget, which result
+        Structure follows strategy | the structure must fit the strategy (10.3.1)
+        The hardest change | it moves power and jobs: change management (10.4.1)
+      Exit: sale, harvest or liquidation | leave at the highest value @u7-restructuring-f5
+        Sale | to a company, the public (OPV) or the managers (buyout)
+        Harvest | stop investing, take the cash, then close
+        Liquidation | sell the assets one by one
+      Pick the highest value | sale vs PV of harvest vs liquidation @u7-restructuring-f2
+        Same date | price today, PV of the harvest cash (5.4.1), asset value
+        Close calls | a buyer's offer is certain, harvest cash is not
+        Before leaving | check what the unit gives the rest of the group
   Go-to-market: build, ally or buy | enter or grow alone, with partners, or by buying? [L]
-    Build: organic growth | own investment: full control, but slow
-      Internal development | desarrollo interno: own plants, stores, teams, brands
-      Greenfield subsidiary | own company abroad, built from scratch
-    Ally: alliances (alianzas) | pool resources, keep legal identity: faster, reversible @u7-modes-f2 @u7-modes-f4
-      Long-term contract | cooperate on one activity, no new company
-      Licence to a third party | they pay a royalty to use a patent, brand or know-how
-      Franchise | the franchisee runs your format in an area, for fees
-      Subcontracting | another firm makes part of the product to your specs
-      Spin-off | staff set up a firm that becomes your supplier
-      Consortium | several firms do together what none could do alone
-      Joint venture (empresa mixta) | the partners create a third company; a UTE is temporary
-      Equity or non-equity | do the partners take stakes?
-    Buy: merger or acquisition (M&A) | fastest, full control, but a premium and integration risk
-      Merger or acquisition? | one new firm, or buying the other's shares @u7-ma-f4
-      Does the deal create value? | standalone + synergies − integration costs vs the price @u7-ma @u7-ma-f3
-        Standalone value | what the target is worth on its own
-          Its market | stage, structure, rivals, substitutes
-          Its results | share, growth, revenues, cost structure
-        Cost synergies | economies of scale once combined
-          Labour
-          Buildings and technology
-          Transport and distribution
-          Production
-          R&D
-        Growth synergies | access to what the buyer lacks
-          Patents, technology, new products
-          Sales channels and new countries
-          Customers | sell both products in both shops
-          Talent
-        Other synergies | reputation, stability, risk spreading, capabilities
-        Integration costs | subtract them from the synergies
-        Premium | often above 30%: keep it below the net synergies
-        Control by stake | under 50% minority, 50–80% majority, over 80% absolute
-      Deal risks | what is specific to buying a company @u7-ma-f2
-        Overpaying | fair price? the winner's curse
-        Synergies overestimated | they arrive late and uncertain: discount them
-        Integrating operations | transport, distribution, production, R&D
-        Culture clash | social integration, new hierarchies, power struggles
-        Customers and brand | churn vs customers gained, brand image
-        Most deals destroy value | the course cites 70–90% for the buyer's shareholders
-      Takeover defences | how a target resists a hostile bid
-        Greenmail (chantaje) | buy back the raider's shares at a premium
-        Golden parachutes (blindajes) | large payouts for executives who lose their jobs
-        Poison pills (píldoras venenosas) | cheap shares for holders if the hostile bid wins
-    Choose the mode (GTM factors) | rate build, ally and buy on what matters here @u7-modes @u7-modes-f3
-      Speed and time to market | build is slow, buy is fastest
-      Control | financial and cultural; full when you build or buy
-      Capital needed | capital intensity; a premium when buying
-      Integration risk | highest when buying
-      Reversibility | alliances are the easiest to undo
-      Access needed | customers, channels, talent, regulation, local know-how
-      Own capabilities | can we run it ourselves?
-      Available alternatives | who could we ally with, or buy?
+    Choose the method: build, ally or buy | rate them on speed, control, cost, risk and reversibility @u7-modes @u7-modes-f3
+      Build: internal development | full control and no premium, but slow
+        Strengths | no shared profits, no cultures to merge, investment spread over time
+        Where it fails | capabilities take years; rivals take the best customers first
+        When it fits | the capability is close to what the firm already does
+      Ally: alliances | pool resources, keep legal identity: faster, reversible @u7-modes-f5
+        What it gives | markets, money, know-how, lower costs, technology with less capital
+        Where it fails | control conflicts, profits shared away, know-how leaks to a rival
+        Seven types | contract, franchise, licence, subcontracting, spin-off, consortium, JV/UTE
+          Long-term contract | cooperate on one activity, no new company
+          Licence to a third party | they pay a royalty to use a patent, brand or know-how
+          Franchise | the franchisee runs your format in an area, for fees
+          Subcontracting | another firm makes part of the product to your specs
+          Spin-off | staff set up a firm that becomes your supplier
+          Consortium | several firms do together what none could do alone
+          Joint venture (empresa mixta) | the partners create a third company; a UTE is temporary
+          Equity or non-equity | do the partners take stakes?
+      Buy: mergers and acquisitions | the fastest and full control, but a premium and integration risk
+        Costs on day one | a premium often above 30%, and integration risk
+        When it fits | speed matters and the target holds something unique (7.5.1)
+      The five criteria | speed, control, cost and capital, integration risk, reversibility @u7-modes-f2 @u7-modes-f4
+        The trade-off | buy is fast but costly; build is controlled but slow; ally sits in between
+        Put numbers on it | value each method with NPV (5.4.1)
+        The same choice abroad | entry modes (9.3.1)
+    Does the deal create value? | standalone + synergies − integration costs vs the price @u7-ma @u7-ma-f2
+      Merger or acquisition | one legal entity, or a stake in a target that survives
+        Types of merger | natural, absorption, spin-off
+        Payment | cash, debt or shares; a takeover bid (OPA) for a listed target
+        Motives | speed, missing resources, synergies, consolidation, new segments
+      Standalone value | what the target is worth on its own
+        Its market | stage, rivals, substitutes
+        Its results | share, growth, cash flows (5.4.1)
+        Not a synergy | what it can achieve alone is counted here, once
+      Synergies and integration costs | value created only by combining the two
+        Cost synergies | scale in staff, buildings, distribution, production, R&D: the most reliable
+        Revenue synergies | cross-selling, channels, technology, talent: the hardest to deliver
+        Present value | a perpetuity of S a year is worth S / r
+        Integration costs | systems, people and brands: subtract them
+      Premium and the value rule | pay a premium below the net synergies @u7-ma-f3
+        Maximum premium | net synergies ÷ standalone value
+        Walk-away price | follows from the maximum premium
+        Bidding wars | raise the premium, not the synergies: the winner's curse
+      Risks | the checklist sets them against the synergies @u7-ma-f4
+        Financial | price, funding, wrong estimates
+        Legal | competition authorities can force sales or block the deal
+        Competitors | rival bids, copied synergies
+        Integration | operations, culture, technology
+          Most deals destroy value | the course cites 70–90% for the buyer's shareholders
+      Control by stake and defences | minority, majority or absolute control @u7-ma-f5
+        Thresholds | under 50% minority, 50–80% majority, over 80% absolute
+        Defences | greenmail, golden parachutes, poison pills
+        The trade-off | they protect stakeholders, or entrench managers
   International strategy | why go abroad, where, how, and does it pay? [L]
-    Why go abroad (motives and risks) | what it gains, and what can go wrong @u9-motives @u9-motives-f2 @u9-motives-f3
-      Grow beyond a saturated home | spread fixed costs over more markets
-      Optimise location | each activity where performance, cost, risk are best
-      Learn abroad | reverse innovation: products designed abroad come home
-      Political risk | unrest, arbitrary decisions, expropriation
-      Economic risk | piracy and counterfeits
-      Currency risk | exchange rates move revenue and cost
-      Management risk | culture, language, income, distribution
-      Offshoring hidden costs | transport, tariffs, coordination, inventory, IP
+    Why go abroad (motives and risks) | what it gains, and what can go wrong @u9-motives @u9-motives-f2
+      Motives: why go abroad | growth, shared fixed costs, risk spreading, learning
+        Grow beyond a saturated home | new customers instead of rivals' share
+        Spread fixed costs | research, platform, brand over more units
+        Spread risk | less dependence on one economy and one currency
+        Learn | reverse innovation: products designed abroad come home
+      Where and when | each activity where it works best; timing against rivals
+        Location economies | research by talent, production by cost or closeness
+        Enter before a rival | lock in customers, suppliers, partners
+        The first mover's price | pays to build the market and learn the rules
+      Political and economic risk | rule changes and expropriation; piracy and fakes @u9-motives-f3
+        Political risk | unrest, arbitrary rules, expropriation
+        Its fix | diversify, local coalitions and partners; country-risk ratings
+        Economic risk | piracy and counterfeits where IP is weak
+        Its fix | protect the IP, control the channel
+      Currency risk | value at home = local sales ÷ exchange rate @u9-motives-f4
+        The arithmetic | rate up 20%: the same sales worth a sixth less
+        Natural hedge | costs in the currency you earn
+        Costs fixed at home | a fall turns profit into loss
+        Short-term cover | forwards and options
+      Management risk | headquarters far from the market
+        Sources | language, culture, incomes, channels
+        Symptom | store, price or payment copied from home
+        Its fix | local managers with real decision rights; measure it with CAGE
+      Offshoring and its hidden costs | true cost = quote abroad + hidden costs @u9-motives-f5
+        Offshoring or outsourcing | another country, or another firm
+        Hidden costs | transport, coordination, time zones, turnover, IP, wage rises
+        Decide on true costs | over several years, not on quotes
     How far is the country? (CAGE) | four distances between home and host @u9-cage @u9-cage-f2
-      Cultural | language, religion, social norms, trust
-      Administrative | trade blocs, currency, legal institutions, ties
-      Geographic | physical distance, borders, transport, time zones
-      Economic | income, cost and quality of resources, infrastructure
-      Which distance bites? | depends on the industry; always name the country pair
-    Regional or global? | most large firms sell mainly in their home region @u9-regional @u9-regional-f2 @u9-regional-f3
-      Distance and trade blocs | EU, USMCA, Mercosur, ASEAN cut tariffs inside
-      RATs | what you take abroad: relevant, appropriable, transferable
-      CATs | what you get abroad: complementary, appropriable, transferable
-      Not transferable? | rebuild it locally, and budget for it
-    Internationalisation matrix | which strategy? cost pressure × local adaptation @u9-matrix @u9-matrix-f2 @u9-matrix-f3
-      International | both low: take the home know-how abroad, run from HQ
-      Global standardisation | high cost pressure: standard product, scale
-      Multidomestic | high local pressure: adapt country by country
-      Transnational | both high: some activities central, others local
-      Standardise vs adapt | say which activities go where
-    How to enter (entry mode ladder) | more ownership = more control, investment, risk @u9-entry @u9-entry-f2 @u9-entry-f3
-      Start by exporting | cheap and keeps control: the usual first step
-      Climb country by country | from licence or franchise to JV to own subsidiary
-      Choose by what must be protected | know-how, brand, speed, legal limits, tariffs
-      In a JV control is shared | standards cannot be imposed unilaterally
-      Add investment and payback | compare the modes on numbers
+      Distance belongs to a pair | home → host, not attractiveness
+        Distance costs | less trade and investment, dearer to serve
+        Discount market size | by distance before comparing countries
+        Always with evidence | one row per dimension
+      Cultural distance | language, religion, norms, trust
+        Hurts most | language content, national identity, purchases built on trust
+        Shorten it | localise, local managers, build trust step by step
+      Administrative distance | no shared bloc, currency, law or ties
+        Hurts most | strategic industries: energy, telecoms, finance, data
+        Least controllable | rules change after the investment (9.1.1)
+      Geographic distance | kilometres, borders, transport, size, time zones
+        Hurts most | low value per kilo, fragile or perishable goods, on-site services
+        Shorten it | local stock, logistics networks, run from the region
+      Economic distance | income, cost and quality of resources, infrastructure @u9-cage-f3
+        Hurts most | income-driven demand, models built for rich buyers
+        Can attract | cost arbitrage seeks it (offshoring)
+        Measure it | share of a day's income a purchase takes
+      Which distance bites | name the one or two that matter for the industry @u9-cage-f4
+        Shorten it | adapt, take a partner, build local logistics
+        Or avoid it | choose closer countries (regional, 9.6.1)
+        Put a number on it | delivery days, months of licensing, share of income
+    Regional or global? | most large firms sell mainly in their home region @u9-regional @u9-regional-f2
+      Regional before global | closer on every CAGE distance, cheaper to serve
+        The home region dominates | truly global firms are few
+        Learn at low distance | before going where every distance is high
+      Trade blocs | EU, USMCA, Mercosur, ASEAN cut tariffs inside
+        Inside the bloc | shorter administrative distance
+        Outside the bloc | tariffs that regional rivals do not pay
+        A hub serves the region | shapes where and in what order to enter
+      RATs: what the firm takes abroad | relevant, appropriable, transferable @u9-regional-f3
+        Relevant | local customers value it
+        Appropriable | the firm, not a partner or copycat, keeps the profit
+        Transferable | moves without losing value: easy for software, hard for networks
+        Only the key capabilities | those behind the home advantage
+      CATs: what the firm gets abroad | complementary, appropriable, transferable @u9-regional-f4
+        Complementary | fills a gap: customers, know-how, permits
+        Appropriable | easier with ownership than with a partner or a platform
+        Transferable | usable in other countries of the group
+      When a capability fails a test | adapt, protect or rebuild
+        Not relevant | adapt it or avoid the market
+        Not appropriable | protect it with ownership or contract
+        Not transferable | rebuild it locally and budget for it
+    Internationalisation matrix | which strategy? cost pressure × local adaptation @u9-matrix @u9-matrix-f2
+      Two pressures, read from the market | facts about the market, not choices
+        Cost pressure high | commodity, low-cost rivals, price buyers, tariffs and transport
+        Adaptation pressure high | tastes, standards, channels, local-content rules
+        Country by country | the same firm can face a different quadrant in each market
+      Global or multidomestic industry | the industry sets the starting point @u9-matrix-f3
+        Global industry | a few large rivals everywhere, open markets, scale decides
+        Multidomestic industry | each country a separate battlefield
+        Two tests | global supply structure? accessible markets?
+      International strategy | both low: home product and know-how, run from HQ
+        Strength | cheap to run, core competence intact
+        Where it fails | neither scale nor adaptation when pressures rise
+      Global standardisation | cost high: standard product, scale, cheapest locations
+        Strength | low cost and uniform quality
+        More than a standard product | without scale and location it is international
+        Where it fails | tastes, rules or channels differ; few plants exposed
+      Multidomestic strategy | adaptation high: each country decides
+        Strength | fits local tastes and rules, spots niches early
+        Where it fails | duplication, lost scale, knowledge stuck, price competition
+      Transnational strategy | both high: decided activity by activity @u9-matrix-f4
+        Standardise | platform, core technology, brand
+        Adapt | range, channel, payment, service
+        Knowledge both ways | between headquarters and subsidiaries
+        In a case | say which activities go where, and why
+    How to enter (entry mode ladder) | more ownership = more control, investment, risk @u9-entry @u9-entry-f2
+      A ladder of control and commitment | own more, control more, risk more
+        Control | technology, brand, quality
+        Commitment | capital at stake if the country fails
+        Country by country | different rungs in different countries
+      Exporting | sell from home: the usual first step
+        Strength | little investment, scale kept at home, a test of the market
+        Where it fails | transport, trade barriers, dependence on agents
+      Licences and franchises | a partner pays to use the brand or method
+        Strength | fast and cheap; the partner carries the risk
+        Where it fails | no coordination, lost scale, a future rival trained
+      Alliances and joint ventures | shared ownership with a local partner
+        The partner brings | local knowledge, permits, network, political cover
+        Control is shared | standards cannot be imposed unilaterally
+        How they end | a buy-out or a split as goals drift
+      Wholly owned subsidiaries | full control, all the capital at stake
+        Greenfield | slow, fits the firm's model exactly
+        Acquisition | fast, brings customers and staff; a premium and a fit risk
+      Choosing, with numbers | protection, speed, local knowledge, law, tariffs @u9-entry-f3
+        What must be protected | technology, brand, quality call for control
+        Speed and know-how | buying is fastest; a partner brings know-how
+        Law and tariffs | can close some rungs
+        Payback | investment ÷ yearly profit @u9-entry-f4
+          Sales needed | yearly profit ÷ margin
+          The margin decides | 5% against 2% on the same sales
     Does it add value? (ADDING) | six sources of value from going abroad @u9-adding @u9-adding-f2
-      Adding volume | spread the business model over more units
-      Decreasing costs | scale in development, purchasing, distribution
+      Value, not volume | value = volume × (WTP − cost), ± risk, + knowledge @u9-adding-f4
+        Volume multiplies the margin | a negative margin × more units = a bigger loss
+        A credible scorecard | two or three strong letters, the weak ones named
+        Score each activity | close what destroys value, keep what creates it
+      Adding volume | more units over which the model earns its margin @u9-adding-f3
+        Test | each extra unit leaves a positive margin
+        Cost of reaching them | distant customers cost more to serve
+        Volume is not value | growth at a negative margin destroys value
+      Decreasing costs | shared fixed costs, cheaper locations
+        Test | a lower cost per unit
+        Where it fails | each country needs its own assets
       Differentiating | a higher willingness to pay
-      Improving industry attractiveness | more bargaining power, less rivalry
-      Normalising risk | spread it across markets
-      Generating knowledge | learning that flows back home
-      Volume is not value | growth at a negative margin destroys value
+        Test | a premium or share gain rivals cannot match
+        Where it fails | uniqueness not relevant locally (RATs)
+      Improving industry and normalising risk | bargaining power, less rivalry; steadier profits
+        Improving industry | meeting the same rivals in many markets softens price wars
+        Weak when | it adds one more rival to a crowded market
+        Normalising risk | economies and currencies that do not move together
+        Rarely true | an emerging market adds risk
+      Generating knowledge | learning used in other countries
+        Test | the learning is used elsewhere, not just acquired
+        Links | reverse innovation (9.1.1), transnational (9.2.1)
+        Limit | slow and hard to measure
   Business model, digital, sustainability | how does it make money, and how is that changing? [L]
-    Business Model Canvas | nine blocks: the value side and the efficiency side @u2-bmc @u2-bmc-f2 @u2-bmc-f3 @u2-bmc-f4
-      Value side | segments, value proposition, channels, relationships, revenue
-      Efficiency side | key activities, resources, partners, cost structure
-      Lean Canvas (startups) | problem, solution, key metrics, unfair advantage
-      Compare two models | write only the blocks that differ
-    Lean Startup | build, measure, learn: test before you scale @u2-lean @u2-lean-f2 @u2-lean-f3 @u2-lean-f4
-      Hypothesis | the riskiest assumption first
-      MVP (producto mínimo viable) | least effort, most validated learning
-      Measure | actionable metrics, threshold fixed before the test
-      Pivot or persevere | change one block, keep the vision
-      Innovation types | product, process or management; incremental or radical
-    Digital business models (MIT DBM) | customer knowledge × value chain or ecosystem @u8-dbm @u8-dbm-f2 @u8-dbm-f3
-      Supplier | sells through others' chains; earns the least
-      Omnichannel | owns the customer across channels, in its own chain
-      Modular producer | plug-and-play product that fits any ecosystem
-      Ecosystem driver | the destination for a whole domain; earns the most
-      Name the move | where it should go next, with a number
-    Platforms, D2C and subscriptions | how each one makes money @u8-platforms @u8-platforms-f2 @u8-platforms-f3 @u8-platforms-f4
-      Platform | matches groups that need each other, takes a commission
-      Network effects | each new user adds value for the other side
-      Multi-sided markets | e.g. customers, restaurants and couriers in one app
-      D2C (direct to consumer) | keeps the retailer's margin and the customer data
-      Subscription | recurring revenue whose value depends on churn
-    ESG and the SDGs | which social and green topics matter to the business? @u8-esg @u8-esg-f2 @u8-esg-f3
-      Environmental | climate, pollution and waste, scarce resources
-      Social | rights, working conditions, safety, equality, data
-      Governance | board, executive pay, accounting, ethics
-      SDGs (ODS) | the two or three UN goals the business really moves
-      Materiality matrix | importance to stakeholders × impact on the business
-    Circular economy and carbon | keep materials in use, cut emissions first @u8-circular @u8-circular-f2 @u8-circular-f3 @u8-circular-f4
-      R-ladder | design out (refuse, rethink, reduce), extend life, then recycle
-      Tighter loops keep more value | recycling is the loosest loop
-      Emissions by scope 1, 2, 3 | cut first, offset only what is left
-      Carbon neutral vs net zero | neutral allows offsets; net zero needs deep cuts
-      Measure it | MIPS, MFA, LCA, i-PAT
+    Business Model Canvas | nine blocks: the value side and the efficiency side @u2-bmc @u2-bmc-f2
+      The value side | who pays, and why @u2-bmc-f4
+        Segments and proposition | for whom, and which job, better than rivals
+        Channels and relationships | how each segment is reached, served and kept
+        Revenue streams | what they pay for, how and how much
+        Platforms | two segments that need each other, each with its own proposition
+      The efficiency side | what it takes to deliver
+        Activities, resources, partners | what must be done, with what, with whom
+        Cost structure | what all that costs, fixed and variable
+        Where the advantage lives | rare, hard-to-copy activities and resources (4.2.1, 4.3.1)
+      Reading the canvas | a system, not nine lists @u2-bmc-f3
+        Revenue must exceed cost | and every block supports the proposition
+        Compare two models | write only the blocks that differ
+        The particular test | a canvas any rival could share has found nothing
+      The Lean Canvas | for a startup still searching (Maurya) @u2-bmc-f5
+        Four swaps | problem, solution, key metrics, unfair advantage
+        Every block a hypothesis | test it with the loop (2.5.1)
+        Unfair advantage | “none yet” is an honest answer at the start
+    Lean Startup | build, measure, learn: test before you scale @u2-lean @u2-lean-f2
+      Startup and hypothesis | a search under extreme uncertainty
+        Value hypothesis | do customers want it?
+        Growth hypothesis | how will new customers find it?
+        Riskiest first | the assumption that would kill the business
+      Minimum viable product | the cheapest test of the riskiest hypothesis
+        Many forms | a video, a landing page, a service run by hand, a prototype
+        Viable means it tests | not that it is finished
+        Where it fails | building too much before the first test
+      Measure: actionable metrics | cause and effect, threshold set beforehand @u2-lean-f3
+        Actionable | conversion by channel, cost per customer, retention by cohort
+        Vanity | total visits, cumulative sign-ups: they only go up
+        Split test (A/B) | two versions at once, so the change explains the difference
+      Pivot or persevere | beat the threshold, or change one block @u2-lean-f4
+        Persevere | test the next riskiest hypothesis
+        Pivot | change segment, channel, revenue model or product; keep the vision
+        Not starting again | what was learned stays
+      Innovation | product, process or management; incremental or radical
+        Over the life cycle | product early, process later (6.6.1)
+        Established firms too | for new businesses their planning cannot evaluate
+      Funding the search | money follows proof @u2-lean-f5
+        Idea and first tests | founders, friends and family, accelerators, business angels
+        Seed and early stage | venture capital once demand is shown
+        Growth, scale and exit | larger rounds, then a sale or a listing
+    Digital business models (MIT DBM) | customer knowledge × value chain or ecosystem @u8-dbm @u8-dbm-f3
+      Two axes | how well it knows the end customer, who controls the business
+        Knowledge of the end customer | partial through agents, retailers or installers; complete if it owns the relationship
+        Business design | value chain: it controls brand, price, contracts, data; ecosystem: third parties sell through it for a rent
+        Prove both with evidence | looking digital is not the same as moving on either axis
+      Supplier | sells through someone else's channel; advantage: content
+        Where it wins | a product so good every channel must carry it (6.1.1)
+        Where it fails | the channel owns the data and compares prices (3.3.1); the industry consolidates
+      Omnichannel | owns the customer, runs its own chain; advantage: customer experience
+        Bundles around needs | the customer's history, not products sold in silos
+        Where it fails | channels stay separate; only its own products when customers want choice
+      Modular producer | plug-and-play through APIs; advantage: platform
+        A scale and cost game | only the best three or four of each category earn money
+        Where it fails | little customer data, easy to replace
+      Ecosystem driver | the destination for a whole domain; all three advantages @u8-dbm-f5
+        Rents and data | a cut on each interaction and the data from all of them
+        Needs governance | keep partners, even rivals, on board
+        One or two per domain | a destination to earn, not a default answer
+      Moving between models | each move with a number and a risk @u8-dbm-f2 @u8-dbm-f4
+        Supplier to omnichannel | go direct: capture the relationship and the data
+        Supplier to modular producer | expose the product through APIs
+        Omnichannel to driver | open the platform to third parties
+        Main risk | conflict with the channel that sells today
+    Platforms, D2C and subscriptions | how each one makes money @u8-platforms @u8-platforms-f4
+      Pipeline or platform | own the stock or match the sides
+        Pipeline | buys or makes, owns the stock, earns a margin; grows with capacity
+        Platform | matching, payments, data and rules; earns a commission (take rate)
+        Its risks | sides use rival platforms too; who answers for the workers (8.5.1)
+      Network effects | each side attracts the other @u8-platforms-f3
+        Chicken and egg | subsidise one side until the loop runs on its own
+        Barrier to entry | the market tends to one or two winners (3.3.1)
+        Local networks | value from local density: each city is a separate battle
+      Platform unit economics | contribution per order, then volume
+        Contribution per order | commission + fees − provider pay − promotions − payments
+        Break-even | fixed costs ÷ contribution (5.2.1)
+        Density | more orders per provider hour lowers the cost of each order
+      D2C | keep the retailer's margin, pay logistics and CAC @u8-platforms-f2 @u8-platforms-f5
+        What it costs | fulfilment, payments, the cost of winning each customer (CAC)
+        What it gains | the customer relationship and the data
+        When it pays | cheap acquisition and enough scale to dilute fixed costs
+      Subscription | a stream of monthly margins @u8-platforms-f6
+        LTV | monthly margin ÷ churn; average life = 1 ÷ churn
+        The test | LTV ÷ CAC ≥ 3; payback = CAC ÷ monthly margin (5.5.1)
+        Churn is the lever | halving it doubles LTV: retention before acquisition
+    ESG and the SDGs | which social and green topics matter to the business? @u8-esg @u8-esg-f2
+      The three ESG pillars | how investors judge a company beyond its accounts
+        E: environmental | climate, pollution and waste, water, scarce resources
+        S: social | human rights, working conditions, product safety, equality, data
+        G: governance | independent board, executive pay, honest accounts, ethics
+        A language of risk | ratings and reporting rules; it does not set priorities
+      The SDGs | 17 UN goals for 2030, written for countries
+        Pick two or three | the ones the business really moves
+        Show it with indicators | many goals ticked with no link = greenwashing
+      The materiality matrix | importance to stakeholders × impact on the business
+        Material | high on both axes: it enters the strategy
+        Manage and report | matters to stakeholders more than to the business
+        Business risk or monitor | a cost or a risk to manage; the rest is watched
+        Refresh it | a new law or a scandal moves topics across the line
+      From topics to targets | target, date, KPI, owner, budget @u8-esg-f3
+        SMART logic | like any business goal (2.2.1, 8.6.1)
+        On the whole value chain | not only the company's own sites; link each to its SDG
+        The usual greenwashing | a material corner with no targets or no indicators
+      Why it creates value | a branch of the profit tree moves (5.1.1) @u8-esg-f4
+        Revenue | products customers prefer or that cut their own costs
+        Cost | less energy and material
+        Risk and cost of capital | a secure supply, fewer fines; cheaper money from good ratings
+    Circular economy and carbon | keep materials in use, cut emissions first @u8-circular @u8-circular-f3
+      From linear to circular | loops instead of take, make, use, dispose
+        Linear | value lost at each disposal; costs follow raw material prices
+        Circular | longer life, sharing, repair, resale, material back to production
+        A business model choice | sell use, buy back, sell spare parts (8.2.1)
+      The R-ladder | ranks the loops by the value they keep
+        Design: R0 to R2 | refuse, rethink, reduce
+        Longer life: R3 to R7 | reuse, repair, refurbish, remanufacture, repurpose
+        Material and energy: R8, R9 | recycle, recover: the loosest loops
+        The rule | climb as high as the business allows
+      Measuring it | per unit of service, not per product @u8-circular-f4
+        MIPS | material over the whole life ÷ units of service
+        LCA | impacts of every stage: where to close the next loop
+      Carbon by scope | the GHG Protocol's three scopes @u8-circular-f2 @u8-circular-f5
+        Scope 1 | the fuel the company burns
+        Scope 2 | the electricity and heat it buys
+        Scope 3 | the value chain, upstream and downstream: usually the largest
+        Where the levers are | purchasing, product design, suppliers (4.2.1)
+      Carbon neutral or net zero | cut first, offset last
+        Carbon neutral | offsets may cover any residual: a weak claim
+        Net zero | about 90% cut first; removals only for the small residual
+        Offsets instead of cuts | a cost with no lasting advantage and a reputational risk
   Implementation and people | can the organisation deliver the strategy? [L]
-    Plan or execution? | judge the strategy and its execution apart @u10-matrix @u10-matrix-f2
-      Success | sound strategy, well executed
-      Trouble | sound strategy, poorly executed
-      Rescue or ruin (roulette) | weak strategy, well executed
-      Failure | weak strategy, poorly executed
-      Two fits | strategic (with the market), organisational (with the firm)
+    Plan or execution? (formulation × implementation) | judge the strategy and its execution apart @u10-matrix @u10-matrix-f3
+      Two judgements, not one | results alone cannot tell a bad plan from bad execution
+        Strategy as formulated | appropriate for customers, rivals, regulation? (Units 3, 9)
+        Strategy as implemented | were structure, systems and people built to deliver it?
+        Why they fail apart | formulation is a few managers; implementation is the whole firm
+      Success and failure | the diagonal: both judgements agree
+        Success | appropriate and well executed: objectives met as planned
+        Failure | inappropriate and poorly executed: each problem hides the other
+        Way out of failure | decide the strategy first, then align the 7S (10.2.1)
+      Trouble | a sound strategy, poorly executed
+        Causes | key tasks unassigned, incentives pulling the other way, missing skills
+        The danger | dropping a good plan because results look like a bad one
+        Remedy | fix the organisation (10.3 to 10.6), not the strategy
+      Rescue or ruin | a weak strategy, executed excellently (roulette)
+        Rescue | a capable organisation adapts the plan: a better emergent strategy
+        Ruin | efficient execution goes faster down the wrong road
+        What decides it | strategy control: do the plan's premises still hold? (10.6.1)
+      Two fits | what each axis tests @u10-matrix-f2
+        Strategic fit | strategy ↔ market, rivals, regulation
+        Organisational fit | strategy ↔ structure, systems, people, culture (the 7S)
+        Reading the cell | right-hand column breaks the first; trouble breaks only the second
+      Why implementation fails | six predictable causes in the course
+        Time and tasks | longer than planned; key tasks not defined or coordinated
+        People and leaders | missing skills and training; weak department heads
+        Outside and information | uncontrollable events; no system that tracks progress
+        Many fronts at once | a staged roll-out is less risky than a simultaneous one
     McKinsey 7S (modelo de las 7S) | seven pieces that must pull the same way @u10-7s @u10-7s-f2
-      Hard S | strategy, structure, systems
-      Soft S | shared values (at the centre), style, staff, skills
-      Judge each S against the strategy | what is wrong, evidence, what it should be
-      Name the weakest link | the S that breaks the chain: fix it first
-    Structure follows strategy | a new strategy needs a new structure (Chandler) @u10-structure @u10-structure-f2
-      Functional | a growing single business
-      Centralised functional | after vertical integration
-      Divisional | related diversification
-      Holding | unrelated diversification
-      International division, then global | by product, by country or matrix
-      Match the international strategy | global: product divisions; multidomestic: countries
-      Matrix only if both axes matter | two bosses slow decisions
+      Seven pieces, all connected | the links matter more than the list
+        Test of organisational fit | the second axis of the matrix (10.1.1)
+        One S left behind | pulls the others back to the old strategy
+        Knock-on changes | fixing one S usually means changing two or three others
+      The hard S | strategy, structure, systems: quick to describe and change
+        Strategy | the plan to win: where to compete and how
+        Structure | who reports to whom, where decisions are taken (10.3.1)
+        Systems | processes, IT, budgets, KPIs, incentives (10.6.1)
+        Incentives first | a bonus that rewards the wrong thing beats any speech
+      The soft S | style, staff, skills: slow to see and to change
+        Style | how top managers behave, decide and spend their time
+        Staff | who the people are; hiring and development (HR cycle, 8.5.1)
+        Skills | what the organisation as a whole is good at
+        Staff is not skills | people and profiles vs capabilities of the firm
+      Shared values at the centre | the beliefs every other S is read through
+        Fit helps, misfit blocks | values make a strategy easy or very hard to implement
+        Old strength, new rigidity | prudence or perfection can resist speed or adaptation
+        Stated vs lived | stated in the mission (2.1.1); tested by behaviour
+      Judging each S, naming the weakest link | aligned or not, with evidence, then a verdict @u10-7s-f3
+        One line per S | what it is in the case, the evidence, fits or not
+        Frequent weak links | systems rewarding the wrong behaviour; a vague strategy
+        Group or country | in a multinational, which S the group sets and which each country adapts
+        Order of the fix | hard S in months, soft S over years (10.4.1)
+    Structure follows strategy (Chandler) | a new strategy needs a new structure @u10-structure @u10-structure-f3
+      Chandler's rule | new strategy → administrative problems → new structure
+        The sequence | results suffer before the structure is redesigned
+        Read the strategy first | then ask whether the structure lets it work
+        Three questions | who has authority, where decisions are taken, how far from the market
+      From simple to functional | growth in size
+        Simple | the founder decides almost everything
+        Functional | specialisation, scale, tight control; overloaded top as products multiply
+        Vertical integration | a centralised functional structure (7.2.1)
+      Divisions and holdings | diversification
+        Related → M-form | divisions by product or market under a head office (7.3.1)
+        Trade-off | focus and accountability vs duplicated functions, rivalry for resources
+        Unrelated → holding | independent companies, financial control (10.6.1)
+      Going abroad | the structure follows the international strategy (9.2.1) @u10-structure-f2 @u10-structure-f4
+        International division | groups a small foreign business; home model replicated
+        Global → product divisions | worldwide products run from head office
+        Multidomestic → country companies | wide local autonomy
+        Transnational → matrix | product × country, with clear decision rights (10.5.1)
+      Limits of the rule | structure alone rarely fixes a strategy
+        Slow and uneven | studied on growth strategies; transitions lag
+        Two-way influence | structure shapes what managers see and propose
+        No matrix by reflex | two bosses, slow decisions: only if product and country both matter
     Change (Lewin) | unfreeze, change, refreeze, and handle resistance @u10-change @u10-change-f2
-      Unfreeze | make the need felt, with numbers
-      Change | new structure, systems and behaviour
-      Refreeze | lock it in with incentives, KPIs, routines
-      Resistance | individual, group or organisational
-      Tactics | information, participation, negotiation, incentives, key people
-    Leadership and governance | who leads, who reports to whom, who decides what @u10-leadership @u10-leadership-f2 @u10-leadership-f3
-      Leader's activities | direction, organisation, culture and ethics, politics
-      Style follows strategy | entrepreneur, professional, caretaker, visionary
-      Sources of power | from the post, or from the person (expert, referent)
-      Governance | what HQ decides, what units decide, how the board controls
-    People: the HR cycle | from hire to retire: attract, develop, retain @u8-hr-cycle @u8-hr-cycle-f2 @u8-hr-cycle-f3 @u8-hr-cycle-f4
-      Attract and select | plan, recruit or decruit, select
-      Develop | orientation and training
-      Retain | performance management, pay and benefits, career development
-      Exit | unfair dismissal in Spain: 33 days' pay per year, max 24 months
-      Five strategic HR decisions | make or buy, appraisal, incentives, development, labour
-    Appraisal and pay | methods, goals and the pay mix @u8-performance @u8-performance-f2 @u8-performance-f3 @u8-performance-f4
-      Seven appraisal methods | essay, critical incident, rating scale, BARS, ranking, MBO, 360°
-      FAST goals | frequently discussed, ambitious, specific, transparent
-      Pay mix | fixed, variable, shares, benefits, emotional salary
-      Bonus on the strategy's drivers | you get what you pay for: not volume alone
+      Trigger and agent | symptoms start it; top management drives it
+        Symptoms | falling results, complaining stakeholders
+        Formal and informal | structure and systems obey a decision; behaviour and culture do not
+        Gradual or planned | emergent or deliberate; bigger gap, all three phases
+      Unfreeze | make the need for change felt
+        The gap in numbers | results vs plan, the cost of doing nothing
+        What stays | lowers the fear of the unknown
+        Most common mistake | announcing change to people who see no problem
+      Change | move to the new structure, systems and behaviour
+        Sequence | hard S first, they change fast (10.2.1)
+        Pilots and early wins | prove the new way works
+        Participation | the people affected help design it
+      Refreeze | lock the new way in
+        Incentives and KPIs | reward the new behaviour (10.6.1)
+        Routines and induction | teach it to newcomers
+        Without it | back to old habits within months
+      Three levels of resistance | individual, group, organisational
+        Individual | habits, fear of the unknown, loss of acquired rights
+        Group | defence of the group's interests and power
+        Organisational | structure, routines, culture that outlive their creators
+        Rank the resisters | power, legitimacy, urgency (2.3.1)
+      Five tactics | one per resister, not one for everybody @u10-change-f3
+        Information and communication | answers fear of the unknown
+        Participation and commitment | answers a group that loses control
+        Negotiation and incentives | answers real power with something to lose
+        Rapid diffusion, key people | no parallel routines; a respected sponsor carries the rest
+    Leadership and governance | who leads, who reports to whom, who decides what @u10-leadership @u10-leadership-f3
+      Management and leadership | complexity vs change; a firm needs both
+        Management | plans, budgets, organises, controls with formal authority
+        Leadership | direction, alignment, motivation through influence
+        One without the other | bureaucracy, or enthusiasm without control
+      The leader's four activities | what a strategic leader must cover
+        Set the direction | read environment and stakeholders, turn them into a vision
+        Design the organisation | structure, systems, incentives (10.3, 10.6)
+        Culture and ethics, political pressure | example and codes; power, negotiation, consensus
+        Emotional intelligence | self-awareness, self-regulation, motivation, empathy, social skill
+      Style follows the strategic direction | no style is best everywhere @u10-leadership-f4
+        Growth → entrepreneur | innovative, takes risks
+        Harvest → professional | stable team player, small changes
+        Stability → caretaker | efficient, focused on priorities
+        Survival → visionary | strong, analytical, demanding, flexible with resources
+      Sources of power | from the post or from the person
+        From the post | legitimate, reward, coercive, information
+        From the person | expert, referent
+        Both for change | the post gives the right to decide, the person a reason to follow
+      Governance | roles, reporting lines, decision rights, board control @u10-leadership-f2
+        Head office keeps | brand, capital, common standards, entry and exit
+        Units decide | products, prices, channels, local hiring
+        Board control | a scorecard (10.7.1) and exit rules (7.6.1)
+    People: the HR cycle | from hire to retire: attract, develop, retain @u8-hr-cycle @u8-hr-cycle-f4
+      The cycle follows the employee | three bands and an exit
+        Attract and select | plan the jobs, recruit or decruit, select
+        Develop | orientation, training, management development
+        Retain | appraisal, pay, career; then the exit starts planning again
+        External environment | labour market, labour law, unions, technology
+      Planning: recruit or decruit | the people needed against the people there @u8-hr-cycle-f3
+        Shortage: recruit | internal or external: job sites, referrals, campuses, headhunters
+        Surplus: decruit | attrition, early retirement, dismissals
+        Dismissal in Spain | unfair: 33 days a year worked; fair objective: 20
+        Soft plans | cheaper but slower; the best people leave first
+      Selection: valid and reliable | screens the pool that recruitment built @u8-hr-cycle-f2
+        Four outcomes | two correct decisions, two errors (accept, reject)
+        Valid and reliable | predicts performance; gives the same result every time
+        Hit rate and yield | good hires ÷ all hires; candidates needed per hire
+      Develop and retain | bring people in, build skills, keep them
+        Training | on and off the job: rotation, mentoring, e-learning
+        Retention | appraisal, pay and career working together (8.6.1)
+        Turnover is a cost | recruitment, training, lost productivity
+      Five strategic decisions | they must fit the strategy and each other @u8-hr-cycle-f5
+        Selection and promotion | make or buy talent
+        Appraisal and incentives | process or results; position or performance
+        Management development | build skills or spot them
+        Labour relations | unions and employee participation @u8-hr-cycle-f6
+          Self-employed or employed | the contract changes every stage of the cycle
+          Collective bargaining | worker representatives, information on algorithms
+    Appraisal and pay | methods, goals and the pay mix @u8-performance @u8-performance-f3
+      Appraisal: what is judged | an overall impression, behaviour or results
+        Overall judgement | written essay, graphic rating scale, multiperson comparison
+        Behaviour | critical incident, BARS, 360°
+        Results | MBO: results against goals agreed in advance
+        Cost against depth | more specific evidence costs more time
+      Matching the method to the job | what does the job control? @u8-performance-f4
+        Measurable results | MBO judges what matters
+        Results depend on others | behaviour-based methods such as BARS
+        Seen from many sides | 360° for managers
+      Goals: SMART and FAST | they link the appraisal to the strategy (2.2.1) @u8-performance-f5
+        SMART | specific, measurable, achievable, realistic, time-bound
+        FAST | frequently discussed, ambitious, specific, transparent
+        Fair goals, fair pay | a goal that fails cannot be appraised or paid fairly
+      The pay mix | each part rewards something different @u8-performance-f2
+        Fixed salary | the job, skills, market, tenure
+        Variable pay and shares | this year's results; long-term value
+        Benefits and emotional salary | health, meals, transport; flexibility, training, climate
+        It follows the strategy | more variable where results are measurable and individual
+      Incentive design | you get what you pay for @u8-performance-f6
+        Bonus formula | target bonus × Σ (weight × attainment)
+        Weights on the drivers | few weights, with floors and caps against gaming
+        Volume alone buys volume | with discounts and promotions
   Control | is the plan on track, and who answers for what? [L]
-    Planning and control systems | set targets, compare, correct @u10-control @u10-control-f2 @u10-control-f3
-      Plan, execute, measure, correct | the control loop
-      Responsibility centres | cost, revenue, profit, investment, discretionary
-      Measure what each manager controls | and what the strategy needs
-      KPI pitfalls | wrong measures, wrong levels, internal competition
-      Implementation vs strategic control | checking after vs looking ahead
-      Milestones and exit triggers | when to correct course, when to stop
+    Planning and control systems | set targets, compare, correct @u10-control @u10-control-f3
+      The control loop | plan, execute, measure, compare, correct @u10-control-f2
+        Implementation control | looks back: is the plan being executed?
+        Strategy control | looks ahead: do the plan's premises still hold?
+        Only the first | a dead strategy executed perfectly (10.1.1)
+      Four ways to control | from supervision to internal markets
+        Direct supervision | a few people take or check decisions: small firms, crises
+        Cultural systems | selection, socialisation, rewards: self-control
+        Performance targets | KPIs: free how, bound to the numbers
+        Internal markets | units buy and sell at agreed prices
+      Strategic planning or financial control | how the centre relates to its units
+        Strategic planning | centre shares in the plans: related businesses
+        Financial control | units own their plans, judged on results: a holding (10.3.1)
+      Responsibility centres | measure each manager on what he or she controls @u10-control-f5
+        Cost and revenue centres | cost per unit, defects; sales volume or value
+        Profit centre | controls prices and costs: operating margin
+        Investment centre | also decides investments: ROI vs cost of capital
+        Discretionary expense centre | support function: budget growth
+      What you measure is what you get | a KPI tells people what matters @u10-control-f4
+        Inappropriate measure | easy to count rather than important: volume vs margin
+        Inappropriate level | too high to believe or too easy to meet
+        Internal competition | rankings that stop units from sharing
+        Pay design | check the behaviour an indicator rewards (8.6.1)
     Balanced Scorecard | cuadro de mando integral: objectives in four perspectives @u10-bsc @u10-bsc-f2
-      Financial | what shareholders see: margin, growth, return
-      Customer | what customers see: satisfaction, share, retention
-      Internal processes | what we must excel at: lead time, quality
-      Learning and growth | people, skills and systems that drive the rest
-      Strategy map (mapa estratégico) | learning → processes → customers → financial
-      Each objective | an indicator, a target, a date and an action
+      Why balance | lagging financial results need leading indicators
+        Lagging vs leading | finance reports the past; customers, processes, people move first
+        Short and long term | shareholders, customers and employees
+        At least half non-financial | otherwise it is a financial report
+      Financial perspective | how shareholders see us
+        Indicators | revenue growth, margins, ROA or ROE (5.6.1), productivity
+        Top of the map | every other objective should show up here
+      Customer perspective | how customers see us, in the target segments
+        Indicators | share, acquisition, retention, satisfaction, customer profitability
+        Follows the competitive strategy | cost leader and differentiator measure different things (Unit 6)
+      Internal processes | what we must excel at
+        Indicators | lead time, defects, sales from new products, development time
+        Where the advantage is built | value-chain activities measured as they happen (4.2.1)
+      Learning and growth | how we keep improving
+        Indicators | staff satisfaction and retention, training, suggestions, information
+        Base of the map | everything rests on it; most often left empty
+      Strategy map and the four columns | cause and effect, then targets @u10-bsc-f3
+        The arrows | “if this improves, then that improves”, bottom-up
+        Four columns | objective, indicator, target with a date (2.2.1), action
+        Keep it short | one or two objectives per perspective
+        Tie the incentives | pay on the scorecard (10.6.1)
   Risks | what could go wrong, and how would we cover it? [L]
     Financial risks | can we fund it, and are the numbers right?
       Cost and access to capital

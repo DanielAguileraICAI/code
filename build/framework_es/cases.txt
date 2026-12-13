@@ -8,31 +8,31 @@
       Comparar cada cifra | con los rivales, la media del sector o el plan
       Dos o tres ramas, con datos | las cifras del caso valen más que seis ramas sin datos
       Primero la conclusión | luego argumentos (herramienta, dato, implicación), luego qué hacer
-    Entrada en un mercado | ¿debemos entrar en el mercado Y, y cómo? @u12-market-entry @u12-market-entry-f2 @u12-market-entry-f3 @u12-market-entry-f4
-      ¿Qué debe lograr la entrada? | cuota objetivo y año, presupuesto, plazo hasta el beneficio
-      ¿Es atractivo el mercado? | tamaño, crecimiento, ciclo de vida, PESTEL
-        ¿Qué tamaño tiene y crece? | estimación de arriba abajo: unidades × precio; crecimiento % anual
-        ¿Qué permite la regulación? | licencias, aranceles, normas de producto (PESTEL legal)
-      ¿Quién compite y cómo reaccionará? | cinco fuerzas, grupos estratégicos
-        ¿Qué concentración tiene? | monopolio, oligopolio o competencia perfecta; cuota de los 3 primeros
-        Rivales y sustitutivos | comparar su estrategia, canales y precio con los nuestros
-        Su reacción probable | guerra de precios, acaparar distribuidores, lobby
-      ¿Podemos ganar allí? | VRIO para lo que aportamos, CAGE para la distancia
-        Lo que aportamos | canales, producto, proveedores, socios, saber hacer, patentes
-        Lo que nos falta | maquinaria, personal cualificado, financiación, conocimiento regulatorio
-      ¿Compensa? | punto muerto, VAN y plazo de recuperación
-        Cuota necesaria frente a alcanzable | cuota de equilibrio = fijos / (margen × unidades)
-        Inversión y recuperación | inversión inicial, cuota esperada, crecimiento y beneficio
-      ¿Cómo entrar? | modos de entrada: control y compromiso frente a riesgo y rapidez
-        Desarrollarlo nosotros | orgánico: máximo control, lo más lento, costes fijos más altos
-        Aliarse o fusionarse | con un rival o con una empresa de otro sector
-        Comprar una empresa local | rápido: red y licencias, pero costoso de integrar
-        Licenciar a un tercero | poco coste o riesgo, poco control o margen
-      Decisión: ¿entrar, y cómo? | el modo cuya cuota de equilibrio podemos superar, con un KPI
-      ¿Qué podría frenar la entrada? | riesgos que vigilar y un piloto antes de entrar del todo
-        ¿Es estable el país? | estabilidad política y económica, moneda
-        Barreras de entrada | económicas (escala, capital) y legales (permisos, normas)
-        ¿Y con media cuota? | prueba de estrés: recuperación si solo ganamos la mitad
+    Entrada en un mercado | ¿debemos entrar en el mercado Y, y cómo? Starbucks en China @u12-market-entry @u12-market-entry-f2
+      El mercado: tamaño, crecimiento y reglas | el premio: tamaño, crecimiento y reglas del juego
+        Tamaño | valor del mercado = unidades × precio, de arriba abajo o de abajo arriba (3.6.1)
+        Crecimiento y ciclo de vida | al mercado joven hay que enseñarle a comprar; el maduro está disputado (6.6.1)
+        Reglas del juego | factores PESTEL como oportunidades o amenazas, cada uno con su efecto (3.2.1)
+      La competencia y su reacción | cuánto del valor del mercado retienen los participantes
+        Cinco fuerzas | rivales locales fuertes, poder de los compradores y sustitutivos recortan el margen del recién llegado (3.3.1)
+        Grupo estratégico | a qué grupo nos unimos y qué altura tienen sus barreras de movilidad (3.5.1)
+        Reacción de los rivales | una guerra de precios el primer año cambia todas las cifras de la economía
+      Encaje: qué viaja y qué falta | qué viaja, qué nos falta, a qué distancia @u12-market-entry-f3
+        VRIO fuera | qué recursos siguen dando ventaja allí (4.3.1)
+        Distancia CAGE | cultural, administrativa, geográfica, económica (9.4.1)
+        Cubrir cada carencia | adaptar, buscar un socio o crear: una respuesta por distancia
+      La economía: la cuota de equilibrio | cuota de equilibrio frente a la cuota que podemos ganar @u12-market-entry-f4
+        Cuota de equilibrio | costes fijos / contribución unitaria / unidades del mercado (5.2.1)
+        Tiempo | plazo de recuperación y VAN: las entradas pierden dinero los primeros años (5.4.1)
+        Referencia | comparar con una unidad probada, no con la esperanza
+      El modo de entrada | cada paso añade control y margen, pero también costes fijos y riesgo @u12-market-entry-f5
+        Los modos | exportación, licencia, franquicia, empresa mixta, adquisición, filial propia (9.3.1)
+        El modo cambia la economía | un socio baja la cuota de equilibrio y el beneficio con volumen
+        Secuencia | aliarse donde falta conocimiento o permiso, poseer cuando el volumen lo paga (7.4.1)
+      Los riesgos y la decisión | riesgos probados sobre las cifras, y después la regla
+        Riesgos | normas del país, barreras que suben, reacción de los rivales; el DAFO como resumen (4.1.1)
+        Prueba de estrés | plazo de recuperación con la mitad de la cuota prevista
+        Decisión | entrar si la cuota que podemos ganar supera la cuota de equilibrio de un modo sostenible; piloto si el margen es estrecho
     Salir al exterior | ¿debemos internacionalizarnos, adónde y cómo?
       ¿Por qué salir fuera? | motivos: mercado, eficiencia, recursos, conocimiento
       ¿Adónde ir? | distancia CAGE por país, tamaño y crecimiento de cada mercado
@@ -42,105 +42,147 @@
       ¿Añade valor? | cuadro ADDING: margen, no solo volumen
       Decisión: ¿qué países y cómo? | regional antes que global, un KPI por país
       ¿Qué puede fallar fuera? | riesgo político, de cambio y cultural; un país piloto
-    Fusiones y adquisiciones: comprar una empresa | ¿debemos comprar Y, y a qué precio? @u12-ma @u12-ma-f2 @u12-ma-f3
-      ¿Comprar, desarrollar o aliarse? | el objetivo de la operación: crecimiento, capacidades, poder de mercado
-      ¿Cuánto vale Y por sí sola? | valor independiente (standalone): EBITDA × múltiplo del sector
-        El mercado de Y | fase del ciclo de vida, concentración, sustitutivos; cinco fuerzas
-        Los resultados de Y | cuota de mercado, tendencia reciente, ingresos, estructura de costes
-      ¿Qué sinergias? | solapamiento en la cadena de valor; VA = sinergia anual tras impuestos / tasa
-        Sinergias de costes | personal, tecnología, edificios, economías de escala
-        Sinergias de ingresos | ambos productos en ambas redes, nuevos países
-        Otras ganancias | reputación, estabilidad, diversificación
-      ¿Cuánto podemos pagar como máximo? | independiente + VA de las sinergias − costes de integración
-        ¿Es justo el precio? | la prima debe quedar por debajo de las sinergias netas
-        ¿Podemos financiarla? | caja o deuda, y los otros proyectos que la necesitan
-      Decisión: ¿comprar, y hasta qué precio? | ofertar por debajo del precio máximo, o retirarse
-      ¿Qué podría romper la operación? | después, el plan de integración: 7S, Lewin, quién lidera
-        Integración fallida | costes puntuales, choque cultural; las sinergias no llegan
-        Clientes y rivales | reacción de los clientes, respuesta competitiva, imagen de marca
-        Competencia y aspectos legales | aprobación, contratos, pasivos ocultos
-    Aumentar la rentabilidad | el beneficio cae: ¿por qué y cómo corregirlo? @u12-profitability @u12-profitability-f2
-      ¿Qué margen y para cuándo? | el objetivo de beneficio y la brecha que hay que cerrar
-      ¿Somos nosotros o todo el sector? | comparar márgenes con los rivales; cinco fuerzas, ciclo de vida
-      ¿Qué inductor de ingresos cayó? | árbol de rentabilidad: clientes × frecuencia × gasto
-        ¿Menos clientes? | captar nuevos o retener los actuales: tasa de abandono (churn) frente a CAC
-          Captar nuevos | marketing, gama más amplia, nuevos segmentos, canales
-          Retener los actuales | experiencia de cliente, prestaciones, precio justo
-          ¿Capacidad para atender a más? | capacidad: nuevos centros, más clientes por centro
-        ¿Menos gasto por cliente? | servicios complementarios, packs, precio
-        ¿Compras menos frecuentes? | fidelización, estacionalidad, horarios
-      ¿Qué inductor de costes subió? | cada coste en % de las ventas; cadena de valor, inductores de coste
-        Costes variables | coste de ventas, envases, reparto, comisiones, combustible
-        Costes fijos | alquiler, seguros, amortización, gastos generales; GAO, punto muerto @u12-profitability-f4
-      ¿Qué palancas encajan con la estrategia? | estrategias genéricas, reloj de Bowman
-        Si diferenciamos | subir frecuencia y gasto antes de bajar el precio
-        Si competimos en costes | producto genérico (intercambiable, sin marca): escala, compras
-        ¿Compensa bajar el precio? | volumen necesario = contribución antigua / nueva − 1 @u12-profitability-f3
-      ¿Podemos comprar escala? | fusión o adquisición: sinergias de costes frente a la brecha de beneficio
-      Decisión: dos o tres palancas | sobre el nodo que se movió, cada una con su efecto en €
-      ¿Y si responden los rivales? | igualan precios; primero victorias rápidas, seguir el margen
-    Estrategia de crecimiento | ¿cómo crecemos de A € a B €? @u12-growth @u12-growth-f2 @u12-growth-f3
-      ¿Cuánto mide la brecha de crecimiento? | brecha = objetivo − base × (1 + g)ⁿ
-      ¿Dónde podemos crecer? | Ansoff y tamaño de mercado: cada opción en €
-        Mismos productos, mismos clientes | penetración: el menor riesgo
-        Nuevos productos | desarrollo de productos para los clientes actuales
-        Nuevos mercados o países | desarrollo de mercados: ver Salir al exterior
-        Nuevo negocio | diversificación: la más arriesgada, necesita un vínculo con nuestras capacidades
-      ¿Qué negocios reciben el dinero? | BCG, McKinsey/GE: invertir, mantener, cosechar, desinvertir
-      ¿Cómo crecemos? | orgánico, alianza o adquisición: control, rapidez, coste
-      ¿Podemos hacerlo y compensa? | VRIO, financiación, VAN y plazo de recuperación por opción
-      Decisión: ¿qué opciones cierran la brecha? | sumar € ponderados por probabilidad (€ × probabilidad) hasta cerrarla
-      ¿Y si falla la opción mayor? | secuenciar las opciones; tener listo un plan B
-    Comparar modelos de negocio | ¿modelo A o modelo B? @u12-business-models @u12-business-models-f2 @u12-business-models-f3
-      ¿Qué debe aportar el modelo? | crecimiento, margen o caja; esbozar A y B en el lienzo (Canvas)
-      ¿Cómo gana dinero cada uno? | quién paga, por qué, con qué frecuencia; modelos digitales del MIT
-        Clientes y retención | cuántos y cuánto tiempo se quedan (churn)
-        Gasto por cliente | precio, servicios complementarios, frecuencia de compra
-      ¿Cuánto cuesta cada uno? | coste de captación (CAC), plataforma; fijos frente a variables
-      ¿Cuánto vale un cliente? | LTV = contribución anual / churn; LTV/CAC de 3 o más
-      ¿Qué tamaño debe alcanzar? | clientes de equilibrio = costes fijos / contribución
-      Decisión: ¿qué modelo? | el mejor LTV/CAC que podamos financiar; recuperación en meses
-      ¿Y si sube el churn? | estresar el LTV; caja necesaria mientras crece la base
-        Modelo de los rivales | qué modelo usan y cómo reaccionarán
-        Riesgo de plataforma | dependencia de la plataforma, canibalizar el modelo antiguo
-    Cadena de suministro y operaciones | ¿cómo reducimos costes o servimos mejor? @u12-operations @u12-operations-f2 @u12-operations-f3
-      ¿Coste, rapidez o calidad? | qué problema, de qué tamaño, frente a qué referencia
-      ¿Cuánta demanda atendemos? | clientes, volumen de pedidos, picos frente a media
-      ¿Podemos comprar mejor? | poder de los proveedores (cinco fuerzas), hacer o comprar
-        ¿Cuántos proveedores y dónde? | dependencia de uno solo, poder del proveedor
-        Materias primas | precio, calidad, disponibilidad; peso de cada una en el coste de ventas
-        Pagar menos a los proveedores | renegociar los contratos actuales o buscar proveedores nuevos
-      ¿Dónde pierde capacidad la producción? | OEE = disponibilidad × rendimiento × calidad
-        Capacidad oculta | mejorar la eficiencia antes de comprar una línea nueva
-        Coste de envase | por unidad, y daños en el transporte
-      ¿Cómo llegan los productos al cliente? | logística de la cadena de valor; costes de transacción
-        Transporte: ¿propio o externalizado? | coste por entrega frente a control perdido
-        Costes de almacenaje | días de stock, coste de mantener stock, material dañado
-      ¿Es suficiente el servicio? | plazo de entrega, defectos, reclamaciones; KPI de procesos del cuadro de mando
-      Decisión: ¿qué palancas primero? | subir el OEE antes de invertir; cada palanca en €
-      ¿Qué pueden romper los recortes? | menos stock puede dañar el servicio; primero un piloto en un centro
-    Lanzar un producto o startup | ¿debemos lanzar X, y cómo? @u12-launch @u12-launch-f2 @u12-launch-f3
-      ¿Qué debe demostrar el lanzamiento? | objetivo, presupuesto, meses de caja disponibles
-      ¿Quién tiene el problema? | Lean Canvas: el problema, la solución actual, la disposición a pagar
-      ¿Es el mercado suficientemente grande? | tamaño de mercado: TAM, SAM, SOM; planificar sobre el SOM
-      ¿Por qué nos elegirían? | ventaja frente a sustitutivos: ERRC, estrategias genéricas
-      ¿Funciona la economía unitaria? | CAC, LTV, clientes de equilibrio, consumo de caja
-      ¿Cómo llegamos a los primeros clientes? | primer segmento, canal, socios; CAC por canal
-      ¿Cómo lo probamos barato? | Lean Startup: MVP (producto mínimo viable), crear, medir, aprender
-      Decisión: ¿lanzar, probar o abandonar? | SOM frente a punto muerto; seguir solo si se supera un umbral fijado
-      ¿Qué nos haría parar? | primero la hipótesis más arriesgada; perseverar, iterar o pivotar
-    Un plan que no cumple | ¿por qué falla el plan y qué hacemos ahora? @u12-turnaround @u12-turnaround-f2 @u12-turnaround-f3
-      ¿Qué prometía el plan? | metas por unidad, producto o país, y para cuándo
-      ¿Dónde está la desviación? | desviación = real − plan, unidad a unidad
-        Cumplimiento por unidad | real / plan, margen, peso sobre el total
-        Señales no financieras | plazo de entrega, reclamaciones, rotación de personal
-      ¿Falla la estrategia o la ejecución? | matriz formulación × implantación
-        ¿Encaja la estrategia con el mercado? | cinco fuerzas, matriz de internacionalización
-        ¿Dónde se rompe la ejecución? | 7S: el eslabón más débil; estructura, liderazgo
-      ¿Qué corregimos? | estrategia, organización, modo o salida; Lewin para el cambio
-        Corregir los incentivos | pagar por margen, no por unidades vendidas
-        Cada unidad: arreglar, cambiar o salir | coste de salir frente a coste de quedarse
-      Decisión: la propuesta del consejero delegado | estrategia en una línea, tres decisiones, nuevo objetivo
-      ¿Cómo sabrá el consejo que funciona? | cuadro de mando integral: de 5 a 8 KPI con metas
-        KPI adelantados | plazo de entrega, reclamaciones, personal formado: se mueven antes que el margen
-        Umbrales para corregir o salir | una regla de salida por unidad, con fecha
+    Fusiones y adquisiciones: comprar una empresa | ¿debemos comprar Y, y a qué precio? Disney y Fox @u12-ma @u12-ma-f2
+      Comprar, crear o aliarse | la más cara de tres vías hacia una capacidad @u12-ma-f3
+        Crear, aliarse o comprar | comprar por rapidez si hay empresa objetivo; aliarse si es parcial; crear por control (7.4.1)
+        El objetivo | más del mismo mercado, un mercado nuevo o un producto nuevo (Ansoff, 7.1.1)
+        La referencia | cuánto costaría y cuánto tardaría crearlo
+      El valor independiente | el suelo de la negociación
+        Su mercado y sus negocios | cinco fuerzas (3.3.1), BCG y GE (4.5.1, 4.6.1)
+        Estimación | EBITDA × el múltiplo del sector, o la cotización antes de cualquier oferta
+        Prima | todo lo que se pague por encima debe salir de las sinergias
+      Las sinergias | valor adicional al combinar las dos empresas
+        Sinergias de costes | solapamientos en la cadena de valor: bastante seguras y rápidas (4.2.1)
+        Sinergias de ingresos | ventas cruzadas, canales, paquetes: mayores, lentas, menos seguras
+        Valor actual | importe anual tras impuestos / tasa de descuento (7.5.1)
+      El precio máximo | el precio máximo cierra el puente de valor @u12-ma-f4
+        Precio máximo | independiente + VA de las sinergias − costes de integración
+        Por debajo | las sinergias se reparten entre los dos grupos de accionistas
+        Maldición del ganador | una puja lleva el precio por encima de lo que valen las sinergias
+      Los riesgos tras la firma, y la decisión | la mayoría fracasa después de firmar @u12-ma-f5
+        Reguladores y financiación | operaciones bloqueadas, ventas forzosas, balance tensionado
+        Integración | dos culturas y sistemas convertidos en uno (7S, 10.2.1; Lewin, 10.4.1)
+        Decisión | comprar solo por debajo del precio máximo, con un plan de quién integra qué
+    Aumentar la rentabilidad | el beneficio cae: ¿por qué y cómo corregirlo? Ryanair 2013–2015 @u12-profitability @u12-profitability-f2
+      Nosotros o todo el sector | decide una comparación de márgenes y cuotas
+        Causa del sector | entrante, sustitutivo, poder de compradores, madurez: respuesta estratégica (3.3.1, 6.6.1)
+        Causa de la empresa | los rivales ganan y nosotros no: benchmarking de la diferencia (4.4.1)
+      El inductor de ingresos que cayó | ingresos = clientes × frecuencia × gasto @u12-profitability-f3
+        Árbol de rentabilidad | el cambio de cada inductor llevado a su efecto en € (5.1.1)
+        Nodos distintos, causas distintas | menos clientes: atracción; menor precio: posicionamiento o poder del comprador
+        Puente del beneficio | del beneficio del año pasado al de este, inductor a inductor
+      Los inductores de coste y el apalancamiento operativo | variables por unidad, fijos en total @u12-profitability-f4
+        Inductores de coste | precios de insumos, escala, uso de la capacidad, salarios (4.2.1, 6.2.1)
+        Apalancamiento operativo | GAO = contribución / beneficio: los fijos altos amplifican cualquier cambio (5.3.1)
+      Palancas que encajan con la estrategia | palancas sobre el nodo que se movió, coherentes con cómo competimos @u12-profitability-f5
+        Líder en costes | proteger la ventaja de coste; quitar molestias que cuestan poco (6.1.1)
+        Diferenciador | proteger aquello por lo que pagan; recortar solo donde no se nota
+        Prueba de la bajada de precio | volumen necesario = margen / (margen − bajada) − 1; el aviso de Bowman (6.4.1)
+      Comprar escala, y la decisión | cuando la causa es estructural
+        Fusionarse por escala | la plantilla de M&A (12.2.1): sinergias de costes frente a la brecha de beneficio
+        Decisión | dos o tres palancas sobre el nodo que se movió, cada una con su efecto en € y un KPI
+        Nunca | recortar costes para curar un problema de ingresos
+    Estrategia de crecimiento | ¿cómo crecemos de A € a B €? Servicios de Apple 2016–2020 @u12-growth @u12-growth-f2
+      La brecha de crecimiento | objetivo − inercia @u12-growth-f3
+        Objetivo SMART | una cifra y una fecha (2.2.1)
+        Inercia | base × (1 + g)ⁿ con el crecimiento de los mercados
+        La brecha | el tamaño del problema que debe resolver la estrategia
+      Dónde crecer: Ansoff | las cuatro casillas de Ansoff, más riesgo lejos del núcleo @u12-growth-f4
+        Penetración y desarrollo de mercados | mismos productos: más a los clientes actuales o a otros nuevos (7.1.1)
+        Desarrollo de productos y diversificación | productos nuevos para los clientes actuales, o todo nuevo
+        Dimensionar y ponderar | € si sale bien (3.6.1) × una probabilidad que baja con la distancia
+      Financiar los negocios mejor situados | la mejor posición en los mercados más atractivos
+        BCG | crecimiento del mercado × cuota relativa (4.5.1)
+        McKinsey/GE | atractivo del mercado × fuerza competitiva (4.6.1)
+        Veredicto por unidad | invertir, mantener, cosechar o desinvertir: la caja pasa de cosechar a crecer
+      Cómo crecer: crear, aliarse o comprar | orgánico, alianza o adquisición @u12-growth-f5
+        Crear | control y menor coste, pero lento
+        Comprar | rápido, pero caro y arriesgado (7.4.1)
+        Aliarse | reparte rapidez y control; fuera, los modos de entrada de 9.3.1
+      Viabilidad y decisión | viabilidad, y después la regla
+        Viabilidad | capacidades (VRIO, 4.3.1), encaje con el centro (parenting, 7.3.1), VAN de cada opción (5.4.1)
+        Decisión | sumar opciones ponderadas por probabilidad, primero las seguras, hasta cubrir la brecha
+        Plan B | para la opción mayor; diversificar solo con un vínculo de capacidades
+    Comparar modelos de negocio | ¿modelo A o modelo B? El paso de Adobe a la suscripción @u12-business-models @u12-business-models-f2
+      Cómo gana dinero cada modelo | quién paga, por qué, con qué frecuencia
+        Describir cada modelo | lienzo (2.6.1) o matriz de modelos de negocio digitales (8.1.1)
+        Ingreso por cliente y año | una cantidad grande una vez, o una menor cada periodo
+      Qué cuesta cada modelo | captación, servicio y plataforma
+        Economía unitaria | CAC y contribución por cliente y año (5.5.1)
+        Estructura de costes | fijos altos: rentable si es grande, frágil si es pequeño (5.3.1)
+      Lo que vale un cliente | LTV = contribución anual / abandono @u12-business-models-f3
+        LTV/CAC | 3 o más es sano; por debajo de 1 cada cliente destruye valor
+        Abandono | la hipótesis clave: doble abandono, mitad de LTV
+        Prueba de estrés | repetir la comparación con un abandono mayor
+      La escala y los riesgos del cambio | la escala y el coste del cambio @u12-business-models-f4
+        Clientes de equilibrio | costes fijos / contribución por cliente (5.2.1)
+        Bache de transición | lo que llegaba de golpe llega ahora a lo largo de años
+        Riesgos de plataforma | masa crítica, reglas de otra plataforma, rivales que captan clientes (8.2.1)
+      Encaje con la estrategia, y la decisión | estrategia, recursos, costes de cambio
+        Encaje | suscripción: uso frecuente, costes de cambio altos, mejora continua (6.1.1, 4.3.1)
+        Decisión | el mejor LTV/CAC que la empresa pueda financiar en la transición, tras estresar el abandono
+    Cadena de suministro y operaciones | ¿cómo reducimos costes o servimos mejor? El Model 3 de Tesla @u12-operations @u12-operations-f2
+      La demanda que atender | unidades, picos y pedidos pendientes
+        Demanda por periodo | del árbol de rentabilidad o dimensionada (5.1.1, 3.6.1)
+        Picos | una planta pensada para la media falla en cada pico
+        Pedidos pendientes | la señal de que la restricción es la oferta, no el mercado
+      Aprovisionamiento: comprar mejor | la primera etapa del flujo
+        Poder de los proveedores | pocos proveedores de un insumo crítico controlan margen y plazos (3.3.1)
+        Fabricar o comprar | dentro si es específico, incierto y frecuente (7.2.1)
+        Peso de cada insumo | unos pocos insumos se llevan la mayor parte del coste de ventas
+      Producción: dónde se pierde capacidad | OEE = disponibilidad × rendimiento × calidad @u12-operations-f3
+        Disponibilidad | paradas, averías, cambios de formato
+        Rendimiento | ciclos más lentos de lo diseñado
+        Calidad | defectos y retoques; cada pérdida, un inductor de coste con su remedio (4.2.1)
+      Distribución: llegar al cliente | almacén, transporte, última milla
+        Propio o externalizado | deciden los costes de transacción (7.2.1)
+        Cifras | coste por entrega, días de stock, porcentaje dañado
+        Siguiente cuello de botella | la distribución suele parar el flujo cuando se arregla la producción
+      El servicio, y la decisión | lo que ve el cliente, y después la regla @u12-operations-f4
+        KPI de servicio | plazo, tasa de servicio, defectos, reclamaciones (CMI, 10.7.1)
+        Decisión | aliviar el cuello de botella y subir el OEE antes de comprar capacidad
+        Después invertir | de la forma más rápida, con el VAN comprobado (5.4.1); vigilar la etapa siguiente
+    Lanzar un producto o startup | ¿debemos lanzar X, y cómo? Dropbox @u12-launch @u12-launch-f2
+      El problema y quién lo tiene | un lanzamiento parte de un problema, no de un producto
+        Lean Canvas | problema, segmento y solución actual arriba (2.6.1)
+        Pruebas | porcentaje de entrevistas que nombran el problema; DAP
+        El verdadero competidor | la forma en que los clientes lo resuelven hoy
+      Tamaño del mercado: TAM, SAM, SOM | TAM, SAM, SOM @u12-launch-f3
+        TAM y SAM | todos los que podrían usarlo; la parte que el modelo puede atender (3.6.1)
+        SOM | la cuota que podemos ganar: la única que paga las facturas
+        Parte que paga | si pagan pocos, planificar sobre los que pagan
+      La ventaja frente a los sustitutivos | la ventaja frente a los sustitutivos de hoy
+        ERRC | eliminar, reducir, incrementar, crear frente a los sustitutivos (6.5.1)
+        Precio o singularidad | la estrategia genérica de la oferta nueva (6.1.1)
+      La economía unitaria | lo que aporta y cuesta un cliente
+        CAC, contribución, LTV | por cliente y año (5.5.1)
+        Clientes de equilibrio y caja | costes fijos / contribución; meses de caja (5.2.1)
+        Freemium | calcular por cliente de pago: los gratuitos solo cuestan
+      Llegar a los primeros clientes | primer segmento, canal, CAC por canal @u12-launch-f4
+        Pioneros | el segmento que más sufre el problema (2.6.1)
+        Prueba del canal | un CAC mayor que lo que el cliente paga en su vida no escala
+        Socios | prestan sus clientes y bajan el CAC
+      Una prueba barata, y la decisión | primero la hipótesis más arriesgada @u12-launch-f5
+        MVP | lo más pequeño que pone a prueba la hipótesis (2.5.1)
+        Umbrales fijados antes | perseverar, iterar o pivotar
+        Decisión | lanzar a escala cuando el SOM supere el punto muerto y el MVP su umbral
+    Un plan que no cumple | ¿por qué falla el plan y qué hacemos ahora? Starbucks 2007–2010 @u12-turnaround @u12-turnaround-f2
+      Localizar la desviación | real frente a plan, unidad a unidad @u12-turnaround-f3
+        Cumplimiento | real / plan y margen por unidad (1.4.1)
+        Concentrada | unos pocos países, las tiendas más nuevas, una línea de producto
+        Por qué importa | no tratar a toda la empresa de una enfermedad que está en una parte
+      Estrategia equivocada o ejecución deficiente | la matriz formulación × implantación (10.1.1) @u12-turnaround-f4
+        Cuadrantes | éxito, problema, rescate o ruina, fracaso
+        Probar la estrategia | ¿sigue encajando la posición con el mercado? (3.3.1)
+        Probar la ejecución | 7S (10.2.1) y estructura (10.3.1)
+      Qué corregir: cambiar, reparar o salir | depende del cuadrante @u12-turnaround-f5
+        Cambiar | una estrategia equivocada
+        Reparar | una buena estrategia mal ejecutada: plan de Lewin sobre las S débiles (10.4.1)
+        Salir | unidades que no se pueden salvar: coste de salir frente a coste de quedarse (7.6.1)
+      Cómo lo sabrá el consejo | cada decisión necesita una medida
+        KPI | de cinco a ocho, cada uno con meta y fecha (10.6.1, 10.7.1)
+        Adelantados y retrasados | visitas, satisfacción y rotación antes que margen y beneficio
+        Regla de salida | el nivel al que se cierra una unidad o un proyecto
+      La decisión: la propuesta del consejero delegado | la respuesta integradora
+        Contenido | diagnóstico, cuadrante, tres decisiones con fecha, objetivo revisado, KPI
+        Regla | cambiar lo que no encaja, arreglar lo que se ejecuta mal, salir de lo que no se puede salvar

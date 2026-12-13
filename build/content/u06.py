@@ -2,6 +2,7 @@
 import math
 
 from svg import Svg, C, text_width
+import bilingual.u06 as B
 
 N = 6
 TITLE = "How to compete: cost, differentiation and blue ocean (M4, Starbucks)"
@@ -42,10 +43,6 @@ SM_BIG = dict(
     ],
     rule="Strategy → source in the value chain → defence against the forces → does it last?",
 )
-
-
-def _pts(points):
-    return " ".join(("M" if i == 0 else "L") + "%.1f,%.1f" % p for i, p in enumerate(points))
 
 
 # ------------------------------------------------------------------ 6.1 generic strategies
@@ -98,46 +95,6 @@ def mini_generic():
 
 
 # ------------------------------------------------------------------ 6.2 sources in the value chain
-def fig_sources():
-    s = Svg(640, 362, "Value chain primary activities as chevrons; above each, how a cost leader lowers cost; below, how a differentiator adds uniqueness; then what Starbucks does in each activity; support activities at the bottom.")
-    acts = ["Inbound\nlogistics", "Operations", "Outbound\nlogistics", "Marketing\nand sales", "After-sales\nservice"]
-    cost = ["Stable suppliers pass on savings; cheaper components",
-            "Scale economies and the experience curve; new process technology",
-            "Computer-planned routes; bulk shipments",
-            "Broad campaigns buy media at scale; online sales cut intermediaries",
-            "Preventive maintenance avoids repeat repairs"]
-    diff = ["Better materials raise the quality of the end product",
-            "Few defects; innovative features that beat rivals",
-            "Careful distribution avoids damage; fast delivery",
-            "Impactful ads build image; clear technical information",
-            "Quality spare parts; expert after-sales"]
-    sbux = ["only high-quality arabica, ethical sourcing rules",
-            "roasts its own beans; drinks made to order",
-            "company-operated stores in prime locations",
-            "the store is the advert; Rewards app",
-            "trained baristas; drinks customised"]
-    for i in range(5):
-        x, w = 20 + i * 120, 116
-        s.box(x, 22, w, 62, cost[i], tone="blue", size=10)
-        s.arrow(x + w / 2, 85, x + w / 2, 99, color="blue", sw=1.2)
-        y, h = 102, 40
-        pts = [(x, y), (x + w - 10, y), (x + w + 2, y + h / 2), (x + w - 10, y + h), (x, y + h)]
-        if i:
-            pts.append((x + 12, y + h / 2))
-        s.polygon(pts, fill="fg", stroke="fg")
-        s.text(x + w / 2 + 3, y + h / 2, acts[i], size=10.5, color="white", bold=True, valign="middle")
-        s.arrow(x + w / 2, 143, x + w / 2, 157, color="purple", sw=1.2)
-        s.box(x, 159, w, 62, diff[i], tone="purple", size=10)
-        s.box(x, 229, w, 46, sbux[i], tone="orange", size=10)
-    s.box(20, 285, 296, 50, "flat structure, simple IT, low staff turnover, training that avoids waste",
-          title="Support activities that lower cost", tone="blue", size=10, title_size=10.5)
-    s.box(324, 285, 296, 50, "R&D, quality incentives, training, a customer database, a strong employer brand",
-          title="Support activities that add uniqueness", tone="purple", size=10, title_size=10.5)
-    s.legend(20, 354, [("blue", "lowers cost (cost leadership)"), ("purple", "adds uniqueness (differentiation)"),
-                       ("orange", "what Starbucks does")])
-    return s.render()
-
-
 def mini_sources():
     s = Svg(200, 110, "Experience curve: unit cost falls from 100 to 80, 64 and 51 as cumulative volume doubles from 1,000 to 8,000 units.")
     s.line(24, 92, 192, 92, color="muted")
@@ -155,33 +112,6 @@ def mini_sources():
 
 
 # ------------------------------------------------------------------ 6.3 five forces and risks
-def fig_risks():
-    s = Svg(640, 358, "Grid: how cost leadership, differentiation and focus each protect against the five forces, with each strategy's main risks in the bottom row.")
-    heads = [("Cost leadership", "blue"), ("Differentiation", "purple"), ("Focus", "green")]
-    xs = [136, 300, 464]
-    for (h, tone), x in zip(heads, xs):
-        s.box(x, 6, 158, 30, h, tone=tone, bold=True, size=11.5)
-    rows = [
-        ("Rivalry", ["Survives a price war that leaves rivals at a loss", "Loyal buyers care less about rivals' prices", "Serves its niche better than broad rivals"]),
-        ("New entrants", ["Scale and experience are a cost barrier", "Brand loyalty is a barrier to entry", "Niche know-how, in cost or uniqueness, deters entry"]),
-        ("Buyer power", ["Buyers can push price only to the next rival's cost", "No equivalent offer, so buyers have less power", "A specialised offer leaves few alternatives"]),
-        ("Supplier power", ["Low cost leaves room to absorb input price rises", "High margins absorb or pass on input rises", "Margins help, but small volumes buy less"]),
-        ("Substitutes", ["Low price makes switching less attractive", "Loyalty weakens the pull of substitutes", "Narrow niches are less exposed to substitutes"]),
-    ]
-    for i, (force, cells) in enumerate(rows):
-        y = 42 + i * 44
-        s.box(20, y, 110, 40, force, tone="grey", bold=True, size=10.5)
-        for x, c in zip(xs, cells):
-            s.box(x, y, 158, 40, c, tone="white", size=10)
-    risks = ["Inputs it depends on get dearer; easy to copy; new technology makes its experience useless; too rigid to see demand change",
-             "Uniqueness buyers do not value; too much of it; premium too high; copies and fakes; brand diluted by line extensions",
-             "Cost edge erodes in a small segment; entrants and broad rivals imitate; niche too narrow to keep paying"]
-    s.box(20, 266, 110, 84, "Main risks", tone="solid_red", bold=True, size=11)
-    for x, r in zip(xs, risks):
-        s.box(x, 266, 158, 84, r, tone="red", size=10)
-    return s.render()
-
-
 def mini_risks():
     s = Svg(200, 110, "The advantage in the centre, with arrows from rivals, entrants, buyers, suppliers and substitutes stopped by short green shields.")
     s.box(70, 34, 60, 46, "cost or\nuniqueness", tone="solid_blue", size=9, rx=6, pad=2)
@@ -207,58 +137,6 @@ def mini_risks():
 
 
 # ------------------------------------------------------------------ 6.4 Bowman's clock
-def fig_bowman():
-    s = Svg(640, 330, "Bowman's strategy clock: eight numbered routes radiate from the market average at the centre, with price increasing to the right "
-                      "and perceived added value upwards; routes 6 to 8 sit in the shaded quarter of likely failure. The list on the right names each "
-                      "route with an example.")
-    cx, cy, R = 190, 162, 90
-    s.path("M%d,%d L%d,%d A%d,%d 0 0 1 %d,%d Z" % (cx, cy, cx + R, cy, R, R, cx, cy + R), color="red_s", fill="red_s", sw=0.5)
-    s.path("M%d,%d A%d,%d 0 1 1 %d,%d A%d,%d 0 1 1 %d,%d" % (cx - R, cy, R, R, cx + R, cy, R, R, cx - R, cy), color="line", sw=1, dash="4 3")
-    s.text(cx + 68, cy + 27, "likely failure", size=9.5, color="red", italic=True, bold=True)
-    s.arrow(30, 300, 352, 300, color="muted", sw=1.2)
-    s.arrow(30, 300, 30, 30, color="muted", sw=1.2)
-    s.text(352, 316, "price", size=10.5, color="fg", bold=True, anchor="end")
-    s.vtext(18, 165, "perceived added value", size=10.5)
-    s.line(cx, 296, cx, 304, color="muted")
-    s.line(26, cy, 34, cy, color="muted")
-    s.text(cx, 316, "market average", size=10, color="muted")
-    s.circle(cx, cy, 4, tone="solid_dark")
-    routes = [
-        (1, 225, "blue", "No frills", "end"), (2, 180, "blue", "Low price", "top"), (3, 135, "green", "Hybrid", "end"),
-        (4, 90, "purple", "Differentiation", "top"), (5, 45, "purple", "Focused\ndifferentiation", "start"),
-        (6, 0, "red", "Price up,\nsame value", "start"), (7, -45, "red", "Price up,\nvalue down", "start"),
-        (8, -90, "red", "Less value, same price", "bottom"),
-    ]
-    for n, ang, tone, lab, pos in routes:
-        a = math.radians(ang)
-        ca, sa = math.cos(a), math.sin(a)
-        x, y = cx + R * ca, cy - R * sa
-        s.arrow(cx + 6 * ca, cy - 6 * sa, cx + (R - 13) * ca, cy - (R - 13) * sa, color=tone, sw=1.5)
-        s.circle(x, y, 12, tone="solid_" + tone if tone != "purple" else "purple", text=str(n), size=11, bold=True)
-        col_ = {"blue": "blue", "green": "green", "purple": "purple", "red": "red"}[tone]
-        if pos == "top":
-            s.text(x, y - 20, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=col_)
-        elif pos == "bottom":
-            s.text(x, y + 26, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=col_)
-        else:
-            s.text(x + (16 if pos == "start" else -16), y, lab, size=10.5, anchor=pos, valign="middle", bold=True, color=col_)
-    # right list
-    s.text(512, 18, "Eight routes, two criteria", size=11.5, bold=True)
-    rows = [("No frills", "lowest price for a basic offer: Ryanair", "blue"),
-            ("Low price", "standard value, lower price: own brands", "blue"),
-            ("Hybrid", "more value at a lower price: Ikea", "green"),
-            ("Differentiation", "more value at a similar or higher price: Starbucks", "purple"),
-            ("Focused differentiation", "much more value for a premium: Rolls-Royce", "purple"),
-            ("Price up, same value", "works only if rivals follow", "red"),
-            ("Price up, value down", "only possible with a monopoly", "red"),
-            ("Less value, same price", "loses share fast", "red")]
-    for i, (t, d, tone) in enumerate(rows):
-        y = 28 + i * 37
-        s.circle(378, y + 15, 10, tone="solid_" + tone if tone != "purple" else "purple", text=str(i + 1), size=10, bold=True)
-        s.box(394, y, 236, 31, d, title=t, tone=tone, size=9.5, title_size=10.5, align="start", pad=7)
-    return s.render()
-
-
 def mini_bowman():
     s = Svg(200, 110, "Value for money: points above the diagonal where value equals price gain share; points below lose share.")
     s.polygon([(22, 96), (186, 12), (192, 12), (192, 96)], fill="red_s", stroke="none", sw=0)
@@ -282,43 +160,6 @@ WII = [("Price", 4.5, 2, "orange"), ("Graphics\npower (HD)", 5, 2, "orange"), ("
        ("Family and\ngroup play", 1.5, 4.5, "green")]
 
 
-def fig_blue():
-    s = Svg(640, 382, "Strategy canvas: rival consoles score high on price, graphics, film playback and hard-core games; the Wii scores low there and high on ease of use, motion control and family play. Below, the ERRC grid with the Wii's four actions.")
-    s.text(345, 18, "Strategy canvas: Nintendo Wii (2006) against rival consoles, illustrative scores 0–5", size=11.5, bold=True)
-    x0, x1, y0, k = 70, 620, 216, 32
-    for lv in range(6):
-        y = y0 - lv * k
-        s.line(x0, y, x1, y, color="light" if lv else "muted", sw=1 if lv else 1.2)
-        s.text(x0 - 8, y + 4, str(lv), size=10, color="muted", anchor="end")
-    s.vtext(30, 136, "offering level", size=10.5, color="muted")
-    step = (x1 - x0) / len(WII)
-    rivals, wii = [], []
-    for i, (lab, r, w, tone) in enumerate(WII):
-        x = x0 + (i + 0.5) * step
-        rivals.append((x, y0 - r * k))
-        wii.append((x, y0 - w * k))
-        s.text(x, y0 + 16, lab, size=10, bold=True, color=tone)
-    s.path(_pts(rivals), color="red", sw=2, dash="6 4")
-    s.path(_pts(wii), color="blue", sw=2.6)
-    for (x, y) in rivals:
-        s.circle(x, y, 4, tone="white", stroke="red", sw=1.6)
-    for (x, y) in wii:
-        s.circle(x, y, 4.5, tone="solid_blue")
-    s.line(80, 38, 104, 38, color="red", sw=2, dash="6 4")
-    s.text(110, 42, "PlayStation 3 and Xbox 360 (red ocean)", size=10.5, color="red", anchor="start", bold=True)
-    s.line(380, 38, 404, 38, color="blue", sw=2.6)
-    s.text(410, 42, "Wii (value innovation)", size=10.5, color="blue", anchor="start", bold=True)
-    errc = [("Eliminate", "red", "film playback (DVD, Blu-ray) and the hard drive"),
-            ("Reduce", "orange", "graphics power (no HD), depth for hard-core gamers, and price: about $250 against $300–600"),
-            ("Raise", "green", "ease of use; play for the whole family and for groups"),
-            ("Create", "blue", "the motion controller; games for people who never played (Wii Sports)")]
-    for i, (t, tone, d) in enumerate(errc):
-        s.box(20 + i * 152, 262, 146, 84, d, title=t, tone=tone, size=10, title_size=11.5)
-    s.text(320, 370, "Eliminate + reduce = cost ↓; raise + create = buyer value ↑; both at once = value innovation",
-           size=10.5, color="fg", bold=True)
-    return s.render()
-
-
 def mini_blue():
     s = Svg(200, 110, "ERRC grid: eliminate and reduce lower the cost; raise and create add buyer value.")
     cells = [(6, 6, "Eliminate", "red", "cost ↓"), (102, 6, "Raise", "green", "value ↑"),
@@ -329,68 +170,6 @@ def mini_blue():
 
 
 # ------------------------------------------------------------------ 6.6 life cycle
-def fig_life():
-    s = Svg(640, 388, "Industry sales curve through four stages, emerging, growth, maturity and decline; under each stage its features, its strategy and an example.")
-    xs = [20, 169, 318, 467, 610]
-    s.path("M20,150 L20,146 C90,144 130,138 166,126 C226,100 270,62 315,55 C365,45 420,42 464,55 C515,70 565,96 610,118 L610,150 Z",
-           color="blue_s", fill="blue_s", sw=0.5)
-    s.path("M20,146 C90,144 130,138 166,126 C226,100 270,62 315,55 C365,45 420,42 464,55 C515,70 565,96 610,118",
-           color="blue", sw=2.4)
-    s.line(20, 150, 616, 150, color="muted")
-    for x in (166, 315, 464):
-        s.line(x, 14, x, 150, color="line", dash="4 3")
-    names = ["Emerging", "Growth", "Maturity", "Decline"]
-    for i, nm in enumerate(names):
-        s.text((xs[i] + xs[i + 1] - 6) / 2 + 3, 24, nm, size=12, bold=True)
-    s.text(28, 128, "industry\nsales", size=10, color="blue", anchor="start", italic=True)
-    s.text(616, 164, "time →", size=10, color="muted", anchor="end")
-    feats = ["high start-up costs, slow demand, technological and strategic uncertainty, high risk",
-             "sales grow fast; new rivals are attracted; the moment to build a brand",
-             "excess capacity, few new products, international rivals, strong distributors, price-sensitive buyers",
-             "sales and profits fall for good: substitutes, new needs, demographics; price wars, consolidation"]
-    strat = ["shape the industry's standards; choose when to enter (first mover or follower); tight finances, stay flexible",
-             "branded, differentiated products; stimulate demand for your brand; fund the value chain",
-             "win on cost, service or a profitable segment, or redirect: diversify, buy rivals, go abroad",
-             "leadership, niche, harvest or quick exit, using the decline matrix (second figure)"]
-    ex = ["Netflix streams, 2007", "Netflix originals, 2013", "consoles: Wii, Switch", "DVD by mail, photo film"]
-    for i in range(4):
-        x = xs[i]
-        s.box(x, 174, 143, 80, feats[i], tone="grey", size=10)
-        s.box(x, 262, 143, 92, strat[i], title="Strategy", tone="blue", size=10, title_size=10.5)
-        s.box(x, 362, 143, 22, ex[i], tone="orange", size=10)
-    return s.render()
-
-
-def fig_decline():
-    s = Svg(640, 282, "Decline matrix: industry structure (favourable or unfavourable decline) against the company's strengths to stay; right, a worked comparison of harvesting against selling now.")
-    s.text(290, 22, "Strategies in decline", size=11.5, bold=True)
-    s.matrix(130, 34, 300, 180, 2, 2,
-             [["invest to dominate what is left, or keep the best segment", "take the cash, or sell while buyers still pay"],
-              ["defend a protected segment, or milk it", "sell early, before the decline is obvious"]],
-             titles=[["Leadership or niche", "Harvest or quick divestment"], ["Niche or harvest", "Quick divestment"]],
-             tones=[["green", "orange"], ["orange", "red"]], size=10,
-             xticks=["Has strengths to stay", "Lacks strengths to stay"], yticks=["Favourable\ndecline", "Unfavourable\ndecline"],
-             xlabel="Company's competitive position")
-    s.vtext(26, 124, "Industry structure", size=11, color="fg")
-    s.arrow(40, 214, 40, 34, color="muted", sw=1.2)
-    # right: harvest vs sell
-    rx = 458
-    s.text(rx + 82, 22, "Harvest or sell now? (€m, 10%)", size=11, bold=True)
-    items = [("Harvest: cash 6, 5, 4, 3", 14.6, "green", "PV 5.5 + 4.1 + 3.0 + 2.0"),
-             ("Sell now: offer", 14.0, "blue", "cash today"),
-             ("Faster decline: 6, 4, 2, 0", 10.3, "red", "PV 5.5 + 3.3 + 1.5")]
-    for i, (lab, v, tone, sub) in enumerate(items):
-        y = 44 + i * 56
-        s.text(rx, y, lab, size=10, bold=True, anchor="start")
-        col = C[tone]
-        s.rect(rx, y + 6, v * 8, 16, fill=col, stroke=col, rx=3, opacity=0.85)
-        s.text(rx + v * 8 + 5, y + 18, "%.1f" % v, size=10.5, bold=True, anchor="start")
-        s.text(rx, y + 36, sub, size=9.5, color="muted", anchor="start")
-    s.box(rx, 214, 166, 50, "14.6 > 14.0: harvest, but only if the decline is slow; if it speeds up, sell now",
-          tone="grey", size=10)
-    return s.render()
-
-
 def mini_life():
     s = Svg(200, 110, "Sales and profit over the life cycle: profit is negative at first, peaks before sales and turns negative again in decline.")
     s.line(12, 80, 194, 80, color="muted", dash="3 3")
@@ -489,164 +268,6 @@ def calc_experience():
     return s.render()
 
 
-def calc_premium():
-    s = Svg(640, 262, "A café adds 0.60 euros of cost per cup for better beans, baristas and store and raises the price from 2.00 to 3.20 euros; "
-                      "with 15 percent fewer cups daily profit rises from 800 to 1,190 euros.")
-    s.text(150, 20, "One cup (€)", size=11, bold=True)
-    base, k = 220, 52
-    bars = [(48, "today\n1,000 cups", [(1.20, "cost 1.20", "light", "line"), (0.80, "margin 0.80", "green", "green")]),
-            (178, "differentiated\n850 cups", [(1.20, "cost 1.20", "light", "line"), (0.60, "extra 0.60", "orange_s", "orange"),
-                                               (1.40, "margin 1.40", "green", "green")])]
-    for x, lab, segs in bars:
-        y = base
-        for v, t, f, st in segs:
-            h = v * k
-            s.rect(x, y - h, 56, h, fill=f, stroke=st, rx=0, opacity=0.85 if f == "green" else None)
-            s.text(x + 63, y - h / 2 + 4, t, size=10, bold=True, anchor="start", color="green" if f == "green" else "fg")
-            y -= h
-        s.text(x + 28, y - 6, "€%.2f" % sum(v for v, *_ in segs), size=10.5, bold=True)
-        s.text(x + 28, base + 14, lab, size=10, color="muted")
-    _calc(s, 352, 26, 278, [
-        ("Today", "(2.00 − 1.20) × 1,000 = **€800 a day**"),
-        ("Better beans, baristas, store", "cost 1.20 + 0.60 = 1.80; margin **€1.40**"),
-        ("With 15% fewer cups", "1.40 × 850 = **€1,190 a day** (+49%)"),
-        ("How much volume can it lose?", "800 / 1.40 = 571 cups: up to **−43%**"),
-        ("Then check perception", "route 4, not route 6, on Bowman's clock"),
-    ], size=10.5, tone="purple")
-    return s.render()
-
-
-def calc_squeeze():
-    s = Svg(640, 292, "Strong buyers push the price of a cup from 2.50 to 2.20 euros: the firm stuck in the middle with a cost of 2.30 loses 0.10, "
-                      "the average firm keeps 0.10 and the cost leader keeps 0.50.")
-    py = lambda v: 240 - (v - 1.5) * 150
-    s.text(20, 20, "Price and unit cost per cup (€)", size=11, bold=True, anchor="start")
-    s.line(84, py(2.50), 304, py(2.50), color="muted", sw=1.4, dash="5 3")
-    s.text(78, py(2.50) + 4, "before €2.50", size=10, bold=True, color="muted", anchor="end")
-    s.line(84, py(2.20), 304, py(2.20), color="red", sw=1.8)
-    s.text(78, py(2.20) + 4, "after €2.20", size=10, bold=True, color="red", anchor="end")
-    s.arrow(318, py(2.50) + 2, 318, py(2.20) - 2, color="red", sw=1.6)
-    s.line(84, 240, 304, 240, color="muted")
-    for x, lab, c, was in [(124, "stuck", 2.30, 0.20), (204, "average", 2.10, 0.40), (284, "leader", 1.70, 0.80)]:
-        s.rect(x - 22, py(c), 44, 240 - py(c), fill="light", stroke="line", rx=0)
-        m = 2.20 - c
-        top, bot = min(py(c), py(2.20)), max(py(c), py(2.20))
-        tone = "green" if m > 0 else "red"
-        s.rect(x - 22, top, 44, bot - top, fill=tone, stroke=tone, rx=0, opacity=0.85)
-        s.text(x, py(2.20) - 25, ("+€%.2f" % m) if m > 0 else "−€%.2f" % -m, size=10.5, bold=True, color=tone)
-        s.text(x, 254, lab, size=10, bold=True)
-        s.text(x, 267, "cost €%.2f" % c, size=10, color="muted")
-        s.text(x, 280, "was +€%.2f" % was, size=10, color="muted")
-    _calc(s, 352, 26, 278, [
-        ("Buyers push the price", "€2.50 → **€2.20** (−12%)"),
-        ("Average firm, cost €2.10", "€0.40 → **€0.10** a cup"),
-        ("Stuck in the middle, cost €2.30", "€0.20 → **−€0.10**: loses money"),
-        ("Cost leader, cost €1.70", "€0.80 → **€0.50**: still profitable"),
-        ("Differentiator, beans +€0.20", "€0.70 → **€0.50**, or it passes it on"),
-    ], size=10.5)
-    return s.render()
-
-
-def fig_sbux_forces():
-    s = Svg(640, 318, "Starbucks in the centre with the five forces around it: new entrants, suppliers and buyers held back by brand, margin and "
-                      "loyalty; rivalry and substitutes put the premium under pressure.")
-    s.legend(14, 22, [("green", "held back")], size=10)
-    s.legend(14, 40, [("orange", "under pressure")], size=10)
-    s.box(230, 106, 180, 76, "a premium price for the experience: the third place", title="Starbucks", tone="solid_blue", size=10.5, title_size=12)
-    boxes = [
-        (200, 8, 240, 62, "Rivalry", "orange", "McDonald's McCafé and other chains copied espresso drinks at lower prices"),
-        (14, 100, 186, 88, "Suppliers", "green", "premium arabica; the high margin absorbs or passes on bean price rises"),
-        (440, 100, 186, 88, "Buyers", "green", "loyalty and the Rewards app: few equivalent alternatives, little price pressure"),
-        (40, 222, 250, 62, "New entrants", "green", "the brand and company-operated stores in prime locations are a barrier"),
-        (350, 222, 250, 62, "Substitutes", "orange", "coffee at home or capsules: only the experience defends the premium"),
-    ]
-    for x, y, w, h, t, tone, d in boxes:
-        s.box(x, y, w, h, d, title=t, tone=tone, size=10, title_size=11)
-    s.arrow(320, 71, 320, 105, color="orange", sw=1.5)
-    s.arrow(201, 144, 229, 144, color="green", sw=1.5)
-    s.arrow(439, 144, 411, 144, color="green", sw=1.5)
-    s.arrow(260, 221, 260, 183, color="green", sw=1.5)
-    s.arrow(380, 221, 380, 183, color="orange", sw=1.5)
-    s.text(320, 306, "2008: US stores closed for three hours to retrain baristas, defending the source of the premium",
-           size=10.5, bold=True, color="blue")
-    return s.render()
-
-
-def calc_value_for_money():
-    s = Svg(640, 292, "Four rivals placed by price index and perceived value index, market average 100: Beta 1.17, Gamma 1.04 and Alfa 1.00 sit on or "
-                      "above the diagonal where value equals price; Delta at 0.88 sits below it and loses share.")
-    X0, X1, Y0, Y1 = 64, 330, 250, 50
-    px = lambda v: X0 + (v - 70) / 60 * (X1 - X0)
-    py = lambda v: Y0 - (v - 70) / 60 * (Y0 - Y1)
-    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f Z" % (X0, Y0, X1, Y0, X1, Y1), color="red_s", fill="red_s", sw=0)
-    s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f Z" % (X0, Y0, X0, Y1, X1, Y1), color="green_s", fill="green_s", sw=0)
-    s.line(X0, Y0, X1, Y1, color="fg", sw=1.2, dash="5 3")
-    s.line(X0, Y0, X1, Y0, color="muted")
-    s.line(X0, Y1, X0, Y0, color="muted")
-    for v in (70, 100, 130):
-        s.text(px(v), Y0 + 14, "%d" % v, size=10, color="muted")
-        s.text(X0 - 6, py(v) + 4, "%d" % v, size=10, color="muted", anchor="end")
-    s.text((X0 + X1) / 2, 284, "Price index (market = 100)", size=10.5, bold=True)
-    s.vtext(22, (Y0 + Y1) / 2, "perceived value index", size=10.5)
-    s.text(X0 + 6, 92, "better value: gains share", size=10, bold=True, color="green", anchor="start")
-    s.text(X1 - 4, 204, "worse value: loses share", size=10, bold=True, color="red", anchor="end")
-    s.circle(px(100), py(100), 3.5, tone="solid_dark")
-    s.text(px(100) + 7, py(100) + 15, "market", size=9.5, color="muted", anchor="start")
-    pts = [("Alfa: 1.00", 80, 80, "blue", 8, 16, "start"), ("Beta: 1.17", 92, 108, "green", -9, 4, "end"),
-           ("Gamma: 1.04", 120, 125, "purple", -9, 4, "end"), ("Delta: 0.88", 112, 98, "red", 9, 4, "start")]
-    for lab, p, v, c, dx, dy, anc in pts:
-        x, y = px(p), py(v)
-        s.circle(x, y, 5, tone="solid_" + c if c != "purple" else "purple")
-        s.text(x + dx, y + dy, lab, size=10, bold=True, color=c, anchor=anc)
-    _calc(s, 352, 26, 278, [
-        ("Value for money", "perceived value index / price index"),
-        ("Beta: 108 / 92", "= **1.17**: hybrid (route 3), gains share"),
-        ("Gamma: 125 / 120", "= **1.04**: differentiation that pays"),
-        ("Alfa: 80 / 80", "= **1.00**: no frills, needs the lowest cost"),
-        ("Delta: 98 / 112", "= **0.88**: failure zone (6 to 7), loses share"),
-    ], size=10.5)
-    s.box(352, 236, 278, 40, "Delta must cut its price or raise perceived value", tone="red", size=10.5)
-    return s.render()
-
-
-def calc_gym_errc():
-    s = Svg(640, 262, "Cost per member a month of a fictional gym: 45 euros, minus 18 for eliminating the pool and classes, minus 12 for reducing staff "
-                      "and reception, plus 4 for 24-hour app access, gives 19; at 29 euros the margin is 34 percent against 25 percent at 60 euros.")
-    s.text(176, 20, "Cost per member a month (€)", size=11, bold=True)
-    base, k, X, step, bw = 212, 3.3, 36, 68, 42
-    items = [("old\ncost", 45, "tot", "grey"), ("eliminate\npool, classes", -18, "d", "red"), ("reduce\nstaff, desk", -12, "d", "orange"),
-             ("create\n24h app", 4, "d", "blue"), ("new\ncost", 19, "tot", "green")]
-    level = 0
-    for i, (lab, v, kind, c) in enumerate(items):
-        bx = X + i * step
-        a, b = (0, v) if kind == "tot" else (level, level + v)
-        level = b
-        top, bot = base - max(a, b) * k, base - min(a, b) * k
-        fill = C["muted"] if c == "grey" else C[c]
-        s.rect(bx, top, bw, bot - top, fill=fill, stroke=fill, rx=2, opacity=0.85)
-        s.text(bx + bw / 2, top - 5, ("%d" % v) if kind == "tot" else ("%+d" % v).replace("-", "−"), size=10.5, bold=True,
-               color="fg" if kind == "tot" else c)
-        s.text(bx + bw / 2, base + 14, lab, size=9.5, color="muted")
-        if i < len(items) - 1:
-            s.line(bx + bw, base - level * k, bx + step, base - level * k, color="muted", sw=1, dash="2 2")
-    s.line(X - 6, base, X + 4 * step + bw + 6, base, color="muted")
-    s.text(500, 20, "Price, cost and margin a month (€)", size=11, bold=True)
-    K = 3.3
-    for i, (lab, p, c) in enumerate([("old\n€60", 60, 45), ("new\n€29", 29, 19)]):
-        y = 32 + i * 36
-        s.text(372, y + 13, lab, size=10.5, bold=True, anchor="start", valign="middle")
-        s.rect(414, y, c * K, 26, fill="light", stroke="line", rx=2)
-        s.text(414 + c * K / 2, y + 17, "cost %d" % c, size=10, bold=True)
-        s.rect(414 + c * K, y, (p - c) * K, 26, fill="green", stroke="green", rx=2, opacity=0.85)
-        s.text(414 + c * K + (p - c) * K / 2, y + 17, "%d" % (p - c), size=10, bold=True, color="white")
-    _calc(s, 372, 116, 258, [
-        ("New cost", "45 − 18 − 12 + 4 = **€19**"),
-        ("Margin", "15 / 60 = 25% before; 10 / 29 = **34%**"),
-        ("New demand", "at €29: people who never joined a gym"),
-    ], size=10.5, tone="green")
-    return s.render()
-
-
 def calc_road_maps():
     s = Svg(640, 272, "Harvest or sell for a fictional maker of printed road maps: harvesting yields 4, 3, 2 and 1.5 million euros over four years, "
                       "worth 8.6 million today at 10 percent, less than a 9 million offer.")
@@ -697,42 +318,65 @@ CHAPTERS = [
             id="u6-generic",
             title="Two ways to earn more than the industry",
             kp="A firm has a <b>competitive advantage</b> (ventaja competitiva) when it earns a persistently higher profit rate than its rivals. "
-               "Porter's generic strategies (estrategias competitivas genéricas) are the ways to get it: <b>cost leadership</b>, <b>differentiation</b> "
-               "and <b>focus</b>, which applies either of the first two to a narrow segment. The course insists on choosing: a firm must define itself "
-               "by cost or by differentiation.",
-            fig=fig_generic(),
-            ft="Porter's generic strategies and the margin per cup",
-            side=["Left: two sources of advantage × two scopes. Right: the same idea in euros, margin = price − unit cost.",
-                  "The cost leader wins with the grey part of the bar (cost), the differentiator with its height (price).",
-                  "Stuck in the middle earns the least: no cost lead and no premium. On Bowman's clock it drifts to route 6 (6.4.1)."],
-            figs=[dict(t="The calculation: a 12% price cut hits three chains", fig=calc_price_war(),
-                       cap="The three chains of the main figure when a supermarket's coffee corners force a 12% price cut (worked example 1).",
-                       side=["Apply the same % cut to each price and recompute the margin: only the chain stuck in the middle falls below zero.",
-                             "The differentiator keeps its price only if buyers see no equivalent: test that with buyer power (3.3.1).",
-                             "Full working in the worked examples of this unit (6.7.1), case 1."])],
-            cap="Left: the generic strategies with the course examples. Right: margin = price − unit cost; the cost leader wins on cost, the "
-                "differentiator on price, and the firm stuck in the middle on neither (illustrative figures per cup).",
-            how=[
-                "Margin = price − unit cost, so there are only two levers. In the figure the industry average sells a cup at €2.50 with a €2.10 cost "
-                "(margin 0.40 / 2.50 = 16%). The cost leader prices slightly lower, €2.30, but its cost is €1.70: 26%. The differentiator charges €3.50 "
-                "for an experience that costs €2.80: 20%, earned with the price, not the cost. The firm stuck in the middle charges the average price "
-                "with a cost close to it: 8%.",
-                "The advantage comes from resources and capabilities (Unit 4) turned into four generic building blocks: <b>efficiency</b> and "
-                "<b>quality</b> lower cost, <b>innovation</b> and <b>customer responsiveness</b> create differentiation. To count, the feature must be "
-                "linked to a key success factor of the industry, be large enough to matter and be sustainable over time.",
-                "In the case, name the strategy and prove it with two comparisons: price against rivals and cost against rivals. Starbucks is a "
-                "<b>broad differentiator</b>: its coffee costs well above a bar or a fast-food chain, and it earns that premium with the product, the "
-                "store and the service. The course gives McDonald's and Primark as cost leaders, Apple and Crocs as differentiators, and Ikea and "
-                "Rolls-Royce as focused firms (low cost and luxury in a segment).",
+               "Porter shows that there are only two ways to get one, a lower cost or a higher price for something unique, and that each can be "
+               "pursued across the whole market or in a niche. Choosing among these <b>generic strategies</b> (estrategias competitivas genéricas) "
+               "is the core of competitive strategy.",
+            fig=B.fig_frame("en"),
+            ft="The framework: two sources of advantage × two scopes",
+            side=["The grid crosses the source of the advantage with how much of the market the firm serves; the bars show both routes act on margin = price − unit cost."],
+            cap="Porter's generic strategies and the two levers of the margin they work on, drawn without figures: the case below puts numbers on them.",
+            pts=[
+                ("Why only two levers", "The margin on each unit is its price minus its unit cost, so a firm can only out-earn its rivals by having a "
+                 "lower cost or by charging a higher price. Everything else in this unit is a way of building one of those two gaps (the value chain, "
+                 "6.2.1) or of protecting it (the five forces, 6.3.1). The gap must also last: an advantage that rivals copy within a year is a head "
+                 "start, not an advantage."),
+                ("Cost leadership", "The cost leader aims to be the lowest-cost producer of the whole industry and to charge a price close to the average, "
+                 "so its cost gap becomes a higher margin, and in a price war it can cut further than anyone and still earn money. The low cost comes "
+                 "from scale, the experience curve and processes stripped of whatever the average buyer does not value, which is why the strategy chases "
+                 "share and standard products. Its limit is the product: buyers must still accept it as comparable, or the leader has to discount "
+                 "until the cost gap is gone."),
+                ("Differentiation", "The differentiator offers something that buyers across the market value and cannot find elsewhere, and charges a "
+                 "premium for it. Uniqueness always costs something, better inputs, service, brand, so the test is not that the price is high but "
+                 "that the premium exceeds the extra cost of being unique. Because loyal buyers have fewer real alternatives, differentiation also "
+                 "softens rivalry and buyer power, which is how it protects the margin."),
+                ("Focus", "Focus applies one of the two logics to a single segment, niche or region that broad rivals serve badly because their offer "
+                 "is built for the average buyer. It is not a third source of profit: inside the niche the firm still needs a lower cost (cost focus) "
+                 "or a uniqueness worth paying for (differentiation focus). Its strength is the fit with one segment, and its weakness is size: if the "
+                 "niche shrinks or a broad rival adapts to it, the advantage goes."),
+                ("Stuck in the middle", "A firm that tries to be both cheap and special without leading either ends up with an average price and an "
+                 "above-average cost: the lowest margin in the industry and no defence when prices fall. Porter's U curve (the mini figure of this "
+                 "chapter) shows profitability high at both ends and lowest in between. The way out is a choice, cut cost to the leader's level or "
+                 "invest in a uniqueness buyers will pay for, and the course insists on making it."),
             ],
-            trap="Focus is not a third way to make money: inside the niche you still need lower cost or uniqueness. And a high price alone is not "
-                 "differentiation: if customers do not perceive the extra value, the firm is on Bowman's route 6 (6.4.1), not differentiating.",
-            more='<div class="tbl"><table><thead><tr><th>Strategy</th><th>How it earns more</th><th>What it needs</th><th>Course examples</th></tr></thead><tbody>'
-                 "<tr><td>Cost leadership</td><td>Same or slightly lower price, much lower cost</td><td>Scale, experience, process efficiency, tight cost control across the whole value chain</td><td>McDonald's, Primark</td></tr>"
-                 "<tr><td>Differentiation</td><td>Premium price above the extra cost of uniqueness</td><td>Brand, technology, innovation, performance, service, dealer network</td><td>Apple, Crocs, Starbucks</td></tr>"
-                 "<tr><td>Focus (cost or differentiation)</td><td>Serves one segment better than broad rivals</td><td>A narrow product range, a buyer niche or a region; cost or uniqueness inside it</td><td>Ikea, Rolls-Royce</td></tr>"
-                 "<tr><td>Stuck in the middle</td><td>Neither</td><td>A choice: cut cost or justify a premium</td><td>Firms that copy both without leading either</td></tr>"
-                 "</tbody></table></div>",
+            how=["To use the framework in a case, name the strategy and prove it with the two comparisons it rests on: the firm's price against its "
+                 "rivals' and its unit cost against theirs. Then trace where the gap is built in the value chain (6.2.1) and test whether it survives "
+                 "the five forces (6.3.1)."],
+            case=dict(name="Starbucks", ctx=[
+                "Starbucks sells coffee as an experience: the café as a “third place” between home and work, arabica beans it roasts itself, drinks "
+                "made to order by trained baristas, its own stores in busy locations and a loyalty app. Its rivals occupy the other squares of Porter's "
+                "grid: McDonald's brought espresso drinks to fast-food prices with McCafé, supermarkets sell capsules for home, and specialty roasters "
+                "serve connoisseurs. The case turns on one question, whether customers will keep paying the premium. Starbucks answered McCafé without "
+                "cutting its own prices: it sold a cheaper second brand, Seattle's Best, through Burger King and Subway, and in 2008 it closed its US "
+                "stores for an afternoon to retrain its baristas. The euros per cup below are illustrative, chosen to make each point of the theory visible."]),
+            figs=[
+                dict(case=True, t="Placing the case on the grid: Starbucks is the broad differentiator of the coffee market", fig=B.ex_grid("en"),
+                     cap="The coffee market on Porter's grid: positions read from the case, not market shares.",
+                     side=["Starbucks wins on uniqueness across the mass market, not in a niche; the mid-market chains match neither McCafé's cost nor Starbucks' premium."]),
+                dict(case=True, t="Two levers: McCafé wins with its cost, Starbucks with its price", fig=B.ex_levers("en"),
+                     cap="Price, unit cost and margin per cup for the four players (illustrative euros).",
+                     side=["McCafé earns with the grey part, €0.40 below the average cost; Starbucks with the height, €1.00 above the average price. The mid-market chain has neither gap."]),
+                dict(case=True, t="Cost leadership: McCafé charges less than the average café and still earns more", fig=B.ex_cost("en"),
+                     cap="Where McCafé's €0.40 cost gap per cup comes from (illustrative split).",
+                     side=["Each saving is a cost driver of the value chain (6.2.1). A cost 19% below the average pays for a price 8% below it and still leaves more margin."]),
+                dict(case=True, t="Differentiation: Starbucks' premium (+€1.20) is larger than what its uniqueness costs (+€1.10)", fig=B.ex_premium("en"),
+                     cap="One cup at McCafé and at Starbucks: the extra cost of each source of uniqueness against the premium (illustrative).",
+                     side=["The premium over the cost leader must exceed the extra cost of uniqueness. The cushion is thin, so Starbucks defends the experience, not the price."]),
+                dict(case=True, t="Stuck in the middle: a 12% price cut sinks the mid-market chain, not McCafé or Starbucks", fig=B.ex_price_war("en"),
+                     cap="Margins per cup when McCafé and supermarket capsules force a 12% price cut (worked example 1 of this unit uses the same figures).",
+                     side=["The leader's cost gap and the differentiator's loyal buyers absorb the cut; the chain in the middle has neither (buyer power, 3.3.1)."]),
+            ],
+            trap="Focus is not a third way to make money, and a high price is not differentiation: if buyers do not perceive the extra value, the firm "
+                 "is on Bowman's route 6 (6.4.1), charging more for the same.",
             sm=["<b>Margin = price − cost</b>: cost leaders win on cost, differentiators on price; stuck in the middle wins on neither.",
                 "Prove the strategy with two comparisons: price against rivals and cost against rivals. Starbucks = broad differentiation."],
             rule="Choose cost or differentiation, broad or narrow, and prove it with price and cost against rivals.",
@@ -746,51 +390,82 @@ CHAPTERS = [
         steps=[dict(
             id="u6-sources",
             title="Cost drivers and uniqueness drivers along the value chain",
-            kp="Each activity of the value chain (cadena de valor, Unit 4) can be run to <b>lower cost</b> or to <b>add uniqueness</b>. A cost leader "
-               "manages the whole chain for low cost (scale, the experience curve, cheap locations, simple designs); a differentiator spends where "
-               "the customer notices it (better inputs, fewer defects, image, service) and controls cost everywhere else.",
-            fig=fig_sources(),
-            ft="Cost and uniqueness drivers in each activity",
-            side=["Read each column down: how a cost leader runs the activity (blue), how a differentiator runs it (purple), what Starbucks does.",
-                  "The value chain itself, primary and support activities, is in 4.2.1.",
-                  "A differentiator still controls cost in the activities customers do not see."],
-            figs=[dict(t="The calculation: the 80% experience curve", fig=calc_experience(),
-                       cap="Our firm at 10,000 units and a rival at 40,000 on the same 80% curve (worked example 3): each doubling of output cuts unit cost by 20%.",
-                       side=["Each step to the right doubles cumulative output; each step down is −20% of unit cost on an 80% curve.",
-                             "Volume is the cost driver: the leader's advantage grows as long as it keeps the larger share.",
-                             "Same logic as the BCG matrix (4.5.1), where relative share stands in for relative cost."]),
-                  dict(t="The calculation: does the premium pay for itself?", fig=calc_premium(),
-                       cap="A café spends €0.60 more per cup on beans, baristas and store and charges €1.20 more (worked example 2).",
-                       side=["The premium must exceed the extra cost of uniqueness: here €1.20 against €0.60 a cup.",
-                             "The break-even volume is the cushion: profit holds even if 43% of the cups are lost (break-even, 5.2.1).",
-                             "Then check perception: if buyers see only a higher price, the café is on Bowman's route 6 (6.4.1)."])],
-            cap="For each primary activity: how a cost leader lowers cost (blue, top), how a differentiator adds uniqueness (purple) and what "
-                "Starbucks does (orange). Support activities feed both strategies.",
-            how=[
-                "Read the figure top to bottom: for each primary activity the blue box is how a cost leader cuts cost and the purple box is how a "
-                "differentiator adds value. Support activities matter too: a flat structure and simple information systems cut overheads; R&D, "
-                "quality incentives and training feed uniqueness.",
-                "The strongest cost driver in manufacturing is the <b>experience curve</b> (efecto experiencia, mini figure): with an 80% curve each "
-                "doubling of cumulative volume cuts unit cost by 20%. If the cost is €100 at 1,000 units, it is €80 at 2,000, €64 at 4,000 and €51 at "
-                "8,000. The firm with the most volume has the lowest cost, which is why cost leaders chase share, and why overdoing it is a risk "
-                "(growth for share's sake, rigid standard products, blindness to changes in demand).",
-                "Digital technology adds levers to the three strategies. Cost: lower transaction costs (no paper, no sales calls) and "
-                "disintermediation (no intermediaries, no permanent shop). Differentiation: mass customisation and customers who take part in "
-                "the design. Focus: a small firm can reach a scattered niche online and react quickly through social media.",
-                "In the case, answer “where does the advantage come from?” activity by activity with case evidence. Starbucks: only arabica "
-                "beans (inbound), its own roasting and drinks made to order (operations), company-operated stores in busy locations (outbound), "
-                "the store and the Rewards app as its marketing, and trained baristas (service). Then check that the premium pays: if better beans "
-                "and baristas add €0.60 per cup and the price rises €1.20, the strategy works only if volume does not fall too much (worked example 2).",
+            kp="A generic strategy says where the firm wants to stand; the <b>value chain</b> (cadena de valor, 4.2.1) shows where the advantage is "
+               "actually built. Every activity can be run to <b>lower its cost</b> or to <b>add uniqueness</b> the buyer pays for, and the firm's cost "
+               "gap or premium is the sum of those choices, activity by activity. Proving an advantage in a case means pointing to the activities "
+               "that create it.",
+            fig=B.fig_chain("en"),
+            ft="Cost drivers and uniqueness drivers in each value-chain activity",
+            side=["Each column is one primary activity: above it, how a cost leader lowers its cost; below, how a differentiator makes it unique. "
+                  "The firm chooses column by column."],
+            cap="Porter's value chain with the two kinds of driver in each primary activity and in the support activities, drawn without a company.",
+            pts=[
+                ("The chain locates the advantage", "The generic strategy (6.1.1) names the gap a firm wants, a lower cost or a higher price; the value "
+                 "chain (4.2.1) shows where that gap is built. Each of the five primary and four support activities has a cost and can add something "
+                 "the buyer values, and the margin is what buyers pay minus the cost of all of them. A cost gap or a premium is therefore the sum of "
+                 "many small differences, activity by activity, which is how a claimed advantage is proved rather than asserted. It is also why a "
+                 "well-built advantage is hard to copy: a rival must match a whole system of activities that fit together, not one trick (VRIO, 4.3.1)."),
+                ("Cost drivers", "A cost driver is a structural factor that sets the cost of an activity: scale, which spreads fixed costs and buys on "
+                 "better terms; capacity utilisation; location, near cheap inputs or in a dense network; the design of the product and the process, "
+                 "with fewer parts, steps and options; and lean overheads. The cost leader runs every activity against these drivers, which is why it "
+                 "accepts a narrower, more standard offer: each option it removes is a cost it no longer carries. A driver creates an advantage only if "
+                 "rivals cannot reach it as easily; buying power that every large rival also has is parity, not leadership."),
+                ("The experience curve", "The strongest cost driver in many industries is learning: workers, processes and suppliers improve with "
+                 "cumulative output. On an 80% curve every doubling of cumulative volume cuts unit cost by 20%, so €100 at 1,000 units becomes €80 at "
+                 "2,000, €64 at 4,000 and €51 at 8,000. The firm with the largest cumulative volume has the lowest cost, which is why cost leaders chase "
+                 "share and why the BCG matrix (4.5.1) uses relative share as a proxy for relative cost. The curve stops protecting when technology "
+                 "changes, because the new process starts a new curve and old experience is worth little, and when the race for volume makes the firm "
+                 "too rigid to follow demand."),
+                ("Uniqueness drivers", "A uniqueness driver is what makes an activity worth more to the buyer: better inputs, fewer defects, features "
+                 "rivals lack, image, the right location, faster or more personal service. Together with efficiency, the cost side, they make up "
+                 "the four building blocks of advantage: efficiency, quality, innovation and responsiveness to customers. A differentiator spends on the drivers the buyer "
+                 "can see and will pay for, and the test is the one of 6.1.1: the premium they earn must exceed what they cost. Uniqueness built in "
+                 "several activities that reinforce one another lasts longer than a single feature, which a rival can copy in a season."),
+                ("Linkages and trade-offs", "Activities are linked, so a choice in one changes the cost or the value of another, and the same activity "
+                 "can be run for low cost or for uniqueness but rarely for both. This is why a differentiator still controls cost, but only in the "
+                 "activities the buyer does not notice, and why a cost leader cannot cut quality below what buyers accept as comparable. The dangerous "
+                 "move is a saving in a visible activity: it lowers the unit cost but removes part of what justified the premium. It must be tested "
+                 "like a price rise, against the share of buyers the firm can afford to lose (break-even, 5.2.1)."),
+                ("Digital levers", "Digital technology adds levers to the three strategies. For cost, it cuts transaction costs, with orders and payments "
+                 "that need no staff, and removes intermediaries. For differentiation, it allows mass customisation and personal offers built on customer "
+                 "data. For focus, it lets a small firm reach a scattered niche online and answer it quickly. Because any rival can buy the same tools, a "
+                 "digital lever rarely creates an advantage on its own: it creates one when it reinforces the activities the strategy already rests on, "
+                 "and it can erode one when its speed crowds out the experience buyers paid for."),
             ],
-            trap="Do not recite the value chain in general: tie each activity to the strategy with a case fact. A differentiator still has to "
-                 "control cost in the activities customers do not see, and a cost leader cannot cut quality below what customers accept.",
-            more='<div class="tbl"><table><thead><tr><th>Generic strategy</th><th>Digital lever</th><th>Example of the logic</th></tr></thead><tbody>'
-                 "<tr><td>Cost leadership</td><td>Lower transaction costs; disintermediation; lower search costs</td><td>Selling online without shops or sales calls</td></tr>"
-                 "<tr><td>Differentiation</td><td>Mass customisation; customers co-design; cost parity with a unique experience</td><td>Configuring your own product online</td></tr>"
-                 "<tr><td>Focus</td><td>Reach a scattered niche; social media to hear and answer customers fast</td><td>A small brand selling worldwide to one community</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Cost drivers: scale, the experience curve (−20% per doubling on an 80% curve), location, simple design, lean overheads, disintermediation.",
-                "Uniqueness drivers: better inputs, few defects, innovation, image, service, mass customisation. Starbucks: arabica, own roasting, stores, baristas, app."],
+            how=["In a case answer, do not recite the nine activities. Start from the strategy named in 6.1.1 and take the three or four activities "
+                 "where the case gives evidence: say whether the firm lowers cost or adds uniqueness there, with the fact that shows it. Then look for a "
+                 "linkage, a saving that touches what the buyer sees, and test it with numbers."],
+            case=dict(name="Starbucks", ctx=[
+                "Starbucks' premium is not one feature but a chain of choices. It buys only arabica beans under its own ethical-sourcing standards, "
+                "roasts them in its own plants, has trained baristas make each drink to order, runs most of its US stores itself instead of franchising "
+                "them, and has historically spent little on advertising, letting the stores, the cups and later its Rewards app carry the brand. All of "
+                "this costs money, so the rest of the chain has to be run for cost. In February 2007 Howard Schultz warned in an internal memo that some "
+                "efficiency moves, such as automatic espresso machines that hid the barista and sealed bags that kept the aroma of coffee out of the "
+                "store, were turning the experience into a commodity; a year later, back as CEO, he closed the US stores for three hours to retrain the "
+                "baristas. The euros per cup are illustrative and the same as in 6.1.1."]),
+            figs=[
+                dict(t="The calculation: the 80% experience curve", fig=calc_experience(),
+                     cap="Our firm at 10,000 units and a rival at 40,000 on the same 80% curve (worked example 3): each doubling of output cuts unit cost by 20%.",
+                     side=["Each step right doubles cumulative output and cuts unit cost by 20%; the rival with four times our volume is already 36% "
+                           "cheaper (worked example 3)."]),
+                dict(case=True, t="Uniqueness drivers: Starbucks adds €1.10 a cup in beans, stores and baristas, and saves where buyers do not look",
+                     fig=B.ex_chain("en"),
+                     cap="Starbucks' five primary activities: where it controls cost (blue) and where it builds uniqueness (purple), with the extra cost "
+                         "per cup of 6.1.1 (illustrative).",
+                     side=["The premium is built where the customer sees it, the cup, the store, the barista; buying, roasting and advertising are run "
+                           "for cost, out of sight."]),
+                dict(case=True, t="Linkages: automatic machines cut Starbucks' cost but hid the barista, a saving that can cost more than it saves",
+                     fig=B.ex_linkage("en"),
+                     cap="One change in operations with two opposite effects, from Howard Schultz's 2007 memo; the calculation is illustrative.",
+                     side=["A saving the buyer can see is tested like a price rise: at a margin of €0.80 instead of €0.70, losing more than one cup in "
+                           "eight leaves profit lower."]),
+            ],
+            trap="Do not recite the value chain in general: tie each activity to the strategy with a case fact. And a saving is not automatically "
+                 "good news for a differentiator: a cut the buyer can see is a cut in the premium, just as a cost leader cannot cut quality below "
+                 "what buyers accept.",
+            sm=["Cost drivers: scale, the experience curve (−20% per doubling on an 80% curve), location, simple design, lean overheads. Uniqueness "
+                "drivers: inputs, quality, innovation, image, service.",
+                "Starbucks: €1.10 of extra cost a cup in beans, stores and baristas; a saving the buyer sees (automatic machines, 2007) is tested like a price rise."],
             rule="Every claimed advantage must point to an activity of the value chain and a case fact.",
         )],
     ),
@@ -802,45 +477,69 @@ CHAPTERS = [
         steps=[dict(
             id="u6-risks",
             title="How each generic strategy defends, and how it fails",
-            kp="The test of a generic strategy is whether it protects the margin from Porter's <b>five forces</b> (5 fuerzas, Unit 3). Cost leadership "
-               "protects through <b>price</b>: it survives price wars and resists strong buyers. Differentiation protects through <b>loyalty</b>: "
-               "fewer real alternatives, higher entry barriers, room in the margin. Focus borrows either defence inside its niche. Each also has "
-               "its own risks (desventajas).",
-            fig=fig_risks(),
-            ft="Each generic strategy against the five forces",
-            side=["Read across a row: how each strategy defends against one force. The red row is how each strategy typically fails.",
-                  "The forces and what drives each one are in 3.3.1.",
-                  "In the exam: one sentence per force, then the main risk with a case fact."],
-            figs=[dict(t="The calculation: buyers squeeze the price of a cup", fig=calc_squeeze(),
-                       cap="Buyers push the price from €2.50 to €2.20: green is the margin left, red a loss. Cost figures are illustrative.",
-                       side=["Buyers can push the price only to what the most efficient rivals can bear; the cost leader stays above water.",
-                             "Stuck in the middle is the first to lose money when any force tightens.",
-                             "The differentiator's margin absorbs a supplier shock, or loyal buyers accept the pass-through."]),
-                  dict(t="Starbucks against the five forces", fig=fig_sbux_forces(),
-                       cap="The course case of module 4: the experience holds back entrants, suppliers and buyers; imitation and substitutes press on the premium.",
-                       side=["Green: forces the differentiation holds back. Orange: forces that put the premium under pressure.",
-                             "The weak spots, imitation and substitutes, are exactly the differentiation risks in the red row of the main grid.",
-                             "Same method as the five forces of the McDonald's case (3.3.1), applied to one firm's strategy."])],
-            cap="How each generic strategy defends against each force (white cells) and how each typically fails (red row).",
-            how=[
-                "Work force by force with numbers. Suppose strong buyers push the price of a cup from €2.50 to €2.20. The average firm (cost €2.10) "
-                "keeps €0.10, the cost leader (cost €1.70) keeps €0.50 and still earns money when rivals cannot. Buyers can only push the price down "
-                "to the cost of the next most efficient rival, which protects the leader.",
-                "A differentiator with a €0.70 margin can absorb a €0.20 rise in the price of coffee beans and still earn €0.50, or pass it on, "
-                "because loyal customers have no equivalent alternative. Loyalty is also a barrier to entry and weakens substitutes.",
-                "The bottom row is where strategies fail. Cost leadership: dependence on one input or one activity, easy imitation, a technology "
-                "that makes the accumulated experience worthless, rigidity from standardisation. Differentiation: uniqueness customers do not value, "
-                "too much of it, a premium that is too high, copies and fakes, a brand diluted by line extensions, or a gap between how buyers and "
-                "sellers see the difference. Focus: the cost edge erodes in a small segment, rivals imitate, or the niche is too narrow.",
-                "In the exam, after naming the strategy, test it in one sentence per force and finish with the main risk. Starbucks shows both "
-                "sides: its experience creates loyalty and a premium, but fast-food chains copied espresso drinks at lower prices (McDonald's McCafé), "
-                "and in 2008 Starbucks closed its US stores for three hours to retrain baristas, defending the experience that justifies the premium.",
+            kp="A generic strategy is an advantage only if it protects the margin from Porter's <b>five forces</b> (5 fuerzas, 3.3.1): rivals, "
+               "entrants, buyers, suppliers and substitutes each try to take part of it. Cost leadership defends through <b>price</b>, "
+               "differentiation through <b>loyalty</b>, and focus through its fit with one segment. Testing the strategy force by force, and naming "
+               "the way it typically fails (its desventajas), is how you judge whether the advantage will last.",
+            fig=B.fig_shields("en"),
+            ft="Each generic strategy against the five forces, and how it fails",
+            side=["Read a row to see how each strategy defends against one force; the red row shows how each one typically fails, usually through "
+                  "the force it defends worst."],
+            cap="How cost leadership, differentiation and focus defend the margin against each force (white cells), and their typical risks (red row).",
+            pts=[
+                ("Cost leadership defends through price", "The cost leader can set its price at a level where rivals stop making money and still earn "
+                 "a margin, so a price war hurts the others first. Buyers can push its price down only to the cost of the next most efficient rival, "
+                 "which leaves the leader's gap intact; scale and experience are a cost barrier entrants must climb before they earn anything; and a "
+                 "low cost leaves room to absorb a rise in input prices. Substitutes pull less because its price is already low. Every one of these "
+                 "defences lasts exactly as long as the cost gap does."),
+                ("Differentiation defends through loyalty", "Buyers who value something unique have fewer real alternatives, so they compare prices "
+                 "less, which softens rivalry and buyer power at once. Brand loyalty is a barrier that entrants must pay to overcome, and the higher "
+                 "margin leaves room to absorb a supplier's price rise or to pass it on. The defence lives in the buyer's perception: it holds only "
+                 "while buyers see the difference, which is why a differentiator under attack defends the experience rather than cutting its price."),
+                ("Focus defends through fit", "A focused firm serves one segment better than broad rivals because its whole value chain is built for "
+                 "that buyer. Inside the niche it borrows one of the two defences, a lower cost or a uniqueness the segment pays for, and its "
+                 "specialised knowledge deters entrants. Its weak spot is size: small volumes buy on worse terms from suppliers, so the margin must "
+                 "come from the fit, not from scale."),
+                ("Risks of cost leadership", "A cost lead fails in typical ways: rivals copy the process or reach the same scale; the input it depends "
+                 "on gets dearer, such as energy or labour in one country; a new technology starts a new experience curve and makes the old one "
+                 "worthless; and the drive for volume and standard products makes the firm too rigid to see that buyers now want something else. A "
+                 "lead built on one cheap input is the most fragile of all."),
+                ("Risks of differentiation", "Uniqueness fails when buyers stop valuing it or get more of it than they want, when the premium grows "
+                 "larger than the difference they perceive (a recession makes this sudden), when rivals copy the visible features at a lower price, "
+                 "and when line extensions or rapid growth dilute the brand. Imitation and substitutes usually breach the defence first, because they "
+                 "give the buyer most of the value for less. Then the test of 6.1.1 fails: the premium shrinks below the extra cost of uniqueness, and "
+                 "the differentiator earns less per unit than the cost leader."),
+                ("Risks of focus", "A focused firm loses when its cost edge erodes because the segment is too small to give scale, when broad rivals "
+                 "adapt their offer to the niche, when new focused entrants split the segment further, or when the niche itself shrinks. Its defence is "
+                 "narrower than a broad strategy's and must be renewed as the segment changes."),
             ],
-            trap="Do not say a strategy is good in general: it is good against specific forces. And a cost advantage built on one cheap input "
-                 "(energy, labour in one country) is fragile: if that input rises, the advantage disappears.",
-            sm=["<b>Cost</b> defends through price: survives price wars, resists buyers, scale is an entry barrier. <b>Differentiation</b> through "
-                "loyalty: fewer alternatives, room in the margin.",
-                "Risks: imitation, dearer inputs, obsolete experience (cost); premium too high, uniqueness not valued, brand dilution (differentiation); niche too small (focus)."],
+            how=["In a case, take the strategy named in 6.1.1 and write one sentence per force: does the strategy hold it back, and with which fact? "
+                 "Then name the main risk, the force most likely to breach the defence, and put a number on it: how much margin is lost if that force tightens."],
+            case=dict(name="Starbucks", ctx=[
+                "Every force has tested Starbucks' differentiation. Rivals copied the core product: Dunkin' added espresso drinks in the 2000s and "
+                "McDonald's rolled out McCafé espresso drinks across the US in 2008 and 2009, at lower prices. Substitutes grew at home with capsule and "
+                "pod machines, and Starbucks answered by selling its own coffee for home: VIA instant coffee from 2009 and K-Cup pods from 2011. The 2008 "
+                "recession then made the premium look too high, just when fast growth had stretched the brand. Entrants, buyers and suppliers, by "
+                "contrast, have rarely squeezed it: the brand and the store network are hard to match, millions of individual customers have little "
+                "power, and the margin absorbs rises in the price of arabica. The euros per cup are illustrative and the same as in 6.1.1."]),
+            figs=[
+                dict(case=True, t="Differentiation against the five forces: Starbucks holds back entrants, buyers and suppliers; rivals and substitutes "
+                                  "press on its premium", fig=B.ex_forces("en"),
+                     cap="The five forces applied to Starbucks' differentiation, with a fact from the case and a verdict for each force.",
+                     side=["The two orange rows are where buyers found most of the value for less: imitation and substitutes, the two risks a "
+                           "differentiator must watch."]),
+                dict(case=True, t="Risk of imitation: if copies shrink Starbucks' premium below €1.10, it earns less per cup than McCafé",
+                     fig=B.ex_imitation("en"),
+                     cap="Starbucks' margin per cup against the premium it can charge over McCafé, with the per-cup figures of 6.1.1 (illustrative).",
+                     side=["Each 10 cents of premium lost is a seventh of Starbucks' margin. That is why it answered McCafé by retraining baristas, "
+                           "not by cutting its price."]),
+            ],
+            trap="Do not call a strategy good in general: it is good against specific forces, and the risk to name is the force most likely to "
+                 "breach it. A cost lead built on one cheap input, or a premium that rests on features rivals can copy, is fragile.",
+            sm=["<b>Cost</b> defends through price (survives price wars, resists buyers, scale deters entry); <b>differentiation</b> through loyalty "
+                "(fewer alternatives, room in the margin); <b>focus</b> through fit.",
+                "Risks: imitation, dearer inputs, obsolete experience (cost); premium too high, copies, dilution (differentiation); niche too small "
+                "(focus). Starbucks: a premium under €1.10 over McCafé no longer pays."],
             rule="Test the strategy force by force, then name its main risk with a case fact.",
         )],
     ),
@@ -852,35 +551,69 @@ CHAPTERS = [
         steps=[dict(
             id="u6-bowman",
             title="Eight routes on the strategy clock",
-            kp="Bowman's strategy clock (reloj estratégico) places each strategy by the <b>price</b> the customer pays and the <b>added value</b> "
-               "the customer perceives. Routes 1 and 2 are price-based, route 3 (hybrid) gives more value for less, routes 4 and 5 are "
-               "differentiation, and routes 6, 7 and 8, a higher price or a lower value with nothing in return, usually fail.",
-            fig=fig_bowman(),
-            ft="Bowman's clock: eight routes from price and value",
-            side=["Arrows leave the centre, the market average: up means more perceived value, right means a higher price.",
-                  "Routes 1 to 5 can work; the shaded quarter (6, 7, 8) charges more or gives less with nothing in return.",
-                  "Porter's grid (6.1.1) starts from the firm's cost; the clock looks through the customer's eyes."],
-            figs=[dict(t="The calculation: value for money of four rivals", fig=calc_value_for_money(),
-                       cap="Four rivals placed with price and perceived-value indices, market = 100 (worked example 4); the ratio says who gains share.",
-                       side=["Divide the perceived value index by the price index: above 1 the customer gets more than they pay for.",
-                             "Points above the dashed diagonal gain share; points below it lose share.",
-                             "Full working in worked example 4 (6.7.1)."])],
-            cap="The clock: price on the horizontal axis, perceived added value on the vertical one; the shaded quarter holds the routes that "
-                "usually fail. Right: each route with an example.",
-            how=[
-                "The clock looks at Porter's grid from the customer's side: what matters is not your cost but price relative to perceived value. "
-                "With indices where the market average is 100 on both, a hybrid at price 90 and value 110 is clearly better value (ratio 1.22); a firm "
-                "at price 115 and value 100 (route 6) loses share unless rivals raise prices too (ratio 0.87).",
-                "The hybrid route is the combination Porter warned against, but it works when the low cost comes from scale or a smart business "
-                "model: Ikea offers design at a low price because customers pick, carry and assemble the furniture themselves.",
-                "In the exam, place the company and its rivals on the clock with case data (price index, quality ratings, reviews, market share "
-                "trend) and argue the move. A premium brand losing share to cheaper copies is drifting from route 4 towards route 6 if its perceived "
-                "value does not keep up. Starbucks sits on route 4: a higher price justified by a better perceived product and experience.",
+            kp="Bowman's strategy clock (reloj estratégico) looks at competitive strategy through the buyer's eyes. Buyers compare two things, the "
+               "<b>price</b> they pay and the <b>added value</b> they perceive, against the market average, and the eight directions in which a firm "
+               "can move away from that average are eight routes: price-based, hybrid, differentiation and three that usually fail. Where Porter's "
+               "grid (6.1.1) starts from the firm's cost, the clock starts from the buyer's perception.",
+            fig=B.fig_clock("en"),
+            ft="Bowman's clock: eight routes from price and perceived value",
+            side=["Each route is a direction away from the market average: up is more perceived value, right a higher price. Routes 6, 7 and 8 "
+                  "charge more or give less for nothing."],
+            cap="The strategy clock: price on the horizontal axis, perceived added value on the vertical one; the shaded quarter holds the routes "
+                "that usually fail.",
+            pts=[
+                ("Two axes, judged by the buyer", "The clock measures price and perceived added value relative to the market average, as the buyer "
+                 "sees them. Perceived value is what the buyer believes it gets, quality, image, service, convenience, and it can differ from the real "
+                 "quality or from the cost of providing it. A route is a direction of movement away from the average, and a position lasts only while "
+                 "rivals stay where they are: when they move, the average moves with them."),
+                ("Price-based routes (1 and 2)", "Route 1, no frills, offers a basic product at the lowest price to the buyers who decide on price "
+                 "alone; route 2 offers about the same perceived value as rivals at a lower price. Both need a cost structure that pays for the low "
+                 "price, so they rest on cost leadership (6.1.1): a firm on route 2 without the lowest cost starts a price war it cannot win, because "
+                 "rivals can follow and nothing in the value keeps buyers loyal."),
+                ("The hybrid route (3)", "Route 3 offers more perceived value at a lower price, the combination Porter warned against. It works when "
+                 "the business model delivers both at once, so that the low cost and the extra value come from the same choices, for instance buyers "
+                 "doing part of the work, or scale concentrated on the few things buyers value most. It is the route of the challengers that gain "
+                 "share fastest, and the hardest for incumbents to answer."),
+                ("Differentiation routes (4 and 5)", "Route 4 offers more perceived value at a similar or higher price to the broad market; route 5 "
+                 "offers much more value to one segment at a clear premium, the differentiation focus of 6.1.1. Both work only while the value gap "
+                 "the buyer perceives is at least as large as the price gap. The firm must keep renewing what makes it different: when rivals copy it, "
+                 "or the firm itself dilutes it, it slides towards route 6 without touching its price."),
+                ("Failure routes (6, 7 and 8)", "Route 6 raises the price with no extra value, which works only if rivals raise theirs too; route 7 "
+                 "raises the price and lowers the value, which only a monopoly can sustain; route 8 cuts the value at the same price and loses share "
+                 "as soon as buyers notice. Firms rarely choose these routes. They drift into them when their perceived value falls behind, through "
+                 "imitation, a diluted brand or neglected quality, which is why the clock is read over time, not once."),
+                ("Value for money", "To place firms with numbers, build indices with the market average at 100 for both price and perceived value, "
+                 "and divide value by price. Above 1 the buyer gets more than it pays for and the firm should gain share; below 1 it is in or near the "
+                 "failure zone. The ratio links the clock to Porter's test: a differentiator's price index can be well above 100 as long as its value "
+                 "index is higher still."),
             ],
-            trap="Bowman uses <b>perceived</b> value, not real quality or cost: a product can be better made and still sit on route 8 if customers "
-                 "do not notice. And route 1 (no frills) is a valid strategy for price-sensitive buyers, not a failure.",
-            sm=["Two axes: price and perceived added value. Routes 1–2 price, 3 hybrid, 4–5 differentiation; 6, 7 and 8 fail.",
-                "Place the company and each rival with indices (market = 100) and say which way it is drifting."],
+            how=["In a case, place the company and two or three rivals on the clock with indices built from case data (price lists, ratings, reviews, "
+                 "share trends), compute value for money for each, and say which way each one is drifting. A firm losing share at an unchanged price "
+                 "is usually sliding towards route 6 or 8: the remedy is to restore perceived value or to cut the price."],
+            case=dict(name="Starbucks", ctx=[
+                "Seen from the customer's side, the coffee market spreads around the clock. Supermarket capsules give the cheapest cup at home, "
+                "McDonald's sells espresso drinks under the McCafé brand at fast-food prices, mid-market chains charge about the average price for an "
+                "ordinary experience, Starbucks charges a clear premium for its experience, and specialty roasters charge more again for single-origin "
+                "coffee. In 2007 and 2008 Starbucks' own position moved: Howard Schultz warned that the experience was being diluted, McCafé narrowed "
+                "the gap at a lower price, and in the recession Starbucks' US comparable sales fell. Prices come from 6.1.1, with the average café's "
+                "€2.50 as 100; the perceived-value scores are illustrative."]),
+            figs=[
+                dict(case=True, t="Placing the case on the clock: Starbucks takes route 4, McCafé route 2, and the mid-market chains slide to route 8",
+                     fig=B.ex_clock("en"),
+                     cap="The coffee market on Bowman's clock, read from the buyer's side: the same players as in 6.1.1, each on the route the case suggests.",
+                     side=["The same players as on Porter's grid, seen by the buyer: each is a direction away from the average cup, and only the "
+                           "mid-market chains point into the shaded quarter."]),
+                dict(case=True, t="Value for money: Starbucks' ratio fell from 1.07 to 0.93 as its experience was diluted, a drift from route 4 "
+                                  "towards route 6", fig=B.ex_vfm("en"),
+                     cap="Price and perceived-value indices with the average café at 100; prices from 6.1.1, value scores illustrative (worked "
+                         "example 4 uses the same method).",
+                     side=["The price index did not move, the value index did: a differentiator can drift into the failure zone without touching "
+                           "its price, so the remedy is to rebuild value."]),
+            ],
+            trap="Bowman uses <b>perceived</b> value, not real quality or cost: a better-made product sits on route 8 if buyers do not notice. And "
+                 "route 1 is a valid strategy for price-sensitive buyers, not a failure; the failure routes are 6, 7 and 8.",
+            sm=["Two axes, as the buyer sees them: price and perceived value. Routes 1–2 price, 3 hybrid, 4–5 differentiation; 6, 7 and 8 fail.",
+                "Value for money = value index / price index (market = 100). Starbucks 150 / 140 = 1.07 on route 4; diluted to 130, 0.93, drifting to route 6."],
             rule="What counts is price relative to perceived value, as the customer sees it.",
         )],
     ),
@@ -892,49 +625,66 @@ CHAPTERS = [
         steps=[dict(
             id="u6-blue-ocean",
             title="The strategy canvas and the four actions (ERRC)",
-            kp="A red ocean is an existing market where firms fight for share on the same factors. A <b>blue ocean</b> (océano azul, Kim and "
-               "Mauborgne) creates new demand through <b>value innovation</b>: lower cost and higher buyer value at the same time. The tools are the "
-               "<b>strategy canvas</b> (lienzo estratégico: each player's value curve across the factors the industry competes on) and the "
-               "<b>four actions</b>: eliminate, reduce, raise, create (ERRC).",
-            fig=fig_blue(),
-            ft="Strategy canvas and ERRC: the Nintendo Wii",
-            side=["Two value curves: rivals (red, dashed) invest in the same factors; the Wii (blue) diverges.",
-                  "ERRC turns the canvas into actions: what is eliminated and reduced pays for what is raised and created.",
-                  "A new curve aimed at non-customers is also a new business model: map it on the canvas of 2.6.1."],
-            figs=[dict(t="The calculation: the gym's new value curve", fig=calc_gym_errc(),
-                       cap="A fictional gym redrawn with ERRC: cost per member falls from €45 to €19, so a €29 price earns a higher margin than €60 did.",
-                       side=["The eliminate and reduce bars pay for what is created, so cost falls while value for the target buyer rises.",
-                             "The margin % rises even at half the price: that is value innovation, not a discount.",
-                             "The hotel version of the same calculation is worked example 5 (6.7.1)."])],
-            cap="The Wii's value curve diverges from its rivals': it falls where they invest (price, power, film playback) and rises where "
-                "nobody offered anything (ease of use, motion, family play). Scores are illustrative.",
-            how=[
-                "Draw the canvas: list the factors the industry competes on along the x-axis, score each player from 0 to 5 and join the dots. When "
-                "all value curves look alike, the industry is a red ocean. A good new curve has <b>focus</b> (it does not invest in every factor), "
-                "<b>divergence</b> (its shape is unlike rivals') and a clear tagline.",
-                "Nintendo's Wii (2006), a course example, shows the logic. Sony and Microsoft competed on graphics power and features for hard-core "
-                "gamers. The Wii eliminated film playback and the hard drive, reduced graphics power and price (about $250 against $300–600 for its "
-                "rivals), raised ease of use and family play, and created motion control. It brought in people who had never played and sold more "
-                "than 100 million consoles.",
-                "Value innovation must show in the numbers: what you eliminate and reduce pays for what you raise and create. In a fictional gym, "
-                "eliminating the pool and the classes saves €18 per member per month, reducing staff and reception saves €12, and 24-hour access "
-                "by app (create) costs €4: cost per member falls from €45 to 45 − 18 − 12 + 4 = €19. At €29 instead of €60 the margin is €10 per "
-                "member (34%, against 15 / 60 = 25% before) and the low price attracts people who never joined a gym.",
-                "In the exam, a blue ocean question asks you to propose a new curve: draw a small canvas with the company and two rivals, fill the "
-                "ERRC grid with case items, check that cost falls, and name the new customers. Look for them among three tiers of non-customers: "
-                "those about to leave the industry, those who refuse it and those it has never considered. Starbucks is often cited for turning a "
-                "commodity, coffee, into an experience, the third place, that people pay more for.",
+            kp="A <b>red ocean</b> is an existing market where rivals fight for the same buyers on the same factors, so one firm's gain is another's "
+               "loss. A <b>blue ocean</b> (océano azul, Kim and Mauborgne) is new market space created by <b>value innovation</b>: a lower cost and a "
+               "higher value for the buyer at the same time, which makes the competition irrelevant for a while. The tools are the <b>strategy "
+               "canvas</b> (lienzo estratégico) and the <b>four actions</b>: eliminate, reduce, raise, create (ERRC).",
+            fig=B.fig_canvas("en"),
+            ft="The strategy canvas and the four actions (ERRC)",
+            side=["The red curve is the industry's, where rivals look alike; the new curve drops what buyers value little and adds what nobody "
+                  "offers, and ERRC lists those four moves."],
+            cap="A schematic canvas, scores 0 to 5 on the factors an industry competes on, and the four actions that turn the industry's curve into a new one.",
+            pts=[
+                ("Red ocean and value innovation", "In a red ocean the factors of competition are given, so each firm trades more value at a higher "
+                 "cost against a lower cost with less value, Porter's choice of 6.1.1, and every gain in share is a rival's loss. Value innovation "
+                 "breaks the trade-off by changing the factors themselves: by dropping what buyers value little, the firm saves enough to pay for what "
+                 "they value a lot. The aim is not to beat rivals on their curve but to draw a different one that brings in new demand and makes the "
+                 "comparison with rivals irrelevant for a while."),
+                ("The strategy canvas", "The canvas lists on its horizontal axis the factors the industry competes on, price included, and scores each "
+                 "player's offer on each factor; joining the scores gives each player's value curve. When the main rivals' curves have the same shape, "
+                 "the industry is a red ocean that competes on degree, not on kind. A strong new curve has focus, because it does not invest in every "
+                 "factor, divergence, because its shape differs from rivals', and a tagline that sums it up in a few words."),
+                ("Eliminate and reduce", "These two actions lower the cost structure. Eliminate asks which factors the industry takes for granted "
+                 "should go altogether; reduce asks which should fall well below the industry standard. They target factors that rivals over-deliver "
+                 "because they benchmark each other, not because buyers value them. Without these two actions the new curve is only a differentiation "
+                 "that costs more, inside the same red ocean."),
+                ("Raise and create", "These two actions raise buyer value. Raise asks which factors should rise well above the industry standard; "
+                 "create asks which factors the industry has never offered. They aim at what buyers, and above all non-buyers, would value most and "
+                 "nobody gives them, and they are what pulls new demand into the market. Without them the new curve is only a cheaper copy of the old "
+                 "one, a price war by another name."),
+                ("Non-customers and imitation", "New demand comes from non-customers: those about to leave the industry, those who refuse it, and "
+                 "those it has never considered. Serving them is what makes the ocean blue, because the firm grows without taking share from rivals. "
+                 "The advantage is temporary: once the new curve proves profitable, rivals copy it and the water turns red, so the firm must defend the "
+                 "curve with the tools of 6.3.1 or redraw it again."),
+            ],
+            how=["In a case, draw a small canvas with the company and two rivals on five to eight factors, fill the ERRC grid with items from the "
+                 "case, and prove value innovation with numbers: the cost per unit must fall while the value for the target buyer rises. Name the "
+                 "non-customers the new curve brings in, and estimate how long rivals will take to copy it."],
+            case=dict(name="Starbucks and Luckin in China", ctx=[
+                "Starbucks entered China in 1999 and became the country's leading coffee chain by selling the same experience as in the US, the café "
+                "as a “third place”, at prices well above other drinks. Luckin Coffee, founded in 2017, did not try to beat it on that curve. It took "
+                "orders only through its app, opened small pickup stores and delivery kitchens instead of large cafés, used app coupons to sell well "
+                "below Starbucks' prices, and launched new flavoured drinks at a fast pace. By 2019 it had more stores in China than Starbucks, and in "
+                "2023 its sales there overtook Starbucks'. The road was not smooth: in 2020 it admitted that part of its reported sales had been "
+                "fabricated and was delisted from Nasdaq. The canvas scores and the euros per cup are illustrative; the Starbucks cup is the one of 6.1.1."]),
+            figs=[
+                dict(case=True, t="Strategy canvas: Luckin's curve diverges from Starbucks' exactly where Starbucks invests most, the café and the barista",
+                     fig=B.ex_canvas("en"),
+                     cap="Illustrative scores for Starbucks and Luckin Coffee in China on the factors coffee chains compete on.",
+                     side=["Luckin scores low where Starbucks spends most, seats, large stores and baristas, and high where Starbucks did little: "
+                           "the app, pickup and delivery."]),
+                dict(case=True, t="ERRC: what Luckin eliminated and reduced pays for what it raised and created, at a cost per cup 25% lower",
+                     fig=B.ex_errc("en"),
+                     cap="Luckin's four actions and an illustrative cost per cup built from the split of Starbucks' cost in 6.1.1.",
+                     side=["The cost side is the proof: a curve that only cuts the price with coupons, below cost, is a price war, not value "
+                           "innovation; Luckin lost money in its first years."]),
             ],
             trap="A blue ocean is not plain differentiation: if you only raise and create, cost rises and you are a differentiator in the same red "
-                 "ocean. And blue oceans get copied: in 2010 Sony and Microsoft launched their own motion controllers, and the water turned red again.",
-            more='<div class="tbl"><table><thead><tr><th>Action</th><th>Question to ask</th><th>Effect</th></tr></thead><tbody>'
-                 "<tr><td>Eliminate</td><td>Which factors the industry takes for granted should go?</td><td>Cost ↓</td></tr>"
-                 "<tr><td>Reduce</td><td>Which factors should fall well below the industry standard?</td><td>Cost ↓</td></tr>"
-                 "<tr><td>Raise</td><td>Which factors should rise well above the industry standard?</td><td>Value ↑</td></tr>"
-                 "<tr><td>Create</td><td>Which factors has the industry never offered?</td><td>Value ↑, new demand</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Strategy canvas: factors × score for each player; curves that look alike = red ocean.",
-                "ERRC: eliminate + reduce lower cost, raise + create add value; value innovation needs both. Wii: no film playback, less power, $250, motion control, families."],
+                 "ocean; if you only cut the price, it is a price war. And blue oceans get copied: by 2023 new app-based chains copying Luckin's model "
+                 "had started a price war of their own, and the water turned red again.",
+            sm=["Strategy canvas: factors × scores, one value curve per player; curves alike = red ocean. A new curve needs focus, divergence and a tagline.",
+                "ERRC: eliminate + reduce cut cost, raise + create add value; value innovation needs both. Luckin vs Starbucks in China: no seats, app "
+                "only, cost per cup −25%."],
             rule="Blue ocean = a new value curve where cost falls and buyer value rises at once.",
         )],
     ),
@@ -946,53 +696,77 @@ CHAPTERS = [
         steps=[dict(
             id="u6-life-cycle",
             title="Four stages, four strategies, and the decline matrix",
-            kp="Industries go through four stages of the life cycle (ciclo de vida de la industria): <b>emerging</b>, <b>growth</b>, <b>maturity</b> "
-               "and <b>decline</b>. Generic strategies, the activities that create value and the objectives all change with the stage. In decline "
-               "the choice depends on two things: how favourable the industry's decline is and whether the firm has the strengths to stay.",
-            fig=fig_life(),
-            ft="Four stages of the industry life cycle",
-            side=["The curve is industry sales; dashed lines mark the stages. Under each: its features, the strategy and an example.",
-                  "In maturity growth only comes from rivals' share: cost, service or a profitable segment, or diversify (7.3.1).",
-                  "Netflix appears twice: streaming while it emerged, DVD by mail in decline."],
-            cap="Industry sales over time, with the features and the strategy that fit each stage.",
-            fig2=fig_decline(),
-            ft2="Strategies in decline, and harvesting against selling",
-            side2=["Left: industry structure × the firm's strengths to stay gives four decline strategies.",
-                   "Right: harvest or sell is an NPV comparison (5.4.1): the value today of the remaining cash against the offer."],
-            figs=[dict(t="The calculation: road maps, harvest or sell now?", fig=calc_road_maps(),
-                       cap="A fictional maker of printed road maps losing 25% of sales a year to navigation apps, with a €9m offer on the table (worked example 6).",
-                       side=["First place the firm in the matrix, then let the numbers confirm the cell.",
-                             "Discount each year's cash at 10%, add the asset sale in the last year, and compare with the offer.",
-                             "Full working in worked example 6 (6.7.1)."])],
-            cap2="Left: the decline matrix. Right: harvesting is worth slightly more than a €14m offer if the decline is slow, and much less if it speeds up.",
-            how=[
-                "Emerging industries live with uncertainty: high start-up costs, slow demand and high risk. Three decisions: shape the industry "
-                "(standards, prices) in your favour; choose when to enter, since the first mover gains image, learning, loyalty and the best inputs "
-                "and channels but pays to create the technology and educate customers and may see its investment made obsolete; and manage risk "
-                "(learn from early users, strict finances, flexibility).",
-                "In growth, build a branded, differentiated product and the capacity to follow demand. In maturity, growth only comes from rivals' "
-                "share: build a solid advantage (lower cost, service, the most profitable segment) or change the field: diversify (Unit 7), buy "
-                "rivals or go abroad to extend the cycle. Nintendo renewed a mature console market with the Wii and the Switch; LEGO recovered from "
-                "its early-2000s crisis with licensed themes (Star Wars, Harry Potter, Marvel), video games and films.",
-                "In decline, use the matrix (second figure). Netflix harvested its DVD-by-mail business, running it with little investment until "
-                "2023 while it built streaming. Fujifilm moved its film chemistry into healthcare and advanced materials, while Kodak stayed too "
-                "long in film and filed for bankruptcy in 2012. IBM sold its PC business to Lenovo in 2005, an early exit from a commoditised "
-                "market while it still fetched a good price.",
-                "Harvest or sell is a calculation: if harvesting yields €6m, €5m, €4m and €3m over four years, at 10% its present value is "
-                "5.5 + 4.1 + 3.0 + 2.0 = €14.6m, slightly better than a €14m offer today. If the decline speeds up (6, 4, 2, 0) it falls to €10.3m "
-                "and selling now wins. That is why the course says a quick exit must be early: buyers pay before the decline is obvious.",
+            kp="Industries pass through four stages, <b>emerging</b>, <b>growth</b>, <b>maturity</b> and <b>decline</b> (ciclo de vida de la "
+               "industria), and what wins changes with the stage: the key success factors, the generic strategy, the activities that create value "
+               "and the financial objectives. In decline, the choice between leading, keeping a niche, harvesting and leaving depends on two things: "
+               "how favourable the industry's decline is and whether the firm has the strengths to stay.",
+            fig=B.fig_cycle("en"),
+            ft="The industry life cycle: four stages, four strategies",
+            side=["The curve is the sales of a whole industry; what wins changes from stage to stage. Decline has its own decision, the matrix of "
+                  "the second figure."],
+            cap="Sales of an industry through emerging, growth, maturity and decline, with the features and the strategy that fit each stage.",
+            fig2=B.fig_decline_fw("en"),
+            ft2="Strategies in decline: industry structure × strengths to stay",
+            side2=["The rows ask how kind the decline is, the columns whether the firm can win what is left; the right column gives the signs of a "
+                   "favourable or unfavourable decline."],
+            cap2="The decline matrix and the signs that make a decline favourable or unfavourable; harvest or sell is decided with present values.",
+            pts=[
+                ("Emerging", "The industry is new: start-up costs are high, demand is slow, technology and standards are uncertain, and so is the very "
+                 "shape the industry will take. The firm has three decisions: shape the industry in its favour (standards, prices, the way the product "
+                 "is sold); choose when to enter, as first mover, which gains image, learning and the best inputs and channels but pays to educate "
+                 "buyers, or as follower, which learns from the pioneer's mistakes; and manage risk with strict finances and flexibility."),
+                ("Growth", "Sales grow fast and attract rivals, but there is room for all, so firms compete to win new buyers rather than to take them "
+                 "from each other. It is the stage to build a branded, differentiated offer, to stimulate demand for one's own brand and to finance the "
+                 "capacity and the value chain that follow demand. Share won now is cheap, and it becomes a cost advantage later through the "
+                 "experience curve (6.2.1)."),
+                ("Maturity", "Growth slows to the pace of the economy; capacity exceeds demand, products and processes become standard, buyers are "
+                 "experienced and price-sensitive, and international rivals arrive. Growth now comes only from rivals' share, so profit depends on a "
+                 "solid advantage, lower cost, better service or the most profitable segment, or on changing the field: going abroad, new products, "
+                 "buying rivals or diversifying (Ansoff, 7.1.1). Maturity is the longest stage, and the ADL matrix (4.7.1) reads it together with the "
+                 "firm's competitive position."),
+                ("Decline", "Demand falls for good, because of substitutes, new needs or demographics, and the industry fills with excess capacity, "
+                 "price wars and consolidation; a recession, which ends, is not decline. The matrix of the second figure crosses the structure of the "
+                 "decline with the firm's strengths. A favourable decline, slow and predictable with pockets of steady demand and low exit barriers, "
+                 "lets a strong firm lead what is left or keep a niche; an unfavourable one, fast and uncertain with rivals locked in by specialised "
+                 "assets, calls for a quick divestment, early, while buyers still pay."),
+                ("Harvest or sell", "Harvesting means cutting investment to the minimum and taking the cash while the business shrinks; selling means "
+                 "taking a buyer's price today. The choice is a present-value comparison (5.4.1): discount the cash the harvest will still produce, add "
+                 "what the assets fetch at the end, and compare the total with the offer. The faster the decline, the less the harvest is worth, and "
+                 "harvesting itself can speed up the decline, because buyers notice the lack of investment."),
+            ],
+            how=["In a case, name the industry's stage first, with evidence (growth rate, number of rivals, price pressure, substitutes), then check "
+                 "that the strategy fits it. If the industry, or one of the firm's formats, is in decline, place it in the decline matrix and confirm "
+                 "the cell with numbers: the present value of harvesting against the price of selling now."],
+            case=dict(name="Starbucks", ctx=[
+                "Starbucks' history runs along the life cycle of the coffee-shop industry it helped create. It opened in 1971 in Seattle as a seller of "
+                "coffee beans; Howard Schultz, inspired by the espresso bars of Milan, bought it in 1987 and turned it into a chain of cafés, listed on "
+                "the stock market in 1992. It grew to about 15,000 stores by 2007 and opened outside North America from 1996. In the US the market then "
+                "matured: in 2008 Starbucks closed about 600 underperforming stores and looked for growth in China, in coffee for home and in its app. "
+                "One of its formats did decline: it bought the tea retailer Teavana in 2012 for $620 million and, as shopping-mall traffic kept "
+                "falling, decided in 2017 to close all the Teavana stores, while keeping the brand for the teas sold in its cafés and in supermarkets."]),
+            figs=[
+                dict(t="The calculation: road maps, harvest or sell now?", fig=calc_road_maps(),
+                     cap="A fictional maker of printed road maps losing 25% of sales a year to navigation apps, with a €9m offer on the table (worked example 6).",
+                     side=["Place the firm in the matrix first, then let the numbers confirm the cell: €8.6m of discounted harvest cash is less than "
+                           "the €9m offer."]),
+                dict(case=True, t="The life cycle in the case: Starbucks built the brand in growth and redirected once the US market matured in 2008",
+                     fig=B.ex_cycle("en"),
+                     cap="US coffee-shop sales through the four stages, with Starbucks' history under each and the strategy that fitted it.",
+                     side=["Each stage asked for a different move: create the category, then grow faster than rivals, then defend the premium and "
+                           "look for growth elsewhere."]),
+                dict(case=True, t="Decline matrix: Teavana's mall stores sat in the quick-divestment cell, so Starbucks closed them and kept the tea",
+                     fig=B.ex_decline("en"),
+                     cap="Teavana's tea shops in the decline matrix, with the evidence from the case for each axis.",
+                     side=["The matrix gives the cell and the case confirms it: a format losing its customers for good, with no edge for Starbucks, "
+                           "closes early; the part that fits the cafés stays."]),
             ],
             trap="Maturity is not decline, and a recession is not decline either: decline is a permanent fall in demand caused by substitutes, new "
-                 "needs or demographics. And harvesting can speed up the decline of the business and even of the whole industry.",
-            more='<div class="tbl"><table><thead><tr><th>Decline strategy</th><th>What it means</th><th>Fits when</th><th>Risk</th></tr></thead><tbody>'
-                 "<tr><td>Leadership</td><td>Gain a dominant position (often by buying rivals' capacity) and control how the industry evolves</td><td>Favourable decline, firm with strengths</td><td>Paying for capacity that keeps shrinking</td></tr>"
-                 "<tr><td>Niche (segmentación)</td><td>Keep the most attractive segment with a future</td><td>A segment with stable demand that values you</td><td>The niche also declines</td></tr>"
-                 "<tr><td>Harvest (cosecha)</td><td>Maximise cash flow, minimise investment</td><td>Loyal customers, slow decline</td><td>Hard to manage; accelerates the decline</td></tr>"
-                 "<tr><td>Quick exit (retirada rápida)</td><td>Sell the business at the start of the decline to maximise the price</td><td>No strengths, unfavourable decline</td><td>Finding a buyer; spotting the decline early</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Emerging: shape the industry, timing of entry, manage risk. Growth: brand and capacity. Maturity: cost, service, segment, or "
-                "redirect (diversify, acquire, go abroad).",
-                "Decline matrix: favourable + strengths → leadership or niche; unfavourable + no strengths → quick divestment. Harvest vs sell = PV of the remaining cash vs the offer."],
+                 "needs or demographics. Starbucks' 2008 slump was a mature market in a recession, not a declining industry; Teavana's mall stores "
+                 "were the real decline.",
+            sm=["Emerging: shape the industry, time the entry, manage risk. Growth: brand and capacity. Maturity: cost, service, segment, or redirect "
+                "(abroad, new products, acquisitions).",
+                "Decline matrix: favourable + strengths → leadership or niche; unfavourable + no strengths → quick divestment (Teavana's mall stores). "
+                "Harvest or sell = PV of the remaining cash vs the offer."],
             rule="Name the stage first; in decline, compare the PV of harvesting with the price of selling now.",
         )],
     ),

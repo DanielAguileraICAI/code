@@ -24,7 +24,7 @@ UI = {
     "en": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unit", intro="Introduction", keywords="Key words",
         glance="Unit %d at a glance: one picture per chapter", exs="Worked examples", exs_title="Worked examples: Unit %d",
-        exs_lead="Mini cases with numbers, as in the exam: think of your answer, then open it.", trap="Exam trap",
+        exs_lead="Mini cases with numbers, as in the exam: think of your answer, then open it.", trap="Exam trap", pts_h="The theory", case_h="Applied to the case: %s", case_ex="Example",
         sm_h="Summary", sm_sub="A cheat sheet for the exam. First the course study sheet: every tool, its one-line definition and the question it answers. Then one card per theory step with its diagram and the rule to remember. Click ↗ to open the full step.",
         sm_sheet="The study sheet", sm_cards="Unit by unit: one card per step",
         open_step="Open the full step", toc="Contents", show_steps="Show all steps", cases="Cases", choose="Set up a run", progress="Your progress",
@@ -59,7 +59,7 @@ UI = {
     "es": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unidad", intro="Introducción", keywords="Palabras clave",
         glance="Unidad %d de un vistazo: un dibujo por capítulo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
-        exs_lead="Mini casos con números, como en el examen: piensa la respuesta y luego ábrela.", trap="Trampa de examen",
+        exs_lead="Mini casos con números, como en el examen: piensa la respuesta y luego ábrela.", trap="Trampa de examen", pts_h="La teoría", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
         sm_h="Resumen", sm_sub="Una chuleta para el examen. Primero la ficha de estudio del curso: cada herramienta, su definición en una línea y la pregunta que responde. Después una tarjeta por paso de teoría con su dibujo y la regla que recordar. Pulsa ↗ para abrir el paso completo.",
         sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad: una tarjeta por paso",
         open_step="Abrir el paso completo", toc="Índice", show_steps="Mostrar todos los pasos", cases="Casos", choose="Preparar una tanda", progress="Tu progreso",
@@ -196,10 +196,25 @@ def step_html(st, num):
         o.append('<p class="rule"><b>%s</b> %s</p>' % (T("remember"), st["rule"]))
     if st.get("fig"):
         o.append(fig_html(st["id"] + "-f1", st.get("ft"), st["fig"], st.get("cap", ""), st.get("side")))
+    if st.get("pts"):
+        # the framework itself, one labelled point per element, with no company examples (those go in the case block)
+        o.append('<div class="how pts"><h4>%s</h4>%s</div>' % (T("pts_h"), "".join(
+            '<p><b class="pt-l">%s.</b> %s</p>' % (a, b) for a, b in st["pts"])))
     if st.get("how"):
         o.append('<div class="how">%s</div>' % paras(st["how"]))
-    for k, f in enumerate(extra_figs(st), 2):
-        o.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
+    xs = list(enumerate(extra_figs(st), 2))
+    for k, f in xs:
+        if not f.get("case"):
+            o.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
+    cs = [(k, f) for k, f in xs if f.get("case")]
+    if st.get("case") or cs:
+        c = st.get("case") or {}
+        o.append('<div class="case"><h4 class="case-h">%s</h4>' % (T("case_h") % c.get("name", "")))
+        if c.get("ctx"):
+            o.append('<div class="case-ctx">%s</div>' % paras(c["ctx"]))
+        for k, f in cs:
+            o.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
+        o.append("</div>")
     if st.get("trap"):
         o.append('<details class="trap-more"><summary>%s</summary><p class="trap">%s</p></details>' % (T("trap"), st["trap"]))
     if st.get("more"):

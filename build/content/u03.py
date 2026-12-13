@@ -1,6 +1,7 @@
 """Unit 3: the environment: PESTEL, five forces and the Diamond (module 2, McDonald's)."""
 import math
 from svg import Svg, C, text_width
+import bilingual.u03 as B
 
 N = 3
 TITLE = "The environment: PESTEL, five forces and the Diamond"
@@ -42,65 +43,13 @@ SM_BIG = dict(
     rule="Every factor needs evidence, a sign and a so-what.",
 )
 
-TONE_COL = {"red": C["red"], "orange": C["orange"], "green": C["green"], "blue": C["blue"]}
-
 
 def _ellipse(s, cx, cy, rx, ry, fill, stroke, sw=1.5, dash=None):
     s.raw('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>' % (
         cx, cy, rx, ry, fill, stroke, sw, ' stroke-dasharray="%s"' % dash if dash else ""))
 
 
-def _ell_hit(x1, y1, cx, cy, rx, ry, gap=1.5):
-    """Where the line from (x1, y1) towards an ellipse's centre meets its outline, pulled back by gap px (arrow tips)."""
-    dx, dy = cx - x1, cy - y1
-    u = 1 / math.sqrt((dx / rx) ** 2 + (dy / ry) ** 2)
-    t = 1 - u - gap / math.hypot(dx, dy)
-    return x1 + t * dx, y1 + t * dy
-
-
-# ------------------------------------------------------------------ 3.1 environments
-def fig_environments():
-    s = Svg(640, 362, "Left: the firm inside the specific environment (entrants, suppliers, customers, substitutes, rivals) inside the general "
-                      "environment (political, economic, socio-cultural, technological, ecological, legal). Right: scanning, monitoring and "
-                      "competitive intelligence feed the forecasts.")
-    cx, cy = 195, 190
-    _ellipse(s, cx, cy, 190, 150, C["blue_s"], C["blue"])
-    _ellipse(s, cx, cy, 116, 92, C["orange_s"], C["orange"])
-    s.text(cx, 16, "General environment → PESTEL", size=11.5, bold=True, color="blue")
-    s.text(cx, 31, "(also demographic and global factors)", size=10, color="muted", italic=True)
-    for i, lab in enumerate(["Political", "Economic", "Socio-cultural", "Technological", "Ecological", "Legal"]):
-        a = math.radians(-90 + 60 * i)
-        s.text(cx + 151 * math.cos(a), cy + 121 * math.sin(a) + 4, lab, size=10.5, color="blue", bold=True)
-    s.text(cx, cy - 66, "Specific environment", size=10.5, bold=True, color="orange")
-    s.text(cx, cy - 53, "→ five forces", size=10.5, bold=True, color="orange")
-    s.box(cx - 33, cy - 18, 66, 36, "Firm and rivals", tone="solid_dark", size=10.5, bold=True, pad=4)
-    # each label sits >= 4 px from its arrow; each arrow stops 1 px short of the firm box
-    s.text(cx, cy - 34, "Entrants", size=10, color="fg")
-    s.text(cx, cy + 44, "Substitutes", size=10, color="fg")
-    s.text(cx - 53, cy + 4, "Suppliers", size=10, color="fg", anchor="end")
-    s.text(cx + 53, cy + 4, "Customers", size=10, color="fg", anchor="start")
-    s.arrow(cx, cy - 29, cx, cy - 19, color="orange", sw=1.2)
-    s.arrow(cx, cy + 30, cx, cy + 19, color="orange", sw=1.2)
-    s.arrow(cx - 49, cy, cx - 34, cy, color="orange", sw=1.2)
-    s.arrow(cx + 49, cy, cx + 34, cy, color="orange", sw=1.2)
-    s.text(8, 356, "outside: the non-relevant environment", size=10, color="muted", italic=True, anchor="start")
-
-    rx = 410
-    s.text(rx + 105, 16, "The environment-aware company", size=11.5, bold=True)
-    inputs = [("Scanning (observación)", "watch broadly to detect change early"),
-              ("Monitoring (control)", "track trends: hard = measurable facts, soft = probable events"),
-              ("Competitive intelligence", "rivals' strengths, weaknesses and next moves")]
-    for i, (t, d) in enumerate(inputs):
-        y = 30 + i * 66
-        s.box(rx, y, 182, 56, d, title=t, tone="white", size=10, title_size=10.5)
-        s.line(rx + 182, y + 28, rx + 200, y + 28, color="blue", sw=1.4)
-    s.line(rx + 200, 58, rx + 200, 240, color="blue", sw=1.4)
-    s.arrow(rx + 200, 240, rx + 200, 254, color="blue", sw=1.4)
-    s.box(rx, 256, 215, 62, "scenarios that feed the strategy and the O and T of the SWOT", title="Forecasts (previsiones)",
-          tone="solid_blue", size=10.5, title_size=11)
-    return s.render()
-
-
+# ------------------------------------------------------------------ 3.1
 def mini_environments():
     s = Svg(200, 110, "Three nested rings: the firm, the specific environment read with the five forces and the general environment read with PESTEL.")
     s.circle(62, 55, 50, tone="blue")
@@ -116,51 +65,7 @@ def mini_environments():
     return s.render()
 
 
-# ------------------------------------------------------------------ 3.2 PESTEL
-PESTEL_ROWS = [
-    ("P", "Curbs on junk-food ads aimed at children", -1),
-    ("E", "Inflation: households trade down to value menus", 1),
-    ("E", "Minimum-wage rises push up labour cost", -1),
-    ("S", "Health and diet awareness; obesity debate", -2),
-    ("S", "Busy households eat out and order delivery", 1),
-    ("T", "Apps, self-order kiosks, delivery platforms", 2),
-    ("E", "Packaging rules; carbon footprint of beef", -1),
-    ("L", "Nutrition and allergen labelling rules", 0),
-]
-
-
-def fig_pestel():
-    s = Svg(640, 360, "Strategic profile of the environment: eight PESTEL factors for burger fast food in Europe scored from very negative "
-                      "to very positive; the dots are joined into a profile; the sum is minus one.")
-    xs = [352, 400, 448, 496, 544]
-    tints = [("red_s", 1), ("red_s", 0.45), ("grey", 1), ("green_s", 0.45), ("green_s", 1)]
-    y0, rh = 46, 30
-    n = len(PESTEL_ROWS)
-    for x, (f, op) in zip(xs, tints):
-        s.rect(x - 22, y0 - 8, 44, n * rh + 10, fill=f, stroke="white", rx=4, opacity=op)
-    s.text(20, 16, "Factor: burger fast food in Europe", size=11, bold=True, anchor="start", color="muted")
-    s.text(376, 16, "← threat", size=10.5, color="red", bold=True)
-    s.text(520, 16, "opportunity →", size=10.5, color="green", bold=True)
-    for x, lab in zip(xs, ["MN", "N", "I", "P", "MP"]):
-        s.text(x, 34, lab, size=11, bold=True)
-    s.text(596, 34, "score", size=10.5, color="muted", bold=True)
-    pts = []
-    for i, (l, f, sc) in enumerate(PESTEL_ROWS):
-        y = y0 + i * rh
-        s.line(20, y + rh - 1, 620, y + rh - 1, color="light", sw=1)
-        s.pill(20, y + 5, l, tone="solid_blue", size=10, pad=6)
-        s.text(48, y + 19, f, size=10.5, anchor="start")
-        pts.append((xs[sc + 2], y + 14))
-        s.text(596, y + 19, "%+d" % sc if sc else "0", size=11, bold=True,
-               color="red" if sc < 0 else ("green" if sc > 0 else "muted"))
-    s.path("M" + " L".join("%s,%s" % p for p in pts), color="blue", sw=2)
-    for (x, y), (_, _, sc) in zip(pts, PESTEL_ROWS):
-        s.circle(x, y, 6, tone="solid_blue")
-    s.box(20, y0 + n * rh + 10, 600, 52, "Sum = −1 + 1 − 1 − 2 + 1 + 2 − 1 + 0 = **−1**: a mixed environment. Ride the strongest opportunity "
-                                          "(digital, +2) and neutralise the strongest threat (health, −2).", tone="blue", size=11)
-    return s.render()
-
-
+# ------------------------------------------------------------------ 3.2
 def mini_pestel():
     s = Svg(200, 110, "Six letter tiles P, E, S, T, E, L, each with an arrow up for an opportunity or down for a threat.")
     marks = [("P", -1), ("E", 1), ("S", -1), ("T", 1), ("E", -1), ("L", 0)]
@@ -177,36 +82,7 @@ def mini_pestel():
     return s.render()
 
 
-# ------------------------------------------------------------------ 3.3 five forces
-def _force_tone(score):
-    return "red" if score >= 4 else ("orange" if score == 3 else "green")
-
-
-def fig_five_forces():
-    s = Svg(640, 362, "Porter's five forces for burger fast food in Spain: entrants 3, suppliers 2, buyers 3, substitutes 4 and rivalry 4 "
-                      "out of 5, each with its drivers; the average 3.2 means medium-low attractiveness.")
-    forces = {
-        "ent": ((225, 10, 190, 84), "New entrants", 3, "One outlet is cheap to open; but brand, ad budgets, prime sites and purchasing scale protect the chains"),
-        "sub": ((225, 268, 190, 84), "Substitutes", 4, "Pizza, kebab, bakery chains, ready meals, home cooking: the same quick, cheap meal"),
-        "sup": ((10, 126, 165, 108), "Suppliers", 2, "Beef, potatoes and bread are commodities with many sellers; chains buy at huge scale"),
-        "buy": ((465, 126, 165, 108), "Buyers", 3, "Diners do not negotiate but switch at zero cost; delivery apps concentrate orders"),
-        "riv": ((225, 130, 190, 100), "Rivalry", 4, "Mature market; many chains (Burger King, Telepizza, KFC, Goiko); constant price promotions; high fixed costs per site"),
-    }
-    for k, ((x, y, w, h), name, sc, txt) in forces.items():
-        tone = _force_tone(sc)
-        lvl = {2: "low", 3: "medium", 4: "high", 5: "very high", 1: "very low"}[sc]
-        s.box(x, y, w, h, txt, title="%s: %d/5 %s" % (name, sc, lvl), tone=tone, size=10, title_size=11)
-    s.arrow(320, 95, 320, 128, color="fg", sw=1.5, label="new capacity", lsize=10, loff=(6, 4), lanchor="start")
-    s.arrow(320, 267, 320, 232, color="fg", sw=1.5, label="price ceiling", lsize=10, loff=(6, 4), lanchor="start")
-    s.arrow(176, 180, 223, 180, color="fg", sw=1.5, label="costs ↑", lsize=10, loff=(0, -6))
-    s.arrow(464, 180, 417, 180, color="fg", sw=1.5, label="prices ↓", lsize=10, loff=(0, -6))
-    s.box(10, 10, 190, 84, "**Industry**: burger fast food in Spain. Score 1 = weak force (good for profits), 5 = strong", tone="grey", size=10)
-    s.box(440, 10, 190, 84, "**Digital shift**: delivery apps aggregate demand and charge a commission on each order: buyer power ↑", tone="white", size=10)
-    s.box(10, 268, 190, 84, "Average (3 + 2 + 3 + 4 + 4) / 5 = **3.2**: medium-low attractiveness; profits go to scale", tone="blue", size=10.5)
-    s.box(440, 268, 190, 84, "**Key success factors**: purchasing scale, advertising, prime sites, speed and consistency", tone="green", size=10.5)
-    return s.render()
-
-
+# ------------------------------------------------------------------ 3.3
 def mini_five_forces():
     s = Svg(200, 110, "Radar chart of the five force scores: entrants 3, buyers 3, substitutes 4, rivalry 4, suppliers 2.")
     cx, cy, R = 100, 58, 38
@@ -225,44 +101,7 @@ def mini_five_forces():
     return s.render()
 
 
-# ------------------------------------------------------------------ 3.4 diamond
-def fig_diamond():
-    s = Svg(640, 362, "Porter's Diamond for the Castellón ceramic tile cluster: factor conditions, demand conditions, related and supporting "
-                      "industries, and firm strategy, structure and rivalry, with government and chance acting from outside; right: three "
-                      "benefits of clusters.")
-    boxes = {
-        "riv": ((140, 12, 170, 74), "Strategy, structure, rivalry", "hundreds of family firms competing face to face push design and cost"),
-        "fac": ((6, 144, 160, 80), "Factor conditions", "local clay and gas, generations of skilled workers, a ceramics research institute"),
-        "dem": ((284, 144, 160, 80), "Demand conditions", "a home market used to tiled floors and walls; demanding builders and architects"),
-        "rel": ((140, 280, 170, 76), "Related and supporting", "world-leading glaze and frit makers next door; kiln and machinery suppliers; a port"),
-    }
-    for k, ((x, y, w, h), t, d) in boxes.items():
-        s.box(x, y, w, h, d, title=t, tone="blue", size=10, title_size=10.5)
-    cx, cy = 225, 184
-    s.circle(cx, cy, 48, tone="solid_orange", text="Castellón tile cluster: over 90% of Spain's output", size=9.5, bold=True)
-    links = [((185, 87), (110, 143)), ((265, 87), (340, 143)), ((110, 225), (185, 279)), ((340, 225), (265, 279))]
-    for (x1, y1), (x2, y2) in links:
-        s.arrow(x1, y1, x2, y2, color="blue", sw=1.6, head="both")
-    s.box(6, 12, 120, 74, "university and tile institute; standards; export promotion", title="Government", tone="dashed", size=9.5, title_size=10.5)
-    s.box(6, 280, 120, 76, "construction booms and busts; energy-price shocks", title="Chance", tone="dashed", size=9.5, title_size=10.5)
-    s.arrow(127, 50, 138, 50, color="muted", sw=1.3, dash="3 3")
-    s.arrow(127, 318, 138, 318, color="muted", sw=1.3, dash="3 3")
-    s.text(320, 40, "↔ the four reinforce", size=10, color="blue", italic=True, anchor="start")
-    s.text(320, 54, "each other: a system", size=10, color="blue", italic=True, anchor="start")
-
-    rx = 468
-    s.text(rx + 80, 16, "Why a cluster pays", size=11.5, bold=True)
-    gains = [("Productivity", "suppliers, workers, data and infrastructure are close"),
-             ("Innovation", "research centres plus rivals next door force novelty"),
-             ("New firms", "suppliers, banks and know-how make starting cheaper")]
-    for i, (t, d) in enumerate(gains):
-        y = 28 + i * 74
-        s.box(rx, y, 162, 64, d, title=t, tone="green", size=10, title_size=11)
-    s.box(rx, 254, 162, 102, "Elche and Alicante footwear (Shoes of Spain); the Galician automotive cluster around Vigo (CEAGA)",
-          title="Course examples", tone="grey", size=10, title_size=10.5)
-    return s.render()
-
-
+# ------------------------------------------------------------------ 3.4
 def mini_diamond():
     s = Svg(200, 110, "A rhombus with four corners labelled factors, demand, related industries and rivalry.")
     top, right, bot, left = (100, 22), (152, 57), (100, 92), (48, 57)
@@ -277,81 +116,7 @@ def mini_diamond():
     return s.render()
 
 
-# ------------------------------------------------------------------ 3.5 strategic groups
-def fig_groups():
-    s = Svg(640, 336, "Strategic group map of the burger and fast-food market: price per ticket against geographic scope, with five groups and "
-                      "two mobility barriers; right: three rules to read the map.")
-    x0, y0, w, h = 78, 14, 382, 270
-    s.rect(x0, y0, w, h, fill="white", stroke="light", rx=4)
-    s.arrow(x0, y0 + h + 10, x0 + w, y0 + h + 10, color="muted", sw=1.2)
-    s.text(x0 + w / 2, y0 + h + 40, "Price per ticket", size=11, bold=True)
-    for t, fx in (("low", 0.12), ("medium", 0.5), ("high", 0.88)):
-        s.text(x0 + fx * w, y0 + h + 24, t, size=10, color="muted")
-    s.arrow(x0 - 10, y0 + h, x0 - 10, y0, color="muted", sw=1.2)
-    s.vtext(x0 - 58, y0 + h / 2, "Geographic scope", size=11)
-    for t, fy in (("global", 0.15), ("national", 0.5), ("local", 0.87)):
-        s.text(x0 - 16, y0 + fy * h + 4, t, size=10, color="muted", anchor="end")
-    groups = [
-        (172, 60, 86, 31, "blue", "Global fast food", "McDonald's, Burger King, KFC"),
-        (205, 134, 72, 26, "purple", "Pizza delivery chains", "Domino's, Telepizza"),
-        (378, 118, 72, 30, "orange", "Better-burger chains", "Five Guys, Goiko"),
-        (170, 232, 70, 26, "green", "Delivery-only brands", "virtual kitchens"),
-        (360, 246, 88, 26, "red", "Independent burger bars", "one or two sites"),
-    ]
-    for gx, gy, rx_, ry_, c, t, ex in groups:
-        _ellipse(s, gx, gy, rx_, ry_, C[c + "_s"], C[c])
-        s.text(gx, gy - 2, t, size=10.5, bold=True, color=c)
-        s.text(gx, gy + 12, ex, size=10, color="fg")
-    # mobility barriers: each arrow leaves its group's outline and stops 1.5 px before the target group's outline
-    s.line(292, 168, 456, 168, color="fg", sw=2, dash="6 4")
-    tx, ty = _ell_hit(366, 219, 378, 118, 72, 30)
-    s.arrow(366, 219, tx, ty, color="red", sw=1.5)
-    s.text(361, 186, "capital, systems,", size=9.5, color="red", anchor="end", bold=True)
-    s.text(361, 198, "brand", size=9.5, color="red", anchor="end", bold=True)
-    s.line(266, 30, 266, 100, color="fg", sw=2, dash="6 4")
-    tx, ty = _ell_hit(259, 66, 378, 118, 72, 30)
-    s.arrow(259, 66, tx, ty, color="blue", sw=1.5)
-    s.text(273, 42, "fresh supply chain,", size=9.5, color="blue", anchor="start", bold=True)
-    s.text(273, 54, "premium image", size=9.5, color="blue", anchor="start", bold=True)
-    s.text(x0 + 4, y0 + h - 6, "dashed lines = mobility barriers", size=9.5, color="muted", italic=True, anchor="start")
-
-    rx = 482
-    rules = [("Rivalry", "is fiercest inside a group: same customers, same weapons", "red"),
-             ("Mobility barriers", "protect a group's profits, like entry barriers protect an industry", "blue"),
-             ("Empty spaces", "are opportunities, or traps with no demand", "green")]
-    for i, (t, d, tone) in enumerate(rules):
-        s.box(rx, 14 + i * 92, 148, 82, d, title=t, tone=tone, size=10, title_size=11)
-    return s.render()
-
-
-def fig_ci():
-    s = Svg(640, 326, "Competitor analysis: future goals, current strategy, assumptions and capabilities lead to the rival's response profile; "
-                      "right: public signals and what they suggest; bottom: the ethical limit.")
-    comps = [("Future goals", "what drives it? growth, margin, share"), ("Current strategy", "how does it compete today?"),
-             ("Assumptions", "what does it believe about itself and the market?"), ("Capabilities", "strengths and weaknesses")]
-    for i, (t, d) in enumerate(comps):
-        y = 14 + i * 58
-        s.box(14, y, 190, 50, d, title=t, tone="white", size=10, title_size=10.5)
-        s.arrow(205, y + 25, 237, y + 25, color="blue", sw=1.3)
-    s.box(238, 14, 150, 224, "Is it satisfied?\nWhat will it do next?\nWhere is it weak?\nWhat provokes it most?", title="Response profile",
-          tone="solid_blue", size=10.5, title_size=11.5)
-    s.arrow(411, 126, 389, 126, color="blue", sw=1.4)
-    rx = 414
-    s.text(rx + 106, 12, "Public signal → what it suggests", size=10.5, bold=True)
-    sig = [("12 job ads for app engineers in 3 months", "an app relaunch within a year"),
-           ("permits for 20 drive-thrus on ring roads", "a push into the suburbs"),
-           ("value menu cut by 10%, twice", "losing traffic: price-war risk"),
-           ("product posts more frequent each week", "a launch is near (course example)")]
-    for i, (a, b) in enumerate(sig):
-        y = 20 + i * 56
-        s.box(rx, y, 212, 26, a, tone="grey", size=10, pad=4)
-        s.text(rx + 8, y + 42, "→ " + b, size=10, bold=True, color="orange", anchor="start")
-    s.box(14, 252, 612, 66, "collect public data → interpret → anticipate → act. The ethical line: annual reports, job ads, permits, prices "
-                            "and social media yes; misrepresenting yourself or taking confidential data, never.",
-          title="Competitive intelligence (inteligencia competitiva)", tone="orange", size=10.5, title_size=11, pad=26)
-    return s.render()
-
-
+# ------------------------------------------------------------------ 3.5
 def mini_groups():
     s = Svg(200, 110, "Two groups of firms separated by a wall; an arrow from one group stops at the wall: a mobility barrier.")
     _ellipse(s, 46, 56, 38, 30, C["blue_s"], C["blue"])
@@ -367,41 +132,7 @@ def mini_groups():
     return s.render()
 
 
-# ------------------------------------------------------------------ 3.6 sizing
-def fig_sizing():
-    s = Svg(640, 400, "Market sizing two ways: top-down from 2.0 million adults to 200,000 customers and 60 million euros; bottom-up from 400 "
-                      "restaurants to 63 million euros; triangulated at about 60 million; then TAM 60, SAM 18 and SOM 0.9 million.")
-    s.text(160, 16, "Top-down: from demand", size=11.5, bold=True, color="blue")
-    s.text(480, 16, "Bottom-up: from supply", size=11.5, bold=True, color="orange")
-    td = [("2.0m adults aged 18–65", 250, "grey"), ("800k order delivery", 200, "grey"), ("200k target customers", 150, "grey"),
-          ("€60m a year", 150, "solid_blue")]
-    tl = ["× 40% order at least monthly", "× 25% want healthy bowls", "× 24 orders × €12.5"]
-    bu = [("400 restaurants selling bowls", 250, "grey"), ("14,000 orders a day", 200, "grey"), ("5.04m orders a year", 150, "grey"),
-          ("€63m a year", 150, "solid_orange")]
-    bl = ["× 35 orders a day each", "× 360 days", "× €12.5 average ticket"]
-    for (items, labs, cx, col) in ((td, tl, 160, "blue"), (bu, bl, 480, "orange")):
-        for i, (t, w, tone) in enumerate(items):
-            y = 28 + i * 58
-            s.box(cx - w / 2, y, w, 32, t, tone=tone, size=11, bold=True)
-            if i < 3:
-                s.arrow(cx, y + 33, cx, y + 57, color=col, sw=1.5)
-                s.text(cx + 8, y + 49, labs[i], size=10, color=col, anchor="start", bold=True)
-    s.arrow(237, 220, 300, 263, color="blue", sw=1.4)
-    s.arrow(403, 220, 340, 263, color="orange", sw=1.4)
-    s.box(170, 264, 300, 40, "Triangulate: 60 vs 63, a 5% gap → market ≈ **€60m**", tone="green", size=11.5)
-    s.text(320, 320, "From the market to what you can win", size=11, bold=True)
-    bars = [("TAM €60m: the whole city", 600, "blue"), ("SAM €18m: 3 districts we can serve (30%)", 330, "orange"),
-            ("SOM €0.9m: 5% of SAM by year 3", 120, "green")]
-    for i, (t, w, tone) in enumerate(bars):
-        y = 328 + i * 23
-        f = {"blue": C["blue_s"], "orange": C["orange_s"], "green": C["green_s"]}[tone]
-        s.rect(20, y, w, 20, fill=f, stroke=TONE_COL[tone], rx=4)
-        # a label that does not fit its bar goes just right of it
-        inside = text_width(t, 10.5, True) * 1.08 + 16 < w
-        s.text(28 if inside else 20 + w + 8, y + 14, t, size=10.5, bold=True, anchor="start", color=TONE_COL[tone])
-    return s.render()
-
-
+# ------------------------------------------------------------------ 3.6
 def mini_sizing():
     s = Svg(200, 110, "Two arrows meet at one number: top-down 60 from above and bottom-up 63 from below give about 60 million.")
     s.arrow(70, 6, 70, 38, color="blue", sw=2)
@@ -410,207 +141,6 @@ def mini_sizing():
     s.arrow(70, 104, 70, 70, color="orange", sw=2)
     s.text(80, 92, "bottom-up €63m", size=9.5, color="orange", bold=True, anchor="start")
     s.text(124, 58, "5% gap ✓", size=9.5, color="green", bold=True, anchor="start")
-    return s.render()
-
-
-# ------------------------------------------------------------------ backup slides
-def fig_env_chain():
-    """3.1.1 backup: a hard trend worked to a number, a soft trend turned into a scenario."""
-    s = Svg(640, 300, "Two impact chains for a burger chain: a hard trend (ageing) goes from the general environment through the industry "
-                      "to the company and gives minus 4.5% of visits; a soft trend (a possible food tax) ends in a scenario, not a forecast.")
-    xs, bw = [104, 241, 378, 515], 114
-    for x, h in zip(xs, ["General environment", "Industry (specific)", "The company (case)", "Effect on results"]):
-        s.text(x + bw / 2, 22, h, size=10.5, bold=True, color="muted")
-    rows = [
-        (34, ("Hard trend", "a measurable fact"),
-         [("blue", "Ageing", "under-30 population −10% in ten years"),
-          ("orange", "Fewer young diners", "the core segment of burger fast food shrinks"),
-          ("white", "Evidence", "the case says under-30s make 45% of visits"),
-          ("red", "−4.5% of visits", "45% × −10%, if nothing changes")]),
-        (136, ("Soft trend", "a probable event"),
-         [("blue", "Food tax", "a tax on ultra-processed food may come"),
-          ("orange", "Prices up", "demand drifts to lighter meals"),
-          ("white", "Exposure", "the core menus would carry the tax"),
-          ("purple", "A scenario", "not a forecast: lighter recipes ready to launch")]),
-    ]
-    for y, (lt, lb), cells in rows:
-        s.box(10, y, 84, 86, lb, title=lt, tone="grey", size=10, title_size=10.5)
-        for i, (x, (tone, t, b)) in enumerate(zip(xs, cells)):
-            s.box(x, y, bw, 86, b, title=t, tone=tone, size=10, title_size=10.5)
-            if i:
-                s.arrow(x - 22, y + 43, x - 1, y + 43, color="muted", sw=1.4)
-    s.box(10, 238, 620, 52, "**So what**: write the chain trend → industry → company → number. Here: grow breakfast and coffee to win back the "
-                            "4.5% of visits, and keep the food tax as a scenario with a ready response.", tone="green", size=10.5)
-    return s.render()
-
-
-PESTEL_DIMS = [("Political", [-1]), ("Economic", [1, -1]), ("Socio-cultural", [-2, 1]), ("Technological", [2]),
-               ("Ecological", [-1]), ("Legal", [0])]
-
-
-def fig_pestel_sum():
-    """3.2.1 backup: the eight scores of the main slide added up by dimension."""
-    s = Svg(640, 306, "The eight PESTEL scores grouped by dimension as a diverging bar chart: political minus 1, economic 0, socio-cultural "
-                      "minus 1, technological plus 2, ecological minus 1, legal 0; opportunities add to plus 4, threats to minus 5, net minus 1.")
-    ax, k, y0, rh = 300, 50, 40, 36
-    s.text(104, 24, "Dimension", size=10.5, bold=True, color="muted", anchor="end")
-    s.text(112, 24, "Scores", size=10.5, bold=True, color="muted", anchor="start")
-    s.text(ax - k * 1.2, 24, "← threat", size=10.5, bold=True, color="red")
-    s.text(ax, 24, "net", size=10.5, bold=True, color="muted")
-    s.text(ax + k * 1.3, 24, "opportunity →", size=10.5, bold=True, color="green")
-    for v in (-2, -1, 1, 2):
-        s.line(ax + k * v, y0 - 4, ax + k * v, y0 + 6 * rh - 4, color="light", sw=1, dash="3 3")
-    s.line(ax, y0 - 4, ax, y0 + 6 * rh - 4, color="muted", sw=1.4)
-    for v in (-2, -1, 0, 1, 2):
-        s.text(ax + k * v, y0 + 6 * rh + 12, "%+d" % v if v else "0", size=10, color="muted")
-    for i, (dim, scs) in enumerate(PESTEL_DIMS):
-        y = y0 + i * rh
-        net = sum(scs)
-        s.text(104, y + 14, dim, size=10.5, bold=True, anchor="end")
-        s.text(112, y + 14, " ".join("%+d" % v if v else "0" for v in scs).replace("-", "−"), size=10.5, color="muted", anchor="start")
-        if net:
-            tone = "green" if net > 0 else "red"
-            x = ax if net > 0 else ax + k * net
-            s.rect(x, y + 1, abs(k * net), 18, fill=tone, stroke=tone, rx=3, opacity=0.85)
-            s.text(ax + k * net + (6 if net > 0 else -6), y + 14, ("%+d" % net).replace("-", "−"), size=11, bold=True,
-                   color=tone, anchor="start" if net > 0 else "end")
-        else:
-            s.text(ax + 6, y + 14, "0", size=11, bold=True, color="muted", anchor="start")
-    s.box(430, 36, 200, 70, "+1 value menus, +1 eating out, +2 digital = **+4**", title="Opportunities", tone="green", size=10.5, title_size=11)
-    s.box(430, 114, 200, 70, "−1 ads, −1 wages, −2 health, −1 packaging = **−5**", title="Threats", tone="red", size=10.5, title_size=11)
-    s.box(430, 192, 200, 70, "+4 − 5 = **−1**: a mixed environment; read the shape, not only the sum", title="Net profile", tone="blue",
-          size=10.5, title_size=11)
-    s.text(320, 294, "Strongest opportunity: technological (+2). Strongest threat: health awareness (−2). Both go first in the SWOT.",
-           size=10.5, color="fg")
-    return s.render()
-
-
-def fig_concentration():
-    """3.3.1 backup: CR4 and HHI worked from market shares, before and after a merger."""
-    s = Svg(640, 304, "Market shares as stacked bars: A 30%, B 25%, C 20%, D 10% and 15 small firms with 1% each give CR4 85% and HHI 2,040; "
-                      "if D buys C the new firm has 30% and the HHI rises 400 points to 2,440.")
-    k = 6
-
-    def bar(y, segs):
-        x = 20
-        for lab, v, fill, tc in segs:
-            s.rect(x, y, k * v, 30, fill=fill, stroke="white", rx=3, sw=1.5)
-            s.text(x + k * v / 2, y + 15, lab, size=10.5, bold=True, color=tc, valign="middle")
-            x += k * v
-
-    s.text(20, 18, "Today: market shares (an illustrative industry)", size=11, bold=True, anchor="start")
-    bar(26, [("A 30%", 30, C["blue"], "#ffffff"), ("B 25%", 25, C["blue_s"], C["fg"]), ("C 20%", 20, C["purple_s"], C["fg"]),
-             ("D 10%", 10, C["orange_s"], C["fg"]), ("15 firms × 1%", 15, C["grey"], C["muted"])])
-    s.text(20, 78, "CR4 = 30 + 25 + 20 + 10 = **85%**", size=11, anchor="start")
-    s.text(20, 98, "HHI = 30² + 25² + 20² + 10² + 15 × 1² = 900 + 625 + 400 + 100 + 15 = **2,040**", size=11, anchor="start")
-    s.text(20, 132, "If D buys C", size=11, bold=True, anchor="start")
-    bar(140, [("A 30%", 30, C["blue"], "#ffffff"), ("B 25%", 25, C["blue_s"], C["fg"]), ("C + D 30%", 30, C["orange_s"], C["fg"]),
-              ("15 firms × 1%", 15, C["grey"], C["muted"])])
-    s.text(20, 192, "HHI = 900 + 625 + 30² + 15 = 900 + 625 + 900 + 15 = **2,440**: up **400** points (2 × 20 × 10)", size=11, anchor="start")
-    s.box(20, 210, 296, 84, "CR4 of 85%: a few large players watch each other; rivalry tends to move to brand and service, but a price war "
-                            "would hurt all four.", title="Read today's market", tone="blue", size=10.5, title_size=11)
-    s.box(326, 210, 294, 84, "two leaders of 30% instead of one: rivalry falls, and a 400-point jump is the kind of deal a competition "
-                             "authority examines closely.", title="Read the deal", tone="orange", size=10.5, title_size=11)
-    return s.render()
-
-
-def fig_diamond_score():
-    """3.4.1 backup: the four vertices scored for a candidate location, and the fix for the weakest one."""
-    s = Svg(640, 292, "A radar in the shape of a diamond: rivalry 4, demand 4, related industries 5 and factor conditions 2 give an average "
-                      "of 3.75; a training programme lifts factor conditions to 4 and the average to 4.25.")
-    cx, cy, u = 200, 152, 20.8
-    axes = {"riv": (0, -1), "dem": (1, 0), "rel": (0, 1), "fac": (-1, 0)}
-    for lvl in range(1, 6):
-        s.polygon([(cx + dx * u * lvl, cy + dy * u * lvl) for dx, dy in axes.values()], fill="white", stroke=C["light"], sw=1)
-    for dx, dy in axes.values():
-        s.line(cx, cy, cx + dx * u * 5, cy + dy * u * 5, color="light", sw=1)
-    now = {"riv": 4, "dem": 4, "rel": 5, "fac": 2}
-    fix = dict(now, fac=4)
-    s.polygon([(cx + dx * u * fix[a], cy + dy * u * fix[a]) for a, (dx, dy) in axes.items()], fill="none", stroke=C["green"], sw=1.6)
-    s.raw('<polygon points="%s" fill="%s" fill-opacity="0.75" stroke="%s" stroke-width="1.8"/>' % (
-        " ".join("%.1f,%.1f" % (cx + dx * u * now[a], cy + dy * u * now[a]) for a, (dx, dy) in axes.items()), C["blue_s"], C["blue"]))
-    for a, (dx, dy) in axes.items():
-        s.circle(cx + dx * u * now[a], cy + dy * u * now[a], 4, tone="solid_blue")
-    s.circle(cx - u * 4, cy, 4, tone="solid_green")
-    s.arrow(cx - u * 2 - 6, cy - 8, cx - u * 4 + 6, cy - 8, color="green", sw=1.4)
-    s.text(cx, 36, "Strategy, structure, rivalry: 4", size=10.5, bold=True)
-    s.text(cx, 274, "Related and supporting industries: 5", size=10.5, bold=True)
-    s.text(cx + u * 5 + 8, cy - 3, "Demand", size=10.5, bold=True, anchor="start")
-    s.text(cx + u * 5 + 8, cy + 11, "conditions: 4", size=10.5, bold=True, anchor="start")
-    s.text(cx - u * 5 - 8, cy - 3, "Factor", size=10.5, bold=True, anchor="end")
-    s.text(cx - u * 5 - 8, cy + 11, "conditions: 2", size=10.5, bold=True, anchor="end", color="red")
-    s.text(cx - u * 5 - 8, cy + 27, "→ 4 with training", size=10, bold=True, anchor="end", color="green")
-    s.text(12, 18, "A candidate location,", size=10, color="muted", italic=True, anchor="start")
-    s.text(12, 31, "illustrative scores", size=10, color="muted", italic=True, anchor="start")
-    s.box(420, 24, 210, 72, "each with case evidence; here rivalry 4, demand 4, related industries 5, factors 2",
-          title="Score each vertex 1 to 5", tone="blue", size=10.5, title_size=11)
-    s.box(420, 106, 210, 56, "(2 + 4 + 4 + 5) / 4 = **3.75**: strong, with one weak vertex", title="Average today", tone="white",
-          size=10.5, title_size=11)
-    s.box(420, 172, 210, 96, "no specialised workforce: a training programme with the local university lifts factors to 4: "
-                             "(4 + 4 + 4 + 5) / 4 = **4.25**", title="Fix the weak vertex", tone="green", size=10.5, title_size=11)
-    return s.render()
-
-
-GROUP_DOTS = [  # colour, price, quality, scope (0-1)
-    ("blue", 0.14, 0.18, 0.86), ("blue", 0.24, 0.26, 0.80),
-    ("purple", 0.32, 0.36, 0.52), ("purple", 0.40, 0.42, 0.58),
-    ("orange", 0.80, 0.80, 0.56), ("orange", 0.88, 0.86, 0.48),
-    ("green", 0.20, 0.30, 0.16), ("red", 0.74, 0.70, 0.14), ("red", 0.84, 0.78, 0.22),
-]
-
-def fig_group_axes():
-    """3.5.1 backup: the same nine firms on a bad pair of axes and on a good one."""
-    s = Svg(640, 308, "The same nine burger and fast-food firms on two maps: on price against quality they all fall on one diagonal and no "
-                      "groups appear; on price against geographic scope they split into five groups.")
-    plots = [(60, "Price × quality: axes that move together", "red", "quality", 2),
-             (380, "Price × scope: axes that separate", "green", "geographic scope", 3)]
-    py0, ph, pw = 40, 186, 230
-    for x0, title, col_, ylab, yi in plots:
-        s.text(x0 + pw / 2, 22, title, size=11, bold=True, color=col_)
-        s.rect(x0, py0, pw, ph, fill="grey", stroke="light", rx=4)
-        s.arrow(x0, py0 + ph + 8, x0 + pw, py0 + ph + 8, color="muted", sw=1.2)
-        s.text(x0 + pw / 2, py0 + ph + 24, "price per ticket", size=10, color="muted")
-        s.arrow(x0 - 8, py0 + ph, x0 - 8, py0, color="muted", sw=1.2)
-        s.vtext(x0 - 18, py0 + ph / 2, ylab, size=10, color="muted", bold=False)
-        if yi == 2:
-            s.line(x0 + 10, py0 + ph - 10, x0 + pw - 10, py0 + 10, color="red", sw=1.2, dash="4 3")
-        else:
-            for (ex, ey, erx, ery, tone) in [(0.19, 0.83, 0.12, 0.10, "blue"), (0.36, 0.55, 0.10, 0.09, "purple"), (0.84, 0.52, 0.10, 0.09, "orange"),
-                                             (0.20, 0.16, 0.07, 0.08, "green"), (0.79, 0.18, 0.11, 0.09, "red")]:
-                _ellipse(s, x0 + ex * pw, py0 + (1 - ey) * ph, erx * pw, ery * ph, C[tone + "_s"], C[tone], sw=1.2)
-        for d in GROUP_DOTS:
-            s.circle(x0 + d[1] * pw, py0 + (1 - d[yi]) * ph, 5.5, fill=C[d[0]], stroke=C[d[0]])
-    s.text(70, 62, "every firm on one diagonal:", size=10, color="red", bold=True, anchor="start")
-    s.text(70, 75, "no groups appear", size=10, color="red", bold=True, anchor="start")
-    lx = 60
-    for c, t in [("blue", "global fast food"), ("purple", "pizza delivery"), ("orange", "better-burger"), ("green", "delivery-only"),
-                 ("red", "independent bars")]:
-        s.circle(lx + 5, 270, 5, fill=C[c], stroke=C[c])
-        s.text(lx + 14, 274, t, size=10, color="muted", anchor="start")
-        lx += 24 + text_width(t, 10) + 12
-    s.text(320, 298, "Quantify the split: a better-burger ticket of €16 against €8 in global fast food is a 2× price gap.", size=10.5)
-    return s.render()
-
-
-def fig_som_calc():
-    """3.6.1 backup: TAM, SAM and SOM to scale, and the TAM grown for three years."""
-    s = Svg(640, 304, "Bars to scale: TAM 60 million euros, SAM 18 million (30%), SOM 0.9 million (5% of the SAM, 1.5% of the TAM); "
-                      "growing 12% a year, the TAM reaches 84 million in three years.")
-    k = 9
-    s.text(630, 18, "bars to scale", size=10, color="muted", italic=True, anchor="end")
-    rows = [(18, "**TAM** = the whole city's healthy-bowl delivery spend = **€60m** a year", 60, "blue", "€60m"),
-            (72, "**SAM** = TAM × 30% (the 3 districts we can serve) = 60 × 0.30 = **€18m**", 18, "orange", "€18m"),
-            (126, "**SOM** = SAM × 5% (a realistic share by year 3) = 18 × 0.05 = **€0.9m**", 0.9, "green", "€0.9m = 1.5% of the TAM")]
-    for y, t, v, tone, lab in rows:
-        s.text(20, y, t, size=11, anchor="start")
-        s.rect(20, y + 8, max(k * v, 2), 20, fill=tone + "_s", stroke=tone, rx=3)
-        s.text(20 + max(k * v, 2) + 8, y + 22, lab, size=10.5, bold=True, color=tone, anchor="start")
-    s.box(20, 196, 300, 92, "if the segment grows 12% a year: TAM in 3 years = 60 × 1.12³ = 60 × 1.405 = **€84m**. With the SAM still "
-                             "30% of it and the same 5% share, the SOM reaches about **€1.3m**.", title="Add growth", tone="blue",
-          size=10.5, title_size=11)
-    s.text(490, 196, "TAM by year (€m), +12% a year", size=10.5, bold=True)
-    s.vbars(360, 204, 260, 92, [("today", 60, "blue"), ("year 1", 67.2, "blue"), ("year 2", 75.3, "blue"), ("year 3", 84.3, "green")],
-            fmt="{:.0f}")
     return s.render()
 
 
@@ -624,46 +154,69 @@ CHAPTERS = [
         steps=[dict(
             id="u3-environments",
             title="Two layers of environment, and how a company keeps watch",
-            kp="The <b>general environment</b> (entorno general) is the socio-economic system around the firm: demographic, socio-cultural, "
-               "political-legal, technological, economic and global factors, hard to predict and impossible to control. The <b>specific "
-               "environment</b> (entorno específico o competitivo) is the part closest to the firm's activity: rivals, customers, suppliers, "
-               "potential entrants and substitutes. Beyond both lies the non-relevant environment. An environment-aware company feeds its "
-               "forecasts with <b>scanning</b> (observación del entorno), <b>monitoring</b> (control del entorno) and <b>competitive "
-               "intelligence</b> (inteligencia competitiva).",
-            ft="Two layers of environment and the company that watches them",
-            side=["Read from the centre out: the firm, its industry (five forces, 3.3.1), then the macro layer (PESTEL, 3.2.1).",
-                  "Right column: three ways of watching that end in forecasts; the forecasts become the O and T of the SWOT (4.1.1)."],
-            figs=[dict(t="The impact chain: from a trend to a number", fig=fig_env_chain(),
-                       cap="Illustrative numbers. Top row: a hard trend worked through to a number. Bottom row: a soft trend turned into a scenario.",
-                       side=["Read each row left to right: a trend only counts once it reaches the company's own numbers.",
-                             "Hard trends get a calculation (45% × −10% = −4.5%); soft trends get a scenario, as monitoring does (left slide).",
-                             "The −4.5% is the evidence that turns ageing into a scored threat in the strategic profile (3.2.1)."])],
-            fig=fig_environments(),
-            cap="Left: the two layers around the firm, each with its tool. Right: the three inputs that turn signals into forecasts for the strategy.",
-            how=[
-                "Start every external analysis by drawing the boundary: which industry, which segment, which geography. For McDonald's in Spain the "
-                "specific environment is the fast-food restaurant industry: Burger King, Telepizza, KFC or Goiko as rivals, diners and delivery "
-                "platforms as buyers, meat and potato processors as suppliers. Whatever affects every restaurant and retailer alike (inflation, an "
-                "ageing population, a tax on sugary drinks) belongs to the general environment.",
-                "The three inputs do different jobs. Scanning watches broadly to detect change early, before it shows in the numbers. Monitoring "
-                "tracks the trends already spotted: <b>hard trends</b> are measurable facts (the share of the population over 65 rises every year), "
-                "<b>soft trends</b> are probable events (a tax on ultra-processed food may come). Competitive intelligence collects and interprets "
-                "data on rivals to anticipate their moves and cut the response time, always by ethical means (3.5.1).",
-                "In the exam, when a question says “environment” or “external factors”, organise the answer in these two layers and name the tool for "
-                "each. A trend counts only through its effect on the industry, so write the chain: ageing (general) matters to a burger chain because "
-                "it shrinks the young core segment and moves demand toward other occasions such as breakfast and coffee; if the case says customers "
-                "under 30 are 45% of visits, that number is your evidence.",
+            kp="The <b>general environment</b> (entorno general) is the socio-economic system around every firm: political, economic, "
+               "socio-cultural, technological, ecological and legal forces that no firm controls and few can predict. The <b>specific "
+               "environment</b> (entorno específico o competitivo) is the industry where the firm fights: rivals, customers, suppliers, potential "
+               "entrants and substitutes. An environment-aware company watches both through <b>scanning</b> (observación del entorno), "
+               "<b>monitoring</b> (control del entorno) and <b>competitive intelligence</b> (inteligencia competitiva), and turns what it sees "
+               "into forecasts and scenarios.",
+            fig=B.fig_env_frame("en"),
+            ft="The framework: two layers around the firm and three ways to watch",
+            side=["Read from the centre out: the firm and its rivals, the industry (five forces, 3.3.1), then the macro layer (PESTEL, 3.2.1). "
+                  "Right: the three inputs that end in forecasts."],
+            cap="The two layers of the environment, each with its tool, and the three ways a company watches them, drawn without a company: the "
+                "case below fills them in.",
+            pts=[
+                ("General environment", "The outer layer holds the macro forces that touch every firm in a country or region at once: politics and "
+                 "regulation, the economic cycle, demography and values, technology, climate and resources, and the law. No firm can change them, so "
+                 "the question is never whether a trend is good or bad in general but how it moves the demand and the costs of this industry. The "
+                 "course reads this layer with PESTEL and the strategic profile (3.2.1), and with Porter's Diamond (3.4.1) when the question is why a "
+                 "place is competitive. A trend belongs here only if it would hit every rival in the same way."),
+                ("Specific environment", "The inner layer is the industry: the firms selling the same thing to the same customers, and the "
+                 "suppliers, buyers, potential entrants and substitutes they deal with. Here the firm has some leverage, since it can bargain, "
+                 "differentiate or raise barriers, and the forces press differently on each rival. The five forces (3.3.1) measure how much profit "
+                 "this layer leaves, strategic groups (3.5.1) show who the closest rivals are, and market sizing (3.6.1) gives its size and growth."),
+                ("Drawing the boundary", "Before any analysis, fix the industry, the segment and the geography, because the boundary decides what "
+                 "falls in each layer. Define the industry too broadly (“food”) and every trend looks relevant; too narrowly (“burgers sold at "
+                 "drive-throughs”) and real substitutes look like outsiders. A useful test: a rival sells the same product to the same customers, a "
+                 "substitute does the same job from another industry, and a trend of the general environment hits both. Beyond the two layers lies "
+                 "the non-relevant environment, which the analysis can leave out."),
+                ("Scanning and monitoring", "Scanning watches broadly to catch weak signals before they show in the numbers; monitoring then follows "
+                 "the trends already spotted. The course separates <b>hard trends</b>, measurable facts that are already happening (an ageing "
+                 "population, a law already passed), from <b>soft trends</b>, probable events that may not happen (a tax under debate, a technology "
+                 "still in tests). Hard trends get a forecast with a number; soft trends get a scenario and a prepared response. Either way a trend "
+                 "counts only when the chain reaches the company: trend, effect on the industry, effect on the firm, evidence."),
+                ("Competitive intelligence", "Competitive intelligence collects and interprets information about rivals to anticipate their moves "
+                 "and cut the time it takes to respond. It works with public sources only: annual reports, job ads, prices, permits, patents, social "
+                 "media. Its output joins the forecasts and scenarios as the opportunities and threats of the SWOT (4.1.1); how to read one rival "
+                 "in depth is in 3.5.1."),
+            ],
+            how=["In an exam, answer any question about “the environment” or “external factors” in these two layers and name the tool for each. "
+                 "Draw the boundary in the first line, place each fact in its layer and write every trend as a chain that ends in the company's own "
+                 "numbers."],
+            case=dict(name="McDonald's in the US, 2015", ctx=[
+                "McDonald's, the world's largest restaurant chain, went through its worst stretch in decades between 2012 and 2015: sales fell, net "
+                "income dropped by about 15% in 2014 and like-for-like sales fell that year for the first time since 2002. The causes came from both "
+                "layers. In the general environment, a strong dollar shrank the value of the roughly 70% of revenue earned abroad, a drought pushed "
+                "beef prices up, and diners, millennials above all, wanted fresh food they could trust. In the industry, fast-casual chains such as "
+                "Chipotle and Panera and premium burgers such as Shake Shack took the customers willing to pay a little more, while Burger King and "
+                "Wendy's fought for the rest. In 2015 a new chief executive had to decide which of these changes to answer first."]),
+            figs=[
+                dict(case=True, t="The two layers: six macro trends around the US quick-service industry", fig=B.ex_env_layers("en"),
+                     cap="McDonald's environment in 2015 sorted into the two layers; every fact comes from the case.",
+                     side=["Test each fact: would it hit every US restaurant alike? Then it is general (the drought, the strong dollar). A named rival, "
+                           "supplier or buyer belongs to the industry."]),
+                dict(case=True, t="Hard and soft trends: trading up is measured, the $15 wage push is a scenario", fig=B.ex_env_chain("en"),
+                     cap="Two impact chains from the case, read left to right from the general environment to McDonald's.",
+                     side=["The hard trend has a number at every step, so it is scored in the profile; the wage dispute may or may not come, so it "
+                           "gets a scenario and a response ready."]),
             ],
             trap="Do not put rivals or customers in the PESTEL: they are the specific environment (five forces). And not every trend matters: keep "
-                 "the 5–6 that change this company's results, each with evidence.",
-            more='<div class="tbl"><table><thead><tr><th>Layer</th><th>What is in it</th><th>Tool</th><th>Exam question</th></tr></thead><tbody>'
-                 "<tr><td>General</td><td>Political, economic, socio-cultural, technological, ecological, legal; demographic and global</td><td>PESTEL, strategic profile, Diamond</td><td>Which trends affect the company?</td></tr>"
-                 "<tr><td>Specific</td><td>Rivals, customers, suppliers, potential entrants, substitutes</td><td>Five forces, strategic groups</td><td>Is the industry attractive? Who are the rivals?</td></tr>"
-                 "<tr><td>Watching</td><td>Scanning, monitoring (hard and soft trends), competitive intelligence</td><td>Forecasts and scenarios</td><td>What will change, and what will rivals do?</td></tr>"
-                 "</tbody></table></div>",
-            sm=["<b>General</b> environment: macro trends no firm controls → PESTEL and the strategic profile.",
-                "<b>Specific</b> environment: rivals, customers, suppliers, entrants, substitutes → five forces and strategic groups.",
-                "Scanning (detect), monitoring (hard and soft trends) and competitive intelligence (rivals) feed the forecasts."],
+                 "the five or six that change this company's results, each with evidence.",
+            sm=["<b>General</b> environment: macro trends no firm controls (PESTEL, Diamond); <b>specific</b>: the industry, its five forces and "
+                "strategic groups.",
+                "Draw the boundary first, then write each trend as trend → industry → company → evidence: hard trends get a forecast, soft trends "
+                "a scenario."],
             rule="Draw the boundary first: which industry, which segment, which geography.",
         )],
     ),
@@ -674,49 +227,68 @@ CHAPTERS = [
         gl="Score each PESTEL factor from very negative to very positive and join the dots: the profile shows threats and opportunities.",
         steps=[dict(
             id="u3-pestel",
-            title="Scoring the environment: burger fast food in Europe",
+            title="Scoring the environment: PESTEL and the strategic profile",
             kp="<b>PESTEL</b> reviews six dimensions of the general environment: political, economic, socio-cultural, technological, ecological and "
-               "legal. The course turns it into the <b>strategic profile of the environment</b> (perfil estratégico del entorno): fix the geographic "
-               "scope, choose the key variables in each dimension and score each one on five levels, from very negative (MN) through indifferent "
-               "(I) to very positive (MP). Joining the scores draws the profile.",
-            ft="Strategic profile: eight PESTEL factors scored from −2 to +2",
-            side=["Each dot is one factor: left of the centre a threat, right an opportunity. Read the extremes first: health −2, digital +2.",
-                  "The scored factors are the O and T of the SWOT (4.1.1); the two extremes give its first crossings."],
-            figs=[dict(t="The calculation: the profile added up by dimension", fig=fig_pestel_sum(),
-                       cap="The eight scores of the main slide grouped by dimension. The net −1 hides +4 of opportunities and −5 of threats.",
-                       side=["Bars show each dimension's net score; the grey column lists the factor scores behind it.",
-                             "Quote both totals, +4 and −5, not only the net −1: a sum near zero can hide strong forces both ways.",
-                             "Same caution as the five-forces average (3.3.1): the extremes drive the strategy, not the mean."])],
-            fig=fig_pestel(),
-            cap="Strategic profile of the European burger fast-food environment as McDonald's faces it. The trends are public; the scores are an "
-                "analyst's judgement. Points to the left are threats, to the right opportunities.",
-            how=[
-                "Pick the scope first (Europe, Spain, a region), then one or two variables per dimension that move this company's revenue or costs, "
-                "not generic ones. For a burger chain: health awareness and the obesity debate (social), curbs on advertising unhealthy food to "
-                "children (political), minimum-wage rises (economic), apps, kiosks and delivery platforms (technological), packaging rules and the "
-                "carbon footprint of beef (ecological), nutrition and allergen labelling (legal).",
-                "Score and add: with MN = −2, N = −1, I = 0, P = +1 and MP = +2, the eight factors in the figure sum to −1, a mixed environment "
-                "with one strong threat (health, −2) and one strong opportunity (digital, +2). The shape matters more than the sum: the strategy "
-                "should ride the strongest opportunity and neutralise the strongest threat. McDonald's has publicly done both: self-order kiosks, "
-                "its app and delivery partnerships on one side, lighter options and recipe changes on the other.",
-                "In the exam write each factor as trend → effect on the company → sign and strength, with evidence: “Inflation pushes households "
-                "toward cheaper meals (economic): an opportunity for value menus, +1, if the case shows traffic rising in the value range.” Then rank "
-                "them and say which two the strategy must answer. The profile is the source of the opportunities and threats of the SWOT (4.1.1).",
+               "legal. The course turns the list into the <b>strategic profile of the environment</b> (perfil estratégico del entorno): fix the "
+               "scope, choose the key variables in each dimension and score each one for the company on five levels, from very negative (MN) "
+               "through indifferent (I) to very positive (MP). Joining the scores draws the profile, and its extremes are the opportunities and "
+               "threats that matter.",
+            fig=B.fig_pestel_frame("en"),
+            ft="The framework: six dimensions scored on five levels",
+            side=["Each row is a key variable scored from −2 to +2 for one firm; joining the dots draws the profile. The four steps below turn a list "
+                  "of trends into a diagnosis."],
+            cap="The strategic profile as a template with a sample shape; the variables and the scores come from the case.",
+            pts=[
+                ("Six dimensions", "Political covers regulation, stability and trade policy; economic, growth, inflation, interest and exchange "
+                 "rates; socio-cultural, demography, habits and values; technological, new technologies and automation; ecological, climate, "
+                 "resources and emissions; legal, labour, consumer and competition law. The course also names demographic and global factors, which "
+                 "fit under socio-cultural and economic. The six letters are a checklist so that nothing is missed, not a table to fill: a dimension "
+                 "with nothing relevant gets nothing."),
+                ("Scope and key variables", "Fix the geography and the time horizon first, because the same trend can help in one market and hurt in "
+                 "another. Then choose one or two variables per dimension that move this industry's revenue or costs. “Inflation” is generic; "
+                 "“inflation pushing households toward cheaper meals” is a key variable for a restaurant chain. Five to eight variables are enough."),
+                ("Scoring from MN to MP", "Each variable is scored for the company in the case: very negative (MN, −2), negative (N, −1), "
+                 "indifferent (I, 0), positive (P, +1) or very positive (MP, +2). The score joins direction and strength: a −2 threatens the business "
+                 "model, a −1 raises a cost or trims demand. Each score needs a fact as evidence, otherwise it is an opinion. The same trend can earn "
+                 "opposite scores for two rivals, which is why the profile is built for one firm."),
+                ("Reading the profile", "The sum gives a rough verdict on how friendly the environment is, but the shape matters more: a net close "
+                 "to zero can hide a strong threat and a strong opportunity that cancel out. Report the total of the opportunities and the total of "
+                 "the threats as well as the net, then name the extremes. The strategy should ride the strongest opportunity and neutralise the "
+                 "strongest threat."),
+                ("From profile to SWOT", "The scored variables become the opportunities (positive scores) and threats (negative scores) of the SWOT "
+                 "(4.1.1), ranked by score. Strengths and weaknesses come from inside the firm (Unit 4), and crossing an extreme threat or "
+                 "opportunity with them gives the first strategic options."),
             ],
-            trap="A factor is not a threat or an opportunity in itself: it depends on the company. Ageing is a threat for a chain built on teenagers "
-                 "and an opportunity for one strong in breakfast and coffee. Always say for whom and why.",
-            more='<div class="tbl"><table><thead><tr><th>Dimension</th><th>Variables from the course slides</th><th>Ask</th></tr></thead><tbody>'
-                 "<tr><td>Political</td><td>Political system, government regulation, economic policy, deregulation</td><td>Will the rules of the game change?</td></tr>"
-                 "<tr><td>Economic</td><td>GDP, inflation, unemployment, interest rates, exchange rates, balance of payments</td><td>Will customers spend more or less, and at what cost of capital?</td></tr>"
-                 "<tr><td>Socio-cultural and demographic</td><td>Ageing, income distribution, women in the workforce, dual-income families, health and diet awareness, education</td><td>How do needs and habits change?</td></tr>"
-                 "<tr><td>Technological</td><td>Maturity of technologies, new technologies available, innovation (digital, materials, AI)</td><td>Can technology create a substitute or cut our costs?</td></tr>"
-                 "<tr><td>Ecological</td><td>Climate, emissions, waste, resources</td><td>What will sustainability cost or earn us?</td></tr>"
-                 "<tr><td>Legal</td><td>Labour law, minimum wage, consumer protection, labelling, competition law</td><td>What must we comply with, and when?</td></tr>"
-                 "<tr><td>Global</td><td>Trade agreements, emerging economies, exchange rates, tariffs</td><td>Where are the new markets and rivals?</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Fix the scope, choose 1–2 key variables per dimension and score each from MN (−2) to MP (+2).",
-                "Read the shape: ride the strongest opportunity (digital, +2), neutralise the strongest threat (health, −2).",
-                "Write each factor as trend → effect → sign, with case evidence; the profile gives the O and T of the SWOT."],
+            how=["In an exam, write each factor as trend → effect on the company → score, with a fact from the case, then rank them and say which "
+                 "two the strategy must answer. Score for the company in the case, never for the industry in general."],
+            case=dict(name="McDonald's in the US, 2015", ctx=[
+                "By 2015 Americans were eating out more than ever: in April of that year their spending in restaurants passed their spending in "
+                "grocery stores for the first time. But the growth was not going where McDonald's was strong. Concern about obesity and a demand for "
+                "fresh, transparent food pushed young diners toward chains such as Chipotle and Panera, and a health law obliged large chains to show "
+                "calories on their menus. A drought had cut the US cattle herd to its lowest level since 1951 and sent beef prices up. Abroad, where "
+                "McDonald's earned about 70% of its revenue, a strong dollar shrank results and Russia closed some of its restaurants amid the "
+                "dispute over sanctions. On the other side, smartphones opened a new channel: ordering apps, mobile payment and ordering tablets in "
+                "the restaurant. The scores below are an analyst's judgement built on these facts."]),
+            figs=[
+                dict(case=True, t="Scoring and joining the dots: McDonald's 2015 profile sums to −3", fig=B.ex_pestel_profile("en"),
+                     cap="Strategic profile of McDonald's US environment in 2015: eight case facts scored from −2 to +2.",
+                     side=["The dots lean left: six of the eight factors are threats. Two stand out, health at −2 and digital at +2, and they set the "
+                           "agenda."]),
+                dict(case=True, t="Reading the profile: a net −3 made of +3 opportunities and −6 threats", fig=B.ex_pestel_sum("en"),
+                     cap="The eight scores grouped by dimension, with the totals of opportunities and threats.",
+                     side=["Quote both totals, not only the net: the profile is hostile, but one strong opportunity (+2, digital) gives McDonald's "
+                           "something to ride."]),
+                dict(case=True, t="Score for the firm: the same trends give McDonald's −2 and Chipotle +4", fig=B.ex_pestel_whom("en"),
+                     cap="Three trends from the case scored for McDonald's and for Chipotle on the same scale.",
+                     side=["The trend toward fresh food is McDonald's worst threat and Chipotle's best opportunity. A factor is only an opportunity "
+                           "or a threat for a given company."]),
+            ],
+            trap="A factor is not a threat or an opportunity in itself: it depends on the company. Always say for whom and why, and do not score "
+                 "without a fact behind the score.",
+            sm=["Fix the scope, choose one or two key variables per dimension and score each from MN (−2) to MP (+2) for the company, with "
+                "evidence.",
+                "Read the shape, not only the sum: McDonald's 2015 nets −3, with digital (+2) to ride and health (−2) to answer; the extremes lead "
+                "the SWOT."],
             rule="A trend is only an opportunity or a threat for a given company: say for whom and why.",
         )],
     ),
@@ -727,56 +299,79 @@ CHAPTERS = [
         gl="Entrants, suppliers, buyers, substitutes and rivalry: rate each by its drivers; the stronger the forces, the lower the profits.",
         steps=[dict(
             id="u3-five-forces",
-            title="The five forces of burger fast food, each with its drivers and a score",
-            kp="The <b>five forces</b> (5 fuerzas de Porter) explain an industry's profitability: the <b>threat of new entrants</b> (amenaza de nuevos "
-               "entrantes), the <b>bargaining power of suppliers</b> (poder de negociación de los proveedores) and of <b>buyers</b> (de los clientes), "
-               "the <b>threat of substitutes</b> (productos sustitutivos) and the <b>rivalry among existing competitors</b> (rivalidad). The stronger "
-               "the forces, the less profit is left for the firms in the industry.",
-            ft="Five forces of burger fast food, each scored 1 to 5",
-            side=["Colour = strength: red forces take profit from the firms, green ones leave it. Arrows show what each force does to price or cost.",
-                  "The average 3.2 rates the industry; the key success factors (bottom right) are what a firm must master to win in it.",
-                  "Each generic strategy defends against these forces in its own way: see 6.3.1."],
-            figs=[dict(t="The calculation: concentration with CR4 and HHI", fig=fig_concentration(),
-                       cap="Concentration from market shares (worked example 3 below): CR4 and HHI today, and the HHI if D buys C.",
-                       side=["Bar length = market share. CR4 adds the four largest shares; the HHI squares every share, so big firms weigh more.",
-                             "Use it in the rivalry force: a CR4 of 85% means a few large players who watch each other.",
-                             "A merger adds 2 × s1 × s2 to the HHI (here 400): the jump competition authorities look at in M&amp;A (7.5.1)."])],
-            fig=fig_five_forces(),
-            cap="The five forces of burger fast food in Spain, each with its drivers and a score from 1 (weak, good for profits) to 5 (strong). "
-                "Red = strong, orange = medium, green = weak. The average of 3.2 points to medium-low attractiveness.",
-            how=[
-                "Rate each force by its drivers, not by intuition. <b>Entry</b> depends on the barriers: economies of scale, product "
-                "differentiation, capital needs, switching costs, access to distribution, cost advantages independent of scale, the incumbents' "
-                "expected reaction and regulation. <b>Buyers</b> are powerful when they are concentrated or buy in volume, the product is standard, "
-                "switching is cheap, their own margins are thin or they can integrate backwards. <b>Suppliers</b> are powerful when a few of them "
-                "dominate, their input has no substitute, they sell to many industries, the input is critical for quality, it is differentiated or "
-                "costly to switch, or they can integrate forwards.",
-                "<b>Substitutes</b> come from another industry and do the same job; they put a ceiling on price, and the better their "
-                "price-performance ratio, the lower the ceiling. <b>Rivalry</b> is intense with many or evenly matched competitors, slow growth, "
-                "high fixed costs, little differentiation or switching costs, capacity added in big steps and high exit barriers. When the case "
-                "gives market shares, measure concentration: shares of 30%, 25%, 20% and 10% give CR4 = 85%, so a few large players watch each other "
-                "closely and price wars hurt everyone.",
-                "In the exam give each force its intensity, the driver with case evidence, the trend and the implication, then conclude on the "
-                "industry. Worked answer for burger fast food: entrants 3 (an outlet is cheap to open, but brand, advertising and prime sites protect "
-                "the chains), suppliers 2 (commodities bought at scale), buyers 3 (diners switch at zero cost; delivery apps concentrate orders and "
-                "charge commissions), substitutes 4 (any quick meal), rivalry 4 (mature market, constant promotions). Average (3 + 2 + 3 + 4 + 4) / 5 "
-                "= 3.2: medium-low attractiveness, so the winners are those with scale in purchasing and advertising and a strong network of sites. "
-                "The slides' pizzeria exercise follows the same steps (worked example 1 below).",
+            title="How much profit the industry leaves: the five forces and their drivers",
+            kp="The <b>five forces</b> (5 fuerzas de Porter) explain why some industries earn more than others: the <b>threat of new entrants</b> "
+               "(amenaza de nuevos entrantes), the <b>bargaining power of suppliers</b> (poder de negociación de los proveedores) and of "
+               "<b>buyers</b> (de los clientes), the <b>threat of substitutes</b> (productos sustitutivos) and the <b>rivalry among existing "
+               "competitors</b> (rivalidad). Each force takes part of the value the industry creates, through lower prices or higher costs, so the "
+               "stronger the forces, the less profit is left for the firms.",
+            fig=B.fig_ff_frame("en"),
+            ft="The framework: five forces around the rivalry, with their drivers",
+            side=["Each box says when its force is strong; the arrows show what it does to profit: entrants add capacity, substitutes cap prices, "
+                  "suppliers raise costs, buyers cut prices."],
+            cap="Porter's five forces with the drivers that make each one strong, drawn without an industry; the four corners are the steps of the "
+                "analysis.",
+            pts=[
+                ("Threat of new entrants", "Entrants bring new capacity and the wish to win share, so incumbents must keep prices low or spend to "
+                 "defend themselves, whether or not anyone actually enters. The threat depends on <b>entry barriers</b> (barreras de entrada): "
+                 "economies of scale, differentiation and brand, capital needs, switching costs, access to channels and sites, cost advantages "
+                 "independent of scale such as the best locations, regulation, and the reaction newcomers expect from incumbents. High barriers "
+                 "protect profits until a new format goes around them."),
+                ("Supplier power", "Suppliers capture profit by raising prices or cutting quality. They are strong when a few of them dominate, their "
+                 "input is critical or unique, switching costs the buyer a lot, the industry is not an important customer for them, or they could "
+                 "integrate forwards and compete. Check each driver with evidence rather than guessing. A rise in input prices caused by a macro "
+                 "shock, a drought or a tax, is not supplier power: it hits every buyer of the input and belongs in the PESTEL (3.2.1)."),
+                ("Buyer power", "Buyers capture profit by pushing prices down or asking for more. They are strong when they are few or buy in volume, "
+                 "the product is standard, switching is free, the purchase weighs on their budget, they are well informed, or they could make the "
+                 "product themselves. Identify the buyer correctly: for a food maker it is the supermarket chain, not the shopper. Many small buyers "
+                 "are weak one by one but strong together when switching is free and prices are visible."),
+                ("Threat of substitutes", "A substitute comes from another industry and does the same job for the customer: a video call for a "
+                 "business trip, a supermarket ready meal for a restaurant. Substitutes put a ceiling on the price the industry can charge, and the "
+                 "better their price-performance and the cheaper the switch, the lower the ceiling. They are easy to miss because they do not look "
+                 "like rivals, which is why the industry must be defined first."),
+                ("Rivalry among competitors", "Rivalry eats profit through price wars, promotions, advertising and launches. It is intense with many "
+                 "or evenly matched rivals, slow growth, high fixed costs, little differentiation or switching costs, capacity added in large steps "
+                 "and high exit barriers. Concentration helps to read it: <b>CR4</b> adds the shares of the four largest firms and the <b>HHI</b> "
+                 "adds the squares of all the shares, so large firms weigh more; a merger adds 2 × s1 × s2 to the HHI. Concentration alone does not "
+                 "settle it: a concentrated market with slow growth can still fight hard."),
+                ("From forces to profit", "Score each force from 1 (weak, good for profit) to 5 (strong) with its main driver and its trend, then "
+                 "conclude on the industry: the average gives a rough attractiveness and the strongest force shows where the profit leaks. Finish "
+                 "with the <b>key success factors</b>, what a firm must master to earn money despite the forces. The model rates the industry, not "
+                 "one firm; the generic strategies are ways to defend against each force (6.3.1)."),
             ],
-            trap="Do not confuse the buyer with the final consumer (the supermarket chain, not the shopper, negotiates with a food maker), nor "
-                 "substitutes with rivals: define the industry first. And the five forces assess the industry, not the company: “McDonald's is strong” "
-                 "is not a force.",
-            more='<div class="tbl"><table><thead><tr><th>Force</th><th>Strong when…</th><th>Number to look for in the case</th><th>Digital effect</th></tr></thead><tbody>'
-                 "<tr><td>New entrants</td><td>Barriers are low: little scale or capital needed, open channels, weak brands, light regulation</td><td>Capex per plant or site, ad spend / sales, licences</td><td>Online channels lower the barriers</td></tr>"
-                 "<tr><td>Buyers</td><td>Few, large buyers; standard product; low switching cost; backward integration possible</td><td>Share of sales of the top 3 customers</td><td>Price comparison raises buyer power</td></tr>"
-                 "<tr><td>Suppliers</td><td>Few suppliers; critical, differentiated input; forward integration possible</td><td>Share of costs from the main input; number of suppliers</td><td>Platforms can become powerful intermediaries</td></tr>"
-                 "<tr><td>Substitutes</td><td>Better price-performance from another industry; low switching cost</td><td>Price and performance of the substitute vs ours</td><td>Digital products create new substitutes</td></tr>"
-                 "<tr><td>Rivalry</td><td>Many or equal rivals, slow growth, high fixed costs, no differentiation, high exit barriers</td><td>CR4, market growth, fixed / total costs, capacity use</td><td>Transparency intensifies price competition</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Rate each force 1–5 with its driver and evidence: entrants (barriers), buyers and suppliers (concentration, switching costs, "
+            how=["In an exam, define the industry in one line, then give each force a score, the driver with a fact from the case and the trend, and "
+                 "close with the average, the key success factors and what they imply for the company."],
+            case=dict(name="McDonald's in the US, 2015", ctx=[
+                "The case describes a US fast-food market squeezed from several sides. Premium burger chains such as Five Guys and Shake Shack grew "
+                "ten times faster than traditional fast food between 2008 and 2013, and fast-casual chains grew 10.5% in 2014 against 6.1% for fast "
+                "food. Burger King, merged with Tim Hortons in 2014, attacked with promotions; Wendy's, with fresh made-to-order food, and Taco Bell, "
+                "with constant launches, fought for the same diners. On the supply side McDonald's buys beef, chicken and potatoes at a scale no "
+                "rival matches, yet a drought sent beef prices soaring. Here the industry is the traditional US fast-food chains: fast casual counts "
+                "as a substitute and premium burgers as entrants. The force scores are an analyst's judgement built on these facts."]),
+            figs=[
+                dict(case=True, t="Scoring the five forces: US fast food is medium-low, 3.4 out of 5", fig=B.ex_ff_case("en"),
+                     cap="The five forces of US quick-service restaurants in 2015, with the case evidence behind each score.",
+                     side=["Three forces score 4: buyers who switch for free, substitutes that diners rate higher and a saturated market. Only "
+                           "suppliers are weak, because McDonald's buys at scale."]),
+                dict(case=True, t="Supplier power, driver by driver: weak, even when beef prices soar", fig=B.ex_ff_suppliers("en"),
+                     cap="The four drivers of supplier power checked with facts from the case.",
+                     side=["Every driver is rated low, so supplier power is 2 out of 5. The beef-price spike is real but macro: a drought raises the "
+                           "cost for every buyer, so it goes in the PESTEL."]),
+                dict(case=True, t="Substitutes: fast casual puts a ceiling on fast-food prices", fig=B.ex_ff_subs("en"),
+                     cap="Growth, visits by young adults and customer satisfaction, fast casual against fast food (case figures).",
+                     side=["Fast casual does the same job, a quick meal, with food diners rate higher (Chipotle 83, McDonald's 67) at prices just "
+                           "above: a strong substitute."]),
+                dict(case=True, t="Rivalry: a concentrated market (CR4 77%) that still fights hard", fig=B.ex_ff_rivalry("en"),
+                     cap="US burger chains' shares: McDonald's close to half and over three times Wendy's or Burger King, as the case says; the "
+                         "smaller shares are illustrative.",
+                     side=["Concentration alone predicts calm; slow growth, free switching and a leader losing visits explain the promotions. A "
+                           "merger outside the market leaves its HHI unchanged."]),
+            ],
+            trap="Do not mix the layers: a macro shock that hits every firm (a drought, a tax) belongs in the PESTEL, not in supplier or buyer power. "
+                 "And the forces rate the industry, not the firm: “McDonald's is strong” is not a force.",
+            sm=["Score each force 1–5 with its driver and evidence: entrants (barriers), suppliers and buyers (concentration, switching, "
                 "integration), substitutes (price-performance), rivalry (growth, fixed costs, differentiation).",
-                "Burger fast food: 3, 2, 3, 4, 4 → average 3.2, medium-low attractiveness; profits go to scale.",
-                "Always conclude on the industry's attractiveness and what it implies for the company."],
+                "US fast food, 2015: 3, 2, 4, 4, 4 → average 3.4, medium-low attractiveness; profit goes to scale, speed and food people trust."],
             rule="Each force needs an intensity, a driver with evidence and a so-what.",
         )],
     ),
@@ -787,55 +382,74 @@ CHAPTERS = [
         gl="Factor and demand conditions, related industries and rivalry, plus government and chance, explain why a place breeds winners.",
         steps=[dict(
             id="u3-diamond",
-            title="The Diamond applied to the Castellón tile cluster",
-            kp="<b>Porter's Diamond</b> (diamante de Porter) explains how belonging to a country, and to that country's industry, helps a firm build "
-               "competitive advantage. It has four determinants: <b>factor conditions</b> (specialised, hard-to-copy inputs: skilled labour, "
-               "infrastructure, science), <b>demand conditions</b> (an informed, demanding home market that anticipates world demand), <b>related "
-               "and supporting industries</b> (competitive suppliers and complementary sectors nearby) and <b>firm strategy, structure and "
-               "rivalry</b> (strong domestic rivalry). Government and chance act on all four. A <b>cluster</b> (distrito industrial) is where they "
-               "concentrate: firms and institutions around one activity in one place.",
-            ft="Porter's Diamond: the Castellón tile cluster",
-            side=["The four blue vertices feed each other (double arrows); government and chance act on them from outside (dashed).",
-                  "Right column: what a firm gains by being inside the cluster. Choosing where to go abroad weighs the same clusters (9.1.1).",
-                  "Diamond = why a place breeds winners; five forces (3.3.1) = why an industry earns money."],
-            figs=[dict(t="Scoring a location on the Diamond", fig=fig_diamond_score(),
-                       cap="The Diamond scored for a candidate location (illustrative): the weakest vertex is where the firm or the government acts first.",
-                       side=["Each axis is one vertex scored 1 to 5: the blue shape is today, the green outline after the fix.",
-                             "The weakest vertex limits the system, so the fix goes there: training lifts factor conditions from 2 to 4.",
-                             "Government acts on the vertices (dashed boxes of the main slide): a programme with the local university is the typical lever."])],
-            fig=fig_diamond(),
-            cap="The four determinants for the ceramic tile cluster of Castellón, home to over 90% of Spain's tile production; government and "
-                "chance act from outside. Right: why belonging to a cluster pays.",
-            how=[
-                "Use the Diamond when the case asks why a country or region is competitive in an industry, where to locate a plant or R&amp;D centre, "
-                "or whether a firm gains from its home base. Go through the four vertices with evidence and show how they feed each other: in "
-                "Castellón, rivalry among hundreds of nearby firms pushes design and cost; that concentration attracted world-leading glaze and frit "
-                "makers and machinery suppliers; together they sustain a specialised workforce and a research institute; and a home market used to "
-                "tiled floors demanded quality from the start.",
-                "Clusters pay in three ways (the course list): <b>productivity</b> (specialised suppliers, workers, information and infrastructure "
-                "are close), <b>innovation</b> (research centres plus rivals next door force constant novelty) and <b>new firm creation</b> "
-                "(suppliers, banks and know-how lower the cost of starting). The course examples are the footwear cluster of Elche and Alicante "
-                "(Shoes of Spain) and the automotive cluster of Galicia around Vigo (CEAGA).",
-                "The Diamond also explains where fast food came from: a home market with strong demand for convenience and car-based suburbs "
-                "(demand), food-processing and franchising industries able to supply a standard system (related industries) and fierce rivalry "
-                "among domestic burger chains (rivalry). In an exam answer, score each vertex for the location being assessed and conclude: “three "
-                "of the four vertices are strong (score 4, 4 and 5 out of 5); the weak one, factor conditions at 2 because there is no specialised "
-                "workforce, can be fixed with a training programme at the local university”.",
+            title="Why a place breeds winners: Porter's Diamond and clusters",
+            kp="<b>Porter's Diamond</b> (diamante de Porter) explains why firms from some countries or regions lead an industry worldwide. Four "
+               "determinants reinforce each other: <b>factor conditions</b>, <b>demand conditions</b>, <b>related and supporting industries</b>, "
+               "and <b>firm strategy, structure and rivalry</b>; government and chance act on all four from outside. Where the four meet in one "
+               "place they form a <b>cluster</b> (distrito industrial): firms, suppliers and institutions of one activity that make each other "
+               "more productive and innovative.",
+            fig=B.fig_diamond_frame("en"),
+            ft="The framework: four determinants, government and chance, clusters",
+            side=["The four blue vertices feed each other, so a weak one drags the rest down; government and chance act from outside. Right: what a "
+                  "firm gains by sitting inside a cluster."],
+            cap="Porter's Diamond as a template, without a place: the case below fills each vertex.",
+            pts=[
+                ("Factor conditions", "Factors are the inputs a place offers: labour, land, capital, infrastructure and knowledge. Porter separates "
+                 "basic factors, inherited and easy to find elsewhere (cheap labour, raw materials), from advanced and specialised ones built "
+                 "through investment: workers skilled in one trade, research institutes, specific infrastructure. Only the second kind gives a "
+                 "lasting advantage, because rivals cannot copy it quickly. A lack of basic factors can even help, by forcing firms to innovate "
+                 "around it."),
+                ("Demand conditions", "A demanding, well-informed home market pushes firms to improve before foreign rivals do, and if home buyers "
+                 "anticipate what the rest of the world will want, local firms arrive abroad with the right product. The quality of the demand "
+                 "matters more than its size: sophisticated buyers who complain early are worth more than many easy ones."),
+                ("Related and supporting industries", "Competitive suppliers and complementary industries nearby give fast access to inputs, close "
+                 "work on new techniques and a steady flow of ideas between firms. The test is whether the suppliers are internationally "
+                 "competitive themselves: if they export, they bring world-class quality and technology to their local customers first."),
+                ("Strategy, structure and rivalry", "How firms are set up, organised and managed differs by place, and a place wins in industries "
+                 "whose usual way of running firms fits what the industry needs. Strong local rivalry is the most powerful vertex: rivals a few "
+                 "kilometres apart cannot blame costs or the government, so they push each other on cost, quality and design, and the survivors are "
+                 "ready to compete abroad."),
+                ("Government and chance", "Government is not a fifth determinant: it acts on the four, through education and research, standards, "
+                 "infrastructure and export support, and it can weaken them as well. Chance covers events nobody controls, such as wars, crises, "
+                 "sudden changes in input prices or inventions, which open or close windows; a strong diamond lets a place use a shock instead of "
+                 "suffering it."),
+                ("Clusters", "A cluster is the geographic concentration of firms, suppliers and institutions of one activity: the place where the "
+                 "four determinants feed each other. It pays in three ways (the course list): higher <b>productivity</b>, because specialised "
+                 "suppliers, workers, information and infrastructure are close; more <b>innovation</b>, because research centres and rivals next "
+                 "door force constant novelty; and the creation of <b>new firms</b>, because suppliers, banks and know-how lower the cost of "
+                 "starting. Choosing where to locate abroad weighs the same clusters (9.1.1)."),
             ],
-            trap="The Diamond is about how competitive a place is in an industry, not about one firm and not about an industry's profitability "
-                 "(that is the five forces). Cheap, abundant basic factors such as low wages are not the advantage Porter means: advanced, "
-                 "specialised factors are what is hard to copy.",
-            more='<div class="tbl"><table><thead><tr><th>Determinant</th><th>Strong when…</th><th>Evidence to look for in a case</th></tr></thead><tbody>'
-                 "<tr><td>Factor conditions</td><td>Advanced, specialised factors that other countries cannot easily copy</td><td>Specialised universities and institutes, skilled workforce, infrastructure</td></tr>"
-                 "<tr><td>Demand conditions</td><td>Home buyers are informed and demanding and anticipate world trends</td><td>Quality standards at home, early adoption, sophisticated customers</td></tr>"
-                 "<tr><td>Related and supporting industries</td><td>Internationally competitive suppliers (capacity, quality, competitiveness) and complementary sectors nearby</td><td>Local suppliers that export, shared technologies, alliances</td></tr>"
-                 "<tr><td>Strategy, structure, rivalry</td><td>Strong domestic rivalry forces constant improvement</td><td>Number of local rivals, price and design competition at home</td></tr>"
-                 "<tr><td>Government and chance</td><td>Policy improves the four determinants; shocks open or close windows</td><td>Research centres, standards, export support; crises, booms</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Four determinants: <b>factors</b> (advanced, specialised), <b>demand</b> (demanding home buyers), <b>related industries</b> "
-                "(competitive suppliers nearby), <b>rivalry</b> (strong at home); government and chance act on all four.",
-                "Clusters raise productivity, innovation and new-firm creation (Castellón tiles, Elche footwear, Vigo automotive).",
-                "Use it for location and “why this country” questions; the five forces answer industry profitability."],
+            how=["In an exam, use the Diamond for “why is this country or region competitive?” and for location questions. Go through the four "
+                 "vertices with evidence, show how they feed each other, add government and chance, and conclude on the weakest vertex, which is "
+                 "where a firm or a government should act first."],
+            case=dict(name="Castellón ceramic tiles", ctx=[
+                "Spain is one of the world's leading producers and exporters of ceramic tiles, and almost the whole industry sits in one province, "
+                "Castellón, on the Mediterranean coast, where towns such as Onda, l'Alcora and Vila-real hold dozens of tile makers, most of them "
+                "family firms. Around them grew world-leading makers of frits, glazes and colours, the coatings that give a tile its finish, along "
+                "with machinery suppliers and the Institute of Ceramic Technology (ITC), a research centre linked to the Universitat Jaume I. The "
+                "cluster has come through two shocks: the 2008 housing crash, which emptied the home market and pushed firms to export, and the "
+                "2022 spike in gas prices, a key cost for ceramic kilns. No single firm explains this success, which is why the Diamond is applied "
+                "to the place. The scores on the last slide are an analyst's judgement."]),
+            figs=[
+                dict(case=True, t="The four vertices: what each one gives the Castellón tile cluster", fig=B.ex_diamond_case("en"),
+                     cap="Porter's Diamond filled for the Castellón ceramic tile cluster; right, the evidence of its advantage.",
+                     side=["Every vertex is strong and specialised: no single firm built the skills, the glaze makers or the research institute, so "
+                           "the advantage belongs to the place."]),
+                dict(case=True, t="The vertices reinforce each other: Castellón's loop of rivalry and innovation", fig=B.ex_diamond_loop("en"),
+                     cap="How each determinant feeds the next in Castellón, read clockwise from rivalry.",
+                     side=["The loop is why clusters last: rivalry creates demand for better glazes, the suppliers' research spreads to every maker, "
+                           "and success abroad draws more firms in."]),
+                dict(case=True, t="Scoring the Diamond: Castellón against a low-wage site for a tile plant", fig=B.ex_diamond_score("en"),
+                     cap="Each vertex scored from 1 to 5 for two locations (an analyst's judgement).",
+                     side=["Cheap labour lifts one basic factor, nothing else. Castellón wins on three vertices a low-wage site cannot offer; its "
+                           "weakest, home demand, is why its firms export."]),
+            ],
+            trap="The Diamond is about how competitive a place is in an industry, not about one firm and not about an industry's profits (that is "
+                 "the five forces). Cheap, abundant basic factors such as low wages are not the advantage Porter means.",
+            sm=["Four determinants that feed each other: advanced <b>factors</b>, demanding <b>demand</b>, competitive <b>related industries</b> and "
+                "strong local <b>rivalry</b>; government and chance act on them.",
+                "Clusters such as Castellón's tiles raise productivity, innovation and new-firm creation: the advantage belongs to the place, not to "
+                "one firm."],
             rule="The Diamond explains why a place breeds winners; the five forces explain why an industry earns money.",
         )],
     ),
@@ -846,58 +460,67 @@ CHAPTERS = [
         gl="Map rivals on two strategic dimensions; rivalry is fiercest inside a group, and mobility barriers protect it.",
         steps=[dict(
             id="u3-groups",
-            title="The burger market's strategic groups, and how to read a rival",
-            kp="A <b>strategic group</b> (grupo estratégico) is a set of firms in an industry that follow similar strategies on the key dimensions "
-               "(price, scope, channel, service). The <b>strategic group map</b> places them on two of those dimensions. Groups are separated by "
-               "<b>mobility barriers</b> (barreras de movilidad), which protect the profits of a group the way entry barriers protect an industry. "
-               "<b>Competitive intelligence</b> then studies the closest rivals to anticipate their moves.",
-            ft="Strategic groups of burger and fast food in Spain",
-            side=["Each ellipse is a group with a similar price and scope; dashed lines are mobility barriers, arrows the moves that must cross them.",
-                  "Rivalry is fiercest inside an ellipse; the five forces (3.3.1) treat the whole map as one industry.",
-                  "Changing group needs new resources: test them with VRIO (4.3.1) before moving."],
-            ft2="Competitor analysis: from public signals to a response",
-            side2=["Left: the four components Porter uses to read a rival; together they predict its response.",
-                   "Right: public signals read over time; each one hints at a move before it happens.",
-                   "A rival's likely move is a soft trend for monitoring (3.1.1) and a threat for the SWOT (4.1.1)."],
-            figs=[dict(t="Choosing the axes: why price and quality fail", fig=fig_group_axes(),
-                       cap="The same nine firms on two maps (positions are qualitative). Only axes that do not move together reveal the groups.",
-                       side=["Left: price and quality rise together, so every firm lands on one diagonal and no group stands out.",
-                             "Right: price and scope are independent, so the same firms split into five groups with gaps between them.",
-                             "Good axes come from strategic choices: cost or differentiation, broad or narrow scope (6.1.1)."])],
-            fig=fig_groups(),
-            cap="Strategic groups of the burger and fast-food market in Spain (positions are qualitative). The arrows that cross the dashed lines "
-                "show the mobility barriers a firm must overcome to change group.",
-            fig2=fig_ci(),
-            cap2="Competitor analysis: four components give the rival's response profile; public signals, read over time, tell you its next move.",
-            how=[
-                "Choose two dimensions that separate strategies and do not move together (price and geographic scope, not price and quality). Place "
-                "the firms, draw the groups and read three things. Rivalry is fiercest <b>inside</b> a group: McDonald's and Burger King fight for "
-                "the same customer with the same weapons. <b>Mobility barriers</b> explain why firms do not simply move: a local burger bar that "
-                "wants to become a national chain needs capital, systems and a brand. <b>Empty spaces</b> are either opportunities or traps.",
-                "Competitive intelligence is a loop: collect public data (annual reports, job ads, opening permits, prices, social media), "
-                "interpret it, anticipate the move and act. Porter's competitor analysis structures the interpretation: the rival's future goals, "
-                "current strategy, assumptions and capabilities give its <b>response profile</b> (is it satisfied, what will it do, where is it "
-                "weak, what will provoke it most). The course slides tell of a startup that saw a rival's posts become more frequent and upbeat, "
-                "guessed a launch was near and released a limited version first to secure its name.",
-                "In the exam the trigger is “How is the company positioned against its competitors?”, which the McDonald's case asks. Answer with "
-                "a map, the group the company belongs to with evidence (price, scope, channel), its direct rivals and the indirect ones in other "
-                "groups, and finish with the move and its barrier: “if it pushes a premium burger range it moves toward the better-burger group; "
-                "the barrier is credibility on freshness, so it needs a visible change in supply or a separate brand”. Quantify when you can: "
-                "if a better-burger ticket is €16 against €8, the price gap alone says these are different groups.",
+            title="Strategic groups, mobility barriers and reading a rival",
+            kp="A <b>strategic group</b> (grupo estratégico) is a set of firms in an industry that follow similar strategies on the key dimensions: "
+               "price, range, scope, channel, service. The <b>strategic group map</b> places the firms on two of those dimensions. Groups are "
+               "separated by <b>mobility barriers</b> (barreras de movilidad), which protect a group's profits the way entry barriers protect an "
+               "industry. The closest rivals sit inside the group, and <b>competitor analysis</b> with <b>competitive intelligence</b> anticipates "
+               "what they will do.",
+            fig=B.fig_groups_frame("en"),
+            ft="The framework: group map, mobility barriers, competitor analysis",
+            side=["Left: firms with similar strategies form groups separated by barriers. Right: four components of a rival give its response "
+                  "profile; the loop below keeps it current."],
+            cap="A strategic group map and Porter's competitor analysis as templates, without an industry.",
+            pts=[
+                ("Strategic groups", "Firms in the same industry do not all compete with each other equally. Those that make the same strategic "
+                 "choices serve the same customers with the same weapons, so rivalry is fiercest inside a group and weaker between groups. The map "
+                 "shows each firm's real rivals, the direct ones in its group and the indirect ones nearby, and which groups suffer most from each of "
+                 "the five forces."),
+                ("Choosing the axes", "The two dimensions must be strategic choices that separate firms, and they must not move together. Price and "
+                 "quality usually rise together, so every firm falls on one diagonal and no group appears; price and range, or price and geographic "
+                 "scope, are independent and split the firms. Good axes come from the generic choices: cost or differentiation, broad or narrow "
+                 "scope (6.1.1). Draw each group as a bubble, sized by its sales when the data exist."),
+                ("Mobility barriers and empty spaces", "A mobility barrier is whatever makes it costly to move from one group to another: brand and "
+                 "credibility, the way operations are set up, specific assets, channels, scale. It explains why profitable groups are not invaded "
+                 "at once, and why a move needs new resources (test them with VRIO, 4.3.1). Empty spaces on the map are either opportunities nobody "
+                 "has seen or positions nobody wants: check the demand before moving there."),
+                ("Competitor analysis", "Porter reads a rival through four components: its <b>future goals</b> (what drives it, set by owners and "
+                 "managers), its <b>current strategy</b> (how it competes today), its <b>assumptions</b> (what it believes about itself and the "
+                 "industry, often inferred) and its <b>capabilities</b> (strengths and weaknesses). Together they give its <b>response profile</b>: "
+                 "is it satisfied with its position, what will it do next, where is it vulnerable and what would provoke it most."),
+                ("Competitive intelligence", "Competitive intelligence keeps the analysis current: collect public signals (results, job ads, prices, "
+                 "launches, statements), interpret them with the four components, anticipate the move and act first. It is legal and ethical by "
+                 "definition: public sources only, never misrepresenting yourself or obtaining confidential data. A rival's likely move is a soft "
+                 "trend for monitoring (3.1.1) and a threat for the SWOT (4.1.1)."),
+            ],
+            how=["In an exam, the trigger is “How is the company positioned against its competitors?”, which the McDonald's case asks. Draw the map "
+                 "with two independent axes, place the company with evidence, name its direct rivals, show the move it is tempted by and the barrier "
+                 "in the way, then read its closest rival with the four components."],
+            case=dict(name="McDonald's in the US, 2015", ctx=[
+                "McDonald's had tried for years to serve every kind of diner: by 2014 its US menu had 121 items, against 33 in 1990, and the kitchen "
+                "had slowed down. Its drive-through took about 189 seconds, almost a minute more than Wendy's, and it came last among the large "
+                "chains in the 2015 customer satisfaction index. It also tried to reach the diners leaving for premium burgers: an Angus burger at "
+                "$4–5, dropped in 2013 after four years because customers would not pay that next to the Dollar Menu, and in 2015 a Build Your Own "
+                "burger ordered on tablets, which took 7–8 minutes to make. Its closest rival, Burger King, controlled by the investment firm 3G "
+                "Capital and merged with Tim Hortons in 2014, competed with a simple menu, limited-time offers and aggressive promotions."]),
+            figs=[
+                dict(case=True, t="Mapping the groups: McDonald's sits in a crowded group, stuck between two", fig=B.ex_groups_map("en"),
+                     cap="Strategic groups of US restaurants in 2015 on price per meal and menu breadth (positions read from the case).",
+                     side=["McDonald's fights Burger King, Wendy's and Taco Bell inside its group, while the growth is on the other side of the "
+                           "barrier, where its premium tries failed."]),
+                dict(case=True, t="Mobility barriers: why McDonald's could not move into premium burgers", fig=B.ex_groups_barrier("en"),
+                     cap="The three barriers between McDonald's group and the premium-burger group, each with a figure from the case.",
+                     side=["Each barrier is a resource McDonald's lacks for that group: credibility on food, a kitchen built to cook to order, and "
+                           "sales at the counter, not the drive-through."]),
+                dict(case=True, t="Competitor analysis: Burger King's response profile in 2015", fig=B.ex_groups_bk("en"),
+                     cap="Porter's four components applied to Burger King with facts from the case; its assumptions are inferred.",
+                     side=["The public signals all point one way: a lean, cash-rich challenger that will answer any price cut at once. McDonald's "
+                           "should compete where Burger King is weak."]),
             ],
             trap="Do not use two axes that move together (price and quality): every firm falls on the diagonal and the map shows nothing. And "
                  "competitive intelligence is legal and ethical: public sources, never misrepresenting yourself or taking confidential data.",
-            more='<div class="tbl"><table><thead><tr><th>Typical map dimensions</th><th>Example of a group split</th></tr></thead><tbody>'
-                 "<tr><td>Price level</td><td>Low-cost vs premium</td></tr>"
-                 "<tr><td>Product range breadth</td><td>Specialist vs full range</td></tr>"
-                 "<tr><td>Geographic scope</td><td>Local, national, global</td></tr>"
-                 "<tr><td>Channel</td><td>Own stores, franchise, delivery-only, online</td></tr>"
-                 "<tr><td>Vertical integration</td><td>Makes its inputs vs buys them</td></tr>"
-                 "<tr><td>Brand and advertising intensity</td><td>Mass-advertised brand vs word of mouth</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Map rivals on two strategic dimensions that do not move together (price, scope, channel): rivalry is fiercest inside a group.",
-                "<b>Mobility barriers</b> protect each group; empty spaces are opportunities or traps.",
-                "Competitive intelligence: public signals → interpret (goals, strategy, assumptions, capabilities) → anticipate → act, ethically."],
+            sm=["Map rivals on two independent strategic dimensions: rivalry is fiercest inside a group, and mobility barriers protect each group.",
+                "Read the closest rival with goals, strategy, assumptions and capabilities, and keep it current with public signals, ethically."],
             rule="Your real rivals share your group; watch what they signal before they move.",
         )],
     ),
@@ -908,48 +531,65 @@ CHAPTERS = [
         gl="Top-down from demand, bottom-up from supply; triangulate, then narrow from TAM to SAM to SOM.",
         steps=[dict(
             id="u3-sizing",
-            title="Sizing a healthy-food delivery market two ways",
-            kp="<b>Market sizing</b> (tamaño de mercado) estimates how much customers spend in a market per year. <b>Top-down</b> starts from the "
-               "population and narrows it with shares, then multiplies by frequency and price: revenue = customers × frequency × spend per "
-               "purchase. <b>Bottom-up</b> starts from the supply side: outlets × volume per outlet × price. When both estimates are close, the "
-               "number is credible. Then split it into <b>TAM</b> (total market), <b>SAM</b> (the part you can serve) and <b>SOM</b> (the part you "
-               "can realistically win).",
-            ft="Market sizing two ways: healthy-bowl delivery",
-            side=["Two independent chains, demand on the left and supply on the right, meet in the green box; a gap under 20–30% makes the number credible.",
-                  "The bottom bars narrow the market to what the firm can win; only the SOM goes into a launch plan (12.7.1)."],
-            figs=[dict(t="The calculation: TAM, SAM, SOM and three years of growth", fig=fig_som_calc(),
-                       cap="From the €60m market of the main slide to the revenue the startup can plan on, with the bars drawn to scale.",
-                       side=["Bars to scale: the SOM is a sliver, 1.5% of the TAM. That is the revenue the plan should assume.",
-                             "Growth compounds: 12% a year adds 40% in three years (1.12³ = 1.405).",
-                             "Feed the SOM into break-even (5.2.1) and NPV (5.4.1) to see whether entering pays."])],
-            fig=fig_sizing(),
-            cap="Healthy-bowl delivery in a city of about 2 million adults (fictional assumptions). Top-down gives €60m, bottom-up €63m; the 5% gap "
-                "makes €60m credible. Bottom: from TAM to SAM to SOM (bars not to scale).",
-            how=[
-                "Top-down: 2.0m adults × 40% who order delivery at least monthly = 800k; × 25% who would buy healthy bowls = 200k customers; × 24 "
-                "orders a year × €12.5 = <b>€60m</b>. Bottom-up: 400 restaurants selling bowls on the apps × 35 orders a day = 14,000 orders; × 360 "
-                "days = 5.04m orders; × €12.5 = <b>€63m</b>. The gap is 5%, so use about €60m. If the two differ by more than 20–30%, one assumption "
-                "is wrong: find it (often the frequency or the share of buyers) before going on.",
-                "Then narrow to what the company can win. SAM: the startup can deliver in 3 districts with 30% of the city's demand, so 60 × 0.3 = "
-                "<b>€18m</b>. SOM: a realistic 5% of the SAM by year 3 = <b>€0.9m</b> of revenue. Add growth: if the segment grows 12% a year, the "
-                "TAM reaches 60 × 1.12³ = €84m in three years. Segment as your framework does (product type, price tier premium, mid or budget, "
-                "region, age) when the case gives the data, and compare with the main competitors' sales and shares.",
-                "In the exam sizing appears in market-entry and launch questions (“Is it worth entering?”, “How big could the business be?”). State "
-                "each assumption and where it comes from in the case, show the chain of multiplications, cross-check with a second method and round "
-                "the result. Then link it to the rest: a €60m market growing 12% with medium forces is attractive; whether the company can win its "
-                "€0.9m depends on its resources (Unit 4) and its unit economics (Unit 5).",
+            title="Sizing a market two ways, then narrowing it to what you can win",
+            kp="<b>Market sizing</b> (tamaño de mercado) estimates how much customers spend in a market per year. <b>Top-down</b> starts from "
+               "demand: the population, narrowed by the share in the segment and the share who buy, times purchases a year and price. "
+               "<b>Bottom-up</b> starts from supply: the number of outlets times the volume of each and the price. Two independent estimates that "
+               "agree make the number credible. Then the market is narrowed from <b>TAM</b> (total) to <b>SAM</b> (what the firm's offer can "
+               "serve) to <b>SOM</b> (what it can win or hold), and projected with its growth rate.",
+            fig=B.fig_sizing_frame("en"),
+            ft="The framework: top-down and bottom-up, then TAM, SAM and SOM",
+            side=["Two chains, demand on the left and supply on the right, meet in the green box; the bars below narrow the market to what the firm "
+                  "can win."],
+            cap="Market sizing as a template without figures: the case below puts a number in every box.",
+            pts=[
+                ("Top-down", "Top-down works from the demand side: start from a population you can find (inhabitants, households, firms), narrow it "
+                 "with the share in the segment and the share who buy, then multiply by purchases a year and the average price. It is quick and uses "
+                 "public data, but each percentage is a guess and the errors multiply along the chain, so state where every number comes from."),
+                ("Bottom-up", "Bottom-up works from the supply side: count the outlets or firms that serve the market and multiply by the volume each "
+                 "sells and by the price. Data on stores, capacity or sales per site are often in the case or easy to estimate. It measures what is "
+                 "sold today rather than what customers would buy, so it misses demand that nobody serves yet."),
+                ("Triangulation", "Because the two methods share few assumptions, a gap under 20–30% between them makes the number credible; take a "
+                 "rounded figure in between. A larger gap means one assumption is wrong, often the purchase frequency or the share of buyers: find "
+                 "it before going on. A third check, such as the leader's sales divided by its market share, helps when the data exist."),
+                ("TAM, SAM and SOM", "The <b>TAM</b> (total addressable market) is all spending on the need; the <b>SAM</b> (serviceable available "
+                 "market) is the part the firm's products, channels and geography can serve; the <b>SOM</b> (serviceable obtainable market) is the "
+                 "share it can realistically win or, for an incumbent, hold. A newcomer plans on its SOM, not on the TAM. An incumbent that already "
+                 "holds a large share of its SAM can only grow by widening the SAM: new products, occasions or places."),
+                ("Growth", "A market is attractive for its size and for its growth. Project it with size × (1 + g)ⁿ, and work out the compound "
+                 "annual growth rate (CAGR) from two figures: (end / start)^(1/years) − 1. Look inside the total too: the average can hide one "
+                 "segment growing fast and another shrinking, and the firm's own growth can lag the market's."),
+            ],
+            how=["In an exam, sizing appears in entry and growth questions. Write each assumption with its source in the case, show the chain of "
+                 "multiplications, check it with the other method and round the result; then narrow it to SAM and SOM and say what the number means "
+                 "for the company."],
+            case=dict(name="McDonald's in the US, 2015", ctx=[
+                "The case gives enough figures to size McDonald's US business without its accounts. The typical American eats out five times a "
+                "week, and 11 to 12% of those meals are eaten at McDonald's. A typical suburban McDonald's serves about 1,500 people a day and sells "
+                "about $1.7 million a year, and the chain has 14,300 US restaurants. Market research cited in the case put US quick-service sales at "
+                "$183 billion in 2012 and forecast $224 billion for 2017. The case also shows where the growth goes: fast casual grew 10.5% in 2014 "
+                "against 6.1% for fast food, while McDonald's like-for-like sales fell for the first time since 2002. The adult population is "
+                "rounded and the price per visit is derived from the case, so the results are estimates built on the case's figures, not McDonald's "
+                "reported sales."]),
+            figs=[
+                dict(case=True, t="Top-down and bottom-up: two routes to McDonald's US sales agree within 5%", fig=B.ex_size_twoways("en"),
+                     cap="McDonald's US sales sized with the case's own figures; the two chains share only the price per visit.",
+                     side=["One chain starts from diners, the other from restaurants; landing 5% apart makes about $24bn credible. Counting all 320m "
+                           "Americans instead of adults would open a 22% gap."]),
+                dict(case=True, t="TAM, SAM and SOM: McDonald's holds half its SAM, so it must widen it", fig=B.ex_size_tam("en"),
+                     cap="US quick-service sales, the burger chains and McDonald's, bars to scale (estimates from the case's figures).",
+                     side=["An incumbent's SOM is what it can hold. With half the burger market already won, growth has to come from new occasions: "
+                           "all-day breakfast, coffee, chicken."]),
+                dict(case=True, t="Growth: the market grows 4.1% a year, but the growth goes to fast casual", fig=B.ex_size_growth("en"),
+                     cap="US quick-service sales: 2012 and the 2017 forecast are from the case (Mintel); the years between are computed at the same rate.",
+                     side=["A growing market is no comfort if the growth goes elsewhere: fast casual grows +10.5% while McDonald's like-for-like "
+                           "sales fall."]),
             ],
             trap="Do not confuse the market with your sales: the TAM is what all customers spend, the SOM is your realistic share. And a single "
-                 "top-down figure built on a guessed percentage is fragile; the bottom-up check is what makes it defensible.",
-            more='<div class="tbl"><table><thead><tr><th>Method</th><th>Formula</th><th>Data in a case</th><th>Main risk</th></tr></thead><tbody>'
-                 "<tr><td>Top-down (demand)</td><td>Population × % in segment × % buyers × frequency × price</td><td>Census, surveys, penetration rates</td><td>Guessed percentages pile up errors</td></tr>"
-                 "<tr><td>Bottom-up (supply)</td><td>Outlets or firms × volume each × price</td><td>Number of outlets, capacity, sales per site</td><td>Measures capacity, not demand</td></tr>"
-                 "<tr><td>Value chain or proxy</td><td>Sales of a linked product × ratio (e.g. chargers per electric car)</td><td>Registrations, sales of the complement</td><td>The ratio may differ in the new market</td></tr>"
-                 "<tr><td>Growth</td><td>Size × (1 + g)<sup>n</sup></td><td>Historical growth, trends in the PESTEL</td><td>Extrapolating a boom</td></tr>"
-                 "</tbody></table></div>",
-            sm=["<b>Top-down</b>: population × share × frequency × price (2.0m × 40% × 25% × 24 × €12.5 = €60m).",
-                "<b>Bottom-up</b>: outlets × daily volume × days × price (400 × 35 × 360 × €12.5 = €63m); a gap under 20–30% makes the number credible.",
-                "<b>TAM → SAM → SOM</b>: €60m → €18m (the 30% we can serve) → €0.9m (5% share by year 3)."],
+                 "top-down figure built on guessed percentages is fragile; the bottom-up check is what makes it defensible.",
+            sm=["<b>Top-down</b> (population × shares × frequency × price) and <b>bottom-up</b> (outlets × volume × price); a gap under 20–30% "
+                "makes the number credible.",
+                "<b>TAM → SAM → SOM</b>, then growth with the CAGR: McDonald's, about $24bn, holds half its SAM in a market growing 4.1% a year."],
             rule="Size it twice, from demand and from supply, and state every assumption.",
         )],
     ),

@@ -1,27 +1,11 @@
 """Unidad 8: competir desde la tecnología, la sostenibilidad y el talento (módulos 6, 7 y 8: Netflix, Ikea, Glovo)."""
-from svg import Svg, TONES
+from svg import Svg
+import bilingual.u08 as B
 
 N = 8
 TITLE = "Competir desde la tecnología, la sostenibilidad y el talento"
 SHORT = "Tecnología, ASG, talento"
 
-
-def _n(v, d=1):
-    """Número con formato español: coma decimal y punto de miles."""
-    s = "%.*f" % (d, v)
-    neg = s.startswith("-")
-    ent, _, dec = s.lstrip("-").partition(".")
-    ent = "{:,}".format(int(ent)).replace(",", ".")
-    return ("−" if neg else "") + ent + ("," + dec if dec else "")
-
-
-class _F:
-    """Formato para hbars/vbars (llaman a fmt.format(v))."""
-    def __init__(self, d=1, pre="", post="", mult=1):
-        self.d, self.pre, self.post, self.mult = d, pre, post, mult
-
-    def format(self, v):
-        return self.pre + _n(v * self.mult, self.d) + self.post
 
 
 INTRO = [
@@ -33,8 +17,10 @@ INTRO = [
     "para que la estrategia se cumpla? Las herramientas son la matriz de modelos de negocio digitales del MIT CISR, la economía de plataformas y "
     "suscripciones, los criterios ASG (ESG) y la matriz de materialidad, la economía circular y la contabilidad del carbono, el ciclo de RRHH "
     "de la contratación a la jubilación, y la evaluación y la retribución.",
-    "Termoibérica es el ejemplo que recorre la unidad: un proveedor que vende a través de instaladores, un fabricante de bombas de calor cuyo "
-    "producto está en el centro de la transición energética y una empresa cuyo sistema de bonus empujó a sus directores de país en la dirección equivocada.",
+    "Los casos del curso recorren la unidad: <b>Netflix</b> para la tecnología (cómo una suscripción de DVD por correo se convirtió en el "
+    "impulsor del ecosistema del vídeo, y la aritmética de las suscripciones), <b>Ikea</b> para la sostenibilidad (sus temas materiales, sus "
+    "movimientos circulares y dónde está su carbono) y <b>Glovo</b> para las plataformas y el talento (la economía de un pedido y lo que "
+    "cambió cuando sus repartidores pasaron a ser asalariados).",
 ]
 
 KEYWORDS = [
@@ -61,55 +47,8 @@ SM_BIG = dict(
 )
 
 
-def _soft(tone):
-    return TONES[tone][0], TONES[tone][1]
-
 
 # ------------------------------------------------------------------ 8.1 DBM
-def fig_dbm():
-    s = Svg(640, 386, "Matriz de modelos de negocio digitales del MIT CISR: conocimiento del cliente final (parcial o completo) frente al diseño del negocio "
-                      "(cadena de valor o ecosistema). Cuatro cuadrantes: proveedor, omnicanal, productor modular e impulsor del ecosistema, con los "
-                      "movimientos típicos entre ellos dibujados como flechas alrededor de la matriz.")
-    X0, Y0, CW, CH, G = 84, 34, 236, 135, 6
-    cells = [
-        (0, 0, "Omnicanal", "blue",
-         "Posee la relación con el cliente en canales físicos y digitales; agrupa productos según momentos vitales.",
-         "experiencia de cliente", "Walmart, Carrefour, BBVA"),
-        (1, 0, "Impulsor del ecosistema", "green",
-         "El destino de todo un ámbito: suma ofertas complementarias e incluso rivales y cobra una renta por cada cruce.",
-         "las tres", "Amazon, WeChat, Fidelity; Netflix (curso)"),
-        (0, 1, "Proveedor", "orange",
-         "Vende por la cadena de otro; gana como productor de bajo coste; arriesga poder y margen.",
-         "contenido (el producto)", "Sony (TV en tiendas), Vanguard (brókeres)"),
-        (1, 1, "Productor modular", "purple",
-         "Producto plug-and-play que encaja en cualquier ecosistema mediante API; debe ser de los mejores e innovar siempre.",
-         "plataforma", "PayPal, Amazon Web Services"),
-    ]
-    for c, r, title, tone, body, adv, ex in cells:
-        x, y = X0 + c * (CW + G), Y0 + r * (CH + G)
-        f, st = _soft(tone)
-        s.rect(x, y, CW, CH, fill=f, stroke=st, rx=8)
-        s.text(x + 12, y + 21, title, size=13, color=st, anchor="start", bold=True)
-        s.box(x + 4, y + 27, CW - 8, 56, body, tone="none", size=10.5, align="start", valign="top", pad=8)
-        s.pill(x + 12, y + CH - 47, "Ventaja digital: " + adv, tone=tone, size=10)
-        s.text(x + 12, y + CH - 11, ex, size=10, color="muted", anchor="start", italic=True)
-    xm1, xm2 = X0 + CW * 0.62, X0 + CW + G + CW * 0.38
-    ym1, ym2 = Y0 + CH + G + CH * 0.5, Y0 + CH * 0.5
-    s.arrow(xm1, 22, xm2, 22, color="green", label="abrir la plataforma a terceros, incluso rivales", lsize=10, loff=(0, -7), sw=1.6)
-    s.arrow(xm1, 340, xm2, 340, color="purple", label="exponer el producto mediante API", lsize=10, loff=(0, 15), sw=1.6)
-    s.arrow(54, ym1, 54, ym2, color="blue", sw=1.6)
-    s.vtext(67, Y0 + CH + G / 2, "ir directo (D2C), captar datos del cliente", size=10, color="blue", bold=False)
-    s.arrow(578, ym1, 578, ym2, color="green", sw=1.6)
-    s.vtext(592, Y0 + CH + G / 2, "añadir la relación con el cliente", size=10, color="green", bold=False)
-    s.vtext(14, Y0 + CH + G / 2, "Conocimiento del cliente final", size=11)
-    s.vtext(34, Y0 + CH / 2, "Completo", size=10.5, color="muted", bold=False)
-    s.vtext(34, Y0 + CH + G + CH / 2, "Parcial", size=10.5, color="muted", bold=False)
-    s.text(X0 + CW / 2, 326, "Cadena de valor", size=10.5, color="muted")
-    s.text(X0 + CW + G + CW / 2, 326, "Ecosistema", size=10.5, color="muted")
-    s.text(X0 + CW + G / 2, 378, "Diseño del negocio: quién controla marca, precio, contratos, datos y PI", size=11, bold=True)
-    return s.render()
-
-
 def mini_dbm():
     s = Svg(200, 110, "Pequeña matriz de dos por dos con Netflix pasando de la columna de cadena de valor a la de ecosistema en la fila superior.")
     x0, y0, cw, ch, g, gx = 30, 6, 72, 40, 3, 22
@@ -131,85 +70,6 @@ def mini_dbm():
 
 
 # ------------------------------------------------------------------ 8.2 plataformas
-def fig_platform():
-    s = Svg(640, 330, "Plataforma de reparto de tres lados: clientes, restaurantes y tiendas, y repartidores alrededor de la app. Las flechas continuas muestran "
-                      "el dinero de un pedido ilustrativo; las flechas verdes discontinuas muestran los efectos de red. Derecha: la contribución por pedido.")
-    # tres lados en una fila, repartidores bajo la plataforma
-    s.box(14, 130, 90, 56, "pide y paga", tone="blue", title="Clientes", size=10.5)
-    s.box(172, 124, 130, 68, "Plataforma: app, emparejamiento, pagos, datos", tone="solid_blue", size=11, bold=True)
-    s.box(370, 124, 90, 68, "demanda extra", tone="orange", title="Restaurantes, tiendas", size=10.5)
-    s.box(172, 244, 130, 52, "reparten; cobran por pedido", tone="grey", title="Repartidores", size=10.5)
-    s.arrow(104, 166, 171, 166, color="blue", sw=1.6)
-    s.text(138, 145, "cesta 25 €", size=10, color="blue", bold=True)
-    s.text(138, 158, "+ envío 3 €", size=10, color="blue", bold=True)
-    s.arrow(302, 166, 369, 166, color="orange", sw=1.6)
-    s.text(336, 145, "paga 18,75 €", size=10, color="orange", bold=True)
-    s.text(336, 158, "(−25%)", size=10, color="orange", bold=True)
-    s.arrow(237, 192, 237, 243, color="fg", sw=1.6)
-    s.text(245, 222, "4,50 € por entrega", size=10, color="fg", bold=True, anchor="start")
-    # efectos de red
-    s.path("M59,129 L59,84 L415,84 L415,123", color="green", dash="5 3", head="both", sw=1.5)
-    s.text(237, 76, "efecto de red cruzado: cada lado atrae al otro", size=10.5, color="green", bold=True)
-    s.path("M171,270 L59,270 L59,187", color="green", dash="5 3", head="end", sw=1.5)
-    s.text(115, 240, "más pedidos,", size=10, color="green", italic=True)
-    s.text(115, 253, "entrega más rápida", size=10, color="green", italic=True)
-    s.text(237, 316, "plataforma de tres lados tipo Glovo; cifras ilustrativas", size=9.5, color="muted", italic=True)
-    # panel de economía unitaria
-    x = 470
-    s.rect(x, 22, 160, 300, fill="grey", stroke="line", rx=8)
-    s.text(x + 80, 42, "Un pedido", size=11.5, bold=True)
-    rows = [("Cesta", "25,00 €", "fg"), ("Comisión 25%", "+ 6,25 €", "green"), ("Envío", "+ 3,00 €", "green"),
-            ("Repartidor", "− 4,50 €", "red")]
-    for i, (a, b, c) in enumerate(rows):
-        y = 70 + i * 26
-        s.text(x + 10, y, a, size=10.5, anchor="start", color="muted" if i == 0 else "fg")
-        s.text(x + 150, y, b, size=10.5, anchor="end", bold=True, color=c)
-    s.line(x + 10, 164, x + 150, 164, color="fg")
-    s.text(x + 10, 182, "Contribución", size=11, anchor="start", bold=True)
-    s.text(x + 150, 182, "4,75 €", size=12, anchor="end", bold=True, color="blue")
-    s.text(x + 80, 200, "= 17% de los 28 € pagados", size=10, color="muted")
-    s.box(x + 8, 214, 144, 98, "Quedan por pagar: promociones, cobros, tecnología y soporte. El beneficio sale de la **densidad**: pedidos por hora de repartidor y por km².",
-          tone="white", size=10)
-    return s.render()
-
-
-def fig_d2c():
-    s = Svg(640, 260, "Izquierda: una venta de 100 euros a través de un minorista deja a la marca 20 euros de margen; en venta directa deja 35 euros más los "
-                      "datos del cliente. Derecha: valor de un suscriptor, LTV de 240 euros frente a un coste de captación de 60 euros.")
-    s.text(160, 18, "La misma venta de 100 €", size=11.5, bold=True)
-    sc = 2.7
-    bars = [("A través de un minorista", [("minorista 50", 50, "grey"), ("coste 30", 30, "white"), ("20", 20, "green")], "margen de 20 €, sin datos"),
-            ("Venta directa (D2C)", [("15", 15, "grey"), ("CAC 20", 20, "orange"), ("coste 30", 30, "white"), ("35", 35, "green")], "margen de 35 € + datos del cliente")]
-    for i, (lab, segs, note) in enumerate(bars):
-        y = 50 + i * 82
-        s.text(20, y - 6, lab, size=11, anchor="start", bold=True)
-        x = 20
-        for t, v, tone in segs:
-            f, st = _soft(tone)
-            s.rect(x, y, v * sc, 30, fill=f if tone != "green" else "#1f7a4d", stroke=st, rx=3)
-            s.text(x + v * sc / 2, y + 19, t, size=10, color="#ffffff" if tone == "green" else "fg", bold=tone == "green")
-            x += v * sc
-        s.text(20, y + 48, note, size=10.5, anchor="start", color="green" if i else "muted", bold=bool(i))
-    s.text(20, 238, "15 = logística y cobros; CAC = marketing para captar la venta", size=9.5, anchor="start", color="muted")
-    # cadena de la suscripción
-    x0 = 316
-    s.line(x0 - 8, 14, x0 - 8, 246, color="light")
-    s.text(x0 + 155, 18, "Un suscriptor", size=11.5, bold=True)
-    s.box(x0, 32, 92, 46, "12 € al mes", tone="blue", title="Cuota", size=10.5)
-    s.box(x0 + 108, 32, 100, 46, "60% → 7,20 €", tone="blue", title="Margen bruto", size=10.5)
-    s.box(x0 + 224, 32, 92, 46, "3% al mes", tone="orange", title="Abandono", size=10.5)
-    s.arrow(x0 + 92, 55, x0 + 107, 55, color="muted")
-    s.arrow(x0 + 208, 55, x0 + 223, 55, color="muted")
-    s.text(x0 + 158, 96, "vida media = 1 / 0,03 = 33 meses", size=10, color="muted")
-    s.box(x0, 112, 150, 54, "7,20 / 0,03 = **240 €**", tone="solid_blue", title="LTV", size=11.5)
-    s.box(x0 + 166, 112, 150, 54, "60 € por cliente captado", tone="orange", title="CAC", size=11)
-    s.box(x0, 184, 316, 58, "LTV / CAC = 240 / 60 = **4,0**: sano (por encima de 3). Si el abandono se duplica al 6%, LTV = 120 € y el ratio cae a 2.",
-          tone="green", size=10.5)
-    s.arrow(x0 + 75, 166, x0 + 75, 183, color="green")
-    s.arrow(x0 + 241, 166, x0 + 241, 183, color="green")
-    return s.render()
-
-
 def mini_platform():
     s = Svg(200, 110, "Un centro con tres lados y una flecha circular de efecto de red.")
     nodes = [(46, 30, "clientes", 0, -10), (154, 30, "tiendas", 0, -10), (100, 96, "repartidores", 9, 3.5)]
@@ -226,62 +86,6 @@ def mini_platform():
 
 
 # ------------------------------------------------------------------ 8.3 ASG y materialidad
-TOPICS = [  # (impacto en el negocio, importancia para los grupos de interés, etiqueta, pilar, lado)
-    (4.8, 4.6, "Eficiencia energética\ndel producto", "green", "end"),
-    (4.5, 4.2, "Fugas de gas\nrefrigerante", "green", "end"),
-    (3.9, 3.8, "Seguridad y\nformación de\ninstaladores", "orange", "start"),
-    (2.4, 4.2, "Derechos laborales\nen proveedores\nasiáticos", "orange", "start"),
-    (3.2, 3.3, "Fin de vida y reciclaje", "green", "end"),
-    (3.0, 2.9, "Anticorrupción en el exterior", "purple", "end"),
-    (3.8, 2.4, "Independencia\ndel consejo", "purple", "start"),
-    (1.8, 2.2, "Emisiones de planta\n(alcance 1, 2)", "green", "start"),
-    (2.4, 1.8, "Diversidad e\nigualdad salarial", "orange", "end"),
-]
-
-
-def fig_esg():
-    s = Svg(640, 372, "Matriz de materialidad de Termoibérica con nueve temas puntuados de 1 a 5 según su impacto en el negocio y su importancia para los "
-                      "grupos de interés. Tres temas quedan en la esquina material de arriba a la derecha: eficiencia energética del producto, gases "
-                      "refrigerantes y formación y seguridad de los instaladores.")
-    X0, Y0, W, H = 62, 22, 380, 296
-
-    def px(v):
-        return X0 + (v - 1) / 4 * W
-
-    def py(v):
-        return Y0 + H - (v - 1) / 4 * H
-    s.rect(X0, Y0, W, H, fill="white", stroke="line", rx=4)
-    s.rect(px(3.5), Y0, X0 + W - px(3.5), py(3.5) - Y0, fill="green_s", stroke="green", rx=0, sw=1)
-    s.line(px(3.5), Y0, px(3.5), Y0 + H, color="muted", dash="4 3")
-    s.line(X0, py(3.5), X0 + W, py(3.5), color="muted", dash="4 3")
-    s.text(X0 + W, Y0 - 7, "Temas materiales (sombreado)", size=10.5, color="green", anchor="end", bold=True)
-    s.text(X0 + 6, Y0 + 15, "Gestionar e informar", size=10.5, color="muted", anchor="start", bold=True)
-    s.text(X0 + 6, Y0 + H - 8, "Vigilar", size=10.5, color="muted", anchor="start", bold=True)
-    s.text(X0 + W - 6, Y0 + H - 8, "Riesgo de negocio", size=10.5, color="muted", anchor="end", bold=True)
-    for bx, sy, lab, tone, side in TOPICS:
-        x, y = px(bx), py(sy)
-        st = TONES[tone][1]
-        s.circle(x, y, 6, fill=st, stroke="#ffffff", sw=1.5)
-        s.text(x + (-10 if side == "end" else 10), y, lab, size=10, anchor=side, valign="middle")
-    for v in (1, 2, 3, 4, 5):
-        s.text(px(v), Y0 + H + 13, str(v), size=9.5, color="muted")
-        s.text(X0 - 8, py(v) + 3, str(v), size=9.5, color="muted", anchor="end")
-    s.text(X0 + W / 2, Y0 + H + 32, "Impacto en el negocio (ingresos, coste, riesgo) →", size=11, bold=True)
-    s.vtext(22, Y0 + H / 2, "Importancia para los grupos de interés →", size=11)
-    s.text(X0 + W / 2, Y0 + H + 47, "umbral de 3,5 en los dos ejes (discontinuo)", size=9.5, color="muted", italic=True)
-    # panel derecho
-    rx, rw = 458, 172
-    s.text(rx + rw / 2, 30, "Arriba-derecha → meta y KPI", size=11.5, bold=True)
-    plan = [("Eficiencia del producto", "KPI: SCOP medio (eficiencia estacional) de lo vendido; toda la gama en la clase más alta en 2028"),
-            ("Gases refrigerantes", "KPI: % de equipos con refrigerante natural de bajo efecto invernadero; fugas por 1.000 instalaciones"),
-            ("Seguridad y formación de instaladores", "KPI: instaladores certificados por país; accidentes por 1.000 instalaciones")]
-    for i, (t, k) in enumerate(plan):
-        s.box(rx, 40 + i * 88, rw, 82, k, tone="green", title="%d. %s" % (i + 1, t), size=10, title_size=10.5, align="start")
-    s.legend(rx, 320, [("green", "A"), ("orange", "S"), ("purple", "G")], size=10.5, gap=18)
-    s.text(rx, 342, "color = pilar ASG del tema", size=9.5, color="muted", anchor="start")
-    return s.render()
-
-
 def mini_esg():
     s = Svg(200, 110, "Los 17 ODS como pequeños cuadrados, con los objetivos 7, 12 y 13 destacados como aquellos en los que más influye un fabricante de bombas de calor.")
     hi = {7: "7", 12: "12", 13: "13"}
@@ -300,88 +104,6 @@ def mini_esg():
 
 
 # ------------------------------------------------------------------ 8.4 economía circular y carbono
-def fig_circular():
-    s = Svg(640, 340, "Cadena lineal de las materias primas al desecho con tres bucles circulares: reutilizar y reparar en torno al uso, restaurar y "
-                      "refabricar de vuelta a la fabricación, reciclar de vuelta a las materias primas; el diseño para rechazar, repensar y reducir "
-                      "alimenta la fabricación. Derecha: un ejemplo resuelto de MIPS.")
-    y, h = 176, 42
-    chain = [(14, "Materias primas", "grey"), (164, "Fabricación", "grey"), (314, "Producto en uso", "solid_blue"), (464, "Desecho", "red")]
-    for x, t, tone in chain:
-        s.box(x, y, 110, h, t, tone=tone, size=11, bold=True)
-    for x in (124, 274, 424):
-        s.arrow(x, y + h / 2, x + 39, y + h / 2, color="muted", sw=1.6)
-    s.text(294, y + h + 16, "economía lineal: extraer, fabricar, usar, tirar", size=10, color="muted", italic=True)
-    # bucles (empiezan y acaban 1 px fuera de los recuadros)
-    t = y - 1
-    s.path("M346,%s C346,118 402,118 402,%s" % (t, t), color="green", sw=2.2, head="end")
-    s.text(374, 99, "R3–R4", size=10, color="green", bold=True)
-    s.text(374, 112, "reutilizar, reparar", size=10, color="green", bold=True)
-    s.path("M330,%s C330,72 240,72 240,%s" % (t, t), color="green", sw=1.8, head="end")
-    s.text(262, 66, "R5–R7 restaurar, refabricar,", size=10, color="green", bold=True, anchor="start")
-    s.text(262, 79, "readaptar", size=10, color="green", bold=True, anchor="start")
-    b = y + h + 1
-    s.path("M519,%s C519,312 69,312 69,%s" % (b, b), color="orange", sw=1.6, head="end")
-    s.text(294, 300, "R8 reciclar: el material vuelve a producción y se conserva el menor valor", size=10, color="orange", bold=True)
-    s.arrow(556, b, 556, b + 30, color="red", sw=1.4)
-    s.text(548, b + 44, "R9 recuperar", size=10, color="red", anchor="start", bold=True)
-    s.text(548, b + 56, "energía", size=10, color="red", anchor="start")
-    s.box(84, 22, 160, 52, "R0–R2: rechazar, repensar, reducir material", tone="purple", title="Diseño", size=10.5)
-    s.arrow(200, 74, 200, t, color="purple", sw=1.6)
-    s.text(534, 150, "bucle más corto = más valor conservado", size=10, color="muted", italic=True, anchor="middle")
-    s.box(440, 18, 188, 112, "300 kg de material en la vida de\nuna lavadora / 2.000 lavados =\n**0,15 kg por lavado**. Reparar\nsuma 20 kg y duplica la vida:\n"
-          "320 / 4.000 = **0,08 kg** (−47%).", tone="blue", title="MIPS: material por unidad de servicio", size=10, title_size=10.5,
-          align="start")
-    return s.render()
-
-
-def fig_carbon():
-    s = Svg(640, 300, "Cascada de carbono de un fabricante ilustrativo: base de 100 kilotoneladas (alcance 1: 12, alcance 2: 18, alcance 3: 70), "
-                      "recortes de 18, 8 y 24 dejan un residual de 50, que se compensa para llegar a la neutralidad de carbono.")
-    base, sc = 232, 1.9
-    slot, x0, bw = 82, 30, 58
-
-    def top(v):
-        return base - v * sc
-    cols = [
-        ("Base", None, None),
-        ("Electricidad\nrenovable", 100, 82),
-        ("Flota eléctrica,\ncalor de planta", 82, 74),
-        ("Proveedores y\nuso del producto", 74, 50),
-        ("Residual", None, None),
-        ("Compensación\no absorción", 50, 0),
-        ("Neto", None, None),
-    ]
-    for i, (lab, hi, lo) in enumerate(cols):
-        x = x0 + i * slot
-        if i == 0:
-            yy = base
-            for v, t, c in [(12, "A1 12", "#6b3fb3"), (18, "A2 18", "#2f5bd3"), (70, "Alcance 3:\n70", "#576274")]:
-                s.rect(x, yy - v * sc, bw, v * sc, fill=c, stroke=c, rx=2, opacity=0.85)
-                s.text(x + bw / 2, yy - v * sc / 2 + 4, t, size=9.5, color="#ffffff", bold=True, valign="middle" if "\n" in t else "baseline")
-                yy -= v * sc
-            s.text(x + bw / 2, top(100) - 6, "100 kt", size=11, bold=True)
-        elif i == 4:
-            s.rect(x, top(50), bw, 50 * sc, fill="#b8460f", stroke="#b8460f", rx=2, opacity=0.85)
-            s.text(x + bw / 2, top(50) - 6, "50 kt", size=11, bold=True)
-        elif i == 6:
-            s.line(x, base - 1, x + bw, base - 1, color="green", sw=3)
-            s.text(x + bw / 2, base - 10, "0", size=12, bold=True, color="green")
-        else:
-            c = "#1f7a4d" if i < 5 else "#b03a3a"
-            s.rect(x, top(hi), bw, (hi - lo) * sc, fill=c, stroke=c, rx=2, opacity=0.8)
-            s.text(x + bw / 2, top(hi) - 6, "−%d" % (hi - lo), size=11, bold=True, color="green" if i < 5 else "red")
-            s.line(x - (slot - bw), top(hi), x, top(hi), color="muted", dash="3 2")
-        for j, ln in enumerate(lab.split("\n")):
-            s.text(x + bw / 2, base + 15 + j * 12, ln, size=9.5, color="muted")
-    s.line(x0 - 6, base, x0 + 6 * slot + bw + 6, base, color="muted")
-    s.text(x0 + 1.5 * slot + bw / 2 + 40, 290, "primero recortar: −50%", size=10.5, color="green", bold=True)
-    s.text(x0 + 5 * slot + bw / 2, 290, "neutro en carbono", size=10.5, color="green", bold=True)
-    s.box(372, 22, 256, 74, "Los estándares de cero neto piden recortes de en torno al **90%** y compensar solo el residual. Aquí aún se compensa "
-          "la mitad: neutro en carbono, no cero neto.", tone="orange", size=10, align="start")
-    s.text(372, 112, "A1 combustible propio; A2 electricidad; A3 cadena de valor", size=9.5, color="muted", anchor="start")
-    return s.render()
-
-
 def mini_circular():
     s = Svg(200, 110, "Izquierda: una flecha recta de extraer, fabricar y tirar que acaba en una cruz. Derecha: una flecha en bucle cerrado.")
     s.arrow(10, 40, 80, 40, color="muted", sw=1.8)
@@ -398,90 +120,6 @@ def mini_circular():
 
 
 # ------------------------------------------------------------------ 8.5 ciclo de RRHH
-def fig_hr():
-    s = Svg(640, 372, "El ciclo de RRHH en tres franjas (atraer y seleccionar; desarrollar; retener) dentro del entorno externo, las cinco decisiones "
-                      "estratégicas de RRHH a la derecha, un embudo de selección y el coste de un despido improcedente en España.")
-    s.rect(6, 6, 628, 24, fill="grey", stroke="line", rx=6)
-    s.text(320, 22, "Entorno externo: economía, tecnología (teletrabajo), sindicatos y ley laboral (despido, Ley Rider)", size=10.5, color="muted")
-    bands = [(38, 110, "1. Atraer y\nseleccionar", "blue"), (154, 58, "2. Desarrollar", "green"), (218, 58, "3. Retener", "orange")]
-    for y, h, lab, tone in bands:
-        f, st = _soft(tone)
-        s.rect(8, y, 470, h, fill=f, stroke=st, rx=6, sw=1)
-        s.text(16, y + h / 2 - (6 if "\n" in lab else -4), lab, size=10.5, color=st, anchor="start", bold=True)
-    # franja 1: la planificación se bifurca en reclutamiento (escasez) o despido (exceso), y después selección
-    s.box(96, 62, 108, 60, "análisis, descripción y especificación del puesto", tone="white", title="Planificación", size=9.5, title_size=10.5)
-    s.box(240, 42, 124, 48, "internet, referencias,\ncampus, headhunters", tone="white", title="Reclutamiento", size=9.5, title_size=10.5)
-    s.box(240, 96, 124, 48, "desgaste, jubilación anticipada, ceses", tone="red", title="Despido", size=9.5, title_size=10.5)
-    s.box(386, 62, 88, 60, "pruebas, muestras de trabajo, entrevistas", tone="white", title="Selección", size=9.5, title_size=10.5)
-    s.line(204, 92, 222, 92, color="muted", sw=1.4)
-    s.path("M222,92 L222,66 L239,66", color="blue", sw=1.4, head="end")
-    s.path("M222,92 L222,120 L239,120", color="red", sw=1.4, head="end")
-    s.text(218, 62, "escasez", size=9, color="blue", anchor="end")
-    s.text(218, 132, "exceso", size=9, color="red", anchor="end")
-    s.path("M364,66 L374,66 L374,92 L385,92", color="blue", sw=1.4, head="end")
-    xs, bw = [96, 236, 376], 98
-    row2 = [("Inducción", "el puesto y la empresa"), ("Formación", "en el puesto, rotación, mentoring, e-learning"),
-            ("Directivos", "desarrollo formal o informal")]
-    row3 = [("Rendimiento", "evaluación frente a estándares"), ("Retribución", "fija, variable, beneficios sociales"),
-            ("Carrera", "promoción, después salida o jubilación")]
-    for y, row in ((161, row2), (225, row3)):
-        for i, (t, d) in enumerate(row):
-            s.box(xs[i], y, bw + (18 if i == 1 else 0), 44, d, tone="white", title=t, size=9.5, title_size=10.5)
-        s.arrow(xs[0] + bw, y + 22, xs[1] - 1, y + 22, color="muted")
-        s.arrow(xs[1] + bw + 18, y + 22, xs[2] - 1, y + 22, color="muted")
-    # embudo
-    s.text(16, 292, "Embudo de selección (ilustrativo)", size=10.5, anchor="start", bold=True)
-    fun = [("400", "candidatos"), ("80", "filtrados"), ("20", "entrevistados"), ("5", "ofertas"), ("4", "contratados")]
-    prev = None
-    for i, (n, t) in enumerate(fun):
-        x = 16 + i * 92
-        w = 80 - i * 9
-        left = x + (80 - w) / 2
-        s.rect(left, 300, w, 26, fill="#2f5bd3", stroke="#2f5bd3", rx=4, opacity=0.25 + 0.15 * i)
-        s.text(x + 40, 318, n, size=11.5, bold=True)
-        s.text(x + 40, 340, t, size=9.5, color="muted")
-        if prev is not None:
-            s.arrow(prev + 1, 313, left - 1, 313, color="muted", sw=1.2)
-        prev = left + w
-    s.text(16, 362, "rendimiento = 4 / 400 = 1%: buscar 100 candidatos por contratación", size=10, anchor="start", color="blue", bold=True)
-    # cinco decisiones
-    rx = 494
-    s.text(rx + 70, 48, "Cinco decisiones clave", size=11, bold=True)
-    dec = [("1 Selección, promoción", "hacer o comprar talento"), ("2 Evaluación", "proceso o resultados"),
-           ("3 Incentivos", "puesto o rendimiento"), ("4 Desarrollo directivo", "construir o identificar"),
-           ("5 Relaciones laborales", "sindicatos, participación")]
-    for i, (t, d) in enumerate(dec):
-        s.box(rx, 56 + i * 40, 140, 35, d, tone="blue", title=t, size=9.5, title_size=10)
-    s.box(rx, 260, 140, 104, "Despido improcedente (España): 33 días por año, máx. 24 meses. 6 años con 36.000 €: 36.000 / 365 × 33 × 6 = **19.500 €**",
-          tone="orange", size=9.5, align="start")
-    return s.render()
-
-
-def fig_selection():
-    s = Svg(640, 236, "Resultados de la decisión de selección para 100 candidatos: 24 aceptaciones correctas, 56 rechazos correctos, 6 errores de aceptación y 14 errores de rechazo.")
-    X0, Y0, cw, ch = 150, 40, 130, 72
-    s.text(X0 + cw / 2, 30, "Aceptar", size=11.5, bold=True)
-    s.text(X0 + cw + 6 + cw / 2, 30, "Rechazar", size=11.5, bold=True)
-    s.text(X0 + cw + 3, 14, "Decisión de selección", size=10.5, color="muted")
-    s.text(X0 - 10, Y0 + ch / 2 + 4, "Éxito posterior", size=10.5, anchor="end")
-    s.text(X0 - 10, Y0 + ch + 6 + ch / 2 + 4, "Fracaso posterior", size=10.5, anchor="end")
-    cells = [(0, 0, "Decisión correcta", "24", "green"), (1, 0, "Error de rechazo", "14", "orange"),
-             (0, 1, "Error de aceptación", "6", "red"), (1, 1, "Decisión correcta", "56", "green")]
-    for c, r, t, n, tone in cells:
-        x, y = X0 + c * (cw + 6), Y0 + r * (ch + 6)
-        f, st = _soft(tone)
-        s.rect(x, y, cw, ch, fill=f, stroke=st, rx=6)
-        s.text(x + cw / 2, y + 30, n, size=18, bold=True, color=st)
-        s.text(x + cw / 2, y + 52, t, size=10.5)
-    s.text(X0 + cw + 3, Y0 + 2 * ch + 28, "100 candidatos; rendimiento conocido un año después", size=10, color="muted")
-    rx = 424
-    s.box(rx, 30, 206, 56, "24 de 30 contratados tienen éxito\n= **80%**", tone="green", title="Tasa de acierto", size=10.5)
-    s.box(rx, 92, 206, 56, "14 de 38 buenos candidatos\nperdidos = **37%**", tone="orange", title="Talento perdido", size=10.5)
-    s.box(rx, 154, 206, 70, "Válida: predice el rendimiento en el puesto. Fiable: da el mismo resultado cada vez. Las muestras de trabajo reducen los dos errores.",
-          tone="blue", size=10, align="start")
-    return s.render()
-
-
 def mini_hr():
     s = Svg(200, 110, "Un ciclo circular con cuatro paradas: contratar, desarrollar, retener, jubilar.")
     cx, cy, r = 100, 55, 34
@@ -495,98 +133,6 @@ def mini_hr():
 
 
 # ------------------------------------------------------------------ 8.6 evaluación y retribución
-def fig_perf():
-    s = Svg(640, 350, "Siete métodos de evaluación situados según su tiempo y coste de aplicación frente a lo específica que es su evidencia, coloreados por "
-                      "lo que juzgan; a la derecha, objetivos SMART frente a objetivos FAST.")
-    X0, Y0, W, H = 58, 20, 346, 262
-
-    def px(v):
-        return X0 + (v - 0.5) / 4.5 * W
-
-    def py(v):
-        return Y0 + H - (v - 0.5) / 4.5 * H
-    s.rect(X0, Y0, W, H, fill="white", stroke="line", rx=4)
-    pts = [(1.0, 1.2, "Ensayo escrito", "fácil; dice más de quien escribe", "grey", "start"),
-           (1.5, 2.6, "Escala de calificación gráfica", "números, poca profundidad", "grey", "start"),
-           (2.3, 3.5, "Comparación multipersonal", "ordena; riesgo legal", "grey", "start"),
-           (3.0, 2.0, "Incidente crítico", "vívido, poco cuantificable", "blue", "start"),
-           (4.1, 4.1, "BARS", "escala anclada en conductas reales", "blue", "end"),
-           (3.4, 4.75, "APO (MBO)", "resultados frente a objetivos pactados", "green", "end"),
-           (4.6, 3.15, "360°", "jefe, compañeros, colaboradores, clientes", "blue", "end")]
-    for a, b, t, d, tone, side in pts:
-        x, y = px(a), py(b)
-        st = TONES[tone][1] if tone != "grey" else "#576274"
-        s.circle(x, y, 6, fill=st, stroke="#ffffff", sw=1.5)
-        dx = 10 if side == "start" else -10
-        s.text(x + dx, y - 1, t, size=10.5, anchor=side, bold=True)
-        s.text(x + dx, y + 12, d, size=9.5, anchor=side, color="muted")
-    s.arrow(X0, Y0 + H + 14, X0 + W, Y0 + H + 14, color="muted", sw=1.2)
-    s.text(X0 + W / 2, Y0 + H + 30, "Tiempo y coste de aplicación →", size=11, bold=True)
-    s.arrow(X0 - 14, Y0 + H, X0 - 14, Y0, color="muted", sw=1.2)
-    s.vtext(X0 - 26, Y0 + H / 2, "Evidencia: cuán específica y comparable", size=11)
-    s.legend(X0, Y0 + H + 52, [("grey", "valoración global"), ("blue", "comportamiento"), ("green", "resultados")], size=10)
-    # SMART frente a FAST
-    rx = 430
-    s.text(rx + 48, 30, "SMART", size=12, bold=True, color="blue")
-    s.text(rx + 152, 30, "FAST", size=12, bold=True, color="green")
-    smart = [("S", "Específico"), ("M", "Medible"), ("A", "Alcanzable"), ("R", "Realista"), ("T", "Temporal")]
-    fast = [("F", "Discutidos a menudo"), ("A", "Ambiciosos"), ("S", "Específicos"), ("T", "Transparentes")]
-    for i, (l, w) in enumerate(smart):
-        y = 42 + i * 34
-        s.rect(rx, y, 26, 26, fill="#2f5bd3", stroke="#2f5bd3", rx=4)
-        s.text(rx + 13, y + 18, l, size=12, color="#ffffff", bold=True)
-        s.text(rx + 32, y + 17, w, size=10.5, anchor="start")
-    for i, (l, w) in enumerate(fast):
-        y = 42 + i * 34
-        s.rect(rx + 104, y, 26, 26, fill="#1f7a4d", stroke="#1f7a4d", rx=4)
-        s.text(rx + 117, y + 18, l, size=12, color="#ffffff", bold=True)
-        s.box(rx + 132, y - 2, 76, 30, w, tone="none", size=10, align="start", pad=3)
-    s.box(rx, 222, 200, 90, "FAST mantiene vivos los objetivos durante el año: revisados a menudo, exigentes y visibles para todos. SMART comprueba cómo "
-          "está redactado cada objetivo.", tone="grey", size=10, align="start")
-    return s.render()
-
-
-def fig_bonus():
-    s = Svg(640, 270, "Bonus del director de país de Termoibérica en México: el esquema antiguo, con un 80 por ciento de unidades, paga el 96 por ciento del objetivo, 28.800 euros; "
-                      "un esquema equilibrado paga el 40 por ciento, 12.100 euros.")
-    s.text(20, 20, "Pesos del bonus", size=11.5, anchor="start", bold=True)
-    sc = 2.6
-    schemes = [("Antiguo", [("Unidades 80%", 80, "#b8460f"), ("otros 20%", 20, "#c3ccd9")]),
-               ("Nuevo", [("Margen 30%", 30, "#1f7a4d"), ("Servicio 25%", 25, "#2f5bd3"), ("Instaladores 25%", 25, "#6b3fb3"), ("Unidades 20%", 20, "#b8460f")])]
-    for i, (lab, segs) in enumerate(schemes):
-        y = 34 + i * 44
-        s.text(20, y + 20, lab, size=11, anchor="start", bold=True)
-        x = 66
-        for t, v, c in segs:
-            s.rect(x, y, v * sc, 30, fill=c, stroke="#ffffff", rx=3, sw=1.5, opacity=0.9)
-            name, pct = t.rsplit(" ", 1)
-            col = "#ffffff" if c != "#c3ccd9" else "fg"
-            s.text(x + v * sc / 2, y + 13, name, size=9, color=col, bold=True)
-            s.text(x + v * sc / 2, y + 25, pct, size=9, color=col)
-            x += v * sc
-    # tabla de cumplimiento
-    s.text(20, 146, "México, 2026 (cumplimiento ilustrativo)", size=11, anchor="start", bold=True)
-    hdr = ["Indicador", "Cumplim.", "Antiguo", "Nuevo"]
-    xs = [20, 174, 246, 300]
-    for x, h in zip(xs, hdr):
-        s.text(x, 166, h, size=10, anchor="start", color="muted", bold=True)
-    rows = [("Unidades (descuentos 30%)", "95%", "76,0", "19,0"), ("Margen (−8,5% vs +5%)", "0%", "", "0,0"),
-            ("Servicio: plazo 6 vs 4 sem.", "50%", "", "12,5"), ("Instaladores cert. 35 / 100", "35%", "", "8,75"),
-            ("Otros (discrecional)", "100%", "20,0", "")]
-    for i, r in enumerate(rows):
-        y = 184 + i * 16
-        for x, v in zip(xs, r):
-            s.text(x, y, v, size=9.5, anchor="start")
-    s.line(20, 262 - 2, 336, 262 - 2, color="line")
-    # barras del bonus pagado
-    bx = 380
-    s.text(bx + 120, 20, "Bonus pagado (objetivo 30.000 €)", size=11.5, bold=True)
-    s.vbars(bx, 30, 240, 210, [("Esquema antiguo", 28.8, "orange"), ("Esquema nuevo", 12.1, "green")], vmax=30, fmt=_F(0, post=" €", mult=1000), size=11)
-    s.text(bx + 60, 262, "96% del objetivo", size=10, color="orange", bold=True)
-    s.text(bx + 180, 262, "40% del objetivo", size=10, color="green", bold=True)
-    return s.render()
-
-
 def mini_perf():
     s = Svg(200, 110, "Barra apilada de la retribución: salario fijo, variable, beneficios sociales y salario emocional.")
     segs = [("fijo", 80, "#2f5bd3"), ("variable", 40, "#1f7a4d"), ("beneficios", 32, "#6b3fb3"), ("emocional", 28, "#b8460f")]
@@ -605,359 +151,6 @@ def mini_perf():
     return s.render()
 
 
-# ------------------------------------------------------------------ diapositivas de apoyo
-_TONE_HEX = {"grey": "#c3ccd9", "blue": "#2f5bd3", "green": "#1f7a4d", "red": "#b03a3a", "orange": "#b8460f", "purple": "#6b3fb3"}
-
-
-def _leader(s, x, y_axis, bx, w, y_box):
-    """Guía discontinua de un punto del eje temporal a su recuadro: recta si el punto está bajo el recuadro, si no, en codo hasta su centro."""
-    if bx + 6 < x < bx + w - 6:
-        s.line(x, y_axis, x, y_box, color="muted", dash="2 2")
-    else:
-        ym = (y_axis + y_box) / 2
-        s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (x, y_axis, x, ym, bx + w / 2, ym, bx + w / 2, y_box), color="muted", dash="2 2")
-
-
-def fig_dbm_calc():
-    s = Svg(640, 290, "App de registro de garantías de Termoibérica: 30.000 unidades registradas al año, el 20% de los propietarios compra un plan de "
-                      "mantenimiento de 120 euros, 720.000 euros al año de ingresos recurrentes; en la matriz DBM la app mueve a la empresa de proveedor hacia omnicanal.")
-    s.text(20, 18, "Termoibérica: una app de registro de garantías (cifras ilustrativas del texto)", size=11.5, bold=True, anchor="start")
-    chain = [("Unidades registradas", "30.000 al año", "grey"), ("Propietarios con plan", "× 20% = 6.000", "blue"),
-             ("Precio del plan", "× 120 € al año", "blue"), ("Ingresos recurrentes", "= **720.000 €** al año", "solid_green")]
-    w, g = 134, 22
-    for i, (t, d, tone) in enumerate(chain):
-        x = 20 + i * (w + g)
-        s.box(x, 30, w, 52, d, title=t, tone=tone, size=11, title_size=10.5)
-        if i:
-            s.arrow(x - g + 1, 56, x - 1, 56, color="muted", sw=1.4)
-    s.text(20, 102, "más datos de cómo y dónde se usa cada unidad: el activo de una empresa omnicanal", size=10, color="blue",
-           italic=True, anchor="start")
-    # pequeña matriz con el movimiento
-    cx, cw, ch = [70, 186], 110, 50
-    ry = [126, 200]
-    cells = [(0, 0, "Omnicanal", "con la app", "blue"), (1, 0, "Impulsor del ecosistema", "", "grey"),
-             (0, 1, "Proveedor", "Termoibérica hoy", "orange"), (1, 1, "Productor modular", "", "grey")]
-    for c, r, t, d, tone in cells:
-        s.box(cx[c], ry[r], cw, ch, d, title=t, tone=tone, size=9.5, title_size=10.5)
-    s.arrow(cx[0] + 55, ry[1] - 1, cx[0] + 55, ry[0] + ch + 1, color="blue", sw=1.6)
-    s.text(cx[0] + 62, ry[1] - 8, "ir directo", size=9.5, color="blue", bold=True, anchor="start")
-    s.vtext(52, 188, "conocimiento del cliente", size=9.5, color="muted", bold=False)
-    s.text(cx[0] + cw / 2, 266, "cadena de valor", size=9.5, color="muted")
-    s.text(cx[1] + cw / 2, 266, "ecosistema", size=9.5, color="muted")
-    rx, rw = 322, 300
-    s.box(rx, 122, rw, 46, "los instaladores y los marketplaces online ganan\npoder sobre el precio y el margen", title="Riesgo de seguir siendo proveedor",
-          tone="red", size=10, title_size=10.5, align="start")
-    s.box(rx, 174, rw, 46, "una API que conecte las bombas de calor con\nplataformas de hogar inteligente", title="La otra salida: productor modular",
-          tone="purple", size=10, title_size=10.5, align="start")
-    s.box(rx, 226, rw, 50, "cuadrante con evidencias, el movimiento y su valor:\n720.000 € al año más los datos", title="En la respuesta",
-          tone="green", size=10, title_size=10.5, align="start")
-    return s.render()
-
-
-def fig_dbm_netflix():
-    s = Svg(640, 266, "Netflix en una cronología: 1999, suscripción de DVD por correo; 2007, streaming; 2013, series propias; 2022 y 2023, un plan con "
-                      "anuncios y el cobro por compartir cuenta; finales de 2024, más de 300 millones de suscripciones de pago.")
-    Y = 132
-
-    def px(yr):
-        return 40 + (yr - 1997) * 20.4
-    s.line(px(1997), Y, px(2025.5), Y, color="muted", sw=1.4)
-    for yr in (2000, 2005, 2010, 2015, 2020, 2025):
-        s.line(px(yr), Y - 3, px(yr), Y + 3, color="muted")
-        s.text(px(yr), Y + 15, str(yr), size=9.5, color="muted")
-    ev = [(1999, 92, "up", "1999: DVD por correo", "una suscripción dueña de la relación con el cliente (experiencia)", "blue"),
-          (2007, 250, "down", "2007: streaming", "el servicio en todas las pantallas (plataforma)", "blue"),
-          (2013, 372, "up", "2013: series propias", "contenido que nadie más tiene (contenido)", "blue"),
-          (2022.5, 506, "down", "2022 y 2023", "plan con anuncios y cobro por compartir cuenta: más ingresos por miembro", "orange"),
-          (2024.9, 560, "up", "Finales de 2024", "más de 300 millones de suscripciones de pago", "green")]
-    w, bh = 140, 62
-    for yr, c, side, t, d, tone in ev:
-        x = px(yr)
-        bx = min(max(c - w / 2, 8), 632 - w)
-        by = 26 if side == "up" else 172
-        _leader(s, x, Y - 5 if side == "up" else Y + 5, bx, w, by + bh + 1 if side == "up" else by - 1)
-        s.circle(x, Y, 4, tone="grey", fill=_TONE_HEX[tone], stroke=_TONE_HEX[tone])
-        s.box(bx, by, w, bh, d, title=t, tone=tone, size=9.5, title_size=10.5)
-    s.text(20, 256, "Alrededor: fabricantes de dispositivos, operadoras y productoras. El curso sitúa a Netflix como impulsor del ecosistema.",
-           size=10, color="muted", anchor="start", italic=True)
-    return s.render()
-
-
-def fig_platform_calc():
-    s = Svg(640, 290, "Contribución de un pedido de reparto: comisión 8,00 más tarifa de envío 2,90, menos repartidor 5,00, promociones 1,50 y "
-                      "comisiones de tarjeta 0,80, deja 3,60; unos costes fijos de 900.000 al mes necesitan 250.000 pedidos.")
-    s.text(206, 18, "Un pedido con una cesta de 40 € (app ficticia, €)", size=11.5, bold=True)
-    base, k = 236, 14.5
-    bars = [("Comisión", "20% × 40", 0, 8.0, "green", "+8,00"), ("Envío", "tarifa", 8.0, 10.9, "green", "+2,90"),
-            ("Repartidor", "pago", 5.9, 10.9, "red", "−5,00"), ("Promo-", "ciones", 4.4, 5.9, "red", "−1,50"),
-            ("Tarjeta", "2% × 40", 3.6, 4.4, "red", "−0,80"), ("Contri-", "bución", 0, 3.6, "blue", "3,60")]
-    level = None
-    for i, (l1, l2, lo, hi, tone, txt) in enumerate(bars):
-        x = 26 + i * 64
-        s.rect(x, base - hi * k, 44, (hi - lo) * k, fill=_TONE_HEX[tone], stroke=_TONE_HEX[tone], rx=2, opacity=0.85)
-        s.text(x + 22, base - hi * k - 5, txt, size=10.5, bold=True, color="red" if tone == "red" else ("blue" if tone == "blue" else "fg"))
-        s.text(x + 22, base + 14, l1, size=10, color="muted")
-        s.text(x + 22, base + 26, l2, size=10, color="muted")
-        if level is not None:
-            s.line(x - 20, base - level * k, x, base - level * k, color="muted", dash="2 2")
-        level = hi if tone == "green" else lo
-    s.line(16, base, 402, base, color="muted")
-    s.text(16, 282, "8 + 2,90 − 5 − 1,50 − 0,80 = 3,60 € por pedido", size=10.5, bold=True, color="blue", anchor="start")
-    rx, rw = 428, 200
-    s.text(rx + rw / 2, 18, "Punto muerto mensual", size=11.5, bold=True)
-    s.box(rx, 30, rw, 44, "900.000 € al mes", title="Costes fijos", tone="grey", size=10.5, title_size=10.5)
-    s.arrow(rx + rw / 2, 75, rx + rw / 2, 91, color="muted", sw=1.3)
-    s.box(rx, 92, rw, 44, "÷ 3,60 € por pedido", title="Contribución", tone="blue", size=10.5, title_size=10.5)
-    s.arrow(rx + rw / 2, 137, rx + rw / 2, 153, color="muted", sw=1.3)
-    s.box(rx, 154, rw, 54, "**250.000** pedidos al mes, unos 8.300 al día", title="Volumen de punto muerto", tone="solid_blue", size=10.5,
-          title_size=10.5)
-    s.box(rx, 216, rw, 66, "Palancas: la densidad baja\nel coste de 5 € del repartidor;\nmenos promociones cuando la red\nya retiene a los clientes.",
-          tone="green", size=10, align="start")
-    return s.render()
-
-
-def fig_platform_ltv():
-    s = Svg(640, 290, "Suscripción de kits de comida: 21 euros de margen mensual; el LTV es 210 con un abandono del 10%, 270 con un 7,8% y 420 con un 5%, frente a un "
-                      "CAC de 90 y la línea sana de 3 veces el CAC, 270.")
-    s.text(246, 18, "LTV de un suscriptor con tres tasas de abandono (kit de comida ficticio, €)", size=11.5, bold=True)
-    base, k = 236, 0.42
-    for v, lab, txt in [(90, "CAC 90 €", "red"), (270, "3 × CAC = 270 €", "green")]:
-        s.line(104, base - v * k, 398, base - v * k, color=txt, dash="5 3", sw=1.4)
-        s.text(98, base - v * k + 4, lab, size=10, color=txt, bold=True, anchor="end")
-    for i, (churn, sub, v, tone) in enumerate([("abandono 10%", "(hoy)", 210, "orange"), ("abandono 7,8%", "", 270, "blue"),
-                                                ("abandono 5%", "", 420, "green")]):
-        x = 122 + i * 96
-        s.rect(x, base - v * k, 60, v * k, fill=_TONE_HEX[tone], stroke=_TONE_HEX[tone], rx=2, opacity=0.85)
-        s.text(x + 30, base - v * k + 16, "%d €" % v, size=11, bold=True, color="#ffffff")
-        s.text(x + 30, base - v * k + 30, "%s × CAC" % _n(v / 90), size=9.5, color="#ffffff")
-        s.text(x + 30, base + 15, churn, size=10, color="fg", bold=True)
-        if sub:
-            s.text(x + 30, base + 28, sub, size=10, color="muted")
-    s.line(104, base, 398, base, color="muted")
-    rx, rw = 424, 204
-    s.box(rx, 30, rw, 44, "60 € × 35% = **21 €**", title="Margen mensual", tone="grey", size=10.5, title_size=10.5)
-    s.box(rx, 80, rw, 56, "21 / 0,10 = **210 €**; 210 / 90 = **2,3**, por debajo de 3", title="LTV = margen / abandono", tone="orange", size=10.5,
-          title_size=10.5)
-    s.box(rx, 142, rw, 64, "abandono ≤ 21 / 270 = **7,8%**,\no CAC ≤ 210 / 3 = **70 €**", title="Para LTV / CAC = 3", tone="blue", size=10.5,
-          title_size=10.5)
-    s.box(rx, 212, rw, 64, "La retención es la palanca más barata: saltarse una semana y la variedad del menú atacan el abandono.", tone="green", size=10,
-          align="start")
-    return s.render()
-
-
-def fig_esg_calc():
-    s = Svg(640, 286, "Seis temas de una empresa de alimentación ficticia con sus puntuaciones de grupos de interés y de negocio frente a un umbral de 3,5: "
-                      "los residuos de envases y el agua en las granjas son materiales; la sal y el azúcar y la renta de los agricultores son de gestionar "
-                      "e informar; la energía de las plantas es un riesgo de negocio; la diversidad del consejo es de vigilar.")
-    T1, T2, U = 196, 336, 20
-    s.text(20, 22, "Tema (alimentaria ficticia)", size=10.5, bold=True, anchor="start", color="muted")
-    s.text(T1 + 50, 22, "Grupos de interés", size=10.5, bold=True, color="muted")
-    s.text(T2 + 50, 22, "Negocio", size=10.5, bold=True, color="muted")
-    s.text(470, 22, "Veredicto", size=10.5, bold=True, anchor="start", color="muted")
-    rows = [("Residuos de envases", 4.5, 4.2, "Material", "green"), ("Agua en las granjas", 3.8, 4.4, "Material", "green"),
-            ("Sal y azúcar", 4.6, 3.2, "Gestionar e informar", "orange"), ("Renta de los agricultores", 4.0, 2.9, "Gestionar e informar", "orange"),
-            ("Energía de las plantas", 3.0, 3.8, "Riesgo de negocio", "purple"), ("Diversidad del consejo", 2.8, 2.0, "Vigilar", "grey")]
-    y0 = 40
-    for i, (t, a, b, verdict, tone) in enumerate(rows):
-        y = y0 + i * 34
-        s.text(20, y + 11, t, size=10.5, anchor="start")
-        for X, v in ((T1, a), (T2, b)):
-            c = _TONE_HEX["green"] if v >= 3.5 else _TONE_HEX["grey"]
-            s.line(X, y + 7, X + 5 * U, y + 7, color="light", sw=1)
-            s.rect(X, y, v * U, 14, fill=c, stroke=c, rx=2, opacity=0.85)
-            s.text(X + 5 * U + 6, y + 11, _n(v), size=10, bold=True, anchor="start", color="green" if v >= 3.5 else "muted")
-        s.pill(470, y - 3, verdict, tone=tone, size=10)
-    for X in (T1, T2):
-        s.line(X + 3.5 * U, y0 - 6, X + 3.5 * U, y0 + 5 * 34 + 20, color="red", dash="3 2")
-        s.text(X + 3.5 * U, y0 + 5 * 34 + 32, "3,5", size=9.5, color="red", bold=True)
-    s.text(20, 262, "Material = las dos puntuaciones en 3,5 o más (barras verdes). Objetivos para los dos temas materiales:", size=10, anchor="start")
-    s.text(20, 278, "envases 100% reciclables en 2028 (% de toneladas); −20% de litros de agua por kg de producto en 2030.", size=10,
-           anchor="start", color="green", bold=True)
-    return s.render()
-
-
-def fig_esg_value():
-    s = Svg(640, 280, "Cómo crea valor la sostenibilidad: ingresos, costes, talento, y riesgo y coste del capital, cada uno con un ejemplo; un bono "
-                      "verde 0,2 puntos más barato sobre 50 millones ahorra 100.000 al año.")
-    s.box(14, 106, 120, 64, "Valor desde la sostenibilidad", tone="solid_green", size=11.5, bold=True)
-    l1 = [("Ingresos", "precio y volumen"), ("Costes", "por unidad de servicio"), ("Talento", "atraer y retener"), ("Riesgo y capital", "dinero más barato")]
-    l2 = ["los clientes pagan por productos eficientes; subvenciones y nuevos mercados (bombas de calor en la transición energética)",
-          "menos energía y material por unidad de servicio (MIPS, 8.4.1)",
-          "más fácil contratar y retener a buenos profesionales, lo que abarata la contratación (8.5.1)",
-          "un bono verde 0,2 puntos más barato sobre 50 M€ ahorra 0,002 × 50 M€ = **100.000 € al año**"]
-    ys = [16 + i * 62 for i in range(4)]
-    s.line(135, 138, 152, 138, color="muted")
-    s.line(152, ys[0] + 25, 152, ys[-1] + 25, color="muted")
-    for y, (t, d), d2 in zip(ys, l1, l2):
-        s.line(152, y + 25, 169, y + 25, color="muted")
-        s.box(170, y, 130, 50, d, title=t, tone="green", size=10, title_size=11)
-        s.arrow(301, y + 25, 329, y + 25, color="muted", sw=1.3)
-        s.box(330, y, 298, 50, d2, tone="white", size=10, align="start")
-    s.text(14, 272, "Cada rama acaba en el árbol del beneficio (5.1.1): precio, volumen, coste o coste del capital.", size=10, color="muted",
-           anchor="start", italic=True)
-    return s.render()
-
-
-def fig_circ_calc():
-    s = Svg(640, 286, "Emisiones de un fabricante ficticio: alcance 1 de 20 a 10, alcance 2 de 30 a 15, alcance 3 de 150 a 105 kilotoneladas; "
-                      "70 kt de recortes, el 35% del total; el alcance 3 es el 75%; compensar las 130 kt restantes a 15 euros cuesta 1,95 millones al año.")
-    s.text(160, 18, "Emisiones por alcance, hoy y meta 2030 (kt CO2e)", size=11.5, bold=True)
-    base, k = 236, 1.1
-    groups = [("Alcance 1", "−50%", 20, 10), ("Alcance 2", "−50%", 30, 15), ("Alcance 3", "−30%", 150, 105)]
-    for i, (lab, cut, a, b) in enumerate(groups):
-        x = 44 + i * 92
-        s.rect(x, base - a * k, 32, a * k, fill=_TONE_HEX["grey"], stroke=_TONE_HEX["grey"], rx=2)
-        s.rect(x + 36, base - b * k, 32, b * k, fill=_TONE_HEX["green"], stroke=_TONE_HEX["green"], rx=2, opacity=0.85)
-        s.text(x + 16, base - a * k - 5, str(a), size=10.5, bold=True)
-        s.text(x + 52, base - b * k - 5, str(b), size=10.5, bold=True, color="green")
-        s.text(x + 34, base + 15, lab, size=10.5, bold=True)
-        s.text(x + 34, base + 28, cut, size=10, color="green", bold=True)
-    s.line(30, base, 300, base, color="muted")
-    s.legend(132, 44, [("grey", "hoy"), ("solid_green", "2030")], size=10)
-    rx, rw = 326, 302
-    s.box(rx, 30, rw, 62, "alcances 1 + 2: 50 × 50% = 25 kt; alcance 3: 150 × 30% = 45 kt; total **70 kt** de 200 = 35%",
-          title="Recortes", tone="green", size=10, title_size=10.5, align="start")
-    s.box(rx, 100, rw, 62, "alcance 3 = 150 / 200 = **75%** del total: el plan depende de los proveedores y del uso de los productos",
-          title="Dónde están las toneladas", tone="blue", size=10, title_size=10.5, align="start")
-    s.box(rx, 170, rw, 62, "130 kt restantes × 15 € la tonelada = **1,95 M€ al año**: débil, porque el cero neto exige antes recortes de un 90%",
-          title="¿Neutro en carbono con compensaciones?", tone="orange", size=10, title_size=10.5, align="start")
-    s.text(rx, 254, "15 € por tonelada compensada es un supuesto del ejemplo", size=9.5, color="muted", italic=True, anchor="start")
-    return s.render()
-
-
-def fig_circ_ikea():
-    s = Svg(640, 306, "La escalera de las R, de R0 rechazar a R9 recuperar, agrupada en diseño, vida más larga y materiales y energía, con los movimientos de Ikea: "
-                      "el embalaje plano reduce, la recompra es reutilización, las piezas de repuesto son reparación y los materiales reciclados son reciclaje.")
-    s.text(320, 14, "Ikea en la escalera de las R (caso del curso)", size=11.5, bold=True)
-    rungs = ["R0 Rechazar", "R1 Repensar", "R2 Reducir", "R3 Reutilizar", "R4 Reparar", "R5 Restaurar", "R6 Refabricar", "R7 Readaptar",
-             "R8 Reciclar", "R9 Recuperar"]
-    tone_of = lambda i: "purple" if i < 3 else ("green" if i < 8 else ("orange" if i == 8 else "red"))
-    Y0, H, X, W = 26, 27, 236, 150
-    for i, r in enumerate(rungs):
-        s.box(X, Y0 + i * H, W, 23, r, tone=tone_of(i), size=10.5, bold=True)
-    for i0, i1, lab, tone in [(0, 2, "diseño: usar menos", "purple"), (3, 7, "vida más larga del producto", "green"),
-                              (8, 9, "materiales y energía", "orange")]:
-        y0, y1 = Y0 + i0 * H + 2, Y0 + i1 * H + 21
-        s.line(X - 12, y0, X - 12, y1, color=tone, sw=2)
-        s.text(X - 20, (y0 + y1) / 2 + 4, lab, size=10, color=tone, bold=True, anchor="end")
-    s.arrow(30, Y0 + 9 * H + 22, 30, Y0 + 1, color="muted", sw=1.4)
-    s.vtext(18, Y0 + 4.5 * H + 11, "más valor del producto conservado", size=10, color="muted", bold=False)
-    moves = [(2, "Embalaje plano: menos volumen"), (3, "Recompra: revende muebles usados"), (4, "Repuestos: los muebles siguen en uso"),
-             (8, "Reciclado en productos nuevos")]
-    for i, t in moves:
-        y = Y0 + i * H
-        s.box(430, y, 198, 23, t, tone="orange", size=10)
-        s.arrow(429, y + 11.5, X + W + 1, y + 11.5, color="orange", sw=1.3)
-    s.box(430, 168, 198, 60, "solo materiales renovables o reciclados, y clima positivo en 2030", title="Objetivos de Ikea", tone="grey",
-          size=10, title_size=10.5, align="start")
-    return s.render()
-
-
-def fig_hr_calc():
-    s = Svg(640, 290, "Suprimir 60 puestos en una planta ficticia: despido improcedente de 27.100 euros por persona, 1,63 millones; despido objetivo "
-                      "procedente, 0,99 millones; desgaste natural de 54 personas en 18 meses más 6 jubilaciones anticipadas, unos 0,16 millones.")
-    s.text(20, 18, "600 empleados, salario medio de 30.000 €, 10 años de antigüedad (ficticio)", size=11.5, bold=True, anchor="start")
-    rows = [("Despido improcedente", "82,2 € al día (30.000 / 365) × 33 días × 10 años\n= **27.100 €** cada uno; × 60 personas = **1,63 M€**", "red"),
-            ("Despido objetivo procedente", "82,2 € × 20 días × 10 años = **16.400 €** cada uno\n× 60 personas = **0,99 M€**", "orange"),
-            ("Desgaste natural y jubilación anticipada", "600 × 6% × 1,5 años = **54** salidas; 6 más por jubilación\nanticipada, unos 6 × 27.000 € = **0,16 M€**",
-             "green")]
-    for i, (t, d, tone) in enumerate(rows):
-        s.box(20, 30 + i * 66, 340, 58, d, title=t, tone=tone, size=10, title_size=10.5, align="start")
-    s.text(20, 246, "Topes no alcanzados: 33 × 10 = 330 días, menos de 24 meses;", size=10, color="muted", anchor="start")
-    s.text(20, 260, "20 × 10 = 200 días, menos de 12 meses.", size=10, color="muted", anchor="start")
-    rx = 384
-    s.text(rx + 122, 40, "Coste de suprimir 60 puestos (M€)", size=11, bold=True)
-    s.hbars(rx, 54, 244, [("Improcedente", 1.63, "red"), ("Procedente", 0.99, "orange"), ("Plan suave", 0.16, "green")],
-            bar_h=20, gap=10, label_w=86, fmt=_F(2), size=10.5)
-    s.box(rx, 156, 244, 80, "El plan suave es diez veces más barato y mejor para el clima laboral, pero más lento; los mejores suelen irse primero, "
-          "así que conviene añadir bonus de retención.", tone="green", size=10, align="start")
-    return s.render()
-
-
-def fig_hr_glovo():
-    s = Svg(640, 290, "Repartidor tipo Glovo como asalariado: 1.200 brutos al mes por 1,30 de Seguridad Social son 1.560; para igualar 4,50 por entrega "
-                      "el repartidor debe hacer 347 pedidos al mes, unos 2,2 por hora. Derecha: el coste por pedido baja a medida que suben los pedidos por hora.")
-    s.text(20, 18, "De repartidores pagados por entrega a asalariados (cifras ilustrativas)", size=11.5, bold=True, anchor="start")
-    s.box(20, 32, 320, 50, "cobra **4,50 €** por entrega (8.2.1): un coste variable, nada si está parado", title="Repartidor autónomo", tone="orange",
-          size=10, title_size=10.5, align="start")
-    s.box(20, 90, 320, 50, "1.200 € brutos al mes × 1,30 de Seguridad Social\n= **1.560 €**: un coste fijo, se paga aunque esté parado", title="Repartidor asalariado", tone="blue",
-          size=10, title_size=10.5, align="start")
-    s.box(20, 148, 320, 64, "1.560 / 4,50 = **347** pedidos al mes; en 160 horas\npagadas son **2,2 pedidos por hora**",
-          title="Pedidos necesarios para seguir a 4,50 € por pedido", tone="green", size=10, title_size=10.5, align="start")
-    s.box(20, 220, 320, 50, "tarifas más altas, más densidad (pedidos por hora), automatización y mejores rutas", title="Cómo lo recupera la plataforma",
-          tone="grey", size=10, title_size=10.5, align="start")
-    X0, X1, base, k = 392, 614, 246, 16
-
-    def px(o):
-        return X0 + (o - 1) * (X1 - X0) / 2.5
-
-    def py(v):
-        return base - v * k
-    s.text(503, 40, "Coste por pedido, repartidor asalariado (€)", size=10.5, bold=True)
-    s.line(X0, base, X1, base, color="muted")
-    s.line(X0, base, X0, py(10.4), color="muted")
-    for v in (0, 5, 10):
-        s.text(X0 - 6, py(v) + 3.5, str(v), size=9.5, color="muted", anchor="end")
-    for o in (1, 2, 3):
-        s.text(px(o), base + 14, str(o), size=9.5, color="muted")
-    s.text(503, base + 30, "pedidos por hora pagada", size=10, color="muted")
-    pts = [(1 + j * 0.1, 9.75 / (1 + j * 0.1)) for j in range(26)]
-    s.path("M" + " L".join("%.1f,%.1f" % (px(o), py(c)) for o, c in pts), color="blue", sw=2)
-    s.line(X0, py(4.5), X1, py(4.5), color="orange", dash="5 3", sw=1.3)
-    s.text(X1, py(4.5) - 6, "4,50 € por entrega", size=10, color="orange", bold=True, anchor="end")
-    oe = 9.75 / 4.5
-    s.line(px(oe), py(4.5), px(oe), base, color="muted", dash="2 2")
-    s.circle(px(oe), py(4.5), 4, tone="solid_blue")
-    s.text(px(oe) + 6, base - 8, "2,2", size=10, bold=True, color="blue", anchor="start")
-    s.text(px(1.1) + 8, py(9.75 / 1.1) + 4, "9,75 / pedidos por hora", size=9.5, color="blue", anchor="start")
-    return s.render()
-
-
-def fig_perf_chain():
-    s = Svg(640, 236, "Un objetivo del director de país de Termoibérica en México seguido hasta el bonus: un objetivo FAST de certificar 100 instaladores, logrado al 35%, "
-                      "con un peso del 25%, el 8,75% del bonus objetivo, 2.625 euros.")
-    s.text(20, 18, "Director de México, 2026: un objetivo, de la meta a los euros (Termoibérica, ilustrativo)", size=11.5, bold=True,
-           anchor="start")
-    chain = [("Objetivo FAST", "certificar 100 instaladores en México antes de diciembre de 2027, revisado cada mes", "blue"),
-             ("Evaluación (APO)", "35 certificados en 2026: 35 / 100 = **35%**", "blue"),
-             ("Peso", "instaladores certificados: **25%** del bonus objetivo", "purple"),
-             ("Puntos logrados", "0,25 × 35% = **8,75%** del objetivo", "purple"),
-             ("Pago", "8,75% × 30.000 € = **2.625 €**", "solid_green")]
-    w, g = 106, 18
-    for i, (t, d, tone) in enumerate(chain):
-        x = 20 + i * (w + g)
-        s.box(x, 32, w, 100, d, title=t, tone=tone, size=10, title_size=10.5)
-        if i:
-            s.arrow(x - g + 1, 82, x - 1, 82, color="muted", sw=1.4)
-    s.box(20, 146, 602, 48, "Los cuatro indicadores juntos: margen 0 + servicio 12,5 + instaladores 8,75 + unidades 19\n= **40,25%** del objetivo, "
-          "12.100 € (diapositiva anterior).", tone="grey", size=10.5)
-    s.text(20, 220, "Objetivo (2.2.1) → evaluación → peso → pago: si un eslabón es vago, el bonus no se puede calcular.", size=10,
-           color="muted", anchor="start", italic=True)
-    return s.render()
-
-
-def fig_perf_match():
-    s = Svg(640, 274, "Tres puestos y el método de evaluación que encaja con cada uno: un director de país con APO sobre resultados, un agente de call center con "
-                      "BARS sobre comportamientos, un puesto de liderazgo con evaluación de 360 grados.")
-    s.text(320, 18, "Ajustar el método a lo que controla el puesto", size=11.5, bold=True)
-    cols = [("Director de país", "APO (MBO)", "resultados frente a objetivos pactados de antemano", "solid_green",
-             "margen, nivel de servicio, instaladores certificados: los indicadores del bonus", "lleva tiempo"),
-            ("Agente de call center", "BARS", "cada punto de la escala es una conducta real del puesto", "solid_blue",
-             "p. ej., resuelve el problema del cliente en la primera llamada", "lento y difícil de construir"),
-            ("Puesto de liderazgo", "360°", "feedback del jefe, compañeros, colaboradores y clientes", "solid_blue",
-             "cómo lidera, decide y comunica la persona, visto desde todos los lados", "minucioso, pero lento")]
-    for i, (job, m, md, tone, ev, minus) in enumerate(cols):
-        x, w = 20 + i * 208, 184
-        s.box(x, 30, w, 36, job, tone="grey", size=11, bold=True)
-        s.arrow(x + w / 2, 67, x + w / 2, 87, color="muted", sw=1.3)
-        s.box(x, 88, w, 58, md, title=m, tone=tone, size=10, title_size=11.5)
-        s.arrow(x + w / 2, 147, x + w / 2, 167, color="muted", sw=1.3)
-        s.box(x, 168, w, 58, ev, tone="white", size=10)
-        s.text(x + w / 2, 244, "en contra: " + minus, size=10, color="red", italic=True)
-    s.legend(20, 266, [("solid_green", "juzga resultados"), ("solid_blue", "juzga comportamientos")], size=10)
-    return s.render()
-
-
 # ------------------------------------------------------------------ capítulos
 CHAPTERS = [
     dict(
@@ -968,62 +161,87 @@ CHAPTERS = [
         steps=[dict(
             id="u8-dbm",
             title="Proveedor, omnicanal, productor modular, impulsor del ecosistema",
-            kp="El marco de modelos de negocio digitales (marco DBM) del MIT CISR (Weill y Woerner) cruza el <b>conocimiento del cliente final</b> "
-               "(parcial o completo) con el <b>diseño del negocio</b> (una cadena de valor integrada que controla la empresa o un ecosistema de socios). "
-               "Da cuatro modelos: proveedor, omnicanal, productor modular e impulsor del ecosistema. En las encuestas del MIT los impulsores del "
-               "ecosistema son los primeros en crecimiento de ingresos y margen, y los proveedores, los últimos. El examen pide situar a una empresa y "
-               "decir hacia dónde debe moverse.",
-            fig=fig_dbm(),
-            ft="La matriz DBM: cuatro modelos de negocio digitales",
-            side=["Arriba significa más conocimiento del cliente final; a la derecha, un ecosistema en lugar de una cadena de valor propia. Las flechas son los movimientos habituales.",
-                  "Termoibérica vende el 92% a través de instaladores: conocimiento parcial y cadena de valor, así que abajo a la izquierda (proveedor)."],
-            figs=[dict(t="El cálculo: lo que vale una app de garantías", fig=fig_dbm_calc(),
-                       cap="El paso de proveedor hacia omnicanal de Termoibérica, con los números del texto.",
-                       side=["Volumen × adopción × precio: la misma cadena que un dimensionamiento de mercado de abajo arriba (3.6.1).",
-                             "El segundo premio son los datos de cada equipo instalado, el activo que acerca un proveedor a omnicanal."]),
-                  dict(t="El camino de Netflix hasta impulsor del ecosistema", fig=fig_dbm_netflix(),
-                       cap="El caso Netflix en una cronología: cada paso añadió una ventaja digital y más socios alrededor del servicio.",
-                       side=["El DVD por correo ya era dueño de la relación con el cliente; el streaming y las series propias añadieron la plataforma y el contenido.",
-                             "El plan con anuncios y el cobro por compartir cuenta suben el ingreso por miembro: la aritmética de suscripción de 8.2.1."])],
-            cap="La matriz DBM. Cada cuadrante muestra cómo gana el modelo, su ventaja digital y ejemplos del curso; las flechas alrededor de la matriz son los movimientos habituales entre modelos.",
-            how=[
-                "<b>Situar a la empresa.</b> Haz dos preguntas y respóndelas con evidencias del caso. (1) ¿Sabe quién es el cliente final, qué ha comprado y "
-                "qué quiere? Si vende a través de agentes, minoristas o instaladores, su conocimiento es parcial. (2) ¿Quién controla la marca, el precio, los "
-                "contratos y los datos? Si la empresa gestiona su propia cadena, es una cadena de valor; si abre su oferta a terceros (incluso rivales) y se "
-                "lleva una parte, es un ecosistema. Termoibérica vende el 92% a través de instaladores y distribuidores y los hogares apenas conocen la marca: "
-                "conocimiento parcial y cadena de valor, así que es un <b>proveedor</b>, expuesto a perder poder a medida que lo ganan los instaladores y los marketplaces online.",
-                "<b>Ventaja digital.</b> Cada modelo gana con un activo distinto: los proveedores con el <b>contenido</b> (el propio producto), los omnicanal "
-                "con la <b>experiencia de cliente</b>, los productores modulares con la <b>plataforma</b> (los procesos, datos e infraestructura que se "
-                "conectan con otros) y los impulsores del ecosistema con las tres. Netflix muestra el camino: una suscripción de DVD por correo que ya era "
-                "dueña de la relación con el cliente (1999), streaming en todas las pantallas (2007), series propias desde 2013 y más de 300 millones de "
-                "suscripciones de pago a finales de 2024, con fabricantes de dispositivos, operadoras de telecomunicaciones y productoras a su alrededor. El "
-                "curso la sitúa como impulsor del ecosistema.",
-                "<b>El movimiento, con un número.</b> Un proveedor tiene dos salidas: ir directo (hacia omnicanal) o abrir API (hacia productor modular). "
-                "Para Termoibérica, una app de registro de garantías convierte a los clientes de los instaladores en clientes conocidos: si se registran 30.000 "
-                "equipos al año y el 20% de los propietarios compra un plan de mantenimiento de 120 €, son 30.000 × 20% × 120 € = <b>720.000 €</b> de ingresos "
-                "recurrentes al año, más datos de cómo se usa cada equipo. Conectar sus bombas de calor a plataformas de hogar inteligente mediante una API "
-                "sería la vía modular.",
-                "<b>En el examen</b>, «¿qué modelo de negocio digital sigue la empresa y cómo debe evolucionar?» pide el cuadrante con evidencias en los dos "
-                "ejes, la ventaja digital en la que se apoya, el riesgo de quedarse ahí y un movimiento concreto con un objetivo. No saltes a «convertirse en "
-                "impulsor del ecosistema»: solo una o dos empresas por ámbito lo consiguen, y exige las capacidades de los otros tres modelos.",
+            kp="El marco de modelos de negocio digitales (marco DBM) del MIT CISR (Weill y Woerner) hace dos preguntas a cualquier empresa: "
+               "¿cuánto sabe de su <b>cliente final</b>? y ¿gestiona su propia <b>cadena de valor</b> u orquesta un <b>ecosistema</b> de socios? Al "
+               "cruzar las respuestas salen cuatro modelos, proveedor, omnicanal, productor modular e impulsor del ecosistema, y cada uno gana con "
+               "una ventaja digital distinta. En las encuestas del MIT los impulsores del ecosistema encabezan el crecimiento de ingresos y el "
+               "margen, y los proveedores van a la cola; por eso el marco sirve para decir dónde está una empresa y hacia dónde debe moverse.",
+            fig=B.fig_dbm_frame("es"),
+            ft="El marco: conocimiento del cliente × diseño del negocio",
+            side=["Hacia arriba, más conocimiento del cliente final; hacia la derecha, un ecosistema en lugar de una cadena propia; las flechas "
+                  "son los movimientos habituales entre modelos."],
+            cap="La matriz del MIT CISR: cuatro modelos, la ventaja digital en que se apoya cada uno y los movimientos entre ellos, sin empresas: el "
+                "caso sitúa en ella a Netflix y a sus socios.",
+            pts=[
+                ("Dos ejes", "El eje vertical mide el conocimiento del cliente final: una empresa que vende a través de agentes, minoristas o "
+                 "instaladores solo sabe en parte quién compra, qué usa y por qué, mientras que la que es dueña de la relación lo ve todo. El eje "
+                 "horizontal es el diseño del negocio, leído a través del control: en una cadena de valor la empresa fija la marca, el precio, los "
+                 "contratos y los datos de sus propios productos; en un ecosistema abre su oferta a terceros, incluso rivales, y cobra una renta por "
+                 "cada encuentro. Los dos ejes se argumentan con evidencias del caso, porque una empresa puede parecer digital sin haberse movido en "
+                 "ninguno."),
+                ("Proveedor", "El proveedor vende a través del canal de otro y compite en producto y coste; su ventaja digital es el "
+                 "<b>contenido</b>, el propio producto. A medida que los canales se digitalizan, el intermediario se queda con los datos del cliente "
+                 "y compara proveedores uno al lado de otro, así que la presión sobre el precio crece y el sector se concentra: es el modelo en el "
+                 "que se pierde poder. Sigue funcionando para una empresa cuyo producto es tan bueno que todos los canales deben tenerlo, lo que lo "
+                 "une a la diferenciación (6.1.1) y al poder de negociación del canal (3.3.1)."),
+                ("Omnicanal", "La empresa omnicanal es dueña de la relación con el cliente final en canales físicos y digitales, pero sigue "
+                 "gestionando su propia cadena de valor. Su ventaja es la <b>experiencia de cliente</b>: conoce su historial y sus necesidades y "
+                 "agrupa los productos en torno a ellas en lugar de venderlos por separado. Fracasa cuando los canales siguen aislados, de modo que el "
+                 "cliente es un desconocido en cada uno, o cuando empuja solo sus propios productos mientras el cliente quiere elegir, que es el "
+                 "hueco que aprovecha un ecosistema."),
+                ("Productor modular", "El productor modular hace un producto o servicio listo para conectar que cualquier ecosistema puede integrar "
+                 "mediante API, sin ser dueño del cliente final. Su ventaja es la <b>plataforma</b>: procesos, datos e infraestructura lo bastante "
+                 "buenos y baratos como para que lo elijan una y otra vez. El mercado es muy competitivo y solo los tres o cuatro mejores de cada "
+                 "categoría ganan dinero, así que es un juego de escala y coste (6.1.1), y la mayor parte de los datos del cliente se queda en el "
+                 "socio que lo integra."),
+                ("Impulsor del ecosistema", "El impulsor del ecosistema es el destino de todo un ámbito de necesidades del cliente: es dueño de la "
+                 "relación, añade ofertas de socios e incluso de rivales, y cobra una renta por cada interacción además de quedarse con los datos de "
+                 "todas ellas. Necesita las tres ventajas a la vez, contenido, experiencia y plataforma, y una gobernanza que mantenga a los socios "
+                 "dentro. Para el MIT es el modelo más rentable, pero en cada ámbito solo caben uno o dos, así que es un destino que hay que ganarse, "
+                 "no una recomendación por defecto."),
+                ("Moverse entre modelos", "Las flechas son los caminos habituales. Un proveedor va directo para captar la relación y los datos "
+                 "(hacia omnicanal) u ofrece su producto mediante API (hacia productor modular); una empresa omnicanal se convierte en impulsora "
+                 "abriendo su plataforma a terceros; un productor modular añade la relación con el cliente. Cada movimiento tiene un coste y un "
+                 "riesgo, normalmente un conflicto con el canal que vende hoy, así que se justifica con un número: el margen recuperado, los ingresos "
+                 "añadidos o los datos ganados (8.2.1 da la aritmética)."),
             ],
-            trap="Estar online no convierte a una empresa en impulsor del ecosistema. Un minorista que solo vende sus propios productos en su propia app es "
-                 "una cadena de valor (omnicanal); la prueba es si terceros, incluso rivales, venden a través de él y cobra una renta, como hace Amazon con "
-                 "su marketplace.",
-            more='<div class="tbl"><table><thead><tr><th>Modelo</th><th>Cómo gana dinero y compite</th><th>Riesgo principal</th><th>Ejemplos</th></tr></thead><tbody>'
-                 "<tr><td>Proveedor</td><td>El mejor producto al mejor coste y buen acceso al intermediario; la ventaja es el contenido</td><td>Pierde poder y precio a medida que todo se digitaliza; concentración del sector</td><td>Sony, Vanguard, P&amp;G</td></tr>"
-                 "<tr><td>Omnicanal</td><td>Cadena integrada dueña de la relación con el cliente que resuelve momentos vitales con paquetes; la ventaja es la experiencia</td><td>Seguir empujando productos en silos en lugar de integrar los canales</td><td>Walmart, BBVA, USAA</td></tr>"
-                 "<tr><td>Productor modular</td><td>Producto plug-and-play que cualquier ecosistema conecta mediante API; la ventaja es la plataforma</td><td>Hipercompetitivo: solo ganan dinero los tres o cuatro primeros; ve solo parte de los datos del cliente</td><td>PayPal, Amazon Web Services</td></tr>"
-                 "<tr><td>Impulsor del ecosistema</td><td>El destino de un ámbito: marca fuerte, plataforma multilateral, datos de cada interacción, rentas de los participantes</td><td>El más difícil de construir; exige todas las capacidades y una gobernanza sólida; hay sitio para uno o dos por ámbito</td><td>Amazon, WeChat, Fidelity, Netflix</td></tr>"
-                 "</tbody></table></div>"
-                 "<p><b>Lista de madurez digital</b> (diapositivas del curso): una estrategia de negocio guiada por lo digital; digitalizar el núcleo (oferta al "
-                 "cliente y salida al mercado, operaciones, funciones de apoyo); nuevo crecimiento digital (productos nuevos, pilotos, programas de capital "
-                 "riesgo e incubadoras); y los habilitadores (formas de trabajar y cultura, datos y tecnología, alianzas y ecosistemas). La advertencia del "
-                 "curso: lo digital es cuestión de talento, no de tecnología. Casi cualquier tecnología se puede comprar; lo escaso son las personas capaces de usarla.</p>",
-            sm=["Dos ejes: conocimiento del cliente final (parcial o completo) × diseño del negocio (cadena de valor o ecosistema).",
-                "Proveedor (contenido), omnicanal (experiencia), productor modular (plataforma), impulsor del ecosistema (las tres); los impulsores ganan más, los proveedores menos.",
-                "Respuesta = cuadrante con evidencias + ventaja digital + riesgo + un movimiento con un número."],
-            rule="Sitúala en los dos ejes con evidencias y después nombra el movimiento.",
+            how=["En un caso, sitúa la empresa con evidencias en los dos ejes (quién conoce al cliente, quién controla marca, precio, contratos y "
+                 "datos), nombra la ventaja digital en que se apoya y el riesgo de quedarse donde está, y propón un movimiento con un número y su "
+                 "riesgo principal. No saltes a «convertirse en impulsor del ecosistema» salvo que la empresa ya tenga el contenido, la experiencia "
+                 "y la plataforma para llegar."],
+            case=dict(name="Netflix", ctx=[
+                "Netflix se fundó en 1997 y en 1999 lanzó una suscripción de DVD por correo: los miembros pagaban una cuota mensual y era la "
+                "empresa, no un videoclub, la dueña de la relación y del historial de alquileres. Añadió el streaming en 2007 y sus propias series "
+                "con House of Cards en 2013, y en enero de 2016 se lanzó a la vez en 130 países más. Construyó su propia red de distribución de "
+                "contenidos (Open Connect) y tiene la mayoría de sus sistemas en Amazon Web Services, mientras que operadoras como Movistar en España "
+                "la incluyen en sus paquetes de fibra y televisión. Cuando estudios como Disney recuperaron sus catálogos para lanzar sus propios "
+                "servicios, Netflix se apoyó en sus producciones; en 2022 añadió un plan más barato con anuncios, en 2023 empezó a cobrar por "
+                "compartir cuenta y cerró 2024 con más de 300 millones de suscripciones de pago. El caso gira en torno a cómo una suscripción por "
+                "correo se convirtió en el impulsor del ecosistema del entretenimiento en vídeo, y qué es cada socio a su alrededor. La aseguradora "
+                "de la diapositiva de cálculo es ficticia."]),
+            figs=[
+                dict(t="El cálculo: lo que vale ir directo (ejemplo resuelto 1)", fig=B.calc_brisamar("es"),
+                     cap="Una aseguradora ficticia que vende a través de agentes estudia una app: el paso de proveedor hacia omnicanal, con números.",
+                     side=["El ahorro solo compensa si los agentes no se oponen: todo paso hacia omnicanal choca con el canal que vende hoy."]),
+                dict(case=True, t="Situar el caso en la matriz: Netflix impulsa el ecosistema al que se conectan sus socios", fig=B.ex_dbm_market("es"),
+                     cap="El mercado del vídeo en la matriz DBM: posiciones leídas del caso, un socio en cada uno de los otros cuadrantes.",
+                     side=["Cada socio gana con una ventaja, la operadora con el cliente, el estudio con el contenido, AWS con la plataforma; Netflix "
+                           "combina las tres."]),
+                dict(case=True, t="Moverse entre modelos: Netflix pasó de una suscripción por correo a impulsor del ecosistema", fig=B.ex_netflix_path("es"),
+                     cap="El recorrido de Netflix en una línea de tiempo: cada paso añadió una ventaja digital y más socios alrededor del servicio.",
+                     side=["El DVD por correo ya era dueño del cliente, así que Netflix empezó como omnicanal, no como proveedor; el streaming y sus "
+                           "series añadieron plataforma y contenido."]),
+                dict(case=True, t="Impulsor del ecosistema: Netflix necesita contenido, experiencia y plataforma a la vez", fig=B.ex_netflix_adv("es"),
+                     cap="Las tres ventajas digitales con las evidencias de Netflix, y el modelo que daría cada una por separado.",
+                     side=["Cada columna por sí sola haría de Netflix un proveedor, una empresa omnicanal o un productor modular; las tres juntas, con "
+                           "socios, hacen al impulsor."]),
+            ],
+            trap="Estar en internet no convierte a una empresa en impulsora del ecosistema: un minorista que solo vende sus productos en su propia "
+                 "app sigue siendo una cadena de valor (omnicanal). La prueba es si terceros, incluso rivales, llegan a los clientes a través de "
+                 "ella mientras cobra una renta.",
+            sm=["Dos ejes: conocimiento del cliente final × diseño del negocio (cadena de valor o ecosistema); cuatro modelos, cada uno con una ventaja digital.",
+                "Respuesta = cuadrante con evidencias + ventaja + un movimiento con un número. Netflix = impulsor del ecosistema, paso a paso."],
+            rule="Sitúala en los dos ejes con evidencias y después nombra el movimiento y su número.",
         )],
     ),
     dict(
@@ -1034,54 +252,85 @@ CHAPTERS = [
         steps=[dict(
             id="u8-platforms",
             title="Cómo ganan dinero las plataformas, el D2C y las suscripciones",
-            kp="Una <b>plataforma</b> crea valor emparejando grupos que se necesitan (clientes, restaurantes, repartidores) y cobrando una comisión; crece "
-               "gracias a los <b>efectos de red</b>: cada nuevo usuario de un lado la hace más valiosa para el otro. El <b>ecosistema</b> es la red "
-               "coordinada de empresas, dispositivos y clientes que organiza la plataforma. El <b>D2C</b> (venta directa al consumidor) elimina al "
-               "intermediario para quedarse con su margen y con los datos del cliente. La <b>suscripción</b> convierte las ventas en ingresos recurrentes "
-               "cuyo valor depende de la tasa de abandono (churn).",
-            fig=fig_platform(),
-            ft="Una plataforma de tres lados: dinero por pedido, efectos de red",
-            side=["Las flechas continuas llevan el dinero de un pedido; las verdes discontinuas son los efectos de red que hacen crecer la plataforma.",
-                  "La contribución por pedido es un margen unitario: la lógica del punto muerto de 5.2.1, contada en pedidos."],
-            cap="Una plataforma de reparto de tres lados del tipo Glovo: el dinero de un pedido ilustrativo (flechas continuas) y los efectos de red que la hacen crecer (verde discontinuo).",
-            how=[
-                "<b>Plataformas.</b> Glovo, el caso de talento del curso, es una plataforma de tres lados fundada en Barcelona en 2015: los clientes piden, los "
-                "restaurantes y tiendas asociados venden, los repartidores entregan, y la app los empareja y se lleva una parte. La economía es por pedido: en "
-                "una cesta ilustrativa de 25 € con una comisión del 25%, una tarifa de envío de 3 € y 4,50 € pagados al repartidor, la plataforma se queda "
-                "6,25 + 3 − 4,50 = <b>4,75 €</b> (el 17% de los 28 € pagados) antes de promociones, cobros, tecnología y soporte. El beneficio sale de la "
-                "<b>densidad</b>: más pedidos por hora de repartidor y por kilómetro cuadrado.",
-                "<b>Efectos de red y el problema del huevo y la gallina.</b> Más restaurantes atraen a más clientes, más clientes atraen a más restaurantes y "
-                "mantienen ocupados a los repartidores, lo que hace la entrega más rápida. Por eso las plataformas subvencionan un lado al principio (envío "
-                "gratis, comisiones bajas) y por eso los mercados tienden a acabar con uno o dos ganadores por ciudad. El marketplace de Amazon funciona con el "
-                "mismo bucle: los vendedores externos ya suministran más de la mitad de las unidades vendidas en Amazon.",
-                "<b>D2C.</b> Vender directo cambia el margen del minorista por los costes propios de logística, cobros y captación de clientes. En la segunda "
-                "figura, una marca que se queda 20 € por cada venta de 100 € a través de un minorista se queda 35 € vendiendo directo, pero solo mientras la "
-                "captación se mantenga cerca de 20 € por venta. El segundo premio son los datos de cada cliente, que es lo que acerca un proveedor a omnicanal (8.1.1).",
-                "<b>Suscripción.</b> Netflix cobra una cuota mensual desde sus tiempos del DVD, y añadió un plan con anuncios (2022) y el cobro por compartir "
-                "cuenta (2023) para subir el ingreso por miembro. La prueba del caso es LTV / CAC, con LTV = cuota mensual × margen bruto ÷ abandono mensual. "
-                "Con 12 €, 60% y 3%: 7,20 / 0,03 = <b>240 €</b>; con un CAC de 60 € el ratio es 4, por encima del umbral habitual de 3. Si el abandono sube "
-                "al 6%, el LTV se reduce a la mitad, 120 €, y el ratio cae a 2: hay que arreglar el modelo (ver 5.5.1).",
+            kp="Los modelos de negocio digitales ganan dinero de tres formas que las empresas tradicionales no usan. Una <b>plataforma</b> empareja "
+               "a dos o más grupos, clientes y vendedores o proveedores, y cobra una comisión por cada encuentro; la <b>venta directa al "
+               "consumidor</b> (D2C) prescinde del minorista y se queda con su margen a cambio de la logística, el coste de captar clientes y los "
+               "datos del cliente; una <b>suscripción</b> cobra cada mes y vive o muere según cuánto tiempo se quedan los clientes. Cada modelo "
+               "tiene su aritmética, y el examen la espera con números.",
+            fig=B.fig_plat_frame("es"),
+            ft="El marco: modelo lineal o plataforma, y la contribución por pedido",
+            side=["Un modelo lineal compra o fabrica y revende; una plataforma solo empareja lados, y su prueba es una contribución por pedido "
+                  "que la densidad debe volver positiva."],
+            cap="Modelo lineal frente a plataforma, el efecto de red cruzado y la contribución de un pedido, en esquema: el caso pone en él los "
+                "números de Glovo.",
+            fig2=B.fig_plat_frame2("es"),
+            ft2="El marco: el margen del D2C y el LTV de la suscripción",
+            side2=["Ir directo cambia el margen del minorista por costes de logística y de captación; una suscripción vale su margen mensual "
+                   "dividido por el abandono."],
+            cap2="Vender a través de un minorista frente a vender directo, y la cadena de la suscripción de la cuota al LTV, sin cifras.",
+            pts=[
+                ("Modelo lineal o plataforma", "Un modelo lineal (pipeline) crea valor en línea: compra o fabrica un producto, es dueño del stock y "
+                 "lo revende con margen, así que crece añadiendo capacidad. Una plataforma apenas posee lo que cambia de manos; pone el "
+                 "emparejamiento, los cobros, los datos y las reglas que permiten a lados independientes comerciar, y cobra una comisión (take rate) "
+                 "por cada encuentro. Por eso puede crecer más deprisa que cualquier modelo lineal, y por eso sus riesgos son otros: los lados pueden "
+                 "irse o usar plataformas rivales a la vez, y los reguladores pueden preguntar quién responde de las personas que trabajan a través "
+                 "de ella (8.5.1)."),
+                ("Efectos de red", "En una plataforma cada lado atrae al otro: más clientes atraen más vendedores, y más vendedores atraen más "
+                 "clientes. Este efecto de red cruzado crea el problema del huevo y la gallina, porque al principio ningún lado tiene motivos para "
+                 "entrar, así que las plataformas subvencionan a un lado con precios bajos o promociones hasta que el bucle funciona solo. Cuando "
+                 "funciona, es una barrera de entrada (3.3.1) y el mercado tiende a uno o dos ganadores. El efecto llega hasta donde llega la red que "
+                 "importa: si el valor viene de la densidad local, cada ciudad es una batalla aparte."),
+                ("La economía unitaria de la plataforma", "La prueba de una plataforma es la contribución por pedido: comisión y tarifas menos lo "
+                 "que se paga a los proveedores, las promociones y los costes de cobro. Los costes fijos, tecnología, marketing y equipos locales, "
+                 "se cubren luego con volumen, de modo que pedidos de equilibrio = costes fijos ÷ contribución (5.2.1). La densidad une las dos "
+                 "cosas: más pedidos por hora de proveedor y por kilómetro cuadrado bajan el coste de cada pedido, mientras que las promociones "
+                 "compradas para crecer pueden hacer que cada pedido adicional pierda dinero."),
+                ("D2C", "Vender directo al consumidor elimina al minorista y su margen, a menudo la mayor parte del precio final, pero la marca pasa "
+                 "a pagar la logística, los cobros y el coste de captar a cada cliente (CAC), que antes soportaba el minorista. El premio es la "
+                 "relación y los datos, qué compran, usan y abandonan los clientes, que alimentan los precios y los nuevos productos. El D2C compensa "
+                 "cuando captar clientes sigue siendo barato y hay escala suficiente para diluir los costes fijos; a poca escala, una licencia o un "
+                 "minorista suelen valer más."),
+                ("Suscripción", "Una suscripción convierte una venta en un flujo: la cuota mensual × el margen bruto da el margen mensual, y al "
+                 "dividirlo por la tasa de abandono (churn) mensual sale el valor del cliente en su vida (LTV), porque la vida media es 1 ÷ abandono. "
+                 "El modelo está sano cuando el LTV es al menos tres veces el coste de captar al suscriptor y el plazo de recuperación, CAC ÷ margen "
+                 "mensual, es corto (5.5.1). El abandono es la palanca con más efecto: reducirlo a la mitad duplica el LTV, por eso las empresas de "
+                 "suscripción gastan en retención, niveles de plan y costes de cambio antes que en captación."),
             ],
-            fig2=fig_d2c(),
-            ft2="Margen del D2C y lo que vale un suscriptor",
-            side2=["Izquierda: compara los bloques verdes de margen. Vender directo deja 15 € más, pero la marca tiene que captar ella misma al cliente (CAC).",
-                   "Derecha: LTV = cuota × margen / abandono, como en la economía unitaria (5.5.1); por encima de 3 veces el CAC es sano."],
-            figs=[dict(t="El cálculo: contribución y punto muerto de una app de reparto", fig=fig_platform_calc(),
-                       cap="Ejemplo resuelto de esta unidad: lo que deja un pedido y cuántos pedidos pagan los costes fijos.",
-                       side=["La contribución por pedido es lo que queda tras todos los costes que se mueven con el pedido; de ella se pagan los costes fijos.",
-                             "Punto muerto = costes fijos / contribución unitaria, como en 5.2.1: 900.000 / 3,60 = 250.000 pedidos al mes."]),
-                  dict(t="El cálculo: ¿cuándo se amortiza una suscripción?", fig=fig_platform_ltv(),
-                       cap="Ejemplo resuelto de esta unidad: el LTV de una suscripción de kits de comida con tres tasas de abandono frente a su coste de captación.",
-                       side=["Reducir el abandono a la mitad duplica el LTV: la retención suele ser la palanca más barata.",
-                             "La línea verde discontinua es la prueba: el LTV debe llegar a 3 × CAC = 270 €, lo que exige un abandono del 7,8% o menos."])],
-            cap2="Izquierda: la misma venta de 100 € a través de un minorista y directa al consumidor. Derecha: lo que vale un suscriptor (LTV) frente a lo que cuesta captarlo (CAC).",
-            trap="Una plataforma no es dueña de lo que vende. Si la empresa compra existencias y las revende, es un minorista (un modelo lineal); si venden "
-                 "terceros y ella cobra una comisión, es una plataforma. Muchas empresas son las dos cosas (Amazon minorista y Amazon Marketplace) y los "
-                 "márgenes de cada una son muy distintos.",
-            sm=["Plataforma: empareja grupos, cobra una comisión, crece por efectos de red; calcula la contribución por pedido y subraya la densidad.",
-                "El D2C se queda con el margen del minorista y con los datos, pero paga la logística y la captación.",
-                "Suscripción: LTV = cuota × margen ÷ abandono; un LTV / CAC por encima de 3 es sano."],
-            rule="Plataformas: contribución por pedido × densidad. Suscripciones: LTV / CAC, impulsado por el abandono.",
+            how=["En un caso, di primero qué modelo usa la empresa (lineal, plataforma, D2C o suscripción; muchas los mezclan) y calcula después su "
+                 "número clave: contribución por pedido y punto muerto para una plataforma, el margen que se queda y el CAC para el D2C, LTV ÷ CAC "
+                 "y plazo de recuperación para una suscripción. Cierra con la palanca que más mueve ese número."],
+            case=dict(name="Netflix y Glovo", ctx=[
+                "Glovo, fundada en Barcelona en 2015, es una plataforma de reparto: los clientes piden comida, compra y otros productos a "
+                "restaurantes y tiendas asociados, y los repartidores los llevan. Cobra una comisión a los socios y una tarifa de envío al cliente, "
+                "compite con Uber Eats y Just Eat ciudad a ciudad, y desde 2022 su accionista mayoritario es el grupo alemán Delivery Hero. Netflix "
+                "(8.1.1) es el lado de la suscripción: una cuota mensual por miembro, un plan más barato con anuncios desde 2022 y un cobro por "
+                "compartir cuenta desde 2023, mientras que estudios que antes le licenciaban sus catálogos, como Disney con Disney+, ahora también "
+                "venden directo. El caso pregunta cómo gana dinero cada modelo: la economía de un pedido de Glovo y sus efectos de red, y la "
+                "aritmética de una suscripción o de un servicio directo. Todas las cifras en euros de las diapositivas son ilustrativas; el pedido de "
+                "Glovo usa los números del ejemplo resuelto 3."]),
+            figs=[
+                dict(case=True, t="Efectos de red: en cada ciudad de Glovo, más socios y más pedidos se alimentan entre sí", fig=B.ex_glovo_loop("es"),
+                     cap="Los dos bucles de una ciudad de Glovo: el cruzado (socios y clientes) y el de densidad (pedidos por hora de repartidor).",
+                     side=["Como el bucle es local, Glovo gana o pierde ciudad a ciudad: una red fuerte en Madrid no aporta nada en una ciudad nueva."]),
+                dict(case=True, t="Economía unitaria de la plataforma: un pedido de Glovo deja 3,60 € para cubrir costes fijos", fig=B.ex_glovo_order("es"),
+                     cap="Contribución de un pedido y punto muerto de una gran ciudad (ilustrativo; el ejemplo resuelto 3 usa las mismas cifras).",
+                     side=["El repartidor es el mayor coste: cada pedido más por hora de repartidor lo baja, por eso la densidad, y no solo el "
+                           "volumen, decide el beneficio."]),
+                dict(case=True, t="D2C: el servicio propio de un estudio solo supera a la licencia a Netflix por encima de 2,5 M de suscriptores",
+                     fig=B.ex_studio_d2c("es"),
+                     cap="El catálogo de un estudio licenciado a Netflix o vendido directo (M€ al año, ilustrativo).",
+                     side=["Con 2,5 millones de suscriptores ir directo solo iguala a la licencia; lo que inclina la decisión son los datos del público "
+                           "y la relación, la lógica de Disney+."]),
+                dict(case=True, t="Suscripción: reducir a la mitad el abandono de Netflix duplica lo que vale cada miembro", fig=B.ex_netflix_ltv("es"),
+                     cap="LTV de un miembro de Netflix con tres tasas de abandono mensual, frente al CAC (€, ilustrativo).",
+                     side=["Con un 4% de abandono un miembro vale 2 veces el CAC, con un 2% 4 veces; el plan con anuncios y el cobro por compartir "
+                           "actúan sobre la misma fórmula."]),
+            ],
+            trap="Una plataforma no es dueña de lo que vende: si la empresa compra stock y lo revende, es un modelo lineal con app. Y el volumen no "
+                 "es beneficio: los pedidos comprados con promociones pueden tener una contribución negativa.",
+            sm=["Plataforma: contribución por pedido × densidad; punto muerto = costes fijos ÷ contribución; los efectos de red dejan uno o dos ganadores.",
+                "El D2C se queda el margen del minorista pero paga CAC y logística; LTV de la suscripción = margen mensual ÷ abandono, prueba LTV ÷ CAC ≥ 3."],
+            rule="Plataformas: contribución por pedido × densidad. Suscripciones: LTV ÷ CAC, impulsado por el abandono.",
         )],
     ),
     dict(
@@ -1092,54 +341,76 @@ CHAPTERS = [
         steps=[dict(
             id="u8-esg",
             title="De ASG y los ODS a los temas que importan",
-            kp="<b>ASG</b> (ESG) agrupa los criterios que usan inversores y reguladores más allá de las cuentas: ambientales (clima, contaminación y "
-               "residuos, recursos escasos), sociales (derechos humanos, condiciones de trabajo, salud y seguridad, igualdad, protección de datos) y de "
-               "gobernanza (independencia del consejo, retribución de los directivos, prácticas contables, ética). Los <b>ODS</b> son los 17 objetivos de "
-               "la ONU para 2030. La <b>matriz de materialidad</b> sitúa cada tema según su importancia para los grupos de interés y su impacto en el "
-               "negocio; la esquina de arriba a la derecha es lo que la estrategia debe abordar.",
-            fig=fig_esg(),
-            ft="La matriz de materialidad de Termoibérica",
-            side=["Cada punto es un tema puntuado de 1 a 5 en los dos ejes; solo la esquina sombreada (los dos en 3,5 o más) recibe un objetivo y un KPI.",
-                  "El eje vertical sale del mapa de grupos de interés (2.3.1); el horizontal es el efecto del tema sobre ingresos, costes o riesgo."],
-            figs=[dict(t="El cálculo: clasificar seis temas con un umbral de 3,5", fig=fig_esg_calc(),
-                       cap="Ejemplo resuelto de esta unidad: las dos puntuaciones de cada tema frente al umbral y el veredicto que se deriva.",
-                       side=["Un tema es material solo si las dos puntuaciones superan 3,5; con una sola alta queda en gestionar e informar o en riesgo de negocio.",
-                             "Cada tema material recibe después un objetivo, un indicador y una fecha, como los objetivos SMART (2.2.1)."]),
-                  dict(t="Cómo crea valor la sostenibilidad: cuatro palancas", fig=fig_esg_value(),
-                       cap="Las palancas de valor del texto en forma de árbol, cada una con un ejemplo o un número.",
-                       side=["Cada rama acaba en el árbol del beneficio (5.1.1): precio o volumen, coste o coste del capital.",
-                             "Bono verde: 0,2 puntos menos de interés sobre 50 M€ = 0,002 × 50.000.000 = 100.000 € al año."])],
-            cap="Matriz de materialidad de Termoibérica (puntuaciones ilustrativas de 1 a 5). Los tres temas de la esquina de arriba a la derecha se convierten en objetivos con indicadores; el resto se gestiona, se informa o se vigila.",
-            how=[
-                "<b>Construir la matriz.</b> Enumera de 10 a 20 temas a partir de los estándares de información del sector (GRI es el más usado) y de los "
-                "competidores, y puntúa cada uno de 1 a 5 en dos ejes: importancia para los grupos de interés (encuestas a clientes, inversores, empleados, "
-                "reguladores) e impacto en el negocio (ingresos, costes, riesgo). Sitúalos; un umbral, aquí 3,5 en los dos ejes, separa los temas materiales. "
-                "DIA, CaixaBank e Inditex publican matrices de este tipo; el curso pregunta si sus planes de acción encajan de verdad con ellas.",
-                "<b>Leerla para Termoibérica.</b> Un fabricante de bombas de calor vende un producto que reduce las emisiones de los hogares, así que la "
-                "eficiencia energética del producto (4,8 negocio, 4,6 grupos de interés) es su tema material más fuerte y un argumento para crecer; le siguen "
-                "los gases refrigerantes y la formación y seguridad de los instaladores. Los derechos laborales en proveedores asiáticos de componentes importan "
-                "más a los grupos de interés (4,2) que al negocio actual (2,4): gestionar e informar. La independencia del consejo en una empresa familiar "
-                "importa al negocio (3,8), pero aún no es una prioridad de los grupos de interés.",
-                "<b>Por qué crea valor.</b> La sostenibilidad mueve las mismas palancas que cualquier estrategia: poder de precio y cuota de mercado (los "
-                "clientes pagan por productos eficientes), ahorro de costes (menos energía y material), talento (más fácil de atraer y retener), subvenciones "
-                "y nuevos mercados, y un menor coste del capital. Ejemplo: si un bono verde ahorra 0,2 puntos de interés sobre 50 M€, son 100.000 € al año.",
-                "<b>En el examen</b>, «¿qué temas de sostenibilidad debe priorizar la empresa?» pide una matriz pequeña con 6 a 8 temas sacados del caso, una "
-                "línea de evidencia para cada posición y los tres primeros convertidos en objetivos con un indicador y una fecha. Después responde a la "
-                "pregunta del curso: ¿aborda de verdad el plan los temas de la esquina de arriba a la derecha?",
+            kp="La sostenibilidad entra en la estrategia por tres vías. <b>ASG</b> (ambiental, social y de gobernanza; ESG en inglés) es como "
+               "inversores, financiadores y reguladores juzgan a una empresa más allá de sus cuentas; los 17 <b>Objetivos de Desarrollo "
+               "Sostenible</b> (ODS) de la ONU, fijados en 2015 para 2030, dicen dónde puede contribuir; y la <b>matriz de materialidad</b> elige "
+               "los pocos temas que importan a la vez a los grupos de interés (stakeholders) y al negocio. Solo los temas materiales se convierten "
+               "en objetivos con un indicador, un responsable y un presupuesto, que es lo que separa una estrategia de una lista de buenas "
+               "intenciones.",
+            fig=B.fig_esg_frame("es"),
+            ft="El marco: matriz de materialidad, pilares ASG y ODS",
+            side=["Los temas altos en los dos ejes son materiales y reciben un objetivo, un indicador y un responsable; los pilares dicen dónde "
+                  "buscar temas y los ODS a qué metas sirven."],
+            cap="La matriz de materialidad con sus cuatro zonas, los tres pilares ASG y la cadena de un tema material a un objetivo, sin empresas: el "
+                "caso la llena con los temas de Ikea.",
+            pts=[
+                ("Los tres pilares ASG", "ASG agrupa las preguntas que hacen los inversores externos: <b>ambiental</b> (clima, contaminación y "
+                 "residuos, agua, recursos escasos), <b>social</b> (derechos humanos, condiciones laborales en la empresa y en sus proveedores, "
+                 "seguridad del producto, igualdad, datos) y <b>gobernanza</b> (un consejo independiente, la retribución de los directivos, cuentas "
+                 "fiables, ética y anticorrupción). Las calificaciones y las normas de información, como las de la UE, empujan a las empresas a "
+                 "informar de los tres, así que ASG es ante todo un lenguaje de riesgo y de acceso al capital. No dice qué temas importan más a una "
+                 "empresa concreta: eso es tarea de la materialidad."),
+                ("Los ODS", "Los 17 ODS son las metas de la ONU para 2030, desde la pobreza y la salud hasta el clima, los océanos y el consumo "
+                 "responsable. Están escritos para países, así que una empresa no adopta los diecisiete: elige los dos o tres que su negocio mueve de "
+                 "verdad, a través de sus productos, sus operaciones o su cadena de suministro, y muestra su contribución con indicadores. Marcar "
+                 "muchos objetivos sin un vínculo medible con el negocio es señal de greenwashing más que de estrategia."),
+                ("La matriz de materialidad", "La matriz puntúa cada tema por su importancia para los grupos de interés (clientes, empleados, "
+                 "inversores, reguladores, comunidades) y por su impacto en el negocio (ingresos, costes, riesgo, capital). Los temas por encima del "
+                 "umbral en los dos ejes son <b>materiales</b> y entran en la estrategia; los que importan a los grupos de interés pero menos al "
+                 "negocio se gestionan e informan; los que afectan al negocio pero preocupan a pocos se tratan como costes o riesgos ordinarios; el "
+                 "resto se vigila. Las puntuaciones salen de encuestas, entrevistas y datos, y la matriz debe actualizarse, porque una ley nueva o un "
+                 "escándalo pueden mover un tema al otro lado de la línea."),
+                ("De los temas a los objetivos", "Un tema material solo cuenta cuando se convierte en un objetivo con fecha, un indicador (KPI) "
+                 "medible, un responsable y un presupuesto: la misma lógica SMART que cualquier objetivo de negocio (2.2.1, 8.6.1). Los objetivos se "
+                 "fijan mejor sobre toda la cadena de valor, no solo sobre los centros propios, y se ligan al ODS al que sirven. Una matriz cuya "
+                 "esquina material no tiene objetivos, u objetivos sin indicador, es la forma más común de greenwashing en la práctica."),
+                ("Por qué crea valor", "La sostenibilidad crea valor cuando mueve una rama del árbol del beneficio (5.1.1): más ingresos por "
+                 "productos que el cliente prefiere o que bajan sus propios costes, menos coste por usar menos energía y material, menos riesgo por un "
+                 "suministro seguro o menos multas y escándalos, y un coste del capital más bajo por financiadores e inversores que premian una buena "
+                 "calificación ASG. Si no se mueve ninguna rama, es un coste que la empresa debe justificar por otras razones; por eso el examen pide "
+                 "el número."),
             ],
-            trap="Una matriz en la que todos los temas son materiales, o en la que los de arriba a la derecha no tienen objetivo, presupuesto ni responsable, es "
-                 "greenwashing. Y ASG no es filantropía: un tema es material porque afecta al modelo de negocio o a su licencia para operar, no porque sea una buena causa.",
-            more='<div class="tbl"><table><thead><tr><th>Pilar</th><th>Temas típicos</th><th>Indicadores de ejemplo</th></tr></thead><tbody>'
-                 "<tr><td>A: ambiental</td><td>Cambio climático, contaminación y residuos, agua, recursos escasos, biodiversidad</td><td>t CO2e por alcance, % de energía renovable, kg de residuos por unidad, % de material reciclado</td></tr>"
-                 "<tr><td>S: social</td><td>Derechos humanos, condiciones de trabajo, salud y seguridad, igualdad de oportunidades, protección de datos, comunidades</td><td>Índice de accidentes, brecha salarial de género, horas de formación, auditorías a proveedores superadas</td></tr>"
-                 "<tr><td>G: gobernanza</td><td>Independencia del consejo, retribución de los directivos, prácticas contables, ética y anticorrupción</td><td>% de consejeros independientes, retribución ligada a objetivos ASG, casos de cumplimiento</td></tr>"
-                 "</tbody></table></div>"
-                 "<p><b>Información.</b> Los estándares GRI son los más usados; el Informe Integrado (IR) une la información financiera y la no financiera. En la UE, "
-                 "la Directiva de Información Corporativa sobre Sostenibilidad (CSRD) pide <i>doble materialidad</i>: el impacto de la empresa en las personas y "
-                 "el planeta y el impacto financiero de la sostenibilidad en la empresa. En España, la Ley 11/2018 de información no financiera se aplica a las grandes empresas.</p>",
-            sm=["ASG: A (clima, residuos, recursos), S (personas, seguridad, derechos), G (consejo, retribución, ética); ODS: elige los dos o tres objetivos que mueve el negocio.",
-                "Matriz de materialidad: grupos de interés × impacto en el negocio, de 1 a 5; cada tema de arriba a la derecha recibe un objetivo, un indicador y un responsable.",
-                "Vínculo con el valor: poder de precio, coste, talento, riesgo y coste del capital."],
+            how=["En un caso, enumera los temas candidatos bajo A, S y G, puntúalos en los dos ejes con una razón para cada puntuación y dibuja la "
+                 "matriz. Después convierte los dos o tres temas materiales en objetivos con un KPI, una fecha y un responsable, nombra el ODS al que "
+                 "sirve cada uno y di qué rama del árbol del beneficio mueve."],
+            case=dict(name="Ikea", ctx=[
+                "Ikea se fundó en Suecia en 1943 y vende muebles baratos en embalaje plano que el cliente lleva a casa y monta él mismo. Su tamaño "
+                "hace grandes sus temas de sostenibilidad: es uno de los mayores usuarios de madera del mundo, compra a proveedores de muchos países "
+                "y la mayor parte de su huella climática viene de los materiales que compra y de la energía que usan sus productos en casa de los "
+                "clientes, no de sus tiendas. Su estrategia, People & Planet Positive, la compromete a ser clima positivo en 2030, a usar solo "
+                "materiales renovables o reciclados en 2030 y a obtener la madera de fuentes más sostenibles, certificada FSC o reciclada; sus "
+                "proveedores deben cumplir un código de conducta llamado IWAY. La seguridad del producto también es un tema: en 2016 retiró en "
+                "Norteamérica millones de cómodas, entre ellas la Malm, tras accidentes por vuelco. El caso pregunta qué temas son materiales y cómo "
+                "se convierten en objetivos y en valor. Las puntuaciones de la matriz y las cifras en euros son ilustrativas."]),
+            figs=[
+                dict(case=True, t="La matriz de materialidad: clima, madera, productos circulares y seguridad son los temas materiales de Ikea",
+                     fig=B.ex_ikea_matrix("es"),
+                     cap="Los temas de Ikea puntuados en los dos ejes (puntuaciones ilustrativas; los temas salen del caso).",
+                     side=["Las condiciones laborales en proveedores importan mucho a los grupos de interés pero quedan bajo el umbral del negocio: se "
+                           "gestionan e informan con IWAY, no se ignoran."]),
+                dict(case=True, t="De los temas a los objetivos: cada tema material necesita una meta pública, un KPI y un ODS", fig=B.ex_ikea_targets("es"),
+                     cap="Los temas materiales de Ikea convertidos en metas con un indicador y el ODS al que sirven; la fila roja es la brecha.",
+                     side=["Tres temas tienen metas públicas con fecha; la seguridad del producto, material desde la retirada de 2016, aún necesita un "
+                           "objetivo con responsable y fecha."]),
+                dict(case=True, t="Por qué crea valor: la sostenibilidad de Ikea mueve ingresos, coste, riesgo y coste del capital", fig=B.ex_ikea_value("es"),
+                     cap="Las palancas de valor de la sostenibilidad de Ikea como un árbol (el ahorro del bono verde es ilustrativo).",
+                     side=["El embalaje plano se diseñó para bajar costes y además reduce emisiones: los mejores movimientos ASG son los que también "
+                           "pagan en el árbol del beneficio."]),
+            ],
+            trap="Una matriz en la que todo es material, o cuyos temas materiales no tienen objetivo, KPI ni responsable, es greenwashing. Y ASG no "
+                 "es caridad: cada tema material debe mover ingresos, costes, riesgo o el coste del capital.",
+            sm=["ASG = pilares A, S y G; ODS: elegir los dos o tres que mueve el negocio; material = alto para los grupos de interés y para el negocio.",
+                "Tema material → objetivo, KPI, responsable, presupuesto → valor en el árbol del beneficio. Ikea: clima, madera, productos circulares, seguridad."],
             rule="Material = importa a los grupos de interés y al negocio; todo tema material necesita un objetivo.",
         )],
     ),
@@ -1151,62 +422,81 @@ CHAPTERS = [
         steps=[dict(
             id="u8-circular",
             title="Cerrar el bucle y contar el carbono",
-            kp="La <b>economía circular</b> sustituye el extraer, fabricar, usar y tirar por bucles que mantienen en uso productos y materiales. La escalera "
-               "de las R va de rechazar, repensar y reducir (diseño) a reutilizar, reparar, restaurar, refabricar y readaptar (vida más larga) y a reciclar y "
-               "recuperar (materiales y energía). Ser <b>neutro en carbono</b> (carbon neutral) significa compensar las emisiones que quedan tras recortarlas; "
-               "el <b>cero neto</b> (net zero) exige antes recortes profundos. Las herramientas de medición (MIPS, MFA, LCA, i-PAT) traducen las dos cosas a números.",
-            fig=fig_circular(),
-            ft="La escalera de las R: bucles que mantienen los productos en uso",
-            side=["Las flechas grises son la cadena lineal; cada bucle verde devuelve el producto antes, y cuanto más corto el bucle, más valor se conserva.",
-                  "El MIPS (arriba a la derecha) le pone un número: el material por lavado baja un 47% cuando las reparaciones duplican la vida de la lavadora."],
-            cap="Cadena lineal (flechas grises) y bucles circulares: cuanto más corto el bucle, más valor del producto se conserva. Arriba a la derecha: el MIPS, resuelto.",
-            how=[
-                "<b>Movimientos circulares.</b> Ikea, el caso de sostenibilidad del curso, aspira a usar solo materiales renovables o reciclados y a ser clima "
-                "positivo en 2030, y tiene un servicio de recompra que revende muebles Ikea usados. En términos de bucles: la recompra es reutilización, las "
-                "piezas de repuesto son reparación, el embalaje plano reduce el volumen transportado y los materiales reciclados son reciclaje. La lógica de "
-                "negocio: más tiempo de uso significa más valor del mismo material.",
-                "<b>Medir.</b> El <b>MIPS</b> (material input per service unit) divide todo el material que usa un producto en su vida entre el servicio que "
-                "presta: 300 kg para 2.000 lavados son 0,15 kg por lavado; con 20 kg de reparaciones que duplican su vida, 320 / 4.000 = 0,08 kg (−47%). El "
-                "<b>MFA</b> (análisis de flujos de materiales) sigue los flujos y existencias de un material en un sistema como un balance de masas. El "
-                "<b>LCA</b> (análisis del ciclo de vida, ISO 14040) suma los impactos desde la materia prima hasta el fin de vida. <b>i-PAT</b>: impacto = "
-                "población × riqueza × tecnología; si la población crece un 10% y la riqueza un 20%, el impacto por unidad de tecnología debe bajar a "
-                "1 / (1,1 × 1,2) = 0,76, un recorte del 24%, solo para quedarse igual.",
-                "<b>El carbono por alcance.</b> El alcance 1 es el combustible que quema la empresa; el alcance 2, la electricidad que compra; el alcance 3, el "
-                "resto de su cadena de valor (proveedores, transporte, uso de sus productos), normalmente el mayor. En la segunda figura, 100 kt bajan a un "
-                "residual de 50 kt con electricidad renovable (−18), flota eléctrica y calor de planta (−8) y programas con proveedores y de eficiencia del "
-                "producto (−24); compensar las 50 kt restantes hace a la empresa neutra en carbono. Los estándares de cero neto piden recortes de en torno al "
-                "90% y compensar solo el residual, así que la compensación es la última palanca, no la primera. Las diapositivas del curso muestran que la "
-                "mayoría de las empresas del IBEX ya tienen objetivos de reducción de emisiones.",
-                "<b>En el examen</b>, «¿cómo puede competir la empresa desde la sostenibilidad?» pide movimientos circulares situados en la escalera de las R "
-                "con su efecto en el coste o en la disposición a pagar, y un plan de emisiones por alcance con números. La <b>doble transición</b> (twin "
-                "transition: digital y verde a la vez) es un argumento sólido: los sensores de mantenimiento predictivo alargan la vida del producto, la IA "
-                "optimiza el consumo de energía y los marketplaces ponen en contacto a compradores y vendedores de segunda mano. Para Termoibérica, la "
-                "monitorización remota de las bombas de calor instaladas hace las tres cosas.",
+            kp="La <b>economía circular</b> sustituye la cadena lineal de extraer, fabricar, usar y tirar por bucles que mantienen en uso productos "
+               "y materiales, y la <b>escalera de las R</b> ordena esos bucles desde rechazar y reducir material hasta reciclar y recuperar energía. "
+               "El carbono se cuenta con la misma lógica de cadena de valor: emisiones por <b>alcance</b>, recortes primero donde son mayores y "
+               "compensaciones solo para lo que no se puede recortar. Juntos convierten los dos grandes temas ambientales de casi cualquier empresa "
+               "en números que una estrategia puede fijarse como objetivo.",
+            fig=B.fig_circ_frame("es"),
+            ft="El marco: la cadena lineal y los bucles de la escalera de las R",
+            side=["Cuanto más corto el bucle, más valor del producto se conserva: reutilizar y reparar conservan el producto, reciclar solo el "
+                  "material, recuperar solo la energía."],
+            cap="La economía lineal con los bucles circulares de la escalera de las R y cómo se mide la circularidad, en esquema: el caso sitúa en "
+                "ella los movimientos de Ikea.",
+            fig2=B.fig_carbon_frame("es"),
+            ft2="El marco: emisiones por alcance, recortar primero, compensar al final",
+            side2=["El alcance 3 está fuera de la empresa y suele ser el mayor; el neutro en carbono puede compensar un residual grande, el cero neto "
+                   "exige recortar antes en torno al 90%."],
+            cap2="Los tres alcances a lo largo de la cadena de valor y el recorrido de la base al neto, sin cifras.",
+            pts=[
+                ("De lineal a circular", "La economía lineal extrae materias primas, fabrica un producto, lo usa y lo tira, así que se pierde valor "
+                 "en cada desecho y los costes de la empresa siguen a los precios de las materias primas. La economía circular diseña productos y "
+                 "modelos de negocio para que productos, piezas y materiales vuelvan a circular: los productos duran más, se comparten, se reparan o "
+                 "se revenden, y los materiales vuelven a producción. Cambia el modelo de negocio, no solo la fábrica: vender el uso en lugar de la "
+                 "propiedad, recomprar productos usados o vender piezas de repuesto son decisiones estratégicas con sus propios ingresos y costes "
+                 "(8.2.1)."),
+                ("La escalera de las R", "La escalera ordena las opciones según cuánto valor conservan. Arriba está el diseño: rechazar (R0) lo que "
+                 "no hace falta, repensar (R1) cómo se usa el producto, reducir (R2) material y energía. Después vienen los bucles que alargan la vida "
+                 "del producto: reutilizar (R3), reparar (R4), restaurar (R5), refabricar (R6) y readaptar (R7). Abajo están los bucles que solo "
+                 "conservan el material o su energía: reciclar (R8) y recuperar (R9). La regla es subir tan alto como permita el negocio, porque "
+                 "reciclar, por donde empiezan casi todas las empresas, es el bucle más largo."),
+                ("Medirlo", "La circularidad se mide por unidad de servicio, no por producto. El MIPS (material por unidad de servicio) divide todo "
+                 "el material usado en la vida del producto entre el servicio que da, como años de uso o kilómetros, de modo que una vida más larga o "
+                 "una segunda vida lo bajan aunque el producto pese más. El análisis de ciclo de vida (ACV) suma los impactos ambientales de cada "
+                 "etapa, de la extracción al desecho, y muestra dónde está el mayor impacto, que es donde conviene cerrar el siguiente bucle."),
+                ("El carbono por alcance", "El GHG Protocol divide las emisiones en tres alcances. El alcance 1 es lo que quema la propia empresa, "
+                 "el combustible de sus calderas y vehículos; el alcance 2, la electricidad y el calor que compra; el alcance 3, todo lo demás de su "
+                 "cadena de valor, aguas arriba en materiales y transporte comprados y aguas abajo en el uso y el fin de vida de sus productos. En "
+                 "casi todas las empresas el alcance 3 es con diferencia el mayor, así que un plan que solo cubre sus centros propios deja fuera la "
+                 "mayor parte del problema, y las palancas están en compras, diseño del producto y proveedores (4.2.1)."),
+                ("Neutro en carbono o cero neto", "Una empresa puede llamarse neutra en carbono cuando compensa todo lo que sigue emitiendo, por "
+                 "grande que sea el residual, y por eso la afirmación es débil. Las normas de cero neto piden recortar primero, en torno al 90% en "
+                 "todos los alcances, y solo admiten absorciones para el pequeño residual. El orden es fijo: medir por alcance, recortar donde están "
+                 "las toneladas y después compensar o absorber el resto; las compensaciones compradas en lugar de recortes son un coste sin ventaja "
+                 "duradera y un riesgo para la reputación."),
             ],
-            fig2=fig_carbon(),
-            ft2="Cascada de carbono: recortar por alcance y compensar el resto",
-            side2=["Parte de la base por alcance, resta cada palanca y compensa solo lo que queda.",
-                   "El alcance 3 son 70 de las 100 kt: proveedores y uso del producto. Para un fabricante de bombas de calor, la eficiencia del producto es la mayor palanca."],
-            figs=[dict(t="El cálculo: objetivos de emisiones 2030 por alcance", fig=fig_circ_calc(),
-                       cap="Ejemplo resuelto de esta unidad: recortes por alcance, el peso del alcance 3 y el coste de compensar el resto.",
-                       side=["Cada objetivo en % se aplica a su propio bloque: el 30% del alcance 3 (45 kt) vale más que el 50% de los alcances 1 y 2 (25 kt).",
-                             "Compensar las 130 kt restantes cuesta 1,95 M€ al año y sigue lejos del 90% de recortes que espera el cero neto."]),
-                  dict(t="Ikea en la escalera de las R", fig=fig_circ_ikea(),
-                       cap="El caso Ikea situado en la escalera: cada movimiento conserva más o menos valor del producto.",
-                       side=["Los peldaños altos conservan más valor: la recompra (reutilización) conserva el producto entero; el reciclaje, solo el material.",
-                             "Cada movimiento debe bajar el coste o subir la disposición a pagar (6.2.1): el embalaje plano reduce el coste de transporte por unidad."])],
-            cap2="Cascada de carbono de un fabricante ilustrativo: la base por alcance, tres palancas de reducción, el residual y las compensaciones que lo hacen neutro en carbono.",
-            trap="Reciclar no es la mejor opción circular: es el bucle más largo y el que menos valor conserva. Y una «neutralidad de carbono» comprada sobre todo "
-                 "con compensaciones mientras se ignora el alcance 3 es débil; los examinadores premian los recortes por alcance primero.",
-            more='<div class="tbl"><table><thead><tr><th>Herramienta</th><th>Pregunta que responde</th><th>Cómo</th></tr></thead><tbody>'
-                 "<tr><td>MIPS</td><td>¿Cuánto material cuesta una unidad de servicio?</td><td>Material total usado en el ciclo de vida ÷ unidades de servicio (lavados, km, años)</td></tr>"
-                 "<tr><td>MFA</td><td>¿Adónde va un material y dónde se acumula?</td><td>Balance de masas de flujos y existencias en un sistema (una planta, una ciudad, un país)</td></tr>"
-                 "<tr><td>LCA</td><td>¿Cuál es el impacto total de un producto?</td><td>Inventario e impacto de cada etapa: materiales, fabricación, transporte, uso, fin de vida</td></tr>"
-                 "<tr><td>i-PAT</td><td>¿Qué impulsa el impacto total?</td><td>I = P × A × T: población, riqueza (consumo por persona), tecnología (impacto por unidad)</td></tr>"
-                 "</tbody></table></div>",
-            sm=["Escalera de las R: rechazar, repensar, reducir → reutilizar, reparar, restaurar, refabricar, readaptar → reciclar, recuperar; bucle más corto = más valor conservado.",
-                "Emisiones por alcance 1, 2 y 3; primero recortar y compensar solo el residual (cero neto ≈ 90% de recortes).",
-                "Medir: MIPS (kg por unidad de servicio), MFA, LCA, i-PAT (I = P × A × T)."],
+            how=["En un caso, sitúa cada movimiento circular de la empresa en la escalera de las R y di qué peldaño debería subir después; calcula un "
+                 "MIPS o un coste por unidad de servicio si hay números. Para el carbono, divide las emisiones por alcance, muestra qué alcance "
+                 "domina y construye el plan recortando primero con las palancas mayores, con las compensaciones al final."],
+            case=dict(name="Ikea", ctx=[
+                "Ikea (8.3.1) ha hecho de la economía circular parte de su modelo de negocio. Sus muebles en embalaje plano usan menos material y "
+                "viajan muy compactos, vende piezas de repuesto para que los muebles duren más y desde alrededor de 2020 tiene en muchos países un "
+                "servicio de recompra que compra a los clientes muebles de Ikea usados y los revende en sus tiendas. Algunos de sus frentes de "
+                "cocina están hechos con botellas de PET recicladas. Sus metas para 2030 son usar solo materiales renovables o reciclados y ser clima "
+                "positivo, reduciendo más gases de efecto invernadero en su cadena de valor de los que esa cadena emite. La mayor parte de esas "
+                "emisiones está fuera de sus tiendas y camiones, en los materiales que compra, las fábricas de sus proveedores y la energía que "
+                "usan sus productos en casa de los clientes; por eso pasó toda su iluminación a LED e invierte en energía eólica y solar. El caso "
+                "pregunta dónde está Ikea en la escalera de las R y dónde está de verdad su carbono. Los kilos de la estantería y el reparto de la "
+                "huella en las diapositivas son ilustrativos."]),
+            figs=[
+                dict(case=True, t="La escalera de las R: los movimientos de Ikea ocupan cuatro peldaños, del embalaje plano (R2) al PET reciclado (R8)",
+                     fig=B.ex_ikea_ladder("es"),
+                     cap="Los movimientos circulares de Ikea en la escalera de las R: diseño arriba, vida más larga en medio, materiales abajo.",
+                     side=["La recompra y los repuestos mantienen en uso el producto entero, que vale más que reciclar su material; restaurar y "
+                           "refabricar son los peldaños por subir."]),
+                dict(case=True, t="Medirlo: una segunda vida gracias a la recompra baja un 48% el MIPS de una estantería", fig=B.ex_ikea_mips("es"),
+                     cap="MIPS de una estantería con una vida y con una segunda vida (kilos y años ilustrativos).",
+                     side=["La segunda vida añade 1 kg de piezas y 10 años de uso: el material por año de servicio cae casi a la mitad, e Ikea vende "
+                           "dos veces la misma pieza."]),
+                dict(case=True, t="El carbono por alcance: 95 de cada 100 toneladas de la huella de Ikea son de alcance 3", fig=B.ex_ikea_carbon("es"),
+                     cap="La huella de Ikea como índice 100 por alcance, con sus palancas principales (reparto ilustrativo).",
+                     side=["La electricidad renovable y el reparto eléctrico solo recortan 4 puntos; materiales, proveedores y productos en uso llevan "
+                           "el plan, y 60 aún queda lejos del cero neto."]),
+            ],
+            trap="Reciclar no es la mejor opción circular: es el bucle más largo y el que menos valor conserva. Y un «neutro en carbono» comprado "
+                 "sobre todo con compensaciones, sin contar el alcance 3, no es una estrategia climática.",
+            sm=["Escalera de las R: diseño (rechazar, repensar, reducir) → vida más larga (reutilizar a readaptar) → reciclar, recuperar; MIPS por unidad de servicio.",
+                "Alcances 1, 2 y 3; el 3 suele ser el mayor; recortar primero (cero neto ≈ 90%), compensar al final. El carbono de Ikea está sobre todo en el alcance 3."],
             rule="Recorta por alcance antes de compensar; mantén los productos en uso antes de reciclar.",
         )],
     ),
@@ -1218,148 +508,182 @@ CHAPTERS = [
         steps=[dict(
             id="u8-hr-cycle",
             title="El ciclo de RRHH y las cinco decisiones estratégicas de RRHH",
-            kp="La dirección de RRHH es un proceso con tres fines: <b>identificar y seleccionar</b> a personas competentes (planificación, reclutamiento o "
-               "despido, selección), <b>dotarlas de capacidades actualizadas</b> (inducción, formación) y <b>retener a las mejores</b> (gestión del "
-               "rendimiento, retribución y beneficios sociales, desarrollo de carrera). En el nivel estratégico se reduce a cinco decisiones: selección, "
-               "promoción y colocación (hacer o comprar), evaluación, incentivos, desarrollo directivo y relaciones laborales. Deben ser coherentes entre sí "
-               "y con la estrategia.",
-            fig=fig_hr(),
-            ft="De la contratación a la jubilación: el ciclo de RRHH",
-            side=["Las tres franjas siguen al empleado: atraer y seleccionar, desarrollar, retener. Las cinco decisiones de la derecha fijan la política de cada una.",
-                  "El rendimiento del 1% del embudo dice cuántos candidatos buscar por contratación; el recuadro naranja pone precio a una salida."],
-            cap="El ciclo de RRHH en tres franjas dentro del entorno externo, las cinco decisiones estratégicas a la derecha, un embudo de selección y el coste de un despido en España.",
-            how=[
-                "<b>Hacer o comprar.</b> La primera decisión estratégica es si crear el talento dentro (contratar en el nivel de entrada, promocionar, desarrollar "
-                "durante años) o comprarlo fuera (contratar a personas con experiencia). Una empresa que se diferencia por su saber hacer, como la ingeniería de "
-                "Termoibérica, tiende a hacer; una plataforma que crece deprisa compra. Las otras cuatro decisiones se derivan: qué se evalúa (proceso o "
-                "resultados, individual o de equipo), qué se paga (puesto o rendimiento, cooperación o competencia interna), cómo se desarrolla a los "
-                "directivos (programas formales o informales) y cómo se trata con los sindicatos y la participación.",
-                "<b>Reclutamiento y selección.</b> Cada fuente tiene su contrapartida: los portales de empleo llegan a mucha gente, pero traen muchos candidatos "
-                "sin cualificar; las referencias de empleados traen buenos candidatos, pero poca diversidad; el reclutamiento universitario sirve para puestos de "
-                "entrada; los headhunters conocen el sector, pero no se comprometen con ninguna empresa. Las herramientas de selección (formularios de "
-                "solicitud, pruebas escritas, muestras de trabajo, entrevistas, investigación de antecedentes, exámenes médicos) deben ser <b>válidas</b> "
-                "(predicen el rendimiento en el puesto) y <b>fiables</b> (miden lo mismo cada vez). Un embudo de 400 candidatos, 80 filtrados, 20 entrevistas, "
-                "5 ofertas y 4 contrataciones es un rendimiento del 1%: planifica la búsqueda en consecuencia.",
-                "<b>Cuando sobra gente.</b> El despido va desde la extinción del contrato y los ceses temporales hasta opciones más suaves: el desgaste (no "
-                "cubrir las bajas), los traslados, la reducción de jornada, la jubilación anticipada y el trabajo compartido. En España un despido improcedente "
-                "cuesta 33 días de salario por año trabajado, con un máximo de 24 meses (20 días y 12 meses en un despido objetivo procedente): seis años con "
-                "36.000 € son 36.000 / 365 × 33 × 6 = <b>19.500 €</b>. Con un 8% de bajas naturales, una empresa de 500 personas que debe suprimir 40 puestos "
-                "puede hacerlo en un año sin un solo despido.",
-                "<b>En el examen: Glovo.</b> La economía gig es una decisión de relaciones laborales con un precio. Glovo construyó su modelo con repartidores "
-                "autónomos; en 2020 el Tribunal Supremo declaró que un repartidor de Glovo era asalariado, la Ley Rider de 2021 estableció la presunción de "
-                "laboralidad para las plataformas de reparto y en 2024 Glovo anunció que pasaría a sus repartidores en España a contratos laborales. Una buena "
-                "respuesta pone precio al cambio (la cotización empresarial a la Seguridad Social en España añade en torno al 30% al salario bruto, así que "
-                "1.200 € al mes cuestan unos 1.560 €) y pregunta cómo lo recupera la plataforma: tarifas, densidad, automatización.",
+            kp="El talento solo es una fuente de ventaja cuando todo el <b>ciclo de RR. HH.</b>, de la contratación a la jubilación, funciona como "
+               "un único sistema al servicio de la estrategia: planificar cuántas personas y qué capacidades hacen falta, reclutar o reducir "
+               "plantilla, seleccionar, desarrollar, evaluar, retribuir y retener a las personas hasta que se van. Por encima del ciclo están las "
+               "<b>cinco decisiones estratégicas de RR. HH.</b>, sobre selección, evaluación, incentivos, desarrollo directivo y relaciones "
+               "laborales, que deben encajar con la estrategia y entre sí.",
+            fig=B.fig_hr_frame("es"),
+            ft="El marco: el ciclo de RR. HH. y las cinco decisiones estratégicas",
+            side=["El ciclo sigue a cada empleado de la planificación a la salida, dentro de un mercado y unas leyes laborales; las cinco "
+                  "decisiones fijan la política de cada etapa."],
+            cap="El ciclo de RR. HH. en tres franjas, atraer y seleccionar, desarrollar y retener, con la salida y las cinco decisiones estratégicas, "
+                "sin empresas: el caso lo aplica a los repartidores de Glovo.",
+            fig2=B.fig_sel_frame("es"),
+            ft2="El marco: los cuatro resultados de una decisión de selección",
+            side2=["Dos de los cuatro resultados son errores; un método válido y fiable reduce los dos, y la tasa de acierto y el talento perdido "
+                   "miden lo bien que funciona."],
+            cap2="La decisión de selección como una matriz de dos por dos y las medidas que se construyen sobre ella, sin cifras.",
+            pts=[
+                ("El ciclo sigue al empleado", "El ciclo tiene tres franjas. <b>Atraer y seleccionar</b> convierte la estrategia en un plan de "
+                 "puestos (análisis, descripción y perfil del puesto), recluta candidatos o reduce plantilla y elige entre ellos. <b>Desarrollar</b> "
+                 "incorpora a las personas al puesto mediante la acogida, la formación y el desarrollo directivo. <b>Retener</b> evalúa el "
+                 "desempeño, retribuye y recompensa y ofrece una carrera, hasta que la salida, por baja voluntaria, jubilación o despido, reinicia la "
+                 "planificación. Todo ocurre dentro de un entorno externo de mercado laboral, legislación laboral, sindicatos y tecnología que la "
+                 "empresa no controla."),
+                ("Planificar: reclutar o reducir plantilla", "La planificación compara las personas que necesita la estrategia con las que tiene la "
+                 "empresa. Un déficit se cubre con reclutamiento, interno o externo, mediante portales de empleo, referencias, universidades o "
+                 "headhunters; un exceso, con una reducción de plantilla que va del desgaste natural y la jubilación anticipada a los despidos. "
+                 "Reducir plantilla es caro y visible: en España un despido improcedente cuesta 33 días de salario por año trabajado y uno objetivo "
+                 "procedente 20, así que los planes basados en el desgaste y la jubilación anticipada son más baratos pero más lentos, y los mejores "
+                 "suelen irse primero."),
+                ("Selección: válida y fiable", "La selección filtra el grupo de candidatos que formó el reclutamiento. Cada decisión tiene cuatro "
+                 "resultados: dos correctos, contratar a quien tendrá éxito y rechazar a quien fracasaría, y dos errores, aceptar a quien fracasa y "
+                 "rechazar a quien habría tenido éxito. Un método es <b>válido</b> si sus resultados predicen el desempeño en el puesto y "
+                 "<b>fiable</b> si da el mismo resultado cada vez; las muestras de trabajo y las entrevistas estructuradas suelen ser las más "
+                 "válidas. La tasa de acierto (buenas contrataciones ÷ todos los contratados) mide el método, y el rendimiento del embudo dice "
+                 "cuántos candidatos hay que atraer por cada contratación."),
+                ("Desarrollar y retener", "La acogida presenta a los nuevos el puesto y la empresa; la formación crea capacidades dentro y fuera del "
+                 "puesto (rotación, mentoría, e-learning); el desarrollo directivo prepara a los futuros directivos de forma formal o informal. La "
+                 "retención depende de que la evaluación, la retribución y la carrera funcionen juntas (8.6.1). La rotación es un coste, "
+                 "reclutamiento, formación y productividad perdida, así que una empresa cuya estrategia depende de personas con experiencia debe "
+                 "invertir más en esta franja que una que puede sustituirlas con facilidad."),
+                ("Cinco decisiones estratégicas", "El ciclo se dirige con cinco decisiones de política: <b>selección y promoción</b> (formar el "
+                 "talento dentro o comprarlo fuera), <b>evaluación</b> (juzgar el proceso o los resultados), <b>incentivos</b> (pagar el puesto o el "
+                 "rendimiento), <b>desarrollo directivo</b> (formar capacidades o detectarlas) y <b>relaciones laborales</b> (cómo trata la empresa "
+                 "con los sindicatos y la participación de los empleados). No hay una única respuesta correcta: deben encajar con la estrategia "
+                 "competitiva, un líder en costes que estandariza puestos, un diferenciador que invierte en capacidades escasas, y ser coherentes "
+                 "entre sí."),
             ],
-            fig2=fig_selection(),
-            ft2="Resultados de la selección: dos aciertos, dos errores",
-            side2=["Lee por columnas: de 30 aceptados, 24 tienen éxito (tasa de acierto del 80%); de 38 buenos candidatos, se rechazó a 14 (37% perdido).",
-                   "Una herramienta válida y fiable, como una muestra de trabajo, reduce a la vez las dos celdas de error."],
-            figs=[dict(t="El cálculo: suprimir 60 puestos, despido o desgaste", fig=fig_hr_calc(),
-                       cap="Ejemplo resuelto de esta unidad: la indemnización según el tipo de despido frente a un plan basado en el desgaste y la jubilación anticipada.",
-                       side=["Indemnización = salario diario × días por año × años, con tope (24 meses improcedente, 12 procedente): 82,2 × 33 × 10 = 27.100 €.",
-                             "El desgaste cubre 54 de los 60 puestos sin coste, pero despacio: planifícalo como un proceso de cambio (10.4.1)."]),
-                  dict(t="Glovo: el precio de pasar de autónomos a asalariados", fig=fig_hr_glovo(),
-                       cap="Cifras ilustrativas: lo que cuesta por pedido un repartidor asalariado depende de los pedidos que entrega por hora.",
-                       side=["El contrato laboral convierte un coste por entrega en un coste por hora: la densidad fija entonces el coste por pedido.",
-                             "4,50 € por entrega es la referencia de la diapositiva de plataformas (8.2.1); el salario sale mejor por encima de 2,2 pedidos por hora."])],
-            cap2="Resultados de una decisión de selección para 100 candidatos: dos aciertos y dos errores. Una herramienta válida reduce los dos errores.",
-            trap="Reclutar no es seleccionar: el reclutamiento forma la bolsa de candidatos y la selección la criba. Y la política de talento es estrategia, no "
-                 "administración: el curso subraya que la transformación digital fracasa más a menudo por falta de personas que por falta de tecnología.",
-            more='<div class="tbl"><table><thead><tr><th>Fuente de reclutamiento</th><th>Ventaja</th><th>Desventaja</th></tr></thead><tbody>'
-                 "<tr><td>Portales de empleo en internet</td><td>Llegan a mucha gente, respuesta rápida</td><td>Muchos candidatos sin cualificar</td></tr>"
-                 "<tr><td>Referencias de empleados</td><td>Los candidatos conocen la empresa; referencias sólidas</td><td>Poca diversidad añadida</td></tr>"
-                 "<tr><td>Web de la empresa</td><td>Amplia difusión; puede dirigirse a grupos concretos</td><td>Muchos candidatos sin cualificar</td></tr>"
-                 "<tr><td>Reclutamiento universitario</td><td>Bolsa grande y centralizada</td><td>Solo puestos de entrada</td></tr>"
-                 "<tr><td>Headhunters y agencias</td><td>Conocen las necesidades del sector</td><td>Poco compromiso con una empresa concreta</td></tr>"
-                 "</tbody></table></div>"
-                 '<div class="tbl"><table><thead><tr><th>Opción de despido</th><th>Qué supone</th></tr></thead><tbody>'
-                 "<tr><td>Despido (firing)</td><td>Extinción involuntaria y permanente</td></tr>"
-                 "<tr><td>Ceses temporales (layoffs)</td><td>Extinción involuntaria temporal, de días a años</td></tr>"
-                 "<tr><td>Desgaste (attrition)</td><td>No cubrir los puestos que dejan las bajas voluntarias o las jubilaciones</td></tr>"
-                 "<tr><td>Traslados</td><td>Mover personas en horizontal o hacia abajo; rara vez reduce costes, pero reequilibra oferta y demanda</td></tr>"
-                 "<tr><td>Reducción de jornada</td><td>Menos horas, tiempo parcial o trabajo repartido</td></tr>"
-                 "<tr><td>Jubilación anticipada</td><td>Incentivos para que el personal de más edad se jubile antes</td></tr>"
-                 "<tr><td>Trabajo compartido</td><td>Varias personas comparten un puesto a tiempo completo</td></tr>"
-                 "</tbody></table></div>"
-                 "<p><b>Tendencias de RRHH en el curso:</b> teletrabajo y smart working gestionados por objetivos, employer branding (webs de opiniones como "
-                 "Glassdoor), people analytics (con la ética de los datos de los empleados), aprendizaje continuo (lifelong learning), equipos diversos, "
-                 "gamificación, comunicación interna transparente y en ambos sentidos, y criba automatizada.</p>",
-            sm=["Ciclo: planificar → reclutar o despedir → seleccionar → inducir → formar → evaluar → retribuir → desarrollar → salida.",
-                "Cinco decisiones estratégicas: hacer o comprar, evaluación, incentivos, desarrollo directivo, relaciones laborales; todas coherentes con la estrategia.",
-                "Números: rendimiento del embudo, coste del despido (33 días por año, máx. 24 meses), cotización empresarial de en torno al 30%."],
-            rule="Decide primero hacer o comprar; después orienta cada práctica de RRHH a la misma estrategia.",
+            how=["En un caso, recorre el ciclo etapa por etapa con los hechos del caso, enuncia después las cinco decisiones estratégicas tal como las "
+                 "toma la empresa y contrasta cada una con la estrategia. Si hay números, calcula el coste de la decisión sobre personas, "
+                 "indemnizaciones frente a desgaste o el coste por unidad de un contrato nuevo, y di qué opción encaja."],
+            case=dict(name="Glovo", ctx=[
+                "Glovo (8.2.1) construyó su red de reparto con repartidores que trabajaban como autónomos: se daban de alta en la app, elegían sus "
+                "horas y cobraban por pedido. El modelo se cuestionó en los tribunales y después en la ley. En septiembre de 2020 el Tribunal "
+                "Supremo declaró que un repartidor de Glovo era trabajador por cuenta ajena, no autónomo, y la Ley Rider de 2021 presumió la "
+                "relación laboral de los repartidores que trabajan a través de plataformas digitales y obligó a informar a los representantes de los "
+                "trabajadores sobre los algoritmos que afectan a las condiciones de trabajo. En 2024 Glovo anunció que pasaría a sus repartidores en "
+                "España a contratos laborales. El caso pregunta cómo cambia el contrato cada etapa del ciclo de RR. HH. y cada decisión estratégica, "
+                "y cuánto cuesta. La planta de la diapositiva de cálculo es ficticia y las cifras en euros son ilustrativas."]),
+            figs=[
+                dict(t="El cálculo: suprimir 60 puestos con despidos o con desgaste (ejemplo resuelto 6)", fig=B.calc_cut("es"),
+                     cap="Indemnizaciones frente a un plan suave en una planta ficticia, con los números del ejemplo resuelto 6.",
+                     side=["Reducir plantilla con desgaste y jubilación anticipada cuesta una décima parte que los despidos improcedentes, pero lleva "
+                           "18 meses y exige bonus de retención."]),
+                dict(case=True, t="El ciclo sigue al empleado: pasar a los repartidores a contrato cambia todas las etapas en Glovo", fig=B.ex_glovo_cycle("es"),
+                     cap="El ciclo de RR. HH. de los repartidores de Glovo, con autónomos y con asalariados.",
+                     side=["Con autónomos casi todo el ciclo pasaba por la app; el contrato laboral trae planificación, obligaciones de formación, "
+                           "pago por hora y normas de despido."]),
+                dict(case=True, t="Cinco decisiones estratégicas: el contrato laboral lleva a Glovo de comprar capacidad a dirigir personas",
+                     fig=B.ex_glovo_decisions("es"),
+                     cap="Las cinco decisiones estratégicas de RR. HH. en Glovo antes y después del cambio de contrato.",
+                     side=["Las decisiones se mueven juntas: los turnos piden jefes de equipo, el pago por hora pide evaluación por supervisores y "
+                           "los asalariados traen la negociación colectiva."]),
+                dict(case=True, t="Relaciones laborales: un repartidor asalariado debe hacer unos 2 pedidos por hora para costar lo que uno pagado por pedido",
+                     fig=B.ex_glovo_cost("es"),
+                     cap="Coste por pedido de un repartidor asalariado frente a los 5 € que se pagaban por pedido (euros ilustrativos).",
+                     side=["Un coste fijo por hora hace de la densidad el número clave: por debajo de 1,95 pedidos por hora cada pedido cuesta más "
+                           "que antes; por encima, menos."]),
+            ],
+            trap="Reclutar no es seleccionar: el reclutamiento forma el grupo de candidatos y la selección lo filtra. Y la política de talento es "
+                 "estrategia, no administración: las cinco decisiones deben cambiar cuando cambian la estrategia o la ley, como en Glovo.",
+            sm=["Ciclo: planificar → reclutar o reducir plantilla → seleccionar → acoger, formar, desarrollar → evaluar, retribuir, retener → salida.",
+                "Selección: los métodos válidos y fiables reducen los dos errores. Glovo: el contrato convierte capacidad comprada en personas dirigidas."],
+            rule="Decide primero hacer o comprar; después orienta cada práctica de RR. HH. a la misma estrategia.",
         )],
     ),
     dict(
         title="Evaluación del desempeño y retribución",
         lead="Lo que se mide y se paga es lo que se obtiene: el método de evaluación y la fórmula del bonus son estrategia disfrazada.",
         mini=mini_perf(),
-        gl="Siete métodos de evaluación, objetivos SMART o FAST, un mix retributivo; en Termoibérica el bonus premiaba el volumen sobre el margen.",
+        gl="Siete métodos de evaluación, objetivos SMART o FAST, un mix retributivo; Glovo puntuaba por algoritmo, con una visión estrecha.",
         steps=[dict(
             id="u8-performance",
             title="Métodos de evaluación, objetivos y diseño de incentivos",
-            kp="La gestión del rendimiento fija los estándares con los que se juzga a las personas. El curso enumera siete métodos de evaluación: <b>ensayo "
-               "escrito, incidente crítico, escala de calificación gráfica, BARS, comparación multipersonal, APO (MBO) y 360°</b>, cada uno con su equilibrio "
-               "entre coste y profundidad. Los objetivos pueden ser <b>SMART</b> (específicos, medibles, alcanzables, realistas y temporales) o <b>FAST</b> "
-               "(frecuentemente discutidos, ambiciosos, específicos y transparentes). La retribución combina salario fijo, variable, acciones y beneficios "
-               "sociales, más el salario emocional que los empleados valoran hoy junto al dinero.",
-            fig=fig_perf(),
-            ft="Siete métodos de evaluación, y objetivos SMART frente a FAST",
-            side=["Cuanto más alto el punto, más específica es la evidencia; cuanto más a la derecha, más cuesta aplicarlo; el color dice qué juzga el método.",
-                  "SMART comprueba cómo está redactado un objetivo (2.2.1); FAST mantiene vivos los objetivos durante el año."],
-            cap="Métodos de evaluación según lo que cuesta aplicarlos y lo específica que es su evidencia, coloreados por lo que juzgan; a la derecha, objetivos SMART frente a FAST.",
-            how=[
-                "<b>Elegir el método.</b> El ensayo escrito y la escala de calificación gráfica son baratos pero superficiales; el incidente crítico da ejemplos "
-                "vívidos, pero es difícil de cuantificar; las <b>BARS</b> (escalas de calificación ancladas en el comportamiento) anclan cada punto de la escala "
-                "en conductas reales del puesto, específicas pero lentas de construir; la <b>APO</b> (administración por objetivos) juzga los resultados frente a "
-                "objetivos pactados de antemano; la evaluación de <b>360°</b> recoge feedback del jefe, los compañeros, los colaboradores y los clientes, "
-                "minuciosa pero lenta; las comparaciones multipersonales ordenan a las personas entre sí, algo difícil con equipos grandes y arriesgado "
-                "legalmente. Ajusta el método al puesto: APO para un director de país, BARS para un agente de call center, 360° para puestos de liderazgo.",
-                "<b>Objetivos.</b> SMART es la prueba clásica de cómo se redacta un objetivo (ver 2.2.1). FAST añade lo que mantiene vivos los objetivos durante "
-                "el año: discutidos a menudo, ambiciosos, específicos y transparentes para toda la organización. El objetivo de un director de país redactado "
-                "en FAST: «certificar 100 instaladores en México antes de diciembre de 2027, revisado cada mes en el comité internacional y visible para todos "
-                "los directores de país».",
-                "<b>Retribución e incentivos.</b> El nivel salarial depende del tamaño y la rentabilidad de la empresa, del puesto y las capacidades que exige, "
-                "del sector, la antigüedad y el rendimiento, la sindicación, la intensidad en mano de obra o en capital, la ubicación y la filosofía de la "
-                "dirección. El pago basado en habilidades premia lo que las personas pueden demostrar; la retribución variable premia los resultados. Las "
-                "prácticas laborales de alto rendimiento (equipos autodirigidos, decisiones descentralizadas, formación, horarios flexibles, comunicación "
-                "abierta, pago por rendimiento) mejoran los resultados individuales y de la empresa.",
-                "<b>En el examen: Termoibérica.</b> Los directores de país cobraban el 80% por unidades, así que México vendía con descuentos del 30% y el "
-                "director de Chile fue penalizado por rechazar pedidos que no podía entregar. Con un bonus objetivo de 30.000 € y un cumplimiento ilustrativo "
-                "del 95% del objetivo de unidades, el esquema antiguo paga 0,8 × 95% + 0,2 × 100% = 96%, <b>28.800 €</b>, mientras México pierde un 8,5% sobre "
-                "ventas. Un esquema equilibrado (margen 30%, servicio 25%, instaladores certificados 25%, unidades 20%) paga 0 + 0,25 × 50% + 0,25 × 35% + "
-                "0,2 × 95% = 40%, <b>12.100 €</b>. El bonus sigue ahora a la estrategia; vincúlalo al cuadro de mando integral (Balanced Scorecard, 10.7.1).",
+            kp="La <b>evaluación del desempeño</b> juzga cómo trabajan las personas frente a estándares de comportamiento o de resultados, para "
+               "que la empresa pueda formarlas, retribuirlas y promoverlas; la <b>retribución</b> convierte después ese juicio en dinero y otras "
+               "recompensas. El método, los objetivos y los pesos del bonus deciden lo que la gente hace de verdad, y por eso son estrategia "
+               "disfrazada: lo que se mide y se paga es lo que se obtiene.",
+            fig=B.fig_perf_frame("es"),
+            ft="El marco: siete métodos de evaluación, objetivos SMART y FAST",
+            side=["Los métodos más a la derecha cuestan más tiempo; los más altos dan una evidencia más específica y comparable. SMART revisa "
+                  "cada objetivo; FAST lo mantiene vivo."],
+            cap="Siete métodos de evaluación según su coste y lo específica que es su evidencia, y las dos listas de control de los objetivos, sin "
+                "empresas: el caso sitúa en él los puestos de Glovo.",
+            fig2=B.fig_pay_frame("es"),
+            ft2="El marco: el mix retributivo y la cadena del incentivo",
+            side2=["Cada parte del mix retributivo premia algo distinto; el bonus sigue una cadena del objetivo al pago, y un eslabón vago impide "
+                   "calcularlo."],
+            cap2="El mix retributivo y la cadena del objetivo al bonus con su fórmula, sin cifras.",
+            pts=[
+                ("Evaluación: qué se juzga", "Una evaluación puede juzgar una impresión global, comportamientos o resultados. El <b>ensayo "
+                 "escrito</b> y la <b>escala gráfica</b> son baratos pero vagos; la <b>comparación multipersonal</b> ordena a las personas entre sí "
+                 "y tiene riesgos legales y de clima; el <b>incidente crítico</b> recoge ejemplos reales de buenas y malas conductas; las <b>BARS</b> "
+                 "(escalas de calificación ancladas en conductas) anclan cada punto de la escala en una conducta real del puesto; la <b>APO</b> "
+                 "(dirección por objetivos, MBO) juzga resultados frente a objetivos pactados de antemano; y el <b>360°</b> reúne las opiniones del "
+                 "jefe, los compañeros, los colaboradores y los clientes. Cuanto más específica es la evidencia, más tiempo cuesta el método."),
+                ("Ajustar el método al puesto", "El método adecuado depende de lo que controla el puesto. Cuando la persona controla resultados "
+                 "medibles, la APO juzga lo que importa; cuando los resultados dependen de otros o llegan tarde, los métodos de conducta como las "
+                 "BARS juzgan lo que la persona puede influir; para directivos cuyo trabajo se ve desde muchos lados, el 360° añade las opiniones que "
+                 "un jefe solo no ve. Un único método para todos es más barato, pero juzga algunos puestos por cosas que no controlan, lo que parece "
+                 "injusto y lleva a conductas equivocadas."),
+                ("Objetivos: SMART y FAST", "Los objetivos unen la evaluación con la estrategia (2.2.1). <b>SMART</b> revisa cómo se redacta cada "
+                 "objetivo: específico, medible, alcanzable, realista y con plazo. <b>FAST</b> (tratado a menudo, ambicioso, específico, "
+                 "transparente) añade cómo se usan los objetivos durante el año: revisados a menudo y no una sola vez, exigentes y no cómodos, y "
+                 "visibles para que los equipos se alineen. Un objetivo que no pasa una de las dos pruebas no se puede evaluar con justicia, y por "
+                 "tanto tampoco pagar con justicia."),
+                ("El mix retributivo", "La retribución total mezcla varias partes, y cada una premia algo distinto: el <b>salario fijo</b> paga el "
+                 "puesto, las capacidades, el mercado y la antigüedad; el <b>variable</b> premia los resultados del año; las <b>acciones</b> atan a "
+                 "las personas al valor a largo plazo; los <b>beneficios sociales</b>, como el seguro médico, la comida o el transporte, aportan "
+                 "valor fiscal y de retención; y el <b>salario emocional</b>, flexibilidad, formación y clima, premia sin dinero. El mix sigue a la "
+                 "estrategia: más variable donde los resultados son medibles e individuales, más fijo y largo plazo donde importan la cooperación y la "
+                 "paciencia."),
+                ("Diseño de incentivos", "Un bonus sigue una cadena, objetivo, evaluación del logro, peso, puntos obtenidos y pago, de modo que "
+                 "bonus = bonus objetivo × Σ (peso × logro). La gente optimiza lo que pesa, así que los pesos deben estar en los inductores de la "
+                 "estrategia, pocos para que importen, con mínimos y topes que limiten las trampas. Un bonus solo sobre volumen compra volumen, a "
+                 "menudo con descuentos o promociones; uno solo sobre el beneficio a corto plazo recorta la inversión. Unos pesos equilibrados pagan "
+                 "menos por el crecimiento equivocado y más por el correcto."),
             ],
-            fig2=fig_bonus(),
-            ft2="Termoibérica: el bonus de México, antiguo frente a equilibrado",
-            side2=["Bonus = suma de peso × cumplimiento, por el objetivo de 30.000 €: el esquema antiguo pagaba el 96% por un volumen comprado con descuentos del 30%.",
-                   "El esquema equilibrado paga por los inductores de la estrategia, como un cuadro de mando (10.7.1), no solo por el volumen."],
-            figs=[dict(t="El cálculo: un objetivo FAST convertido en euros", fig=fig_perf_chain(),
-                       cap="Un objetivo del director de país de México, seguido desde la meta hasta el bonus que paga.",
-                       side=["La fijación de objetivos (2.2.1), la evaluación y la retribución forman una cadena: si el objetivo es vago, el bonus no se puede calcular.",
-                             "La APO encaja con un director de país: resultados frente a objetivos pactados de antemano, revisados cada mes (FAST)."]),
-                  dict(t="Ajustar el método de evaluación al puesto", fig=fig_perf_match(),
-                       cap="Tres puestos, tres métodos: elige según lo que controla el puesto.",
-                       side=["Resultados que controla la persona: APO. Comportamiento observable: BARS. Trabajo con mucha gente: 360°.",
-                             "Los métodos basados en resultados alimentan directamente el bonus; los basados en el comportamiento, la formación y la promoción."])],
-            cap2="Termoibérica: el bonus del director de país de México con el esquema antiguo (80% unidades) y con uno equilibrado. La fórmula antigua pagaba el 96% del objetivo por un volumen comprado con descuentos del 30%.",
-            trap="No pagues solo por lo fácil de contar. Un bonus solo por volumen compra volumen (con descuentos); uno solo por el beneficio a corto plazo "
-                 "recorta formación y servicio. Equilibra los resultados con los inductores que construyen el futuro, y mantén pocos pesos y claros.",
-            more='<div class="tbl"><table><thead><tr><th>Método</th><th>Cómo funciona</th><th>+</th><th>−</th></tr></thead><tbody>'
-                 "<tr><td>Ensayo escrito</td><td>El evaluador describe fortalezas, debilidades y potencial</td><td>Fácil de usar</td><td>Mide tanto la redacción del evaluador como al empleado</td></tr>"
-                 "<tr><td>Incidente crítico</td><td>Se centra en los comportamientos que separan el trabajo eficaz del ineficaz</td><td>Ejemplos ricos, basados en el comportamiento</td><td>Lento; sin cuantificar</td></tr>"
-                 "<tr><td>Escala de calificación gráfica</td><td>Puntuación sobre una lista de factores con una escala incremental</td><td>Cuantitativa, rápida</td><td>Poca profundidad sobre el comportamiento</td></tr>"
-                 "<tr><td>BARS</td><td>Escala de calificación cuyos puntos son conductas reales del puesto</td><td>Comportamientos específicos y medibles</td><td>Lenta y difícil de construir</td></tr>"
-                 "<tr><td>Comparación multipersonal</td><td>Ordena o compara a las personas entre sí</td><td>Distingue entre personas</td><td>Difícil con muchos empleados; problemas legales</td></tr>"
-                 "<tr><td>APO (MBO)</td><td>Resultados frente a objetivos pactados con el jefe</td><td>Orientada a resultados</td><td>Lleva tiempo</td></tr>"
-                 "<tr><td>360°</td><td>Feedback de todo el círculo que rodea al empleado</td><td>Minuciosa</td><td>Lleva tiempo</td></tr>"
-                 "</tbody></table></div>"
-                 "<p><b>Partidas de retribución</b> en el curso: salario fijo, salario variable o bonus, planes de acciones, premios específicos, coche, vivienda, "
-                 "seguro médico y de vida, gasolina, comida, más el salario emocional: flexibilidad, formación, guardería, un buen ambiente de trabajo.</p>",
-            sm=["Siete métodos: ensayo, incidente crítico, escala gráfica, BARS, comparación multipersonal, APO, 360°; coste frente a profundidad.",
-                "Objetivos SMART (cómo se redactan) y FAST (frecuentemente discutidos, ambiciosos, específicos, transparentes).",
-                "Retribución = fijo + variable + acciones + beneficios sociales + salario emocional; el bonus debe premiar los inductores de la estrategia, no solo el volumen."],
+            how=["En un caso, asigna un método de evaluación a cada puesto clave con una razón, reescribe un objetivo para que pase SMART y FAST y "
+                 "calcula el bonus a partir del objetivo, los pesos y el logro. Después muestra qué premia el esquema actual y lleva los pesos a los "
+                 "inductores de la estrategia."],
+            case=dict(name="Glovo", ctx=[
+                "Con repartidores autónomos (8.5.1), Glovo evaluaba y recompensaba a través de su app: una puntuación de excelencia hecha con las "
+                "valoraciones de clientes y socios, el trabajo en las horas de más demanda y la fiabilidad decidía qué repartidores podían reservar "
+                "antes las siguientes franjas, y el pago era por pedido. Cuando el Tribunal Supremo declaró en 2020 que un repartidor era trabajador "
+                "por cuenta ajena, este tipo de puntuación formó parte de las pruebas de que la plataforma dirigía el trabajo, y la Ley Rider de 2021 "
+                "obligó a las plataformas a compartir con los representantes de los trabajadores las reglas de los algoritmos que afectan a las "
+                "condiciones de trabajo. Con repartidores asalariados y una gran plantilla de directores de ciudad, agentes de soporte e "
+                "ingenieros, Glovo necesita métodos de evaluación e incentivos para puestos muy distintos. El caso pregunta cómo evaluar cada puesto "
+                "y qué debe premiar el bonus de un director de ciudad. Los objetivos, los pesos y las cifras en euros de las diapositivas son "
+                "ilustrativos."]),
+            figs=[
+                dict(case=True, t="Evaluación: la puntuación de excelencia de Glovo juzgaba resultados con un algoritmo, barata y precisa pero estrecha",
+                     fig=B.ex_glovo_score("es"),
+                     cap="La puntuación de los repartidores de Glovo entre los siete métodos, con lo que juzgaba, con qué pagaba y su punto débil.",
+                     side=["Era barata y específica porque la aplicaba un algoritmo; su fallo era lo que medía, tanto la disponibilidad como el "
+                           "servicio, y quién podía revisar las reglas."]),
+                dict(case=True, t="Ajustar el método al puesto: APO para directores de ciudad, BARS para soporte, 360° para jefes de equipo",
+                     fig=B.ex_glovo_match("es"),
+                     cap="Tres puestos de Glovo y el método que encaja con lo que controla cada uno (ilustrativo).",
+                     side=["El director de ciudad controla resultados medibles, el agente de soporte su conducta en cada chat y al jefe de equipo lo "
+                           "ven muchas personas: tres puestos, tres métodos."]),
+                dict(case=True, t="Objetivos: un objetivo FAST se convierte en 3.000 € del bonus de un director de ciudad", fig=B.ex_glovo_goal("es"),
+                     cap="Un objetivo de un director de ciudad de Glovo seguido de la meta a los euros (ilustrativo).",
+                     side=["Llegar a medio camino de 1,8 a 2,2 pedidos por hora de repartidor es un 50% de logro; con un peso del 30% gana el 15% de "
+                           "un bonus objetivo de 20.000 €."]),
+                dict(case=True, t="Diseño de incentivos: un bonus con el 80% en pedidos paga el 108% por crecimiento comprado con promociones, uno equilibrado el 57%",
+                     fig=B.ex_glovo_bonus("es"),
+                     cap="El bonus de un director de ciudad con un esquema antiguo centrado en pedidos y con uno equilibrado (logro y euros ilustrativos).",
+                     side=["Los pedidos subieron un 10% gracias a las promociones y la contribución por pedido no: el esquema equilibrado paga la "
+                           "productividad y el servicio, no el volumen comprado."]),
+            ],
+            trap="No pagues solo lo fácil de contar: un bonus solo sobre volumen compra volumen con descuentos y promociones, y uno solo sobre el "
+                 "beneficio a corto plazo recorta la inversión. Y un algoritmo que puntúa a personas sigue siendo una evaluación: sus criterios "
+                 "deben ser válidos y conocidos.",
+            sm=["Siete métodos del ensayo al 360°: más evidencia específica cuesta más tiempo; ajustar el método a lo que controla el puesto; objetivos SMART y FAST.",
+                "Bonus = objetivo × Σ (peso × logro); pesos en los inductores de la estrategia. Glovo: el 80% en pedidos pagaba volumen comprado."],
             rule="Obtienes lo que pagas: pondera el bonus según los inductores de la estrategia.",
         )],
     ),
