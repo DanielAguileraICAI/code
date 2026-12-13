@@ -301,8 +301,7 @@ W["en"].update(
              ("A", "Achievable", "compute the growth it implies against history", True),
              ("R", "Relevant", "trace it up to an element of the mission", True),
              ("T", "Time-bound", "a date, and a date for the review", False)],
-    sm_note="orange: needs analysis, not just reading",
-    ok_t="From objective to task: the OKR cascade",
+    ok_t="OKR: Objectives and Key Results",
     ok_lv=[("Strategic objective", "SMART, several years", "solid_blue"), ("OKR objective", "qualitative, one quarter: the direction", "blue"),
            ("Key results (2 to 5)", "from a start value to a target; each scored from 0 to 1", "green"),
            ("Initiatives", "tasks: done or not done, never scored", "grey")],
@@ -364,8 +363,7 @@ W["es"].update(
              ("A", "Alcanzable", "calcula el crecimiento que exige frente al histórico", True),
              ("R", "Relevante", "remóntalo a un elemento de la misión", True),
              ("T", "Temporal", "una fecha, y otra para la revisión", False)],
-    sm_note="naranja: exige análisis, no basta con leer",
-    ok_t="Del objetivo a la tarea: la cascada OKR",
+    ok_t="OKR: Objetivos y Resultados Clave",
     ok_lv=[("Objetivo estratégico", "SMART, varios años", "solid_blue"), ("Objetivo OKR", "cualitativo, un trimestre: la dirección", "blue"),
            ("Resultados clave (2 a 5)", "de un inicio a una meta; cada uno puntúa de 0 a 1", "green"),
            ("Iniciativas", "tareas: hechas o no hechas, nunca puntúan", "grey")],
@@ -433,7 +431,6 @@ def fig_obj_frame(L):
     s.text(160, 16, w["sm_t"], size=11.5, bold=True)
     for i, (l, name, note, warn) in enumerate(w["sm_rows"]):
         _smart_row(s, 20, 28 + i * 52, 290, l, name, note, warn, size=10)
-    s.text(20, 300, w["sm_note"], size=10, color="orange", anchor="start", italic=True)
     rx = 336
     s.text(478, 16, w["ok_t"], size=11.5, bold=True)
     ys = [26, 84, 142, 204]
