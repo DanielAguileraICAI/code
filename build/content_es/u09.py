@@ -7,17 +7,9 @@ TITLE = "Salir al exterior: estrategia internacional"
 SHORT = "Estrategia internacional"
 
 INTRO = [
-    "El módulo 9 del curso (caso: Amazon en los mercados emergentes) y el caso de clase Termoibérica tratan la misma decisión: por qué "
-    "salir al exterior, adónde, con qué estrategia internacional y cómo entrar. En el examen suele llevar las preguntas de más peso: "
-    "explicar la matriz de internacionalización y situar a la empresa, comparar modos de entrada, juzgar si un país merece la pena.",
-    "Las herramientas encajan en secuencia. Los motivos y los riesgos dicen por qué; la matriz de presión por reducir costes frente "
-    "a adaptación local dice qué estrategia; los modos de entrada dicen cómo; CAGE mide lo lejos que está de verdad cada país; "
-    "ADDING comprueba si salir fuera crea valor; la visión regional y los tests RATs y CATs dicen si las capacidades viajan.",
-    "El marco de entrada en mercados añade las cifras: tamaño y crecimiento del mercado, competidores y su reacción, barreras y riesgo país, "
-    "recursos de la empresa y la economía de la decisión (inversión inicial, plazo de recuperación, cuota esperada), y termina en la forma "
-    "de salir al mercado: crecimiento orgánico, alianza o empresa mixta, adquisición, o licencia y franquicia. Amazon en los mercados "
-    "emergentes, sobre todo su entrada en China y la India, es el caso que recorre todos los capítulos; el caso de clase Termoibérica "
-    "aplica las mismas herramientas a México, Chile y Marruecos.",
+    'La unidad 9 trata de salir al exterior: por qué (motivos y riesgos), con qué estrategia internacional (presión de costes frente a adaptación local), cómo entrar (de exportar a filial), a qué distancia está cada país (CAGE) y si crea valor (ADDING, RATs y CATs).',
+    'Lleva las preguntas más pesadas del examen: situar la empresa en la matriz, comparar modos de entrada y juzgar si un país merece la pena.',
+    'Casos: Amazon en mercados emergentes y Termoibérica.',
 ]
 
 KEYWORDS = [
@@ -707,3 +699,14 @@ EXS = [
      "mercado antes de comprometer más. Las filiales y las empresas mixtas llegan después, a medida que crecen el conocimiento y el volumen; "
      "las licencias ceden desde el principio el control de la tecnología.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u9-motives': 'Una empresa sale al exterior para crecer y repartir costes fijos, optimizar dónde hace cada actividad, repartir el riesgo y aprender. Enfrente están los riesgos político, económico, de divisa y de gestión; el ahorro de la deslocalización debe descontar los costes ocultos.',
+    'u9-matrix': 'En el exterior la empresa sufre presión para reducir costes y presión para adaptarse localmente. Al cruzarlas salen cuatro estrategias: internacional (ambas bajas), estandarización global, multidoméstica y transnacional (ambas altas).',
+    'u9-entry': 'Un modo de entrada es cómo sirve la empresa un mercado extranjero. De menor a mayor propiedad, control, inversión y riesgo: exportación, acuerdos contractuales (licencia, franquicia), alianzas y empresas conjuntas, y filiales propias (nuevas o adquiridas).',
+    'u9-cage': 'CAGE mide la distancia entre el país de origen y el de destino en cuatro dimensiones: cultural, administrativa, geográfica y económica. Un mercado grande y lejano en la dimensión que importa puede valer menos que uno pequeño y cercano.',
+    'u9-adding': 'ADDING comprueba si salir al exterior crea valor, no solo ventas: valor = volumen × (disposición a pagar − coste), ajustado por riesgo y aprendizaje. Cada letra mueve un término; volumen con margen negativo destruye valor.',
+    'u9-regional': 'La distancia sigue importando y los bloques comerciales favorecen la región, por lo que la mayoría de las grandes empresas vende sobre todo en su casa. Antes de ir lejos se prueba lo que se lleva (RATs: relevante, apropiable, transferible) y lo que se obtiene allí (CATs: complementario, apropiable, transferible).',
+}

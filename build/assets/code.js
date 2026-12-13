@@ -591,7 +591,7 @@
   function goTheory(ref) {
     var b = document.querySelector('#view-switch button[data-view="key"]'); if (b) b.click();
     // html has scroll-behavior: smooth, and a smooth scroll is cancelled by the next scroll call: jump instantly, twice (late layout)
-    function go() { var el = document.getElementById(ref); if (!el) return; var d = el.closest('details'); if (d) d.open = true;
+    function go() { var el = document.getElementById(ref); if (!el) return; openFolds(el);
       // a chapter's first step: show the chapter title too, unless the chapter's intro would push the step down the screen
       var h = el.previousElementSibling, y = el.getBoundingClientRect().top;
       if (h && h.classList.contains('chapter-h') && y - h.getBoundingClientRect().top < window.innerHeight * 0.3) y = h.getBoundingClientRect().top;
@@ -880,6 +880,7 @@
     if (!g) return;
     var st = g.closest('.step'); if (!st) return;
     var d = st.querySelector('details.pt[data-gk="' + g.dataset.gk + '"]'); if (!d) return;
+    window.openFolds(d);
     st.querySelectorAll('details.pt[open]').forEach(function (x) { if (x !== d) x.open = false; });
     d.open = true;
     d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
@@ -1003,4 +1004,16 @@
     var on = c.classList.toggle('tex-on');
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? b.dataset.hide : b.dataset.show;
   }, true);
+})();
+
+
+/* theory folds: a jump, an anchor or a link that targets something inside a closed fold opens every fold around it first */
+function openFolds(el) { var d = el && el.closest ? el.closest('details') : null; while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; } }
+window.openFolds = openFolds;
+(function () {
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if (t && t.closest('details.fold')) openFolds(t); }, true);
+  function fromHash() { var h = location.hash; if (h.length < 2) return; var t; try { t = document.getElementById(decodeURIComponent(h.slice(1))); } catch (x) { return; }
+    if (t && t.closest('details.fold')) { openFolds(t); setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); } }
+  window.addEventListener('hashchange', fromHash); window.addEventListener('load', fromHash);
 })();

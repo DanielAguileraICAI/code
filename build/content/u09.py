@@ -7,17 +7,9 @@ TITLE = "Going abroad: international strategy"
 SHORT = "International strategy"
 
 INTRO = [
-    "Module 9 of the course (case: Amazon in emerging markets) and the class case Termoibérica deal with the same decision: why go abroad, "
-    "where, with which international strategy and how to enter. In the exam it usually carries the heaviest questions: explain the "
-    "internationalisation matrix and place the company, compare entry modes, judge whether a country is worth it.",
-    "The tools fit together in a sequence. Motives and risks say why; the matrix of cost pressure against local adaptation says which "
-    "strategy; entry modes say how; CAGE measures how far each country really is; ADDING tests whether going abroad creates "
-    "value; the regional view and the RATs and CATs tests say whether your capabilities travel.",
-    "Your market-entry framework adds the numbers: market size and growth, competitors and their reaction, barriers and country risk, the "
-    "company's resources and the economics of the decision (initial investment, payback, expected share), ending in the go-to-market choice: "
-    "organic, partnership or joint venture, acquisition, or licence and franchise. Amazon in emerging markets, above all its entries "
-    "into China and India, is the running case of every chapter; the class case Termoibérica applies the same tools to Mexico, Chile "
-    "and Morocco.",
+    'Unit 9 covers going abroad: why (motives and risks), which international strategy (cost pressure against local adaptation), how to enter (export to subsidiary), how far each country is (CAGE) and whether it creates value (ADDING, RATs and CATs).',
+    'It carries the heaviest exam questions: place the company in the matrix, compare entry modes, judge whether a country is worth it.',
+    'Cases: Amazon in emerging markets and Termoibérica.',
 ]
 
 KEYWORDS = [
@@ -673,3 +665,14 @@ EXS = [
      "commits more. Subsidiaries and joint ventures come later, as knowledge and volume grow; licences give up control over the technology from "
      "the start.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u9-motives': 'A firm goes abroad to grow and spread fixed costs, to optimise where each activity is done, to spread risk and to learn. Against them stand political, economic, currency and management risks; offshoring savings must be netted of hidden costs.',
+    'u9-matrix': 'Abroad, a firm faces pressure to cut costs and pressure to adapt locally. Crossing them gives four strategies: international (both low), global standardisation, multidomestic and transnational (both high).',
+    'u9-entry': 'An entry mode is how a firm serves a foreign market. In rising ownership, control, investment and risk: exporting, contracts (licence, franchise), alliances and joint ventures, wholly owned subsidiaries (greenfield or acquired).',
+    'u9-cage': 'CAGE measures the distance between home and host country in four dimensions: cultural, administrative, geographic and economic. A large market far on the dimension that matters can be worth less than a small, close one.',
+    'u9-adding': 'ADDING tests whether going abroad creates value, not just sales: value = volume × (willingness to pay − cost), adjusted for risk and learning. Each letter moves one term; volume at a negative margin destroys value.',
+    'u9-regional': 'Distance still matters and trade blocs favour the region, so most large firms sell mostly at home. Before going far, test what you take abroad (RATs: relevant, appropriable, transferable) and what you obtain there (CATs: complementary, appropriable, transferable).',
+}

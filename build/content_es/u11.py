@@ -20,19 +20,9 @@ class _es_p1_fmt:
 
 
 INTRO = [
-    "Todo caso de examen se sitúa en un sector: bombas de calor en Termoibérica, comida rápida en McDonald's, distribución de moda en "
-    "Inditex, streaming en Netflix, seguros en Mapfre. Saber cómo gana dinero ese sector permite leer los anexos más rápido y argumentar con "
-    "la cifra correcta: una caída de 4 puntos en el factor de ocupación es una crisis para una aerolínea, una subida de 4 puntos en el ratio "
-    "combinado se come el beneficio técnico de una aseguradora y una bajada de precios del 20% obliga a un fabricante industrial a triplicar "
-    "su volumen.",
-    "Esta unidad parte de la hoja Industrias del autor (cadenas de valor, fuentes de ingresos, estructuras de costes y KPI por sector) y de "
-    "los sectores de los casos del curso y del caso de clase. Cada capítulo enseña primero la economía del sector como teoría, sin ninguna "
-    "empresa: cómo gana dinero, cómo se reparten sus costes entre fijos y variables, el KPI que decide su beneficio y las fuerzas que lo "
-    "aprietan. Después aplica esa teoría a una empresa conocida del sector, diapositiva a diapositiva: Ryanair, la red de reparto de Amazon, "
-    "BBVA, Mapfre, Repsol, Volkswagen, Pfizer, Mercadona, Netflix, el caso de clase Termoibérica y Ferrovial.",
-    "Las cifras marcadas como típicas son órdenes de magnitud del sector; las de las empresas están redondeadas o son ilustrativas, como "
-    "indica cada caso, y solo muestran el mecanismo. En el examen mandan siempre las cifras de los anexos; estos rangos sirven para juzgar "
-    "si las cifras de la empresa del caso son buenas o malas.",
+    'La unidad 11 enseña cómo gana dinero cada sector, para leer los anexos con la cifra adecuada: factor de ocupación en aerolíneas, ratio combinado en seguros, utilización en plantas, precio frente a volumen en fabricantes industriales.',
+    'Once sectores, de las aerolíneas a la construcción, cada uno primero como teoría sin empresa y después aplicado a los casos del curso.',
+    'En el examen: nombra primero la fórmula de beneficio del sector y calcula después su KPI con los anexos.',
 ]
 
 KEYWORDS = [
@@ -1546,3 +1536,19 @@ EXS = [
      "utilización de los quirófanos en el turno de tarde, y complicaciones y reingresos (el contrato de pago por resultados protege la calidad). "
      "El marco: objetivo → restricción de financiación → prestación (capacidad propia más una licitación) → resultado por euro.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u11-airlines': 'Un asiento cuesta casi lo mismo lleno que vacío. El beneficio depende del factor de ocupación y del yield (ingreso por pasajero-km) frente al CASK (coste por asiento-km); su cociente, el factor de ocupación de equilibrio, dice si la aerolínea gana dinero.',
+    'u11-logistics': 'La logística vende capacidad que cuesta casi igual llena que a medias. Los transportistas con activos tienen cerca del 70% de costes fijos, así que su beneficio es utilización; los operadores sin activos ganan un diferencial. La última milla es el tramo más caro.',
+    'u11-banking': 'Un banco gana margen de intereses (tipo de los préstamos menos tipo de los depósitos) más comisiones. El beneficio es lo que queda tras los costes operativos (ratio de eficiencia) y los préstamos impagados (coste del riesgo), frente al capital exigido.',
+    'u11-insurance': 'Una aseguradora agrupa riesgos e invierte las primas (el float) hasta pagar los siniestros. Gana dos veces: en suscripción, cuando el ratio combinado (siniestros más gastos sobre primas) es inferior al 100%, y con los ingresos financieros del float.',
+    'u11-energy': 'Petróleo y gas son tres negocios: upstream gana el precio del crudo menos costes, midstream una tarifa y downstream un margen de refino; la electricidad tiene generación, redes reguladas y comercialización. Se nombra primero el segmento, porque un mismo shock de precio ayuda a uno y daña a otro.',
+    'u11-automotive': 'Un fabricante (OEM) ensambla sistemas comprados a proveedores Tier 1, que compran a Tier 2. Plantas, I+D y modelos son el 50 a 60% de los costes, así que volumen y utilización deciden el beneficio, mientras recambios, servicio y financiación ganan más por euro que el coche.',
+    'u11-pharma': 'Un fármaco necesita diez o más años de descubrimiento y tres fases clínicas antes de aprobarse, y luego gana bajo patente hasta la entrada de genéricos. Con 70 a 80% de costes fijos, cada éxito paga muchos fracasos, y la empresa vale lo que su cartera y los años de patente que le quedan.',
+    'u11-retail': 'Ventas del punto de venta = afluencia × conversión × ticket medio, y los costes son sobre todo producto, personal y alquiler, con márgenes finos. El beneficio sale de vender más por tienda y rotar rápido el stock; el modelo (propio, franquicia, marketplace) decide quién se queda el margen.',
+    'u11-media': 'Los medios pagan un gran coste fijo por crear contenido o una plataforma y casi nada por cada usuario más, así que la escala decide el beneficio. Los modelos se distinguen por quién paga: anunciantes, suscriptores o los dos lados de una plataforma que cobra una comisión.',
+    'u11-industrial': 'Un fabricante industrial compra componentes, los ensambla y vende por distribuidores e instaladores, así que el cliente final rara vez elige la marca (B2B2C). Los componentes son el mayor coste y casi todo es variable, por lo que una rebaja devora el margen; la ventaja duradera es el canal y el servicio.',
+    'u11-construction': 'La construcción es una cadena de contratos: el promotor financia y vende, el constructor edifica a precio cerrado y asume el riesgo de ejecución, y otros les sirven. Quien asume un riesgo debe cobrarlo. Los casos públicos buscan el mejor resultado por euro de un presupuesto fijo.',
+}

@@ -24,7 +24,7 @@ UI = {
     "en": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unit", intro="Introduction", keywords="Key words",
         how_h="How to use it", how_out="What you get", how_trap="Common mistake", tema="Topic", tex_h="Worked examples:", tex_show="See example", tex_hide="Hide example", tex_case="Applied to the case", tex_step="%d examples in the theory", tex_unit="Example %d, unit %d", glance="Unit %d at a glance", exs="Worked examples", exs_title="Worked examples: Unit %d",
-        trap="Exam trap", pts_h="The theory", pts_open="Open all", pts_close="Close all", case_h="Applied to the case: %s", case_ex="Example",
+        fold_how="How it works", fold_ex="Example", fold_exam="In the exam", trap="Exam trap", pts_h="The theory", pts_open="Open all", pts_close="Close all", case_h="Applied to the case: %s", case_ex="Example",
         sm_h="Summary",
         sm_sheet="The study sheet", sm_cards="Unit by unit",
         open_step="Open the full step", toc="Contents", show_steps="Show all steps", cases="Cases", choose="Set up a run", progress="Your progress",
@@ -57,7 +57,7 @@ UI = {
     "es": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unidad", intro="Introducción", keywords="Palabras clave",
         how_h="Cómo se usa", how_out="Qué te da", how_trap="Error típico", tema="Tema", tex_h="Ejemplos resueltos:", tex_show="Ver ejemplo", tex_hide="Ocultar ejemplo", tex_case="Aplicado al caso", tex_step="%d ejemplos en la teoría", tex_unit="Ejemplo %d, unidad %d", glance="Unidad %d de un vistazo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
-        trap="Trampa de examen", pts_h="La teoría", pts_open="Abrir todo", pts_close="Cerrar todo", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
+        fold_how="Cómo funciona", fold_ex="Ejemplo", fold_exam="En el examen", trap="Trampa de examen", pts_h="La teoría", pts_open="Abrir todo", pts_close="Cerrar todo", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
         sm_h="Resumen",
         sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad",
         open_step="Abrir el paso completo", toc="Índice", show_steps="Mostrar todos los pasos", cases="Casos", choose="Preparar una tanda", progress="Tu progreso",
@@ -158,7 +158,7 @@ def unit_html(u):
     out.append('<div class="chapter-h ch-intro" id="ch-%d-0"><span class="cn">%d.0</span><h3 class="ch-t">%s</h3></div>' % (n, n, T("intro")))
     out.append('<div class="unit-intro">%s' % paras(u.INTRO))
     if getattr(u, "KEYWORDS", None):
-        out.append("<h4>%s</h4><dl>%s</dl>" % (T("keywords"), "".join("<dt>%s</dt><dd>%s</dd>" % kv for kv in u.KEYWORDS)))
+        out.append(fold(T("keywords"), "<dl>%s</dl>" % "".join("<dt>%s</dt><dd>%s</dd>" % kv for kv in u.KEYWORDS)))
     out.append("</div>")
     out.append('<div class="glance"><h4>%s</h4><div class="gl-grid">' % (T("glance") % n))
     for ci, ch in enumerate(u.CHAPTERS, 1):
@@ -169,6 +169,10 @@ def unit_html(u):
         out.append('<div class="chapter-h" id="ch-%d-%d"><span class="cn">%d.%d</span><h3 class="ch-t">%s</h3>%s</div>' % (
             n, ci, n, ci, ch["title"], "<p>%s</p>" % ch["lead"] if ch.get("lead") else ""))
         for si, st in enumerate(ch["steps"], 1):
+            ld = getattr(u, "LEADS", {}).get(st["id"])
+            if ld:   # the step's short claim, written in the content file: it replaces the first paragraph
+                kp = [st["kp"]] if isinstance(st["kp"], str) else list(st["kp"])
+                st = dict(st, kp=[ld] + kp[1:])
             out.append(step_html(st, "%d.%d.%d" % (n, ci, si)))
     exs = getattr(u, "EXS", None)
     if exs:
@@ -338,10 +342,16 @@ def _gist(x):
     return html.escape(t[:m.start()] if m else t, quote=False)
 
 
+def fold(label, body):
+    """A closed fold: the label with a quiet "+" and the folded blocks."""
+    return '<details class="fold"><summary>%s</summary><div class="fold-b">%s</div></details>' % (label, body) if body else ""
+
+
 def step_html(st, num):
     st = dict(st, **{k: _no_refs(st[k]) for k in ("kp", "rule", "pts", "how", "trap", "sm", "case", "more") if k in st})
     o = ['<div class="step" id="%s"><h3><span class="n">%s</span>%s</h3>' % (st["id"], num, st["title"])]
-    o.append('<div class="kp">%s</div>' % paras(st["kp"]))
+    kp = [st["kp"]] if isinstance(st["kp"], str) else list(st["kp"])
+    o.append('<div class="kp">%s</div>' % paras(kp[:1]))   # the claim; the other paragraphs fold
     if st.get("rule"):
         o.append('<p class="rule"><b>%s</b> %s</p>' % (T("remember"), st["rule"]))
     gl = GLANCE.get(st["id"] + "-sum")
@@ -354,39 +364,45 @@ def step_html(st, num):
         f1 = "".join(fig_html(t["fid"], t["name"], t["svg"], st.get("cap", "") if t["fn"].startswith("fig_") else "") for t in tl)
     if not gl:
         o.append(f1)
+    # ---- fold 1, how it works: the rest of the text, the theory points, the extra figures
+    h = [paras(kp[1:])]
     if st.get("pts"):
         # the framework itself, one labelled point per element, with no company examples (those go in the case block)
         # each point folds: the label and its first sentence show, the full text opens on a click
         tiles = glance.PTS.get(st["id"] + "-sum", []) if gl else []
-        o.append('<div class="how pts"><h4>%s<button type="button" class="pts-all" data-close="%s">%s</button></h4>%s</div>' % (
+        h.append('<div class="how pts"><h4>%s<button type="button" class="pts-all" data-close="%s">%s</button></h4>%s</div>' % (
             T("pts_h"), T("pts_close"), T("pts_open"), "".join(
                 '<details class="pt"%s><summary><b class="pt-l">%s</b><span class="pt-g">%s</span></summary><div class="pt-b"><p>%s</p></div></details>'
                 % (_tile_of(a, tiles), a, _gist(b), b) for a, b in st["pts"])))
     if gl:
-        o.append(f1)
+        h.append(f1)
     if st.get("how"):
-        o.append('<div class="how">%s</div>' % paras(st["how"]))
+        h.append('<div class="how">%s</div>' % paras(st["how"]))
     xs = list(enumerate(extra_figs(st), 2))
     for k, f in xs:
         if not f.get("case"):
-            o.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
+            h.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
+    if st.get("more"):
+        h.append('<div class="more">%s</div>' % st["more"])
+    o.append(fold(T("fold_how"), "".join(h)))
+    # ---- fold 2, example: the company case and its figures
     cs = [(k, f) for k, f in xs if f.get("case")]
     if st.get("case") or cs:
         c = st.get("case") or {}
-        o.append('<div class="case" id="%s-case"><h4 class="case-h">%s</h4>' % (st["id"], T("case_h") % c.get("name", "")))
+        e = ['<div class="case" id="%s-case"><h4 class="case-h">%s</h4>' % (st["id"], T("case_h") % c.get("name", ""))]
         if c.get("ctx"):
-            o.append('<div class="case-ctx">%s</div>' % paras(c["ctx"]))
+            e.append('<div class="case-ctx">%s</div>' % paras(c["ctx"]))
         for k, f in cs:
-            o.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
-        o.append("</div>")
+            e.append(fig_html("%s-f%d" % (st["id"], k), f.get("t"), f["fig"], f.get("cap", ""), f.get("side")))
+        e.append("</div>")
+        o.append(fold(T("fold_ex"), "".join(e)))
     # exam traps are kept in the sources but no longer shown
-    if st.get("more"):
-        o.append('<div class="more">%s</div>' % st["more"])
     if st.get("exs"):
-        o.append('<div class="exs" id="%s-exs">' % st["id"])
+        e = ['<div class="exs" id="%s-exs">' % st["id"]]
         for k, (q, a) in enumerate(st["exs"], 1):
-            o.append('<details class="ex"><summary><b>%d.</b> %s</summary><div class="ex-a">%s</div></details>' % (k, q, a))
-        o.append("</div>")
+            e.append('<details class="ex"><summary><b>%d.</b> %s</summary><div class="ex-a">%s</div></details>' % (k, q, a))
+        e.append("</div>")
+        o.append(fold(T("fold_exam"), "".join(e)))
     o.append("</div>")
     return "".join(o)
 

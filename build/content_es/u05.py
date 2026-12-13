@@ -9,19 +9,9 @@ TITLE = "Las cifras: árbol de rentabilidad, punto muerto y VAN"
 SHORT = "Las cifras"
 
 INTRO = [
-    "El curso usa cifras sin enseñarlas: un caso da una cuenta de resultados, una estructura de costes o una inversión, y espera que se "
-    "conviertan en un argumento. Esta unidad reúne las herramientas de finanzas en las que se apoya la respuesta a un caso (la rama "
-    "«Rentabilidad y números» del mapa: ingresos = clientes × frecuencia × gasto por cliente, costes fijos frente a variables, el grado de apalancamiento "
-    "operativo, la cadena de valor con el OEE) y muestra cómo cada una alimenta una respuesta de estrategia.",
-    "Seis herramientas: el árbol de rentabilidad para encontrar dónde se pierde beneficio; el punto muerto para juzgar una estructura de "
-    "costes, una tienda nueva o una bajada de precio; el apalancamiento operativo (GAO) para leer el riesgo; el plazo de recuperación "
-    ", el VAN y la TIR para decidir una inversión; la economía unitaria (CAC, LTV, abandono) para negocios de suscripción y "
-    "plataformas; y los márgenes y rentabilidades (EBITDA, ROE, ROI, más el OEE en una planta) de los que están llenos los anexos.",
-    "Una empresa recorre la unidad: Starbucks. Sus cifras publicadas (número de tiendas, tráfico y ticket, las cuentas de los ejercicios 2020 "
-    "y 2024, el programa Rewards) son reales y se citan en dólares, tal como se publicaron; el mercado, la tienda, la línea de tueste y el socio "
-    "de Rewards son ilustrativos, en euros, pensados para ver cada fórmula funcionando en un negocio que conoces.",
-    "Regla para el examen: cada cifra acaba en un «por tanto…». «El punto muerto es de 146.000 visitas» es aritmética; «el punto muerto es "
-    "de 400 visitas al día y la tienda espera 500, por tanto puede perder un 20% de su tráfico antes de perder dinero» es estrategia.",
+    'La unidad 5 convierte las cifras de un caso en un argumento: árbol de beneficios, punto muerto, apalancamiento operativo, plazo de recuperación, VAN y TIR, economía unitaria (CAC, LTV, abandono) y márgenes y rentabilidades (EBITDA, ROE, ROI, OEE).',
+    'En el examen responde dónde se pierde el beneficio, si compensa una tienda, una rebaja o una inversión y qué riesgo tiene la estructura de costes.',
+    'Un caso la recorre: Starbucks, con sus cifras publicadas.',
 ]
 
 KEYWORDS = [
@@ -690,3 +680,13 @@ EXS = [
      "sí solo no lo dice.</p>"),
 ]
 
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u5-profit-tree': 'El árbol de beneficios descompone el beneficio en factores sobre los que se puede actuar: ingresos (clientes × frecuencia × ticket) menos costes fijos y variables. Se sigue la rama que se movió frente al año anterior, el plan o un rival hasta un factor que se pueda explicar y valorar.',
+    'u5-breakeven': 'Cada unidad aporta un margen de contribución (precio menos coste variable) que primero cubre los fijos y después es beneficio. El punto muerto es el volumen en que los ingresos igualan el coste total; el margen de seguridad es cuánto lo supera el volumen esperado.',
+    'u5-dol': 'El grado de apalancamiento operativo, contribución ÷ EBIT, mide cuánto reacciona el EBIT a las ventas: un GAO de 5 convierte un 10% menos de ventas en un 50% menos de EBIT. Es alto con costes fijos grandes y cerca del punto muerto, así que el mismo beneficio puede ocultar riesgos muy distintos.',
+    'u5-npv': 'Una inversión se juzga por sus flujos de caja, no por el beneficio contable. El VAN los descuenta al coste del capital y resta la inversión (positivo: crea valor); la TIR es la tasa que anula el VAN; el plazo de recuperación son los años en recuperar la caja.',
+    'u5-unit-economics': 'La economía unitaria juzga el negocio cliente a cliente: el CAC es el coste de ganar uno, el abandono la parte que se pierde por periodo (vida = 1 ÷ abandono) y el LTV el margen durante esa vida. Crecer crea valor solo mientras el LTV supere con holgura al CAC.',
+    'u5-kpis': 'Los márgenes son subtotales sobre ingresos (bruto, EBITDA, EBIT, neto); las rentabilidades relacionan beneficio y capital (ROA con el activo, ROE con los fondos propios, que DuPont descompone en margen × rotación × apalancamiento). En planta, OEE = disponibilidad × rendimiento × calidad.',
+}

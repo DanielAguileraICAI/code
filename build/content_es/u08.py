@@ -9,18 +9,9 @@ SHORT = "Tecnología, ASG, talento"
 
 
 INTRO = [
-    "Los módulos 6 a 8 del curso añaden tres <b>palancas</b> a las estrategias competitivas y corporativas de las Unidades 6 y 7: la "
-    "<b>tecnología</b> (el caso Netflix), la <b>sostenibilidad</b> (Ikea) y el <b>talento</b> (Glovo). Ninguna es una estrategia por sí sola: "
-    "cada una baja el coste, sube la disposición a pagar del cliente o abre nuevo crecimiento, y el examen pide decir cuál, con un número.",
-    "En un caso aparecen como preguntas del tipo: ¿qué modelo de negocio digital sigue la empresa y hacia dónde debe moverse?, ¿qué temas de "
-    "sostenibilidad son materiales y qué objetivos se derivan de ellos?, ¿cómo debe la empresa contratar, formar, evaluar y retribuir a su gente "
-    "para que la estrategia se cumpla? Las herramientas son la matriz de modelos de negocio digitales del MIT CISR, la economía de plataformas y "
-    "suscripciones, los criterios ASG y la matriz de materialidad, la economía circular y la contabilidad del carbono, el ciclo de RRHH "
-    "de la contratación a la jubilación, y la evaluación y la retribución.",
-    "Los casos del curso recorren la unidad: <b>Netflix</b> para la tecnología (cómo una suscripción de DVD por correo se convirtió en el "
-    "impulsor del ecosistema del vídeo, y la aritmética de las suscripciones), <b>Ikea</b> para la sostenibilidad (sus temas materiales, sus "
-    "movimientos circulares y dónde está su carbono) y <b>Glovo</b> para las plataformas y el talento (la economía de un pedido y lo que "
-    "cambió cuando sus repartidores pasaron a ser asalariados).",
+    'La unidad 8 añade tres palancas a las estrategias de las Unidades 6 y 7: tecnología (Netflix), sostenibilidad (Ikea) y talento (Glovo). Cada una reduce costes, sube la disposición a pagar o abre crecimiento, y el examen pide la cifra.',
+    'Herramientas: modelos de negocio digitales de MIT CISR, economía de plataformas y suscripciones, ESG y matriz de materialidad, economía circular y carbono, ciclo de RR. HH., evaluación y retribución.',
+    'En el examen: sitúa la empresa en la matriz, nombra los temas materiales y sus objetivos, y alinea selección, evaluación y pago con la estrategia.',
 ]
 
 KEYWORDS = [
@@ -733,3 +724,14 @@ EXS = [
      "anticipadas o bajas voluntarias, unos 6 × 27.000 € = 0,16 M€.</p><p>El plan suave es diez veces más barato y protege el clima laboral, pero es "
      "más lento, y quienes se van voluntariamente suelen ser los mejores: añade bonus de retención para los puestos clave.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u8-dbm': 'MIT CISR cruza dos preguntas: cuánto sabe la empresa de su cliente final y si gestiona su propia cadena u orquesta un ecosistema. Los cuatro modelos son proveedor, omnicanal, productor modular y conductor de ecosistema; este último lidera en crecimiento y margen.',
+    'u8-platforms': 'Una plataforma conecta grupos y cobra una comisión; el D2C vende sin minorista y conserva su margen a cambio de logística, adquisición y datos del cliente; una suscripción cobra cada mes y depende de cuánto permanecen los clientes. Cada una tiene su aritmética.',
+    'u8-esg': 'ESG es cómo juzgan inversores y reguladores a una empresa más allá de sus cuentas; los 17 ODS de la ONU (2015, para 2030) muestran dónde puede contribuir; la matriz de materialidad elige los temas que importan a los grupos de interés y al negocio. Solo los temas materiales tienen objetivo con indicador, responsable y presupuesto.',
+    'u8-circular': 'La economía circular sustituye el tomar-fabricar-usar-tirar por bucles, ordenados en la escalera de las R desde rechazar y reducir hasta reciclar y valorizar energía. El carbono se cuenta por alcance, se recorta donde es mayor y solo se compensa lo que no se puede recortar.',
+    'u8-hr-cycle': 'El talento es ventaja cuando el ciclo de RR. HH., de la incorporación a la salida (planificar, reclutar o recortar, seleccionar, desarrollar, evaluar, pagar, retener), funciona como un sistema. Cinco decisiones estratégicas (selección, evaluación, incentivos, desarrollo directivo, relaciones laborales) deben encajar con la estrategia y entre sí.',
+    'u8-performance': 'La evaluación juzga el desempeño frente a estándares de conducta o resultados para formar, pagar y promover; la retribución lo convierte en recompensas. Método, objetivos y pesos del bonus deciden lo que hace la gente: se obtiene lo que se mide y se paga.',
+}

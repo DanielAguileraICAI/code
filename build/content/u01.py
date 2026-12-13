@@ -354,3 +354,11 @@ EXS = [
      "costs, but the product does not fit and it does not compete on cost (Mexico sells 52% of plan and Morocco 28%). It is not a global strategy: "
      "a global strategy would have chased scale and low-cost locations, and everything is still made in Paterna.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u1-process': 'A strategy is the set of decisions that take a company from where it is to where it wants to be, with a lasting advantage. Strategic management runs in three phases, analysis, formulation and implementation, under a mission and objectives, with control closing the loop.',
+    'u1-levels': 'Strategy is decided at three levels: corporate (which businesses and markets), competitive (how each business wins) and functional (how each area supports it). Each level has its own tools, and an answer at the wrong level misses the question.',
+    'u1-answer': 'The answer pyramid puts the conclusion first, then two or three non-overlapping arguments, each resting on a course tool and a case number, and ends with a recommendation: what, how, when and which indicator.',
+}

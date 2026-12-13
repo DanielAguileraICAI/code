@@ -7,15 +7,9 @@ TITLE = "Growth: Ansoff, integration, diversification and M&A (M5, Disney)"
 SHORT = "Corporate strategy"
 
 INTRO = [
-    "Unit 7 is corporate strategy: <b>which businesses and markets should the company be in, and how does it get "
-    "there?</b> It answers three questions in order: the direction of growth (Ansoff), the boundaries of the firm (vertical integration and "
-    "diversification) and the method (internal growth, alliances, or mergers and acquisitions). It ends with the opposite move: restructuring and exit.",
-    "The course case is <b>The Walt Disney Company</b> (module 5), a textbook of corporate strategy: related diversification around its "
-    "characters (films, parks, consumer products, TV, streaming), market development abroad (Tokyo, Paris, Hong Kong, Shanghai) with different "
-    "entry formulas, large acquisitions (Pixar, Marvel, Lucasfilm, 21st Century Fox) and forward integration into streaming with Disney+.",
-    "In the exam it answers “how should the company grow?”, “should it buy its supplier?”, “build, ally or buy?”, “is this acquisition a good "
-    "idea and how much should it pay?” and “what should it do with the loss-making division?”. The M&A case template in Unit 12 (synergies, "
-    "standalone value, risks) builds on this unit and adds the numbers.",
+    'Unit 7 is corporate strategy: which businesses to be in and how to get there. It covers the direction of growth (Ansoff), the boundaries of the firm (vertical integration, diversification) and the method (internal growth, alliances, M&A), ending with restructuring and exit.',
+    'The case is Disney: related diversification, market development abroad, Pixar, Marvel, Lucasfilm and Fox, and streaming with Disney+.',
+    'In the exam it answers how to grow, whether to integrate, build, ally or buy, what to pay for an acquisition and what to do with a loss-making division.',
 ]
 
 KEYWORDS = [
@@ -614,3 +608,14 @@ EXS = [
      "<p>Sell: 18 &gt; 16.7 &gt; 12. Before deciding, check the cause (if it were bad management, a management restructuring could be worth more "
      "than any exit) and whether the division gives the rest of the group synergies that would be lost.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u7-ansoff': "Ansoff's matrix crosses existing or new products with existing or new markets: penetration, product development, market development and diversification. Risk rises as the firm moves away from the first cell, and the growth gap shows how far the safer cells go.",
+    'u7-integration': "Vertical integration sets the firm's boundary along the value system, backward into suppliers or forward into customers. If transaction costs (Ct) are below administration costs (Cadm), buy from the market; if above, integrate.",
+    'u7-diversification': "Diversification adds new products in new markets and creates value only if the businesses are worth more together. Related: horizontal links share resources and activities. Unrelated: value comes from the parent's central functions, restructuring or cash allocation.",
+    'u7-modes': 'After the direction, choose the method: internal development, alliance (partners keep their identity) or merger or acquisition. Compare them on speed, control, cost and capital, integration risk and reversibility.',
+    'u7-ma': "A merger forms one legal entity; an acquisition buys another's shares. Buyers often pay premiums above 30% and the course cites 70 to 90% of deals destroying value, so a deal pays only if net synergies exceed the premium.",
+    'u7-restructuring': 'Restructuring redefines scope when a business destroys value: diagnose the cause, fix it by restructuring assets, capital or management, and if that fails exit by sale, harvest or liquidation, whichever is worth most.',
+}

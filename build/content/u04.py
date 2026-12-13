@@ -7,16 +7,9 @@ TITLE = "Inside the company: SWOT, value chain, VRIO and portfolios"
 SHORT = "Internal analysis"
 
 INTRO = [
-    "Unit 3 looked outside the company; this unit looks inside. In the exam it answers four questions: "
-    "“what is the company good at?”, “where does it create or lose value?”, “what can rivals not copy?” and, for a group with several "
-    "businesses, “where should the money go?”. The course case is <b>Inditex</b> (module 3): a multi-brand fashion group whose advantage "
-    "sits in the way its activities fit together, not in any single asset.",
-    "The unit follows the order of the slides: the SWOT as the bridge between outside and inside, the value chain "
-    "to find value activity by activity, resources and capabilities tested with VRIO, benchmarking against the best, and the three "
-    "portfolio matrices: BCG, McKinsey/GE and Arthur D. Little.",
-    "How it scores: a SWOT is rarely the whole answer; it earns points when every item carries a case number and the crossings turn into "
-    "options. VRIO earns points when you test one resource at a time and name the outcome. A matrix earns points when you show the numbers "
-    "that place each business and say where the cash goes.",
+    'Unit 4 looks inside the company: what it is good at, where it creates or loses value, what rivals cannot copy and where the money should go.',
+    'Tools: SWOT crossed into options, value chain, VRIO, benchmarking and the BCG, McKinsey/GE and Arthur D. Little matrices. The case is Inditex.',
+    'Points come from case numbers on every item, one resource at a time in VRIO, and the figures that place each business in a matrix.',
 ]
 
 KEYWORDS = [
@@ -685,3 +678,15 @@ EXS = [
      "<p>(c) Growth × favourable → <b>zone I</b>: natural development; invest to grow with the market and move up to a strong position, funded "
      "by the boilers' cash.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u4-swot': 'A SWOT sets internal strengths and weaknesses beside external opportunities and threats. It becomes strategic only when each inside box is crossed with each outside box: offensive, defensive, reorientation or survival options.',
+    'u4-value-chain': 'The value chain splits the firm into five primary and four support activities. Margin is the value to the buyer minus the cost of all nine, and links between activities are where an advantage is hard to copy.',
+    'u4-vrio': 'The resource-based view explains performance gaps by resources (assets) and capabilities (ability to combine them). VRIO tests one at a time: valuable, rare, hard to imitate, exploited by the organisation; the first no gives the outcome.',
+    'u4-benchmarking': "Benchmarking compares a process or result with the best performer, rival or not, to learn how it does it and close the gap. It is systematic, continuous and adapted to the firm's own chain, neither imitation nor plagiarism.",
+    'u4-bcg': "The BCG matrix places each business by market growth and relative share (sales over the largest rival's). The four boxes show cash generated or consumed: stars, question marks, cash cows and dogs.",
+    'u4-ge': 'The McKinsey/GE matrix answers the same question with weighted scores for industry attractiveness and competitive position. Its nine cells fall in three zones: invest and grow, selective investment, harvest or divest.',
+    'u4-adl': "The Arthur D. Little matrix crosses the industry's life-cycle stage with the business's competitive position (dominant to marginal). Each cell carries two risks and falls in a zone: natural development, selective development or withdrawal.",
+}

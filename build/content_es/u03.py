@@ -8,16 +8,9 @@ TITLE = "El entorno: PESTEL, cinco fuerzas y el Diamante"
 SHORT = "Entorno externo"
 
 INTRO = [
-    "El módulo 2 empieza el análisis estratégico desde fuera: el entorno que la empresa no controla pero debe saber leer. La asignatura lo "
-    "divide en dos. El <b>entorno general</b> recoge las grandes tendencias, que se estudian con el PESTEL y el perfil estratégico del entorno, "
-    "junto con el Diamante de Porter y los clústeres para explicar por qué algunos lugares generan empresas ganadoras. El <b>entorno específico "
-    "(o competitivo)</b> es el sector, que se estudia con las cinco fuerzas y los grupos estratégicos. El caso de clase es <b>McDonald's</b>: qué "
-    "tendencias amenazan su ventaja, cómo se sitúa frente a sus rivales y cómo compite en el exterior.",
-    "En el examen es la pregunta de apertura más habitual: «¿Qué factores externos afectan a la empresa?», «¿Es atractivo el sector?», "
-    "«¿Cómo está posicionada la empresa frente a sus competidores?». Una buena respuesta no enumera factores: valora cada uno (oportunidad o "
-    "amenaza, y con qué fuerza), lo respalda con una cifra del caso y termina con la implicación. Esta unidad añade además lo que la "
-    "asignatura deja implícito: el tamaño y el crecimiento del mercado, estimados de arriba abajo y comprobados de abajo arriba.",
-    "El análisis externo aporta las oportunidades y las amenazas del DAFO; el análisis interno añade las fortalezas y las debilidades desde dentro.",
+    'La unidad 3 lee el entorno que la empresa no controla: PESTEL y perfil estratégico, Diamante de Porter, cinco fuerzas, grupos estratégicos y tamaño de mercado.',
+    'En el examen responde: qué factores externos importan, si el sector es atractivo y cómo se sitúa la empresa frente a sus rivales. Puntúa cada factor, apóyalo con una cifra del caso y cierra con la implicación.',
+    "Su resultado son las oportunidades y amenazas del DAFO. El caso es McDonald's.",
 ]
 
 KEYWORDS = [
@@ -680,3 +673,14 @@ EXS = [
      "apps de reparto.</li></ul><p><b>Por tanto</b>: la ventaja (escala, locales, rapidez, regularidad) se mantiene si lo digital la convierte "
      "en un servicio más rápido y personal y el menú responde a la tendencia de la salud.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u3-environments': 'El entorno general (político, económico, sociocultural, tecnológico, ecológico y legal) escapa al control de cualquier empresa; el específico es su sector. Se vigilan ambos con escaneo, monitorización e inteligencia competitiva, y se traducen en previsiones y escenarios.',
+    'u3-pestel': 'El PESTEL cubre seis dimensiones del entorno general. El perfil estratégico fija el alcance, elige variables clave y puntúa cada una de muy negativa (MN) a muy positiva (MP); los extremos son las oportunidades y amenazas.',
+    'u3-five-forces': 'Las cinco fuerzas (entrantes, proveedores, compradores, sustitutivos y rivalidad) se llevan cada una parte del valor del sector: cuanto más fuertes, menos beneficio queda.',
+    'u3-diamond': 'El Diamante de Porter explica por qué las empresas de ciertos lugares lideran el mundo: condiciones de los factores, de la demanda, sectores afines y estrategia y rivalidad se refuerzan entre sí, con el gobierno y el azar desde fuera. Donde coinciden forman un clúster.',
+    'u3-groups': 'Un grupo estratégico reúne empresas con estrategias similares en las dimensiones clave; las barreras de movilidad protegen sus beneficios. Los rivales más cercanos están en tu grupo y la inteligencia competitiva anticipa sus movimientos.',
+    'u3-sizing': 'El tamaño de mercado se estima de arriba abajo (población, segmento, compradores, compras, precio) y de abajo arriba (puntos de venta, volumen, precio); si coinciden, la cifra es creíble. Después se acota de TAM a SAM y a SOM y se proyecta con su crecimiento.',
+}

@@ -9,19 +9,9 @@ TITLE = "Hacer que ocurra: implantación y control"
 SHORT = "Implantación y control"
 
 INTRO = [
-    "Una estrategia vale lo que da su ejecución. Esta unidad trata la <b>implantación estratégica</b>, el módulo 10 del curso: cómo "
-    "distinguir una mala estrategia de una estrategia mal ejecutada, cómo alinear la organización (las 7S de McKinsey), cómo la "
-    "estructura, la gestión del cambio y el liderazgo hacen real una estrategia, y cómo los sistemas de planificación y control y el "
-    "cuadro de mando integral muestran si funciona.",
-    "Es la unidad con más peso en el examen. En el caso de clase Termoibérica, las 7S (2 puntos), el cuadro de mando integral (1,5), el "
-    "liderazgo y el gobierno (1) y los sistemas de control (0,5) suman 5 de los 10 puntos, más parte de la pregunta integradora. Los "
-    "ejemplos resueltos del final usan Termoibérica: el plan de 2022 de lograr el 30% de los ingresos fuera de Iberia en 2027 llegó al 10% "
-    "en 2026, con tres filiales en pérdidas, un bonus por unidades vendidas que empujó descuentos del 30% en México y un consejo que no "
-    "sabía si el proyecto iba por buen camino.",
-    "El caso del curso para el módulo, aplicado en cada paso, es <b>Mapfre en Latinoamérica</b>: una aseguradora española que tuvo que "
-    "adaptar su estrategia, su organización y sus controles a países muy distintos. Las preguntas son las mismas que en Termoibérica: qué "
-    "decide la sede central y qué decide cada país, cómo se mide cada unidad y qué indicadores le dicen al consejo que la estrategia "
-    "funciona. Los hechos sobre Mapfre son públicos; los ejemplos de país y las cifras en euros de sus diapositivas son ilustrativos.",
+    'La unidad 10 es implementación: distinguir una mala estrategia de una mal ejecutada, alinear la organización (7S), estructura, cambio, liderazgo, sistemas de control y Cuadro de Mando Integral.',
+    'Es la unidad más pesada del examen: en el caso Termoibérica 7S, cuadro de mando, liderazgo y control suman 5 de los 10 puntos.',
+    'El ejemplo resuelto es su plan de 2022 de obtener el 30% de ingresos fuera de Iberia, que llegó al 10% en 2026.',
 ]
 
 KEYWORDS = [
@@ -770,3 +760,15 @@ EXS = [
      "ventas hechas por personal formado del banco socio. Como el canal bancario es de un socio, hay que añadir KPI compartidos al acuerdo "
      "de alianza.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u10-matrix': 'La implementación convierte la estrategia en resultados. La matriz formulación × implementación juzga por separado si la estrategia era correcta y si se ejecutó, y da cuatro resultados (éxito, problemas, rescate o ruina, fracaso) que piden remedios distintos.',
+    'u10-7s': 'El 7S de McKinsey enumera siete elementos que deben alinearse con la estrategia: tres duros (estrategia, estructura, sistemas) y cuatro blandos (estilo, personal, habilidades y, en el centro, valores compartidos). Están conectados y el más débil bloquea la estrategia.',
+    'u10-structure': 'Regla de Chandler: la estructura sigue a la estrategia. Crecer, integrarse, diversificarse o salir al exterior exige otra estructura (funcional, divisional, holding, internacional o global), y un desajuste bloquea la estrategia en silencio.',
+    'u10-change': 'El modelo de Lewin tiene tres fases: descongelar (hacer sentir la necesidad), cambiar (nueva estructura, sistemas y conducta) y recongelar (fijarlo). La resistencia es inevitable en el plano individual, de grupo y de organización, y cada una tiene su táctica.',
+    'u10-leadership': 'La gestión afronta la complejidad (planes, presupuestos, autoridad); el liderazgo afronta el cambio (dirección, alineación, motivación); hacen falta ambos. Una respuesta sobre liderazgo nombra las actividades del líder, el estilo y las fuentes de poder, y el gobierno: funciones, dependencias y quién decide qué.',
+    'u10-control': 'La planificación y el control fijan objetivos, asignan recursos y corrigen desviaciones. Cada unidad es un centro de responsabilidad (coste, ingresos, beneficio, inversión o gasto discrecional) medido por lo que su responsable controla; un KPI mal elegido empuja contra la estrategia.',
+    'u10-bsc': 'El Cuadro de Mando Integral traduce la estrategia en objetivos, indicadores, metas y acciones en cuatro perspectivas: financiera, clientes, procesos internos, aprendizaje y crecimiento. El mapa estratégico las une por causa y efecto, de las personas abajo a los resultados financieros arriba.',
+}

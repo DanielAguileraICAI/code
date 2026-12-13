@@ -43,17 +43,9 @@ class _F:
 
 
 INTRO = [
-    "Esta unidad da una plantilla por tipo de caso, con la herramienta de CODE en cada rama; los mismos planes forman la rama "
-    "«Tipos de caso» del mapa. El examen nunca dice «este es un caso de fusiones y adquisiciones (M&amp;A)»; "
-    "lo dice el dilema del consejo: «¿compramos el distribuidor?», «¿por qué caen los márgenes?», «el plan no da resultados». Reconoce "
-    "el tipo, dibuja el árbol y llena cada rama con una herramienta y una cifra.",
-    "Todas las plantillas tienen las mismas partes: un <b>árbol de problemas</b> cuyas ramas no se solapan y juntas cubren la pregunta "
-    "(MECE), la <b>herramienta de la asignatura</b> que responde a cada rama, las <b>cifras que hay que calcular</b> con los anexos, las "
-    "<b>preguntas típicas de examen</b>; cada plantilla se enseña primero, rama a rama, y después se aplica a un caso real y conocido. Termoibérica mezcla tres: entrada en mercados (México, Chile, "
-    "Marruecos), fusiones y adquisiciones (la compra de Climas del Norte por 11 M€) y un plan que no da resultados (12.8).",
-    "Usa los árboles como esqueleto, no como guion: dos o tres ramas respondidas con cifras del caso y una conclusión puntúan más que "
-    "seis ramas nombradas sin datos. La unidad termina con cómo leer los anexos (12.9): los tres cálculos que convierten "
-    "sus tablas en las cifras que necesita cada rama.",
+    'La unidad 12 da una plantilla por tipo de caso: entrada en un mercado, F&A, rentabilidad, crecimiento, modelos de negocio, operaciones, lanzamiento y rescate, además de cómo convertir los anexos en un diagnóstico.',
+    'El dilema del consejo indica el tipo: reconócelo, dibuja un árbol MECE y rellena cada rama con una herramienta del curso y una cifra.',
+    'Termoibérica mezcla tres: entrada de mercado, la compra de Climas del Norte por 11 M€ y un plan que no da resultados.',
 ]
 
 KEYWORDS = [
@@ -1109,3 +1101,17 @@ EXS = [
      "<b>83,9 M€</b>.</p><p>Hoy vende 21 M€ fuera: tendría que cuadruplicarlo en un año con las tres filiales en pérdidas. No es creíble; "
      "conviene fijar un objetivo nuevo, más bajo y ligado a indicadores de implantación (instaladores certificados, plazo de entrega, margen por país).</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u12-market-entry': 'Un caso de entrada pregunta si entrar y cómo, por orden: mercado atractivo, podemos ganar, sale rentable, qué modo. La cifra decisiva suele ser la cuota de equilibrio frente a la cuota que la empresa puede ganar de forma creíble.',
+    'u12-ma': 'Un caso de F&A pregunta si comprar y a qué precio: primero si comprar es el camino correcto, luego cuánto vale el objetivo para este comprador (valor independiente más sinergias menos coste de integración). Por encima del precio máximo, el comprador regala todas las sinergias.',
+    'u12-profitability': 'Un caso de rentabilidad es un diagnóstico antes de una receta: descartar el sector, descomponer el beneficio en factores hasta hallar el nodo que se movió y elegir palancas acordes con cómo compite la empresa. Árbol: beneficio = ingresos − costes.',
+    'u12-growth': 'Un caso de crecimiento convierte la meta (de A a B € en una fecha) en una brecha de crecimiento, lo que el negocio actual no alcanzará. Se llena con opciones dimensionadas en euros, ponderadas por probabilidad y viables para la empresa.',
+    'u12-business-models': 'Un caso de modelos de negocio compara dos formas de ganar con los mismos clientes, por cliente: lo que paga y cuesta, cuánto se queda (LTV) frente al coste de captarlo (CAC). Después, tamaño, riesgo del cambio y encaje.',
+    'u12-operations': 'Un caso de operaciones sigue el flujo de bienes (demanda, suministro, producción, distribución, servicio) y busca el cuello de botella. En producción, OEE = disponibilidad × rendimiento × calidad; un OEE bajo es capacidad oculta que se recupera antes de comprar más.',
+    'u12-launch': 'Un caso de lanzamiento pone a prueba supuestos que nadie ha verificado: que el problema existe, que los clientes pagan y que se les alcanza a coste razonable. Se revisan problema, mercado y ventaja, luego la economía unitaria, y se cierra con la prueba más barata de la hipótesis más arriesgada, el MVP.',
+    'u12-turnaround': 'La pregunta integradora: el plan no da resultados. Primero se separa una estrategia errónea de una mal ejecutada (matriz formulación × implementación): se cambia la primera, se repara la segunda, se cierra lo que no se salva y cada decisión se ata a un KPI.',
+    'u12-exhibits': 'Una tabla se convierte en argumento con tres cálculos: la variación frente a una referencia (año anterior, plan, rival), la proporción que da contexto a cada cifra y las señales no financieras que explican por qué se movió el dinero.',
+}

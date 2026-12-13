@@ -9,17 +9,9 @@ TITLE = "Making it happen: implementation and control"
 SHORT = "Implementation and control"
 
 INTRO = [
-    "A strategy is worth what its execution delivers. This unit covers <b>implementation</b>, module 10 of the "
-    "course: how to tell a bad strategy from a badly executed one, how to align the organisation (the McKinsey 7S), how structure, change "
-    "management and leadership make a strategy real, and how planning and control systems and the Balanced Scorecard show whether it works.",
-    "It is the heaviest unit in the exam. In the Termoibérica class case the 7S (2 points), the Balanced Scorecard (1.5), leadership and "
-    "governance (1) and control systems (0.5) add up to 5 of the 10 points, plus part of the integrating question. The worked examples at "
-    "the end use Termoibérica: the 2022 plan to earn 30% of revenue outside Iberia by 2027 reached 10% in 2026, with three loss-making "
-    "subsidiaries, a bonus on units sold that pushed 30% discounts in Mexico and a board that could not tell whether the project was on track.",
-    "The course case for the module, applied in every step, is <b>Mapfre in Latin America</b>: a Spanish insurer that had to adapt its "
-    "strategy, organisation and controls to very different countries. The questions are the same as at Termoibérica: what head office decides "
-    "and what each country decides, how each unit is measured, and which indicators tell the board that the strategy is working. The facts "
-    "about Mapfre are public; the country examples and euro figures in its slides are illustrative.",
+    'Unit 10 is implementation: telling a bad strategy from a badly executed one, aligning the organisation (7S), structure, change, leadership, control systems and the Balanced Scorecard.',
+    'It is the heaviest unit in the exam: in the Termoibérica case 7S, scorecard, leadership and control add up to 5 of the 10 points.',
+    'The worked example is its 2022 plan for 30% of revenue outside Iberia, which reached 10% in 2026.',
 ]
 
 KEYWORDS = [
@@ -734,3 +726,15 @@ EXS = [
      "underwriting profit; customer: policy retention; processes: days to pay a claim; learning: share of sales through the partner bank's "
      "trained staff. Because the bank channel is a partner's, add shared KPIs to the alliance agreement.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u10-matrix': 'Implementation turns a strategy into results. The formulation × implementation matrix judges separately whether the strategy was right and whether it was delivered, giving four outcomes (success, trouble, rescue or ruin, failure) that need different remedies.',
+    'u10-7s': 'The McKinsey 7S lists seven elements that must align with the strategy: three hard (strategy, structure, systems) and four soft (style, staff, skills, shared values at the centre). They are interconnected, and the weakest one blocks the strategy.',
+    'u10-structure': "Chandler's rule: structure follows strategy. Growth, integration, diversification or going abroad call for a new structure (functional, divisional, holding, international or global), and a mismatch quietly blocks the strategy.",
+    'u10-change': "Lewin's model has three phases: unfreeze (make the need felt), change (new structure, systems, behaviour) and refreeze (lock it in). Resistance is inevitable at individual, group and organisational level, and each kind has its own tactic.",
+    'u10-leadership': "Management copes with complexity (plans, budgets, authority); leadership copes with change (direction, alignment, motivation); a firm needs both. A leadership answer names the leader's activities, the style and sources of power, and the governance: roles, reporting lines, who decides what.",
+    'u10-control': 'Planning and control set objectives, allocate resources and correct deviations. Each unit is a responsibility centre (cost, revenue, profit, investment or discretionary expense) measured on what its manager controls; a badly chosen KPI pushes people against the strategy.',
+    'u10-bsc': 'The Balanced Scorecard turns strategy into objectives, indicators, targets and actions in four perspectives: financial, customer, internal processes, learning and growth. The strategy map links them by cause and effect, from people at the bottom to financial results at the top.',
+}

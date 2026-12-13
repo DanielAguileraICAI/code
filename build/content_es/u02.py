@@ -7,19 +7,9 @@ TITLE = "Propósito y punto de partida: misión, grupos de interés y Lean Start
 SHORT = "Propósito y grupos de interés"
 
 INTRO = [
-    "El módulo 1 abre el proceso estratégico por arriba: para qué existe la empresa (misión, visión, valores y propósito), qué quiere "
-    "conseguir (objetivos) y ante quién debe responder (grupos de interés). También trata cómo nacen y se ponen a prueba los negocios "
-    "nuevos: el método Lean Startup, la innovación y el lienzo de modelo de negocio. El caso de clase es "
-    "<b>El Bulli</b>, el restaurante elegido cinco veces el mejor del mundo que, aun así, cerró como restaurante en 2011. "
-    "Termoibérica, el caso de bombas de calor del curso, sostiene el capítulo de objetivos, y dos startups con una historia inicial "
-    "pública, Dropbox y Airbnb, sostienen el Lean Startup y el lienzo.",
-    "Las preguntas de El Bulli enmarcan toda la asignatura: <i>¿dónde estamos?</i> (por qué es el mejor, cuáles son sus retos), "
-    "<i>¿adónde queremos ir?</i> (en qué podría convertirse) y <i>¿cómo llegamos?</i> Esta unidad responde a la segunda pregunta y fija "
-    "la vara de medir para el resto: toda estrategia que recomiendes después debe servir a la misión, respetar a los grupos de interés "
-    "clave y cumplir los objetivos.",
-    "En el examen te da la pregunta de arranque de muchos casos («¿Está bien formulada la misión?», «¿Son SMART los objetivos?», «¿Quiénes "
-    "son los grupos de interés clave y cómo deben gestionarse?») y el vocabulario de los casos de startups (producto mínimo viable (MVP), "
-    "pivotar, Lean Canvas).",
+    'La unidad 2 fija el punto de partida de todo caso: para qué existe la empresa (misión, visión, valores, propósito), qué quiere (objetivos SMART y OKR) y ante quién responde (grupos de interés).',
+    'Trata también los negocios nuevos: Lean Startup, MVP, pivote y Business Model Canvas, con El Bulli, Termoibérica, Dropbox y Airbnb.',
+    'En el examen da las preguntas de apertura: si la misión está bien formulada, si los objetivos son SMART y quiénes son los grupos de interés clave.',
 ]
 
 KEYWORDS = [
@@ -621,3 +611,14 @@ EXS = [
      "de investigación y de contenidos.</p><p>Sin cambios: los recursos clave (el equipo creativo y la reputación) y el valor de la creatividad "
      "primero. El cambio es un nuevo ajuste entre fines y estructura.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u2-mvv': 'La empresa expresa su rumbo como una jerarquía de objetivos: propósito y visión (para qué y hacia dónde), misión (qué hace, para quién y con qué ventaja), valores (cómo se comporta) y objetivos (qué mide y para cuándo). Cada nivel concreta el anterior y es la vara de medir de toda estrategia posterior.',
+    'u2-objectives': 'Un objetivo estratégico dice qué, cuánto y para cuándo, y supera la prueba SMART (específico, medible, alcanzable, relevante y con plazo). Los OKR unen un objetivo cualitativo con 2 a 5 resultados clave puntuados.',
+    'u2-stakeholders': 'Los grupos de interés afectan a la empresa o se ven afectados por ella. Mitchell, Agle y Wood los clasifican por poder, legitimidad y urgencia (tres atributos: definitivo; dos: expectante; uno: latente); la matriz poder-interés de Mendelow asigna una acción a cada grupo.',
+    'u2-value': 'El valor creado es la disposición a pagar menos el coste, y el precio lo reparte entre clientes, empresa y proveedores. Para los accionistas solo existe si el beneficio supera el coste del capital (beneficio económico) y dura únicamente si empresa y sector encajan.',
+    'u2-lean': 'Una startup busca un modelo de negocio en incertidumbre extrema. Lean Startup sustituye el plan por un ciclo: formular la hipótesis más arriesgada, crear un MVP, medir contra un umbral fijado antes y decidir si perseverar o pivotar.',
+    'u2-bmc': 'El Business Model Canvas describe en nueve bloques cómo crea, entrega y captura valor una empresa: lado del valor a la derecha, lado de la eficiencia a la izquierda. El Lean Canvas cambia cuatro bloques por problema, solución, métricas clave y ventaja injusta.',
+}

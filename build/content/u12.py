@@ -8,17 +8,9 @@ TITLE = "Case templates: one structure per type of case"
 SHORT = "Case templates"
 
 INTRO = [
-    "This unit gives one template per type of case, with the CODE tool on each branch; the same plans make up the “Case types” "
-    "branch of the map. The exam never says “this is an M&amp;A case”; the board's dilemma does: “should we buy "
-    "the distributor?”, “why are margins falling?”, “the plan is not delivering”. Recognise the type, draw the tree, fill each branch with "
-    "a tool and a number.",
-    "Every template has the same parts: an <b>issue tree</b> whose branches do not overlap and together cover the "
-    "question (MECE), the <b>course tool</b> that answers each branch, the <b>numbers to compute</b> from the exhibits, the <b>typical exam "
-    "questions</b>; each template is taught first, branch by branch, and then worked through one real, well-known case. Termoibérica mixes three of them: market entry (Mexico, Chile, Morocco), M&amp;A (the €11m "
-    "purchase of Climas del Norte) and a plan that is not delivering (12.8).",
-    "Use the trees as a skeleton, not a script: two or three branches answered with case numbers and a conclusion score more than six "
-    "branches named without data. The unit ends with how to read the exhibits (12.9): the three calculations that turn "
-    "their tables into the numbers every branch needs.",
+    'Unit 12 gives one template per type of case: market entry, M&A, profitability, growth, business models, operations, launch and turnaround, plus how to turn exhibits into a diagnosis.',
+    "The board's dilemma tells the type: recognise it, draw a MECE issue tree, fill each branch with a course tool and a number.",
+    'Termoibérica mixes three: market entry, the €11m Climas del Norte purchase and a plan that is not delivering.',
 ]
 
 KEYWORDS = [
@@ -1000,3 +992,17 @@ EXS = [
      "<b>€83.9m</b>.</p><p>Today it sells €21m abroad: it would have to quadruple in one year with all three operations losing money. Not credible; "
      "set a new, lower target tied to implementation indicators (certified installers, lead time, margin by country).</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u12-market-entry': 'A market-entry case asks whether to enter and how, in order: attractive market, can we win, does it pay, which mode. The deciding number is usually the break-even share against the share the company can credibly win.',
+    'u12-ma': 'An M&A case asks whether to buy and at what price: first whether buying is the right route, then what the target is worth to this buyer (standalone value plus synergies minus integration cost). Above the walk-away price the buyer gives away all the synergies.',
+    'u12-profitability': 'A profitability case is a diagnosis before a prescription: rule out the industry, break profit into drivers to find the node that moved, then choose levers that fit how the firm competes. Profit tree: revenue − costs.',
+    'u12-growth': 'A growth case turns the target (€A to €B by a date) into a growth gap, the part the current business will not reach. Fill it with options sized in euros, weighted by probability and feasible for the company.',
+    'u12-business-models': 'A business-model case compares two ways to earn from the same customers, per customer: what each pays and costs, how long they stay (LTV) against the cost of acquiring them (CAC). Then size, switch risk and fit.',
+    'u12-operations': 'An operations case follows the flow of goods (demand, supply, production, distribution, service) and looks for the bottleneck. In production, OEE = availability × performance × quality; a low OEE is hidden capacity to recover before buying more.',
+    'u12-launch': 'A launch case tests assumptions nobody has verified: the problem exists, customers pay, they can be reached at a fair cost. Check problem, market and edge, then unit economics, and end with the cheapest test of the riskiest assumption, the MVP.',
+    'u12-turnaround': 'The integrating question: the plan is not delivering. First separate a wrong strategy from a badly executed one (formulation × implementation matrix): change the first, repair the second, close what cannot be saved, and tie each decision to a KPI.',
+    'u12-exhibits': 'A table becomes an argument after three calculations: the change against a reference (last year, plan, rival), the proportion that gives each figure context, and the non-financial signals that explain why the money moved.',
+}

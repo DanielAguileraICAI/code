@@ -7,16 +7,9 @@ TITLE = "Competing through technology, sustainability and talent"
 SHORT = "Technology, ESG, talent"
 
 INTRO = [
-    "Modules 6 to 8 of the course add three <b>levers</b> to the competitive and corporate strategies of Units 6 and 7: "
-    "<b>technology</b> (the Netflix case), <b>sustainability</b> (Ikea) and <b>talent</b> (Glovo). None of them is a strategy on its own: each "
-    "one lowers cost, raises the customer's willingness to pay or opens new growth, and the exam wants you to say which, with a number.",
-    "In a case they appear as questions like: which digital business model does the company follow and where should it move; which "
-    "sustainability topics are material and what targets follow from them; how should the company hire, train, appraise and pay its people so "
-    "that the strategy happens. The tools are the MIT CISR digital business model grid, platform and subscription economics, ESG and the "
-    "materiality matrix, the circular economy and carbon accounting, the HR cycle from hire to retire, and appraisal and pay.",
-    "The course cases run through the unit: <b>Netflix</b> for technology (how a DVD-by-mail subscription became the ecosystem driver of "
-    "video, and the arithmetic of subscriptions), <b>Ikea</b> for sustainability (its material topics, its circular moves and where its "
-    "carbon sits) and <b>Glovo</b> for platforms and talent (the economics of one order, and what changed when its couriers became employees).",
+    'Unit 8 adds three levers to the strategies of Units 6 and 7: technology (Netflix), sustainability (Ikea) and talent (Glovo). Each lowers cost, raises willingness to pay or opens growth, and the exam wants the number.',
+    'Tools: MIT CISR digital business models, platform and subscription economics, ESG and the materiality matrix, circular economy and carbon, the HR cycle, appraisal and pay.',
+    'In the exam: place the company on the grid, name the material topics and their targets, and align hiring, appraisal and pay with the strategy.',
 ]
 
 KEYWORDS = [
@@ -692,3 +685,14 @@ EXS = [
      "or voluntary exits, about 6 × €27k = €0.16m.</p><p>The soft plan is ten times cheaper and protects the climate, but slower, and the people "
      "who leave voluntarily are often the best: add retention bonuses for key roles.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u8-dbm': 'MIT CISR crosses two questions, how much the firm knows about its end customer and whether it runs its own chain or orchestrates an ecosystem. The four models are supplier, omnichannel, modular producer and ecosystem driver; ecosystem drivers lead in growth and margin.',
+    'u8-platforms': 'A platform matches groups and takes a commission; D2C sells without the retailer and keeps its margin for the cost of logistics, acquisition and customer data; a subscription charges monthly and depends on how long customers stay. Each has its own arithmetic.',
+    'u8-esg': 'ESG is how investors and regulators judge a company beyond its accounts; the 17 UN SDGs (2015, for 2030) show where it can contribute; the materiality matrix picks topics that matter to stakeholders and the business. Only material topics get targets with an indicator, owner and budget.',
+    'u8-circular': 'The circular economy replaces take-make-use-dispose with loops, ranked by the R-ladder from refuse and reduce down to recycle and energy recovery. Carbon is counted by scope, cut where it is largest and offset only what cannot be cut.',
+    'u8-hr-cycle': 'Talent is an advantage when the HR cycle, from hire to retire (plan, recruit or cut, select, develop, appraise, pay, retain), works as one system. Five strategic decisions (selection, appraisal, incentives, management development, labour relations) must fit the strategy and each other.',
+    'u8-performance': 'Appraisal judges performance against standards of behaviour or results so the firm can train, pay and promote; pay turns that judgement into rewards. Method, goals and bonus weights decide what people do: what you measure and pay for is what you get.',
+}

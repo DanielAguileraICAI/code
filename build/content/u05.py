@@ -9,18 +9,9 @@ TITLE = "The numbers: profit tree, break-even and NPV"
 SHORT = "The numbers"
 
 INTRO = [
-    "The course uses numbers without teaching them: a case gives a results table, a cost structure or an investment, and expects you to turn "
-    "it into an argument. This unit gathers the finance tools a case answer relies on (the “Profitability and the numbers” branch of "
-    "the map: revenue = customers × frequency × spend per customer, fixed against variable costs, the degree of operating leverage, the value chain "
-    "with OEE) and shows how each one feeds a strategy answer.",
-    "Six tools: the profit tree to find where profit is lost; break-even to judge a cost structure, a new store or a price cut; operating "
-    "leverage (DOL) to read risk; payback, NPV and IRR to decide on an investment; unit economics (CAC, LTV, churn) for subscription and "
-    "platform businesses; and the margins and returns (EBITDA, ROE, ROI, plus OEE in a plant) that the exhibits are full of.",
-    "One company runs through the unit: Starbucks. Its reported figures (store counts, traffic and ticket, the fiscal 2020 and 2024 accounts, "
-    "the Rewards programme) are real and quoted in dollars as published; the market, the store, the roasting line and the Rewards member are "
-    "illustrative, in euros, built so that each formula can be seen at work on a business you know.",
-    "Rule for the exam: every number ends in a “so…”. “Break-even is 146,000 visits” is arithmetic; “break-even is 400 visits a day and the "
-    "store expects 500, so it can lose 20% of its traffic before it loses money” is strategy.",
+    'Unit 5 turns the numbers of a case into an argument: profit tree, break-even, operating leverage, payback, NPV and IRR, unit economics (CAC, LTV, churn) and margins and returns (EBITDA, ROE, ROI, OEE).',
+    'In the exam it answers where the profit is lost, whether a store, price cut or investment pays, and how risky the cost structure is.',
+    'One case runs through it: Starbucks, with its reported figures.',
 ]
 
 KEYWORDS = [
@@ -651,3 +642,13 @@ EXS = [
      "question for the case is which model the market rewards and which risk the company can carry; ROE alone does not say.</p>"),
 ]
 
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u5-profit-tree': 'The profit tree splits profit into drivers a manager can act on: revenue (customers × frequency × ticket) minus fixed and variable costs. Follow the branch that moved against last year, the plan or a rival, until one driver can be explained and priced.',
+    'u5-breakeven': 'Each unit brings a contribution margin (price minus variable cost) that first covers fixed costs, then becomes profit. Break-even is the volume where revenue equals total cost; the margin of safety is how far expected volume sits above it.',
+    'u5-dol': 'The degree of operating leverage, contribution ÷ EBIT, shows how strongly EBIT reacts to sales: a DOL of 5 turns a 10% sales fall into a 50% EBIT fall. It is high with large fixed costs and near break-even, so equal profit can mean very different risk.',
+    'u5-npv': 'An investment is judged on cash flows, not accounting profit. NPV discounts them at the cost of capital and subtracts the investment (positive means value created); IRR is the rate where NPV is zero; payback is the years to recover the cash.',
+    'u5-unit-economics': 'Unit economics judges the business customer by customer: CAC is the cost to win one, churn the share lost each period (life = 1 ÷ churn) and LTV the margin over that life. Growth creates value only while LTV comfortably exceeds CAC.',
+    'u5-kpis': 'Margins are subtotals over revenue (gross, EBITDA, EBIT, net); returns relate profit to capital (ROA to assets, ROE to equity, split by DuPont into margin × turnover × leverage). In a plant, OEE = availability × performance × quality.',
+}

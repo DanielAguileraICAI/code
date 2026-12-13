@@ -9,16 +9,9 @@ TITLE = "How to compete: cost, differentiation and blue ocean (M4, Starbucks)"
 SHORT = "Competitive strategy"
 
 INTRO = [
-    "Unit 6 answers the competitive question of the case: <b>how does this business win against its rivals?</b> The course calls it "
-    "competitive strategy. The tools are Porter's generic strategies (cost leadership, differentiation and focus), "
-    "the value chain to find where the low cost or the uniqueness comes from, the five forces to test whether the advantage protects the "
-    "margin, Bowman's clock, the blue ocean canvas and the industry life cycle.",
-    "The course case is <b>Starbucks</b> (module 4): a broad differentiator that sells an experience, the café as a “third place” between "
-    "home and work, at a premium price. It tests the whole unit: where the premium comes from in the value chain, what happens when cheaper "
-    "rivals copy the espresso drinks, and what changes when the market matures.",
-    "In the exam this unit answers questions such as “which competitive strategy does the company follow?”, “is its advantage sustainable?”, "
-    "“propose a way out of the price war” or “the industry is in decline: what should it do?”. Always name the strategy, prove it with price "
-    "and cost against rivals, and conclude on whether it will last.",
+    "Unit 6 answers how the business wins against its rivals: Porter's generic strategies, value-chain sources of cost and uniqueness, the five forces as a test, Bowman's clock, the blue ocean canvas and the industry life cycle.",
+    'The case is Starbucks, a broad differentiator selling an experience at a premium price.',
+    'In the exam: name the strategy, prove it with price and cost against rivals, test whether it lasts and say what changes as the industry matures.',
 ]
 
 KEYWORDS = [
@@ -815,3 +808,14 @@ EXS = [
      "<p><b>Numbers</b>: PV of harvesting = 4 / 1.1 + 3 / 1.1² + 2 / 1.1³ + (1 + 0.5) / 1.1⁴ = 3.64 + 2.48 + 1.50 + 1.02 = <b>€8.6m</b> &lt; €9m.</p>"
      "<p><b>Recommendation</b>: sell now, while a consolidator still pays for the market share; every year of waiting lowers the price.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u6-generic': 'A competitive advantage is a persistently higher profit rate than rivals. Porter finds two ways to get it, lower cost or a higher price for something unique, each pursued broadly or in a niche: the generic strategies.',
+    'u6-sources': 'The value chain shows where the advantage is built: each activity can lower cost or add uniqueness the buyer pays for, and the cost gap or premium is their sum. Prove an advantage by pointing to the activities behind it.',
+    'u6-risks': 'A generic strategy is an advantage only if it protects the margin against the five forces: cost leadership defends through price, differentiation through loyalty, focus through fit with one segment. Test it force by force and name how it typically fails.',
+    'u6-bowman': "Bowman's clock views strategy through the buyer: price paid against perceived added value, compared with the market average. Its eight routes are price-based, hybrid, differentiation and three that usually fail.",
+    'u6-blue-ocean': 'A red ocean is an existing market where rivals fight on the same factors; a blue ocean is new space created by value innovation, lower cost and higher buyer value at once. The tools are the strategy canvas and ERRC: eliminate, reduce, raise, create.',
+    'u6-life-cycle': 'Industries pass through emerging, growth, maturity and decline, and the key success factors, strategy and financial goals change with the stage. In decline, choose between leading, niche, harvest and exit by how favourable the decline is and whether the firm can stay strong.',
+}

@@ -368,3 +368,11 @@ EXS = [
      "adaptación, pero el producto no encaja y no compite en costes (México vende el 52% del plan y Marruecos el 28%). No es una estrategia global: "
      "una estrategia global habría buscado escala y ubicaciones de bajo coste, y todo se sigue fabricando en Paterna.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u1-process': 'Una estrategia es el conjunto de decisiones que llevan a la empresa de donde está a donde quiere estar, con una ventaja duradera. La dirección estratégica sigue tres fases, análisis, formulación e implementación, bajo una misión y unos objetivos, y el control cierra el ciclo.',
+    'u1-levels': 'La estrategia se decide en tres niveles: corporativo (qué negocios y mercados), competitivo (cómo gana cada negocio) y funcional (cómo lo apoya cada área). Cada nivel tiene sus herramientas y responder en el nivel equivocado falla la pregunta.',
+    'u1-answer': 'La pirámide de la respuesta pone primero la conclusión, luego dos o tres argumentos que no se solapan, cada uno apoyado en una herramienta del curso y una cifra del caso, y termina con una recomendación: qué, cómo, cuándo y con qué indicador.',
+}

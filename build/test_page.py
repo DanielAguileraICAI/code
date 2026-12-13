@@ -48,6 +48,15 @@ function run(){
   if(!document.body.classList.contains('view-key')) F('theory view class not set');
   var p1=document.querySelector('main section.part'); if(p1 && !vis(p1)) F('theory: units not visible');
   if(vis(document.getElementById('cheat-summary'))) F('theory: summary visible');
+  // folds: every step folds its detail behind closed "+" blocks; a link to something inside one opens it
+  var folds=document.querySelectorAll('main section.part details.fold'); if(folds.length<150) F('theory: only '+folds.length+' folds');
+  if([].some.call(folds,function(d){return d.open;})) F('theory: a fold starts open');
+  var stp=document.querySelectorAll('main section.part .step:not([id$="-ex"])'); var vk=[].filter.call(stp,function(x){return !x.querySelector(':scope > .kp');}); if(vk.length) F('theory: a step without its claim: '+vk[0].id);
+  var inF=document.querySelector('main section.part details.fold figure[id]');
+  if(!inF) F('theory: no figure inside a fold'); else { var fd=inF.closest('details.fold'); if(inF.checkVisibility({contentVisibilityAuto:true})) F('theory: a folded figure is visible'); 
+    var lk=document.createElement('a'); lk.href='#'+inF.id; lk.className='probe-fold'; document.body.appendChild(lk); lk.click(); lk.remove();
+    if(!fd.open) F('theory: a link into a fold did not open it'); else if(!inF.checkVisibility({contentVisibilityAuto:true})) F('theory: the folded figure is not visible after the jump'); fd.open=false; }
+  var stc=document.querySelector('main section.part details.fold > summary'); if(stc && getComputedStyle(stc).fontStyle==='italic') F('theory: italic fold label');
   if(vis(document.getElementById('cheat-quiz'))) F('theory: practice visible');
   var tocUnits=[].filter.call(nav.querySelectorAll(':scope > h2'),vis).length; R.info.tocUnitsVisibleTheory=tocUnits;
   if(p1 && !tocUnits) F('theory: no unit groups visible in sidebar');

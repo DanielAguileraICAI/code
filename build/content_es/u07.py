@@ -17,17 +17,9 @@ def _n(v, d=1):
 
 
 INTRO = [
-    "La Unidad 7 trata la estrategia corporativa: <b>¿en qué negocios y mercados debe estar la empresa y cómo llega a ellos?</b> "
-    "Responde tres preguntas por orden: la dirección del crecimiento (Ansoff), los límites de la empresa (integración vertical y "
-    "diversificación) y el método (desarrollo interno, alianzas o fusiones y adquisiciones). Termina con el movimiento contrario: la "
-    "reestructuración y el abandono.",
-    "El caso del curso es <b>The Walt Disney Company</b> (módulo 5), un manual de estrategia corporativa: diversificación relacionada en torno a "
-    "sus personajes (cine, parques, productos de consumo, televisión, streaming), desarrollo de mercados en el extranjero (Tokio, París, Hong Kong, "
-    "Shanghái) con fórmulas de entrada distintas, grandes adquisiciones (Pixar, Marvel, Lucasfilm, 21st Century Fox) e integración hacia delante "
-    "en el streaming con Disney+.",
-    "En el examen responde a «¿cómo debe crecer la empresa?», «¿debe comprar a su proveedor?», «¿crear, aliarse o comprar?», «¿es buena idea esta "
-    "adquisición y cuánto hay que pagar?» y «¿qué hacer con la división que pierde dinero?». La plantilla de caso de fusiones y adquisiciones de la "
-    "unidad 12 (sinergias, valor independiente, riesgos) se apoya en esta unidad y añade los números.",
+    'La unidad 7 es estrategia corporativa: en qué negocios estar y cómo llegar. Cubre la dirección del crecimiento (Ansoff), los límites de la empresa (integración vertical, diversificación) y el método (crecimiento interno, alianzas, F&A), y acaba con la reestructuración y la salida.',
+    'El caso es Disney: diversificación relacionada, desarrollo de mercados en el exterior, Pixar, Marvel, Lucasfilm y Fox, y el streaming con Disney+.',
+    'En el examen responde cómo crecer, si integrar, crear, aliarse o comprar, cuánto pagar por una adquisición y qué hacer con una división con pérdidas.',
 ]
 
 KEYWORDS = [
@@ -652,3 +644,14 @@ EXS = [
      "<p>Vender: 18 &gt; 16,7 &gt; 12. Antes de decidir, revisa la causa (si fuera mala gestión, una reestructuración de la gestión podría valer más que "
      "cualquier salida) y si la división da al resto del grupo sinergias que se perderían.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u7-ansoff': 'La matriz de Ansoff cruza productos y mercados existentes o nuevos: penetración, desarrollo de producto, desarrollo de mercado y diversificación. El riesgo sube al alejarse de la primera celda y la brecha de crecimiento muestra hasta dónde llegan las celdas más seguras.',
+    'u7-integration': 'La integración vertical fija el límite de la empresa a lo largo del sistema de valor, hacia atrás (proveedores) o hacia delante (clientes). Si los costes de transacción (Ct) son menores que los de administración (Cadm), se compra en el mercado; si son mayores, se integra.',
+    'u7-diversification': 'La diversificación añade productos nuevos en mercados nuevos y crea valor solo si los negocios valen más juntos. Relacionada: los vínculos horizontales comparten recursos y actividades. No relacionada: el valor viene de las funciones centrales, la reestructuración o la asignación de caja del centro.',
+    'u7-modes': 'Tras la dirección se elige el método: desarrollo interno, alianza (los socios mantienen su identidad) o fusión o adquisición. Se comparan por velocidad, control, coste y capital, riesgo de integración y reversibilidad.',
+    'u7-ma': 'Una fusión crea una sola entidad legal; una adquisición compra las acciones de otra. Se suele pagar una prima superior al 30% y el curso cita que el 70 a 90% de las operaciones destruye valor, así que solo compensa si las sinergias netas superan la prima.',
+    'u7-restructuring': 'La reestructuración redefine el alcance cuando un negocio destruye valor: se diagnostica la causa, se arregla reestructurando activos, capital o dirección y, si no basta, se sale por venta, cosecha o liquidación, la que más valga.',
+}

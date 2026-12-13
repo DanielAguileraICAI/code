@@ -7,18 +7,9 @@ TITLE = "Industries: what drives each sector"
 SHORT = "Industries"
 
 INTRO = [
-    "Every exam case sits in an industry: heat pumps in Termoibérica, fast food in McDonald's, fashion retail in Inditex, "
-    "streaming in Netflix, insurance in Mapfre. Knowing how that industry makes money lets you read the exhibits faster and argue with "
-    "the right number: a 4-point fall in load factor is a crisis for an airline, a 4-point rise in the combined ratio wipes out an insurer's "
-    "underwriting profit, and a 20% price cut asks an industrial maker to triple its volume.",
-    "This unit is built from the author's Industrias sheet (value chains, revenue streams, cost structures and KPIs per sector) plus the "
-    "industries of the course cases and the class case. Each chapter first teaches the sector's economics as theory, with no company in "
-    "it: how it makes money, how its costs split between fixed and variable, the KPI that decides its profit and the forces that squeeze "
-    "it. Then it applies that theory to one well-known company of the sector, slide by slide: Ryanair, Amazon's delivery network, BBVA, "
-    "Mapfre, Repsol, Volkswagen, Pfizer, Mercadona, Netflix, the class case Termoibérica and Ferrovial.",
-    "Figures marked typical are orders of magnitude for the sector; company figures are rounded or illustrative, as each case says, and "
-    "only show the mechanism. In the exam, the numbers in the exhibits always come first; use these ranges to judge whether the case "
-    "company's numbers are good or bad.",
+    'Unit 11 teaches how each industry makes money, so exhibits can be read with the right number: load factor in airlines, combined ratio in insurance, utilisation in plants, price against volume in industrial makers.',
+    'Eleven sectors, from airlines to construction, each first as theory with no company, then applied to the course cases.',
+    "In the exam: name the sector's profit formula first, then compute its KPI from the exhibits.",
 ]
 
 KEYWORDS = [
@@ -1410,3 +1401,19 @@ EXS = [
      "shift, and complications and readmissions (the outcome-based contract protects quality). The frame: objective → funding constraint → "
      "delivery (own capacity plus a tender) → outcome per euro.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u11-airlines': 'Seats on a flight cost almost the same full or empty. Profit depends on the load factor and the yield (revenue per passenger-km) against the CASK (cost per seat-km); their ratio, the break-even load factor, says whether the airline earns money.',
+    'u11-logistics': 'Logistics sells capacity that costs almost the same full or half-empty. Asset-heavy carriers have about 70% fixed costs, so profit is utilisation; asset-light forwarders earn a spread. The last mile is the costliest leg.',
+    'u11-banking': 'A bank earns net interest income (loan rate minus deposit rate) plus fees. Profit is what remains after operating costs (cost-to-income ratio) and loans never repaid (cost of risk), judged against required capital.',
+    'u11-insurance': "An insurer pools risks and invests premiums (the float) until claims are paid. It earns twice: on underwriting when the combined ratio (claims plus expenses over premiums) is below 100%, and on the float's investment income.",
+    'u11-energy': 'Oil and gas is three businesses: upstream earns oil price minus costs, midstream a tariff, downstream a refining margin; power has generation, regulated grids and retail. Name the segment first, as one price shock helps one and hurts another.',
+    'u11-automotive': 'A carmaker (OEM) assembles systems bought from Tier 1 suppliers, who buy from Tier 2. Plants, R&D and models are 50 to 60% of costs, so volume and utilisation decide profit, while parts, service and financing earn more per euro than the car.',
+    'u11-pharma': 'A drug takes ten or more years of discovery and three clinical phases before approval, then earns under patent until generics enter. With 70 to 80% fixed costs, each winner pays for many failures, and a company is worth its pipeline and remaining patent years.',
+    'u11-retail': 'Outlet sales = footfall × conversion × average ticket, and costs are mainly product, staff and rent, leaving thin margins. Profit comes from selling more per store and turning stock fast; the model (own, franchise, marketplace) decides who keeps the margin.',
+    'u11-media': 'Media pay a large fixed cost to create content or a platform and almost nothing per extra user, so scale decides profit. The models differ in who pays: advertisers, subscribers, or both sides of a platform that keeps a take rate.',
+    'u11-industrial': 'An industrial maker buys components, assembles them and sells through distributors and installers, so the end customer rarely chooses the brand (B2B2C). Components are the largest, mostly variable cost, so a price cut eats margin fast; the lasting edge is channel and service.',
+    'u11-construction': 'Construction is a chain of contracts: the developer funds and sells, the contractor builds at a fixed price and carries execution risk, and others serve them. Whoever carries a risk should be paid for it. Public cases aim at the best outcome per euro of a fixed budget.',
+}

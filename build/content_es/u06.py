@@ -21,16 +21,9 @@ def _d(v, dec):
 
 
 INTRO = [
-    "La unidad 6 responde a la pregunta competitiva del caso: <b>¿cómo gana este negocio a sus rivales?</b> El curso lo llama estrategia "
-    "competitiva. Las herramientas son las estrategias genéricas de Porter (liderazgo en costes, diferenciación y segmentación o enfoque), la "
-    "cadena de valor para encontrar de dónde salen el bajo coste o la singularidad, las cinco fuerzas para comprobar si la ventaja protege el "
-    "margen, el reloj estratégico de Bowman, el lienzo del océano azul y el ciclo de vida de la industria.",
-    "El caso del curso es <b>Starbucks</b> (módulo 4): un diferenciador amplio que vende una experiencia, la cafetería como «tercer lugar» "
-    "entre la casa y el trabajo, a un precio premium. Pone a prueba toda la unidad: de dónde sale la prima en la cadena de valor, qué pasa "
-    "cuando rivales más baratos copian las bebidas de espresso y qué cambia cuando el mercado madura.",
-    "En el examen esta unidad responde a preguntas como «¿qué estrategia competitiva sigue la empresa?», «¿es sostenible su ventaja?», "
-    "«propón una salida a la guerra de precios» o «el sector está en declive: ¿qué debería hacer?». Siempre hay que nombrar la estrategia, "
-    "demostrarla con el precio y el coste frente a los rivales y concluir si durará.",
+    'La unidad 6 responde cómo gana el negocio a sus rivales: estrategias genéricas de Porter, fuentes de coste y singularidad en la cadena de valor, las cinco fuerzas como prueba, el reloj de Bowman, el lienzo del océano azul y el ciclo de vida del sector.',
+    'El caso es Starbucks, un diferenciador amplio que vende una experiencia a precio premium.',
+    'En el examen: nombra la estrategia, demuéstrala con precio y coste frente a los rivales, comprueba si dura y di qué cambia al madurar el sector.',
 ]
 
 KEYWORDS = [
@@ -855,3 +848,14 @@ EXS = [
      "<p><b>Cifras</b>: VA de cosechar = 4 / 1,1 + 3 / 1,1² + 2 / 1,1³ + (1 + 0,5) / 1,1⁴ = 3,64 + 2,48 + 1,50 + 1,02 = <b>8,6 M€</b> &lt; 9 M€.</p>"
      "<p><b>Recomendación</b>: vender ya, mientras un consolidador todavía paga por la cuota de mercado; cada año de espera baja el precio.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u6-generic': 'Una ventaja competitiva es una rentabilidad persistentemente mayor que la de los rivales. Porter halla dos vías, menor coste o mayor precio por algo único, cada una en todo el mercado o en un nicho: las estrategias genéricas.',
+    'u6-sources': 'La cadena de valor muestra dónde se construye la ventaja: cada actividad puede bajar el coste o añadir singularidad que el comprador paga, y la brecha de coste o el premium es su suma. Una ventaja se demuestra señalando las actividades que la crean.',
+    'u6-risks': 'Una estrategia genérica es ventaja solo si protege el margen frente a las cinco fuerzas: el liderazgo en costes se defiende con el precio, la diferenciación con la lealtad y el enfoque con el ajuste a un segmento. Se prueba fuerza a fuerza y se nombra cómo suele fallar.',
+    'u6-bowman': 'El reloj de Bowman mira la estrategia con los ojos del comprador: precio pagado frente a valor añadido percibido, respecto a la media del mercado. Sus ocho rutas son basadas en precio, híbrida, diferenciación y tres que suelen fracasar.',
+    'u6-blue-ocean': 'Un océano rojo es un mercado existente donde los rivales luchan por los mismos factores; uno azul es espacio nuevo creado por innovación en valor, menor coste y mayor valor para el comprador a la vez. Las herramientas son el lienzo estratégico y ERIC: eliminar, reducir, incrementar y crear.',
+    'u6-life-cycle': 'Los sectores pasan por emergente, crecimiento, madurez y declive, y los factores clave, la estrategia y los objetivos financieros cambian con la etapa. En el declive se elige entre liderar, nicho, cosechar y salir según lo favorable que sea el declive y si la empresa puede seguir fuerte.',
+}

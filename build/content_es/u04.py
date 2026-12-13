@@ -7,16 +7,9 @@ TITLE = "Dentro de la empresa: DAFO, cadena de valor, VRIO y carteras"
 SHORT = "Análisis interno"
 
 INTRO = [
-    "La unidad 3 miraba fuera de la empresa; esta unidad mira dentro (análisis interno). En el examen responde a cuatro preguntas: "
-    "«¿en qué es buena la empresa?», «¿dónde crea o pierde valor?», «¿qué no pueden copiar los rivales?» y, en un grupo con varios "
-    "negocios, «¿adónde debe ir el dinero?». El caso del curso es <b>Inditex</b> (módulo 3): un grupo de moda multimarca cuya ventaja "
-    "está en cómo encajan sus actividades, no en un activo concreto.",
-    "La unidad sigue el orden de las diapositivas: el DAFO como puente entre lo externo y lo interno, la cadena de valor para encontrar "
-    "el valor actividad por actividad, los recursos y capacidades sometidos a la prueba VRIO, el benchmarking frente a los mejores y las tres "
-    "matrices de cartera: BCG, McKinsey/GE y Arthur D. Little.",
-    "Cómo puntúa: un DAFO casi nunca es la respuesta completa; suma puntos cuando cada elemento lleva una cifra del caso y los cruces se "
-    "convierten en opciones. El VRIO suma puntos cuando se analiza un recurso cada vez y se nombra el resultado. Una matriz suma puntos "
-    "cuando se muestran las cifras que sitúan cada negocio y se dice adónde va la caja.",
+    'La unidad 4 mira dentro de la empresa: en qué es buena, dónde crea o pierde valor, qué no pueden copiar los rivales y adónde debe ir el dinero.',
+    'Herramientas: DAFO cruzado en opciones, cadena de valor, VRIO, benchmarking y las matrices BCG, McKinsey/GE y Arthur D. Little. El caso es Inditex.',
+    'Se puntúa con cifras del caso en cada elemento, un recurso cada vez en el VRIO y los datos que sitúan cada negocio en la matriz.',
 ]
 
 KEYWORDS = [
@@ -715,3 +708,15 @@ EXS = [
      "<p>(c) Crecimiento × favorable → <b>zona I</b>: desarrollo natural; invertir para crecer con el mercado y subir a una posición fuerte, con "
      "la caja de las calderas.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u4-swot': 'El DAFO sitúa fortalezas y debilidades internas junto a oportunidades y amenazas externas. Solo es estratégico al cruzar cada casilla interna con cada externa: opciones ofensivas, defensivas, de reorientación o de supervivencia.',
+    'u4-value-chain': 'La cadena de valor divide la empresa en cinco actividades primarias y cuatro de apoyo. El margen es el valor para el comprador menos el coste de las nueve, y las interrelaciones entre actividades son donde la ventaja es difícil de copiar.',
+    'u4-vrio': 'La visión basada en recursos explica las diferencias de resultados por los recursos (activos) y las capacidades (saber combinarlos). El VRIO los prueba de uno en uno: valioso, raro, difícil de imitar y explotado por la organización; el primer no da el resultado.',
+    'u4-benchmarking': 'El benchmarking compara un proceso o resultado con el mejor, sea rival o no, para aprender cómo lo logra y cerrar la brecha. Es sistemático, continuo y adaptado a la cadena propia: ni imitación ni plagio.',
+    'u4-bcg': 'La matriz BCG sitúa cada negocio por crecimiento del mercado y cuota relativa (ventas sobre las del mayor rival). Sus cuatro casillas muestran la caja que generan o consumen: estrellas, interrogantes, vacas y perros.',
+    'u4-ge': 'La matriz McKinsey/GE responde lo mismo con puntuaciones ponderadas de atractivo del sector y posición competitiva. Sus nueve celdas forman tres zonas: invertir y crecer, inversión selectiva, cosechar o desinvertir.',
+    'u4-adl': 'La matriz Arthur D. Little cruza la etapa del ciclo de vida del sector con la posición competitiva del negocio (de dominante a marginal). Cada celda lleva dos riesgos y cae en una zona: desarrollo natural, selectivo o retirada.',
+}

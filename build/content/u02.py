@@ -7,17 +7,9 @@ TITLE = "Purpose and starting point: mission, stakeholders and lean startup"
 SHORT = "Purpose and stakeholders"
 
 INTRO = [
-    "Module 1 opens the strategy process at the top: what the company is for (mission, vision, values and purpose), what it wants to "
-    "achieve (objectives) and whom it must answer to (stakeholders). It also covers how new businesses are born and tested: the Lean "
-    "Startup method, innovation and the Business Model Canvas. The class case is <b>El Bulli</b>, the restaurant named the best in the "
-    "world five times that still closed as a restaurant in 2011. "
-    "Termoibérica, the course's heat-pump case, carries the objectives chapter, and two startups whose early story is public, Dropbox "
-    "and Airbnb, carry Lean Startup and the canvas.",
-    "The El Bulli questions frame the whole course: <i>where are we now?</i> (why is it the best, what are its challenges), <i>where do we "
-    "want to go?</i> (what could it become) and <i>how do we get there?</i> This unit answers the second question and sets the yardstick "
-    "for the rest: every strategy you recommend later must serve the mission, respect the key stakeholders and hit the objectives.",
-    "In the exam it gives you the opening question of many cases (“Is the mission well formulated?”, “Are the objectives SMART?”, “Who "
-    "are the key stakeholders and how should they be managed?”) and the vocabulary for startup cases (MVP, pivot, Lean Canvas).",
+    'Unit 2 sets the starting point of every case: what the company is for (mission, vision, values, purpose), what it wants (SMART objectives and OKRs) and whom it answers to (stakeholders).',
+    'It also covers new businesses: Lean Startup, MVP, pivot and the Business Model Canvas, with El Bulli, Termoibérica, Dropbox and Airbnb.',
+    'In the exam it gives the opening questions: is the mission well formulated, are the objectives SMART, who are the key stakeholders.',
 ]
 
 KEYWORDS = [
@@ -596,3 +588,14 @@ EXS = [
      "and communicating creativity. <b>Cost structure</b>: no restaurant service costs; research and content costs instead.</p><p>Unchanged: the "
      "key resources (the creative team and the reputation) and the value of creativity first. The change is a re-fit between goals and structure.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u2-mvv': 'A company states its direction as a hierarchy of goals: purpose and vision (why and where), mission (what, for whom, on what advantage), values (how it behaves) and objectives (what it measures and by when). Each level makes the one above concrete and is the yardstick for later strategy.',
+    'u2-objectives': 'A strategic objective says what, how much and by when, and passes the SMART check (specific, measurable, achievable, relevant, time-bound). OKRs pair one qualitative objective with 2 to 5 scored key results.',
+    'u2-stakeholders': "Stakeholders are groups that affect or are affected by the company. Mitchell, Agle and Wood rank them by power, legitimacy and urgency (three attributes: definitive, two: expectant, one: latent); Mendelow's power-interest grid assigns an action to each group.",
+    'u2-value': 'Value created is willingness to pay minus cost, and price splits it between customers, firm and suppliers. For shareholders it exists only when profit beats the cost of capital (economic profit), and it lasts only if firm and industry fit.',
+    'u2-lean': 'A startup searches for a business model under extreme uncertainty. Lean Startup replaces the plan with a loop: state the riskiest hypothesis, build an MVP, measure against a preset threshold, then persevere or pivot.',
+    'u2-bmc': 'The Business Model Canvas describes in nine blocks how a company creates, delivers and captures value: value side on the right, efficiency side on the left. The Lean Canvas swaps four blocks for problem, solution, key metrics and unfair advantage.',
+}

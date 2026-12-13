@@ -8,16 +8,9 @@ TITLE = "The environment: PESTEL, five forces and the Diamond"
 SHORT = "External environment"
 
 INTRO = [
-    "Module 2 starts the strategic analysis from the outside: the environment the company cannot control but must read. The course splits it "
-    "in two. The <b>general environment</b> holds the macro trends, studied with PESTEL and the strategic profile, plus Porter's Diamond and "
-    "clusters for why some places breed winners. The <b>specific (competitive) environment</b> is the industry, studied with the five forces "
-    "and strategic groups. The class case is <b>McDonald's</b>: which trends threaten its advantage, how it stands against its rivals and how "
-    "it competes abroad.",
-    "In the exam this is the most common opening question: “Which external factors affect the company?”, “Is the industry attractive?”, "
-    "“How is the company positioned against its competitors?”. A good answer does not list factors: it rates each one (opportunity or "
-    "threat, and how strong), backs it with a number from the case and ends with the implication. This unit also adds what the "
-    "course leaves implicit: the size and growth of the market, estimated top-down and checked bottom-up.",
-    "The external analysis produces the opportunities and threats of the SWOT; the internal analysis adds the strengths and weaknesses.",
+    "Unit 3 reads the environment the company cannot control: PESTEL and the strategic profile, Porter's Diamond, the five forces, strategic groups and market size.",
+    'In the exam it answers: which external factors matter, is the industry attractive, how is the company placed against rivals. Rate each factor, back it with a case number and end with the implication.',
+    "Its output is the opportunities and threats of the SWOT. The case is McDonald's.",
 ]
 
 KEYWORDS = [
@@ -649,3 +642,14 @@ EXS = [
      "more, and substitutes multiply on delivery apps.</li></ul><p><b>So what</b>: the advantage (scale, sites, speed, consistency) survives if "
      "digital turns it into faster, more personal service and the menu answers the health trend.</p>"),
 ]
+
+
+# The visible claim of each step (the first paragraph is replaced by it); the rest of the text sits behind the folds.
+LEADS = {
+    'u3-environments': "The general environment (political, economic, socio-cultural, technological, ecological, legal) is outside every firm's control; the specific one is its industry. Firms watch both through scanning, monitoring and competitive intelligence, and turn it into forecasts and scenarios.",
+    'u3-pestel': 'PESTEL covers six dimensions of the general environment. The strategic profile fixes the scope, picks key variables and scores each from very negative (MN) to very positive (MP); the extremes are the opportunities and threats.',
+    'u3-five-forces': "The five forces (entrants, suppliers, buyers, substitutes, rivalry) each take part of the industry's value, so the stronger they are, the less profit is left.",
+    'u3-diamond': "Porter's Diamond explains why firms from some places lead worldwide: factor conditions, demand conditions, related industries and firm strategy and rivalry reinforce each other, with government and chance acting from outside. Where they meet, they form a cluster.",
+    'u3-groups': 'A strategic group is a set of firms with similar strategies on key dimensions; mobility barriers protect its profits. Your closest rivals sit in your group, and competitive intelligence anticipates their moves.',
+    'u3-sizing': 'Market size is estimated top-down (population, segment, buyers, purchases, price) and bottom-up (outlets, volume, price); two estimates that agree make it credible. Then narrow TAM to SAM to SOM and project it with its growth rate.',
+}
