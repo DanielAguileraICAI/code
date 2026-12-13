@@ -7,16 +7,9 @@ TITLE = "The exam case: map and method"
 SHORT = "Map of the case"
 
 INTRO = [
-    "The CODE final exam is a <b>business case</b> (caso práctico): a company (often fictional, like Termoibérica), exhibits with numbers and "
-    "several questions that ask you to apply the course tools to the case, plus a few theory questions. It is 40% of the final grade and you "
-    "need at least 5 out of 10.",
-    "This unit is the map. It shows where each tool sits in the strategy process, at which level of strategy each question is asked and how to "
-    "write an answer that scores: conclusion, arguments backed by case numbers, recommendation. Each method is "
-    "taught first and then applied to a case: LEGO's turnaround after its 2003–2004 crisis for what strategy is and its levels, and the "
-    "course's McDonald's case (module 2) for the answer.",
-    "Units 2 to 10 follow the ten course modules and their cases (El Bulli, McDonald's, Inditex, Starbucks, Disney, Netflix, Ikea, Glovo, Amazon "
-    "and Mapfre). Unit 5 adds the numbers the course takes for granted, Unit 11 sums up what drives each industry and Unit 12 gives a template "
-    "for each type of case and ends with how to read the exhibits.",
+    "The exam is a <b>business case</b> (caso práctico): a company, exhibits with figures and questions that ask you to apply the "
+    "course tools to it. It is 40% of the grade and you need at least 5 out of 10. This unit gives the method: where each tool fits "
+    "and how to write an answer that scores.",
 ]
 
 KEYWORDS = [

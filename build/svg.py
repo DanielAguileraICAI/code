@@ -658,6 +658,57 @@ class Svg:
             cx += 17 + text_width(t, size) + gap
         return self
 
+    # ---------- layers ----------
+    def group(self, cls, src=None):
+        """Open a <g> layer: "tpl" wraps a template's own labels (muted while an example shows; "tpl off" hides them, for labels the
+        example takes the place of), "tex" the worked example that fills the template (hidden until the slide's "See example" button
+        shows it). The example's one source line (src, or self.src set before) rides on the first "tex" layer."""
+        src = src or getattr(self, "src", None)
+        if cls != "tex" or getattr(self, "_src_done", False):
+            src = None
+        elif src:
+            self._src_done = True
+        self.els.append('<g class="%s"%s>' % (cls, ' data-src="%s"' % esc(src) if src else ""))
+        return self
+
+    def end(self):
+        self.els.append("</g>")
+        return self
+
+    def tag(self, x, y, s, tone="blue", size=10, r=4.5, dot="left", bold=True, color="fg"):
+        """An example marker: a ring in the tone and a short label beside it (left: label right of the ring; right: label left of
+        it; below: label under it). Returns the label's right edge."""
+        self.els.append('<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="1.8"/>'
+                        % (_num(x), _num(y), _num(r), "none" if color == "#ffffff" else "#ffffff", col(tone)))
+        lines = str(s).split("\n")
+        n = len(lines)
+        wd = max(text_width(l, size, bold) for l in lines)
+        if dot == "below":
+            self.text(x, y + r + size + 1, s, size=size, color=color, anchor="middle", bold=bold, lh=1.15)
+            return x + wd / 2
+        ty = y - (n - 1) * size * 0.575 + size * 0.36
+        if dot == "right":
+            self.text(x - r - 4, ty, s, size=size, color=color, anchor="end", bold=bold, lh=1.15)
+            return x
+        self.text(x + r + 4, ty, s, size=size, color=color, anchor="start", bold=bold, lh=1.15)
+        return x + r + 4 + wd
+
+    def tag_rows(self, x, y, items, maxw, step=18, size=10, gap=14, color="fg"):
+        """Example markers flowed in rows from x on centre line y, wrapping at maxw: items are (label, tone) or (label, tone, r).
+        Returns the last row's centre line."""
+        cx, x1 = x, x + maxw
+        for it in items:
+            lab, tone, r = (tuple(it) + (4.5,))[:3]
+            wd = 2 * r + 4 + text_width(lab, size, True) / 0.92
+            if cx > x and cx + wd > x1:
+                cx, y = x, y + step
+            cx = self.tag(cx + r, y, lab, tone=tone, size=size, r=r, color=color) + gap
+        return y
+
+    def tag_row(self, x, y, items, size=10, gap=14):
+        """Example markers in one row on centre line y."""
+        return self.tag_rows(x, y, items, 10 ** 6, size=size, gap=gap)
+
     # ---------- output ----------
     def render(self):
         defs = ""
@@ -672,6 +723,71 @@ class Svg:
             "".join(self.els))
 
     __str__ = render
+
+
+# ---------- matrix axes: one layout for every tool-slide matrix ----------
+AX_SIZE = 10        # axis text: titles and ticks, muted; titles bold
+AX_GAP = 8          # plot edge to the axis line, on both axes
+AX_TICK = 6         # y axis line to the right edge of its ticks
+AX_TITLE = 9        # left edge of the widest y tick to the y title's baseline (the same clear gap as x ticks to x title)
+AX_CAP = 7.5        # cap height of the rotated y title: its glyphs reach this far left of its baseline
+AX_XTICK = 15       # x axis line to the x ticks' baseline
+AX_XTITLE = 31      # x axis line to the x title's baseline
+AX_BELOW = AX_GAP + AX_XTITLE   # plot bottom to the x title's baseline
+AX_FOOT = AX_BELOW + 3 + 16     # plot bottom to the figure's bottom edge (descender, then the 16 margin)
+AX_LH = 12.5        # line step of a y title too long for the plot's height (it wraps; the extra lines go further left)
+_AXW = 1.08         # the width estimate runs short of the rendered text
+
+
+def _ytitle_lines(ytitle, span):
+    """The y title as rotated lines that fit the plot's height."""
+    if not ytitle or text_width(ytitle, AX_SIZE, True) * _AXW <= span:
+        return [ytitle] if ytitle else []
+    return wrap(ytitle, span / _AXW, AX_SIZE, True)
+
+
+def axes_room(*yticks, ytitle=None, span=None):
+    """Room the y axis takes left of the plot: the y title, its gap, the widest tick (cuts included), the tick gap and the axis gap.
+    A matrix whose y title should sit on the left margin starts at margin + axes_room(ticks). Give ytitle and span (the plot's
+    height) when the title may be too long for the plot: each extra line adds AX_LH."""
+    tw = max(text_width(t, AX_SIZE) for t in yticks if t) * _AXW
+    extra = (len(_ytitle_lines(ytitle, span)) - 1) * AX_LH if ytitle and span else 0
+    return AX_GAP + AX_TICK + tw + AX_TITLE + AX_CAP + extra
+
+
+def matrix_axes(s, x0, y0, x1, y1, ytitle, xtitle, ylo, yhi, xlo, xhi, xrev=False, yrev=False, ax=None, ycut=None, xcut=None):
+    """The matrix axes, the same on every tool slide. The plot spans (x0, y0)-(x1, y1).
+    y: an arrow AX_GAP left of the plot (or at `ax`) pointing to the high end (the top; the bottom if yrev), the low and high ticks
+       horizontal beside its two ends, right-aligned AX_TICK from the line, and the title rotated, AX_TITLE left of the widest tick.
+    x: an arrow AX_GAP under the plot pointing to the high end (the right; the left if xrev), the ticks under its two ends and the
+       title centred under them. All text AX_SIZE muted, the titles bold.
+    ycut=(y, label), xcut=(x, label): a cut marked on the axis line, its label in the tick row.
+    Returns the x title's baseline (the figure ends AX_FOOT under the plot)."""
+    ax = x0 - AX_GAP if ax is None else ax
+    ay = y1 + AX_GAP
+    tr = ax - AX_TICK
+    top, bot = (ylo, yhi) if yrev else (yhi, ylo)
+    s.arrow(ax, y0 if yrev else y1, ax, y1 if yrev else y0, color="muted", sw=1.4)
+    s.text(tr, y0 + AX_CAP, top, size=AX_SIZE, color="muted", anchor="end")
+    s.text(tr, y1, bot, size=AX_SIZE, color="muted", anchor="end")
+    ticks = [top, bot]
+    if ycut:
+        s.line(ax - 3, ycut[0], ax + 3, ycut[0], color="muted", sw=1.4)
+        s.text(tr, ycut[0] + 3.5, ycut[1], size=AX_SIZE, color="muted", anchor="end")
+        ticks.append(ycut[1])
+    tw = max(text_width(t, AX_SIZE) for t in ticks if t) * _AXW
+    tl = _ytitle_lines(ytitle, y1 - y0)
+    for k, ln in enumerate(tl):     # rotated, the first line is the leftmost
+        s.vtext(tr - tw - AX_TITLE - (len(tl) - 1 - k) * AX_LH, (y0 + y1) / 2, ln, size=AX_SIZE, color="muted", bold=True)
+    left, right = (xhi, xlo) if xrev else (xlo, xhi)
+    s.arrow(x1 if xrev else x0, ay, x0 if xrev else x1, ay, color="muted", sw=1.4)
+    s.text(x0, ay + AX_XTICK, left, size=AX_SIZE, color="muted", anchor="start")
+    s.text(x1, ay + AX_XTICK, right, size=AX_SIZE, color="muted", anchor="end")
+    if xcut:
+        s.line(xcut[0], ay - 3, xcut[0], ay + 3, color="muted", sw=1.4)
+        s.text(xcut[0], ay + AX_XTICK, xcut[1], size=AX_SIZE, color="muted")
+    s.text((x0 + x1) / 2, ay + AX_XTITLE, xtitle, size=AX_SIZE, color="muted", bold=True)
+    return ay + AX_XTITLE
 
 
 def _edge(x, y, w, h, tx, ty):

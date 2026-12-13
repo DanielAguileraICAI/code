@@ -19,6 +19,9 @@ def _fit(t, size, w, bold=False):
     return t
 
 
+PM_DIM = [[0], [1, 2], [3, 4], [5], [6], [7]]   # the case's eight facts (pm_rows) by PESTEL dimension, as ex_pestel_sum adds them
+
+
 def _sc(v):
     return ("%+d" % v).replace("-", "−") if v else "0"
 
@@ -1411,7 +1414,7 @@ W["en"].update(dict(
                buy=("Buyer power", "few large buyers, a standard product, free switching", "cart"),
                riv=("Rivalry among competitors", "many equal rivals, slow growth, high fixed costs", None)),
     tff_arr=dict(ent="add capacity:\nprices fall", sub="cap the price", sup="raise\ncosts", buy="cut\nprices"),
-    tff_ind=("Industry", "product, buyers, geography"),
+    tff_ind=("Industry", "product, buyers, geography"), tff_src="Example: McDonald's in the US, 2015 (unit 3)",
     tff_desc="Porter's five forces. In the centre, the industry (product, buyers, geography) with the rivalry among competitors inside it. "
              "Around it, the four outer forces, each with what makes it strong and what it takes from the industry's profit: new entrants "
              "above, held back by the entry barriers, add capacity so prices fall; substitutes below cap the price; supplier power on the "
@@ -1423,6 +1426,8 @@ W["en"].update(dict(
     tpe_s4=("Profile", "total the threats and the opportunities apart; mark the two extremes"),
     tpe_thr="threat", tpe_opp="opportunity",
     tpe_lv=["very\nnegative", "negative", "indifferent", "positive", "very\npositive"],
+    tpe_src="Example: McDonald's in the US, 2015 (unit 3)",
+    tpe_exn=["sanctions", "strong dollar", "recovery", "eating out", "health", "apps, mobile pay", "drought", "calorie counts, wage rules"],
     tpe_rows=[("P", "Political", "regulation, stability, trade"), ("E", "Economic", "growth, inflation, rates"),
               ("S", "Socio-cultural", "demography, habits, values"), ("T", "Technological", "new technology, digital"),
               ("E", "Ecological", "climate, resources, waste"), ("L", "Legal", "labour, consumer, competition law")],
@@ -1450,7 +1455,7 @@ W["es"].update(dict(
                buy=("Poder de clientes", "pocos clientes grandes, producto estándar, cambio gratis", "cart"),
                riv=("Rivalidad entre competidores", "muchos rivales iguales, crecimiento lento, costes fijos altos", None)),
     tff_arr=dict(ent="más capacidad:\nbajan los precios", sub="ponen techo al precio", sup="suben\ncostes", buy="bajan\nprecios"),
-    tff_ind=("Sector", "producto, clientes, geografía"),
+    tff_ind=("Sector", "producto, clientes, geografía"), tff_src="Ejemplo: McDonald's en EE. UU., 2015 (unidad 3)",
     tff_desc="Cinco fuerzas de Porter. En el centro, el sector (producto, clientes, geografía) con la rivalidad entre competidores dentro. "
              "Alrededor, las cuatro fuerzas exteriores, cada una con lo que la hace fuerte y lo que se lleva del beneficio del sector: los "
              "nuevos entrantes arriba, frenados por las barreras de entrada, añaden capacidad y bajan los precios; los productos sustitutivos "
@@ -1462,6 +1467,8 @@ W["es"].update(dict(
     tpe_s4=("Perfil", "suma por separado amenazas y oportunidades; señala los dos extremos"),
     tpe_thr="amenaza", tpe_opp="oportunidad",
     tpe_lv=["muy\nnegativa", "negativa", "indiferente", "positiva", "muy\npositiva"],
+    tpe_src="Ejemplo: McDonald's en EE. UU., 2015 (unidad 3)",
+    tpe_exn=["sanciones", "dólar fuerte", "recuperación", "comer fuera", "salud", "apps, pago móvil", "sequía", "calorías en carta, salarios"],
     tpe_rows=[("P", "Política", "regulación, estabilidad, comercio"), ("E", "Económica", "crecimiento, inflación, tipos"),
               ("S", "Sociocultural", "demografía, hábitos, valores"), ("T", "Tecnológica", "nuevas tecnologías, digital"),
               ("E", "Ecológica", "clima, recursos, residuos"), ("L", "Legal", "derecho laboral, consumo, competencia")],
@@ -1503,7 +1510,15 @@ def tool_five_forces(L):
     fh = 48 + rh + 10
     _blk(s, fx0, fy0, fx1 - fx0, fh, "grey")
     _hd(s, fx0 + 12, fy0 + 22, it, "grey")
-    s.text(fx0 + 12, fy0 + 37, _tfit(isub, 10, fx1 - fx0 - 24), size=10, color="muted", anchor="start")
+    s.group("tpl off").text(fx0 + 12, fy0 + 37, _tfit(isub, 10, fx1 - fx0 - 24), size=10, color="muted", anchor="start")
+    # the example: McDonald's industry in 2015, each force scored 1 to 5 (unit 3)
+    s.src = w["tff_src"]
+    sc = dict(zip(("buy", "sub", "riv", "ent", "sup"), (r[1] for r in w["fc_rows"])))
+    stone = lambda v: "red" if v >= 4 else ("orange" if v == 3 else "green")
+    s.end().group("tex")
+    s.text(fx0 + 12, fy0 + 37, "%s: %s" % (w["fc_avg"], w["fc_big"][2]), size=10, anchor="start")
+    s.text(fx1 - 12, fy0 + 22, "%d/5" % sc["riv"], size=10, bold=True, color=stone(sc["riv"]), anchor="end")
+    s.end()
     _card(s, fx0 + 10, fy0 + 48, fx1 - fx0 - 20, "blue", F["riv"][0], F["riv"][1], solid=True)
     fy1 = fy0 + fh
     sh = max(_card(s, _ML, None, sw_, "blue", *F[k]) for k in ("sup", "buy"))
@@ -1519,20 +1534,28 @@ def tool_five_forces(L):
     s.rect(309, wy - 10, 22, 20, fill="white", stroke="white", rx=2, sw=0)
     s.icon("wall", 320, wy, size=20, color="orange")
     al = A["ent"].split("\n")
+    s.group("tpl off")
     for j, ln in enumerate(al):
         s.text(338, wy + 4 + (j - (len(al) - 1) / 2) * 12.5, ln, anchor="start", **red)
+    s.end().group("tex").text(338, wy + 4, "%d/5" % sc["ent"], size=10, bold=True, color=stone(sc["ent"]), anchor="start")
+    s.end()
     # substitutes: from below
     sy0 = fy1 + 40
     _card(s, ex, sy0, ew, "blue", *F["sub"])
     s.arrow(320, sy0 - _G, 320, fy1 + _G, color="muted", sw=1.4)
-    s.text(330, (fy1 + sy0) / 2 + 4, A["sub"], anchor="start", **red)
+    s.group("tpl off").text(330, (fy1 + sy0) / 2 + 4, A["sub"], anchor="start", **red)
+    s.end().group("tex").text(330, (fy1 + sy0) / 2 + 4, "%d/5" % sc["sub"], size=10, bold=True, color=stone(sc["sub"]), anchor="start")
+    s.end()
     my = (fy0 + fy1) / 2 + 12
     s.arrow(_ML + sw_ + _G, my, fx0 - _G, my, color="muted", sw=1.4)
     s.arrow(_MR - sw_ - _G, my, fx1 + _G, my, color="muted", sw=1.4)
-    for x, t in ((_ML + sw_ + gap / 2, A["sup"]), (_MR - sw_ - gap / 2, A["buy"])):
+    for x, t, k in ((_ML + sw_ + gap / 2, A["sup"], "sup"), (_MR - sw_ - gap / 2, A["buy"], "buy")):
         ls = t.split("\n")
+        s.group("tpl off")
         for j, ln in enumerate(ls):
             s.text(x, my - 8 - (len(ls) - 1 - j) * 12.5, _tfit(ln, 10, gap - 4, True), **red)
+        s.end().group("tex").text(x, my - 8, "%d/5" % sc[k], size=10, bold=True, color=stone(sc[k]))
+        s.end()
     s.h = sy0 + eh + _MB
     return s.render()
 
@@ -1566,22 +1589,42 @@ def tool_pestel(L):
     tints = [("red_s", 1), ("red_s", 0.45), ("grey", 1), ("green_s", 0.45), ("green_s", 1)]
     for x, (f, op) in zip(xs, tints):
         s.rect(x - 25, y0 + 2, 50, n * rh, fill=f, stroke="white", rx=4, opacity=op)
-    pts = []
+    s.src = w["tpe_src"]
+    # the example: McDonald's 2015 facts in their rows, each dimension's score the sum of its facts (unit 3)
+    pm = w["pm_rows"]
+    ex_txt = [", ".join("%s %s" % (w["tpe_exn"][j], _sc(pm[j][2])) for j in grp) for grp in PM_DIM]
+    ex_sc = [sum(pm[j][2] for j in grp) for grp in PM_DIM]
+    pts, ept = [], []
     for i, ((l, name, ex), sc) in enumerate(zip(w["tpe_rows"], [-1, 1, -2, 2, -1, 0])):
         y = y0 + i * rh
         s.line(_ML, y + rh + 2, _MR, y + rh + 2, color="light", sw=1)
         s.circle(_ML + 16, y + 16, 9, tone="solid_blue", text=l, size=10, bold=True)
         s.text(_ML + 32, y + 20, name, size=10.5, bold=True, anchor="start")
         x2 = _ML + 32 + text_width(name, 10.5, True) + 8
-        s.text(x2, y + 20, _tfit(ex, 10, xs[0] - 30 - x2), size=10, color="muted", anchor="start")
+        s.group("tpl off").text(x2, y + 20, _tfit(ex, 10, xs[0] - 30 - x2), size=10, color="muted", anchor="start")
+        if text_width(ex_txt[i], 10) > (xs[0] - 30 - x2) * 0.95:
+            raise ValueError("PESTEL example too wide: " + ex_txt[i])
+        s.end().group("tex").text(x2, y + 20, ex_txt[i], size=10, anchor="start")
+        s.end()
         pts.append((xs[sc + 2], y + 16))
+        ept.append((xs[ex_sc[i] + 2], y + 16))
     # 4 the profile: the scores joined, the two extremes marked
+    s.group("tpl off")
     s.path("M" + " L".join("%s,%s" % p for p in pts), color="blue", sw=2)
     for x, y in pts:
         s.circle(x, y, 5.5, tone="solid_blue")
     lo, hi = pts[2], pts[3]
     s.circle(lo[0], lo[1], 10, tone="none", stroke=C["red"], sw=2)
     s.circle(hi[0], hi[1], 10, tone="none", stroke=C["green"], sw=2)
+    s.end().group("tex")
+    s.path("M" + " L".join("%s,%s" % p for p in ept), color="blue", sw=2)
+    for x, y in ept:
+        s.circle(x, y, 5.5, tone="solid_blue")
+    for v, tone in ((min(ex_sc), "red"), (max(ex_sc), "green")):
+        if ex_sc.count(v) == 1:     # an extreme is marked only when one dimension holds it
+            x, y = ept[ex_sc.index(v)]
+            s.circle(x, y, 10, tone="none", stroke=C[tone], sw=2)
+    s.end()
     by = y0 + n * rh + 26
     t, d = w["tpe_s4"]
     _blk(s, _ML, by, _MR - _ML, 30, "blue")
@@ -1589,8 +1632,16 @@ def tool_pestel(L):
     _hd(s, _ML + 32, by + 19, t)
     s.text(_ML + 40 + text_width(t, 12, True), by + 19, _tfit(d, 10.5, _MR - 12 - _ML - 40 - text_width(t, 12, True)), size=10.5,
            anchor="start")
+    # the pointers from step 4 to the two extremes: the example's own, where one dimension holds the extreme
+    s.group("tpl off")
     s.arrow(lo[0], by - _G, lo[0], lo[1] + 10 + _G, color="red", sw=1.4)
     s.arrow(hi[0], by - _G, hi[0], hi[1] + 10 + _G, color="green", sw=1.4)
+    s.end().group("tex")
+    for v, tone in ((min(ex_sc), "red"), (max(ex_sc), "green")):
+        if ex_sc.count(v) == 1:
+            x, y = ept[ex_sc.index(v)]
+            s.arrow(x, by - _G, x, y + 10 + _G, color=tone, sw=1.4)
+    s.end()
     s.h = by + 30 + _MB
     return s.render()
 

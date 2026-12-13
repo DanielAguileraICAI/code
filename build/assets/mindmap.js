@@ -1,8 +1,8 @@
 /* Framework view: three zoomable mind maps in an XMind-like style: case analysis, by unit, and the tool schemas.
    Scroll or pinch to zoom, drag to move, click a node (or its knob) to open it, click a picture for its theory step.
    A node with pictures shows them after its children, with a bracket that gathers them, once the node is open: its slides and
-   loose notes wrap into a near-square grid (1 to 3 columns) that reads left to right, then top to bottom, and the connector
-   points at its top-left block. */
+   loose notes pack into a near-square grid (1 to 3 columns) that reads left to right, then top to bottom, centred on the node,
+   and the same open bracket gathers the grid on its near side; the line from the node meets both brackets at their tips. */
 (function () {
   var sec = document.getElementById('cheat-frame'); if (!sec) return;
   function json(id) { var e = document.getElementById(id); return e ? JSON.parse(e.textContent) : null; }
@@ -33,7 +33,8 @@
     n.i = m.N.length; m.N.push(n); n.d = d; n.p = p; n.col = col[1]; n.pc = col[0]; n.side = side;
     (n.k || []).forEach(function (c, j) { prep(m, c, d + 1, n, d === 0 ? PAL[j % PAL.length] : col, d === 0 ? (c.s === 'L' ? 'L' : 'R') : side); });
   }
-  function defaults(m) { m.N.forEach(function (n) { n.cl = n.d >= 1 && !!(n.k && n.k.length); }); }
+  // a map with pc set (the tools map) starts with every picture folded: its node shows a "+" that unfolds the slide
+  function defaults(m) { m.N.forEach(function (n) { n.zc = !!(m.root.pc && n.d >= 1 && n.g && !(n.k && n.k.length)); n.cl = (n.d >= 1 && !!(n.k && n.k.length)) || n.zc; }); }
   function kids(n) { return n.k && n.k.length ? n.k : null; }
 
   // ---- figures borrowed from the theory steps, with their ids renamed so the page keeps unique ids
@@ -81,8 +82,10 @@
       var w = PW, h = w * f.h / f.w; if (h > PH) { h = PH; w = h * f.w / f.h; }
       var sw = f.side.length ? 170 : 0, sl = [];
       f.side.forEach(function (x) { lines(x, 10.5, 400, sw - 10).forEach(function (l, j) { sl.push([l, j === 0]); }); });
-      var tl = f.title ? lines(f.title, 12.5, 700, w + (sw ? sw + 14 : 0)) : [], th = tl.length * 16 + (tl.length ? 6 : 0);
-      figs.push({f: f, w: w, h: h, sw: sw, sl: sl, tl: tl, th: th, ay: tl.length ? 8 : 14,
+      // a slide titled exactly like its node says nothing new: no title (once per view)
+      var same = ids.length === 1 && f.title && f.title.trim().toLowerCase() === String(n.t || '').trim().toLowerCase();
+      var tl = f.title && !same ? lines(f.title, 12.5, 700, w + (sw ? sw + 14 : 0)) : [], th = tl.length * 16 + (tl.length ? 6 : 0);
+      figs.push({f: f, w: w, h: h, sw: sw, sl: sl, tl: tl, th: th,
         W: w + (sw ? sw + 14 : 0), H: th + Math.max(h, sl.length * 14 + sl.filter(function (z) { return z[1]; }).length * 5)});
     });
     // the slides (the framework first) and then the loose notes (one stack of cards, never a branch), laid out by arrange()
@@ -90,64 +93,52 @@
   }
 
   // ---- an open node's blocks: a near-square grid of 1 to 3 columns that reads left to right, then top to bottom
-  var CG = 30, RG = 28, NW = 236, RAIL = 18;
+  // packed like a masonry wall: each block, in reading order, drops into the column whose bottom is highest (ties: the leftmost),
+  // with the same gap between blocks and between columns; the loose notes are cards packed the same way
+  var GAP = 24, NW = 236, GK = 72, GL = 50;  // GK, GL: from the branches' far edge (or the node) to the grid, room for the brackets
   function cp(it, x, y) { var o = {}; for (var a in it) o[a] = it[a]; o.x = x; o.y = y; return o; }
-  function stack(notes, W) {  // the loose notes as one stack of cards, as wide as the grid column they sit in
-    var y = 0, out = [];
-    notes.forEach(function (z) {
-      var tl = lines(z.t, 12, 700, W - 20), nl = z.n ? lines(z.n, 10.5, 400, W - 20) : [];
-      var it = {ln: true, x: 0, y: y, W: W, tl: tl, nl: nl, H: 20 + tl.length * 15 + (nl.length ? 4 + nl.length * 13.5 : 0)};
-      out.push(it); y += it.H + 12;
-    });
-    return {items: out, W: W, H: y - 12, ay: 18};
+  function card(z, W) {  // a loose note as a card, as wide as the column it sits in
+    var tl = lines(z.t, 12, 700, W - 20), nl = z.n ? lines(z.n, 10.5, 400, W - 20) : [];
+    return {ln: true, W: W, tl: tl, nl: nl, H: 20 + tl.length * 15 + (nl.length ? 4 + nl.length * 13.5 : 0)};
   }
   function grid(b, c) {
-    var cells = b.figs.concat(b.notes.length ? [null] : []), cw = [], rh = [], X = [0], Y = [0], items = [], j;
-    cells.forEach(function (it, j) { if (it) cw[j % c] = Math.max(cw[j % c] || 0, it.W); });
-    for (j = 0; j < c; j++) cw[j] = cw[j] || NW;
-    cells = cells.map(function (it, j) { return it || stack(b.notes, Math.max(NW, cw[j % c])); });
-    cells.forEach(function (it, j) { var r = Math.floor(j / c); rh[r] = Math.max(rh[r] || 0, it.H); });
-    for (j = 1; j < c; j++) X[j] = X[j - 1] + cw[j - 1] + CG;
-    for (j = 1; j < rh.length; j++) Y[j] = Y[j - 1] + rh[j - 1] + RG;
-    cells.forEach(function (it, j) {
-      var x = X[j % c], y = Y[Math.floor(j / c)];
-      if (it.items) it.items.forEach(function (z) { items.push(cp(z, x, y + z.y)); }); else items.push(cp(it, x, y));
-    });
-    return {w: X[c - 1] + cw[c - 1], h: Y[rh.length - 1] + rh[rh.length - 1], ay: cells[0].ay, cols: c, items: items};
+    var bot = [], cw = [], col = [], items = [], X = [0], j;
+    for (j = 0; j < c; j++) { bot[j] = 0; cw[j] = 0; }
+    function low() { var m = 0; for (var j = 1; j < c; j++) if (bot[j] < bot[m] - 0.5) m = j; return m; }
+    function put(it, j) { items.push(cp(it, 0, bot[j])); col.push(j); bot[j] += it.H + GAP; cw[j] = Math.max(cw[j], it.W); }
+    b.figs.forEach(function (it) { put(it, low()); });
+    b.notes.forEach(function (z) { var j = low(); put(card(z, Math.max(NW, cw[j])), j); });
+    for (j = 1; j < c; j++) X[j] = X[j - 1] + cw[j - 1] + GAP;
+    items.forEach(function (it, i) { it.x = X[col[i]]; });
+    return {w: X[c - 1] + cw[c - 1], h: Math.max.apply(null, bot) - GAP, cols: c, items: items};
   }
-  // columns: whichever makes the whole opening (its branches, the bracket and the grid) closest to as tall as it is wide
+  // columns: whichever makes the whole opening (its branches, the brackets and the grid) closest to as tall as it is wide
   function arrange(n) {
     var b = n.blk; n.pic = null; if (!b) return;
     var cnt = b.figs.length + (b.notes.length ? 1 : 0), cs = cnt < 2 ? [1] : cnt === 2 ? [1, 2] : [2, 3];
     var ks = kids(n) || [], kw = 0, kh = 0, best = null;
     ks.forEach(function (c, j) { kw = Math.max(kw, c.w); kh += c.h + (j ? VG[Math.min(c.d, 3)] : 0); });
-    var lead = ks.length ? 18 + HG[Math.min(n.d, 3)] + kw + 48 : 26;
+    var lead = ks.length ? 18 + HG[Math.min(n.d, 3)] + kw + GK : GL;
     cs.forEach(function (c) {
-      var g = grid(b, c), s = Math.abs(Math.log((lead + g.w) / Math.max(kh, g.h + RAIL)));
+      var g = grid(b, c), s = Math.abs(Math.log((lead + g.w) / Math.max(kh, g.h)));
       if (!best || s < best.s - 1e-9) { best = g; best.s = s; }
     });
     n.pic = best;
   }
-  // where the grid starts, against the node's centre line: its first title sits on that line, so the connector runs straight
-  // into it; on the left side, with 2+ columns, the first block is the far one, so the grid hangs under a rail that turns into it
-  function rail(n) { return n.side === 'L' && n.d > 0 && n.pic.cols > 1; }
-  function gy(n) { return rail(n) ? RAIL : -n.pic.ay; }
 
   // ---- layout: balanced tree, right and left of the root; a picture sits after the node's open children
   function vis(n) { return !n.cl && n.k ? n.k : []; }
-  function picOn(n) { return !!n.pic && (!n.cl || !kids(n)); }
+  function picOn(n) { return !!n.pic && (n.zc ? !n.cl : (!n.cl || !kids(n))); }
   function size(n) {
     var ks = vis(n), sum = 0;
     ks.forEach(function (c, j) { size(c); sum += c.sh + (j ? VG[Math.min(c.d, 3)] : 0); });
     n.pv = picOn(n);
     n.kh = sum;
-    var up = Math.max(n.h, sum) / 2, dn = up;   // the grid hangs from the node's line, so the subtree can reach further down than up
-    if (n.pv) { var g = gy(n); up = Math.max(up, -g); dn = Math.max(dn, g + n.pic.h); }
-    n.up = up; n.sh = up + dn;
+    n.sh = Math.max(n.h, sum, n.pv ? n.pic.h : 0);   // the grid is centred on the node, like its branches
   }
   function place(n, top) {
-    n.cy = top + n.up; n.y = n.cy - n.h / 2;
-    var ks = vis(n), y = n.cy - n.kh / 2, L = n.side === 'L' && n.d > 0, kn = kids(n) && n.d > 0 ? 18 : 0;
+    n.cy = top + n.sh / 2; n.y = n.cy - n.h / 2;
+    var ks = vis(n), y = n.cy - n.kh / 2, L = n.side === 'L' && n.d > 0, kn = (kids(n) || n.zc) && n.d > 0 ? 18 : 0;
     var ext = L ? n.x - kn : n.x + n.w + kn;
     ks.forEach(function (c) {
       var hg = HG[Math.min(n.d, 3)];
@@ -156,10 +147,10 @@
     });
     n.br = null;
     if (n.pv) {
-      var gap = ks.length ? 48 : 26;
+      var gap = ks.length ? GK : GL;
       if (ks.length) n.br = {x: L ? ext - 12 : ext + 12, y1: n.cy - n.kh / 2 + 4, y2: n.cy + n.kh / 2 - 4};
-      n.pic.x = L ? ext - gap - n.pic.w : ext + gap; n.pic.y = n.cy + gy(n); n.pic.from = ext;
-      ext = L ? n.pic.x - (rail(n) ? 16 : 0) : n.pic.x + n.pic.w;
+      n.pic.x = L ? ext - gap - n.pic.w : ext + gap; n.pic.y = n.cy - n.pic.h / 2; n.pic.from = ext;
+      ext = L ? n.pic.x : n.pic.x + n.pic.w;
     }
     return ext;
   }
@@ -199,22 +190,22 @@
       n.ns.forEach(function (l, j) {
         o += '<text class="nt" x="' + s[3] + '" y="' + f1(y0 + s[6] * 0.95 + j * n.nh) + '" font-size="' + s[6] + '" fill="' + nc + '">' + esc(l) + '</text>';
       });
-      if (kids(n) && n.d > 0) {
+      if ((kids(n) || n.zc) && n.d > 0) {
         var kx = L ? -9 : n.w + 9;
         o += '<g class="kn" data-i="' + n.i + '" transform="translate(' + kx + ',' + f1(n.h / 2) + ')"><circle r="' + (n.cl ? 9 : 7) + '" fill="#fff" stroke="' + n.col + '" stroke-width="1.5"' + ve + '/>' +
-          '<text text-anchor="middle" y="' + (n.cl ? 3.6 : 3.8) + '" font-size="' + (n.cl ? 10 : 11) + '" font-weight="700" fill="#3a4556">' + (n.cl ? n.k.length : '−') + '</text></g>';
+          '<text text-anchor="middle" y="' + (n.cl ? 3.6 : 3.8) + '" font-size="' + (n.cl ? 10 : 11) + '" font-weight="700" fill="#3a4556">' + (n.cl ? (kids(n) ? n.k.length : '+') : '−') + '</text></g>';
       }
       G.push(o + '</g>');
       if (n.pv && !prev) {
-        var t = n.pic, d = L ? -1 : 1;
-        if (n.br) {
-          var b = n.br, x0 = b.x, xb = x0 + 7 * d, xt = x0 + 15 * d, ym = n.cy, ya = b.y1, yb = b.y2, r = Math.max(0, Math.min(8, (yb - ya) / 4));
-          var bp = 'M' + f1(x0) + ' ' + f1(ya) + 'Q' + f1(xb) + ' ' + f1(ya) + ' ' + f1(xb) + ' ' + f1(ya + r) + 'L' + f1(xb) + ' ' + f1(ym - r) +
-            'Q' + f1(xb) + ' ' + f1(ym) + ' ' + f1(xt) + ' ' + f1(ym) + 'Q' + f1(xb) + ' ' + f1(ym) + ' ' + f1(xb) + ' ' + f1(ym + r) +
-            'L' + f1(xb) + ' ' + f1(yb - r) + 'Q' + f1(xb) + ' ' + f1(yb) + ' ' + f1(x0) + ' ' + f1(yb) + toStart(n, xt);
-          P.push('<path class="br" d="' + bp + '" fill="none" stroke="' + n.col + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"' + ve + '/>');
+        var t = n.pic, d = L ? -1 : 1, gx = L ? t.x + t.w + 12 : t.x - 12, gm = t.y + t.h / 2, xe = gx - 15 * d;
+        var gb = brace(gx, t.y, t.y + t.h, gm, -d);   // the grid's own bracket, its hooks towards the grid, its tip towards the node
+        if (n.br) {   // the branches' bracket, then the line from its tip to the grid's
+          var b = n.br, xt = b.x + 15 * d;
+          P.push('<path class="br" d="' + brace(b.x, b.y1, b.y2, n.cy, d) + 'M' + f1(xt) + ' ' + f1(n.cy) + lineTo(xt, n.cy, xe, gm) + gb +
+            '" fill="none" stroke="' + n.col + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"' + ve + '/>');
         } else {
-          P.push('<path class="br" d="' + toStart(n, t.from) + '" fill="none" stroke="' + n.col + '" stroke-width="1.3" stroke-dasharray="3 4" stroke-linejoin="round" stroke-linecap="round"' + ve + '/>');
+          P.push('<path class="br" d="M' + f1(t.from) + ' ' + f1(n.cy) + lineTo(t.from, n.cy, xe, gm) + '" fill="none" stroke="' + n.col + '" stroke-width="1.3" stroke-dasharray="3 4" stroke-linecap="round"' + ve + '/>');
+          P.push('<path class="br" d="' + gb + '" fill="none" stroke="' + n.col + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"' + ve + '/>');
         }
         var o2 = '<g class="pcs" style="transform:translate(' + f1(t.x) + 'px,' + f1(t.y) + 'px)">';
         t.items.forEach(function (it, ii) {
@@ -243,20 +234,23 @@
     });
     return '<g class="links">' + P.join('') + '</g>' + G.join('');
   }
-  // the line from the bracket's tip (or the node) to the grid's first block, which is its top-left one
-  function toStart(n, xs) {
-    var t = n.pic, y = n.cy, f = t.items[0], M0 = 'M' + f1(xs) + ' ' + f1(y);
-    if (n.side !== 'L' || n.d === 0) return M0 + 'L' + f1(t.x - 6) + ' ' + f1(y);
-    if (!rail(n)) return M0 + 'L' + f1(t.x + f.x + f.W + 6) + ' ' + f1(y);
-    var ya = t.y + t.ay, xc = t.x - 12, r = 8;   // over the top row, round the corner, into the first title
-    return M0 + 'L' + f1(xc + r) + ' ' + f1(y) + 'Q' + f1(xc) + ' ' + f1(y) + ' ' + f1(xc) + ' ' + f1(y + r) + 'L' + f1(xc) + ' ' + f1(ya - r) +
-      'Q' + f1(xc) + ' ' + f1(ya) + ' ' + f1(xc + r) + ' ' + f1(ya) + 'L' + f1(t.x - 4) + ' ' + f1(ya);
+  // the open bracket: hooks at x0 (top ya, bottom yb), its spine 7 further out (d = +1 right, -1 left), its tip 15 out at ym
+  function brace(x0, ya, yb, ym, d) {
+    var xb = x0 + 7 * d, xt = x0 + 15 * d, r = Math.max(0, Math.min(8, (yb - ya) / 4));
+    return 'M' + f1(x0) + ' ' + f1(ya) + 'Q' + f1(xb) + ' ' + f1(ya) + ' ' + f1(xb) + ' ' + f1(ya + r) + 'L' + f1(xb) + ' ' + f1(ym - r) +
+      'Q' + f1(xb) + ' ' + f1(ym) + ' ' + f1(xt) + ' ' + f1(ym) + 'Q' + f1(xb) + ' ' + f1(ym) + ' ' + f1(xb) + ' ' + f1(ym + r) +
+      'L' + f1(xb) + ' ' + f1(yb - r) + 'Q' + f1(xb) + ' ' + f1(yb) + ' ' + f1(x0) + ' ' + f1(yb);
+  }
+  // from one tip to the other: straight when they share a line, else a gentle curve
+  function lineTo(x1, y1, x2, y2) {
+    if (Math.abs(y2 - y1) < 0.5) return 'L' + f1(x2) + ' ' + f1(y2);
+    var xm = (x1 + x2) / 2; return 'C' + f1(xm) + ' ' + f1(y1) + ' ' + f1(xm) + ' ' + f1(y2) + ' ' + f1(x2) + ' ' + f1(y2);
   }
   function bbox(m) {
     var a = 1e9, b = 1e9, c = -1e9, d = -1e9;
     m.N.forEach(function (n) {
       if (!n.on) return; a = Math.min(a, n.x - 12); b = Math.min(b, n.y); c = Math.max(c, n.x + n.w + 12); d = Math.max(d, n.y + n.h);
-      if (n.pv) { a = Math.min(a, n.pic.x - (rail(n) ? 16 : 0)); b = Math.min(b, n.pic.y); c = Math.max(c, n.pic.x + n.pic.w); d = Math.max(d, n.pic.y + n.pic.h); }
+      if (n.pv) { a = Math.min(a, n.pic.x); b = Math.min(b, n.pic.y); c = Math.max(c, n.pic.x + n.pic.w); d = Math.max(d, n.pic.y + n.pic.h); }
     });
     return [a, b, c, d];
   }
@@ -322,7 +316,7 @@
 
   // ---- open / close
   function openPath(n) { for (var p = n.p; p; p = p.p) p.cl = false; }
-  function toggle(n) { if (!kids(n) || n.d === 0) return; n.cl = !n.cl; if (!n.cl) n.k.forEach(function (c) { if (kids(c)) c.cl = true; }); relayout(n); }
+  function toggle(n) { if ((!kids(n) && !n.zc) || n.d === 0) return; n.cl = !n.cl; if (!n.cl && kids(n)) n.k.forEach(function (c) { if (kids(c)) c.cl = true; }); relayout(n); }
 
   // ---- the first look: only the main branches, folded; the reader opens what they need
   function start(m) {
@@ -423,7 +417,7 @@
     var pc = el.closest('.pc'); if (pc) { var hp = goable(M.N[+pc.dataset.i], +pc.dataset.k); if (hp) goTo(hp); return; }
     var g = el.closest('.fn'); if (!g) return;
     var n = M.N[+g.dataset.i];
-    if (kids(n)) toggle(n); else if (goable(n)) goTo(goable(n));
+    if (kids(n) || n.zc) toggle(n); else if (goable(n)) goTo(goable(n));
   }
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', function (e) {
@@ -484,7 +478,7 @@
       var n = M.N[i], b = [n.x, n.y, n.x + n.w, n.y + n.h];
       function add(x0, y0, x1, y1) { b = [Math.min(b[0], x0), Math.min(b[1], y0), Math.max(b[2], x1), Math.max(b[3], y1)]; }
       vis(n).forEach(function (c) { add(c.x, c.y, c.x + c.w, c.y + c.h); });
-      if (n.pv) add(n.pic.x - (rail(n) ? 16 : 0), n.pic.y, n.pic.x + n.pic.w, n.pic.y + n.pic.h);
+      if (n.pv) add(n.pic.x, n.pic.y, n.pic.x + n.pic.w, n.pic.y + n.pic.h);
       fitTo(b, 1.2, false); return n.pv ? {cols: n.pic.cols, w: Math.round(n.pic.w), h: Math.round(n.pic.h), items: n.pic.items.length} : null;
     }};
 })();

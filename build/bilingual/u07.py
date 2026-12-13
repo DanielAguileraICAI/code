@@ -1438,7 +1438,7 @@ W["en"].update(
                                             "should run itself, by weighing the cost of the market against the cost of doing it inside."),
     tl_diversification=("Diversification", "Adds businesses that are worth more together, through links between them (related) or "
                                            "through what the corporate parent adds (unrelated)."),
-    ta_x="Product", ta_y="Market", ta_ticks=["Existing", "New"], ta_risk="risk",
+    ta_src="Example: The Walt Disney Company (unit 7)", ta_x="Product", ta_y="Market", ta_ticks=["existing", "new"], ta_risk="risk",
     ta_cells=[("1. Market penetration", "more share, more use per customer", 1, "green"),
               ("2. Product development", "new or improved products", 2, "blue"),
               ("3. Market development", "new segments, channels or countries", 2, "blue"),
@@ -1478,7 +1478,7 @@ W["es"].update(
                                             "lleva la propia empresa, pesando lo que cuesta usar el mercado frente a hacerlo dentro."),
     tl_diversification=("Diversificación", "Añade negocios que valen más juntos, por los vínculos entre ellos (relacionada) o por lo "
                                            "que aporta el centro corporativo (no relacionada)."),
-    ta_x="Producto", ta_y="Mercado", ta_ticks=["Existente", "Nuevo"], ta_risk="riesgo",
+    ta_src="Ejemplo: The Walt Disney Company (unidad 7)", ta_x="Producto", ta_y="Mercado", ta_ticks=["existente", "nuevo"], ta_risk="riesgo",
     ta_cells=[("1. Penetración en el mercado", "más cuota, más uso por cliente", 1, "green"),
               ("2. Desarrollo de productos", "productos nuevos o mejorados", 2, "blue"),
               ("3. Desarrollo de mercados", "segmentos, canales o países nuevos", 2, "blue"),
@@ -1516,7 +1516,7 @@ W["es"].update(
 
 # the unified tool style
 _TS = dict(head=12, body=10.5, sec=10, rx=7, sw=1.2, arrow=1.4)
-MATRIX = (104, 16, 516, 200, 6)          # x, y, width, height, gap: the same on every tool matrix
+MATRIX = (16, 200, 6)                    # y, height, gap of the tool matrix; its x leaves room for the shared axes (svg.matrix_axes)
 
 
 def _para(s, x, y, text, width, size=10.5, color="fg", anchor="start", bold=False, lh=1.25):
@@ -1535,37 +1535,37 @@ def _tbox(s, x, y, w, h, tone):
         s.rect(x, y, w, h, fill=tone + "_s", stroke=tone, rx=_TS["rx"], sw=_TS["sw"])
 
 
-def _axes(s, xt, xticks, yt, yticks):
-    """Matrix axes in the unified place: x ticks and title below, y ticks left and the y title rotated. Returns the cell size."""
-    x, y, w, h, g = MATRIX
-    cw, ch = (w - g) / 2, (h - g) / 2
-    for i, t in enumerate(xticks):
-        s.text(x + i * (cw + g) + cw / 2, y + h + 16, t, size=10, color="muted")
-    s.text(x + w / 2, y + h + 32, xt, size=10, color="muted", bold=True)
-    for i, t in enumerate(yticks):
-        s.text(x - 8, y + i * (ch + g) + ch / 2, t, size=10, color="muted", anchor="end", valign="middle")
-    s.vtext(x - 76, y + h / 2, yt, size=10, color="muted", bold=True)
-    return cw, ch
-
-
 def tool_ansoff(L):
     """Tool slide: the four cells with their risk, and under them the growth gap that the three expansion cells leave for cell 4."""
+    from svg import matrix_axes, axes_room, AX_FOOT
     w = W[L]
-    s = Svg(640, 352, w["ta_desc"])
-    cw, ch = _axes(s, w["ta_x"], w["ta_ticks"], w["ta_y"], w["ta_ticks"])
-    X0, Y0, _, _, g = MATRIX
+    Y0, MH, g = MATRIX
+    X0 = 20 + axes_room(*w["ta_ticks"])
+    cw, ch = (620 - X0 - g) / 2, (MH - g) / 2
+    by, bh = Y0 + MH + AX_FOOT - 4, 26    # the growth gap, under the axes
+    s = Svg(640, by + bh + 42 + 3 + 16, w["ta_desc"])
+    s.src = w["ta_src"]
+    # market runs down (existing, then new), product across: both arrows point to "new"
+    lo, hi = w["ta_ticks"]
+    matrix_axes(s, X0, Y0, 620, Y0 + MH, w["ta_y"], w["ta_x"], lo, hi, lo, hi, yrev=True)
     pos = [(X0, Y0), (X0 + cw + g, Y0), (X0, Y0 + ch + g), (X0 + cw + g, Y0 + ch + g)]
-    for (x, y), (t, d, risk, tone) in zip(pos, w["ta_cells"]):
+    for k, ((x, y), (t, d, risk, tone)) in enumerate(zip(pos, w["ta_cells"])):
         _tbox(s, x, y, cw, ch, tone)
         s.text(x + 14, y + 26, t, size=_TS["head"], bold=True, color=tone, anchor="start")
+        s.group("tpl off")
         _para(s, x + 14, y + 47, d, cw - 28)
+        # the example: Disney's moves in this cell, with their year
+        s.end().group("tex")
+        last = s.tag_rows(x + 14, y + 44, [("%s, %d" % (n.replace("\n", " "), yr), tone) for lane, yr, n, _ in w["at_ev"] if lane == k], cw - 28)
+        s.end()
+        if last > y + ch - 28:
+            raise ValueError("Ansoff example overflows its cell: " + t)
         for i in range(3):
             cx = x + cw - 18 - (2 - i) * 12
             s.circle(cx, y + ch - 16, 4.2, tone=tone if i >= risk else "white", fill=C[tone] if i < risk else None, sw=1.2,
                      stroke=C[tone])
         s.text(x + cw - 50, y + ch - 12.5, w["ta_risk"], size=10, color="muted", anchor="end")
     # the growth gap
-    by, bh = 270, 26
     segs = [(X0, 284, "grey", w["ta_bar"][0]), (284, 344, "green", "1"), (344, 398, "blue", "2"), (398, 448, "blue", "3"),
             (448, 620, "orange", w["ta_bar"][1])]
     for a, b, tone, lab in segs:

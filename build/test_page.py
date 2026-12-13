@@ -58,6 +58,19 @@ function run(){
   if(!vis(document.getElementById('cheat-summary'))) F('summary not visible');
   if(p1 && vis(p1)) F('summary: theory still visible');
   if(!vis(nav.querySelector('.cheat-toc.csm'))) F('summary: summary contents not visible');
+  // "See example" on the BCG slide: the button shows the worked-example layer and flips its label; a second click undoes both
+  var bc=[].filter.call(document.querySelectorAll('#sm-tools .sm-card.tool'),function(c){return c.querySelector('svg g.tex') && /BCG/.test(c.querySelector('h4').textContent);})[0];
+  if(!bc) F('see example: no BCG tool slide with an example layer');
+  else { if(window.__smShow) window.__smShow(bc);
+   var xb=bc.querySelector('.tex-b'), gx=bc.querySelector('svg g.tex');
+   if(!xb) F('see example: the BCG slide has no button');
+   else { var l0=xb.textContent; if(getComputedStyle(gx).display!=='none') F('see example: layer visible before the click');
+    xb.click(); if(getComputedStyle(gx).display==='none') F('see example: layer still hidden after the click');
+    if(xb.textContent===l0 || xb.textContent!==xb.dataset.hide) F('see example: label did not flip');
+    xb.click(); if(getComputedStyle(gx).display!=='none' || xb.textContent!==l0) F('see example: second click did not hide it'); } }
+  var nb=[].filter.call(document.querySelectorAll('#cheat-summary .tex-b'),function(b){var c=b.closest('.sm-card'); return !(c && c.querySelector('svg g.tex'));}).length;
+  if(nb) F('see example: '+nb+' buttons without an example layer');
+  R.info.exampleButtons=document.querySelectorAll('#cheat-summary .tex-b').length;
   // a summary ↗ link goes back to theory
   bt('summary').click();
   var up=document.querySelector('#cheat-summary .sm-card h4 a'); if(up){ up.click(); if(!document.body.classList.contains('view-key')) F('summary ↗ link did not switch to theory'); }
@@ -96,7 +109,7 @@ function practice(next){
   if(vis(sec.querySelector('.run-bar'))) F('practice: the run bar shows on the setup screen');
   if(home.querySelectorAll('.qs-how li').length!==3) F('practice: the setup does not explain a run in 3 lines');
   var g=function(n){return home.querySelectorAll('.qs-chip[data-g="'+n+'"]').length;};
-  ['types:2','only:2','mode:2','n:4','order:2'].forEach(function(x){ x=x.split(':'); if(g(x[0])!==+x[1]) F('practice: the setup has '+g(x[0])+' '+x[0]+' chips, expected '+x[1]); });
+  ['types:2','only:2','mode:2','n:0','order:0'].forEach(function(x){ x=x.split(':'); if(g(x[0])!==+x[1]) F('practice: the setup has '+g(x[0])+' '+x[0]+' chips, expected '+x[1]); });
   if(!g('units')) F('practice: no unit chips');
   // the case selector: one card per case and per question bank, nothing selected, the filters collapsed and empty
   var heads=sec.querySelectorAll('.test-head'), cards=home.querySelectorAll('.qs-card'), cc=home.querySelectorAll('.qs-cards:not(.qs-banks) .qs-card');
@@ -109,7 +122,7 @@ function practice(next){
   var fd=home.querySelector('details.qs-filt'); if(!fd) F('practice: no filters'); else if(fd.open) F('practice: the filters start open');
   if(home.querySelector('.qs-chip.on[data-g="types"], .qs-chip.on[data-g="units"], .qs-chip.on[data-g="only"]')) F('practice: a filter starts selected (the old saved filters came back?)');
   if(home.querySelector('#qs-case, .qs-link, .qs-chip[data-g="src"]')) F('practice: the old source chips, case dropdown or All/None links are still there');
-  if(!home.querySelector('.qs-chip.on[data-g="mode"][data-v="exam"]')||!home.querySelector('.qs-chip.on[data-g="n"][data-v="20"]')) F('practice: the mode and size saved by the old setup were not kept');
+  if(!home.querySelector('.qs-chip.on[data-g="mode"][data-v="exam"]')) F('practice: the mode saved by the old setup was not kept');
   if(!home.querySelector('.qs-final')) F('practice: no final simulation button on the setup');
   var qs=sec.querySelectorAll('article.q'); R.info.sheetQuestions=sec.querySelectorAll('article.q[data-key^="qz-sheet|"]').length;
   if(R.info.sheetQuestions<50) F('practice: only '+R.info.sheetQuestions+' study sheet questions');
@@ -118,13 +131,13 @@ function practice(next){
  });
 
  add('mixed run and a type filter', 0, function(){
-  // no case and no filter: Start still works, N questions mixed from every case and bank
+  // no case and no filter: Start runs a whole case picked at random; size and order do not apply
   B.cfg({cs:'', types:[], units:[], only:[], mode:'study', n:'10', order:'shuffle'});
   var home=document.getElementById('qz-home'), st=home.querySelector('.qs-start');
-  if(st.disabled||st.textContent.indexOf('10')<0) F('practice: with nothing chosen, Start does not offer 10 mixed questions: '+st.textContent);
-  if(!home.querySelector('.qs-chip[data-g="n"]')||!home.querySelector('.qs-chip[data-g="order"]')) F('practice: a mixed run hides size or order');
-  st.click(); var s=B.state(); if(!s.run||s.run.n!==10) F('practice: a mixed run of 10 did not start '+JSON.stringify(s.run));
-  document.getElementById('qz-exit').click(); if(B.state().run) F('practice: exit did not leave the mixed run');
+  if(st.disabled||!/al azar|random/.test(st.textContent)) F('practice: with nothing chosen, Start does not offer a random case: '+st.textContent);
+  if(home.querySelector('.qs-chip[data-g="n"]')||home.querySelector('.qs-chip[data-g="order"]')) F('practice: a random case still shows size or order');
+  st.click(); var s=B.state(); if(!s.run||!(s.run.n>0&&s.run.n<=15)) F('practice: a random whole case did not start '+JSON.stringify(s.run));
+  document.getElementById('qz-exit').click(); if(B.state().run) F('practice: exit did not leave the random case');
   // the type filter, through the chip in the collapsed filters: written answers only, from every case
   home=document.getElementById('qz-home'); home.querySelector('details.qs-filt > summary').click();
   home.querySelector('.qs-chip[data-g="types"][data-v="open"]').click();

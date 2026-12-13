@@ -41,7 +41,7 @@
     resMeta: function (r, t, h) { return r.f + ' bien, ' + r.p + ' bien en parte, ' + r.z + ' mal o en blanco. Tiempo ' + t + '. 💡 Ayuda usada en ' + pl(h, 'pregunta', 'preguntas') + '.'; },
     bReview: '📖 Revisar respuestas y clave', bMissed: 'Repetir las que fallé', bAgain: 'Las mismas preguntas otra vez', bNew: 'Nueva tanda',
     setH: 'Empieza una tanda de práctica',
-    how: ['<b>Elige un caso</b> para hacerlo entero, como en el examen, o ninguno para mezclar preguntas de todo el banco.', 'Pulsa <b>▶ Empezar</b>. Cada tanda empieza en blanco: las respuestas anteriores no vuelven.',
+    how: ['<b>Elige un caso</b> para hacerlo entero, como en el examen, o ninguno para que salga uno al azar.', 'Pulsa <b>▶ Empezar</b>. Cada tanda empieza en blanco: las respuestas anteriores no vuelven.',
           'Responde y pulsa <b>Entregar</b> para ver tu nota y la clave. Solo se guardan las notas, en este navegador.'],
     s1: 'Elige un caso', sBanks: 'Preguntas sueltas', s2: 'Cómo', filt: 'Filtrar preguntas',
     lType: 'Tipo', lUnit: 'Unidad', lOnly: 'Solo', lMode: 'Modo', lSize: 'Tamaño', lOrder: 'Orden', lTimer: 'Tiempo',
@@ -52,6 +52,7 @@
     shuffled: 'Mezcladas', inOrder: 'En orden', noTimer: 'Sin tiempo',
     startB: function (n) { return '▶ Empezar (' + pl(n, 'pregunta', 'preguntas') + ')'; },
     startCase: function (n) { return '▶ Empezar el caso (' + pl(n, 'pregunta', 'preguntas') + ')'; },
+    startRand: '▶ Empezar: un caso al azar',
     startAll: function (n, sh) { return '▶ Empezar: ' + pl(n, 'pregunta', 'preguntas') + (sh ? ' al azar de todo el banco' : ' de todo el banco, en orden'); },
     noMatch: 'Ninguna pregunta cumple estas opciones.', noWrong: ' No te quedan fallos aquí: quita el filtro «Mis fallos».',
     finBox: '<b>Simulacro final</b>: un test de teoría de 15 minutos y después un caso completo en 3 horas, con nota sobre 10.', finGo: '🎓 Abrir el simulacro final →',
@@ -106,7 +107,7 @@
     resMeta: function (r, t, h) { return r.f + ' right, ' + r.p + ' partly right, ' + r.z + ' wrong or blank. Time ' + t + '. 💡 Help used on ' + pl(h, 'question', 'questions') + '.'; },
     bReview: '📖 Review answers and the key', bMissed: 'Retry the ones I missed', bAgain: 'Same questions again', bNew: 'New run',
     setH: 'Start a practice run',
-    how: ['<b>Choose a case</b> to run it whole, as in the exam, or none to mix questions from the whole bank.', 'Press <b>▶ Start</b>. Every run starts blank: earlier answers never come back.',
+    how: ['<b>Choose a case</b> to run it whole, as in the exam, or none to get one at random.', 'Press <b>▶ Start</b>. Every run starts blank: earlier answers never come back.',
           'Answer, then <b>Submit run</b> to get your score and the answer key. Only scores are kept, in this browser.'],
     s1: 'Choose a case', sBanks: 'Single questions', s2: 'How', filt: 'Filter questions',
     lType: 'Type', lUnit: 'Unit', lOnly: 'Only', lMode: 'Mode', lSize: 'Size', lOrder: 'Order', lTimer: 'Timer',
@@ -117,6 +118,7 @@
     shuffled: 'Shuffled', inOrder: 'In order', noTimer: 'No timer',
     startB: function (n) { return '▶ Start run (' + pl(n, 'question', 'questions') + ')'; },
     startCase: function (n) { return '▶ Start the case (' + pl(n, 'question', 'questions') + ')'; },
+    startRand: '▶ Start: a random case',
     startAll: function (n, sh) { return '▶ Start: ' + pl(n, 'question', 'questions') + (sh ? ' at random from the whole bank' : ' from the whole bank, in order'); },
     noMatch: 'No question matches these choices.', noWrong: ' You have no mistakes left here: remove the “My mistakes” filter.',
     finBox: '<b>Final simulation</b>: a 15-minute theory test, then one full case in 3 hours, marked out of 10.', finGo: '🎓 Open the final simulation →',
@@ -399,6 +401,10 @@
   }
   function startFromSetup() {
     if (whole()) return startRun(caseList(cfg.cs), T.caseL(nameOf(cfg.cs)), { cs: cfg.cs });
+    if (!cfg.cs && !filtered()) {   // nothing chosen: a whole case picked at random, as in the exam (Daniel)
+      var cs = Object.keys(HEAD).filter(isCase), t = cs[Math.floor(Math.random() * cs.length)];
+      return startRun(caseList(t), T.caseL(nameOf(t)), { cs: t });
+    }
     var p = pool(); if (!p.length) return false;
     if (cfg.order === 'shuffle') p = shuffle(p);
     return startRun(p.slice(0, runSize(p)), label());
@@ -506,9 +512,12 @@
         '<button type="button" class="qbtn ghost" data-act="again">' + T.bAgain + '</button><button type="button" class="qbtn ghost" data-act="new">' + T.bNew + '</button></div></div>'; }
     var wh = whole(), any = filtered(), p = pool(), n = wh ? caseList(cfg.cs).length : runSize(p), nf = cfg.types.length + cfg.units.length + cfg.only.length;
     var ids = Object.keys(HEAD), cases = ids.filter(isCase), banks = ids.filter(function (t) { return !isCase(t); });
-    var mix = !cfg.cs && !any, start = wh ? T.startCase(n) : mix ? T.startAll(n, cfg.order === 'shuffle') : T.startB(n), sum = wh ? T.caseL(nameOf(cfg.cs)) : mix ? '' : label();
+    var mix = !cfg.cs && !any, start = wh ? T.startCase(n) : mix ? T.startRand : T.startB(n), sum = wh ? T.caseL(nameOf(cfg.cs)) : mix ? '' : label();
     var row = function (lab, x) { return '<div class="qs-row"><span class="qs-lab">' + lab + '</span>' + x + '</div>'; };
-    h += '<div class="qs-panel' + (wh ? ' qs-whole' : '') + '"><h3 class="qs-title">' + T.setH + '</h3><ol class="qs-how">' + T.how.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+    // the Start bar sits at the top of the panel, under the three steps, not pinned (Daniel)
+    var goBar = '<div class="qs-go"><button type="button" class="qbtn qs-start"' + (n ? '' : ' disabled') + '>' + start + '</button>' + (sum ? ' <span class="qs-sum">' + esc(sum) + '</span>' : '') +
+      (n ? '' : '<p class="qs-note">' + T.noMatch + (cfg.only.indexOf('wrong') >= 0 ? T.noWrong : '') + '</p>') + '</div>';
+    h += '<div class="qs-panel' + (wh ? ' qs-whole' : '') + '"><h3 class="qs-title">' + T.setH + '</h3><ol class="qs-how">' + T.how.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + goBar +
       '<p class="qh-sub">' + T.s1 + '</p><div class="qs-cards">' + cases.map(caseCard).join('') + '</div>' +
       (banks.length ? '<p class="qh-sub">' + T.sBanks + '</p><div class="qs-cards qs-banks">' + banks.map(caseCard).join('') + '</div>' : '') +
       '<details class="qs-filt"' + (filtOpen ? ' open' : '') + '><summary>' + T.filt + (nf ? ' <small>' + nf + '</small>' : '') + '</summary>' +
@@ -517,12 +526,11 @@
         row(T.lOnly, [['wrong', T.oWrong], ['fresh', T.oFresh]].map(function (x) { return chip('only', x[0], x[1], cfg.only.indexOf(x[0]) >= 0, pool(with_({ only: [x[0]] })).length); }).join('')) +
       '</details>' +
       '<p class="qh-sub">' + T.s2 + '</p>' + row(T.lMode, chip('mode', 'study', T.mStudy, cfg.mode === 'study') + chip('mode', 'exam', T.mExam, cfg.mode === 'exam')) +
-      (wh ? '<p class="qs-note qs-wnote">' + T.wholeNote(n) + '</p>' :
+      (wh || mix ? (wh ? '<p class="qs-note qs-wnote">' + T.wholeNote(n) + '</p>' : '') :
         row(T.lSize, ['10', '20', '30', 'all'].map(function (v) { return chip('n', v, v === 'all' ? T.all : T.qn(v), cfg.n === v); }).join('')) +
         row(T.lOrder, chip('order', 'shuffle', T.shuffled, cfg.order === 'shuffle') + chip('order', 'set', T.inOrder, cfg.order === 'set'))) +
       (cfg.mode === 'exam' ? row(T.lTimer, [10, 15, 30, 45, 60, 90, 180, 0].map(function (m) { return chip('mins', m, m >= 120 ? m / 60 + ' h' : m ? m + ' min' : T.noTimer, cfg.mins === m); }).join('')) : '') +
-      '<div class="qs-go"><button type="button" class="qbtn qs-start"' + (n ? '' : ' disabled') + '>' + start + '</button>' + (sum ? ' <span class="qs-sum">' + esc(sum) + '</span>' : '') +
-      (n ? '' : '<p class="qs-note">' + T.noMatch + (cfg.only.indexOf('wrong') >= 0 ? T.noWrong : '') + '</p>') + '</div></div>' +
+      '</div>' +
       '<div class="qs-fin"><span>' + T.finBox + '</span><button type="button" class="qbtn qs-final" data-act="final">' + T.finGo + '</button></div>';
     h += dash();
     // a click re-renders the setup: keep the keyboard focus on the same card or chip
@@ -803,7 +811,7 @@
     document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && deck.classList.contains('on')) close(); });
   }
   function slide(c) {
-    var s = document.createElement('div'); s.className = 'dk-slide' + (c.querySelector('figure') ? '' : ' nofig') + (c.querySelector('ul li, p.sm-rule') ? '' : ' notext') + (c.classList.contains('big') ? ' big' : '');
+    var s = document.createElement('div'); s.className = 'dk-slide' + (c.querySelector('figure') ? '' : ' nofig') + (c.querySelector('ul li, p.sm-rule') ? '' : ' notext') + (c.classList.contains('big') ? ' big' : '') + (c.classList.contains('tex-on') ? ' tex-on' : '');  // a shown example stays shown
     var h = c.querySelector('h4').cloneNode(true), a = h.querySelector('a');
     if (a) { a.className = 'dk-open'; a.textContent = L.open + ' ↗'; a.removeAttribute('title'); }
     s.appendChild(h);
@@ -938,10 +946,13 @@
   box.classList.add('js');
   box.insertAdjacentHTML('beforeend', '<button type="button" class="sh-a sh-p" aria-label="' + L.prev + '">‹</button><button type="button" class="sh-a sh-nx" aria-label="' + L.next + '">›</button><div class="sh-nav"></div>');
   var nav = box.querySelector('.sh-nav');
+  // the current slide's name sits just under the slide, outside its box; the hover bar inside keeps only the dots (Daniel)
+  box.insertAdjacentHTML('afterend', '<p class="sh-cap" aria-live="polite"></p>'); var cap = box.nextElementSibling;
   function go(k) {
     if (k < 0 || k >= cards.length) return; i = k;
     cards.forEach(function (c, j) { c.classList.toggle('on', j === i); });
     window.__smNav(nav, cards, i);
+    var nt = nav.querySelector('.nv-t'); cap.textContent = nt ? nt.textContent : ''; cap.hidden = !nt;
     box.querySelector('.sh-p').disabled = i === 0; box.querySelector('.sh-nx').disabled = i === cards.length - 1;
   }
   window.__smShow = function (c) { var k = cards.indexOf(c); if (k >= 0) go(k); };
@@ -978,4 +989,16 @@
   window.addEventListener('resize', fit);
   new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   setTimeout(fit, 0); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+/* "See example" under a tool slide: shows or hides the worked example layer of its drawing, in the slide show and in the full-screen
+   deck (capture phase, so the show's and the deck's own click handlers do not also act on it) */
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tex-b'); if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    var c = b.closest('.sm-card, .dk-slide'); if (!c) return;
+    var on = c.classList.toggle('tex-on');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? b.dataset.hide : b.dataset.show;
+  }, true);
 })();

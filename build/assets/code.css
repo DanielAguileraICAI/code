@@ -666,3 +666,61 @@ p.fig-acr b { font-weight: 600; color: #4b5566; }
   nav.land a.land-c.lc-tools .lc-mini:nth-child(n+5) { display: flex; }
   nav.land a.land-c.lc-tools .lc-mini:nth-child(n+9) { display: none; }
 }
+/* slide show: the hover bar inside the slide shows only the dots; the slide's name is plain text just under the slide */
+#cheat-summary .sm-show .sh-nav .nv-t { display: none; }
+#cheat-summary .sm-show .sh-nav { padding: 6px 10px; }
+#cheat-summary p.sh-cap { margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #3c4656; }
+/* the Start bar: not pinned; it sits under the three steps, at the top of the setup panel */
+.qs-go { position: static; margin: 12px 0 6px; padding: 0; border: 0; background: none; box-shadow: none; }
+/* tool slide card (Daniel: too much gap): the card follows its content with even 16 px padding; the drawing keeps its own
+   proportions at full width (no empty band above and below it), capped to the screen; the hover dots float on the card's bottom edge */
+#cheat-summary .sm-show.js .sm-card.tool.on { height: auto; min-height: 0; padding: 16px 20px; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure, #cheat-summary .sm-show.js .sm-card.tool.on .sm-tbody > figure { height: auto; min-height: 0; padding: 0; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure svg { flex: none; width: 100%; height: auto; max-height: calc(100vh - 190px); }
+#cheat-summary .sm-show .sh-nav { bottom: 4px; }
+/* after the slide and its name, the next section starts after the same gap and rule as every other summary heading */
+#cheat-summary #sm-sheet { margin-top: 34px; padding-top: 18px; border-top: 1px solid #e4e8ef; }
+#cheat-summary .sm-show.js .sm-card.tool.on figure p.fig-acr { margin-top: 2px; }
+/* the EN/ES pill: shows the page's language; hover or focus flips it to the other one, which a click opens */
+#view-switch .vs-lang .vs-cur, #view-switch .vs-lang .vs-oth { display: inline-flex; align-items: center; gap: 5px; }
+#view-switch .vs-lang .vs-oth { display: none; }
+#view-switch .vs-lang:hover .vs-cur, #view-switch .vs-lang:focus-visible .vs-cur { display: none; }
+#view-switch .vs-lang:hover .vs-oth, #view-switch .vs-lang:focus-visible .vs-oth { display: inline-flex; }
+@media (max-width: 620px) { #view-switch .vs-lang .vs-cur, #view-switch .vs-lang .vs-oth { gap: 4px; } }
+/* intro on tall screens (1080 and up): the unit names show in full instead of cut short, and in the study-sheet and practice
+   cards the spare height is shared above and below the list, not left as one empty band over the button */
+@media (min-width: 1000px) and (min-height: 1060px) {
+  .lc-units span { white-space: normal; overflow: visible; text-overflow: clip; }
+  nav.land .lc-sheet .lc-phases, nav.land .lc-qz .lc-stats { margin-top: auto; }
+}
+/* phones: the slide card and its how-to keep a narrow inset, so the steps get the width */
+@media (max-width: 620px) { #cheat-summary .sm-show.js .sm-card.tool.on { padding: 14px 12px; } .sm-how { padding: 12px 12px; } }
+/* "See example": a tool slide's worked example lives in its drawing as a hidden layer (svg g.tex); the quiet button under the
+   drawing shows it with a short fade, and the template's own labels (g.tpl) step back while it shows */
+svg g.tex { display: none; }
+.tex-on svg g.tex { display: inline; animation: tex-in .3s ease; }
+svg g.tpl { transition: opacity .3s ease; }
+.tex-on svg g.tpl { opacity: .3; }
+@keyframes tex-in { from { opacity: 0; } to { opacity: 1; } }
+.tex-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 8px 0 0; }
+.tex-b { grid-column: 2; font: 600 12.5px var(--font-body); color: var(--accent); background: #fff; border: 1px solid #c9d4ee; border-radius: 999px;
+  padding: 5px 14px; cursor: pointer; line-height: 1.3; }
+.tex-b:hover, .tex-b[aria-pressed="true"] { background: #eef3fd; }
+.tex-src { grid-column: 3; justify-self: start; font-size: 12px; line-height: 1.3; color: #6b7485; visibility: hidden; }
+.tex-on .tex-src { visibility: visible; }
+#sm-deck.dk-tools .dk-slide .sm-tbody { display: flex; flex-direction: column; }
+#sm-deck.dk-tools .dk-slide .sm-tbody > figure { flex: 1 1 0; min-height: 0; height: auto; }
+#sm-deck .dk-slide .tex-bar { flex: none; margin-top: .6cqw; }
+@media (prefers-reduced-motion: reduce) { .tex-on svg g.tex { animation: none; } svg g.tpl { transition: none; } }
+@media (max-width: 620px) { .tex-bar { grid-template-columns: minmax(0, 1fr); justify-items: center; } .tex-b, .tex-src { grid-column: 1; } .tex-src { justify-self: center; } }
+.tex-on svg g.tpl.off { opacity: 0; }
+/* intro grid: the cards never cut their content or their button. The grid fills the screen when everything fits, and grows
+   (the page scrolls) when it does not; every button sits at the bottom of its card with the same inset; unit names show in full */
+@media (min-width: 1000px) and (min-height: 620px) {
+  nav.land { height: auto; min-height: max(520px, calc(100vh - var(--land-top, 170px) - 16px)); grid-template-rows: repeat(2, minmax(min-content, 1fr)); }
+  nav.land a.land-c { overflow: visible; padding-bottom: 14px; }
+  nav.land a.land-c .lc-go { margin-top: auto; }
+  nav.land a.land-c.lc-tools .lc-go { margin-top: 0; }
+  .lc-units span { white-space: normal; overflow: visible; text-overflow: clip; }
+  .lc-phases .lp, .lc-phases .lp > span { white-space: normal; overflow: visible; text-overflow: clip; }
+}

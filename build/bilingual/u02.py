@@ -2,7 +2,7 @@
 Cases: El Bulli (2.1, 2.3, 2.4), Termoibérica, the course's fictional class case (2.2), Dropbox (2.5), Airbnb (2.6).
 El Bulli's euros per diner are illustrative and shared by 2.4: willingness to pay 1,000, price 250, cost 300, suppliers' floor 200,
 8,000 diners a season, €5m of capital at 8%."""
-from svg import Svg, C, TONES, text_width, wrap
+from svg import Svg, C, TONES, text_width, wrap, matrix_axes, axes_room
 from bilingual.common import money, num, pct, rows
 
 
@@ -1534,9 +1534,9 @@ W["en"].update(
     tsk_rows=[(7, "Definitive", "attend to it first"), (4, "Dominant", "expects a formal say"), (5, "Dangerous", "may turn to coercion"),
               (6, "Dependent", "needs a powerful ally"), (1, "Dormant", "could act if it gains a claim"),
               (2, "Discretionary", "no pressure"), (3, "Demanding", "loud, but cannot impose")],
-    tsk_grid="Power-interest grid (Mendelow)",
+    tsk_grid="Power-interest grid (Mendelow)", tsk_src="Example: El Bulli (unit 2)",
     tsk_q=["Keep satisfied", "Manage closely", "Monitor", "Keep informed"],
-    tsk_pow="power", tsk_int="interest", tsk_lo="low", tsk_hi="high",
+    tsk_pow="Power", tsk_int="Interest", tsk_lo="low", tsk_hi="high",
     tsk_desc="Stakeholders. Left, three overlapping circles, power, legitimacy and urgency, make seven numbered classes. Top right, Mitchell's "
              "classes: definitive with all three attributes; dominant, dangerous and dependent with two; dormant, discretionary and "
              "demanding with one. Bottom right, the power-interest grid (Mendelow) gives each group one action: keep satisfied (high power, "
@@ -1575,9 +1575,9 @@ W["es"].update(
     tsk_rows=[(7, "Definitivo", "atenderlo primero"), (4, "Dominante", "espera voz formal"), (5, "Peligroso", "puede recurrir a la coacción"),
               (6, "Dependiente", "necesita un aliado con poder"), (1, "Durmiente", "actuaría si gana una causa"),
               (2, "Discrecional", "sin presión"), (3, "Exigente", "ruidoso, pero no se impone")],
-    tsk_grid="Matriz poder-interés (Mendelow)",
+    tsk_grid="Matriz poder-interés (Mendelow)", tsk_src="Ejemplo: El Bulli (unidad 2)",
     tsk_q=["Mantener satisfecho", "Gestionar de cerca", "Vigilar", "Mantener informado"],
-    tsk_pow="poder", tsk_int="interés", tsk_lo="bajo", tsk_hi="alto",
+    tsk_pow="Poder", tsk_int="Interés", tsk_lo="bajo", tsk_hi="alto",
     tsk_desc="Grupos de interés. A la izquierda, tres círculos superpuestos, poder, legitimidad y urgencia, forman siete clases numeradas. "
              "Arriba a la derecha, las clases de Mitchell: definitivo con los tres atributos; dominante, peligroso y dependiente con dos; "
              "durmiente, discrecional y exigente con uno. Abajo a la derecha, la matriz poder-interés (Mendelow) da a cada grupo una acción: "
@@ -1645,19 +1645,6 @@ def _venn3(s, cx, cy, r):
         _venn(s, cx + dx, cy + dy, r, c)
 
 
-def _axes(s, x0, y0, x1, y1, ylab, xlab, lo, hi):
-    """Matrix axes in the unified place: y title left and rotated with low/high ticks, x ticks and title below."""
-    rows_mid = [(y0 + (y1 - y0) * 0.25), (y0 + (y1 - y0) * 0.75)]
-    s.text(x0 - 6, rows_mid[0] + 4, hi, size=10, color="muted", anchor="end")
-    s.text(x0 - 6, rows_mid[1] + 4, lo, size=10, color="muted", anchor="end")
-    tw = max(text_width(lo, 10), text_width(hi, 10))
-    s.vtext(x0 - 6 - tw - 10, (y0 + y1) / 2, ylab, size=10, color="muted", bold=False)
-    s.text(x0 + (x1 - x0) * 0.25, y1 + 14, lo, size=10, color="muted")
-    s.text(x0 + (x1 - x0) * 0.75, y1 + 14, hi, size=10, color="muted")
-    s.text((x0 + x1) / 2, y1 + 28, xlab, size=10, color="muted")
-    return y1 + 28
-
-
 LIST_STEP = 24   # numbered-ball lists: one ball per row on one centre line, 8 px clear between balls (r 8)
 
 
@@ -1707,18 +1694,30 @@ def tool_stakeholders(L):
     # then the power-interest grid: one action per group; its heading one step plus a section gap below
     gy0 = b + LIST_STEP + 10 - 13
     _hd(s, px0, gy0 + 13, w["tsk_grid"])
-    gx0 = px0 + 56
+    gx0 = px0 + axes_room(w["tsk_lo"], w["tsk_hi"])    # the y title on the column's left edge
     cw, ch, g = (_MR - gx0 - 4) / 2, 34, 4
     cy0 = gy0 + 22
     style = {0: ("orange", False), 1: ("orange", True), 2: ("grey", False), 3: ("blue", False)}
+    s.src = w["tsk_src"]
     for k, name in enumerate(w["tsk_q"]):
         x, y = gx0 + (k % 2) * (cw + g), cy0 + (k // 2) * (ch + g)
         tone, solid = style[k]
         _blk(s, x, y, cw, ch, tone, solid=solid)
+        s.group("tpl off")
         s.text(x + cw / 2, y + ch / 2 + 4, _fit(name, 10.5, cw - 10, True), size=10.5, bold=True,
                color="white" if solid else ("fg" if tone == "grey" else tone))
-    yb = _axes(s, gx0, cy0, gx0 + 2 * cw + g, cy0 + 2 * ch + g, w["tsk_pow"], w["tsk_int"], w["tsk_lo"], w["tsk_hi"])
-    s.h = max(yb, uy + 38) + _MB
+        # the example: El Bulli's groups in the cell their power and interest give (unit 2)
+        s.end().group("tex")
+        gs = [w["sg_names"][g] for g in sorted(w["sg_act"]) if w["sg_act"][g] == name.lower()]
+        for j, nm in enumerate(gs):
+            if text_width(nm, 10, True) + 22 > cw:
+                raise ValueError("stakeholder name too wide for its cell: " + nm)
+            s.tag(x + 12, y + ch / 2 - 6.5 * (len(gs) - 1) + 13 * j, nm, tone="white" if solid else ("muted" if tone == "grey" else tone),
+                  r=3.5, color="#ffffff" if solid else "fg")
+        s.end()
+    yb = matrix_axes(s, gx0, cy0, gx0 + 2 * cw + g, cy0 + 2 * ch + g, w["tsk_pow"], w["tsk_int"], w["tsk_lo"], w["tsk_hi"],
+                     w["tsk_lo"], w["tsk_hi"])
+    s.h = max(yb, uy + 38) + 3 + _MB
     return s.render()
 
 

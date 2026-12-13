@@ -7,16 +7,9 @@ TITLE = "El caso de examen: mapa y método"
 SHORT = "Mapa del caso"
 
 INTRO = [
-    "El examen final de CODE es un <b>caso práctico</b>: una empresa (a menudo ficticia, como Termoibérica), anexos con cifras y "
-    "varias preguntas que piden aplicar las herramientas de la asignatura al caso, más alguna pregunta de teoría. Vale el 40% de la nota "
-    "final y hay que sacar al menos un 5 sobre 10.",
-    "Esta unidad es el mapa. Muestra dónde encaja cada herramienta en el proceso estratégico, a qué nivel de la estrategia se hace cada "
-    "pregunta y cómo escribir una respuesta que puntúe: conclusión, argumentos apoyados en cifras del caso y "
-    "recomendación. Cada método se explica primero y después se aplica a un caso: la recuperación de LEGO tras su crisis de 2003–2004 para "
-    "qué es la estrategia y sus niveles, y el caso de McDonald's de la asignatura (módulo 2) para la respuesta.",
-    "Las unidades 2 a 10 siguen los diez módulos de la asignatura y sus casos (El Bulli, McDonald's, Inditex, Starbucks, Disney, Netflix, "
-    "Ikea, Glovo, Amazon y Mapfre). La unidad 5 añade los números que la asignatura da por sabidos, la unidad 11 resume qué mueve cada "
-    "sector y la unidad 12 da una plantilla para cada tipo de caso y termina con cómo leer los anexos.",
+    "El examen es un <b>caso práctico</b>: una empresa, anexos con cifras y preguntas que piden aplicarle las herramientas de la "
+    "asignatura. Vale el 40% de la nota y hay que sacar al menos un 5. Esta unidad da el método: dónde encaja cada herramienta y cómo "
+    "escribir una respuesta que puntúe.",
 ]
 
 KEYWORDS = [

@@ -3,7 +3,7 @@ Inditex facts are public; every number on the case slides is illustrative unless
 growth rates, scores and euros per garment are invented so that each point of the theory shows. Shared numbers: a mid-market chain
 sells 60% of its stock at full price, Inditex 85% (the rest at 40% off), on the value-chain margin slide and the benchmarking slides."""
 import math
-from svg import Svg, C, wrap, text_width
+from svg import Svg, C, wrap, text_width, matrix_axes, axes_room, AX_FOOT, AX_BELOW
 from bilingual.common import money, num, pct, rows
 
 FP_CHAIN, FP_IDX, OFF = 0.60, 0.85, 0.40          # share sold at full price; markdown on the rest
@@ -1454,9 +1454,12 @@ def _block_h(w, head, body=None, sec=None, pad=PAD):
     return y + 4 + pad - 1
 
 
-def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False, anchor="start", valign="top"):
-    """A box with a 12 bold heading in its tone, 10.5 body text and 10 muted secondary text. Raises if the text overflows."""
+def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False, anchor="start", valign="top", ex=None):
+    """A box with a 12 bold heading in its tone, 10.5 body text and 10 muted secondary text. Raises if the text overflows.
+    ex: a worked example that takes the place of the body and secondary text while the slide's example shows."""
     need = _block_h(w, head, body, sec, pad)
+    if ex:
+        need = max(need, _block_h(w, head, ex, None, pad))
     h = need if h is None else h
     if need > h + 0.5:
         raise ValueError("block overflows (%d > %d): %s" % (need, h, head))
@@ -1465,34 +1468,17 @@ def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False,
     tx = x + pad if anchor == "start" else x + w / 2
     yy = y + pad + 11 + ((h - need) / 2 if valign == "middle" else 0)
     yy = _lines(s, tx, yy, head, w - 2 * pad, HS, lh=15, anchor=anchor, bold=True, color=hc)
+    if ex:
+        s.group("tex")
+        _lines(s, tx, yy + 17, ex, w - 2 * pad, BS, lh=13.5, anchor=anchor, color="#ffffff" if solid else "fg")
+        s.end().group("tpl off")
     if body:
         yy = _lines(s, tx, yy + 17, body, w - 2 * pad, BS, lh=13.5, anchor=anchor, color=bc)
     if sec:
         _lines(s, tx, yy + 15, sec, w - 2 * pad, SS, lh=12.5, anchor=anchor, color=sc)
+    if ex:
+        s.end()
     return h
-
-
-def _axes(s, gx, gy, gw, gh, ytitle, xtitle, yt, xt, xdir=-1, ycut=None, xcut=None):
-    """Matrix axes, the same on every tool slide: the y title rotated at the left margin, its high and low ticks beside an arrow at
-    x 62 (a cut, if any, just right of it); the x arrow 8 px under the plot, its two ticks at the ends and its title centred under them.
-    Returns the last baseline."""
-    s.vtext(28, gy + gh / 2, ytitle, size=AS, color="muted", bold=True)
-    s.arrow(62, gy + gh, 62, gy, color="muted", sw=1.4)
-    s.text(56, gy + 9, yt[0], size=AS, color="muted", anchor="end")
-    s.text(56, gy + gh, yt[1], size=AS, color="muted", anchor="end")
-    if ycut:
-        s.line(59, ycut[0], 65, ycut[0], color="muted", sw=1.4)
-        s.text(69, ycut[0] + 4, ycut[1], size=AS, color="muted", anchor="start")
-    ya = gy + gh + 8
-    x1, x2 = (gx + gw, gx) if xdir < 0 else (gx, gx + gw)
-    s.arrow(x1, ya, x2, ya, color="muted", sw=1.4)
-    s.text(gx, ya + 15, xt[0], size=AS, color="muted", anchor="start")
-    s.text(gx + gw, ya + 15, xt[1], size=AS, color="muted", anchor="end")
-    if xcut:
-        s.line(xcut[0], ya - 3, xcut[0], ya + 3, color="muted", sw=1.4)
-        s.text(xcut[0], ya + 15, xcut[1], size=AS, color="muted")
-    s.text(gx + gw / 2, ya + 31, xtitle, size=AS, color="muted", bold=True)
-    return ya + 31
 
 
 def _ring(s, x, y, r, tone, label):
@@ -1537,12 +1523,12 @@ W["en"].update(
     T_bcg=dict(
         quads=[("Star", "invest to keep the lead", "green", "star"), ("Question mark", "back a few, drop or sell the rest", "orange", "question"),
                ("Cash cow", "hold the position", "blue", "cow"), ("Dog", "harvest, refocus or sell", "red", "dog")],
-        cash="cash", y="Market growth (% a year)", x="Relative market share (log scale)", yt=("high", "low"), xt=("high", "low"),
+        src="Example: Inditex brands, 2015 (unit 4)", cash="cash", y="Market growth (% a year)", x="Relative market share (log scale)", yt=("high", "low"), xt=("high", "low"),
         desc="Description: market growth on the vertical axis, cut near 10% a year; relative market share on the horizontal axis, high on the "
              "left, cut at 1. Star: invest to keep the lead. Question mark: back a few, drop or sell the rest. Cash cow: hold the position. "
              "Dog: harvest, refocus or sell. Cash runs from the cash cow to the star and the question mark."),
     T_ge=dict(
-        y="Industry attractiveness", x="Competitive position", yt=("high", "low"), xt=("high", "low"),
+        src="Example: Inditex brands, course exercise (unit 4)", y="Industry attractiveness", x="Competitive position", yt=("high", "low"), xt=("high", "low"),
         zones=[(0, 0, "Invest and grow", "green"), (1, 1, "Selective", "orange"), (2, 2, "Harvest or divest", "red")],
         fa=("Attractiveness factors", "size, growth, margins, rivalry, barriers, risk"),
         fp=("Position factors", "relative share, brand, quality, cost, distribution, technology"),
@@ -1552,7 +1538,7 @@ W["en"].update(
              "Nine cells in three zones: invest and grow, selective, harvest or divest. On the right, the factors of each axis and an example "
              "of weight times score on one axis: 3.2 out of 5, the medium third."),
     T_adl=dict(
-        y="Competitive position", x="Industry maturity", yt=("high", "low"), xt=("low", "high"), curve="industry sales",
+        src="Example: Inditex businesses (unit 4)", y="Competitive position", x="Industry maturity", yt=("high", "low"), xt=("low", "high"), curve="industry sales",
         stages=["Embryonic", "Growth", "Maturity", "Ageing"],
         pos=[("Dominant", "sets the rules"), ("Strong", "own strategy"), ("Favourable", "strong in niches"), ("Weak", "unstable results"),
              ("Marginal", "barely viable")],
@@ -1604,13 +1590,13 @@ W["es"].update(
     T_bcg=dict(
         quads=[("Estrella", "invertir para seguir liderando", "green", "star"), ("Dilema", "apoyar a pocos, dejar o vender el resto", "orange", "question"),
                ("Vaca lechera", "mantener la posición", "blue", "cow"), ("Perro", "cosechar, reenfocar o vender", "red", "dog")],
-        cash="caja", y="Crecimiento del mercado (% anual)", x="Cuota relativa de mercado (escala log.)", yt=("alto", "bajo"), xt=("alta", "baja"),
+        src="Ejemplo: marcas de Inditex, 2015 (unidad 4)", cash="caja", y="Crecimiento del mercado (% anual)", x="Cuota relativa de mercado (escala log.)", yt=("alto", "bajo"), xt=("alta", "baja"),
         desc="Descripción: crecimiento del mercado en el eje vertical, con el corte cerca del 10% anual; cuota relativa de mercado en el "
              "horizontal, alta a la izquierda, con el corte en 1. Estrella: invertir para seguir liderando. Dilema: apoyar a pocos, dejar o "
              "vender el resto. Vaca lechera: mantener la posición. Perro: cosechar, reenfocar o vender. La caja va de la vaca lechera a la "
              "estrella y al dilema."),
     T_ge=dict(
-        y="Atractivo de la industria", x="Posición competitiva", yt=("alto", "bajo"), xt=("alta", "baja"),
+        src="Ejemplo: marcas de Inditex, ejercicio del curso (unidad 4)", y="Atractivo de la industria", x="Posición competitiva", yt=("alto", "bajo"), xt=("alta", "baja"),
         zones=[(0, 0, "Invertir y crecer", "green"), (1, 1, "Selectiva", "orange"), (2, 2, "Cosechar o desinvertir", "red")],
         fa=("Factores del atractivo", "tamaño, crecimiento, márgenes, rivalidad, barreras, riesgo"),
         fp=("Factores de la posición", "cuota relativa, marca, calidad, costes, distribución, tecnología"),
@@ -1620,7 +1606,7 @@ W["es"].update(
              "celdas en tres zonas: invertir y crecer, selectiva, cosechar o desinvertir. A la derecha, los factores de cada eje y un ejemplo "
              "de peso por nota en un eje: 3,2 sobre 5, el tercio medio."),
     T_adl=dict(
-        y="Posición competitiva", x="Madurez del sector", yt=("alta", "baja"), xt=("baja", "alta"), curve="ventas del sector",
+        src="Ejemplo: negocios de Inditex (unidad 4)", y="Posición competitiva", x="Madurez del sector", yt=("alta", "baja"), xt=("baja", "alta"), curve="ventas del sector",
         stages=["Nuevo", "Crecimiento", "Madurez", "Declive"],
         pos=[("Dominante", "marca las reglas"), ("Fuerte", "estrategia propia"), ("Favorable", "fuerte en nichos"), ("Débil", "con altibajos"),
              ("Marginal", "apenas viable")],
@@ -1640,18 +1626,23 @@ def tool_swot(L):
     t = W[L]["T_swot"]
     CX, CW = (178, 404), 216
     CY, CH = 44, 52
-    RY, RH = (104, 182), 70
+    w = W[L]    # the example: Inditex's facts in the rows and columns, its four options in the crossings
+    after = lambda h: h.split(": ", 1)[1]
+    ex_cols, ex_rows = [after(w["sx_out"][0][0]), after(w["sx_out"][1][0])], [after(w["sx_in"][0][0]), after(w["sx_in"][1][0])]
+    RH = max([70] + [_block_h(CW, c[0], o[1]) for c, o in zip(t["cells"], w["sx_opts"])])
+    RY = (104, 104 + RH + 8)
     s = Svg(640, RY[1] + RH + 16, t["desc"])
+    s.src = TEX_SRC[L]["swot"]
     _bx(s, CX[0], 16, 620 - CX[0], 22, "grey")
     s.text((CX[0] + 620) / 2, 31, t["out"], size=SS, color="muted", bold=True)
     _bx(s, 20, RY[0], 22, RY[1] + RH - RY[0], "grey")
     s.vtext(35, (RY[0] + RY[1] + RH) / 2, t["inn"], size=SS, color="muted")
     for j, (head, body, tone) in enumerate(t["cols"]):
-        _block(s, CX[j], CY, CW, CH, tone, head, body)
+        _block(s, CX[j], CY, CW, CH, tone, head, body, ex=ex_cols[j])
     for i, (head, body, tone) in enumerate(t["rows"]):
-        _block(s, 48, RY[i], CX[0] - 8 - 48, RH, tone, head, body)
-    for (i, j), (head, body, tone) in zip([(0, 0), (0, 1), (1, 0), (1, 1)], t["cells"]):
-        _block(s, CX[j], RY[i], CW, RH, tone, head, body)
+        _block(s, 48, RY[i], CX[0] - 8 - 48, RH, tone, head, body, ex=ex_rows[i])
+    for (i, j), (head, body, tone), opt in zip([(0, 0), (0, 1), (1, 0), (1, 1)], t["cells"], w["sx_opts"]):
+        _block(s, CX[j], RY[i], CW, RH, tone, head, body, ex=opt[1])
     return s.render()
 
 
@@ -1661,14 +1652,18 @@ def tool_value_chain(L):
     t = W[L]["T_vc"]
     X0, X1, MX = 20, 532, 540
     s = Svg(640, 314, t["desc"])
+    s.src = TEX_SRC[L]["vc"]
+    exs = [r[2] for r in W[L]["vx_rows"]]    # the example: how Inditex runs each of the nine activities
     s.text(X0, 28, t["sup_h"], size=HS, bold=True, color="purple", anchor="start")
     for i, (name, note) in enumerate(t["sup"]):
         y = 36 + i * 28
         _bx(s, X0, y, X1 - X0, 24, "purple")
-        if text_width(name, HS, True) > 200 * WRAP or text_width(note, SS) > (X1 - X0 - 222) * WRAP:
+        if text_width(name, HS, True) > 200 * WRAP or max(text_width(note, SS), text_width(exs[i], SS)) > (X1 - X0 - 222) * WRAP:
             raise ValueError("support activity too wide: " + name)
         s.text(X0 + 10, y + 16.5, name, size=HS, bold=True, color="purple", anchor="start")
-        s.text(X0 + 214, y + 16, note, size=SS, color="muted", anchor="start")
+        s.group("tpl off").text(X0 + 214, y + 16, note, size=SS, color="muted", anchor="start")
+        s.end().group("tex").text(X0 + 214, y + 16, exs[i], size=SS, anchor="start")
+        s.end()
     py, ph = 174, 90
     s.text(X0, py - 8, t["prim_h"], size=HS, bold=True, color="blue", anchor="start")
     cw = (X1 - X0) / 5
@@ -1683,9 +1678,16 @@ def tool_value_chain(L):
         tx = x + cw / 2 + 4
         nt, nn = len(_wr(name, cw - 28, HS, True)), len(_wr(note, cw - 28, SS))
         y0 = py + ph / 2 - (15 * (nt - 1) + 16 + 12.5 * (nn - 1)) / 2 + 4
+        s.group("tpl off")      # name and note, centred; the example re-centres the name over its own text
         last = _lines(s, tx, y0, name, cw - 28, HS, lh=15, anchor="middle", bold=True, color="blue")
         last = _lines(s, tx, last + 16, note, cw - 28, SS, lh=12.5, anchor="middle", color="muted")
-        if y0 - 10 < py + 4 or last > py + ph - 6:
+        s.end().group("tex")
+        ne = len(_wr(exs[4 + i], cw - 22, SS))
+        ye = py + ph / 2 - (15 * (nt - 1) + 16 + 12.5 * (ne - 1)) / 2 + 4
+        lastx = _lines(s, tx, ye, name, cw - 28, HS, lh=15, anchor="middle", bold=True, color="blue")
+        lastx = _lines(s, tx, lastx + 16, exs[4 + i], cw - 22, SS, lh=12.5, anchor="middle")
+        s.end()
+        if min(y0, ye) - 10 < py + 4 or max(last, lastx) > py + ph - 6:
             raise ValueError("primary activity text overflows: " + name)
     top, bot = 36, py + ph
     s.polygon([(MX, top), (MX + 40, top), (620, (top + bot) / 2), (MX + 40, bot), (MX, bot)], fill="green", stroke="green", sw=1.2)
@@ -1694,9 +1696,11 @@ def tool_value_chain(L):
     s.text(MX + 8, y0, t["margin"][0], size=HS, bold=True, color="#ffffff", anchor="start")
     _lines(s, MX + 8, y0 + 16, t["margin"][1], 62, SS, lh=12.5, color="#ffffff")
     mx, ox = X0 + 3.5 * cw + 4, X0 + 1.5 * cw + 4
+    s.group("tpl")
     s.path("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f" % (mx, bot + 4, mx, bot + 16, ox, bot + 16, ox, bot + 5),
            color="muted", sw=1.4, head="end")
     s.text((mx + ox) / 2, bot + 32, t["link"], size=SS, color="muted", bold=True)
+    s.end()
     return s.render()
 
 
@@ -1716,11 +1720,22 @@ def tool_vrio(L):
     QY = RAIL + 34
     qh = max(_block_h(QW, h, b, pad=QP) for h, b in t["q"])
     OY = QY + qh + 32
-    oh = max(_block_h(QW, h, b, pad=QP) for h, b, _ in t["out"])
+    # the example: Inditex's resources in the three boxes, and each one at the outcome where its test stops
+    vt = [r[0] for r in W[L]["vt_rows"]]
+    join = lambda xs: "; ".join([xs[0]] + [x[0].lower() + x[1:] for x in xs[1:]])
+    ex_res = [vt[0], join([vt[2], vt[1]]), vt[3]]
+    ex_out = {o[0]: join([r[0] for r in W[L]["vt_rows"] if r[2] == o[0]]) for o in t["out"] + [t["sus"]]
+              if any(r[2] == o[0] for r in W[L]["vt_rows"])}
+    rh = max([rh] + [_block_h(RW, h, e) for (h, _, _), e in zip(t["res"], ex_res)])
+    RAIL = 16 + rh + 12
+    QY = RAIL + 34
+    OY = QY + qh + 32
+    oh = max([_block_h(QW, h, b, pad=QP) for h, b, _ in t["out"]] + [_block_h(QW, h, ex_out[h], pad=QP) for h, _, _ in t["out"] if h in ex_out])
     s = Svg(640, OY + oh + 16, t["desc"])
+    s.src = TEX_SRC[L]["vrio"]
     for k, (head, body, tone) in enumerate(t["res"]):
         x = 20 + k * (RW + RG)
-        _block(s, x, 16, RW, rh, tone, head, body)
+        _block(s, x, 16, RW, rh, tone, head, body, ex=ex_res[k])
         s.line(x + RW / 2, 16 + rh + 4, x + RW / 2, RAIL, color="muted", sw=1.4)
     s.line(70, RAIL, 20 + 2 * (RW + RG) + RW / 2, RAIL, color="muted", sw=1.4)
     s.arrow(70, RAIL, 70, QY - 4, color="muted", sw=1.4)
@@ -1734,9 +1749,9 @@ def tool_vrio(L):
         s.arrow(x + QW / 2, QY + qh + 4, x + QW / 2, OY - 4, color="red", sw=1.4)
         s.text(x + QW / 2 + 6, (QY + qh + OY) / 2 + 4, t["no"], size=SS, bold=True, color="red", anchor="start")
         head2, body2, tone2 = t["out"][i]
-        _block(s, x, OY, QW, oh, tone2, head2, body2, pad=QP)
+        _block(s, x, OY, QW, oh, tone2, head2, body2, pad=QP, ex=ex_out.get(head2))
     # the result: a solid card running down to the outcome row, with what protects it
-    _block(s, FX, QY, FW, OY + oh - QY, "green", t["sus"][0], sec=t["sus"][1], pad=8, solid=True)
+    _block(s, FX, QY, FW, OY + oh - QY, "green", t["sus"][0], sec=t["sus"][1], pad=8, solid=True, ex=ex_out.get(t["sus"][0]))
     return s.render()
 
 
@@ -1745,25 +1760,39 @@ def tool_bcg(L):
     """Tool slide: star, question mark, cash cow and dog by market growth and relative share; cash runs from the cash cow to the
     star and the question mark."""
     t = W[L]["T_bcg"]
-    GX, GW, G = 72, 548, 16
+    GX, G = 20 + axes_room(*t["yt"], "≈10%"), 16
+    GW = 620 - GX
     CWD = (GW - G) / 2
     GY, CHT, RG = 16, 76, 40
     cols, rws = [GX, GX + CWD + G], [GY, GY + CHT + RG]
     gh = 2 * CHT + RG
-    s = Svg(640, GY + gh + 8 + 31 + 3 + 16, t["desc"])
+    s = Svg(640, GY + gh + AX_FOOT, t["desc"])
     for k, (name, body, tone, icon) in enumerate(t["quads"]):
         x, y = cols[k % 2], rws[k // 2]
         _bx(s, x, y, CWD, CHT, tone)
         s.icon(icon, x + 22, y + 22, size=22, color=tone)
         s.text(x + 42, y + 27, name, size=HS, bold=True, color=tone, anchor="start")
+        s.group("tpl off")
         _lines(s, x + 12, y + 50, body, CWD - 24, BS, lh=13.5, max_lines=1)
+        s.end()
+    # the example, in place of each box's advice: Inditex's brands by their 2015 share and growth, the dot's size by sales
+    s.group("tex", t["src"])
+    big = max(v for _, v, _, _ in BR15)
+    for k, box in enumerate(("star", "qm", "cow", "dog")):
+        x, y = cols[k % 2], rws[k // 2]
+        brands = sorted((b for b in BR15 if _bcg_box(b[2], b[1] / b[3]) == box), key=lambda b: -b[1])
+        s.tag_row(x + 12, y + 50, [(W[L][key], t["quads"][k][2], 3 + 4 * math.sqrt(v / big)) for key, v, g, rv in brands])
+    s.end()
+    s.group("tpl")
     cow_top, top_bot = rws[1], rws[0] + CHT
     s.arrow(GX + 80, cow_top - 4, GX + 80, top_bot + 4, color="muted", sw=1.4)
     s.text(GX + 88, (cow_top + top_bot) / 2 + 4, t["cash"], size=SS, color="muted", bold=True, anchor="start")
     x1, x2 = GX + CWD - 50, cols[1] + 80
     s.arrow(x1, cow_top - 4, x2, top_bot + 4, color="muted", sw=1.4)
     s.text((x1 + x2) / 2 - 8, (cow_top + top_bot) / 2 - 5, t["cash"], size=SS, color="muted", bold=True, anchor="end")
-    _axes(s, GX, GY, GW, gh, t["y"], t["x"], t["yt"], t["xt"], xdir=-1, ycut=(GY + CHT + RG / 2, "≈10%"), xcut=(GX + CWD + G / 2, "1"))
+    s.end()
+    matrix_axes(s, GX, GY, GX + GW, GY + gh, t["y"], t["x"], t["yt"][1], t["yt"][0], t["xt"][1], t["xt"][0], xrev=True,
+                ycut=(GY + CHT + RG / 2, "≈10%"), xcut=(GX + CWD + G / 2, "1"))
     return s.render()
 
 
@@ -1771,21 +1800,28 @@ def tool_bcg(L):
 def tool_ge(L):
     """Tool slide: the McKinsey matrix: nine cells in three zones, the factors behind each axis, and one axis scored."""
     t = W[L]["T_ge"]
-    GX, GY, CWD, CHT = 72, 16, 96, 80
+    GX, GY, CWD, CHT = 20 + axes_room(*t["yt"]), 16, 96, 80
     RX, RW = 380, 240
     ha, hp = _block_h(RW, *t["fa"]), _block_h(RW, *t["fp"])
     yc = 16 + ha + 8 + hp + 8
     hc = 21 + 19 + 14 * len(t["ex"]) + 22 + 12 + 26 + 8
-    base = max(GY + 3 * CHT + 8 + 31 + 3, yc + hc)
+    base = max(GY + 3 * CHT + AX_BELOW + 3, yc + hc)
     s = Svg(640, base + 16, t["desc"])
     for r in range(3):
         for c in range(3):
             s.rect(GX + c * CWD, GY + r * CHT, CWD, CHT, fill=ZT_GE[r + c] + "_s", stroke="white", rx=0, sw=2)
+    s.group("tpl off")
     for r, c, name, tone in t["zones"]:
         x, y = GX + c * CWD, GY + r * CHT
         nl = len(_wr(name, CWD - 16, HS, True))
         _lines(s, x + CWD / 2, y + CHT / 2 - 7.5 * (nl - 1) + 4, name, CWD - 16, HS, lh=15, anchor="middle", bold=True, color=tone)
-    _axes(s, GX, GY, 3 * CWD, 3 * CHT, t["y"], t["x"], t["yt"], t["xt"], xdir=-1)
+    s.end()
+    s.group("tex", t["src"])
+    for key, p, a in GE10:
+        zt = ZT_GE[min(4, int((5 - a) / 4 * 3) + int((5 - p) / 4 * 3))]
+        s.tag(GX + (5 - p) / 4 * 3 * CWD, GY + (5 - a) / 4 * 3 * CHT, W[L][key], tone=zt, dot="right" if key == "pb" else "left")
+    s.end()
+    matrix_axes(s, GX, GY, GX + 3 * CWD, GY + 3 * CHT, t["y"], t["x"], t["yt"][1], t["yt"][0], t["xt"][1], t["xt"][0], xrev=True)
     _block(s, RX, 16, RW, ha, "blue", *t["fa"])
     _block(s, RX, 16 + ha + 8, RW, hp, "blue", *t["fp"])
     _bx(s, RX, yc, RW, hc, "blue")
@@ -1818,11 +1854,13 @@ def tool_ge(L):
 def tool_adl(L):
     """Tool slide: the ADL matrix: the life-cycle stages over the columns, five positions as rows, three zones, and the two risks."""
     t = W[L]["T_adl"]
-    PX, PW = 70, 120
     GX, CWD, GY, CHT = 196, 64, 104, 40
+    AXX = 20 + axes_room(*t["yt"]) - 8    # the y axis line, left of the position boxes
+    PX = AXX + 8
+    PW = GX - 6 - PX
     GW, GH = 4 * CWD, 5 * CHT
     ZX = 490
-    s = Svg(640, GY + GH + 8 + 31 + 3 + 16, t["desc"])
+    s = Svg(640, GY + GH + AX_FOOT, t["desc"])
     # industry risk, over the stages
     s.text(GX + GW / 2, 27, t["ir"], size=SS, color="orange", bold=True)
     s.arrow(GX + GW, 34, GX, 34, color="orange", sw=1.4)
@@ -1839,8 +1877,14 @@ def tool_adl(L):
     for r in range(5):
         for c in range(4):
             s.rect(GX + c * CWD, GY + r * CHT, CWD, CHT, fill=ZT[ZONES[r][c]] + "_s", stroke="white", rx=0, sw=2)
+    s.group("tpl off")
     for numr, (r, c) in (("I", (1, 1)), ("II", (3, 1)), ("III", (4, 2))):
         _ring(s, GX + c * CWD + CWD / 2, GY + r * CHT + CHT / 2, 12, ZT[ZONES[r][c]], numr)
+    s.end()
+    s.group("tex", t["src"])
+    for key, c, r in ADL:
+        s.tag(GX + c * CWD + 12, GY + r * CHT + CHT / 2, W[L][key], tone=ZT[ZONES[r][c]])
+    s.end()
     for r, (name, d) in enumerate(t["pos"]):
         y = GY + r * CHT + 2
         _bx(s, PX, y, PW, CHT - 4, "grey")
@@ -1850,7 +1894,7 @@ def tool_adl(L):
         s.text(PX + 8, y + 29, d, size=SS, color="muted", anchor="start")
     s.arrow(GX + GW + 12, GY, GX + GW + 12, GY + GH, color="orange", sw=1.4)
     s.vtext(GX + GW + 29, GY + GH / 2, t["cr"], size=SS, color="orange")
-    _axes(s, GX, GY, GW, GH, t["y"], t["x"], t["yt"], t["xt"], xdir=1)
+    matrix_axes(s, GX, GY, GX + GW, GY + GH, t["y"], t["x"], t["yt"][1], t["yt"][0], t["xt"][0], t["xt"][1], ax=AXX)
     zy = BY
     for numr, name, body, tone in t["zones"]:
         nt = len(_wr(name, 620 - ZX - 46, HS, True))
@@ -1865,3 +1909,8 @@ def tool_adl(L):
     if zy - 8 > GY + GH:
         raise ValueError("ADL zone cards overflow")
     return s.render()
+
+
+# "See example": the one source line under each tool slide whose example is not in its own T_ dict
+TEX_SRC = dict(en=dict(swot="Example: Inditex (unit 4)", vc="Example: Inditex (unit 4)", vrio="Example: Inditex (unit 4)"),
+               es=dict(swot="Ejemplo: Inditex (unidad 4)", vc="Ejemplo: Inditex (unidad 4)", vrio="Ejemplo: Inditex (unidad 4)"))

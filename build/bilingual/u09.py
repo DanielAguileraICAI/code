@@ -2,6 +2,7 @@
 Case facts are public and rounded; the rupee amounts, per-order figures, margins and the offshoring index are illustrative.
 Shared numbers: rupee about 61 per dollar (2014) and 84 (2024); Amazon's 2023 sales by segment 61% North America, 23% International,
 16% AWS; income per head 2023 about $82k (US), $12.6k (China), $2.5k (India)."""
+import math
 from svg import Svg, C, TONES, text_width, wrap
 from bilingual.common import rows
 
@@ -1250,16 +1251,16 @@ def ex_cats(L):
 
 # ====================================================================== tool slide (Herramientas): the internationalisation matrix
 # Unified tool style (margins 20/16, headings 12 bold, body 10.5, secondary 10 muted, boxes rx 7 with a 1.2 stroke); the matrix and its
-# axes sit exactly where the Ansoff matrix sits in u07 (MATRIX), so both matrices look the same.
+# axes are the shared svg.matrix_axes, as on every tool matrix.
 W["en"].update(
     tl_intl_matrix=("Internationalisation matrix", "Crosses the pressure to cut costs with the pressure to adapt locally to name the "
                                                    "international strategy each market calls for."),
-    tm_y="Pressure to cut costs", tm_x="Pressure to adapt locally", tm_yt=["High", "Low"], tm_xt=["Low", "High"],
+    tm_y="Pressure to cut costs", tm_x="Pressure to adapt locally", tm_yt=["high", "low"], tm_xt=["low", "high"],
     tm_cells=dict(tl=("Global standardisation", "one product standardised for the world, made at scale"),
                   tr=("Transnational", "standardise what gives scale, adapt what each country needs"),
                   bl=("International", "the home product exported; head office decides"),
                   br=("Multidomestic", "each country adapts the product and decides")),
-    tm_mk=["the market", "the firm", "mismatch"],
+    tm_mk=["the market", "the firm", "mismatch"], tm_src="Example: Amazon in China and India (unit 9)",
     tm_desc="Description: the internationalisation matrix, pressure to adapt locally across and pressure to cut costs up. High cost and "
             "low adaptation: global standardisation; both high: transnational; both low: international; low cost and high "
             "adaptation: multidomestic. In the right column, a red arrow marks a mismatch: the market sits in transnational while the "
@@ -1268,19 +1269,19 @@ W["en"].update(
 W["es"].update(
     tl_intl_matrix=("Matriz de internacionalización", "Cruza la presión por reducir costes con la presión por adaptación local para "
                                                       "nombrar la estrategia internacional que pide cada mercado."),
-    tm_y="Presión por reducir costes", tm_x="Presión por adaptación local", tm_yt=["Alta", "Baja"], tm_xt=["Baja", "Alta"],
+    tm_y="Presión por reducir costes", tm_x="Presión por adaptación local", tm_yt=["alta", "baja"], tm_xt=["baja", "alta"],
     tm_cells=dict(tl=("Estandarización global", "un producto estandarizado para todo el mundo, fabricado a escala"),
                   tr=("Transnacional", "se estandariza lo que da escala y se adapta lo que pide cada país"),
                   bl=("Internacional", "se exporta el producto de casa; decide la sede"),
                   br=("Multidoméstica", "cada país adapta el producto y decide")),
-    tm_mk=["el mercado", "la empresa", "desajuste"],
+    tm_mk=["el mercado", "la empresa", "desajuste"], tm_src="Ejemplo: Amazon en China y la India (unidad 9)",
     tm_desc="Descripción: la matriz de internacionalización, con la presión por adaptación local en horizontal y la presión por "
             "reducir costes en vertical. Costes altos y adaptación baja: estandarización global; ambas altas: transnacional; ambas "
             "bajas: internacional; costes bajos y adaptación alta: multidoméstica. En la columna derecha, una flecha roja marca un "
             "desajuste: el mercado está en transnacional y la empresa sigue una estrategia multidoméstica.",
 )
 
-MATRIX = (104, 16, 516, 200, 6)          # x, y, width, height, gap: the same as the Ansoff matrix in u07
+MATRIX = (16, 200, 6)                    # y, height, gap: the same as the Ansoff matrix in u07; x leaves room for the shared axes
 
 
 def _para(s, x, y, text, width, size=10.5, color="fg", anchor="start", bold=False, lh=1.25):
@@ -1290,25 +1291,16 @@ def _para(s, x, y, text, width, size=10.5, color="fg", anchor="start", bold=Fals
     return y + len(lines) * size * lh
 
 
-def _axes(s, xt, xticks, yt, yticks):
-    """Matrix axes in the unified place: x ticks and title below, y ticks left and the y title rotated. Returns the cell size."""
-    x, y, w, h, g = MATRIX
-    cw, ch = (w - g) / 2, (h - g) / 2
-    for i, t in enumerate(xticks):
-        s.text(x + i * (cw + g) + cw / 2, y + h + 16, t, size=10, color="muted")
-    s.text(x + w / 2, y + h + 32, xt, size=10, color="muted", bold=True)
-    for i, t in enumerate(yticks):
-        s.text(x - 8, y + i * (ch + g) + ch / 2, t, size=10, color="muted", anchor="end", valign="middle")
-    s.vtext(x - 76, y + h / 2, yt, size=10, color="muted", bold=True)
-    return cw, ch
-
-
 def tool_intl_matrix(L):
     """Tool slide: the two pressures cross into four strategies; a mismatch arrow from the firm's strategy to the market's."""
+    from svg import matrix_axes, axes_room, AX_FOOT
     w = W[L]
-    s = Svg(640, 266, w["tm_desc"])
-    cw, ch = _axes(s, w["tm_x"], w["tm_xt"], w["tm_y"], w["tm_yt"])
-    X0, Y0, _, _, g = MATRIX
+    Y0, MH, g = MATRIX
+    X0 = 20 + axes_room(*w["tm_yt"])
+    cw, ch = (620 - X0 - g) / 2, (MH - g) / 2
+    s = Svg(640, Y0 + MH + AX_FOOT, w["tm_desc"])
+    s.src = w["tm_src"]
+    matrix_axes(s, X0, Y0, 620, Y0 + MH, w["tm_y"], w["tm_x"], w["tm_yt"][1], w["tm_yt"][0], w["tm_xt"][0], w["tm_xt"][1])
     pos = dict(tl=(X0, Y0), tr=(X0 + cw + g, Y0), bl=(X0, Y0 + ch + g), br=(X0 + cw + g, Y0 + ch + g))
     for k, (x, y) in pos.items():
         t, d = w["tm_cells"][k]
@@ -1316,6 +1308,7 @@ def tool_intl_matrix(L):
         s.text(x + 14, y + 26, t, size=12, bold=True, color="blue", anchor="start")
         _para(s, x + 14, y + 47, d, cw - 112 if k in ("tr", "br") else cw - 28)
     # the mismatch: the firm's strategy (ring) against the one the market calls for (dot)
+    s.group("tpl off")
     mx = X0 + 2 * cw + g - 30
     my1, my2 = Y0 + ch - 22, Y0 + ch + g + ch - 22
     s.circle(mx, my1, 6, tone="blue", fill=C["blue"], sw=1.2)
@@ -1324,4 +1317,19 @@ def tool_intl_matrix(L):
     s.text(mx - 12, my2 + 4, w["tm_mk"][1], size=10, color="muted", anchor="end")
     s.arrow(mx, my2 - 10, mx, my1 + 10, color="red", sw=1.4, dash="4 3")
     s.text(mx - 12, (my1 + my2) / 2 + 4, w["tm_mk"][2], size=10.5, color="red", bold=True, anchor="end")
+    s.end()
+    # the example: Amazon's strategy in each country, in its cell; both markets called for the transnational one, so China's
+    # international store is the mismatch (arrow to the cell the market asked for) and India's the match
+    cell = {w["tm_cells"][k][0].lower(): k for k in pos}
+    (cn, ctone, cneed, cdid), (inn, itone, ineed, idid) = [r[:4] for r in w["cm_rows"]]
+    s.group("tex")
+    bx, by = pos[cell[cdid.lower()]]
+    tx, ty = pos[cell[cneed.lower()]]
+    c1 = (bx + cw - 24, by + 22)
+    s.tag(*c1, cn, tone=ctone, dot="right")
+    ix, iy = pos[cell[idid.lower()]]
+    s.tag(ix + cw - 104, iy + ch - 22, inn, tone=itone)    # where the template's marker stands, clear of the cell's text
+    a = math.atan2(ty + ch - c1[1], tx - c1[0])
+    s.arrow(c1[0] + 8.5 * math.cos(a), c1[1] + 8.5 * math.sin(a), tx + 4, ty + ch - 4, color="red", sw=1.4, dash="4 3")
+    s.end()
     return s.render()

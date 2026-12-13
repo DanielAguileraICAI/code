@@ -1223,7 +1223,7 @@ def ex_fork(L):
 # One slide per tool of the final-exam study sheet (build/tools_sheet.py), in the one tool-slide style: no title, subtitle or footer
 # inside the drawing (the slide header, the acronym line and the how-to page carry them), 20/16 px margins, 12 bold headings in the
 # block's tone, 10.5 body, 10 muted secondary, one box style, colours with one meaning each. Words live in W[L]["T_<tool>"].
-from svg import text_width
+from svg import text_width, matrix_axes, axes_room, AX_FOOT
 
 TONE_S = {"blue": "blue_s", "orange": "orange_s", "green": "green_s", "red": "red_s", "purple": "purple_s", "grey": "grey"}
 WRAP = 0.92   # the width estimate runs a little short of the rendered text, so wrapped lines use 92% of the room
@@ -1266,9 +1266,12 @@ def _block_h(w, head, body=None, sec=None, pad=PAD):
     return y + 4 + pad - 1
 
 
-def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False, anchor="start", valign="top"):
-    """A box with a 12 bold heading in its tone, 10.5 body text and 10 muted secondary text. Raises if the text overflows."""
+def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False, anchor="start", valign="top", ex=None, ex_bold=False):
+    """A box with a 12 bold heading in its tone, 10.5 body text and 10 muted secondary text. Raises if the text overflows.
+    ex: a worked example that takes the place of the body and secondary text while the slide's example shows (bold for a name)."""
     need = _block_h(w, head, body, sec, pad)
+    if ex:
+        need = max(need, _block_h(w, head, None, None, pad) + 17 + 13.5 * (len(_wr(ex, w - 2 * pad, BS, ex_bold)) - 1))
     h = need if h is None else h
     if need > h + 0.5:
         raise ValueError("block overflows (%d > %d): %s" % (need, h, head))
@@ -1277,34 +1280,17 @@ def _block(s, x, y, w, h, tone, head, body=None, sec=None, pad=PAD, solid=False,
     tx = x + pad if anchor == "start" else x + w / 2
     yy = y + pad + 11 + ((h - need) / 2 if valign == "middle" else 0)
     yy = _lines(s, tx, yy, head, w - 2 * pad, HS, lh=15, anchor=anchor, bold=True, color=hc)
+    if ex:
+        s.group("tex")
+        _lines(s, tx, yy + 17, ex, w - 2 * pad, BS, lh=13.5, anchor=anchor, color="#ffffff" if solid else "fg", bold=ex_bold)
+        s.end().group("tpl off")
     if body:
         yy = _lines(s, tx, yy + 17, body, w - 2 * pad, BS, lh=13.5, anchor=anchor, color=bc)
     if sec:
         _lines(s, tx, yy + 15, sec, w - 2 * pad, SS, lh=12.5, anchor=anchor, color=sc)
+    if ex:
+        s.end()
     return h
-
-
-def _axes(s, gx, gy, gw, gh, ytitle, xtitle, yt, xt, xdir=-1, ycut=None, xcut=None):
-    """Matrix axes, the same on every tool slide: the y title rotated at the left margin, its high and low ticks beside an arrow at
-    x 62 (a cut, if any, just right of it); the x arrow 8 px under the plot, its two ticks at the ends and its title centred under them.
-    Returns the last baseline."""
-    s.vtext(28, gy + gh / 2, ytitle, size=AS, color="muted", bold=True)
-    s.arrow(62, gy + gh, 62, gy, color="muted", sw=1.4)
-    s.text(56, gy + 9, yt[0], size=AS, color="muted", anchor="end")
-    s.text(56, gy + gh, yt[1], size=AS, color="muted", anchor="end")
-    if ycut:
-        s.line(59, ycut[0], 65, ycut[0], color="muted", sw=1.4)
-        s.text(69, ycut[0] + 4, ycut[1], size=AS, color="muted", anchor="start")
-    ya = gy + gh + 8
-    x1, x2 = (gx + gw, gx) if xdir < 0 else (gx, gx + gw)
-    s.arrow(x1, ya, x2, ya, color="muted", sw=1.4)
-    s.text(gx, ya + 15, xt[0], size=AS, color="muted", anchor="start")
-    s.text(gx + gw, ya + 15, xt[1], size=AS, color="muted", anchor="end")
-    if xcut:
-        s.line(xcut[0], ya - 3, xcut[0], ya + 3, color="muted", sw=1.4)
-        s.text(xcut[0], ya + 15, xcut[1], size=AS, color="muted")
-    s.text(gx + gw / 2, ya + 31, xtitle, size=AS, color="muted", bold=True)
-    return ya + 31
 
 
 def _ring(s, x, y, r, tone, label):
@@ -1328,7 +1314,7 @@ W["en"].update(
     T_bow=dict(
         labels={1: "No frills", 2: "Low price", 3: "Hybrid", 4: "Differentiation", 5: "Focused\ndifferentiation", 6: "Price up,\nsame value",
                 7: "Price up,\nless value", 8: "Less value, same price"},
-        y="perceived added value", x="price (100 = market average)", yt=("high", "low"), xt=("low", "high"),
+        y="Perceived added value", x="Price (100 = market average)", yt=("high", "low"), xt=("low", "high"),
         cards=[("Price (1–2)", "needs the lowest cost", "orange"),
                ("Hybrid (3)", "needs low cost and uniqueness at once", "green"),
                ("Differentiation (4–5)", "needs value buyers can see; route 5 serves one segment at a premium", "blue"),
@@ -1354,7 +1340,7 @@ W["es"].update(
     T_bow=dict(
         labels={1: "Sin adornos", 2: "Precio bajo", 3: "Híbrida", 4: "Diferenciación", 5: "Diferenciación\nfocalizada", 6: "Más precio,\nmismo valor",
                 7: "Más precio,\nmenos valor", 8: "Menos valor, mismo precio"},
-        y="valor añadido percibido", x="precio (100 = media del mercado)", yt=("alto", "bajo"), xt=("bajo", "alto"),
+        y="Valor añadido percibido", x="Precio (100 = media del mercado)", yt=("alto", "bajo"), xt=("bajo", "alto"),
         cards=[("Precio (1–2)", "exige el menor coste", "orange"),
                ("Híbrida (3)", "exige coste bajo y singularidad a la vez", "green"),
                ("Diferenciación (4–5)", "exige un valor que el cliente vea; la ruta 5 sirve a un segmento con sobreprecio", "blue"),
@@ -1372,10 +1358,14 @@ def tool_generic(L):
     RX, RWD = 20, 92
     CX, CW = (120, 272), 144
     TY, TH = 16, 24
+    # the example: the coffee market's four players in their cells and the mid-market chains stuck in the middle
+    leaves, mid = [n for n, _ in W[L]["tr_leaves"]], W[L]["tr_mid"][0].split(":")[0]
+    ex = [[leaves[0], leaves[2]], [leaves[1], leaves[3]]]
     rh = max(_block_h(CW, *c) for row in t["cells"] for c in row)
     RY = (TY + TH + 8, TY + TH + 8 + rh + 18)
     bot = RY[1] + rh
     s = Svg(640, bot + 16, t["desc"])
+    s.src = TEX_SRC[L]["generic"]
     for (head, tone), x in zip(t["cols"], CX):
         _bx(s, x, TY, CW, TH, tone)
         s.text(x + CW / 2, TY + 16.5, head, size=HS, bold=True, color=tone)
@@ -1384,11 +1374,13 @@ def tool_generic(L):
     for r in range(2):
         for c in range(2):
             head, body, sec = t["cells"][r][c]
-            _block(s, CX[c], RY[r], CW, rh, t["cols"][c][1], head, body, sec)
+            _block(s, CX[c], RY[r], CW, rh, t["cols"][c][1], head, body, sec, ex=ex[r][c], ex_bold=True)
     sw = text_width(t["stuck"], HS, True) / WRAP + 20
     sx, sy = (CX[0] + CW + CX[1]) / 2 - sw / 2, RY[0] + rh + 9 - 12
     _bx(s, sx, sy, sw, 24, "red")
     s.text(sx + sw / 2, sy + 16.5, t["stuck"], size=HS, bold=True, color="red")
+    s.group("tex").tag(sx - 12.5, sy + 12, mid, tone="red", dot="right")
+    s.end()
     # margin bars: one unit against the average rival
     PX0 = 444
     s.text(532, 28, t["bt"], size=HS, bold=True)
@@ -1423,15 +1415,17 @@ BOW_TONE = {1: "orange", 2: "orange", 3: "green", 4: "blue", 5: "blue", 6: "red"
 def tool_bowman(L):
     """Tool slide: eight routes from the market average on price × perceived value, shaded by family, and what each family needs."""
     t = W[L]["T_bow"]
-    GX, GY, GW, GH = 70, 16, 352, 268
+    GX, GY, GW, GH = 20 + axes_room(*t["yt"], "100"), 16, 352, 268
     cx, cy, R, RW = GX + 175, GY + GH / 2, 86, 98
-    s = Svg(640, GY + GH + 8 + 31 + 3 + 16, t["desc"])
+    s = Svg(640, GY + GH + AX_FOOT, t["desc"])
+    s.src = TEX_SRC[L]["bowman"]
+    firm = {n: name for n, name, *_ in W[L]["db_rows"]}    # the example: the coffee players on the route their price and value take
     for a1, a2, tone in BOW_FAM:
         p1 = (cx + RW * math.cos(math.radians(a1)), cy - RW * math.sin(math.radians(a1)))
         p2 = (cx + RW * math.cos(math.radians(a2)), cy - RW * math.sin(math.radians(a2)))
         s.path("M%.1f,%.1f L%.1f,%.1f A%d,%d 0 0 0 %.1f,%.1f Z" % (cx, cy, p1[0], p1[1], RW, RW, p2[0], p2[1]),
                color="white", fill=tone + "_s", sw=1.5)
-    _axes(s, GX, GY, GW, GH, t["y"], t["x"], t["yt"], t["xt"], xdir=1, ycut=(cy, "100"), xcut=(cx, "100"))
+    matrix_axes(s, GX, GY, GX + GW, GY + GH, t["y"], t["x"], t["yt"][1], t["yt"][0], t["xt"][0], t["xt"][1], ycut=(cy, "100"), xcut=(cx, "100"))
     s.circle(cx, cy, 4, tone="solid_dark")
     for n, ang, _, pos in ROUTES:
         tone = BOW_TONE[n]
@@ -1440,13 +1434,21 @@ def tool_bowman(L):
         x, y = cx + R * ca, cy - R * sa
         s.arrow(cx + 7 * ca, cy - 7 * sa, cx + (R - 15) * ca, cy - (R - 15) * sa, color=tone, sw=1.4)
         _ring(s, x, y, 11, tone, str(n))
-        lab = t["labels"][n]
-        if pos == "top":
-            s.text(x, y - 22, lab, size=BS, anchor="middle", valign="middle", bold=True, color=tone)
-        elif pos == "bottom":
-            s.text(x, y + 25, lab, size=BS, anchor="middle", valign="middle", bold=True, color=tone)
-        else:
-            s.text(x + (16 if pos == "start" else -16), y, lab, size=BS, anchor=pos, valign="middle", bold=True, color=tone)
+        for layer, lab, c in (("tpl off" if n in firm else "tpl", t["labels"][n], tone), ("tex", firm.get(n), "fg")):
+            if not lab:
+                continue
+            k = 0
+            if layer == "tex":      # a long name on two lines, grown away from the ring
+                lab = "\n".join(wrap(lab, 90, BS, True))
+                k = 6.25 * lab.count("\n")
+            s.group(layer)
+            if pos == "top":
+                s.text(x, y - 22 - k, lab, size=BS, anchor="middle", valign="middle", bold=True, color=c)
+            elif pos == "bottom":
+                s.text(x, y + 25 + k, lab, size=BS, anchor="middle", valign="middle", bold=True, color=c)
+            else:
+                s.text(x + (16 if pos == "start" else -16), y, lab, size=BS, anchor=pos, valign="middle", bold=True, color=c)
+            s.end()
     X, Wd = 440, 180
     y = GY
     for head, body, tone in t["cards"]:
@@ -1454,3 +1456,8 @@ def tool_bowman(L):
     if y - 8 > GY + GH + 39:
         raise ValueError("Bowman cards overflow")
     return s.render()
+
+
+# "See example": the one source line under each tool slide whose example this unit carries
+TEX_SRC = dict(en=dict(generic="Example: the coffee market, Starbucks (unit 6)", bowman="Example: the coffee market, Starbucks (unit 6)"),
+               es=dict(generic="Ejemplo: el mercado del café, Starbucks (unidad 6)", bowman="Ejemplo: el mercado del café, Starbucks (unidad 6)"))

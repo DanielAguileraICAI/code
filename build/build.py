@@ -23,7 +23,7 @@ LANG = "en"
 UI = {
     "en": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unit", intro="Introduction", keywords="Key words",
-        how_h="How to use it", how_out="What you get", how_trap="Common mistake", tema="Topic", tex_h="Worked examples:", tex_case="Applied to the case", tex_step="%d examples in the theory", tex_unit="Example %d, unit %d", glance="Unit %d at a glance", exs="Worked examples", exs_title="Worked examples: Unit %d",
+        how_h="How to use it", how_out="What you get", how_trap="Common mistake", tema="Topic", tex_h="Worked examples:", tex_show="See example", tex_hide="Hide example", tex_case="Applied to the case", tex_step="%d examples in the theory", tex_unit="Example %d, unit %d", glance="Unit %d at a glance", exs="Worked examples", exs_title="Worked examples: Unit %d",
         trap="Exam trap", pts_h="The theory", pts_open="Open all", pts_close="Close all", case_h="Applied to the case: %s", case_ex="Example",
         sm_h="Summary",
         sm_sheet="The study sheet", sm_cards="Unit by unit",
@@ -49,14 +49,14 @@ UI = {
         land_nav="Start here", land_fw="Framework", land_theory="Theory, unit by unit", land_ap="Notes", land_ap_h="All the theory, unit by unit", land_ap_t="%d units and %d steps", land_ap_go="Read the notes →", land_sm_tools="case tools", land_sm_cards="cards",
         land_sheet="Study sheet", land_sheet_h="The course study sheet", land_sheet_t="%d concepts", land_sheet_go="Open the study sheet →",
         land_sm_h="One card per step", land_sm_go="Open the summary →",
-        land_qz_h="Cases and test questions", land_qz_t=("Three ways to practise: <b>Study</b> checks each answer, <b>Exam</b> gives the key after you submit, "
+        land_qz_h="Case questions", land_qz_t=("Three ways to practise: <b>Study</b> checks each answer, <b>Exam</b> gives the key after you submit, "
             "and the <b>Final simulation</b> is one full case against the clock, like the exam. "
             '<span class="lc-fin" data-go="final">Go to the final simulation →</span>'), land_qz_cases="cases", land_qz_qs="questions", land_qz_units="units", land_qz_go="Start practising →",
         desc="Study page for the CODE exam (business strategy): diagram-first theory, summary and cases with model answers.",
     ),
     "es": dict(
         title="CODE", full="Creación, Organización y Dirección de Empresas", doc_title="CODE: Creación, Organización y Dirección de Empresas", unit="Unidad", intro="Introducción", keywords="Palabras clave",
-        how_h="Cómo se usa", how_out="Qué te da", how_trap="Error típico", tema="Tema", tex_h="Ejemplos resueltos:", tex_case="Aplicado al caso", tex_step="%d ejemplos en la teoría", tex_unit="Ejemplo %d, unidad %d", glance="Unidad %d de un vistazo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
+        how_h="Cómo se usa", how_out="Qué te da", how_trap="Error típico", tema="Tema", tex_h="Ejemplos resueltos:", tex_show="Ver ejemplo", tex_hide="Ocultar ejemplo", tex_case="Aplicado al caso", tex_step="%d ejemplos en la teoría", tex_unit="Ejemplo %d, unidad %d", glance="Unidad %d de un vistazo", exs="Ejemplos resueltos", exs_title="Ejemplos resueltos: unidad %d",
         trap="Trampa de examen", pts_h="La teoría", pts_open="Abrir todo", pts_close="Cerrar todo", case_h="Aplicado al caso: %s", case_ex="Ejemplo",
         sm_h="Resumen",
         sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad",
@@ -82,7 +82,7 @@ UI = {
         land_nav="Empieza aquí", land_fw="Marco", land_theory="Teoría, unidad a unidad", land_ap="Apuntes", land_ap_h="Toda la teoría, unidad a unidad", land_ap_t="%d unidades y %d pasos", land_ap_go="Leer los apuntes →", land_sm_tools="herramientas", land_sm_cards="tarjetas",
         land_sheet="Ficha de estudio", land_sheet_h="La ficha de estudio del curso", land_sheet_t="%d conceptos", land_sheet_go="Abrir la ficha →",
         land_sm_h="Una tarjeta por paso", land_sm_go="Abrir el resumen →",
-        land_qz_h="Casos y preguntas tipo test", land_qz_t=("Tres formas de practicar: <b>Estudio</b> corrige cada respuesta, <b>Examen</b> da la clave al entregar "
+        land_qz_h="Preguntas de caso", land_qz_t=("Tres formas de practicar: <b>Estudio</b> corrige cada respuesta, <b>Examen</b> da la clave al entregar "
             "y el <b>Simulacro final</b> es un caso completo con tiempo, como el examen. "
             '<span class="lc-fin" data-go="final">Ir al simulacro final →</span>'), land_qz_cases="casos", land_qz_qs="preguntas", land_qz_units="unidades", land_qz_go="Empezar a practicar →",
         desc="Estudio para el examen de CODE (estrategia de empresa): teoría con diagramas, resumen y casos con respuesta modelo.",
@@ -264,6 +264,16 @@ def how_html(h, exh=""):
             % (T("how_h"), "".join("<li>%s</li>" % x for x in h["steps"]), T("how_out"), h["out"], T("how_trap"), h["trap"], exh))
 
 
+def tex_bar(svg):
+    """Under a tool slide whose drawing carries a worked example (its <g class="tex"> layer): one quiet button, centred, that shows
+    and hides the example, and the example's source line beside it."""
+    m = re.search(r'<g class="tex" data-src="([^"]*)"', svg)
+    if not m:
+        return ""
+    return ('<div class="tex-bar"><button type="button" class="tex-b" aria-pressed="false" data-show="%s" data-hide="%s">%s</button>'
+            '<span class="tex-src">%s</span></div>' % (T("tex_show"), T("tex_hide"), T("tex_show"), m.group(1)))
+
+
 def tema_name(n):
     es, en = tools_sheet.TEMAS[n]
     return es if LANG == "es" else en
@@ -424,7 +434,7 @@ def tools_tree(units):
     for i, x in enumerate(ks):
         if i >= (len(ks) + 1) // 2:
             x["s"] = "L"
-    return {"t": T("fw_tools_root"), "k": ks}
+    return {"t": T("fw_tools_root"), "k": ks, "pc": 1}   # pc: each tool starts folded; its "+" shows the slide (Daniel)
 
 
 def summary_html(units):
@@ -441,9 +451,10 @@ def summary_html(units):
             sub = strip_refs(sub[:1].upper() + sub[1:]) if sub else ""
             ex = tool_examples(t)
             exh = '<p class="sm-tex"><b>%s</b>%s</p>' % (T("tex_h"), "".join('<a href="%s">%s</a>' % x for x in ex)) if ex else ""
-            o.append('<div class="sm-card tool" id="tool-%d" data-top="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<div class="sm-tbody"><figure class="fig-box">%s%s</figure></div>%s</div>' % (
+            o.append('<div class="sm-card tool" id="tool-%d" data-top="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<div class="sm-tbody"><figure class="fig-box">%s%s</figure>%s</div>%s</div>' % (
                 k, T("sm_tools"), k, t["name"], t["fid"], T("open_step"),
-                '<p class="sm-tsub">%s</p>' % sub if sub else "", svg_copy(t["svg"]), acr(t["name"], sub, t["svg"], own=True), how_html(h, exh) if h else exh))
+                '<p class="sm-tsub">%s</p>' % sub if sub else "", svg_copy(t["svg"]), acr(t["name"], sub, t["svg"], own=True),
+                tex_bar(t["svg"]), how_html(h, exh) if h else exh))
         o.append("</div></div>")
     o.append(sheet.html(units))
     acr_view()
@@ -760,9 +771,12 @@ def main():
     # EN/ES pill at the end of the view switch: the English page lives at the root, the Spanish one in es/.
     # These relative hrefs work on file://; on http(s) code.js rewrites them to keep the current view and hash.
     other = "es" if LANG == "en" else "en"
-    lang_link = '<a class="vs-lang" href="%s" hreflang="%s" lang="%s" title="%s">%s%s</a>' % (
-        "es/index.html" if LANG == "en" else "../index.html", other, other,
-        "Versión en español" if other == "es" else "English version", FLAGS[other], other.upper())
+    # the pill shows the page's own language; on hover or focus it turns to the other one, which a click opens (Daniel)
+    lang_link = ('<a class="vs-lang" href="%s" hreflang="%s" aria-label="%s" title="%s">'
+                 '<span class="vs-cur" aria-hidden="true">%s%s</span><span class="vs-oth" lang="%s" aria-hidden="true">%s%s</span></a>') % (
+        "es/index.html" if LANG == "en" else "../index.html", other,
+        "Versión en español" if other == "es" else "English version", "Versión en español" if other == "es" else "English version",
+        FLAGS[LANG], LANG.upper(), other, FLAGS[other], other.upper())
     h = page(units, cases, home, lang_link=lang_link, fw=fw, ufw=ufw)
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + LANG_JS, 1)
     # section numbers mean nothing to a reader: a last pass over every visible text (scripts and styles left alone)

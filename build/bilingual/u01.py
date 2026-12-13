@@ -44,7 +44,7 @@ W = {
               [[("O1", "adult fans and online communities"), ("O2", "blockbuster films to license")],
                [("T1", "video games take children's play time"), ("T2", "cheaper compatible bricks")]]],
         gs_ot="Formulation: three options, two tests",
-        gs_tests=("Survive", "Strengths"),
+        gs_tests=("stops the losses", "builds on strengths"),
         gs_from="from",
         gs_opts=[("A. Carry on diversifying", [("more parks, games and clothes on the brand", ["S1", "O2"])], "n", "q"),
                  ("B. Fight on price", [("cheaper sets to match the copies", ["T2"])], "n", "n"),
@@ -168,7 +168,7 @@ W = {
               [[("O1", "adultos aficionados y comunidades en internet"), ("O2", "grandes películas para licenciar")],
                [("A1", "los videojuegos quitan tiempo de juego a los niños"), ("A2", "ladrillos compatibles más baratos")]]],
         gs_ot="Formulación: tres opciones, dos pruebas",
-        gs_tests=("Sobrevive", "Fortalezas"),
+        gs_tests=("frena las pérdidas", "usa las fortalezas"),
         gs_from="sale de",
         gs_opts=[("A. Seguir diversificando", [("más parques, juegos y ropa con la marca", ["F1", "O2"])], "n", "q"),
                  ("B. Competir en precio", [("sets más baratos para igualar a las copias", ["A2"])], "n", "n"),
@@ -310,9 +310,9 @@ def ex_lego_curve(L):
     return s.render()
 
 
-def _mark(s, x, y, m):
+def _mark(s, x, y, m, r=11, size=12):
     tone, t = {"y": ("solid_green", "✓"), "n": ("solid_red", "✗"), "q": ("solid_orange", "?")}[m]
-    s.circle(x, y, 11, tone=tone, text=t, size=12, bold=True)
+    s.circle(x, y, r, tone=tone, text=t, size=size, bold=True)
 
 
 QTONE = [["green", "red"], ["blue", "orange"]]
@@ -330,44 +330,69 @@ def _tags(s, x, y, codes, tone_of):
 
 
 def ex_lego_swot(L):
-    """Case: LEGO's SWOT around 2004, the three options it opens (each tagged with the items it comes from), two tests, the choice and
-    the result."""
+    """Case: LEGO's SWOT around 2004, the three options it opens (each tagged with the items it comes from and marked on the two tests
+    inside its own box), the choice and the result. Both panels share one top and one bottom; the result sits under both."""
     w = W[L]
-    s = Svg(640, 340, w["gs_desc"])
     tone_of = {c: QTONE[r][k] for r in range(2) for k in range(2) for c, _ in w["gs_q"][r][k]}
-    s.text(158, 18, w["gs_t"], size=11, bold=True)
-    cw, ch, gap = 135, 124, 6
+    TOP, GAP = 30, 8                       # panel top (under the two headings) and the gap between boxes
+    x0, ow = 312, 308                      # the options panel, to the right margin
+    # options: title, then per stage its text and its "from" tags, then the two tests; heights first, to size the SWOT to match
+    opts = []
+    for t, stages, m1, m2 in w["gs_opts"]:
+        parts = [(wrap(txt, ow - 20, 10), codes) for txt, codes in stages]
+        h = 8 + 14 + sum(len(tl) * 13 + 4 + 18 for tl, _ in parts) + 4 + 16 + 8
+        opts.append((t, parts, m1, m2, h))
+    right_h = sum(o[4] for o in opts) + GAP * (len(opts) - 1)
+    cw = (x0 - 18 - 20 - 6) / 2            # two SWOT columns between the left margin and the arrow
+    need = 0
     for r in range(2):
         for k in range(2):
             body = "\n".join("**%s** %s" % (c, t) for c, t in w["gs_q"][r][k])
-            _box(s, 20 + k * (cw + gap), 28 + r * (ch + gap), cw, ch, body, title=w["gs_h"][r][k], tone=QTONE[r][k], size=10, title_size=10.5)
-    s.arrow(299, 156, 317, 156, color="muted", sw=1.6)
-    x0, ow, mx = 319, 224, (560, 613)
-    s.text(470, 18, w["gs_ot"], size=11, bold=True)
-    for xx, t in zip(mx, w["gs_tests"]):
-        s.text(xx, 39, t, size=9, bold=True, color="muted")
-    y = 46
-    for i, (t, stages, m1, m2) in enumerate(w["gs_opts"]):
-        chosen = i == 2
-        parts = [(wrap(txt, ow - 18, 10), codes) for txt, codes in stages]
-        h = 22 + sum(len(tl) * 12.5 + 21 for tl, _ in parts) + 5
+            pad = 8 + 2 + 0.035 * cw
+            need = max(need, 11.5 * 1.25 + 3 + len(wrap(body, cw - 2 * pad, 10.5)) * 13.1 + 2 * pad)
+    ch = max(need, (right_h - 6) / 2)
+    left_h = 2 * ch + 6
+    panel_h = max(left_h, right_h)
+    s = Svg(640, 10, w["gs_desc"])
+    s.text(20, 18, w["gs_t"], size=11, bold=True, anchor="start")
+    s.text(x0, 18, w["gs_ot"], size=11, bold=True, anchor="start")
+    for r in range(2):
+        for k in range(2):
+            body = "\n".join("**%s** %s" % (c, t) for c, t in w["gs_q"][r][k])
+            _box(s, 20 + k * (cw + 6), TOP + r * (ch + 6), cw, ch, body, title=w["gs_h"][r][k], tone=QTONE[r][k], size=10.5, title_size=11.5,
+                 align="start", valign="top")
+    s.arrow(20 + 2 * cw + 6 + 4, TOP + left_h / 2, x0 - 4, TOP + left_h / 2, color="muted", sw=1.4)
+    y = TOP
+    for i, (t, parts, m1, m2, h) in enumerate(opts):
+        chosen = i == len(opts) - 1
         s.rect(x0, y, ow, h, fill=C["green_s"] if chosen else C["white"], stroke=C["green"] if chosen else C["line"], rx=7, sw=2 if chosen else 1.2)
-        s.text(x0 + 9, y + 17, t, size=10.5, bold=True, color="green" if chosen else "fg", anchor="start")
-        yy = y + 22
+        s.text(x0 + 10, y + 8 + 11, t, size=10.5, bold=True, color="green" if chosen else "fg", anchor="start")
+        if chosen:                         # the choice, on the title row at the right
+            pw = text_width(w["gs_chosen"], 9, True) + 12
+            s.pill(x0 + ow - 10 - pw, y + 8, w["gs_chosen"], tone="solid_green", size=9, h=15, pad=6)
+        yy = y + 8 + 14
         for tl, codes in parts:
             for ln in tl:
-                yy += 12.5
-                s.text(x0 + 9, yy, ln, size=10, anchor="start")
-            yy += 5
-            s.text(x0 + 9, yy + 11, w["gs_from"], size=9, color="muted", anchor="start")
-            _tags(s, x0 + 14 + text_width(w["gs_from"], 9), yy, codes, tone_of)
-            yy += 16
-        _mark(s, mx[0], y + h / 2, m1)
-        _mark(s, mx[1], y + h / 2, m2)
-        if chosen:
-            s.pill((mx[0] + mx[1]) / 2, y + h / 2 + 18, w["gs_chosen"], tone="solid_green", size=9.5, anchor="middle", h=17, pad=6)
-        y += h + 6
-    _box(s, 20, 300, 600, 34, w["gs_res"], tone="green", size=10.5)
+                yy += 13
+                s.text(x0 + 10, yy, ln, size=10, anchor="start")
+            yy += 4
+            s.text(x0 + 10, yy + 11, w["gs_from"], size=9, color="muted", anchor="start")
+            _tags(s, x0 + 18 + text_width(w["gs_from"], 9), yy, codes, tone_of)
+            yy += 18
+        yy += 4                            # the two tests, as marked labels on the last row
+        tx = x0 + 10
+        for m, lab in zip((m1, m2), w["gs_tests"]):
+            _mark(s, tx + 7, yy + 8, m, r=7, size=9)
+            s.text(tx + 18, yy + 11.5, lab, size=9.5, color="fg", anchor="start")
+            tx += 18 + text_width(lab, 9.5) + 16
+        y += h + GAP
+    yr = TOP + panel_h + 12
+    res = w["gs_res"]                      # one line if it fits; otherwise broken at its ';', never with a one-word last line
+    if text_width(res, 10.5) > 600 - 28 and ";" in res:
+        a, b = res.split(";", 1); res = a + ";\n" + b.strip()
+    rh = len(wrap(res, 600 - 28, 10.5)) * 13.2 + 16
+    s.box(20, yr, 600, rh, res, tone="green", size=10.5, pad=14)
+    s.h = yr + rh + 16
     return s.render()
 
 

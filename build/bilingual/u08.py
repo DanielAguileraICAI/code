@@ -5,7 +5,7 @@ Shared illustrative numbers: one Glovo order of €40 leaves €3.60 (worked exa
 (€1,200 gross × 1.30); a Netflix member pays €12 a month at a 40% gross margin; the Glovo city manager has a €20k target bonus."""
 import math
 
-from svg import Svg, C, TONES, text_width, wrap
+from svg import Svg, C, TONES, text_width, wrap, matrix_axes, axes_room, AX_FOOT
 from bilingual.common import money, num, pct, rows
 
 
@@ -1733,7 +1733,7 @@ W["en"].update(
                "on each match.", "all three"),
               ("Supplier", "orange", None, "Sells through other firms' channels; competes on product and cost.", "content"),
               ("Modular producer", "blue", "puzzle", "A plug-and-play product for any ecosystem; only the best few make money.", "platform")],
-    td_adv="Digital advantage:",
+    td_adv="Digital advantage:", td_src="Example: Netflix (unit 8)",
     td_moves=["open to third\nparties, even\nrivals", "plug into any\necosystem", "go direct, capture the data", "add the customer relationship"],
     td_y="Knowledge of the end customer", td_yt=["partial", "complete"],
     td_x="Business design: who controls brand, price, contracts and data", td_xt=["own value chain", "ecosystem"],
@@ -1746,7 +1746,7 @@ W["en"].update(
             ("G", "Governance", ["independent board", "executive pay", "accounts, ethics"], "scale")],
     tg_topics="the company's topics",
     tg_mm="Materiality matrix",
-    tg_cells=[("Report", "grey"), ("Material", "green"), ("Monitor", "grey"), ("Manage", "orange")],
+    tg_src="Example: Ikea (unit 8)", tg_cells=[("Report", "grey"), ("Material", "green"), ("Monitor", "grey"), ("Manage", "orange")],
     tg_y="Importance to stakeholders", tg_x="Impact on the business", tg_lh=["low", "high"],
     tg_target=("Target", "indicator, date, owner"),
     tg_moves="Does it move revenue, cost, risk or the cost of capital?",
@@ -1798,7 +1798,7 @@ W["es"].update(
               ("Proveedor", "orange", None, "Vende por canales de otras empresas; compite en producto y coste.", "contenido"),
               ("Productor modular", "blue", "puzzle", "Un producto listo para cualquier ecosistema; solo ganan los pocos mejores.",
                "plataforma")],
-    td_adv="Ventaja digital:",
+    td_adv="Ventaja digital:", td_src="Ejemplo: Netflix (unidad 8)",
     td_moves=["abrirse a\nterceros,\nincluso rivales", "conectarse a\ncualquier\necosistema", "ir directo, captar los datos",
               "añadir la relación con el cliente"],
     td_y="Conocimiento del cliente final", td_yt=["parcial", "completo"],
@@ -1812,7 +1812,7 @@ W["es"].update(
             ("G", "Gobierno corporativo", ["consejo independiente", "retribución directiva", "cuentas, ética"], "scale")],
     tg_topics="los temas de la empresa",
     tg_mm="Matriz de materialidad",
-    tg_cells=[("Informar", "grey"), ("Material", "green"), ("Vigilar", "grey"), ("Gestionar", "orange")],
+    tg_src="Ejemplo: Ikea (unidad 8)", tg_cells=[("Informar", "grey"), ("Material", "green"), ("Vigilar", "grey"), ("Gestionar", "orange")],
     tg_y="Importancia para los grupos de interés", tg_x="Impacto en el negocio", tg_lh=["baja", "alta"],
     tg_target=("Objetivo", "indicador, fecha, responsable"),
     tg_moves="¿Mueve ingresos, costes, riesgo o coste del capital?",
@@ -1867,16 +1867,6 @@ def _tbox(s, x, y, w, h, tone, solid=False):
     return st
 
 
-def _axes(s, x0, y0, x1, y1, ytitle, yticks, xtitle, xticks):
-    """The unified matrix axes: y title on the left, rotated; x title below; low and high ticks at the ends, all 10 muted."""
-    s.vtext(ML + 6, (y0 + y1) / 2, ytitle, size=SEC, color="muted", bold=True)
-    s.vtext(ML + 20, y1 - 22, yticks[0], size=SEC, color="muted", bold=False)
-    s.vtext(ML + 20, y0 + 22, yticks[1], size=SEC, color="muted", bold=False)
-    s.text(x0, y1 + 15, xticks[0], size=SEC, color="muted", anchor="start")
-    s.text(x1, y1 + 15, xticks[1], size=SEC, color="muted", anchor="end")
-    s.text((x0 + x1) / 2, y1 + 31, xtitle, size=SEC, color="muted", bold=True)
-
-
 def tool_platform(L):
     """Plataforma: the sides plug into one shared base; cross-side network effect; the take rate feeds the contribution per order
     and break-even; the test that tells a platform from a pipeline."""
@@ -1923,18 +1913,29 @@ def tool_platform(L):
 def tool_dbm(L):
     """MIT-Harvard Digital Business Model: the two-by-two, what each model does, its digital advantage and the moves between cells."""
     w = W[L]
-    X0, GX, Y0, CH, GY = 60, 76, MT, 108, 44
+    X0, GX, Y0, CH, GY = ML + axes_room(*w["td_yt"]), 76, MT, 108, 44
     CW = (MR - X0 - GX) / 2
     yb1 = Y0 + 2 * CH + GY
-    s = Svg(640, yb1 + 31 + 4 + MT, w["td_desc"])
+    s = Svg(640, yb1 + AX_FOOT, w["td_desc"])
+    s.src = w["td_src"]
+    # the example: who plays each model around Netflix, the ecosystem driver
+    ex = {m.lower(): (n, b) for n, _, m, b, _ in w["mk_nodes"] if m}
+    ex[w["td_cells"][1][0].lower()] = (w["mk_hub"][0].split(":")[0], w["mk_hub"][1])
     pos = [(X0, Y0), (X0 + CW + GX, Y0), (X0, Y0 + CH + GY), (X0 + CW + GX, Y0 + CH + GY)]
     for (x, y), (t, tone, ic, d, adv) in zip(pos, w["td_cells"]):
         st = _tbox(s, x, y, CW, CH, tone)
         s.text(x + 12, y + 22, t, size=HEAD, color=st, anchor="start", bold=True)
         if ic:
             s.icon(ic, x + CW - 20, y + 18, size=18, color=tone)
+        s.group("tpl off")
         yb = _lines(s, x + 12, y + 42, d, CW - 24)
         _lines(s, x + 12, yb + 18, "**%s** %s" % (w["td_adv"], adv), CW - 24)
+        s.end().group("tex")
+        name, body = ex[t.lower()]
+        s.tag(x + 16.5, y + 38, name, tone=tone)
+        if _lines(s, x + 12, y + 58, body, CW - 24) > y + CH - 8:
+            raise ValueError("DBM example overflows: " + t)
+        s.end()
     # the usual moves, each from one cell's border to the next one's
     ym1, ym2 = Y0 + CH * 0.68, Y0 + CH + GY + CH * 0.68
     xg1, xg2 = X0 + CW + 4, X0 + CW + GX - 4
@@ -1944,7 +1945,7 @@ def tool_dbm(L):
     for xv, lab in ((X0 + CW * 0.3, w["td_moves"][2]), (X0 + CW + GX + CW * 0.3, w["td_moves"][3])):
         s.arrow(xv, Y0 + CH + GY - 4, xv, Y0 + CH + 4, color="muted", sw=1.4)
         s.text(xv + 8, Y0 + CH + GY / 2 + 4, lab, size=SEC, color="muted", anchor="start")
-    _axes(s, X0, Y0, MR, yb1, w["td_y"], w["td_yt"], w["td_x"], w["td_xt"])
+    matrix_axes(s, X0, Y0, MR, yb1, w["td_y"], w["td_x"], w["td_yt"][0], w["td_yt"][1], w["td_xt"][0], w["td_xt"][1])
     return s.render()
 
 
@@ -1952,9 +1953,11 @@ def tool_esg(L):
     """ESG: the three pillars with their topics; the company's topics go into the materiality matrix; the material corner
     gets a target with an indicator, a date and an owner."""
     w = W[L]
-    s = Svg(640, 356, w["tg_desc"])
     PH, G = 92, 10
     PW = (MR - ML - 2 * G) / 3
+    Y0, MW, MH, g = 154, 300, 150, 4
+    X0 = ML + axes_room(*w["tg_lh"], ytitle=w["tg_y"], span=MH)
+    s = Svg(640, Y0 + MH + AX_FOOT, w["tg_desc"])
     for i, (letter, name, topics, ic) in enumerate(w["tg_pil"]):
         x = ML + i * (PW + G)
         _tbox(s, x, MT, PW, PH, "blue")
@@ -1963,15 +1966,23 @@ def tool_esg(L):
         for j, tp in enumerate(topics):
             s.text(x + 12, MT + 46 + j * 14, tp, size=BODY, anchor="start")
     # the materiality matrix
-    X0, Y0, MW, MH, g = 60, 154, 300, 150, 4
     cw, ch = (MW - g) / 2, (MH - g) / 2
     s.text(X0, Y0 - 10, w["tg_mm"], size=HEAD, color="blue", bold=True, anchor="start")
+    s.src = w["tg_src"]
     for k, (t, tone) in enumerate(w["tg_cells"]):
         c, r = k % 2, k // 2
         x, y = X0 + c * (cw + g), Y0 + r * (ch + g)
         st = _tbox(s, x, y, cw, ch, tone)
-        s.text(x + cw / 2, y + ch / 2 + 4, t, size=HEAD, color=st if tone != "grey" else "muted", bold=True)
-    _axes(s, X0, Y0, X0 + MW, Y0 + MH, w["tg_y"], w["tg_lh"], w["tg_x"], w["tg_lh"])
+        s.group("tpl off").text(x + cw / 2, y + ch / 2 + 4, t, size=HEAD, color=st if tone != "grey" else "muted", bold=True)
+        # the example: Ikea's topics in the cell their two scores put them (3.5 or more counts as high)
+        s.end().group("tex")
+        tops = [lab for _, lab, st_, bz, _ in w["im_rows"] if k == (0 if st_ >= 3.5 else 2) + (1 if bz >= 3.5 else 0)]
+        if 14 * len(tops) > ch - 6:
+            raise ValueError("ESG example overflows its cell: " + t)
+        for j, lab in enumerate(tops):
+            s.tag(x + 12, y + ch / 2 - 7 * (len(tops) - 1) + j * 14, lab, tone=tone if tone != "grey" else "muted", r=4)
+        s.end()
+    matrix_axes(s, X0, Y0, X0 + MW, Y0 + MH, w["tg_y"], w["tg_x"], *w["tg_lh"], *w["tg_lh"])
     # pillars -> matrix, material -> target
     ax, yj = X0 + MW * 0.75, MT + PH + 14
     cxs = [ML + PW / 2 + i * (PW + G) for i in range(3)]
@@ -2068,11 +2079,11 @@ def tool_hire_to_retire(L):
     s.text(MR - 12, yb - 16, w["th_bands"][1], size=HEAD, color="purple", bold=True, anchor="end")
     s.text(ML + 12, yb - 16, w["th_bands"][2], size=HEAD, color="purple", bold=True, anchor="start")
     # the centre: the five strategic decisions, each number also on its station's corner facing the centre
-    bx0, by0, bw0, bh0 = 214, 108, 212, 130
+    bx0, by0, bw0, bh0 = 214, 107, 212, 148
     s.rect(bx0, by0, bw0, bh0, fill="purple", stroke="purple", rx=7, sw=1.2)
     s.text(bx0 + bw0 / 2, by0 + 22, w["th_core"], size=HEAD, color="white", bold=True)
     for i, (k, t) in enumerate(w["th_dec"]):
-        yy = by0 + 44 + i * 18
+        yy = by0 + 44 + i * 22     # numbered balls (r 7): one per row, 8 px clear between them
         s.circle(bx0 + 18, yy - 3.8, 7, fill="white", stroke="white", tone="white")
         s.text(bx0 + 18, yy, str(i + 1), size=9, color="purple", bold=True)
         s.text(bx0 + 31, yy, t, size=BODY, color="white", anchor="start")
