@@ -724,3 +724,31 @@ svg g.tpl { transition: opacity .3s ease; }
   .lc-units span { white-space: normal; overflow: visible; text-overflow: clip; }
   .lc-phases .lp, .lc-phases .lp > span { white-space: normal; overflow: visible; text-overflow: clip; }
 }
+/* phones: a solid band behind the fixed view switch and contents button, so the page never shows through them as it scrolls
+   (not on the map, which has its own bar); the map's search box is as wide as the map tabs above it */
+@media (max-width: 760px) {
+  body:not(.view-frame)::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: calc(52px + env(safe-area-inset-top, 0px));
+    background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); z-index: 19; pointer-events: none; }
+}
+@media (max-width: 620px) {
+  #fw-bar { display: grid; grid-template-columns: max-content; justify-items: stretch; }
+  #fw-bar input { width: 100%; box-sizing: border-box; }
+}
+/* the slide show's dots sit outside the slide, under its box, always shown, then the slide's name (inline show) */
+#cheat-summary .sh-under { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 12px 0 0; }
+#cheat-summary .sh-under .sh-nav { position: static; opacity: 1; transform: none; pointer-events: auto; box-shadow: none; padding: 4px 8px; }
+#cheat-summary .sh-under .sh-nav .nv-t { display: none; }
+#cheat-summary .sh-under p.sh-cap { margin: 0; }
+/* full-screen tools deck: the dots get their own strip under the slide instead of floating over its bottom (the example button
+   lives there); the slide already names itself at the top, so the strip shows only the dots */
+#sm-deck.dk-tools .dk-stage { bottom: 58px; }
+#sm-deck.dk-tools .dk-slide { padding-bottom: 6px; }
+#sm-deck.dk-tools .dk-nav { bottom: 14px; opacity: 1; transform: translate(-50%, 0); pointer-events: auto; box-shadow: none; }
+#sm-deck.dk-tools .dk-nav .nv-t { display: none; }
+/* exercise cards: "Ver respuesta" gets its own line under the question, with even space around it, instead of floating into
+   the last line of text against the card's bottom edge */
+details.ex > summary { padding: 12px 16px; }
+details.ex > summary::after { float: none; display: block; width: max-content; margin: 8px 0 0; padding: 3px 10px; border-radius: 999px;
+  background: #eef3fd; font: 600 12.5px var(--font-body); color: #2f5bd3; }
+details.ex > summary:hover::after { background: #e0e9fb; }
+details.ex[open] > summary::after { background: #f1f3f7; color: #4b5566; }

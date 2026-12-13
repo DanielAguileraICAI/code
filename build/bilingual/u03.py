@@ -204,12 +204,12 @@ W = {
 def fig_env_frame(L):
     """The framework: the two layers around the firm and the three ways of watching them, with no company."""
     w = W[L]
-    s = Svg(640, 330, w["ef_desc"])
+    s = Svg(640, 346, w["ef_desc"])
     cx, cy = 195, 182
     _ellipse(s, cx, cy, 190, 140, C["blue_s"], C["blue"])
     _ellipse(s, cx, cy, 116, 86, C["orange_s"], C["orange"])
     s.text(cx, 16, w["ef_g"], size=11.5, bold=True, color="blue")
-    s.text(cx, 30, w["ef_g2"], size=10, color="muted", italic=True)
+    s.text(cx, 30, w["ef_g2"], size=10, color="muted")
     for i, lab in enumerate(w["ef_dims"]):
         a = math.radians(-90 + 60 * i)
         s.text(cx + 151 * math.cos(a), cy + 112 * math.sin(a) + 4, lab, size=10.5, color="blue", bold=True)
@@ -224,8 +224,7 @@ def fig_env_frame(L):
     s.arrow(cx, cy + 35, cx, cy + 18, color="orange", sw=1.2)
     s.arrow(cx - 49, cy, cx - 34, cy, color="orange", sw=1.2)
     s.arrow(cx + 49, cy, cx + 34, cy, color="orange", sw=1.2)
-    for y, t in zip((296, 308, 320), w["ef_out"]):
-        s.text(8, y, t, size=10, color="muted", italic=True, anchor="start")
+    s.text(cx, 340, " ".join(w["ef_out"]), size=10, color="muted")   # one line under the outer layer, clear of its edge
     rx = 412
     s.text(rx + 108, 16, w["ef_r"], size=11.5, bold=True)
     for i, (t, d) in enumerate(w["ef_in"]):

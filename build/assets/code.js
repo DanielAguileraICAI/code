@@ -55,7 +55,7 @@
     startRand: '▶ Empezar: un caso al azar',
     startAll: function (n, sh) { return '▶ Empezar: ' + pl(n, 'pregunta', 'preguntas') + (sh ? ' al azar de todo el banco' : ' de todo el banco, en orden'); },
     noMatch: 'Ninguna pregunta cumple estas opciones.', noWrong: ' No te quedan fallos aquí: quita el filtro «Mis fallos».',
-    finBox: '<b>Simulacro final</b>: un test de teoría de 15 minutos y después un caso completo en 3 horas, con nota sobre 10.', finGo: '🎓 Abrir el simulacro final →',
+    finBox: '<b>Simulacro final</b>: un caso completo en 3 horas, como el examen, con nota sobre 10.', finGo: '🎓 Abrir el simulacro final →',
     progH: 'Tu progreso', tiles: ['Tandas', 'Media', 'Mejor', 'Bien la última vez', 'Por repetir'],
     missH: 'Las preguntas que más fallas', missN: function (a, b) { return 'falladas ' + a + ' de ' + b; }, retryN: function (n) { return 'Repetir estas ' + n; },
     runsH: function (n) { return 'Tandas anteriores (' + n + ')'; }, th: ['Cuándo', 'Preguntas', 'Modo', 'Nota', 'Bien', 'Tiempo'], best: 'mejor ',
@@ -67,7 +67,7 @@
     p1: ['10 preguntas tipo test: la ficha de estudio (qué herramienta responde a cada pregunta, definiciones, fases) y las preguntas teóricas de los casos.', 'Acierto = puntos completos, fallo o en blanco = 0.', 'Sin ayudas ni clave hasta entregar.'],
     p2t: '3 horas', p2h: 'El caso',
     p2: ['Un caso completo que no te tocó en el último simulacro: enunciado, anexos y de 6 a 9 preguntas que suman 10 puntos.', 'Escribe cada respuesta; al entregar (o al acabarse el tiempo) puntúa cada una frente a la respuesta modelo: todos, la mitad o ninguno de sus puntos.'],
-    fsStart: '▶ Empezar el simulacro final (15 minutos + 3 horas)',
+    fsStart: '▶ Empezar el simulacro final (3 horas)',
     fsNote: 'La nota sobre 10 es la del caso: sus preguntas suman 10 puntos, las teóricas incluidas. Salir del caso antes de entregar cancela el simulacro.',
     cancelled: 'Simulacro cancelado: no se ha guardado nada de él.',
     simP1: 'Simulacro final, Parte 1 de 2: test de teoría', simP2: function (n) { return 'Simulacro final: ' + n; },
@@ -121,7 +121,7 @@
     startRand: '▶ Start: a random case',
     startAll: function (n, sh) { return '▶ Start: ' + pl(n, 'question', 'questions') + (sh ? ' at random from the whole bank' : ' from the whole bank, in order'); },
     noMatch: 'No question matches these choices.', noWrong: ' You have no mistakes left here: remove the “My mistakes” filter.',
-    finBox: '<b>Final simulation</b>: a 15-minute theory test, then one full case in 3 hours, marked out of 10.', finGo: '🎓 Open the final simulation →',
+    finBox: '<b>Final simulation</b>: one full case in 3 hours, like the exam, marked out of 10.', finGo: '🎓 Open the final simulation →',
     progH: 'Your progress', tiles: ['Runs', 'Average', 'Best', 'Right last time', 'To retry'],
     missH: 'Questions you miss most', missN: function (a, b) { return 'missed ' + a + ' of ' + b; }, retryN: function (n) { return 'Retry these ' + n; },
     runsH: function (n) { return 'Previous runs (' + n + ')'; }, th: ['When', 'Questions', 'Mode', 'Score', 'Right', 'Time'], best: 'best ',
@@ -133,7 +133,7 @@
     p1: ['10 choice questions: the study sheet (which tool answers which question, definitions, phases) and the theory questions of the cases.', 'Right = full points, wrong or blank = 0.', 'No hints and no answer key until you submit.'],
     p2t: '3 hours', p2h: 'The case',
     p2: ['One full case you did not get in your last simulation: the narrative, the exhibits and 6 to 9 questions worth 10 points.', 'Write each answer; when you submit (or time runs out), mark each one against the model answer: full, half or none of its points.'],
-    fsStart: '▶ Start the final simulation (15 minutes + 3 hours)',
+    fsStart: '▶ Start the final simulation (3 hours)',
     fsNote: 'The mark out of 10 is the case mark: its questions add up to 10 points, the theory ones included. Leaving the case before you submit cancels the simulation.',
     cancelled: 'Simulation cancelled: nothing from it was saved.',
     simP1: 'Final simulation, Part 1 of 2: theory test', simP2: function (n) { return 'Final simulation: ' + n; },
@@ -944,10 +944,12 @@
     f.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'; if (h) h.insertBefore(f, a);
   });
   box.classList.add('js');
-  box.insertAdjacentHTML('beforeend', '<button type="button" class="sh-a sh-p" aria-label="' + L.prev + '">‹</button><button type="button" class="sh-a sh-nx" aria-label="' + L.next + '">›</button><div class="sh-nav"></div>');
-  var nav = box.querySelector('.sh-nav');
-  // the current slide's name sits just under the slide, outside its box; the hover bar inside keeps only the dots (Daniel)
-  box.insertAdjacentHTML('afterend', '<p class="sh-cap" aria-live="polite"></p>'); var cap = box.nextElementSibling;
+  box.insertAdjacentHTML('beforeend', '<button type="button" class="sh-a sh-p" aria-label="' + L.prev + '">‹</button><button type="button" class="sh-a sh-nx" aria-label="' + L.next + '">›</button>');
+  // under the slide, outside its box: the dots, always shown, then the slide's name (Daniel)
+  box.insertAdjacentHTML('afterend', '<div class="sh-under"><div class="sh-nav"></div><p class="sh-cap" aria-live="polite"></p></div>');
+  var under = box.nextElementSibling, nav = under.querySelector('.sh-nav'), cap = under.querySelector('.sh-cap');
+  under.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !b.dataset.j) return; e.stopPropagation(); go(+b.dataset.j); });
+  under.addEventListener('mouseenter', function () { hot = true; }); under.addEventListener('mouseleave', function () { hot = false; });
   function go(k) {
     if (k < 0 || k >= cards.length) return; i = k;
     cards.forEach(function (c, j) { c.classList.toggle('on', j === i); });
