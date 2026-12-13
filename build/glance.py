@@ -141,23 +141,22 @@ def diamond(ks, label):
     s = Svg(W, H, label)
     cx, cy = W / 2, H / 2
     pos = [(8, cy - h / 2), (W - 8 - w, cy - h / 2), (cx - w / 2, H - 8 - h), (cx - w / 2, 8)]
-    c = [(x + w / 2, y + h / 2) for x, y in pos]
-    L, R, Bm, T = c
-    for a, b in ((T, L), (T, R), (Bm, L), (Bm, R)):
-        s.line(a[0], a[1], b[0], b[1], color="line", sw=1.6)
-    s.line(L[0], L[1], R[0], R[1], color="line", sw=1, dash=True)
-    s.line(T[0], T[1], Bm[0], Bm[1], color="line", sw=1, dash=True)
+    def link(p, pw, ph, q, qw, qh, **kw):
+        """An arrow from box p to box q, border to border, with a small gap at each end."""
+        sx, sy = _edge(p[0] - 4, p[1] - 4, pw + 8, ph + 8, q[0] + qw / 2, q[1] + qh / 2)
+        ex, ey = _edge(q[0] - 4, q[1] - 4, qw + 8, qh + 8, p[0] + pw / 2, p[1] + ph / 2)
+        s.arrow(sx, sy, ex, ey, color="muted", **kw)
+    for i, j in ((3, 0), (3, 1), (2, 0), (2, 1)):  # the four determinants feed each other round the rhombus
+        link(pos[i], w, h, pos[j], w, h, sw=1.4, head="both")
     for i, ((x, y), k) in enumerate(zip(pos, core)):
         _tile(s, x, y, w, h, k, _tone(i))
     ow = 150
-    for j, k in enumerate(out):
+    for j, k in enumerate(out):  # government and chance act from outside, on the two determinants nearest them
         oh = max(_need(ow, k["t"], k.get("n")), 46)
         x, y = (8, 8) if j == 0 else (W - 8 - ow, H - 8 - oh)
         _tile(s, x, y, ow, oh, k, "grey", dash=True)
-        a, b = (T, L) if j == 0 else (Bm, R)
-        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        sx, sy = _edge(x, y, ow, oh, mx, my)
-        s.arrow(sx, sy, mx + (6 if j == 0 else -6), my + (6 if j == 0 else -6), color="muted", sw=1.2, dash=True)
+        for t in ((3, 0) if j == 0 else (2, 1)):
+            link((x, y), ow, oh, pos[t], w, h, sw=1.2, dash=True)
     return s
 
 
@@ -208,6 +207,17 @@ def cycle(ks, label):
 SHAPES = {"grid": grid, "flow": flow, "stack": stack, "matrix": matrix, "diamond": diamond, "star": star, "cycle": cycle}
 
 
+def _mini(lay, ks, title):
+    """The same shape with the point titles only, in a larger type: readable as a thumbnail."""
+    global TS
+    ts0, TS = TS, 25
+    try:
+        return SHAPES[lay]([{"t": k["t"], "n": "", "i": j} for j, k in enumerate(ks)], title).render()
+    finally:
+        TS = ts0
+
+
+MINI = {}   # step id -> the title-only schema
 PTS = {}    # "<step>-sum" -> [(point title, tone)] in tile order
 TOOLS = {}  # step id -> the framework node's title and note
 
@@ -216,7 +226,7 @@ def collect(fw, lang):
     """{"<step>-sum": (title, svg)} for every framework node with a layout tag that opens a theory step (its first slide is
     the step's main figure). The summary becomes that node's first slide on the map and tops the step in the theory."""
     out = {}
-    PTS.clear(); TOOLS.clear()
+    PTS.clear(); TOOLS.clear(); MINI.clear()
     lab = "at a glance" if lang == "en" else "de un vistazo"
 
     def walk(node):
@@ -228,6 +238,7 @@ def collect(fw, lang):
             out[fid] = (title, SHAPES[node["lay"]](ks, title).render())
             PTS[fid] = [(k["t"], k.get("tone", "blue")) for k in ks]
             TOOLS[g] = {"t": node["t"], "n": node.get("n", "")}
+            MINI[g] = _mini(node["lay"], node["k"], title)
             node["gs"] = [fid] + (node.get("gs") or [g])
         for c in node.get("k", []):
             walk(c)

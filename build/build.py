@@ -305,8 +305,14 @@ def toc_html(units, cases_toc, fw_toc=""):
 
 
 # ---------------------------------------------------------------- summary
-# schemas about doing the exam case itself (reading the exhibits, writing the answer), not tools to apply in it
-TOOLS_SKIP = {"u1-exhibits", "u1-answer"}
+# the case tools are the course's own frameworks (units 2-4 and 6-10): not the case method (1), the numbers (5),
+# the industries (11) or the case templates (12), nor market sizing, which the course does not teach
+TOOL_UNITS = {2, 3, 4, 6, 7, 8, 9, 10}
+TOOLS_SKIP = {"u3-sizing"}
+
+
+def is_tool(st, u):
+    return u.N in TOOL_UNITS and st["id"] not in TOOLS_SKIP and st["id"] + "-sum" in GLANCE and bool(st.get("fig"))
 
 
 def tools_tree(units):
@@ -316,9 +322,9 @@ def tools_tree(units):
         ks = []
         for ch in u.CHAPTERS:
             for st in ch["steps"]:
-                if st["id"] + "-sum" in GLANCE and st["id"] not in TOOLS_SKIP:
+                if is_tool(st, u):
                     tl = glance.TOOLS.get(st["id"], {})
-                    ks.append({"t": fwmap._plain(tl.get("t") or st["title"]), "g": st["id"] + "-sum", "a": st["id"]})
+                    ks.append({"t": fwmap._plain(tl.get("t") or st["title"]), "g": st["id"] + "-f1", "a": st["id"]})
         if ks:
             us.append({"t": "%s %d: %s" % (T("unit"), u.N, fwmap._plain(u.SHORT)), "a": "unit-%d" % u.N, "k": ks})
     for i, x in enumerate(us):
@@ -329,13 +335,16 @@ def tools_tree(units):
 
 def summary_html(units):
     o = ['<section class="cheat" id="cheat-summary"><h1>%s</h1><p class="sub">%s</p>' % (T("sm_h"), T("sm_sub"))]
-    tools = [(st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"] if st["id"] + "-sum" in GLANCE and st["id"] not in TOOLS_SKIP]
+    tools = [(st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"] if is_tool(st, u)]
     if tools:
         o.append('<h2 class="sm-cards-h" id="sm-tools-h">%s</h2><div class="sm-tools sm-show" id="sm-tools" tabindex="-1"><div class="sm-grid">' % T("sm_tools"))
         for st, u in tools:
             gt = glance.TOOLS.get(st["id"], {}).get("t") or strip_tags(st["title"])
-            o.append('<div class="sm-card tool" data-u="%d" data-us="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4><figure class="fig-box glance">%s</figure></div>' % (
-                u.N, html.escape(fwmap._plain(u.SHORT), quote=True), u.N, gt, st["id"], T("open_step"), svg_copy(GLANCE[st["id"] + "-sum"][1])))
+            sub = re.sub(r"^(El marco|The framework)\s*:\s*", "", strip_tags(st.get("ft") or ""))
+            sub = sub[:1].upper() + sub[1:]
+            o.append('<div class="sm-card tool" data-u="%d" data-us="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<figure class="fig-box">%s</figure></div>' % (
+                u.N, html.escape(fwmap._plain(u.SHORT), quote=True), u.N, gt, st["id"], T("open_step"),
+                '<p class="sm-tsub">%s</p>' % strip_refs(sub) if sub else "", svg_copy(st["fig"])))
         o.append("</div></div>")
     o.append(sheet.html(units))
     o.append('<h2 class="sm-cards-h" id="sm-cards">%s</h2>' % T("sm_cards"))
@@ -351,8 +360,8 @@ def summary_html(units):
         for ci, ch in enumerate(u.CHAPTERS, 1):
             for si, st in enumerate(ch["steps"], 1):
                 # the card shows the framework at a glance when the map draws one (the same picture as the map and the theory)
-                gl = GLANCE.get(st["id"] + "-sum")
-                fig = gl[1] if gl else (st.get("sm_fig") or st.get("fig"))
+                gl = None
+                fig = st.get("sm_fig") or st.get("fig")
                 cap = "" if gl else strip_refs(st.get("sm_cap", st.get("cap", "")))
                 o.append('<div class="sm-card"><h4><span class="n">%d.%d.%d</span>%s<a href="#%s" title="%s">↗</a></h4>' % (
                     n, ci, si, st.get("sm_title", strip_tags(st["title"])), st["id"], T("open_step")))
@@ -518,10 +527,12 @@ def landing(units, cases, fw):
              '<span class="lc-stats"><span><b>%d</b>%s</span><span><b>%d</b>%s</span><span><b>%d</b>%s</span></span><span class="lc-go">%s</span></a>'
              % (T("views").split("|")[3], T("land_qz_h"), T("land_qz_t"), len(cases), T("land_qz_cases"), nq, T("land_qz_qs"), len(units), T("land_qz_units"), T("land_qz_go")))
     if GLANCE:
-        th = GLANCE.get("u3-five-forces-sum") or next(iter(GLANCE.values()))
-        o.append('<a class="land-c lc-tools" href="#sm-tools-h"><b>%s</b>'
-                 '<span class="lc-thumb">%s</span><span class="lc-go">%s</span></a>' % (
-                     T("land_tools_h"), svg_copy(th[1]), T("land_tools_go")))
+        pick = [g for g in ("u3-five-forces", "u3-pestel", "u3-diamond", "u4-bcg", "u7-ansoff", "u4-value-chain") if g in glance.MINI]
+        o.append('<a class="land-c lc-tools" href="#sm-tools-h"><span class="lc-head"><b>%s</b><span class="lc-go">%s</span></span>'
+                 '<span class="lc-minis">%s</span></a>' % (
+                     T("land_tools_h"), T("land_tools_go"),
+                     "".join('<span class="lc-mini"><span class="lc-mf">%s</span><span class="lc-mt">%s</span></span>'
+                             % (svg_copy(glance.MINI[g]), fwmap._plain(glance.TOOLS[g]["t"])) for g in pick)))
     o.append("</nav>")
     return "".join(o)
 

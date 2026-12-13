@@ -760,6 +760,7 @@
     var h = c.querySelector('h4').cloneNode(true), a = h.querySelector('a');
     if (a) { a.className = 'dk-open'; a.textContent = L.open + ' ↗'; a.removeAttribute('title'); }
     s.appendChild(h);
+    var sub = c.querySelector('p.sm-tsub'); if (sub) s.appendChild(sub.cloneNode(true));
     var f = c.querySelector('figure');
     if (f) {  // a copy with its own ids, so arrowheads and gradients resolve inside the deck
       var h = f.outerHTML, ids = [], n = ++uid;
@@ -787,6 +788,7 @@
     if (!deck) build();
     var box = c.closest('#sm-tools');  // the schemas step among themselves, the unit cards among theirs
     cards = Array.prototype.slice.call(document.querySelectorAll(box ? '#sm-tools .sm-card' : '#cheat-summary .sm-card:not(.tool)'));
+    deck.classList.toggle('dk-tools', !!box);
     deck.classList.add('on'); document.documentElement.classList.add('dk-lock');
     go(Math.max(0, cards.indexOf(c)));
     try { if (deck.requestFullscreen) deck.requestFullscreen().catch(function () {}); } catch (e) {}
@@ -853,7 +855,7 @@
    a bubble at the bottom (on hover) jumps between units and between the tools of the unit in view */
 (function () {
   var ES = document.documentElement.lang === 'es';
-  var L = ES ? { prev: 'Anterior', next: 'Siguiente', fs: 'Pantalla completa' } : { prev: 'Previous', next: 'Next', fs: 'Full screen' };
+  var L = ES ? { prev: 'Anterior', next: 'Siguiente', fs: 'Pantalla completa', unit: 'Unidad' } : { prev: 'Previous', next: 'Next', fs: 'Full screen', unit: 'Unit' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
   function sec(c) {
     if (c.dataset.u) return { k: 'u' + c.dataset.u, n: c.dataset.u, name: c.dataset.us || '' };
@@ -867,7 +869,7 @@
       var S = [], by = {}, of = [];
       cards.forEach(function (c, j) { var s = sec(c); if (!(s.k in by)) { by[s.k] = S.length; s.first = j; S.push(s); } of.push(by[s.k]); });
       nav.innerHTML = '<div class="nv-dots">' + cards.map(function (c, j) { var t = esc(title(c)); return '<button type="button" class="nv-d" data-j="' + j + '" data-s="' + of[j] + '" title="' + t + '" aria-label="' + t + '"></button>'; }).join('') + '</div>' +
-        '<div class="nv-chips">' + S.map(function (s, k) { return '<button type="button" class="nv-c" data-j="' + s.first + '" data-s="' + k + '" title="' + esc(s.name) + '"><b>' + esc(s.n) + '</b><span>' + esc(s.name) + '</span></button>'; }).join('') + '</div>';
+        '<div class="nv-chips">' + S.map(function (s, k) { return '<button type="button" class="nv-c" data-j="' + s.first + '" data-s="' + k + '" title="' + esc(s.n + ' ' + s.name) + '"><span>' + L.unit + '</span><b>' + esc(s.n) + '</b></button>'; }).join('') + '</div>';
       nav.dataset.k = key; nav._of = of;
     }
     var cur = nav._of[i];
@@ -880,10 +882,11 @@
   cards.forEach(function (c, j) {  // each slide carries its number
     var h = c.querySelector('h4'), a = h && h.querySelector('a'), k = document.createElement('span');
     k.className = 'sh-k'; k.textContent = (j + 1) + ' / ' + cards.length; if (h) h.insertBefore(k, a);
+    var f = document.createElement('button'); f.type = 'button'; f.className = 'sh-fs'; f.title = L.fs; f.setAttribute('aria-label', L.fs);
+    f.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'; if (h) h.insertBefore(f, a);
   });
   box.classList.add('js');
-  box.insertAdjacentHTML('beforeend', '<button type="button" class="sh-a sh-p" aria-label="' + L.prev + '">‹</button><button type="button" class="sh-a sh-nx" aria-label="' + L.next + '">›</button>' +
-    '<button type="button" class="sh-fs" title="' + L.fs + '" aria-label="' + L.fs + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="sh-nav"></div>');
+  box.insertAdjacentHTML('beforeend', '<button type="button" class="sh-a sh-p" aria-label="' + L.prev + '">‹</button><button type="button" class="sh-a sh-nx" aria-label="' + L.next + '">›</button><div class="sh-nav"></div>');
   var nav = box.querySelector('.sh-nav');
   function go(k) {
     if (k < 0 || k >= cards.length) return; i = k;
@@ -894,6 +897,7 @@
   window.__smShow = function (c) { var k = cards.indexOf(c); if (k >= 0) go(k); };
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !box.contains(b)) return;
+    e.stopPropagation();  // the card's own click (open the deck) must not fire as well
     if (b.classList.contains('sh-p')) go(i - 1);
     else if (b.classList.contains('sh-nx')) go(i + 1);
     else if (b.classList.contains('sh-fs')) { if (window.__smDeck) window.__smDeck(cards[i]); }

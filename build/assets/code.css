@@ -377,12 +377,16 @@ section.part details.pt.flash { animation: pt-flash 1s ease-out; }
 #sm-deck .dk-slide.notext figure svg { max-height: 100%; width: auto; max-width: 100%; margin: 0 auto; }
 /* intro: a wide door to the case tools, with four schemas as thumbnails */
 .lc-tools { --lb: #f4f6fb; --ll: #d9dfeb; --la: #8592ad; }
-nav.land a.land-c.lc-tools { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto 1fr auto; column-gap: 26px; min-height: 280px; }
-nav.land a.land-c.lc-tools > b { grid-column: 1; grid-row: 1; font-size: 26px; }
-nav.land a.land-c.lc-tools > .lc-go { grid-column: 1; grid-row: 3; }
-nav.land a.land-c.lc-tools .lc-thumb { grid-column: 2; grid-row: 1 / -1; align-self: center; background: #fff; border: 1px solid #e1e7f3; border-radius: 12px; padding: 10px; }
-nav.land a.land-c.lc-tools .lc-thumb svg { width: 100%; height: auto; max-height: 300px; display: block; }
-@media (max-width: 760px) { nav.land a.land-c.lc-tools { grid-template-columns: minmax(0, 1fr); } nav.land a.land-c.lc-tools .lc-thumb { grid-column: 1; grid-row: 2; margin: 8px 0; } nav.land a.land-c.lc-tools > .lc-go { grid-row: 3; } }
+nav.land a.land-c.lc-tools { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+nav.land a.land-c.lc-tools .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+nav.land a.land-c.lc-tools .lc-head b { font: 700 26px/1.2 var(--font-display); color: var(--fg); }
+nav.land a.land-c.lc-tools .lc-head .lc-go { margin: 0; align-self: center; }
+nav.land a.land-c.lc-tools .lc-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+nav.land a.land-c.lc-tools .lc-mini { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e1e7f3; border-radius: 12px; padding: 10px 10px 9px; }
+nav.land a.land-c.lc-tools .lc-mf { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+nav.land a.land-c.lc-tools .lc-mf svg { width: 100%; height: auto; max-height: 210px; display: block; }
+nav.land a.land-c.lc-tools .lc-mt { font: 700 13.5px var(--font-body); color: #2b3443; text-align: center; }
+@media (max-width: 760px) { nav.land a.land-c.lc-tools .lc-minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } nav.land a.land-c.lc-tools .lc-head { flex-direction: column; align-items: flex-start; } }
 
 /* map: view controls as icons, bottom left; the hint line moves to their right */
 #fw-stage .fw-tools { position: absolute; left: 14px; bottom: 12px; z-index: 6; display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; box-shadow: 0 2px 10px rgba(20, 30, 50, .08); }
@@ -413,16 +417,12 @@ nav.land a.land-c.lc-tools .lc-thumb svg { width: 100%; height: auto; max-height
 #cheat-summary .sm-show.js .sm-card.tool.on h4 { flex: none; font-size: 20px; gap: 10px; margin: 0 0 8px; }
 #cheat-summary .sm-show.js .sm-card.tool.on h4 .n { font-size: 15px; }
 #cheat-summary .sm-card.tool h4 .sh-k { margin-left: auto; font: 600 12.5px var(--font-body); color: #7a8496; font-variant-numeric: tabular-nums; }
-#cheat-summary .sm-card.tool h4 .sh-k + a { margin-left: 14px; }
 #cheat-summary .sm-show.js .sm-card.tool.on figure { flex: 1; min-height: 0; margin: 0; padding: 0 0 54px; border: 0; background: none; display: flex; align-items: center; justify-content: center; }
 #cheat-summary .sm-show.js .sm-card.tool.on figure svg { width: 100%; height: 100%; max-height: 100%; }
 #cheat-summary .sm-show .sh-a { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: #3c4656; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(20, 30, 50, .08); }
 #cheat-summary .sm-show .sh-a:hover:not(:disabled) { color: var(--accent); border-color: #9db4ec; }
 #cheat-summary .sm-show .sh-a:disabled { opacity: .3; cursor: default; }
 #cheat-summary .sm-show .sh-p { left: 0; } #cheat-summary .sm-show .sh-nx { right: 0; }
-#cheat-summary .sm-show .sh-fs { position: absolute; top: -46px; right: 58px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #3c4656; cursor: pointer; padding: 0; }
-#cheat-summary .sm-show .sh-fs:hover { color: var(--accent); border-color: #9db4ec; }
-#cheat-summary .sm-show .sh-fs svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #cheat-summary .sm-show .sh-nav { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 6px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 2; }
 #cheat-summary .sm-show:hover .sh-nav, #cheat-summary .sm-show:focus-within .sh-nav { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 /* the section bubble, shared by the slide show and the full-screen deck: one row of units, the active one spelled out, and its tools as dots */
@@ -436,10 +436,10 @@ nav.land a.land-c.lc-tools .lc-thumb svg { width: 100%; height: auto; max-height
 .nv-chips { display: flex; gap: 1px; flex-wrap: nowrap; }
 .nv-c { display: inline-flex; align-items: center; border: 0; background: transparent; border-radius: 999px; padding: 3px 8px; font: 600 12px/1.4 var(--font-body); color: #5a6475; cursor: pointer; white-space: nowrap; transition: background-color .3s ease, color .3s ease; }
 .nv-c b { font-variant-numeric: tabular-nums; font-weight: 600; }
-.nv-c span { max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; transition: max-width .35s ease, margin-left .35s ease, opacity .3s ease; }
+.nv-c span { max-width: 0; margin-right: 0; opacity: 0; overflow: hidden; transition: max-width .35s ease, margin-right .35s ease, opacity .3s ease; }
 .nv-c:hover { color: var(--accent); background: rgba(47, 91, 211, .07); }
 .nv-c.on, .nv-c.on:hover { background: var(--accent); color: #fff; }
-.nv-c.on span { max-width: 240px; margin-left: 6px; opacity: 1; }
+.nv-c.on span { max-width: 90px; margin-right: 5px; opacity: 1; }
 #cheat-summary .sm-show .sh-nav { transition: opacity .3s ease, transform .3s ease; }
 #sm-deck .dk-nav { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 10px); opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease; z-index: 3; background: rgba(30, 38, 54, .78); border-color: rgba(255, 255, 255, .08); box-shadow: 0 8px 28px rgba(0, 0, 0, .3); }
 #sm-deck.nv-on .dk-nav, #sm-deck .dk-nav:focus-within { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
@@ -451,4 +451,34 @@ nav.land a.land-c.lc-tools .lc-thumb svg { width: 100%; height: auto; max-height
 @keyframes sh-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #cheat-summary .sm-show.js .sm-card.tool.on { animation: none; } .nv-d, .nv-c, .nv-c span { transition: none; } }
 #sm-deck .dk-slide h4 .sh-k { display: none; }
-@media (max-width: 760px) { #cheat-summary .sm-show.js { padding: 0 0 56px; } #cheat-summary .sm-show .sh-a { top: auto; bottom: 0; transform: none; } #cheat-summary .sm-show .sh-p { left: calc(50% - 52px); } #cheat-summary .sm-show .sh-nx { right: calc(50% - 52px); } #cheat-summary .sm-show .sh-fs { right: 0; } #cheat-summary .sm-show.js .sm-card.tool.on { height: 62vh; } #cheat-summary .sm-show.js .sm-card.tool.on figure { padding-bottom: 0; } #cheat-summary .sm-show .sh-nav { display: none; } }
+@media (max-width: 760px) { #cheat-summary .sm-show.js { padding: 0 0 56px; } #cheat-summary .sm-show .sh-a { top: auto; bottom: 0; transform: none; } #cheat-summary .sm-show .sh-p { left: calc(50% - 52px); } #cheat-summary .sm-show .sh-nx { right: calc(50% - 52px); } #cheat-summary .sm-show.js .sm-card.tool.on { height: 62vh; } #cheat-summary .sm-show.js .sm-card.tool.on figure { padding-bottom: 0; } #cheat-summary .sm-show .sh-nav { display: none; } }
+
+/* slide show: the full-screen button in the slide's header, between its number and the theory link */
+#cheat-summary .sm-card.tool h4 .sh-fs { margin-left: 12px; width: 30px; height: 30px; flex: none; align-self: center; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #4b5566; cursor: pointer; padding: 0; }
+#cheat-summary .sm-card.tool h4 .sh-fs:hover { color: var(--accent); border-color: #9db4ec; }
+#cheat-summary .sm-card.tool h4 .sh-fs svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#cheat-summary .sm-card.tool h4 .sh-fs + a { margin-left: 10px; align-self: center; }
+#sm-deck .dk-slide h4 .sh-fs { display: none; }
+/* full screen, the tools: a plain white screen, the schema as large as it fits */
+#sm-deck.dk-tools { background: #fff; color: #1f2733; }
+#sm-deck.dk-tools .dk-top { color: #4b5566; }
+#sm-deck.dk-tools .dk-n { color: #8a93a3; }
+#sm-deck.dk-tools .dk-x, #sm-deck.dk-tools .dk-a { background: #f1f3f7; color: #3c4656; }
+#sm-deck.dk-tools .dk-x:hover, #sm-deck.dk-tools .dk-a:hover:not(:disabled) { background: #e3e8f0; }
+#sm-deck.dk-tools .dk-bar { background: #eef1f6; }
+#sm-deck.dk-tools .dk-bar span { background: var(--accent); }
+#sm-deck.dk-tools .dk-stage { top: 52px; bottom: 10px; left: 72px; right: 72px; }
+#sm-deck.dk-tools .dk-slide { width: 100%; height: 100%; aspect-ratio: auto; max-height: none; background: none; border-radius: 0; box-shadow: none; padding: 4px 0 52px; grid-template-columns: 1fr; gap: 1.2cqw; }
+#sm-deck.dk-tools .dk-slide h4 { font-size: 2cqw; border-bottom: 0; padding-bottom: 0; }
+#sm-deck.dk-tools .dk-slide h4 .n { font-size: 1.4cqw; }
+#sm-deck.dk-tools .dk-slide figure { height: 100%; }
+#sm-deck.dk-tools .dk-slide figure svg, #sm-deck.dk-tools .dk-slide.notext figure svg { width: 100%; height: 100%; max-height: none; margin: 0; }
+#sm-deck.dk-tools .dk-nav { background: rgba(255, 255, 255, .88); border-color: rgba(20, 30, 50, .08); box-shadow: 0 6px 24px rgba(20, 30, 50, .12); }
+#sm-deck.dk-tools .nv-c { color: #5a6475; } #sm-deck.dk-tools .nv-c:hover { background: rgba(47, 91, 211, .07); color: var(--accent); }
+#sm-deck.dk-tools .nv-c.on { background: var(--accent); color: #fff; }
+#sm-deck.dk-tools .nv-d { background: #cfd6e3; } #sm-deck.dk-tools .nv-d:hover { background: #9fb2da; } #sm-deck.dk-tools .nv-d.on { background: var(--accent); }
+
+/* tool slides: the framework's own figure, with a one-line subtitle */
+#cheat-summary .sm-card.tool .sm-tsub { margin: -2px 0 6px; font-size: 14px; color: #5b6578; flex: none; }
+#sm-deck .dk-slide .sm-tsub { margin: 0; font-size: 1.3cqw; color: #5b6578; grid-column: 1 / -1; }
+#sm-deck.dk-tools .dk-slide { grid-template-rows: auto auto minmax(0, 1fr); }
