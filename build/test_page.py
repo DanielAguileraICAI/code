@@ -304,7 +304,7 @@ function phase2(){
     if(badm.length) F(m+' map: pictures reference missing markers: '+badm.slice(0,5).join(', '));
     var gs={}; N.forEach(function(n){ if(n.g){ gs[n.g]=(gs[n.g]||0)+1; if(!document.getElementById(n.g)) F(m+' map: links a missing step '+n.g); } });
     var rep=Object.keys(gs).filter(function(g){return gs[g]>1;}); if(rep.length) F(m+' map: the same diagram appears more than once: '+rep.join(', '));
-    document.querySelector('#fw-bar [data-fw="reset"]').click();
+    document.querySelector('#cheat-frame [data-fw="reset"]').click();
   });
   window.__fw.search('VRIO'); if(!document.querySelector('#fw-vp .fn.cur')) F('map search did not find VRIO');
   var N=window.__fw.nodes(), withFig=N.filter(function(n){ return n.g && document.getElementById(n.g); });

@@ -730,14 +730,17 @@
 /* summary: a card opens a full-screen deck of every card, stepped with arrows, buttons or a swipe */
 (function () {
   var ES = document.documentElement.lang === 'es';
-  var L = ES ? { prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', open: 'Ver en la teoría' } : { prev: 'Previous', next: 'Next', close: 'Close', open: 'Open in the theory' };
-  var deck, stage, cnt, unit, bar, cards = [], i = 0, uid = 0;
+  var L = ES ? { prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', open: 'Ver en la teoría', unit: 'Unidad' } : { prev: 'Previous', next: 'Next', close: 'Close', open: 'Open in the theory', unit: 'Unit' };
+  var deck, stage, cnt, unit, bar, nav, cards = [], i = 0, uid = 0;
   function build() {
     deck = document.createElement('div'); deck.id = 'sm-deck'; deck.setAttribute('role', 'dialog'); deck.setAttribute('aria-modal', 'true');
     deck.innerHTML = '<div class="dk-top"><span class="dk-unit"></span><span class="dk-n"></span><button type="button" class="dk-x" aria-label="' + L.close + '">×</button></div>' +
       '<button type="button" class="dk-a dk-p" aria-label="' + L.prev + '">‹</button><div class="dk-stage"></div><button type="button" class="dk-a dk-nx" aria-label="' + L.next + '">›</button>' +
-      '<div class="dk-bar"><span></span></div>';
+      '<div class="dk-bar"><span></span></div><div class="dk-nav"></div>';
     document.body.appendChild(deck);
+    nav = deck.querySelector('.dk-nav');
+    nav.addEventListener('click', function (e) { var b = e.target.closest('button[data-j]'); if (b) go(+b.dataset.j); });
+    deck.addEventListener('mousemove', function (e) { deck.classList.toggle('nv-on', e.clientY > window.innerHeight - 150 || !!e.target.closest('.dk-nav')); });  // the bubble shows near the bottom edge
     stage = deck.querySelector('.dk-stage'); cnt = deck.querySelector('.dk-n'); unit = deck.querySelector('.dk-unit'); bar = deck.querySelector('.dk-bar span');
     deck.querySelector('.dk-x').onclick = close;
     deck.querySelector('.dk-p').onclick = function () { go(i - 1); };
@@ -773,8 +776,10 @@
     if (k < 0 || k >= cards.length) return;
     i = k; stage.innerHTML = ''; stage.appendChild(slide(cards[i]));
     var u = cards[i].closest('.sm-unit'), uh = u && u.querySelector('h2');
-    unit.textContent = uh ? uh.textContent : '';
+    var cd = cards[i].dataset;
+    unit.textContent = uh ? uh.textContent : cd.u ? L.unit + ' ' + cd.u + ': ' + (cd.us || '') : '';
     cnt.textContent = (i + 1) + ' / ' + cards.length;
+    if (window.__smNav) window.__smNav(nav, cards, i);
     bar.style.width = (100 * (i + 1) / cards.length) + '%';
     deck.querySelector('.dk-p').disabled = i === 0; deck.querySelector('.dk-nx').disabled = i === cards.length - 1;
   }
@@ -789,8 +794,11 @@
   function close() {
     deck.classList.remove('on'); document.documentElement.classList.remove('dk-lock');
     if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
-    var c = cards[i]; if (c) c.scrollIntoView({ block: 'center' });
+    var c = cards[i]; if (!c) return;
+    var sh = c.closest('#sm-tools');
+    if (sh && window.__smShow) { window.__smShow(c); sh.scrollIntoView({ block: 'center' }); } else c.scrollIntoView({ block: 'center' });
   }
+  window.__smDeck = function (c) { open(c); };
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('#cheat-summary .sm-card');
     if (!c || e.target.closest('a')) return;
@@ -827,4 +835,84 @@
     try { localStorage.setItem('codeMap', a.dataset.map); } catch (x) {}
     setTimeout(function () { if (window.__fw) { window.__fw.ensure(); window.__fw.use(a.dataset.map); } }, 60);
   }, true);
+})();
+
+/* framework view: the map bar sits top left, centred on the menu's line (wide screens only) */
+(function () {
+  function place() {
+    var b = document.getElementById('fw-bar'), v = document.getElementById('view-switch'); if (!b || !v) return;
+    if (window.innerWidth > 980 && v.offsetHeight) { var r = v.getBoundingClientRect(); b.style.top = Math.round(r.top + (r.height - b.offsetHeight) / 2) + 'px'; }
+    else b.style.top = '';
+  }
+  window.addEventListener('resize', place);
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(place, 0); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+
+/* summary: the case tools as a slide show, one schema at a time, centred on the screen;
+   a bubble at the bottom (on hover) jumps between units and between the tools of the unit in view */
+(function () {
+  var ES = document.documentElement.lang === 'es';
+  var L = ES ? { prev: 'Anterior', next: 'Siguiente', fs: 'Pantalla completa' } : { prev: 'Previous', next: 'Next', fs: 'Full screen' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+  function sec(c) {
+    if (c.dataset.u) return { k: 'u' + c.dataset.u, n: c.dataset.u, name: c.dataset.us || '' };
+    var u = c.closest('.sm-unit'), h = u && u.querySelector('h2'), t = h ? h.textContent : '', m = t.match(/(\d+):\s*(.*)$/);
+    return { k: u ? u.id : '', n: m ? m[1] : '', name: m ? m[2] : t };
+  }
+  function title(c) { var h = c.querySelector('h4'); if (!h) return ''; h = h.cloneNode(true); h.querySelectorAll('.n, .sh-k, a').forEach(function (x) { x.remove(); }); return h.textContent.trim(); }
+  window.__smNav = function (nav, cards, i) {
+    var key = cards.length + ':' + (cards[0] && cards[0].dataset.u ? 't' : 'u');
+    if (nav.dataset.k !== key) {
+      var S = [], by = {}, of = [];
+      cards.forEach(function (c, j) { var s = sec(c); if (!(s.k in by)) { by[s.k] = S.length; s.first = j; S.push(s); } of.push(by[s.k]); });
+      nav.innerHTML = '<div class="nv-dots">' + cards.map(function (c, j) { var t = esc(title(c)); return '<button type="button" class="nv-d" data-j="' + j + '" data-s="' + of[j] + '" title="' + t + '" aria-label="' + t + '"></button>'; }).join('') + '</div>' +
+        '<div class="nv-chips">' + S.map(function (s, k) { return '<button type="button" class="nv-c" data-j="' + s.first + '" data-s="' + k + '" title="' + esc(s.name) + '"><b>' + esc(s.n) + '</b><span>' + esc(s.name) + '</span></button>'; }).join('') + '</div>';
+      nav.dataset.k = key; nav._of = of;
+    }
+    var cur = nav._of[i];
+    nav.querySelectorAll('.nv-c').forEach(function (c) { c.classList.toggle('on', +c.dataset.s === cur); });
+    nav.querySelectorAll('.nv-d').forEach(function (d) { d.hidden = +d.dataset.s !== cur; d.classList.toggle('on', +d.dataset.j === i); });
+  };
+  var box = document.getElementById('sm-tools'); if (!box) return;
+  var cards = Array.prototype.slice.call(box.querySelectorAll('.sm-card.tool')); if (!cards.length) return;
+  var i = 0, hot = false;
+  cards.forEach(function (c, j) {  // each slide carries its number
+    var h = c.querySelector('h4'), a = h && h.querySelector('a'), k = document.createElement('span');
+    k.className = 'sh-k'; k.textContent = (j + 1) + ' / ' + cards.length; if (h) h.insertBefore(k, a);
+  });
+  box.classList.add('js');
+  box.insertAdjacentHTML('beforeend', '<button type="button" class="sh-a sh-p" aria-label="' + L.prev + '">‹</button><button type="button" class="sh-a sh-nx" aria-label="' + L.next + '">›</button>' +
+    '<button type="button" class="sh-fs" title="' + L.fs + '" aria-label="' + L.fs + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="sh-nav"></div>');
+  var nav = box.querySelector('.sh-nav');
+  function go(k) {
+    if (k < 0 || k >= cards.length) return; i = k;
+    cards.forEach(function (c, j) { c.classList.toggle('on', j === i); });
+    window.__smNav(nav, cards, i);
+    box.querySelector('.sh-p').disabled = i === 0; box.querySelector('.sh-nx').disabled = i === cards.length - 1;
+  }
+  window.__smShow = function (c) { var k = cards.indexOf(c); if (k >= 0) go(k); };
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !box.contains(b)) return;
+    if (b.classList.contains('sh-p')) go(i - 1);
+    else if (b.classList.contains('sh-nx')) go(i + 1);
+    else if (b.classList.contains('sh-fs')) { if (window.__smDeck) window.__smDeck(cards[i]); }
+    else if (b.dataset.j) go(+b.dataset.j);
+  });
+  box.addEventListener('mouseenter', function () { hot = true; }); box.addEventListener('mouseleave', function () { hot = false; });
+  document.addEventListener('keydown', function (e) {
+    if (!(hot || box.contains(document.activeElement))) return;
+    var d = document.getElementById('sm-deck'); if (d && d.classList.contains('on')) return;
+    if (e.target.matches && e.target.matches('input, textarea')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+  });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+  // a link to the tools lands with the show in the middle of the screen
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#sm-tools-h"]'); if (!a) return;
+    setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 80);
+  });
+  go(0);
 })();

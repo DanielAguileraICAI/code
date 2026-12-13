@@ -185,6 +185,23 @@ def _json(tree):
     return json.dumps({k: v for k, v in tree.items() if k != "dups"}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+# the map's view controls: icon buttons in the bottom-left corner, each named by its tooltip
+_ICONS = {
+    "out": '<path d="M5 12h14"/>',
+    "in": '<path d="M12 5v14M5 12h14"/>',
+    "fit": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    "all": '<path d="M12 3v7M8.5 6.5 12 3l3.5 3.5M12 21v-7M8.5 17.5 12 21l3.5-3.5M4 12h16"/>',
+    "reset": '<path d="M12 3v6M8.5 5.5 12 9l3.5-3.5M12 21v-6M8.5 18.5 12 15l3.5 3.5M4 12h16"/>',
+}
+
+
+def _tools(b):
+    keys = ["out", "in", "fit", "all", "reset"]
+    return '<div class="fw-tools" role="toolbar">%s</div>' % "".join(
+        '<button type="button" data-fw="%s" title="%s" aria-label="%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></button>%s'
+        % (k, b[i], b[i], _ICONS[k], '<span class="fw-sep"></span>' if k == "in" else "") for i, k in enumerate(keys))
+
+
 def section(tree, utree, T, ttree=None):
     b = T("fw_btns").split("|")
     m = T("fw_maps").split("|")
@@ -194,14 +211,13 @@ def section(tree, utree, T, ttree=None):
         '<div id="fw-bar"><span class="fw-maps" role="group" aria-label="%s"><button type="button" data-map="case" aria-pressed="true">%s</button>'
         '<button type="button" data-map="unit" aria-pressed="false">%s</button><button type="button" data-map="tools" aria-pressed="false">%s</button></span>'
         '<input type="search" id="fw-q" placeholder="%s" aria-label="%s" autocomplete="off"><span id="fw-n"></span>'
-        '<span class="fw-zoom"><button type="button" data-fw="out" title="%s" aria-label="%s">−</button><button type="button" data-fw="in" title="%s" aria-label="%s">+</button>'
-        '<button type="button" data-fw="fit">%s</button><button type="button" data-fw="all">%s</button><button type="button" data-fw="reset">%s</button></span></div>'
+        '</div>'
         '<div id="fw-stage"><svg id="fw-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s"><g id="fw-vp"></g></svg>'
         '<a id="fw-go" href="#" hidden>%s</a>'
-        '<div id="fw-panel" aria-live="polite"></div><div id="fw-help">%s</div></div>'
+        '<div id="fw-panel" aria-live="polite"></div>%s<div id="fw-help">%s</div></div>'
         '<script type="application/json" id="fw-data">%s</script><script type="application/json" id="fw-data-unit">%s</script><script type="application/json" id="fw-data-tools">%s</script></section>'
         % (T("fw_open"), T("fw_of"), T("fw_none"), T("fw_go"), T("fw_h"), T("fw_maps_l"), m[0], m[1], m[2], T("fw_q"), T("fw_q"),
-           b[0], b[0], b[1], b[1], b[2], b[3], b[4], T("fw_h"), T("fw_go"), T("fw_help"), _json(tree), _json(utree), _json(ttree or {"t": "", "k": []})))
+           T("fw_h"), T("fw_go"), _tools(b), T("fw_help"), _json(tree), _json(utree), _json(ttree or {"t": "", "k": []})))
 
 
 def preview(T):

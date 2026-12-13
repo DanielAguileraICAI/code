@@ -44,7 +44,7 @@ UI = {
         views="Theory|Framework|Summary|Practice", remember="Remember.", hide_toc="Hide contents",
         fw_h="Framework: every way to analyse a case, on one map",
         fw_q="Search the map: VRIO, OEE, airlines…", fw_of="of", fw_none="no match", fw_open="Open the theory step",
-        fw_btns="Zoom out|Zoom in|Fit|Expand all|Collapse", fw_maps="Case analysis|By unit|Case tools", fw_maps_l="Map", fw_tools_root="The case tools at a glance", fw_tools_note="one schema per tool", sm_tools="Case tools", sm_tools_sub="Every case tool as one schema, no text. Click one to step through them full screen.", land_tools_k="Case tools", land_tools_h="The case tools at a glance", land_tools_t="%d tools, each as one schema: the shape of each framework, without the text.", land_tools_go="Open the case tools →",
+        fw_btns="Zoom out|Zoom in|Fit|Expand all|Collapse", fw_maps="Case analysis|By unit|Case tools", fw_maps_l="Map", fw_tools_root="Case tools", fw_tools_note="", sm_tools="Case tools", sm_tools_sub="Every case tool as one schema, no text. Click one to step through them full screen.", land_tools_k="Case tools", land_tools_h="Case tools", land_tools_t="%d tools, each as one schema: the shape of each framework, without the text.", land_tools_go="Open the case tools →",
         fw_go="↗ section", fw_unit_root="The course, unit by unit", fw_unit_note="every chapter with its picture and key points",
         fw_prev_h="One framework to rule them all", fw_prev_sub="",
         fw_prev_btn="Open the full-screen map →",
@@ -79,7 +79,7 @@ UI = {
         views="Teoría|Marco|Resumen|Práctica", remember="Recuerda.", hide_toc="Ocultar índice",
         fw_h="Marco: todas las formas de analizar un caso, en un mapa",
         fw_q="Busca en el mapa: VRIO, OEE, aerolíneas…", fw_of="de", fw_none="sin resultados", fw_open="Abrir el paso de teoría",
-        fw_btns="Alejar|Acercar|Encajar|Abrir todo|Plegar", fw_maps="Análisis del caso|Por unidad|Herramientas", fw_maps_l="Mapa", fw_tools_root="Las herramientas de un vistazo", fw_tools_note="un esquema por herramienta", sm_tools="Herramientas", sm_tools_sub="Cada herramienta en un esquema, sin texto. Pulsa uno para pasarlos a pantalla completa.", land_tools_k="Herramientas", land_tools_h="Las herramientas de un vistazo", land_tools_t="%d herramientas, cada una en un esquema: la forma de cada marco, sin el texto.", land_tools_go="Ver las herramientas →",
+        fw_btns="Alejar|Acercar|Encajar|Abrir todo|Plegar", fw_maps="Análisis del caso|Por unidad|Herramientas", fw_maps_l="Mapa", fw_tools_root="Herramientas", fw_tools_note="", sm_tools="Herramientas", sm_tools_sub="Cada herramienta en un esquema, sin texto. Pulsa uno para pasarlos a pantalla completa.", land_tools_k="Herramientas", land_tools_h="Herramientas", land_tools_t="%d herramientas, cada una en un esquema: la forma de cada marco, sin el texto.", land_tools_go="Ver las herramientas →",
         fw_go="↗ sección", fw_unit_root="El curso, unidad a unidad", fw_unit_note="cada capítulo con su dibujo y sus ideas clave",
         fw_prev_h="Un marco para dominarlos a todos", fw_prev_sub="",
         fw_prev_btn="Abrir el mapa a pantalla completa →",
@@ -305,6 +305,10 @@ def toc_html(units, cases_toc, fw_toc=""):
 
 
 # ---------------------------------------------------------------- summary
+# schemas about doing the exam case itself (reading the exhibits, writing the answer), not tools to apply in it
+TOOLS_SKIP = {"u1-exhibits", "u1-answer"}
+
+
 def tools_tree(units):
     """The third map: only the schemas. Unit > tool, and each tool opens one slide, its schema."""
     us = []
@@ -312,7 +316,7 @@ def tools_tree(units):
         ks = []
         for ch in u.CHAPTERS:
             for st in ch["steps"]:
-                if st["id"] + "-sum" in GLANCE:
+                if st["id"] + "-sum" in GLANCE and st["id"] not in TOOLS_SKIP:
                     tl = glance.TOOLS.get(st["id"], {})
                     ks.append({"t": fwmap._plain(tl.get("t") or st["title"]), "g": st["id"] + "-sum", "a": st["id"]})
         if ks:
@@ -320,18 +324,18 @@ def tools_tree(units):
     for i, x in enumerate(us):
         if i >= (len(us) + 1) // 2:
             x["s"] = "L"
-    return {"t": T("fw_tools_root"), "n": T("fw_tools_note"), "k": us}
+    return {"t": T("fw_tools_root"), "k": us}
 
 
 def summary_html(units):
     o = ['<section class="cheat" id="cheat-summary"><h1>%s</h1><p class="sub">%s</p>' % (T("sm_h"), T("sm_sub"))]
-    tools = [(st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"] if st["id"] + "-sum" in GLANCE]
+    tools = [(st, u) for u in units for ch in u.CHAPTERS for st in ch["steps"] if st["id"] + "-sum" in GLANCE and st["id"] not in TOOLS_SKIP]
     if tools:
-        o.append('<h2 class="sm-cards-h" id="sm-tools-h">%s</h2><p class="sub">%s</p><div class="sm-tools" id="sm-tools"><div class="sm-grid">' % (T("sm_tools"), T("sm_tools_sub")))
+        o.append('<h2 class="sm-cards-h" id="sm-tools-h">%s</h2><div class="sm-tools sm-show" id="sm-tools" tabindex="-1"><div class="sm-grid">' % T("sm_tools"))
         for st, u in tools:
             gt = glance.TOOLS.get(st["id"], {}).get("t") or strip_tags(st["title"])
-            o.append('<div class="sm-card tool"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4><figure class="fig-box glance">%s</figure></div>' % (
-                u.N, gt, st["id"], T("open_step"), svg_copy(GLANCE[st["id"] + "-sum"][1])))
+            o.append('<div class="sm-card tool" data-u="%d" data-us="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4><figure class="fig-box glance">%s</figure></div>' % (
+                u.N, html.escape(fwmap._plain(u.SHORT), quote=True), u.N, gt, st["id"], T("open_step"), svg_copy(GLANCE[st["id"] + "-sum"][1])))
         o.append("</div></div>")
     o.append(sheet.html(units))
     o.append('<h2 class="sm-cards-h" id="sm-cards">%s</h2>' % T("sm_cards"))
@@ -514,10 +518,10 @@ def landing(units, cases, fw):
              '<span class="lc-stats"><span><b>%d</b>%s</span><span><b>%d</b>%s</span><span><b>%d</b>%s</span></span><span class="lc-go">%s</span></a>'
              % (T("views").split("|")[3], T("land_qz_h"), T("land_qz_t"), len(cases), T("land_qz_cases"), nq, T("land_qz_qs"), len(units), T("land_qz_units"), T("land_qz_go")))
     if GLANCE:
-        th = [GLANCE[k][1] for k in ("u3-five-forces-sum", "u3-diamond-sum", "u6-generic-sum", "u2-lean-sum") if k in GLANCE]
-        o.append('<a class="land-c lc-tools" href="#cheat-frame" data-map="tools"><span class="lc-k">%s</span><b>%s</b><span class="lc-t">%s</span>'
-                 '<span class="lc-thumbs">%s</span><span class="lc-go">%s</span></a>' % (
-                     T("land_tools_k"), T("land_tools_h"), T("land_tools_t") % len(GLANCE), "".join("<span>%s</span>" % svg_copy(x) for x in th), T("land_tools_go")))
+        th = GLANCE.get("u3-five-forces-sum") or next(iter(GLANCE.values()))
+        o.append('<a class="land-c lc-tools" href="#sm-tools-h"><b>%s</b>'
+                 '<span class="lc-thumb">%s</span><span class="lc-go">%s</span></a>' % (
+                     T("land_tools_h"), svg_copy(th[1]), T("land_tools_go")))
     o.append("</nav>")
     return "".join(o)
 

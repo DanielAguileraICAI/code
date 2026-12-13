@@ -223,7 +223,7 @@ def collect(fw, lang):
         g = node.get("g")
         if node.get("lay") and node.get("k") and g and not re.search(r"-f\d+$", g):
             ks = [{"t": c["t"], "n": c.get("n", ""), "i": j} for j, c in enumerate(node["k"])]
-            title = "%s, %s" % (node["t"], lab)
+            title = node["t"]
             fid = g + "-sum"
             out[fid] = (title, SHAPES[node["lay"]](ks, title).render())
             PTS[fid] = [(k["t"], k.get("tone", "blue")) for k in ks]

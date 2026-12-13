@@ -260,7 +260,7 @@
   function fitTo(bx, maxk, anim, mink) {
     var W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
     var w = bx[2] - bx[0] + 80, h = bx[3] - bx[1] + 80;
-    var T = Math.min(92, H * 0.15), B = Math.min(34, H * 0.06), Hu = H - T - B, cy = T + Hu / 2;  // keep clear of the toolbar and the hint line
+    var T = Math.min(92, H * 0.15), B = Math.min(64, H * 0.09), Hu = H - T - B, cy = T + Hu / 2;  // keep clear of the toolbar and the hint line
     var nk = Math.max(mink || 0.04, Math.min(maxk || 1.2, W / w, Hu / h));
     var ntx = W / 2 - (bx[0] + bx[2]) / 2 * nk, nty = cy - (bx[1] + bx[3]) / 2 * nk;
     if (mink && nk === mink) nty = cy - M.root.cy * nk;
@@ -347,7 +347,7 @@
 
   // ---- pointer: drag to pan, pinch to zoom, click to open
   stage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('#fw-panel') || e.target.closest('#fw-go') || e.button > 0) return;
+    if (e.target.closest('#fw-panel') || e.target.closest('#fw-go') || e.target.closest('.fw-tools') || e.button > 0) return;
     touched = true; stop();
     pts[e.pointerId] = [e.clientX, e.clientY]; moved = false;
     var ids = Object.keys(pts);
@@ -384,7 +384,7 @@
   stage.addEventListener('dblclick', function (e) { var g = e.target.closest('.fn'); if (g) center(M.N[+g.dataset.i], Math.max(k * 1.6, 1)); });
 
   // ---- toolbar and keys
-  document.getElementById('fw-bar').addEventListener('click', function (e) {
+  document.getElementById('cheat-frame').addEventListener('click', function (e) {  // the mode buttons sit in the top bar, the view icons in the stage
     var mb = e.target.closest('button[data-map]'); if (mb) { touched = true; use(mb.dataset.map); return; }
     var b = e.target.closest('button[data-fw]'); if (!b) return; touched = true;
     var W = stage.clientWidth / 2, H = stage.clientHeight / 2;
