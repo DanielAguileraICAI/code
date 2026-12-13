@@ -104,6 +104,7 @@ figure.fig-box ul.fig-side li:last-child { margin-bottom: 0; }
 /* notes beside the drawing only when both fit (the drawing keeps its 640px minimum); otherwise below it */
 figure.fig-box ul.fig-side { border-left: 0; border-top: 2px solid #e3e9f6; padding: 10px 0 0; columns: 2 260px; column-gap: 22px; }
 figure.fig-box ul.fig-side li { break-inside: avoid; }
+figure.fig-box ul.fig-side.one { columns: auto; }  /* a single note below the drawing takes the full width, not half */
 @container (min-width: 780px) {
   figure.fig-box .fig-row { grid-template-columns: minmax(0, 1fr) 210px; gap: 16px; }
   figure.fig-box .fig-row .fig-svg svg { min-width: 0; }

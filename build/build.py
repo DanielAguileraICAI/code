@@ -183,7 +183,7 @@ def fig_html(fid, title, svg, cap, side=None):
     """One slide: title, the drawing, optional side notes that explain it and link it to other concepts, caption."""
     t = '<p class="fig-t">%s</p>' % title if title else ""
     if side:
-        body = '<div class="fig-row"><div class="fig-svg">%s</div><ul class="fig-side">%s</ul></div>' % (svg, "".join("<li>%s</li>" % x for x in side))
+        body = '<div class="fig-row"><div class="fig-svg">%s</div><ul class="fig-side%s">%s</ul></div>' % (svg, " one" if len(side) == 1 else "", "".join("<li>%s</li>" % x for x in side))
     else:
         body = svg
     return '<figure class="fig-box%s" id="%s">%s%s<figcaption>%s</figcaption></figure>' % (" has-side" if side else "", fid, t, body, cap)
