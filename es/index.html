@@ -3519,9 +3519,10 @@ window.addEventListener('load',function(){setTimeout(paint,0);});window.addEvent
   function fitTo(bx, maxk, anim, mink) {
     var W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
     var w = bx[2] - bx[0] + 80, h = bx[3] - bx[1] + 80;
-    var nk = Math.max(mink || 0.04, Math.min(maxk || 1.2, W / w, H / h));
-    var ntx = W / 2 - (bx[0] + bx[2]) / 2 * nk, nty = H / 2 - (bx[1] + bx[3]) / 2 * nk;
-    if (mink && nk === mink) nty = H / 2 - M.root.cy * nk;
+    var T = Math.min(92, H * 0.15), B = Math.min(34, H * 0.06), Hu = H - T - B, cy = T + Hu / 2;  // keep clear of the toolbar and the hint line
+    var nk = Math.max(mink || 0.04, Math.min(maxk || 1.2, W / w, Hu / h));
+    var ntx = W / 2 - (bx[0] + bx[2]) / 2 * nk, nty = cy - (bx[1] + bx[3]) / 2 * nk;
+    if (mink && nk === mink) nty = cy - M.root.cy * nk;
     if (anim) camTo(nk, ntx, nty); else { stop(); k = nk; tx = ntx; ty = nty; apply(); }
   }
   function fit(anim) { fitTo(bbox(M), 1.2, anim); }
@@ -3532,15 +3533,10 @@ window.addEventListener('load',function(){setTimeout(paint,0);});window.addEvent
   function openPath(n) { for (var p = n.p; p; p = p.p) p.cl = false; }
   function toggle(n) { if (!kids(n) || n.d === 0) return; n.cl = !n.cl; if (!n.cl) n.k.forEach(function (c) { if (kids(c)) c.cl = true; }); relayout(n); }
 
-  // ---- the first look: only the main branches, then after a couple of seconds the map opens one level
+  // ---- the first look: only the main branches, folded; the reader opens what they need
   function start(m) {
     m.started = true; defaults(m); layout(m); draw(null); fit(false);
     clearTimeout(introT); touched = false;
-    introT = setTimeout(function () {
-      if (touched || M !== m || !document.body.classList.contains('view-frame')) return;
-      var old = snap(); m.N.forEach(function (n) { if (n.d === 1 && kids(n)) n.cl = false; });
-      layout(m); draw(old); fitTo(bbox(m), 1, true);
-    }, 2200);
   }
   function use(name) {
     if (!MAPS[name]) return;
