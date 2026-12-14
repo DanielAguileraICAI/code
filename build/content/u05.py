@@ -156,41 +156,34 @@ CHAPTERS = [
                 "variable and fixed, and the levers that act on each leaf.",
             pts=[
                 ("Revenue or costs",
-                 "The first split separates two different problems. A fall in revenue is a market problem: customers left, came less often or "
-                 "spent less, and the explanation lies outside the firm, in rivals, substitutes or buyers (the five forces). A rise in costs "
-                 "is an operations problem, and its explanation lies inside, in the activities of the value chain. Saying which side moved, "
-                 "with figures, is the first sentence of any profitability answer, and it already tells you which course tool to use next."),
+                 "The first split separates two problems. A fall in revenue is a market problem (customers left, came less or spent "
+                 "less), explained by rivals, substitutes or buyers; a rise in costs is an operations problem, explained in the value "
+                 "chain. Say which side moved, with figures, first."),
                 ("Customers × frequency × ticket",
-                 "Revenue splits into three drivers that multiply, so each can move on its own and each has a different cause. The number of "
-                 "customers depends on reach and on the offer: segments, channels, stores, conversion. Frequency depends on habit and loyalty: "
-                 "loyalty schemes, subscriptions, seasonal products. The average ticket depends on price and mix: up-selling, cross-selling, "
-                 "bundles, a premium range. Because the drivers multiply, a 10% fall in one is a 10% fall in revenue even if the others stay flat, "
-                 "and a rise in one can hide a fall in another."),
+                 "Revenue is three multiplying drivers with different causes: customers (reach, segments, channels, conversion), "
+                 "frequency (habit, loyalty, subscriptions) and average ticket (price, mix, up-selling). A 10% fall in one is a 10% fall "
+                 "in revenue, and a rise in one can hide a fall in another."),
                 ("Variable and fixed costs",
-                 "Variable costs (materials, packaging, distribution, card commissions, energy per unit) rise with each unit sold; fixed costs "
-                 "(rent, salaries, insurance, depreciation, overheads) stay the same within a range of volume. The split matters because the two "
-                 "behave differently when volume moves: if sales fall, variable costs fall with them and fixed costs do not. Price minus variable "
-                 "cost is the contribution of each unit, the figure that links the tree to break-even and to operating leverage."),
+                 "Variable costs (materials, packaging, distribution, card commissions, energy per unit) rise with each unit sold; fixed "
+                 "costs (rent, salaries, insurance, depreciation, overheads) do not within a range of volume. Price minus variable cost "
+                 "is the unit contribution, which links the tree to break-even and operating leverage."),
                 ("Follow the branch that moved",
-                 "Put the two periods side by side at each node and go down only where the figure changed. When several leaves moved, price each "
-                 "one: a volume effect (the change in units × the old contribution per unit) and a ticket effect (the change in ticket × the new "
-                 "units). The effects must add up to the change in profit; if they do not, something was counted twice, which is why the tree has "
-                 "to be MECE, mutually exclusive and collectively exhaustive."),
+                 "Put the two periods side by side and go down only where the figure changed. Price each leaf that moved: a volume "
+                 "effect (change in units × old contribution) and a ticket effect (change in ticket × new units). They must add up to "
+                 "the change in profit, so the tree must be MECE, mutually exclusive and collectively exhaustive."),
                 ("From the leaf to the lever",
-                 "The tree ends in a recommendation, not in a diagnosis. Once the leaf that moved is known, the levers on its right become the "
-                 "options, and each can be priced with the same arithmetic: what one more visit, one more customer or ten cents on the ticket is "
-                 "worth in profit a year. Pricing the levers ranks them and shows which can close the gap; a lever that does not touch the leaf "
-                 "that moved rarely fixes the problem."),
+                 "The tree ends in a recommendation: the levers beside the leaf that moved become options, each priced in profit a year "
+                 "(one more visit, one more customer, ten cents on the ticket). A lever that does not touch that leaf rarely fixes the "
+                 "problem."),
             ],
-            how=["In an exam answer, open with the branch that moved and its size, then the leaf and why it moved, using case evidence, then the "
-                 "lever priced in euros. Every profitability answer follows this order, and the leaf tells you which course tool to bring "
-                 "in: the five forces for customers, the value chain for costs."],
+            how=["Open with the branch that moved and its size, then the leaf and why, then the lever priced in euros. The leaf tells "
+                 "you the tool: the five forces for customers, the value chain for costs."],
             case=dict(name="Starbucks", ctx=[
-                "In 2024 Starbucks had a traffic problem. In the last quarter of its fiscal year, sales in US stores open for more than a year fell "
-                "6%: transactions fell 10% while the average ticket rose 4%, after years of price rises and long waits at peak hours. In September "
-                "2024 the company hired Brian Niccol, who had turned Chipotle around, as chief executive, and his “Back to Starbucks” plan set out "
-                "to win back visits with a simpler menu, faster service and less discounting. The figures below follow those percentages in an "
-                "illustrative market of 2.0 million customers; the euro amounts are illustrative, not Starbucks' accounts."]),
+                "In 2024 Starbucks had a traffic problem. In the last quarter of its fiscal year, sales in US stores open for more than "
+                "a year fell 6%: transactions fell 10% while the average ticket rose 4%, after years of price rises and long peak-hour "
+                "waits. In September 2024 it hired Brian Niccol, who had turned Chipotle around, as chief executive; his “Back to "
+                "Starbucks” plan aimed to win back visits with a simpler menu, faster service and less discounting. The figures follow "
+                "those percentages in an illustrative market of 2.0 million customers."]),
             figs=[
                 dict(case=True, t="Revenue or costs: the drop came from revenue, and no cost rose",
                      fig=B.ex_rev_costs("en"),
@@ -234,41 +227,34 @@ CHAPTERS = [
             cap="The break-even chart drawn without figures, with the four formulas that read it.",
             pts=[
                 ("Fixed and variable costs",
-                 "The split depends on the time horizon and on the decision. Over a year, a store's rent, its manager and its equipment are "
-                 "fixed; the coffee, milk, cups and card fees of each order are variable; staff hours sit in between, fixed in the short run but "
-                 "adjustable to traffic. Classify the costs for the decision at hand: what changes if one more unit is sold, or if the store does "
-                 "not open at all."),
+                 "The split depends on horizon and decision. Over a year, a store's rent, manager and equipment are fixed; the coffee, "
+                 "milk, cups and card fees of each order are variable; staff hours sit in between. Classify for the decision at hand: "
+                 "what changes if one more unit is sold, or the store does not open."),
                 ("Contribution margin",
-                 "Price minus variable cost is what each unit adds to cover the fixed costs; divided by the price it gives the contribution ratio, "
-                 "the share of each euro of sales left after variable costs. Contribution, not price or revenue, is the right measure of what a "
-                 "sale is worth: a lost sale costs its contribution, and a discount comes straight out of it, which is why price cuts hurt most "
-                 "where the contribution is thin."),
+                 "Price minus variable cost is what each unit adds to cover fixed costs; divided by the price it is the contribution "
+                 "ratio. Contribution is what a sale is worth: a lost sale costs it and a discount comes straight out of it, so price "
+                 "cuts hurt most where it is thin."),
                 ("Break-even point",
-                 "Break-even volume is fixed costs ÷ unit contribution; break-even revenue is fixed costs ÷ contribution ratio. It says how many "
-                 "units must be sold before the activity stops losing money, which makes it the first test of a new store, product or plant. It "
-                 "assumes a constant price and variable cost per unit and fixed costs that do not jump within the range, so state those "
-                 "assumptions and recompute if the volume needed requires more capacity."),
+                 "Break-even volume = fixed costs ÷ unit contribution; break-even revenue = fixed costs ÷ contribution ratio. It is the "
+                 "first test of a new store, product or plant. It assumes constant price, unit variable cost and fixed costs: state this "
+                 "and recompute if more capacity is needed."),
                 ("Margin of safety",
-                 "The margin of safety, (expected volume − break-even) ÷ expected volume, says how much volume can fall before profit turns into a "
-                 "loss. It turns break-even into a judgement: 5% is fragile, 30% is comfortable. It is also the inverse of operating leverage at "
-                 "that volume (DOL = 1 ÷ margin of safety), which is why businesses heavy in fixed costs and close to break-even swing so "
-                 "hard."),
+                 "The margin of safety, (expected volume − break-even) ÷ expected volume, is how much volume can fall before profit "
+                 "turns into loss: 5% is fragile, 30% comfortable. It is the inverse of operating leverage at that volume (DOL = 1 ÷ "
+                 "margin of safety)."),
                 ("Testing a price change",
-                 "A price cut lowers the contribution of every unit, so it raises break-even and the volume needed to keep the same profit: "
-                 "required volume = old volume × old contribution ÷ new contribution. The extra volume needed is always larger, in percentage, "
-                 "than the price cut, because the cut comes entirely out of the contribution. The same arithmetic tests a cost increase, and it "
-                 "explains why price wars are so costly where contributions are thin (Bowman's clock)."),
+                 "A price cut lowers every unit's contribution and raises break-even: required volume = old volume × old contribution ÷ "
+                 "new contribution. The volume needed rises by more, in percentage, than the price falls, because the cut comes entirely "
+                 "out of the contribution. This explains costly price wars (Bowman's clock)."),
             ],
-            how=["In the exam, compute break-even in the case's own unit (visits a day, rooms a night, units a month), compare it with the "
-                 "expected volume and turn the gap into a margin of safety; then say whether that margin is enough given what the case says about "
-                 "demand risk."],
+            how=["Compute break-even in the case's own unit (visits a day, rooms a night), compare it with expected volume, turn the gap "
+                 "into a margin of safety and judge it against the demand risk."],
             case=dict(name="Starbucks", ctx=[
-                "Starbucks ended fiscal 2024 with 40,199 stores worldwide: 52% run by the company and 48% licensed to partners such as airport, "
-                "supermarket and bookstore operators. A company-operated store carries its own fixed costs, mainly rent, staff and equipment, so "
-                "every new site is a break-even question: how many visits a day must it serve before it covers them? From late 2024 the new "
-                "management also chose to rely less on discounts to win back traffic, a choice that changes the contribution of every visit. "
-                "The store figures below (€5.00 a visit, €1.50 of variable cost, €511,000 of fixed costs a year) are illustrative, not Starbucks' "
-                "accounts."]),
+                "Starbucks ended fiscal 2024 with 40,199 stores worldwide: 52% run by the company and 48% licensed to partners such as "
+                "airport, supermarket and bookstore operators. A company-operated store carries its own fixed costs, mainly rent, staff "
+                "and equipment, so every new site asks how many visits a day cover them. From late 2024 the new management also relied "
+                "less on discounts to win back traffic, which changes the contribution of every visit. The store figures (€5.00 a "
+                "visit, €1.50 of variable cost, €511,000 of fixed costs a year) are illustrative."]),
             figs=[
                 dict(case=True, t="Margin of safety: the store breaks even at 400 visits a day, expects 500",
                      fig=B.ex_store_day("en"),
@@ -307,38 +293,32 @@ CHAPTERS = [
             cap="Operating leverage drawn without figures: two cost structures with the same sales and EBIT, and their EBIT as sales change.",
             pts=[
                 ("DOL = contribution ÷ EBIT",
-                 "When sales change by a percentage, contribution changes by the same percentage, but EBIT, which is contribution minus fixed "
-                 "costs, changes by more. The multiplier is contribution ÷ EBIT, the DOL, equal to %ΔEBIT ÷ %Δsales. It can be computed from a "
-                 "cost structure or estimated from two years of reported figures; the second gives an implied DOL that also picks up any costs "
-                 "that moved in the meantime."),
+                 "When sales change by a percentage, contribution changes by the same, but EBIT (contribution minus fixed costs) changes "
+                 "by more. The multiplier is contribution ÷ EBIT, the DOL, equal to %ΔEBIT ÷ %Δsales. Compute it from the cost structure "
+                 "or estimate it from two years of reported figures."),
                 ("Fixed costs make the lever",
-                 "The larger the fixed share of the cost base, the bigger the contribution relative to EBIT and the higher the DOL. Airlines, "
-                 "hotels, steel plants, software and stores on long leases carry high operating leverage; distributors, consultancies paid by the "
-                 "hour and franchisors carry little. High leverage is not bad in itself: it multiplies growth as well as decline, and it is why "
-                 "scale pays off once the volume is there (cost leadership)."),
+                 "The larger the fixed share of costs, the higher the DOL. Airlines, hotels, steel plants, software and stores on long "
+                 "leases have high operating leverage; distributors, hourly consultancies and franchisors have little. It multiplies "
+                 "growth as well as decline, so scale pays once the volume is there."),
                 ("The cushion: 1 ÷ DOL",
-                 "Because EBIT falls by DOL × the fall in sales, it reaches zero when sales fall by 1 ÷ DOL. That figure is the margin of safety "
-                 "of break-even analysis seen from the other side: a DOL of 5 means sales can fall 20% before the operating profit "
-                 "disappears. Quoting both in an answer, the multiplier and the cushion, makes the risk concrete."),
+                 "EBIT falls by DOL × the fall in sales, so it reaches zero when sales fall by 1 ÷ DOL, the margin of safety seen from "
+                 "the other side: a DOL of 5 means sales can fall 20% before operating profit disappears. Quote both."),
                 ("Distance to break-even",
-                 "The DOL is not a constant of the firm: it depends on how far above break-even the volume sits. Just above break-even EBIT is "
-                 "tiny and the DOL explodes; far above it the DOL tends to 1. So always say at which volume it was computed, and expect it to jump "
-                 "in a downturn, exactly when the firm can least afford it."),
+                 "The DOL depends on how far above break-even the volume sits: just above it EBIT is tiny and the DOL explodes; far "
+                 "above it tends to 1. Say at which volume it was computed, and expect it to jump in a downturn."),
                 ("Lowering the DOL",
-                 "A firm can trade margin for safety by turning fixed costs into variable ones: outsourcing, renting instead of owning, paying "
-                 "staff by the hour, revenue-sharing contracts, franchising or licensing instead of owning the outlets. The price is a smaller "
-                 "share of the upside. Which side of the trade to choose depends on how volatile demand is and how strong the balance sheet is, a "
-                 "recurring question in entry modes and in make-or-buy decisions."),
+                 "A firm can trade margin for safety by turning fixed costs into variable ones: outsourcing, renting instead of owning, "
+                 "hourly pay, revenue-sharing contracts, franchising or licensing. The price is a smaller share of the upside; the "
+                 "choice depends on demand volatility and balance-sheet strength."),
             ],
-            how=["In an exam answer, compute the DOL from the case's cost structure or from two years of results and translate it into two "
-                 "sentences: “a 10% fall in sales cuts EBIT by X%” and “EBIT disappears if sales fall Y%”. Then use it to judge a strategy that "
-                 "adds fixed costs or a forecast that is uncertain."],
+            how=["Compute the DOL from the case's cost structure or two years of results and state: “a 10% fall in sales cuts EBIT by "
+                 "X%” and “EBIT disappears if sales fall Y%”. Then judge a strategy that adds fixed costs or an uncertain forecast."],
             case=dict(name="Starbucks", ctx=[
-                "Running stores is a fixed-cost business: in fiscal 2024 Starbucks' store operating expenses, mostly staff and occupancy, were 42% "
-                "of its revenue. The pandemic showed what that means. In fiscal 2020 comparable transactions fell 22% while the average ticket rose "
-                "10%; revenue fell 11% and operating income 62%, and the company put the margin drop mainly down to sales deleverage, the store "
-                "costs that stayed while sales fell. Part of the network carries less of that risk: 48% of the stores are licensed, run by partners "
-                "who buy their products from Starbucks and pay it royalties. The single-store figures below are illustrative."]),
+                "Running stores is a fixed-cost business: in fiscal 2024 Starbucks' store operating expenses, mostly staff and "
+                "occupancy, were 42% of revenue. The pandemic showed the effect. In fiscal 2020 comparable transactions fell 22% while "
+                "the average ticket rose 10%; revenue fell 11% and operating income 62%, which the company put mainly down to sales "
+                "deleverage. Part of the network carries less risk: 48% of the stores are licensed, run by partners who buy their "
+                "products from Starbucks and pay it royalties. The single-store figures are illustrative."]),
             figs=[
                 dict(case=True, t="Fixed costs make the lever: fiscal 2020, sales −11%, operating income −62%",
                      fig=B.ex_fy2020("en"),
@@ -389,40 +369,34 @@ CHAPTERS = [
                 "discount rate on the right.",
             pts=[
                 ("Cash flows, not profits",
-                 "Start from the cash of each year: the investment at the start, then operating cash flow (profit after tax before depreciation), "
-                 "minus extra working capital and later capital spending, plus any residual value at the end. Use only incremental flows, what "
-                 "changes because of the project: money already spent (sunk costs) is ignored, and the sales a new product takes from existing "
-                 "ones count against it."),
+                 "Start from the cash of each year: the investment at the start, then operating cash flow (profit after tax before "
+                 "depreciation), minus extra working capital and later capital spending, plus residual value. Use only incremental "
+                 "flows: sunk costs are ignored and sales taken from existing products count against the project."),
                 ("Payback",
-                 "Payback counts the years until cumulative cash turns positive, interpolating within the year: years before + amount still to "
-                 "recover ÷ that year's cash flow. It is simple and measures exposure, how long the money is at risk, which matters when cash is "
-                 "scarce or the future uncertain. But it ignores the time value of money and everything after the payback year, so on its own it "
-                 "favours quick, small projects over valuable ones."),
+                 "Payback counts the years until cumulative cash turns positive, interpolating within the year: years before + amount "
+                 "still to recover ÷ that year's cash flow. It measures exposure, but ignores the time value of money and everything "
+                 "after payback, so alone it favours quick, small projects."),
                 ("NPV",
-                 "NPV = Σ CF<sub>t</sub> ÷ (1 + r)<sup>t</sup> − I<sub>0</sub>, where r is the cost of capital, the return investors could earn "
-                 "elsewhere at the same risk. A positive NPV means the project returns more than that and adds that amount of value today, so it is "
-                 "the rule that decides: accept projects with a positive NPV and, between exclusive projects, choose the higher NPV. The result "
-                 "depends heavily on the rate and the forecasts, so test it at a higher rate and with lower cash flows."),
+                 "NPV = Σ CF<sub>t</sub> ÷ (1 + r)<sup>t</sup> − I<sub>0</sub>, where r is the cost of capital, the return available "
+                 "elsewhere at the same risk. Accept a positive NPV and, between exclusive projects, the higher one. It depends heavily "
+                 "on the rate and forecasts: test a higher rate and lower cash flows."),
                 ("IRR",
-                 "The IRR is the discount rate at which NPV is zero, the return the project earns on its own; it is accepted if it is above the "
-                 "cost of capital. It is found by trying two rates either side of zero NPV and interpolating, or with a spreadsheet. Its gap above "
-                 "the cost of capital is a measure of safety, but it says nothing about size, so between exclusive projects of different scale or "
-                 "timing NPV, not IRR, decides."),
+                 "The IRR is the discount rate at which NPV is zero; accept it if above the cost of capital. Find it by interpolating "
+                 "between two rates either side of zero NPV, or with a spreadsheet. It measures safety, not size, so between exclusive "
+                 "projects NPV decides."),
                 ("What the numbers miss",
-                 "The figures rest on forecasts, so present them with their sensitivity: the fall in cash flows that brings NPV to zero, the rate at "
-                 "which the decision changes. They also leave out strategic value: options to expand, learning, the cost of not investing while a "
-                 "rival does. In a strategy case NPV is one argument for the decision, to be weighed with the fit of the project to the strategy "
-                 "and its risks."),
+                 "The figures rest on forecasts, so give their sensitivity: the fall in cash flows that brings NPV to zero, the rate at "
+                 "which the decision changes. They omit strategic value (options to expand, learning, the cost of not investing while a "
+                 "rival does). NPV is one argument, weighed with fit and risk."),
             ],
-            how=["In the exam, set out the cash flows in a table, discount them at the rate the case gives (or state one), give the NPV and say "
-                 "what it means, then add payback for risk and the IRR or a sensitivity for safety. If the case compares options, rank them by NPV "
-                 "and explain why a faster payback does not change the ranking."],
+            how=["Set out the cash flows in a table, discount at the case's rate (or state one), give the NPV and its meaning, then add "
+                 "payback for risk and the IRR or a sensitivity for safety. If options compete, rank by NPV, whatever the payback."],
             case=dict(name="Starbucks", ctx=[
-                "Starbucks roasts most of its own coffee: green beans bought from farmers are roasted and packed in company plants in the United "
-                "States and in Amsterdam, which supplies its stores in Europe, the Middle East and Africa. Roasting in-house protects the "
-                "consistency on which its premium rests, and it needs capital: a new roasting line is a classic investment decision, "
-                "judged on the cash it earns or saves over its life. In 2024, with traffic falling, the same arithmetic also decided where to "
-                "spend to win customers back. The €10m line and the two €5m options below are illustrative."]),
+                "Starbucks roasts most of its own coffee: green beans bought from farmers are roasted and packed in company plants in "
+                "the United States and in Amsterdam, which supplies stores in Europe, the Middle East and Africa. Roasting in-house "
+                "protects the consistency on which its premium rests and needs capital, so a new roasting line is a classic investment "
+                "decision, judged on the cash it earns or saves over its life. In 2024, with traffic falling, the same arithmetic "
+                "decided where to spend to win customers back. The €10m line and the two €5m options are illustrative."]),
             figs=[
                 dict(case=True, t="NPV: the €10m roasting line creates €3.8m of value at 10%",
                      fig=B.ex_npv_bridge("en"),
@@ -470,38 +444,33 @@ CHAPTERS = [
                 "LTV ÷ CAC.",
             pts=[
                 ("CAC",
-                 "CAC = acquisition spend ÷ new customers won, over the same period. The spend includes everything paid to win them: advertising, "
-                 "sales staff, referral bonuses, welcome discounts and free products. A blended figure that divides by all new customers, "
-                 "including those who would have come anyway, flatters the CAC; the honest figure uses the paid channels and the customers they "
-                 "brought."),
+                 "CAC = acquisition spend ÷ new customers won, over the same period. The spend includes advertising, sales staff, "
+                 "referral bonuses, welcome discounts and free products. A blended figure that includes customers who would have come "
+                 "anyway flatters it; use the paid channels and the customers they brought."),
                 ("Churn and average life",
-                 "Churn is the share of customers who leave or go inactive in a period. If it is constant, a cohort shrinks geometrically and the "
-                 "average life is 1 ÷ churn: 5% a month means 20 months. Small changes matter: from 5% to 4% a month lengthens the life by a "
-                 "quarter. Churn is usually highest in the first months, so look at cohorts, not at the whole base, where loyal old customers hide "
-                 "the newcomers who leave."),
+                 "Churn is the share of customers who leave or go inactive in a period. If constant, the average life is 1 ÷ churn: 5% a "
+                 "month means 20 months, and 4% lengthens it by a quarter. Churn is highest in the first months, so look at cohorts, not "
+                 "the whole base."),
                 ("LTV",
-                 "LTV = margin per period ÷ churn per period, where the margin is revenue minus the variable costs of serving and rewarding the "
-                 "customer, not revenue. Using revenue is the most common error and overstates the LTV by the whole cost of the product. For long "
-                 "lives the margins should also be discounted, as in NPV, which lowers the LTV further."),
+                 "LTV = margin per period ÷ churn per period, where the margin is revenue minus the variable costs of serving and "
+                 "rewarding the customer. Using revenue is the most common error: it overstates LTV by the whole cost of the product. "
+                 "For long lives, discount the margins as in NPV."),
                 ("LTV ÷ CAC and CAC payback",
-                 "LTV ÷ CAC above 3 is the usual bar: the customer returns three times what they cost, enough to cover the fixed costs and leave a "
-                 "profit. CAC payback, CAC ÷ monthly margin, says how long the cash spent to win the customer is at risk; within a year is the "
-                 "usual bar. A ratio below 1 means each new customer destroys value, and growing faster only makes the loss bigger."),
+                 "LTV ÷ CAC above 3 is the usual bar. CAC payback, CAC ÷ monthly margin, says how long the cash spent is at risk; within "
+                 "a year is the usual bar. A ratio below 1 means each new customer destroys value, and faster growth enlarges the loss."),
                 ("Levers",
-                 "The ratio improves through four levers: lower churn (a better product, habit, loyalty schemes, switching costs), a higher margin "
-                 "per period (price, mix, frequency), a lower CAC (referrals, cheaper channels, better conversion) and a lower cost to serve. "
-                 "Because life is 1 ÷ churn, retention is usually the strongest lever. Growth bought with heavy discounts often raises the CAC and "
-                 "attracts the customers who leave first, which is how fast-growing platforms can lose more as they grow."),
+                 "Four levers improve the ratio: lower churn (product, habit, loyalty schemes, switching costs), higher margin (price, "
+                 "mix, frequency), lower CAC (referrals, cheaper channels, conversion) and lower cost to serve. Since life is 1 ÷ churn, "
+                 "retention is usually strongest; growth bought with heavy discounts raises CAC and attracts customers who leave first."),
             ],
-            how=["In the exam, compute the monthly margin, the life from the churn, the LTV and its ratio to CAC, then say which lever moves it "
-                 "most and what the case says about that lever. The same reasoning tests subscriptions, platforms and loyalty schemes, and "
-                 "the metrics of a start-up (Lean Startup)."],
+            how=["Compute the monthly margin, the life from the churn, the LTV and its ratio to CAC, then say which lever moves it most. "
+                 "The same reasoning tests subscriptions, platforms, loyalty schemes and start-up metrics (Lean Startup)."],
             case=dict(name="Starbucks", ctx=[
-                "Starbucks Rewards, the loyalty programme run through the Starbucks app, had 33.8 million members active in the previous 90 days "
-                "in the United States at the end of fiscal 2024, and their purchases made up about 60% of what was spent in company-operated US "
-                "stores. Members collect “stars” that turn into free drinks and food, receive personalised offers and can order and pay ahead in "
-                "the app. A member is a customer with a measurable life: Starbucks pays to win them through offers, and the stars they redeem "
-                "lower the margin of each visit. The figures per member below are illustrative."]),
+                "Starbucks Rewards, the loyalty programme run through the Starbucks app, had 33.8 million members active in the "
+                "previous 90 days in the United States at the end of fiscal 2024, and their purchases made up about 60% of what was "
+                "spent in company-operated US stores. Members collect “stars” that turn into free drinks and food, receive personalised "
+                "offers and can order and pay ahead. Starbucks pays to win each member, and the stars they redeem lower the margin of "
+                "each visit. The figures per member are illustrative."]),
             figs=[
                 dict(case=True, t="LTV ÷ CAC: a Rewards member brings €180 of margin for €60 of CAC",
                      fig=B.ex_member("en"),
@@ -541,40 +510,34 @@ CHAPTERS = [
             cap="The margin ladder, DuPont and OEE drawn without figures.",
             pts=[
                 ("The margin ladder",
-                 "Gross margin (revenue − cost of goods) measures the product and the purchasing; EBITDA also takes off the operating costs, the "
-                 "stores, staff and overheads; EBIT subtracts depreciation and amortisation; net income subtracts interest and tax. The step where "
-                 "the margin is lost tells you where to look: a weak gross margin points to price or input costs, a big drop to EBITDA to operating "
-                 "costs (the value chain). Compare each margin with the firm's history and with rivals (benchmarking), because the "
-                 "levels differ widely between industries."),
+                 "Gross margin (revenue − cost of goods) measures product and purchasing; EBITDA also takes off operating costs; EBIT "
+                 "subtracts depreciation and amortisation; net income subtracts interest and tax. The step where margin is lost shows "
+                 "where to look. Compare with history and rivals, as levels differ between industries."),
                 ("EBITDA",
-                 "EBITDA, earnings before interest, tax, depreciation and amortisation, is a rough proxy for operating cash generation and is "
-                 "widely used to compare firms with different financing and asset ages. Its limit is that it leaves out the capital the business "
-                 "needs: depreciation is the accounting trace of past investment, and a firm that must keep reinvesting heavily can show a strong "
-                 "EBITDA and little free cash. Read it next to capital expenditure."),
+                 "EBITDA, earnings before interest, tax, depreciation and amortisation, is a rough proxy for operating cash generation. "
+                 "It leaves out the capital the business needs: a firm that must keep reinvesting can show a strong EBITDA and little "
+                 "free cash. Read it next to capital expenditure."),
                 ("Returns on capital",
-                 "A margin says how much of each euro of sales is profit; a return says how much profit each euro of capital earns. ROA = net "
-                 "income ÷ total assets (EBIT ÷ assets in its operating version), ROE = net income ÷ equity, ROI = profit from an investment ÷ the "
-                 "investment. Compare returns with the cost of capital: a return below it destroys value even when the margin looks healthy."),
+                 "A margin says how much of each euro of sales is profit; a return says how much profit each euro of capital earns. ROA "
+                 "= net income ÷ total assets (EBIT ÷ assets in its operating version), ROE = net income ÷ equity, ROI = profit from an "
+                 "investment ÷ the investment. A return below the cost of capital destroys value."),
                 ("DuPont",
-                 "DuPont splits ROE into three ratios: net margin (net income ÷ revenue) × asset turnover (revenue ÷ assets) × leverage (assets ÷ "
-                 "equity). The first two multiply into ROA; leverage shows how much of the return comes from debt rather than from the business. "
-                 "Two firms with the same ROE can be very different: a high-margin, slow-turnover luxury brand and a thin-margin, fast-turnover "
-                 "discounter, or a sound firm and one inflated by debt."),
+                 "DuPont splits ROE into net margin (net income ÷ revenue) × asset turnover (revenue ÷ assets) × leverage (assets ÷ "
+                 "equity). The first two multiply into ROA; leverage shows how much return comes from debt. The same ROE can come from a "
+                 "high-margin, slow-turnover luxury brand, a thin-margin, fast-turnover discounter or a firm inflated by debt."),
                 ("OEE",
-                 "Overall equipment effectiveness = availability (share of the planned time the line runs) × performance (actual speed ÷ rated "
-                 "speed) × quality (good output ÷ total output). It shows how much of a plant's capacity turns into sellable product and where the "
-                 "rest is lost: breakdowns and changeovers, slow running and short stops, defects and rework. A higher OEE is extra capacity "
-                 "without new investment, often the cheaper alternative to building more."),
+                 "Overall equipment effectiveness = availability (share of planned time the line runs) × performance (actual speed ÷ "
+                 "rated speed) × quality (good output ÷ total output). It shows where capacity is lost: breakdowns and changeovers, slow "
+                 "running and short stops, defects. A higher OEE is extra capacity without new investment."),
             ],
-            how=["In the exam, compute the margins from the case's P&amp;L, find the step where the firm falls behind its history or its rivals, and "
-                 "use DuPont to say whether a return comes from margin, turnover or debt. If the case is about a plant, decompose OEE before "
-                 "recommending new capacity. The Balanced Scorecard puts these indicators next to customer and process measures."],
+            how=["Compute the margins from the case's P&amp;L, find the step where the firm falls behind, and use DuPont to say whether "
+                 "a return comes from margin, turnover or debt. For a plant, decompose OEE before recommending new capacity."],
             case=dict(name="Starbucks", ctx=[
-                "Starbucks' fiscal 2024 accounts give the real figures: $36.2bn of revenue, $5.4bn of operating income (15.0% of revenue) and "
-                "$3.8bn of net income (10.4%). Its balance sheet holds an unusual one: shareholders' equity is negative, −$7.4bn, because years of "
-                "share buybacks and dividends, partly financed with debt, have returned more cash to shareholders than the profits the company "
-                "kept. Behind the stores sit the roasting plants, where the use of each line's capacity decides how much coffee it "
-                "delivers. The roasting-line figures are illustrative."]),
+                "Starbucks' fiscal 2024 accounts give the real figures: $36.2bn of revenue, $5.4bn of operating income (15.0% of "
+                "revenue) and $3.8bn of net income (10.4%). Its balance sheet holds an unusual one: shareholders' equity is negative, "
+                "−$7.4bn, because years of buybacks and dividends, partly debt-financed, returned more cash than the profits kept. "
+                "Behind the stores sit the roasting plants, where each line's capacity use decides how much coffee it delivers. The "
+                "roasting-line figures are illustrative."]),
             figs=[
                 dict(case=True, t="The margin ladder: of each sales dollar, store costs take 42 cents",
                      fig=B.ex_dollar("en"),

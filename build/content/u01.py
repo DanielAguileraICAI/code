@@ -139,43 +139,33 @@ CHAPTERS = [
                   "the red loop feeds results back to analysis."],
             cap="The strategy process with the course tools in each phase, drawn without a company: the case below fills it in.",
             pts=[
-                ("Mission and objectives", "Above the three phases sit the mission, vision and values, which say what the company is for, and the "
-                 "objectives, which turn that purpose into targets with a number and a date (2.1.1, 2.2.1). They are the yardstick for everything "
-                 "below: an option that makes money but betrays the mission is a poor strategy, and an objective that the analysis shows to be "
-                 "out of reach has to be rewritten before any strategy can be judged against it."),
-                ("Analysis", "Analysis asks where the company stands. Outside, it reads the general environment and the industry (PESTEL, five "
-                 "forces, strategic groups, Unit 3); inside, it looks for what the company does better than its rivals and what it lacks (value "
-                 "chain, VRIO, portfolios, Unit 4), with the numbers of Unit 5 to measure both. It ends in a SWOT (4.1.1), the bridge to the next "
-                 "phase, because crossing strengths and weaknesses with opportunities and threats produces the options to choose from. An analysis "
-                 "that lists facts without saying what they mean for the decision has not finished its job."),
-                ("Formulation", "Formulation chooses among those options: where the company competes and how it grows (corporate strategy, Units "
-                 "7 and 9), how each business wins against its rivals (competitive strategy, Unit 6), and how technology, sustainability and talent "
-                 "help (Unit 8). A sound formulation picks one option and gives up the others, and it can be traced back to the analysis: it "
-                 "exploits a strength, answers a threat or closes a gap the SWOT revealed. 1.2.1 shows the three levels at which these choices "
-                 "are made."),
-                ("Implementation", "Implementation makes the chosen strategy real through structure, people, systems, culture and leadership "
-                 "(Unit 10; the 7S in 10.2.1). It is where most strategies fail, because a sound choice carried out by an organisation built for "
-                 "the old one produces the same results as a poor choice. The formulation × implementation matrix (10.1.1) separates the two "
-                 "causes, and the difference matters in a case: one calls for a new strategy, the other for fixing how the current one is executed."),
-                ("Control", "Control compares what happened with what the objectives promised and sends the gap back to the start: a new analysis "
-                 "and, if needed, a new formulation. It needs indicators fixed in advance, financial and non-financial, which is what the Balanced "
-                 "Scorecard organises (10.7.1). The loop is what makes strategy a process rather than a plan written once: the environment "
-                 "changes, the company learns, and the strategy is revised."),
+                ("Mission and objectives", "Mission, vision and values say what the company is for; objectives turn that into targets with a number and a date. "
+                                           "Everything below is judged against them: a profitable option that betrays the mission is a poor strategy."),
+                ("Analysis", "Analysis asks where the company stands: outside, the environment and the industry (PESTEL, five forces, strategic "
+                             "groups); inside, what it does better than its rivals and what it lacks (value chain, VRIO, portfolios). It ends in a "
+                             "SWOT, whose crossings produce the options. Facts without their meaning for the decision are not yet an analysis."),
+                ("Formulation", "Formulation chooses among those options: where to compete and grow (corporate), how each business wins (competitive), "
+                                "and how technology, sustainability and talent help. A sound one picks one option, gives up the others and traces back "
+                                "to the SWOT: it exploits a strength, answers a threat or closes a gap."),
+                ("Implementation", "Implementation makes the strategy real through structure, people, systems, culture and leadership (the 7S). Most "
+                                   "strategies fail here: a sound choice run by an organisation built for the old one performs like a poor choice. The "
+                                   "formulation × implementation matrix tells the two causes apart."),
+                ("Control", "Control compares results with the objectives and sends the gap back to analysis. It needs indicators fixed in advance, "
+                            "financial and non-financial, as in the Balanced Scorecard. The loop makes strategy a process, not a plan written once."),
             ],
-            how=["To use the framework in a case, place each question in its phase before answering: “which trends matter?” is analysis, “what "
-                 "should it do?” is formulation, “why is the plan not working?” is implementation and control. The phase tells you which tools to "
-                 "open, what you can take as given from earlier questions, and how the answer must end: with a diagnosis, a choice or a correction."],
+            how=["Place each question in its phase first: “which trends matter?” is analysis, “what should it do?” is formulation, “why "
+                 "is the plan not working?” is implementation and control. The phase gives you the tools and the ending: a diagnosis, a "
+                 "choice or a correction."],
             case=dict(name="LEGO", ctx=[
-                "LEGO, the Danish maker of the plastic brick, is privately owned: today 75% by KIRKBI, the holding company of the founding Kirk "
-                "Kristiansen family, and 25% by the LEGO Foundation. By the early 2000s it had moved far from the brick: Legoland theme parks, "
-                "video games, clothing and new toy lines that needed thousands of new parts, while video games competed for children's time and "
-                "cheaper compatible bricks competed on price. In 2003 sales fell by more than a quarter and the company lost about DKK 1.4 billion "
-                "before tax; in 2004 it lost about DKK 1.9 billion, the worst result in its history. That year Jørgen Vig Knudstorp became the "
-                "first chief executive from outside the founding family. His plan put survival first and growth second: back to the core brick, "
-                "sell or license what lay outside it, cut complexity and fix the supply chain. LEGO was back in profit in 2005, and in 2014, helped "
-                "by The LEGO Movie, its half-year sales passed Mattel's, making it the world's largest toy maker. The case shows the three phases "
-                "working: a diagnosis, one choice among options, and the execution and control that made it pay. The options in the slides are an "
-                "analyst's reading of the case and the profit curve is a sketch of its shape; the labelled figures are rounded public facts."]),
+                "LEGO, the Danish brick maker, is privately owned: 75% by KIRKBI, the holding company of the founding Kirk Kristiansen "
+                "family, and 25% by the LEGO Foundation. By the early 2000s it had drifted into Legoland parks, video games, clothing "
+                "and toy lines needing thousands of new parts, while video games and cheaper compatible bricks took its customers. In "
+                "2003 sales fell by over a quarter and it lost about DKK 1.4 billion before tax; in 2004 it lost about DKK 1.9 billion, "
+                "its worst result ever. That year Jørgen Vig Knudstorp became the first chief executive from outside the family: "
+                "survival first, then growth; back to the core brick, sell or license the rest, cut complexity, fix the supply chain. "
+                "LEGO was back in profit in 2005, and in 2014, helped by The LEGO Movie, its half-year sales passed Mattel's, making it "
+                "the world's largest toy maker. The options shown are an analyst's reading; the labelled figures are rounded public "
+                "facts."]),
             figs=[
                 dict(case=True, t="The process at LEGO: a diagnosis, one choice, execution, then profit", fig=B.ex_lego_curve("en"),
                      cap="LEGO's strategy process from 2003 to 2014. The profit curve is an illustrative sketch of its shape; the labelled points "
@@ -218,37 +208,30 @@ CHAPTERS = [
                   "and depends on it."],
             cap="The three levels of strategy with the question each answers, drawn without a company: the case below fills them in.",
             pts=[
-                ("Corporate strategy", "The corporate level looks at the company as a portfolio: which industries and countries it is in, whether "
-                 "to grow, integrate, diversify or leave, and how money and talent are spread among the businesses. Its tools are Ansoff and the "
-                 "methods of growth (7.1.1, 7.4.1), vertical integration (7.2.1), diversification (7.3.1), the portfolio matrices (4.5.1, 4.6.1) and "
-                 "international strategy (Unit 9). It is decided at the top, and its test is whether the whole is worth more than the businesses "
-                 "would be apart."),
-                ("Competitive strategy", "The competitive level works inside one business: how it earns more than its rivals, through a lower cost "
-                 "or through something unique that buyers pay for, across the market or in a niche (6.1.1). Its tools are Porter's generic "
-                 "strategies, Bowman's clock and the blue ocean (Unit 6), backed by the value chain and VRIO (Unit 4). Because it is set business "
-                 "by business, a group with several businesses can run a different competitive strategy in each, and should not force one on all."),
-                ("Functional strategy", "The functional level turns the way of competing into what each area does every day: what operations "
-                 "makes and how, what marketing promises, whom HR hires and how it pays them, how finance funds it all. Functional choices are "
-                 "where a strategy becomes visible and where most of its cost sits. They are also the first place to look when a strategy that "
-                 "looks right on paper does not deliver (7S, 10.2.1; control, 10.6.1)."),
-                ("How the levels fit", "Each level frames the one below and depends on it: the corporate choice of a business sets the arena, "
-                 "the competitive strategy sets what must be excellent, and the functions must deliver exactly that. The fit runs both ways. A "
-                 "differentiation strategy carried out by functions tuned for low cost fails, and a business whose functions deliver the strategy "
-                 "at a cost it cannot recover needs an answer from the level above. In a case, check the chain from top to bottom."),
+                ("Corporate strategy", "The corporate level treats the company as a portfolio: which industries and countries, whether to grow, integrate, "
+                                       "diversify or leave, and how money and talent are spread. Tools: Ansoff, integration, diversification, the portfolio "
+                                       "matrices, international strategy. Its test: is the whole worth more than the parts apart?"),
+                ("Competitive strategy", "The competitive level works inside one business: a lower cost or something unique buyers pay for, across the market or "
+                                         "in a niche. Tools: Porter's generic strategies, Bowman's clock and the blue ocean, backed by the value chain and VRIO. "
+                                         "Each business in a group can compete differently."),
+                ("Functional strategy", "The functional level turns the way of competing into daily work: what operations makes, what marketing promises, whom "
+                                        "HR hires and how it pays, how finance funds it. Here strategy becomes visible and costs money, and here, with the 7S, "
+                                        "you look first when a sound-looking strategy does not deliver."),
+                ("How the levels fit", "Each level frames the one below: the corporate choice sets the arena, the competitive strategy sets what must be "
+                                       "excellent, the functions deliver it. A differentiation strategy run by functions tuned for low cost fails. Check the "
+                                       "chain from top to bottom."),
             ],
-            how=["To use the framework, read the verb of the question: enter, buy, leave or grow point to the corporate level; compete, position "
-                 "or win point to the competitive level; organise, hire, pay or measure point to the functional level. Answer at that level with "
-                 "its tools, then check in one line that the levels above and below are consistent with your answer."],
+            how=["Read the verb: enter, buy, leave or grow point to the corporate level; compete, position or win to the competitive; "
+                 "organise, hire, pay or measure to the functional. Answer at that level, then check in one line that the levels above "
+                 "and below fit."],
             case=dict(name="LEGO", ctx=[
-                "In 2004 LEGO was a group of businesses built around the brick: the toy business with its many themes, some licensed (Star Wars "
-                "since 1999), four Legoland theme parks, video games, clothing and other branded products. The turnaround acted at every level. "
-                "At the corporate level LEGO chose which businesses to keep: in 2005 it sold about 70% of the Legoland parks to Merlin "
-                "Entertainments, owned by the investment firm Blackstone, licensed its video games to outside studios and centred the group on "
-                "the brick. At the business level it chose how the toy business wins: a premium-priced system of play in which every brick fits "
-                "every other, refreshed by licensed themes, instead of a price war with cheaper copies. At the functional level operations cut the "
-                "number of unique components by about half and fixed the supply chain, after an outsourcing to Flextronics that was reversed in "
-                "2008; marketing turned to adult fans and online communities, later through LEGO Ideas, where fans propose sets; and product "
-                "development worked to cost targets. The figures are rounded public facts."]),
+                "In 2004 LEGO was a group built around the brick: toys with many themes, some licensed (Star Wars since 1999), four "
+                "Legoland parks, video games, clothing and other branded goods. The turnaround acted at every level. Corporate: in 2005 "
+                "it sold about 70% of the Legoland parks to Merlin Entertainments, owned by Blackstone, licensed out its video games "
+                "and centred on the brick. Competitive: a premium system of play where every brick fits every other, refreshed by "
+                "licensed themes, instead of a price war with copies. Functional: operations halved the unique components and fixed the "
+                "supply chain, after an outsourcing to Flextronics reversed in 2008; marketing turned to adult fans and online "
+                "communities, later LEGO Ideas; product development worked to cost targets. The figures are rounded public facts."]),
             figs=[
                 dict(case=True, t="Three levels at LEGO: drop the parks, win on the brick, cut the parts", fig=B.ex_lego_levels("en"),
                      cap="LEGO from 2004 at each level of strategy, drawn as boxes inside boxes: each level works inside the frame the one above sets.",
@@ -290,31 +273,25 @@ CHAPTERS = [
                   "three beats: tool, case number, “so…”."],
             cap="The answer pyramid and the three beats of each argument, drawn without a company: the case below fills them in.",
             pts=[
-                ("Conclusion first", "The first sentence answers the question as asked, with a position the marker can check: not a topic but a "
-                 "claim that could be wrong. Writing it first forces you to decide before you write, and lets the marker read every later "
-                 "paragraph as support for it. If the question has several parts, each part gets its own conclusion, in the order asked."),
-                ("Supporting arguments", "The arguments are the reasons the conclusion is true. They must not overlap, so that each one adds "
-                 "something, and together they must be enough to carry the conclusion. Two or three is the right number: one looks thin, five "
-                 "dilute the strongest. Keep the ones that decide the question and leave the rest out: a tour of every tool scores like a list "
-                 "of definitions."),
-                ("Tool, data, implication", "Each argument is written in three beats: the course tool and what it says; the case evidence that "
-                 "applies it, ideally a number you calculated from the exhibits; and the implication, the “so…” that ties it back to the "
-                 "conclusion. A tool without data is a definition, data without a tool is a description, and either one without an implication "
-                 "leaves the marker to finish the reasoning."),
-                ("Recommendation", "The answer ends with what the company should do: the action, how it is carried out, by when, and the "
-                 "indicator with a target that will show it is working. The indicator links the answer to control and makes the "
-                 "recommendation testable. A recommendation that could be given to any company (“improve quality”) scores little; one that names "
-                 "the lever, the date and the number scores in full."),
+                ("Conclusion first", "The first sentence answers the question as asked, with a position the marker can check: a claim that could be wrong, "
+                                     "not a topic. A question with several parts gets one conclusion per part, in the order asked."),
+                ("Supporting arguments", "Arguments are the reasons the conclusion holds: no overlaps, and enough together to carry it. Two or three is right: "
+                                         "one looks thin, five dilute the strongest. A tour of every tool scores like a list of definitions."),
+                ("Tool, data, implication", "Each argument has three beats: the course tool; the case evidence, ideally a number calculated from the exhibits; and "
+                                            "the implication, the “so…” back to the conclusion. A tool without data is a definition, and data without a tool is a "
+                                            "description."),
+                ("Recommendation", "End with what the company should do: the action, how, by when, and the indicator with a target that will show it "
+                                   "works. “Improve quality” fits any company and scores little; the lever, the date and the number score in full."),
             ],
-            how=["In the exam, write the conclusion sentence before anything else, then one short paragraph per argument (tool, case number, "
-                 "so…), then the recommendation. Spend the time a question is worth: a two-point question deserves twice the words of a one-point one."],
+            how=["Conclusion sentence first, then one short paragraph per argument (tool, case number, so…), then the recommendation. "
+                 "Spend words by points: a two-point question deserves twice those of a one-point one."],
             case=dict(name="McDonald's", ctx=[
-                "The second course question on McDonald's asks how it is positioned against its main competitors. The case gives what the answer "
-                "needs: its traditional strength (fast, cheap and consistent food from a network that buys at a scale no rival matches), the rivals "
-                "on each side (Burger King and Wendy's in fast food; Chipotle, Panera and premium burgers such as Shake Shack in fast casual) and "
-                "the figures that show what went wrong: a menu grown to 121 items, a drive-through almost a minute slower than Wendy's, the lowest "
-                "customer satisfaction among the big chains and fewer visits from young adults. Five items still make about 30% of its sales. The "
-                "recommendation below is one defensible option, not the case's solution."]),
+                "The second course question on McDonald's asks how it is positioned against its main competitors. The case gives its "
+                "strength (fast, cheap, consistent food bought at a scale no rival matches), the rivals on each side (Burger King and "
+                "Wendy's in fast food; Chipotle, Panera and Shake Shack in fast casual) and what went wrong: 121 menu items, a "
+                "drive-through almost a minute slower than Wendy's, the lowest satisfaction among the big chains and fewer young "
+                "adults. Five items still make about 30% of sales. The recommendation below is one defensible option, not the case's "
+                "solution."]),
             figs=[
                 dict(case=True, t="The pyramid as prose: McDonald's answer, conclusion first, tagged by part",
                      fig=B.ex_mcd_answer("en"),

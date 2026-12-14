@@ -248,51 +248,36 @@ CHAPTERS = [
             cap="La plantilla de entrada en un mercado dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de "
                 "decisión.",
             pts=[
-                ("El mercado: tamaño, crecimiento y reglas", "Empieza por el tamaño y el crecimiento, porque fijan el premio: el valor del mercado, unidades × "
-                 "precio, estimado de arriba abajo o de abajo arriba como en 3.6.1, y su tasa de crecimiento, que además sitúa el mercado en su "
-                 "ciclo de vida (6.6.1). Un mercado joven crece deprisa pero todavía hay que enseñarle a comprar; uno maduro es grande pero está "
-                 "disputado. El PESTEL (3.2.1) añade las reglas del juego, desde los límites a la propiedad extranjera hasta los aranceles y los "
-                 "hábitos de consumo, y cada factor debe escribirse como oportunidad o amenaza con su efecto en las cifras, no como una lista."),
-                ("La competencia y su reacción", "El tamaño no es beneficio. Las cinco fuerzas (3.3.1) dicen cuánto del valor del mercado "
-                 "retienen los participantes: rivales locales fuertes, compradores poderosos o sustitutivos baratos reducen el margen que puede "
-                 "ganar un recién llegado. Los grupos estratégicos (3.5.1) sitúan después al entrante: a qué grupo se une y qué altura tienen las "
-                 "barreras de movilidad. La pregunta de futuro es la reacción de los que ya están, porque una guerra de precios el primer año "
-                 "cambia todas las cifras de la rama económica; la respuesta debe decir qué harán probablemente los rivales y por qué."),
-                ("Encaje: qué viaja y qué falta", "Una empresa gana fuera con lo que viaja. El VRIO (4.3.1) comprueba qué recursos siguen dando ventaja en "
-                 "el mercado nuevo: una marca o un proceso pueden viajar, una red local no. La distancia CAGE (9.4.1) mide lo que separa los dos "
-                 "mercados en cuatro ejes, cultural, administrativo, geográfico y económico, y cada distancia se convierte en un coste o en una "
-                 "adaptación. El resultado de esta rama es una lista corta de carencias de capacidades, cada una con la forma de cubrirla: "
-                 "adaptar, buscar un socio o crear."),
-                ("La economía: la cuota de equilibrio", "La rama económica convierte el análisis en una sola comparación. El punto muerto (5.2.1) da el volumen que cubre "
-                 "los costes fijos de estar en el mercado, costes fijos / contribución unitaria; dividido entre las unidades del mercado, se "
-                 "convierte en la cuota de equilibrio. El plazo de recuperación y el VAN (5.4.1) añaden el tiempo, porque una entrada "
-                 "suele perder dinero los primeros años. El veredicto compara la cuota de equilibrio con la cuota que la empresa puede ganar de "
-                 "forma creíble en el año 3, la que las ramas de competencia y encaje acaban de hacer plausible, y la contrasta con una referencia "
-                 "probada, como una unidad madura en el país de origen."),
-                ("El modo de entrada", "Los modos de entrada de 9.3.1 van de la exportación y la licencia, pasando por la franquicia y la empresa mixta, "
-                 "a la adquisición y la filial propia: cada paso añade control y margen, pero también costes fijos, capital y "
-                 "riesgo. Por eso el modo cambia la economía: un socio soporta los costes fijos locales y se queda parte del margen, así que la "
-                 "cuota de equilibrio baja, y también el beneficio con mucho volumen. La elección sigue la lógica de crear, aliarse o comprar "
-                 "(7.4.1): aliarse donde falta conocimiento local o permiso, poseer donde el control importa y el volumen lo paga, y planificar el "
-                 "paso de uno a otro."),
-                ("Los riesgos y la decisión", "La última rama enumera lo que rompería el plan, normas del país, barreras que suben una "
-                 "vez dentro, la reacción de los rivales, y somete la economía a esas pruebas, por ejemplo el plazo de recuperación con la mitad "
-                 "de la cuota prevista. El DAFO (4.1.1) sirve aquí como resumen de las ramas anteriores, no como una lista nueva. La decisión "
-                 "sigue la regla: entra si la cuota que la empresa puede ganar supera la cuota de equilibrio de un modo que pueda sostener, con "
-                 "ese modo, un KPI y una fecha para comprobarlo; si el margen es estrecho, empieza con un piloto."),
+                ("El mercado: tamaño, crecimiento y reglas", "Empieza por el tamaño y el crecimiento, que fijan el premio: valor del mercado, unidades × precio, y una tasa de "
+                                                             "crecimiento que además lo sitúa en su ciclo de vida. El PESTEL añade las reglas del juego, cada factor escrito como "
+                                                             "oportunidad o amenaza con su efecto en las cifras."),
+                ("La competencia y su reacción", "El tamaño no es beneficio: las cinco fuerzas dicen cuánto valor retienen los participantes, y rivales fuertes, "
+                                                 "compradores poderosos o sustitutivos baratos reducen el margen de un recién llegado. Pregunta cómo reaccionarán los "
+                                                 "que ya están, porque una guerra de precios el primer año cambia todas las cifras."),
+                ("Encaje: qué viaja y qué falta", "Una empresa gana fuera con lo que viaja. El VRIO comprueba qué recursos siguen dando ventaja allí: una marca puede "
+                                                  "viajar, una red local no. La distancia CAGE mide las diferencias culturales, administrativas, geográficas y "
+                                                  "económicas."),
+                ("La economía: la cuota de equilibrio", "La rama económica es una sola comparación. Volumen de equilibrio = costes fijos / contribución unitaria, dividido "
+                                                        "entre las unidades del mercado da la cuota de equilibrio; el plazo de recuperación y el VAN añaden el tiempo. "
+                                                        "Compárala con la cuota que la empresa puede ganar de forma creíble en el año 3."),
+                ("El modo de entrada", "Los modos de entrada van de la exportación y la licencia, pasando por la franquicia y la empresa mixta, a la "
+                                       "adquisición y la filial: cada paso añade control y margen, pero también costes fijos, capital y riesgo. Un socio "
+                                       "soporta los costes fijos locales, así que la cuota de equilibrio baja, y también el beneficio con mucho volumen."),
+                ("Los riesgos y la decisión", "La última rama enumera lo que rompería el plan, normas del país, barreras que suben, reacción de los rivales, y somete "
+                                              "la economía a esas pruebas, por ejemplo el plazo de recuperación con la mitad de la cuota prevista. Regla: entra si la "
+                                              "cuota que la empresa puede ganar supera la cuota de equilibrio de un modo que pueda sostener; si el margen es "
+                                              "estrecho, empieza con un piloto."),
             ],
-            how=["Para usar la plantilla en un caso, dibuja las seis ramas antes de leer los anexos en detalle, responde las que los anexos "
-                 "alimentan con una cifra cada una y termina con las dos cuotas comparadas y un modo elegido. Dos ramas respondidas con cifras "
-                 "del caso y una decisión puntúan más que seis ramas nombradas sin datos."],
+            how=["Dibuja primero las seis ramas, responde las que alimentan los anexos con una cifra cada una y termina con las dos "
+                 "cuotas comparadas y un modo elegido."],
             case=dict(name="Starbucks en China", ctx=[
-                "Starbucks abrió su primera tienda en China continental en Pekín en 1999, en un país que bebía té, donde el café era un lujo y la "
-                "mayoría tomaba unas pocas tazas al año. Los minoristas extranjeros se enfrentaban entonces a normas estrictas de propiedad, así "
-                "que entró región a región con socios locales, licenciatarios y empresas mixtas en el norte, el este y el sur, y adaptó las "
-                "tiendas: más asientos, bebidas con té y comida local. A medida que cada región crecía compró la parte de sus socios; en 2017 pagó "
-                "unos 1.300 M$ por la mitad que no tenía de la empresa mixta del este de China, unas 1.300 tiendas, y desde entonces gestiona "
-                "todas las tiendas del país. China se convirtió en su segundo mercado, aunque desde 2017 rivales basados en una app, como Luckin "
-                "Coffee, compitieron con dureza en precio. Los precios, costes y número de tiendas de las diapositivas económicas son "
-                "ilustrativos, elegidos para que se vea cada punto de la plantilla."]),
+                "Starbucks abrió su primera tienda en China continental en Pekín en 1999, en un país de bebedores de té donde el café "
+                "era un lujo. Con normas estrictas de propiedad extranjera, entró región a región con socios locales, licenciatarios y "
+                "empresas mixtas en el norte, el este y el sur, y adaptó las tiendas con más asientos, bebidas con té y comida local. "
+                "En 2017 pagó unos 1.300 M$ por la mitad que no tenía de la empresa mixta del este de China, unas 1.300 tiendas, y "
+                "desde entonces gestiona todas las tiendas del país. China se convirtió en su segundo mercado, aunque desde 2017 "
+                "rivales basados en una app, como Luckin Coffee, compitieron con dureza en precio. Los precios, costes y número de "
+                "tiendas de las diapositivas son ilustrativos."]),
             figs=[
                 dict(case=True, t="¿Podemos ganar allí? CAGE: tres distancias altas, cada una con su respuesta", fig=B.ex_entry_cage("es"),
                      cap="Las cuatro distancias CAGE entre EE. UU. y China en 1999 y cómo respondió Starbucks a cada una.",
@@ -350,45 +335,32 @@ CHAPTERS = [
             cap="La plantilla de fusiones y adquisiciones dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla "
                 "de decisión.",
             pts=[
-                ("Comprar, crear o aliarse", "Una adquisición es una de las tres formas de conseguir una capacidad, y la más cara: crear, "
-                 "aliarse o comprar (7.4.1). Comprar gana cuando la rapidez importa, cuando la capacidad es difícil de crear y cuando existe una "
-                 "empresa adecuada; aliarse gana cuando la necesidad es parcial o incierta; crear gana cuando el control y el aprendizaje pesan "
-                 "más que el tiempo. La rama parte del objetivo en términos de Ansoff (7.1.1), más del mismo mercado, un mercado nuevo o un "
-                 "producto nuevo, y pregunta cuánto costaría y cuánto tardaría crearlo, porque esa es la referencia que el precio debe batir."),
-                ("El valor independiente", "El valor independiente es lo que vale la empresa objetivo tal como está, gestionada "
-                 "por sus dueños actuales: su mercado (cinco fuerzas, 3.3.1), la posición de sus negocios (BCG y GE, 4.5.1 y 4.6.1) y sus flujos "
-                 "de caja (VAN, 5.4.1). En un caso suele estimarse con un múltiplo, EBITDA × el múltiplo del sector, o con la cotización antes de "
-                 "cualquier oferta. Es el suelo de la negociación: los accionistas no venderán por menos, así que todo lo que se pague por encima, "
-                 "la prima, tiene que salir de las sinergias."),
-                ("Las sinergias", "Las sinergias son el valor adicional que crea combinar las dos empresas. Las de costes salen de los "
-                 "solapamientos en la cadena de valor (4.2.1), una sola sede, compras conjuntas, distribución compartida; son bastante seguras y "
-                 "rápidas. Las de ingresos salen de vender más juntas, con ventas cruzadas, canales nuevos o paquetes; suelen ser mayores pero más "
-                 "lentas e inciertas, así que merecen una probabilidad menor. Cada sinergia vale su valor actual, importe anual tras impuestos / "
-                 "tasa de descuento (7.5.1), y una buena respuesta muestra por separado las de costes y las de ingresos."),
-                ("El precio máximo", "El precio máximo suma el puente de valor: valor independiente + VA de las sinergias − "
-                 "costes de integración, los costes únicos de unir sistemas, personas y marcas. Cualquier precio por debajo reparte las sinergias "
-                 "entre los dos grupos de accionistas; un precio por encima destruye valor para el comprador por buena que sea la estrategia. La "
-                 "prima tiene, por tanto, un techo, y una puja es el momento en que suele cruzarse: la maldición del ganador es pagar más de lo "
-                 "que valen las sinergias porque un rival ha pujado."),
-                ("Riesgos tras la firma, y la decisión", "La mayoría de las operaciones fracasan después de firmarse, no al firmarlas. Los "
-                 "reguladores pueden bloquearlas o exigir ventas de activos; la financiación puede tensar el balance del comprador; la integración "
-                 "es donde se ganan o se pierden las sinergias, porque dos culturas, estructuras y sistemas tienen que convertirse en uno (7S, "
-                 "10.2.1) y el cambio hay que gestionarlo (Lewin, 10.4.1); rivales y clientes también reaccionan (3.3.1). La decisión sigue la "
-                 "regla: comprar solo por debajo del precio máximo, con un plan de quién integra qué, y tratar las sinergias de ingresos como la "
-                 "parte incierta del valor."),
+                ("Comprar, crear o aliarse", "Una adquisición es una de las tres formas de conseguir una capacidad, y la más cara: crear, aliarse o comprar. Compra "
+                                             "cuando la rapidez importa y la capacidad es difícil de crear; alíate cuando la necesidad es parcial o incierta; crea "
+                                             "cuando el control y el aprendizaje pesan más que el tiempo."),
+                ("El valor independiente", "El valor independiente es lo que vale la empresa objetivo tal como está, normalmente EBITDA × el múltiplo del sector, "
+                                           "o la cotización antes de cualquier oferta. Es el suelo de la negociación: todo lo que se pague por encima, la prima, "
+                                           "tiene que salir de las sinergias."),
+                ("Las sinergias", "Las sinergias son el valor adicional que crea combinar las dos empresas. Las de costes son bastante seguras y rápidas; "
+                                  "las de ingresos suelen ser mayores pero más inciertas, así que dales una probabilidad menor. Cada una vale importe "
+                                  "anual tras impuestos / tasa de descuento."),
+                ("El precio máximo", "El precio máximo es valor independiente + VA de las sinergias − costes de integración, los costes únicos de unir "
+                                     "sistemas, personas y marcas. Por encima, el comprador destruye valor, y una puja es donde suele cruzarse: la maldición "
+                                     "del ganador."),
+                ("Riesgos tras la firma, y la decisión", "La mayoría de las operaciones fracasan después de firmarse, no al firmarlas. Los reguladores pueden bloquearlas, y la "
+                                                         "integración es donde se ganan o se pierden las sinergias, porque dos culturas y sistemas se convierten en uno (7S) y "
+                                                         "el cambio se gestiona (Lewin). Regla: compra solo por debajo del precio máximo, con un plan de quién integra qué."),
             ],
-            how=["Para usar la plantilla en un caso, responde por qué comprar antes de cuánto pagar, construye el puente de valor con los anexos "
-                 "(valor independiente, sinergias tras impuestos a una tasa de descuento, costes de integración) y compara el precio con el "
-                 "precio máximo; después nombra los dos o tres riesgos que borrarían las sinergias."],
+            how=["Responde por qué comprar antes de cuánto pagar, construye el puente de valor con los anexos, compara el precio con el "
+                 "precio máximo y nombra los dos o tres riesgos que borrarían las sinergias."],
             case=dict(name="Disney y 21st Century Fox", ctx=[
-                "En diciembre de 2017 Disney acordó comprar la mayor parte de 21st Century Fox, el grupo de cine y televisión de Rupert Murdoch, "
-                "por 52.400 M$ en acciones de Disney. Los activos eran el estudio 20th Century Fox (Avatar, X-Men y, en televisión, Los Simpson), "
-                "los canales FX y National Geographic, Star India, el 30% del servicio de streaming Hulu y el 39% de la cadena británica Sky. "
-                "Disney preparaba su propio servicio de streaming, Disney+, y había decidido dejar de licenciar sus películas a Netflix. En junio "
-                "de 2018 Comcast ofreció 65.000 M$ en efectivo y Disney respondió con 71.300 M$ en efectivo y acciones; Comcast se retiró en "
-                "julio y la operación se cerró en marzo de 2019. Para obtener la aprobación, Disney tuvo que vender las 22 cadenas deportivas "
-                "regionales de Fox, y anunció unos 2.000 M$ anuales de ahorro de costes. La tasa de descuento y el coste de integración de la "
-                "diapositiva del precio son ilustrativos."]),
+                "En diciembre de 2017 Disney acordó comprar la mayor parte de 21st Century Fox, el grupo de cine y televisión de Rupert "
+                "Murdoch, por 52.400 M$ en acciones de Disney. Los activos incluían el estudio 20th Century Fox (Avatar, X-Men, Los "
+                "Simpson), los canales FX y National Geographic, Star India, el 30% de Hulu y el 39% de Sky. Disney preparaba Disney+ y "
+                "había decidido dejar de licenciar sus películas a Netflix. En junio de 2018 Comcast ofreció 65.000 M$ en efectivo y "
+                "Disney respondió con 71.300 M$ en efectivo y acciones; Comcast se retiró en julio y la operación se cerró en marzo de "
+                "2019. Para obtener la aprobación, Disney vendió las 22 cadenas deportivas regionales de Fox y anunció unos 2.000 M$ "
+                "anuales de ahorro de costes. La tasa de descuento y el coste de integración son ilustrativos."]),
             figs=[
                 dict(case=True, t="¿Por qué comprar? Ni crear ni licenciar llenaba Disney+ en 2019", fig=B.ex_ma_modes("es"),
                      cap="Crear, aliarse o comprar comparados para el objetivo de Disney: un gran catálogo para su propio servicio de streaming.",
@@ -445,45 +417,35 @@ CHAPTERS = [
                   "Solo vale la pena proponer una palanca que actúe sobre el nodo que se movió, con su efecto en €."],
             cap="La plantilla de rentabilidad dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
             pts=[
-                ("Nosotros o todo el sector", "La primera pregunta separa dos casos muy distintos. Si los márgenes de los rivales también "
-                 "caen, la causa está en el sector, un entrante nuevo, un sustitutivo, compradores con más poder o un ciclo de vida que madura "
-                 "(cinco fuerzas, 3.3.1; 6.6.1), y la respuesta es estratégica. Si los rivales ganan dinero y la empresa no, la causa está dentro, "
-                 "y el benchmarking (4.4.1) con el rival más cercano señala dónde: precio, volumen, coste unitario o mezcla. Basta una comparación "
-                 "de márgenes y cuotas para saber en qué caso estás."),
-                ("El inductor de ingresos que cayó", "El árbol de rentabilidad (5.1.1) divide los ingresos en clientes × frecuencia × gasto (o "
-                 "unidades × precio), y el cambio de cada inductor se multiplica hasta su efecto en euros. Se trata de encontrar el nodo que se "
-                 "movió, porque cada nodo tiene causas distintas: menos clientes es un problema de atracción o de rivales; un precio menor, de "
-                 "posicionamiento o de poder de los compradores. Un puente del beneficio del año pasado al de este año, inductor a inductor, hace "
-                 "visible el diagnóstico."),
-                ("Inductores de coste y apalancamiento", "Los costes se dividen en variables por unidad y fijos en total, y cada uno se sigue hasta sus "
-                 "inductores en la cadena de valor (4.2.1; inductores de coste, 6.2.1): precios de los insumos, escala, uso de la capacidad, "
-                 "salarios. La división explica además por qué pequeños cambios de volumen o de precio producen grandes oscilaciones del "
-                 "beneficio: el grado de apalancamiento operativo, GAO = contribución / beneficio (5.3.1), multiplica cualquier cambio de las "
-                 "ventas en un cambio mayor del beneficio cuando los costes fijos son altos, en los dos sentidos."),
-                ("Palancas que encajan con la estrategia", "Las palancas se eligen después para el nodo que se movió, y deben encajar con la "
-                 "estrategia genérica (6.1.1). Un líder en costes protege su ventaja de coste y puede quitar molestias que cuestan poco; un "
-                 "diferenciador protege aquello por lo que pagan los compradores y solo recorta donde no se nota. Una bajada de precio necesita la "
-                 "prueba del volumen, volumen necesario = margen / (margen − bajada) − 1, y el reloj de Bowman (6.4.1) avisa de que bajar precio "
-                 "sin ventaja de coste lleva hacia las rutas que fracasan."),
-                ("Comprar escala, y la decisión", "Cuando la causa es estructural, falta de escala en un sector que se concentra, una fusión puede "
-                 "bajar costes más deprisa que cualquier palanca interna, y se aplica la plantilla de fusiones y adquisiciones (12.2.1), con las "
-                 "sinergias de costes comparadas con la brecha de beneficio. La decisión sigue la regla: actúa sobre el nodo que se movió con dos "
-                 "o tres palancas que encajen con la estrategia, cada una con su efecto en euros y un KPI, y nunca recortes costes para curar un "
-                 "problema de ingresos."),
+                ("Nosotros o todo el sector", "La primera pregunta separa dos casos. Si los márgenes de los rivales también caen, la causa está en el sector y la "
+                                              "respuesta es estratégica. Si los rivales ganan dinero y la empresa no, la causa está dentro, y el benchmarking señala "
+                                              "dónde: precio, volumen, coste unitario o mezcla."),
+                ("El inductor de ingresos que cayó", "El árbol de rentabilidad divide los ingresos en clientes × frecuencia × gasto (o unidades × precio), y el cambio de "
+                                                     "cada inductor se multiplica hasta su efecto en euros. Encuentra el nodo que se movió: menos clientes es atracción o "
+                                                     "rivales; un precio menor, posicionamiento o poder de los compradores."),
+                ("Inductores de coste y apalancamiento", "Los costes se dividen en variables por unidad y fijos en total, y cada uno se sigue hasta sus inductores: precios de "
+                                                         "los insumos, escala, uso de la capacidad, salarios. El apalancamiento operativo, GAO = contribución / beneficio, "
+                                                         "amplifica cualquier cambio de las ventas cuando los costes fijos son altos, en los dos sentidos."),
+                ("Palancas que encajan con la estrategia", "Elige palancas para el nodo que se movió y ajústalas a la estrategia genérica: un líder en costes protege su ventaja "
+                                                           "de coste; un diferenciador recorta solo donde los compradores no lo notan. Una bajada de precio necesita la prueba del "
+                                                           "volumen, volumen necesario = margen / (margen − bajada) − 1."),
+                ("Comprar escala, y la decisión", "Cuando la causa es estructural, falta de escala en un sector que se concentra, una fusión puede bajar costes más "
+                                                  "deprisa que cualquier palanca interna, y se aplica la plantilla de fusiones y adquisiciones. Regla: actúa sobre el "
+                                                  "nodo que se movió con dos o tres palancas, cada una con su efecto en euros y un KPI; nunca recortes costes para curar "
+                                                  "un problema de ingresos."),
             ],
-            how=["Para usar la plantilla en un caso, compara primero el margen de la empresa con el de un rival, reconstruye después el árbol de "
-                 "rentabilidad de dos años con los anexos y encuentra el nodo que se movió; propón dos o tres palancas sobre ese nodo, cada una "
-                 "con su efecto en €, y comprueba que encajan con la estrategia."],
+            how=["Compara el margen con el de un rival, reconstruye el árbol de rentabilidad de dos años, encuentra el nodo que se movió "
+                 "y propón dos o tres palancas sobre él, cada una con su efecto en € y la comprobación de que encaja con la estrategia."],
             case=dict(name="Ryanair, de 2013 a 2015", ctx=[
-                "Ryanair es la mayor aerolínea de bajo coste de Europa y su líder en costes. En el otoño de 2013 lanzó dos avisos de beneficios: "
-                "para llenar los aviones había bajado tarifas, y el beneficio neto del ejercicio a marzo de 2014 cayó un 8%, hasta 523 M€, su "
-                "primera caída en cinco años, mientras easyJet, con asientos asignados y aeropuertos principales, presentaba beneficios récord. "
-                "Clientes y prensa se quejaban de los cargos y las formas de Ryanair, y su consejero delegado reconoció que la aerolínea debía "
-                "dejar de molestar a los clientes sin motivo. La respuesta fue un programa llamado Always Getting Better: asiento asignado, un "
-                "segundo bulto de mano gratis, menos cargos, web y app nuevas, una tarifa Business Plus y más vuelos a aeropuertos principales. "
-                "En el ejercicio a marzo de 2015 Ryanair transportó un 11% más de pasajeros, llenó el 88% de sus asientos y subió el beneficio "
-                "un 66%, hasta 867 M€. La Comisión Europea había bloqueado sus ofertas por Aer Lingus en 2007 y 2013. El beneficio por pasajero "
-                "se calcula con los totales publicados."]),
+                "Ryanair es la mayor aerolínea de bajo coste de Europa y su líder en costes. En el otoño de 2013 lanzó dos avisos de "
+                "beneficios: para llenar los aviones había bajado tarifas, y el beneficio neto del ejercicio a marzo de 2014 cayó un "
+                "8%, hasta 523 M€, su primera caída en cinco años, mientras easyJet, con asientos asignados y aeropuertos principales, "
+                "presentaba beneficios récord. Los clientes se quejaban de los cargos y las formas de Ryanair, y su consejero delegado "
+                "reconoció que debía dejar de molestarlos sin motivo. La respuesta, Always Getting Better, trajo asiento asignado, un "
+                "segundo bulto de mano gratis, menos cargos, web y app nuevas, una tarifa Business Plus y más vuelos a aeropuertos "
+                "principales. En el ejercicio a marzo de 2015 Ryanair transportó un 11% más de pasajeros, llenó el 88% de sus asientos "
+                "y subió el beneficio un 66%, hasta 867 M€. La Comisión Europea había bloqueado sus ofertas por Aer Lingus en 2007 y "
+                "2013. El beneficio por pasajero se calcula con los totales publicados."]),
             figs=[
                 dict(case=True, t="¿Nosotros o el sector? easyJet ganó un 22% más; Ryanair, un 8% menos", fig=B.ex_profit_peer("es"),
                      cap="Variación del beneficio de Ryanair y de su rival más cercano, easyJet, en sus ejercicios 2014 (publicado; Ryanair "
@@ -538,43 +500,35 @@ CHAPTERS = [
                   "Las opciones se suman, primero las más seguras, hasta que su valor ponderado cubre la brecha."],
             cap="La plantilla de crecimiento dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
             pts=[
-                ("La brecha de crecimiento", "El objetivo tiene que ser primero un objetivo SMART (2.2.1): una cifra y una fecha. "
-                 "Después se calcula adónde va el negocio sin hacer nada nuevo, su inercia, base × (1 + g)ⁿ, con g el crecimiento de sus "
-                 "mercados. La brecha de crecimiento es el objetivo menos la inercia, y es el tamaño del problema que la estrategia debe "
-                 "resolver: un objetivo que parece ambicioso puede esconder una brecha pequeña si el mercado crece deprisa, y uno modesto, una "
-                 "brecha grande si el mercado está parado."),
-                ("Dónde crecer: Ansoff", "La matriz de Ansoff (7.1.1) enumera dónde buscar: penetración en el mercado, más de lo mismo a los "
-                 "mismos clientes; desarrollo de mercados, los mismos productos a clientes o países nuevos; desarrollo de productos, productos "
-                 "nuevos para los clientes actuales; y diversificación, las dos cosas nuevas. El riesgo sube de la penetración a la "
-                 "diversificación, así que cada opción se dimensiona, € si sale bien, con el tamaño de mercado (3.6.1), y se pondera con una "
-                 "probabilidad que baja cuanto más se aleja de lo que la empresa conoce."),
-                ("Financiar los negocios mejor situados", "En una empresa con varios negocios el dinero debe ir a las unidades mejor situadas en los "
-                 "mercados más atractivos. La matriz BCG (4.5.1) cruza el crecimiento del mercado con la cuota relativa; la matriz McKinsey/GE "
-                 "(4.6.1) cruza el atractivo del mercado con la fuerza competitiva, con más factores. Las dos dan un veredicto por unidad, "
-                 "invertir, mantener, cosechar o desinvertir, y el plan de crecimiento saca caja de las unidades que se cosechan y la pone en las "
-                 "que deben crecer."),
-                ("Cómo crecer: crear, aliarse o comprar", "Cada opción puede seguirse de forma orgánica, con una alianza o con una adquisición (crear, aliarse o "
-                 "comprar, 7.4.1). Crear conserva el control y cuesta menos, pero es lento; comprar es rápido, pero caro y arriesgado; una alianza "
-                 "reparte las dos cosas. En el exterior la misma elección aparece como los modos de entrada de 9.3.1. La regla práctica: comprar "
-                 "lo que se necesita deprisa, aliarse para lo que no se puede hacer solo, crear lo que hay que controlar."),
-                ("Viabilidad y decisión", "La última rama comprueba la viabilidad: las capacidades que necesita cada opción (VRIO, 4.3.1), lo "
-                 "que el centro corporativo puede aportarle (parenting, 7.3.1) y la financiación, con el VAN de cada opción (5.4.1). La decisión "
-                 "sigue la regla: suma opciones ponderadas por probabilidad, primero las más seguras, hasta cubrir la brecha; entra en "
-                 "diversificación solo donde una capacidad la una al negocio principal; y ten un plan B para la opción mayor, porque es la que más "
-                 "riesgo lleva."),
+                ("La brecha de crecimiento", "El objetivo tiene que ser primero un objetivo SMART: una cifra y una fecha. La inercia es adónde va el negocio sin "
+                                             "hacer nada nuevo, base × (1 + g)ⁿ con g el crecimiento de sus mercados; la brecha de crecimiento, objetivo menos "
+                                             "inercia, es el problema que resolver."),
+                ("Dónde crecer: Ansoff", "La matriz de Ansoff enumera dónde buscar: penetración en el mercado, los mismos productos a los mismos clientes; "
+                                         "desarrollo de mercados, clientes o países nuevos; desarrollo de productos, productos nuevos; y diversificación, las "
+                                         "dos cosas nuevas. El riesgo sube en ese orden, así que dimensiona cada opción en € y pondérala con una probabilidad "
+                                         "decreciente."),
+                ("Financiar los negocios mejor situados", "En una empresa con varios negocios el dinero debe ir a las unidades mejor situadas en los mercados más atractivos. La "
+                                                          "matriz BCG cruza el crecimiento del mercado con la cuota relativa; la McKinsey/GE, el atractivo con la fuerza "
+                                                          "competitiva. Veredictos: invertir, mantener, cosechar o desinvertir."),
+                ("Cómo crecer: crear, aliarse o comprar", "Cada opción puede seguirse de forma orgánica, con una alianza o con una adquisición: crear, aliarse o comprar. Crear "
+                                                          "conserva el control pero es lento; comprar es rápido, pero caro y arriesgado; una alianza reparte las dos cosas. Regla "
+                                                          "práctica: compra lo que necesitas deprisa, alíate para lo que no puedes hacer solo, crea lo que debes controlar."),
+                ("Viabilidad y decisión", "La última rama comprueba la viabilidad: las capacidades que necesita cada opción (VRIO), lo que el centro corporativo "
+                                          "puede aportar (parenting) y la financiación, con el VAN de cada opción. Regla: suma opciones ponderadas por "
+                                          "probabilidad, primero las más seguras, hasta cubrir la brecha; diversifica solo donde una capacidad la una al negocio "
+                                          "principal."),
             ],
-            how=["Para usar la plantilla en un caso, calcula primero la inercia y la brecha, coloca las opciones del caso en las casillas de "
-                 "Ansoff con una cifra en € y una probabilidad cada una, súmalas hasta cubrir la brecha y di cómo se seguirá cada una: un "
-                 "objetivo sin las cuentas de la brecha es solo un deseo."],
+            how=["Calcula primero la inercia y la brecha, coloca las opciones del caso en las casillas de Ansoff con una cifra en € y "
+                 "una probabilidad cada una y súmalas hasta cubrir la brecha: un objetivo sin las cuentas de la brecha es solo un deseo."],
             case=dict(name="Los servicios de Apple, de 2016 a 2020", ctx=[
-                "En enero de 2017, con las ventas del iPhone estancadas, Apple fijó una meta pública: duplicar sus ingresos por servicios, 24.300 "
-                "M$ en el ejercicio 2016, para 2020, cerca de un 19% anual. Los servicios eran la App Store, el almacenamiento iCloud, AppleCare, "
-                "Apple Pay y Apple Music, lanzado en 2015 después de comprar Beats en 2014 por unos 3.000 M$. Para llegar a la meta, Apple vendió "
-                "más servicios a sus propios usuarios, lanzó otros nuevos en 2019, Apple Arcade, Apple TV+, News+ y la Apple Card, emitida con "
-                "Goldman Sachs, los agrupó como Apple One en 2020 y ofreció Apple Music y su app de TV en aparatos de otras marcas. En 2020 había "
-                "unos 1.500 millones de aparatos de Apple en uso, y los servicios daban un margen bruto de unos dos tercios, cerca del doble que "
-                "su hardware. Los ingresos por servicios llegaron a 53.800 M$ en el ejercicio 2020. La tasa de inercia y el tamaño y la "
-                "probabilidad de cada opción son ilustrativos."]),
+                "En enero de 2017, con las ventas del iPhone estancadas, Apple fijó una meta pública: duplicar sus ingresos por "
+                "servicios, 24.300 M$ en el ejercicio 2016, para 2020, cerca de un 19% anual. Los servicios eran la App Store, iCloud, "
+                "AppleCare, Apple Pay y Apple Music, lanzado en 2015 tras comprar Beats en 2014 por unos 3.000 M$. Apple vendió más "
+                "servicios a sus propios usuarios, lanzó Apple Arcade, Apple TV+, News+ y la Apple Card (con Goldman Sachs) en 2019, "
+                "los agrupó como Apple One en 2020 y puso Apple Music y su app de TV en aparatos de otras marcas. En 2020 había unos "
+                "1.500 millones de aparatos de Apple en uso, y los servicios daban un margen bruto de unos dos tercios, cerca del doble "
+                "que el hardware. Los ingresos por servicios llegaron a 53.800 M$ en el ejercicio 2020. La tasa de inercia y el tamaño "
+                "y la probabilidad de cada opción son ilustrativos."]),
             figs=[
                 dict(case=True, t="¿Cuánto mide la brecha? Unos 13.000 M$ por encima de la inercia en 2020", fig=B.ex_growth_gap("es"),
                      cap="Ingresos por servicios de Apple del ejercicio 2016 a la meta de 2020: la inercia, las opciones ponderadas "
@@ -632,42 +586,33 @@ CHAPTERS = [
                   "LTV = contribución anual por cliente / abandono; un LTV/CAC de 3 o más es sano (5.5.1)."],
             cap="La plantilla de modelos de negocio dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
             pts=[
-                ("Cómo gana dinero cada modelo", "Describe cada modelo con el lienzo de modelo de negocio (2.6.1), o sitúalo en la matriz de "
-                 "modelos de negocio digitales (DBM, 8.1.1): quién paga, por qué, con qué frecuencia y por qué canal. El resultado es el ingreso "
-                 "por cliente y año de cada modelo. Dos modelos con los mismos clientes pueden diferir por completo aquí: una venta única gana "
-                 "mucho una vez y poco después; una suscripción, menos cada periodo, mientras el cliente siga."),
-                ("Qué cuesta cada modelo", "El lado del coste tiene tres partes: el coste de captar un cliente (CAC), el de atenderlo cada año "
-                 "y el coste fijo de la plataforma. La economía unitaria (5.5.1) los convierte en una contribución por cliente y año. La división "
-                 "entre costes fijos y variables fija también el apalancamiento operativo de cada modelo (GAO, 5.3.1): una plataforma con costes "
-                 "fijos altos y casi ningún coste por cliente adicional es muy rentable cuando es grande y frágil mientras es pequeña."),
-                ("Lo que vale un cliente", "El valor de vida une las dos cosas: LTV = contribución anual / abandono, ya que una tasa de "
-                 "abandono del 10% anual significa que un cliente se queda diez años de media. Comparar el LTV con el CAC da el veredicto "
-                 "por cliente: 3 o más es sano; por debajo de 1, cada cliente nuevo destruye valor. El abandono es la hipótesis clave, porque el "
-                 "LTV es inversamente proporcional a él: duplicar el abandono reduce a la mitad el valor de cada cliente, así que la comparación "
-                 "debe repetirse siempre con un abandono mayor."),
-                ("La escala y los riesgos del cambio", "Los costes fijos fijan después la escala: clientes de equilibrio = costes fijos / contribución "
-                 "por cliente (5.2.1). Cambiar de modelo tiene un coste de transición: los ingresos que llegaban de golpe llegan ahora a lo largo "
-                 "de años, así que la empresa ve un bache de ingresos y de caja antes de que la base se reconstruya. Las plataformas (8.2.1) "
-                 "añaden sus propios riesgos, alcanzar la masa crítica y depender de las reglas de otra plataforma, y los rivales pueden "
-                 "aprovechar el cambio para llevarse clientes."),
-                ("Encaje con la estrategia, y la decisión", "El modelo debe encajar con la estrategia (6.1.1) y con los recursos (VRIO, 4.3.1): "
-                 "una suscripción encaja con un producto que se usa a menudo, con costes de cambio altos, de una empresa capaz de seguir "
-                 "mejorándolo; una venta única, con un producto que se compra rara vez. La decisión sigue la regla: elige el modelo con mejor "
-                 "LTV/CAC que la empresa pueda financiar durante la transición, después de estresar el abandono, su hipótesis clave, y nombra las "
-                 "capacidades que hay que crear."),
+                ("Cómo gana dinero cada modelo", "Describe cada modelo con el lienzo de modelo de negocio, o con la matriz de modelos de negocio digitales: quién paga, "
+                                                 "por qué, con qué frecuencia y por qué canal. El resultado es el ingreso por cliente y año: una venta única gana mucho "
+                                                 "una vez, una suscripción menos cada periodo."),
+                ("Qué cuesta cada modelo", "El lado del coste tiene tres partes: el coste de captar un cliente (CAC), el de atenderlo cada año y el coste fijo de "
+                                           "la plataforma. La economía unitaria los convierte en una contribución anual por cliente; una plataforma con costes "
+                                           "fijos altos es muy rentable cuando es grande y frágil mientras es pequeña."),
+                ("Lo que vale un cliente", "El valor de vida es LTV = contribución anual / abandono, ya que un abandono del 10% anual significa que un cliente se "
+                                           "queda diez años. El LTV frente al CAC da el veredicto: 3 o más es sano; por debajo de 1, cada cliente nuevo destruye "
+                                           "valor. Duplicar el abandono reduce a la mitad el LTV, así que repite la comparación con un abandono mayor."),
+                ("La escala y los riesgos del cambio", "Los costes fijos fijan la escala: clientes de equilibrio = costes fijos / contribución por cliente. Cambiar de modelo "
+                                                       "tiene un coste de transición: los ingresos que llegaban de golpe llegan ahora a lo largo de años, así que ingresos y "
+                                                       "caja se hunden antes de que la base se reconstruya."),
+                ("Encaje con la estrategia, y la decisión", "El modelo debe encajar con la estrategia y con los recursos (VRIO): una suscripción encaja con un producto que se usa "
+                                                            "a menudo, con costes de cambio altos; una venta única, con uno que se compra rara vez. Regla: elige el modelo con "
+                                                            "mejor LTV/CAC que la empresa pueda financiar durante la transición, tras estresar el abandono."),
             ],
-            how=["Para usar la plantilla en un caso, construye una tabla por cliente de cada modelo (ingresos, contribución, abandono, LTV, CAC), "
-                 "repítela con un abandono peor y comprueba después la escala, la caja necesaria durante el cambio y el encaje con la estrategia "
-                 "antes de recomendar uno."],
+            how=["Construye una tabla por cliente de cada modelo (ingresos, contribución, abandono, LTV, CAC), repítela con un abandono "
+                 "peor y comprueba la escala, la caja necesaria durante el cambio y el encaje con la estrategia."],
             case=dict(name="Adobe: de Creative Suite a Creative Cloud", ctx=[
-                "Hasta 2012 Adobe vendía su software de diseño, Photoshop, Illustrator o InDesign entre otros, como licencias de Creative Suite: "
-                "el cliente pagaba una vez, hasta unos 2.600 $ por la colección completa, y luego decidía si comprar cada actualización de pago; "
-                "muchos se saltaban varias, y las copias piratas eran habituales. En 2012 Adobe lanzó Creative Cloud, las mismas herramientas "
-                "por una cuota mensual, unos 50 $ por todas, con almacenamiento en la nube y actualizaciones continuas, y en mayo de 2013 dejó de "
-                "vender versiones nuevas de Creative Suite. Los usuarios protestaron con una petición en línea que reunió decenas de miles de "
-                "firmas, y los ingresos cayeron un 8% en el ejercicio 2013, hasta 4.060 M$, porque lo que antes llegaba de golpe empezó a llegar "
-                "mes a mes. Desde 2015 los ingresos crecieron deprisa y llegaron a 7.300 M$ en el ejercicio 2017. El patrón de actualizaciones, "
-                "el margen y las tasas de abandono de las diapositivas de valor de vida son ilustrativos."]),
+                "Hasta 2012 Adobe vendía Photoshop, Illustrator, InDesign y otro software de diseño como licencias de Creative Suite: "
+                "el cliente pagaba una vez, hasta unos 2.600 $ por la colección completa, y luego decidía si comprar cada actualización "
+                "de pago; muchos se saltaban varias, y las copias piratas eran habituales. En 2012 Adobe lanzó Creative Cloud, las "
+                "mismas herramientas por unos 50 $ al mes, con almacenamiento en la nube y actualizaciones continuas, y en mayo de 2013 "
+                "dejó de vender versiones nuevas de Creative Suite. Los usuarios protestaron con una petición en línea de decenas de "
+                "miles de firmas, y los ingresos cayeron un 8% en el ejercicio 2013, hasta 4.060 M$, porque lo que llegaba de golpe "
+                "empezó a llegar mes a mes. Desde 2015 los ingresos crecieron deprisa y llegaron a 7.300 M$ en el ejercicio 2017. El "
+                "patrón de actualizaciones, el margen y las tasas de abandono de las diapositivas de valor de vida son ilustrativos."]),
             figs=[
                 dict(case=True, t="¿Cuánto vale un cliente? Más con suscripción, mientras el abandono sea bajo", fig=B.ex_bm_ltv("es"),
                      cap="Valor de vida de un cliente con cada modelo y dos tasas de abandono (ilustrativo).",
@@ -720,43 +665,35 @@ CHAPTERS = [
             cap="La plantilla de operaciones dibujada sin empresa: una fila por etapa del flujo, con su herramienta y su cifra, y la regla de "
                 "decisión.",
             pts=[
-                ("La demanda que atender", "Las operaciones parten de la demanda: unidades por periodo, sus picos y los pedidos "
-                 "pendientes, leídos del árbol de rentabilidad (5.1.1) o dimensionados como en 3.6.1. La diferencia entre la demanda y la "
-                 "capacidad que la empresa puede entregar es el problema que resolver, y los picos importan tanto como la media, porque una planta "
-                 "dimensionada para la media falla en cada pico. Una cartera de pedidos pendientes es la señal más clara de que la restricción "
-                 "está en la oferta, no en el mercado."),
-                ("Suministro: comprar mejor", "El aprovisionamiento es la primera etapa del flujo. El poder de los proveedores (3.3.1) dice cuánto "
-                 "margen hay para negociar: pocos proveedores de un insumo crítico controlan el margen y los plazos. Fabricar o comprar (7.2.1) "
-                 "pregunta si una etapa debe hacerse dentro, cuando es específica, incierta y frecuente, o comprarse fuera. La cifra que calcular "
-                 "es el peso de cada insumo en el coste de ventas, porque unos pocos insumos suelen llevarse la mayor parte."),
-                ("Producción: dónde se pierde capacidad", "La producción es donde suele estar la capacidad oculta. El OEE divide las pérdidas "
-                 "en tres: disponibilidad (paradas, averías, cambios de formato), rendimiento (ciclos más lentos de lo diseñado) y calidad "
-                 "(defectos y retoques). Multiplicadas, muestran cuánta capacidad nominal se convierte en unidades buenas; un OEE del 60% "
-                 "significa que el 40% de la capacidad se paga y se pierde. Cada pérdida es un inductor de coste de la cadena de valor (4.2.1; "
-                 "6.2.1) con su propio remedio, y en la etapa cuello de botella es donde más vale cada punto de OEE."),
-                ("Distribución: llegar al cliente", "La distribución abarca almacén, transporte y última milla. Los costes de transacción "
-                 "(7.2.1) deciden de nuevo qué hacer dentro: una actividad específica y frecuente, como entregar a los clientes propios, puede "
-                 "merecer la pena tenerla; una estándar sale más barata externalizada. Sus cifras son el coste por entrega, los días de stock y el "
-                 "porcentaje de producto dañado, y a menudo se convierte en el siguiente cuello de botella cuando la producción se arregla."),
-                ("El servicio, y la decisión", "La última etapa es lo que ve el cliente: plazo de entrega, tasa de servicio, defectos y "
-                 "reclamaciones, los indicadores de procesos del cuadro de mando integral (10.7.1). La decisión sigue la regla: alivia el cuello "
-                 "de botella y sube el OEE antes de comprar capacidad; invierte solo cuando la capacidad oculta no cierra la brecha, de la forma "
-                 "más rápida disponible, y comprueba el VAN de la inversión (5.4.1). Después vigila la etapa siguiente, porque el cuello de "
-                 "botella se mueve."),
+                ("La demanda que atender", "Las operaciones parten de la demanda: unidades por periodo, picos y pedidos pendientes. La diferencia entre la demanda "
+                                           "y la capacidad que se puede entregar es el problema, y los picos importan tanto como la media, porque una planta "
+                                           "dimensionada para la media falla en cada pico. Una cartera de pedidos pendientes muestra que la restricción está en la "
+                                           "oferta."),
+                ("Suministro: comprar mejor", "El aprovisionamiento es la primera etapa del flujo. El poder de los proveedores dice cuánto margen hay para negociar; "
+                                              "fabricar o comprar pregunta si una etapa debe hacerse dentro, cuando es específica, incierta y frecuente. Calcula el "
+                                              "peso de cada insumo en el coste de ventas."),
+                ("Producción: dónde se pierde capacidad", "La producción es donde suele estar la capacidad oculta. El OEE multiplica disponibilidad (paradas, averías), "
+                                                          "rendimiento (ciclos lentos) y calidad (defectos, retoques); un OEE del 60% significa que el 40% de la capacidad se "
+                                                          "paga y se pierde. En el cuello de botella cada punto de OEE vale más."),
+                ("Distribución: llegar al cliente", "La distribución abarca almacén, transporte y última milla. Los costes de transacción deciden qué hacer dentro: una "
+                                                    "actividad específica y frecuente, como entregar a los clientes propios, puede merecer la pena. Sus cifras son el coste "
+                                                    "por entrega, los días de stock y el porcentaje de producto dañado."),
+                ("El servicio, y la decisión", "La última etapa es lo que ve el cliente: plazo de entrega, tasa de servicio, defectos y reclamaciones. Regla: alivia "
+                                               "el cuello de botella y sube el OEE antes de comprar capacidad; invierte solo cuando la capacidad oculta no cierre la "
+                                               "brecha, y comprueba su VAN. Después vigila la etapa siguiente, porque el cuello de botella se mueve."),
             ],
-            how=["Para usar la plantilla en un caso, recorre el flujo de la demanda al servicio con una cifra por etapa, encuentra la etapa que "
-                 "limita la producción, calcula su OEE y la capacidad que liberaría una mejora realista, y solo entonces compárala con capacidad "
-                 "nueva."],
+            how=["Recorre el flujo de la demanda al servicio con una cifra por etapa, encuentra la etapa que limita, calcula su OEE y la "
+                 "capacidad que liberaría una mejora realista, y solo entonces compárala con capacidad nueva."],
             case=dict(name="El Model 3 de Tesla, 2017–2018", ctx=[
-                "Tesla presentó el Model 3, su primer coche para el gran público, en marzo de 2016 y recibió unas 325.000 reservas la primera "
-                "semana. La producción empezó en julio de 2017 con la promesa de 5.000 coches por semana a finales de año, pero Tesla fabricó 260 "
-                "en el tercer trimestre y 2.425 en el cuarto. La línea de módulos de batería de su Gigafactory de Nevada fue lenta al principio, y "
-                "el montaje final de Fremont dependía de tanta automatización que los robots se paraban o iban lentos; Tesla paró las líneas en "
-                "febrero y abril de 2018 para arreglarlas, y su consejero delegado admitió que el exceso de automatización había sido un error. "
-                "Tesla quitó robots, devolvió personas a algunos puestos y en junio de 2018 añadió una tercera línea de montaje en una carpa junto "
-                "a la fábrica. La última semana de junio fabricó unos 5.000 Model 3; la producción pasó de 9.766 coches en el primer trimestre de "
-                "2018 a 53.239 en el tercero, cuando entregar los coches se convirtió en el siguiente cuello de botella. Los OEE de las "
-                "diapositivas son ilustrativos."]),
+                "Tesla presentó el Model 3, su primer coche para el gran público, en marzo de 2016 y recibió unas 325.000 reservas la "
+                "primera semana. La producción empezó en julio de 2017 con la promesa de 5.000 coches por semana a final de año, pero "
+                "Tesla fabricó 260 en el tercer trimestre y 2.425 en el cuarto. La línea de módulos de batería de su Gigafactory de "
+                "Nevada fue lenta, y el montaje final de Fremont dependía de tanta automatización que los robots se paraban o iban "
+                "lentos; Tesla paró las líneas en febrero y abril de 2018, y su consejero delegado admitió que el exceso de "
+                "automatización había sido un error. Tesla quitó robots, devolvió personas a algunos puestos y en junio de 2018 añadió "
+                "una tercera línea de montaje en una carpa. La última semana de junio fabricó unos 5.000 Model 3; la producción pasó de "
+                "9.766 coches en el primer trimestre de 2018 a 53.239 en el tercero, cuando entregar se convirtió en el siguiente "
+                "cuello de botella. Los OEE son ilustrativos."]),
             figs=[
                 dict(case=True, t="¿Cuánta demanda atendemos? 325.000 reservas: el límite era la oferta", fig=B.ex_ops_demand("es"),
                      cap="Reservas del Model 3 en la primera semana frente a coches fabricados por trimestre y por semana, 2017 a 2018 "
@@ -807,45 +744,38 @@ CHAPTERS = [
                   "Planifica sobre el SOM, la cuota que puedes ganar, nunca sobre el TAM."],
             cap="La plantilla de lanzamiento dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla de decisión.",
             pts=[
-                ("El problema y quién lo tiene", "Un lanzamiento parte de un problema, no de un producto. El Lean Canvas (2.6.1) pone arriba el "
-                 "problema, el segmento que lo tiene y la forma en que se resuelve hoy, porque si nadie tiene el problema nada más importa. La "
-                 "prueba es el porcentaje de clientes entrevistados que describen el problema sin que se lo sugieran y lo que pagarían por "
-                 "resolverlo (DAP, disposición a pagar); la forma en que lo resuelven hoy es el verdadero competidor."),
-                ("Tamaño del mercado: TAM, SAM, SOM", "El tamaño de mercado (3.6.1) va en tres pasos: el TAM, todos los que podrían usar el "
-                 "producto; el SAM, la parte que el modelo de negocio puede atender; y el SOM, la cuota que la empresa puede ganar de forma "
-                 "realista en sus primeros años. Solo el SOM paga las facturas, así que el plan se construye sobre él, en euros en el año 3, y en "
-                 "un modelo en el que pagan pocos cuenta la parte que paga: un TAM enorme con una parte de pago diminuta puede ser un negocio "
-                 "pequeño."),
-                ("La ventaja frente a los sustitutivos", "La ventaja se mide frente a los sustitutivos que los clientes usan hoy, no frente a un ideal. La "
-                 "matriz ERRC (6.5.1) muestra qué elimina, reduce, incrementa y crea la oferta nueva frente a ellos, y las estrategias genéricas "
-                 "(6.1.1) dicen si compite en precio o en singularidad. La cifra es el precio frente a los sustitutivos, o el dinero y el tiempo "
-                 "que ahorra el cliente."),
-                ("La economía unitaria", "La economía unitaria (5.5.1) pregunta qué aporta y qué cuesta un cliente: el CAC, la "
-                 "contribución anual y el LTV. El punto muerto (5.2.1) da el número de clientes que cubre los costes fijos, y la caja del banco, "
-                 "los meses que quedan antes de que se acabe el dinero. En un modelo freemium el cálculo se hace por cliente de pago, porque los "
-                 "usuarios gratuitos solo cuestan."),
-                ("Llegar a los primeros clientes", "El bloque de canales del lienzo (2.6.1) elige el primer segmento, los pioneros que más "
-                 "sufren el problema, y el canal que llega a ellos, con un CAC por canal; los socios pueden bajar el CAC prestando sus clientes. "
-                 "Un producto cuyo CAC supera lo que sus clientes pagan a lo largo de su vida no puede crecer gastando más: necesita un canal más "
-                 "barato."),
-                ("Una prueba barata, y la decisión", "Lean Startup (2.5.1) convierte la hipótesis más arriesgada en un experimento: crear lo más "
-                 "pequeño que la pruebe (el MVP), medir una métrica frente a un umbral fijado antes de la prueba y aprender: perseverar, iterar o "
-                 "pivotar. La decisión sigue la regla: lanza a escala solo cuando el SOM supere los clientes de equilibrio y el MVP supere su "
-                 "umbral; si no, itera sobre la hipótesis que falló."),
+                ("El problema y quién lo tiene", "Un lanzamiento parte de un problema, no de un producto. El Lean Canvas pone arriba el problema, el segmento que lo "
+                                                 "tiene y cómo se resuelve hoy. La prueba es el porcentaje de clientes entrevistados que lo describen sin que se lo "
+                                                 "sugieran y lo que pagarían por resolverlo."),
+                ("Tamaño del mercado: TAM, SAM, SOM", "El tamaño de mercado va en tres pasos: el TAM, todos los que podrían usar el producto; el SAM, la parte que el modelo "
+                                                      "de negocio puede atender; y el SOM, la cuota que la empresa puede ganar de forma realista en sus primeros años. "
+                                                      "Construye el plan sobre el SOM, en euros en el año 3."),
+                ("La ventaja frente a los sustitutivos", "La ventaja se mide frente a los sustitutivos que los clientes usan hoy, no frente a un ideal. La matriz ERRC muestra "
+                                                         "qué elimina, reduce, incrementa y crea la oferta nueva frente a ellos; la cifra es el precio frente a los "
+                                                         "sustitutivos, o el dinero y el tiempo que ahorra el cliente."),
+                ("La economía unitaria", "La economía unitaria pregunta qué aporta y qué cuesta un cliente: el CAC, la contribución anual y el LTV. El punto "
+                                         "muerto da los clientes que cubren los costes fijos, y la caja del banco, los meses de autonomía. En freemium, calcula "
+                                         "por cliente de pago."),
+                ("Llegar a los primeros clientes", "El bloque de canales del lienzo elige el primer segmento, los pioneros que más sufren el problema, y el canal que "
+                                                   "llega a ellos, con un CAC por canal. Un producto cuyo CAC supera lo que sus clientes pagan a lo largo de su vida "
+                                                   "necesita un canal más barato."),
+                ("Una prueba barata, y la decisión", "Lean Startup convierte la hipótesis más arriesgada en un experimento: crear lo más pequeño que la pruebe (el MVP), "
+                                                     "medir una métrica frente a un umbral fijado antes, y perseverar, iterar o pivotar. Regla: lanza a escala solo cuando "
+                                                     "el SOM supere los clientes de equilibrio y el MVP su umbral."),
             ],
-            how=["Para usar la plantilla en un caso, nombra primero la hipótesis más arriesgada, dimensiona después el SOM frente a los clientes "
-                 "de equilibrio, calcula el CAC y el LTV por cliente de pago y propón un MVP con su métrica y sus umbrales."],
+            how=["Nombra primero la hipótesis más arriesgada, dimensiona el SOM frente a los clientes de equilibrio, calcula el CAC y el "
+                 "LTV por cliente de pago y propón un MVP con su métrica y sus umbrales."],
             case=dict(name="Dropbox, 2007–2010", ctx=[
-                "Dropbox nació en 2007, cuando su fundador, entonces un estudiante que olvidaba una y otra vez su memoria USB, escribió un "
+                "Dropbox nació en 2007, cuando su fundador, un estudiante que olvidaba una y otra vez su memoria USB, escribió un "
                 "programa para mantener los archivos sincronizados entre ordenadores y entró con un socio en el programa de startups Y "
                 "Combinator. Un servicio de sincronización que funcione en todos los sistemas es difícil de construir, así que antes de "
-                "terminarlo publicaron un vídeo de tres minutos del prototipo dirigido a los pioneros: la lista de espera de la beta pasó de unas "
-                "5.000 personas a 75.000 en una noche. Dropbox se lanzó en 2008 en freemium, 2 GB gratis y más espacio de pago. La publicidad en "
-                "buscadores le costaba de 233 a 388 $ ganar un cliente de pago de un producto que costaba 99 $ al año, así que la cambió por un "
-                "programa de recomendación que daba espacio gratis al usuario y al amigo, y que subió las altas un 60% de forma permanente. Los "
-                "usuarios pasaron de unos 100.000 en 2008 a unos 4 millones a principios de 2010. Al salir a bolsa en 2018 tenía más de 500 "
-                "millones de usuarios registrados, unos 11 millones de pago, y 1.100 M$ de ingresos en 2017. Los umbrales de la prueba son "
-                "ilustrativos."]),
+                "terminarlo publicaron un vídeo de tres minutos del prototipo dirigido a los pioneros: la lista de espera de la beta "
+                "pasó de unas 5.000 personas a 75.000 en una noche. Dropbox se lanzó en 2008 en freemium, 2 GB gratis y más espacio de "
+                "pago. La publicidad en buscadores costaba de 233 a 388 $ por cliente de pago de un producto de 99 $ al año, así que la "
+                "cambió por un programa de recomendación que daba espacio gratis al usuario y al amigo, y que subió las altas un 60% de "
+                "forma permanente. Los usuarios pasaron de unos 100.000 en 2008 a unos 4 millones a principios de 2010. Al salir a "
+                "bolsa en 2018 tenía más de 500 millones de usuarios registrados, unos 11 millones de pago, y 1.100 M$ de ingresos en "
+                "2017. Los umbrales de la prueba son ilustrativos."]),
             figs=[
                 dict(case=True, t="¿Es el mercado bastante grande? Planificar sobre los que pagan: un 2%", fig=B.ex_launch_som("es"),
                      cap="Usuarios, clientes de pago e ingresos de Dropbox al salir a bolsa en 2018.",
@@ -902,42 +832,33 @@ CHAPTERS = [
             cap="La plantilla de un plan que no da resultados dibujada sin empresa: una fila por rama, con su herramienta y su cifra, y la regla "
                 "de decisión.",
             pts=[
-                ("Localizar la desviación", "Un plan que falla se empieza localizando el problema: real frente a plan, unidad a unidad, "
-                 "producto a producto, país a país, tal como lo muestran los anexos (12.9.1). El cumplimiento = real / plan y el margen de cada "
-                 "unidad suelen revelar que la desviación está concentrada, en unos pocos países, en las tiendas más nuevas o en una línea de "
-                 "producto. Localizarla evita el error más común: tratar a toda la empresa de una enfermedad que está en una parte de ella."),
-                ("Falla la estrategia o la ejecución", "La matriz formulación × implantación (10.1.1) cruza la calidad de la estrategia con la "
-                 "calidad de su ejecución: éxito cuando las dos son buenas, problema cuando una buena estrategia se ejecuta mal, rescate o ruina "
-                 "cuando una buena ejecución sostiene una mala estrategia, fracaso cuando las dos son malas. La estrategia se contrasta con el "
-                 "mercado (cinco fuerzas, 3.3.1): ¿sigue encajando la posición?, ¿aguantan precios y cuotas frente a los rivales? La ejecución, "
-                 "con las 7S (10.2.1) y la estructura (10.3.1): ¿están alineados con la estrategia los sistemas, las personas, las habilidades y "
-                 "el estilo?"),
-                ("Qué corregir: cambiar, reparar o salir", "La respuesta depende del cuadrante. Una estrategia equivocada se cambia; una buena mal ejecutada se repara a "
-                 "través de las S débiles, con un plan de cambio (Lewin, 10.4.1): descongelación, cambio, recongelación. Las unidades que no se "
-                 "pueden salvar se cierran o se venden (salida, 7.6.1), comparando el coste de salir con el de quedarse, y un modo de entrada que "
-                 "no funciona puede cambiarse (9.3.1). La mayoría de los rescates reales combinan las tres cosas."),
-                ("Cómo lo sabrá el consejo", "Cada decisión necesita una medida. Los sistemas de control (10.6.1) y el cuadro de "
-                 "mando integral (10.7.1) convierten el plan en cinco a ocho KPI, cada uno con una meta y una fecha, que mezclan indicadores "
-                 "adelantados, como las visitas de clientes, la satisfacción o la rotación de personal, con otros retrasados, como el margen y el "
-                 "beneficio. Una regla de salida, el nivel al que se cierra una unidad o un proyecto, mantiene honesto el plan."),
-                ("La propuesta del consejero delegado", "La respuesta integradora es una propuesta con la voz del consejero "
-                 "delegado: el diagnóstico en una frase, el cuadrante, tres decisiones con fechas (qué se cambia, qué se repara, qué se cierra), "
-                 "un objetivo revisado con sus cuentas y los KPI. La regla que hay detrás: separa estrategia y ejecución antes de decidir, cambia "
-                 "lo que no encaja, arregla lo que se ejecuta mal, sal de lo que no se puede salvar y liga cada decisión a un KPI."),
+                ("Localizar la desviación", "Un plan que falla se empieza localizando el problema: real frente a plan, unidad a unidad, producto a producto, país a "
+                                            "país. El cumplimiento = real / plan suele mostrar una desviación concentrada, lo que evita tratar a toda la empresa de "
+                                            "una enfermedad que está en una parte."),
+                ("Falla la estrategia o la ejecución", "La matriz formulación × implantación cruza la calidad de la estrategia con la de su ejecución: éxito cuando las dos "
+                                                       "son buenas, problema cuando una buena estrategia se ejecuta mal, rescate o ruina cuando una buena ejecución sostiene "
+                                                       "una mala estrategia, fracaso cuando las dos son malas. Contrasta la ejecución con las 7S."),
+                ("Qué corregir: cambiar, reparar o salir", "La respuesta depende del cuadrante. Una estrategia equivocada se cambia; una buena mal ejecutada se repara a través de "
+                                                           "las S débiles con un plan de cambio (Lewin): descongelación, cambio, recongelación. Las unidades que no se pueden "
+                                                           "salvar se cierran o se venden."),
+                ("Cómo lo sabrá el consejo", "Cada decisión necesita una medida. Los sistemas de control y el cuadro de mando integral convierten el plan en cinco a "
+                                             "ocho KPI, cada uno con una meta y una fecha, que mezclan indicadores adelantados, como las visitas de clientes, con "
+                                             "otros retrasados, como el margen. Una regla de salida mantiene honesto el plan."),
+                ("La propuesta del consejero delegado", "La respuesta integradora es una propuesta con la voz del consejero delegado: el diagnóstico en una frase, el "
+                                                        "cuadrante, tres decisiones con fechas (cambiar, reparar, cerrar), un objetivo revisado con sus cuentas y los KPI."),
             ],
-            how=["Para usar la plantilla en un caso, reconstruye el real frente al plan por unidad para localizar la desviación, sitúa la empresa "
-                 "en la matriz con pruebas en los dos ejes, usa las 7S para el lado de la ejecución y termina con tres decisiones con fecha y "
-                 "sus KPI."],
+            how=["Reconstruye el real frente al plan por unidad para localizar la desviación, sitúa la empresa en la matriz con pruebas "
+                 "en los dos ejes, usa las 7S para la ejecución y termina con tres decisiones con fecha y sus KPI."],
             case=dict(name="Starbucks, 2007–2010", ctx=[
-                "En 2006 Starbucks anunció una meta a largo plazo de 40.000 tiendas en el mundo y abría varias tiendas al día. En febrero de 2007 "
-                "su presidente, Howard Schultz, advirtió en un memorando interno de que el crecimiento había diluido la experiencia: las máquinas "
-                "de espresso automáticas tapaban la vista del barista, las bolsas selladas hacían que el café ya no se moliera en la tienda y "
-                "las tiendas se habían vuelto iguales. Desde finales de 2007 cayeron las visitas a las tiendas de EE. UU., y en enero de 2008 "
-                "Schultz volvió como consejero delegado. Frenó las aperturas, cerró 600 tiendas en EE. UU., cerca del 70% abiertas desde 2006, y "
-                "61 de las 84 de Australia, cerró unas 7.100 tiendas estadounidenses una tarde para volver a formar a los baristas, lanzó Pike "
-                "Place Roast, molido en la tienda, instaló máquinas de espresso más bajas, añadió un programa de fidelización y reunió a unos "
-                "10.000 encargados en Nueva Orleans. El beneficio neto cayó de 673 M$ en el ejercicio 2007 a 316 M$ en 2008, y llegó a un récord "
-                "de 946 M$ en el ejercicio 2010."]),
+                "En 2006 Starbucks anunció una meta de 40.000 tiendas en el mundo y abría varias al día. En febrero de 2007 su "
+                "presidente, Howard Schultz, advirtió en un memorando interno de que el crecimiento había diluido la experiencia: las "
+                "máquinas de espresso automáticas tapaban la vista del barista, las bolsas selladas hacían que el café ya no se moliera "
+                "en la tienda y las tiendas se habían vuelto iguales. Desde finales de 2007 cayeron las visitas a las tiendas de EE. "
+                "UU., y en enero de 2008 Schultz volvió como consejero delegado. Frenó las aperturas, cerró 600 tiendas en EE. UU., "
+                "cerca del 70% abiertas desde 2006, y 61 de las 84 de Australia, cerró unas 7.100 tiendas estadounidenses una tarde "
+                "para volver a formar a los baristas, lanzó Pike Place Roast, molido en la tienda, instaló máquinas de espresso más "
+                "bajas, añadió un programa de fidelización y reunió a unos 10.000 encargados en Nueva Orleans. El beneficio neto cayó "
+                "de 673 M$ en el ejercicio 2007 a 316 M$ en 2008, y llegó a un récord de 946 M$ en el ejercicio 2010."]),
             figs=[
                 dict(case=True, t="¿Dónde está la desviación? En las tiendas nuevas de EE. UU.", fig=B.ex_turn_gap("es"),
                      cap="Beneficio neto y número de tiendas de Starbucks, ejercicios 2006 a 2010 (publicados, redondeados).",
@@ -992,33 +913,28 @@ CHAPTERS = [
                   "fuentes; cada resultado es evidencia."],
             cap="Los tres cálculos que convierten un anexo en un diagnóstico, dibujados sin empresa: el caso de abajo los aplica.",
             pts=[
-                ("Variación frente a una referencia", "Una cifra sola no dice nada; frente a una referencia dice si las cosas mejoran o empeoran, "
-                 "y cuánto. La referencia puede ser el año anterior (crecimiento), el plan u objetivo (desviación), o un rival o el mercado "
-                 "(resultado relativo), y la pregunta decide cuál: una pregunta sobre el plan necesita real frente a plan, una sobre la posición "
-                 "necesita la empresa frente a sus rivales. La variación es (nuevo − referencia) / referencia, y una caída en una línea se rastrea "
-                 "hasta las líneas que la causan, como en el árbol de rentabilidad."),
-                ("Proporción: pesos y márgenes", "Los ratios ponen las cifras en proporción: el beneficio entre las ventas da el margen, cada parte "
-                 "entre el total da su peso, las ventas entre tiendas o clientes dan la productividad de cada uno. Muestran lo que las cifras "
-                 "absolutas esconden: un negocio puede aumentar sus ventas mientras se le estrecha el margen, o una unidad pequeña puede perder la "
-                 "mayor parte del dinero. También hacen comparables empresas de tamaños distintos, y por eso las cifras de la asignatura "
-                 "son sobre todo ratios."),
-                ("Señales no financieras", "Los resultados financieros son el final de una cadena que empieza en los clientes y las operaciones. "
-                 "La satisfacción, los tiempos de servicio, las quejas, la rotación de personal y la cuota de mercado se mueven antes y explican por "
-                 "qué se movió el dinero. Son la evidencia de las preguntas de implantación (7S) y los indicadores del cuadro de mando "
-                 "integral; un diagnóstico que se queda en las cifras financieras describe el síntoma, no la causa."),
-                ("De las cifras al diagnóstico", "Los tres cálculos terminan en una frase: dónde está el problema, de qué tamaño es y por qué. Cada "
-                 "cifra de esa frase debe ser una que has calculado, no una copiada, y debe apuntar a una decisión. Comprueba unidades, años y "
-                 "fuentes antes de usar una cifra, y redondea con sentido: el corrector quiere el razonamiento, no los decimales."),
+                ("Variación frente a una referencia", "Una cifra sola no dice nada; frente a una referencia dice si las cosas mejoran o empeoran, y cuánto. La referencia "
+                                                      "puede ser el año anterior (crecimiento), el plan (desviación), o un rival o el mercado, y la pregunta decide cuál. "
+                                                      "Variación = (nuevo − referencia) / referencia."),
+                ("Proporción: pesos y márgenes", "Los ratios ponen las cifras en proporción: el beneficio entre las ventas da el margen, cada parte entre el total su "
+                                                 "peso, las ventas entre tiendas o clientes su productividad. Muestran lo que las cifras absolutas esconden, como ventas "
+                                                 "que crecen mientras el margen se estrecha."),
+                ("Señales no financieras", "Los resultados financieros son el final de una cadena que empieza en los clientes y las operaciones. La satisfacción, "
+                                           "los tiempos de servicio, las quejas, la rotación de personal y la cuota de mercado se mueven antes y explican por qué "
+                                           "se movió el dinero; son la evidencia de las preguntas de implantación (7S). Quedarse en las cifras financieras "
+                                           "describe el síntoma, no la causa."),
+                ("De las cifras al diagnóstico", "Los tres cálculos terminan en una frase: dónde está el problema, de qué tamaño es y por qué. Cada cifra de esa frase "
+                                                 "debe ser una que has calculado, y debe apuntar a una decisión. El corrector quiere el razonamiento, no los decimales."),
             ],
-            how=["En el examen, dedica los primeros minutos a los anexos con la calculadora: dos o tres variaciones frente a la referencia correcta, "
-                 "uno o dos ratios y las señales que los explican. Escribe cada resultado junto a la pregunta que responde, para que acabe como "
-                 "evidencia en un argumento."],
+            how=["En el examen, dedica los primeros minutos a los anexos con la calculadora: dos o tres variaciones frente a la "
+                 "referencia correcta, uno o dos ratios y las señales que los explican, con cada resultado junto a la pregunta que "
+                 "responde."],
             case=dict(name="McDonald's", ctx=[
-                "El caso McDonald's termina con once anexos: la cotización frente a la bolsa, cinco años de datos financieros, las ventas mensuales "
-                "en EE. UU., el tamaño del mercado de comida rápida en EE. UU., series económicas y de precios de alimentos, el crecimiento de la "
-                "carta y la satisfacción del cliente de las cadenas de restaurantes. Juntos contienen la evidencia de todas las preguntas de la "
-                "asignatura, pero solo una vez transformados. Los datos financieros son de toda la empresa, en millones de dólares; la satisfacción "
-                "va de 0 a 100."]),
+                "El caso McDonald's termina con once anexos: la cotización frente a la bolsa, cinco años de datos financieros, las "
+                "ventas mensuales en EE. UU., el tamaño del mercado de comida rápida en EE. UU., series económicas y de precios de "
+                "alimentos, el crecimiento de la carta y la satisfacción del cliente de las cadenas de restaurantes. Contienen la "
+                "evidencia de todas las preguntas de la asignatura, pero solo una vez transformados. Los datos financieros son de toda "
+                "la empresa, en millones de dólares; la satisfacción va de 0 a 100."]),
             figs=[
                 dict(case=True, t="Variación frente a una referencia: beneficio −14,8%, 31 puntos tras la bolsa",
                      fig=B.ex_mcd_change("es"),

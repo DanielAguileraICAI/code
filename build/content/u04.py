@@ -164,35 +164,28 @@ CHAPTERS = [
                   "options, not in four lists."],
             cap="The cross-SWOT without a company: where each box comes from and the posture each crossing gives.",
             pts=[
-                ("Strengths and weaknesses", "Strengths and weaknesses are internal and, above all, relative: a strength is something the firm does "
-                 "better than the rivals it meets, a weakness something it does worse. “Good designers” is not a strength if every competitor has "
-                 "them. The evidence comes from the inside analysis of this unit, the value chain (4.2.1), the VRIO test (4.3.1) and benchmarking "
-                 "(4.4.1), and from the numbers of Unit 5; an item without a figure from the case is only an opinion."),
-                ("Opportunities and threats", "Opportunities and threats are external trends that the firm does not control but that change its "
-                 "demand, its costs or its rivals. They come from PESTEL (3.2.1) and the five forces (3.3.1), and the same trend can be both, "
-                 "depending on the firm: a new rule that raises everyone's costs threatens the laggards and favours whoever already complies. A fact "
-                 "about the firm itself never goes here, however favourable it is."),
-                ("The four crossings", "Crossing the boxes turns the diagnosis into options. <b>SO</b> (offensive) uses a strength to seize an "
-                 "opportunity; <b>ST</b> (defensive) uses a strength to blunt a threat; <b>WO</b> (reorientation) fixes a weakness so the firm can "
-                 "seize an opportunity, often through an alliance, an acquisition or training (7.4.1); <b>WT</b> (survival) limits the damage where a "
-                 "weakness meets a threat, by cutting exposure, restructuring or exiting (7.6.1). The slides say it in one line: build on strengths, "
-                 "work on weaknesses, seize opportunities and protect the company from threats."),
-                ("Limits of the tool", "The SWOT is a good starting point but not an action plan: it lists, it does not choose. A strength need not "
-                 "give an advantage until it passes the VRIO test; its view of the outside is narrow next to PESTEL and the five forces; it is a "
-                 "snapshot of a target that keeps moving; and it tends to push strategy along a single dimension. The options in the cells must "
-                 "therefore be tested with the numbers and the strategic choices of later units."),
+                ("Strengths and weaknesses", "Strengths and weaknesses are internal and relative: a strength is something the firm does better than the rivals it "
+                                             "meets. “Good designers” is no strength if every competitor has them. Back each item with a figure from the case; "
+                                             "without one it is only an opinion."),
+                ("Opportunities and threats", "Opportunities and threats are external trends the firm does not control, taken from PESTEL and the five forces. The "
+                                              "same trend can be both: a rule that raises everyone's costs threatens the laggards and favours whoever already "
+                                              "complies. A fact about the firm itself never goes here."),
+                ("The four crossings", "Crossing the boxes turns the diagnosis into options. <b>SO</b> (offensive) uses a strength to seize an opportunity; "
+                                       "<b>ST</b> (defensive) uses a strength to blunt a threat; <b>WO</b> (reorientation) fixes a weakness to seize an "
+                                       "opportunity, often by alliance, acquisition or training; <b>WT</b> (survival) limits the damage by cutting exposure, "
+                                       "restructuring or exiting."),
+                ("Limits of the tool", "The SWOT lists, it does not choose: a strength gives no advantage until it passes VRIO, and the picture is a narrow "
+                                       "snapshot. Test its options with the numbers and the strategic choices of later units."),
             ],
-            how=["In an exam case, build the SWOT last, from the analysis already done, with three or four items per box and a figure from the case "
-                 "in each. Then write one option per crossing as a full sentence that names the two boxes it uses, and say which option the numbers "
-                 "support."],
+            how=["Build the SWOT last: three or four items per box, each with a case figure. Write one option per crossing, naming its "
+                 "two boxes, and say which the numbers support."],
             case=dict(name="Inditex", ctx=[
-                "Inditex, founded by Amancio Ortega, opened its first Zara store in A Coruña in 1975 and is today the world's largest fashion retailer, "
-                "run from Arteixo with brands such as Zara, Pull&Bear, Massimo Dutti, Bershka, Stradivarius, Oysho and Zara Home. Its model is "
-                "speed: new designs reach the stores within weeks, a large part of the range is made in small batches in Spain and nearby countries "
-                "such as Portugal, Morocco and Turkey, and logistics centres in Spain restock the stores twice a week. Zara brings in about seventy "
-                "per cent of group sales. Outside, online shopping and resale keep growing, ultra-fast online rivals such as Shein copy designs at "
-                "lower prices, the EU is tightening its rules on textile waste, and in 2022 the group left Russia. The items below are public facts; "
-                "the crossings are options drawn from them, not the group's announced plan."]),
+                "Inditex, founded by Amancio Ortega, opened its first Zara store in A Coruña in 1975 and is today the world's largest "
+                "fashion retailer, run from Arteixo with brands such as Zara, Pull&Bear, Massimo Dutti, Bershka, Stradivarius, Oysho "
+                "and Zara Home. Its model is speed: new designs reach stores within weeks, much of the range is made in small batches "
+                "in Spain, Portugal, Morocco and Turkey, and logistics centres in Spain restock stores twice a week. Zara brings in "
+                "about seventy per cent of sales. Outside, online shopping and resale grow, ultra-fast rivals such as Shein copy "
+                "designs cheaper, the EU is tightening rules on textile waste, and in 2022 the group left Russia."]),
             figs=[
                 dict(case=True, t="Inside and outside: Inditex's SWOT, one public fact per item", fig=B.ex_swot_items("en"),
                      cap="Inditex's SWOT from public facts: strengths and weaknesses relative to rivals, opportunities and threats from the environment.",
@@ -229,39 +222,30 @@ CHAPTERS = [
                   "shows that activities affect each other."],
             cap="Porter's value chain without a company: what each of the nine activities covers, the margin, and a link between two activities.",
             pts=[
-                ("Primary activities", "The five primary activities follow the product from its inputs to the buyer: inbound logistics receives and "
-                 "stores the inputs, operations turns them into the product, outbound logistics stores and delivers it, marketing and sales get buyers "
-                 "to choose and pay for it, and service keeps its value after the sale. Their weight varies by industry: in fashion retail logistics "
-                 "and stores dominate, in software operations is small and service large. For each one the analysis asks what it costs and what it "
-                 "adds to what the buyer pays."),
-                ("Support activities", "The four support activities run across the whole chain: procurement (how and from whom every input is bought), "
-                 "technology development (R&D, product and process design, IT), human resource management (hiring, training, pay and incentives in "
-                 "every activity) and firm infrastructure (planning, finance, legal, management and its systems). They are easy to overlook because "
-                 "they make nothing themselves, but they decide how well every primary activity works, and an organisational strength often hides "
-                 "here (the 7S, 10.2.1)."),
-                ("Margin", "The margin is the value buyers pay minus the total cost of the nine activities, so it grows in two ways: by lowering the "
-                 "cost of some activities (the cost drivers of 6.2.1: scale, experience, location) or by raising what buyers pay through uniqueness "
-                 "built into them. An activity that costs more is not a problem if it raises value by more, so the analysis must read both sides, "
-                 "cost and value, activity by activity."),
-                ("Links", "Activities are not independent: how one is run changes the cost or the value of another. Better design can cut service "
-                 "costs; faster logistics can cut stock and markdowns. Links also reach outside the firm, to suppliers' and buyers' chains, which is "
-                 "where integration decisions start (7.2.1). An advantage built on links is harder to imitate than one built on a single activity, "
-                 "because a rival has to copy the whole system (4.3.1)."),
-                ("Costing the chain", "To use the chain with numbers, assign the firm's costs to each activity, do the same for a rival or a benchmark "
-                 "(4.4.1) and compare them activity by activity, together with what each one earns per unit. The comparison shows where the firm is "
-                 "cheaper or dearer and whether the extra cost buys a higher price, which turns the chain from a list into a diagnosis of the margin."),
+                ("Primary activities", "The five primary activities follow the product from inputs to buyer: inbound logistics, operations, outbound "
+                                       "logistics, marketing and sales, and service. Their weight varies: in fashion retail logistics and stores dominate, in "
+                                       "software service is large. For each, ask what it costs and what it adds to the price."),
+                ("Support activities", "The four support activities run across the whole chain: procurement, technology development, human resource management "
+                                       "and firm infrastructure. They make nothing themselves and are easy to overlook, but they decide how well every primary "
+                                       "activity works; an organisational strength often hides here (the 7S)."),
+                ("Margin", "The margin is the value buyers pay minus the cost of the nine activities. It grows by cutting the cost of some "
+                           "activities (scale, experience, location) or by raising what buyers pay through uniqueness. A costlier activity is fine "
+                           "if it raises value by more."),
+                ("Links", "How one activity is run changes the cost or value of another: better design cuts service costs, faster logistics cuts "
+                          "stock and markdowns. Links also reach suppliers' and buyers' chains. An advantage built on links is harder to imitate "
+                          "than one built on a single activity."),
+                ("Costing the chain", "With numbers, assign the firm's costs to each activity, do the same for a rival or benchmark, and compare activity by "
+                                      "activity with what each earns per unit. This shows whether extra cost buys a higher price: a diagnosis of the margin."),
             ],
-            how=["In an exam case, fill the nine boxes with facts from the case rather than with the generic definitions, then point to the one or two "
-                 "activities, or the link, where the firm differs from its rivals and say what that does to cost or to value. If the case gives costs, "
-                 "build the activity-by-activity comparison and close with the margin."],
+            how=["Fill the nine boxes with case facts, point to the activities or link where the firm differs from rivals and say what "
+                 "that does to cost or value. If costs are given, compare them and close with the margin."],
             case=dict(name="Inditex", ctx=[
-                "Inditex runs most of its chain itself. Designers and commercial teams at the head office in Arteixo decide what to make; fabric is "
-                "bought centrally; much of the range is made in small batches by the group's own and nearby factories in Spain, Portugal, Morocco and "
-                "Turkey, while longer-lasting basics come from Asia; everything passes through logistics centres in Spain, which ship to the stores "
-                "twice a week; store managers report what sells and order accordingly; and the group spends little on advertising, relying on stores "
-                "on prime streets and its online shop. Making near Spain costs more than sourcing everything in Asia, but it lets the group buy only "
-                "part of each season in advance and sell more at full price. The euros per garment below are illustrative, chosen to make each "
-                "point of the theory visible."]),
+                "Inditex runs most of its chain itself. Designers and commercial teams at the Arteixo head office decide what to make; "
+                "fabric is bought centrally; much of the range is made in small batches by own and nearby factories in Spain, Portugal, "
+                "Morocco and Turkey, while longer-lasting basics come from Asia; logistics centres in Spain ship to stores twice a "
+                "week; store managers report what sells and order accordingly; advertising is minimal, relying on prime-street stores "
+                "and the online shop. Making near Spain costs more than sourcing in Asia, but lets the group buy only part of each "
+                "season in advance and sell more at full price. The euros per garment are illustrative."]),
             figs=[
                 dict(case=True, t="Primary and support activities: Inditex's speed is built in four of nine", fig=B.ex_vc_chain("en"),
                      cap="The nine activities side by side, a typical mid-market chain sourcing in Asia against Inditex, and how far each one differs "
@@ -305,36 +289,30 @@ CHAPTERS = [
                   "that lasts while its sources hold."],
             cap="The VRIO ladder without a company: each question, the outcome when the answer is no, and what that outcome means.",
             pts=[
-                ("Resources", "Resources are what the firm owns or controls. Tangible resources can be seen and counted: plants, stores, logistics "
-                 "centres, systems, cash. Intangible resources cannot: brands, reputation, know-how, patents, relationships with suppliers and "
-                 "customers, culture. Intangibles are usually the stronger source of advantage because they are harder to buy or copy, and most of "
-                 "them never appear on the balance sheet."),
-                ("Capabilities", "A capability is the firm's ability to combine resources so that they produce a result, such as launching products "
-                 "quickly or running stores at low cost. It lives in routines, the repeated ways in which people coordinate across activities, which "
-                 "is why it often sits in the links of the value chain (4.2.1). Ordinary resources can make an extraordinary capability, and the "
-                 "capability, not each resource, is usually what passes the test."),
-                ("The VRIO questions", "<b>Valuable</b>: does it cut cost or raise what buyers pay? If not, it is a disadvantage. <b>Rare</b>: do few "
-                 "rivals have it? If many do, it only gives parity. <b>Hard to imitate</b>: is it costly to copy, with no substitute that does the "
-                 "same job (the N of VRIN)? If not, the advantage is temporary. <b>Organised</b>: do structure, systems and incentives let the firm "
-                 "exploit it? If not, the advantage stays unused. Only four yeses give a sustained competitive advantage."),
-                ("Sources of inimitability", "A resource is hard to imitate for four reasons: physical uniqueness (a location, a licence), path "
-                 "dependence (it was built over a long history that cannot be bought quickly), causal ambiguity (rivals cannot tell which part makes it "
-                 "work) and social complexity (it rests on trust, culture and relationships). An advantage lasts as long as these hold, so the analysis "
-                 "should name the ones that protect it."),
-                ("Organisation", "The O asks whether the firm is set up to capture the value: structure, management systems, incentives and culture "
-                 "(the 7S, 10.2.1). A firm can own a valuable, rare and inimitable resource and still waste it if decisions are taken in the wrong "
-                 "place or people are rewarded for something else. When the O fails, the fix is organisational, not a new resource."),
+                ("Resources", "Resources are what the firm owns or controls. Tangible ones can be counted: plants, stores, systems, cash. Intangible "
+                              "ones cannot: brands, know-how, patents, relationships, culture. Intangibles are usually the stronger advantage, being "
+                              "harder to copy and mostly absent from the balance sheet."),
+                ("Capabilities", "A capability is the firm's ability to combine resources into a result, such as launching products quickly. It lives in "
+                                 "routines, so it often sits in the links of the value chain, and it is usually what passes the test, not each resource."),
+                ("The VRIO questions", "<b>Valuable</b>: does it cut cost or raise what buyers pay? If not, a disadvantage. <b>Rare</b>: do few rivals have "
+                                       "it? If not, only parity. <b>Hard to imitate</b>: is it costly to copy, with no substitute (the N of VRIN)? If not, "
+                                       "temporary. <b>Organised</b>: do structure, systems and incentives let the firm exploit it? If not, unused. Only four "
+                                       "yeses give a sustained competitive advantage."),
+                ("Sources of inimitability", "Four reasons make a resource hard to imitate: physical uniqueness (a location, a licence), path dependence (built over "
+                                             "a long history), causal ambiguity (rivals cannot tell what makes it work) and social complexity (trust, culture, "
+                                             "relationships). Name the ones that protect the advantage."),
+                ("Organisation", "The O asks whether structure, systems, incentives and culture (the 7S) let the firm capture the value. A valuable, "
+                                 "rare, inimitable resource is wasted if decisions sit in the wrong place or people are rewarded for something else; the "
+                                 "fix is organisational."),
             ],
-            how=["In an exam case, list the firm's main resources and the capability that combines them, then run the ladder one resource at a time "
-                 "in a short table, with the case evidence behind each yes and a stop at the first no. Close by saying which resource sustains the "
-                 "advantage and which source of inimitability protects it."],
+            how=["List the main resources and the capability that combines them, run the ladder resource by resource with case evidence, "
+                 "stopping at the first no, and name the resource that sustains the advantage and what protects it."],
             case=dict(name="Inditex", ctx=[
-                "Taken one by one, Inditex's resources are not exceptional: logistics centres in Spain, own and nearby factories, stores on prime "
-                "streets, RFID tags on its garments, a single stock for stores and online, designers and commercial teams in Arteixo, and net cash. "
-                "What rivals have found hard to match for decades is the way the group combines them into quick response: new designs in the stores "
-                "within weeks and restocking twice a week, with store managers deciding what to order. The system was built step by step from the "
-                "founder's first workshops in the 1970s, while many large chains have since tried to speed up their own supply chains. The VRIO "
-                "answers below are judgements from public facts, not the group's own assessment."]),
+                "Taken one by one, Inditex's resources are not exceptional: logistics centres in Spain, own and nearby factories, "
+                "prime-street stores, RFID tags on garments, a single stock for stores and online, designers and commercial teams in "
+                "Arteixo, and net cash. Rivals have struggled for decades to match how the group combines them into quick response: new "
+                "designs in stores within weeks, restocking twice a week, store managers deciding what to order. It was built step by "
+                "step from the founder's first workshops in the 1970s."]),
             figs=[
                 dict(case=True, t="Resources and capabilities: ordinary assets combine into quick response",
                      fig=B.ex_vrio_resources("en"),
@@ -376,29 +354,25 @@ CHAPTERS = [
             side=["The loop repeats because the best keeps moving; a gap only drives action once it has a value in euros and a dated target."],
             cap="Benchmarking without a company: the five steps, the three kinds of reference, how to value the gap and how to get the data.",
             pts=[
-                ("Choose the KPI", "Start from a process that matters for the strategy and pick the KPIs (5.6.1) that measure it: lead time, cost per "
-                 "unit, share sold at full price, stock turns, customer satisfaction. A KPI chosen because its data are easy to find, rather than "
-                 "because it drives the margin, gives a precise answer to the wrong question."),
-                ("Choose the reference", "There are three kinds of reference. <b>Competitive</b> benchmarking compares with the best direct rival, "
-                 "usually in the firm's strategic group (3.5.1). <b>Internal</b> benchmarking compares units of the same group, which is easy because "
-                 "the data are at hand. <b>Functional</b> benchmarking looks for the best at a function in any industry, which often gives the largest "
-                 "leaps. The data can be bought, exchanged in an alliance, obtained in a merger or brought in by hiring people or advisers who know "
-                 "the other firm."),
-                ("Measure the gap in euros", "A gap in percentage points does not tell management whether it is worth closing, so convert it: the "
-                 "difference in the KPI × the volume it applies to × the value of one unit of the KPI. The figure ranks the gaps, justifies the "
-                 "investment needed to close them and becomes a target with a date, which the Balanced Scorecard then tracks (10.7.1)."),
-                ("Learn how, then adapt", "The best's result comes from a system, not from one visible practice, so the key step is to understand the "
-                 "mechanism behind the gap and then adapt it to the firm's own chain, resources and customers. Copying a visible piece without the "
-                 "system behind it adds cost and leaves the gap open, because of the causal ambiguity of 4.3.1."),
+                ("Choose the KPI", "Start from a process that matters for the strategy and pick KPIs that measure it: lead time, cost per unit, share sold "
+                                   "at full price, stock turns, customer satisfaction. Choose them because they drive the margin, not because their data "
+                                   "are easy to find."),
+                ("Choose the reference", "<b>Competitive</b> benchmarking compares with the best direct rival, usually in the strategic group. <b>Internal</b> "
+                                         "compares units of the same group, with data at hand. <b>Functional</b> looks for the best at a function in any "
+                                         "industry, often giving the largest leaps."),
+                ("Measure the gap in euros", "Convert a percentage-point gap into money: KPI difference × the volume it applies to × the value of one KPI unit. This "
+                                             "ranks the gaps, justifies the investment and becomes a dated target for the Balanced Scorecard."),
+                ("Learn how, then adapt", "The best's result comes from a system, not one visible practice: understand the mechanism and adapt it to the firm's "
+                                          "own chain, resources and customers. Copying a visible piece adds cost and leaves the gap open, because of causal "
+                                          "ambiguity."),
             ],
-            how=["In an exam case, name the process and its KPI, choose and justify the reference, set the two values side by side and turn the gap into "
-                 "euros a year; then explain the mechanism that produces it and propose an adapted target with a date and an owner."],
+            how=["Name the process and KPI, justify the reference, put the two values side by side and turn the gap into euros a year; "
+                 "explain the mechanism and propose an adapted target with a date and an owner."],
             case=dict(name="Inditex", ctx=[
-                "Inditex is the reference that most fashion chains benchmark against, because it sells an unusually large part of its range at full "
-                "price: its designs reach the stores within weeks, so less of each season is bought on a guess and fewer garments end up in the sales. "
-                "The slides below take a hypothetical mid-market fashion chain in Inditex's strategic group, which sources mostly in Asia and plans "
-                "its season months ahead. Its figures, and the values used for Inditex's lead time, full-price share, stock turns and online share, "
-                "are illustrative, chosen to make each point of the theory visible."]),
+                "Inditex is the reference most fashion chains benchmark against, because it sells an unusually large part of its range "
+                "at full price: designs reach stores within weeks, so less of each season is bought on a guess and fewer garments end "
+                "up in the sales. The slides take a hypothetical mid-market chain in Inditex's strategic group, sourcing mostly in Asia "
+                "and planning its season months ahead; all figures are illustrative."]),
             figs=[
                 dict(case=True, t="Choose the KPI and the reference: four KPIs against Inditex", fig=B.ex_bm_kpis("en"),
                      cap="Four KPIs of a mid-market chain against Inditex, its competitive reference (illustrative figures).",
@@ -441,34 +415,31 @@ CHAPTERS = [
                   "and the chosen question marks."],
             cap="The BCG matrix without a company: the axes and cut-offs, each box with its cash profile and strategy, and the flows of cash.",
             pts=[
-                ("Relative share and market growth", "Relative share is the business's sales divided by those of its largest rival, or of the second "
-                 "if the business leads, so it is above 1 only for the leader; it is drawn on a logarithmic scale with the cut at 1. Market growth is "
-                 "the growth of the whole market, not of the firm, with a cut-off near 10% a year in the course. The area of each circle shows the "
-                 "business's sales, so the picture also shows how much of the group each one is."),
-                ("Stars", "High growth and high share: the business leads a market that is still growing. It generates a lot of cash but needs a lot "
-                 "too, for capacity and stock to keep its lead, so its cash flow is roughly balanced. The strategy is to invest to hold the lead, "
-                 "because when the market slows a star that kept its share becomes a cash cow."),
-                ("Cash cows", "Low growth and high share: the leader of a mature market. Its share gives it the lowest cost through the experience "
-                 "curve, and the slow market needs little investment, so it generates a large surplus. The strategy is to hold the position, keep "
-                 "costs low and use the cash to fund the rest of the group, without starving the cow itself."),
-                ("Question marks", "High growth and low share: the business is in an attractive market but behind the leader, so it consumes a lot of "
-                 "cash just to keep up. The group cannot back them all: it should pick the few that can become leaders, invest heavily in them, by "
-                 "building, allying or buying (7.4.1), and drop or sell the rest."),
-                ("Dogs", "Low growth and low share: little cash either way and weak prospects. The options are to harvest (minimum investment, take the "
-                 "cash), to refocus on a profitable niche, or to sell the business or fold it into another one (7.6.1). The matrix only flags them: a "
-                 "dog may still be profitable or serve the rest of the group, so its margin has to be checked before deciding."),
-                ("Balance and limits", "A healthy portfolio has cows that fund stars and a few chosen question marks, and few dogs. The matrix is "
-                 "simple and shows the flows of cash clearly, but it rests on two variables only: share is not profit, the definition of the market "
-                 "changes the result, and synergies between businesses are ignored. The GE (4.6.1) and ADL (4.7.1) matrices add the missing criteria."),
+                ("Relative share and market growth", "Relative share is the business's sales divided by those of its largest rival (or the second, if it leads), so it "
+                                                     "exceeds 1 only for the leader; it is drawn on a logarithmic scale cut at 1. Market growth is that of the whole market, "
+                                                     "cut near 10% a year. Circle area shows sales."),
+                ("Stars", "High growth, high share: leads a growing market. It earns a lot of cash but needs a lot for capacity and stock, so "
+                          "cash flow is roughly balanced. Invest to hold the lead: when the market slows, a star that kept its share becomes a "
+                          "cash cow."),
+                ("Cash cows", "Low growth, high share: leader of a mature market. Share gives the lowest cost through the experience curve and little "
+                              "investment is needed, so it generates a large surplus: hold the position and use the cash to fund the group."),
+                ("Question marks", "High growth, low share: an attractive market but behind the leader, so it consumes a lot of cash. The group cannot "
+                                   "back them all: invest heavily in the few that can become leaders, by building, allying or buying, and drop or sell the "
+                                   "rest."),
+                ("Dogs", "Low growth, low share: little cash either way and weak prospects. Harvest, refocus on a profitable niche, or sell or "
+                         "fold the business into another. The matrix only flags a dog: check its margin before deciding."),
+                ("Balance and limits", "A healthy portfolio has cows that fund stars and a few chosen question marks, and few dogs. The matrix shows cash "
+                                       "flows clearly but uses two variables only: share is not profit, the market definition changes the result, synergies "
+                                       "are ignored. GE and ADL add criteria."),
             ],
-            how=["In an exam case, compute relative share and market growth for each business in a small table, place them on the matrix with circles "
-                 "sized by sales, say where the cash comes from and where it should go, and add one sentence on what the matrix leaves out."],
+            how=["Compute relative share and market growth in a small table, place the businesses with circles sized by sales, say where "
+                 "cash comes from and should go, and note what the matrix leaves out."],
             case=dict(name="Inditex", ctx=[
-                "Inditex is a group of brands, each aimed at a different customer: Zara, the flagship; Pull&Bear and Bershka for young customers; "
-                "Stradivarius for young women; Massimo Dutti upmarket; Oysho for underwear, homewear and sportswear; Zara Home for the home; and "
-                "Uterqüe for accessories, until it was folded into Massimo Dutti. The course places the brands on the BCG with 2015 data: Bershka a "
-                "star, Zara and Stradivarius cash cows, Massimo Dutti, Oysho and Zara Home question marks, and Pull&Bear and Uterqüe dogs. The sales "
-                "below are approximate, and the rivals and growth rates are illustrative, set to reproduce that placement."]),
+                "Inditex is a group of brands, each aimed at a different customer: Zara, the flagship; Pull&Bear and Bershka for the "
+                "young; Stradivarius for young women; Massimo Dutti upmarket; Oysho for underwear, homewear and sportswear; Zara Home "
+                "for the home; Uterqüe for accessories, until folded into Massimo Dutti. The course places them on the BCG with 2015 "
+                "data: Bershka a star, Zara and Stradivarius cash cows, Massimo Dutti, Oysho and Zara Home question marks, Pull&Bear "
+                "and Uterqüe dogs. Sales are approximate; rivals and growth rates are illustrative."]),
             figs=[
                 dict(case=True, t="Relative share and growth: the numbers that place each brand (2015)",
                      fig=B.ex_bcg_calc("en"),
@@ -509,32 +480,28 @@ CHAPTERS = [
                   "the top left to exit at the bottom right."],
             cap="The GE matrix without a company: the nine cells in three zones, and the factors and weighted score behind each axis.",
             pts=[
-                ("Industry attractiveness", "The vertical axis is external: how attractive the industry is for any firm in it. Its factors include "
-                 "market size and growth, average margins, the intensity of rivalry, entry barriers, cyclicality and risk, so the five forces (3.3.1) "
-                 "and PESTEL (3.2.1) feed it. Growth becomes one factor among several, and a large, profitable but slow market can still score high."),
-                ("Competitive position", "The horizontal axis is internal: how strong the business is against its rivals in that industry. Its "
-                 "factors include relative share, brand, product quality, cost position, distribution and technology, so it draws on the value chain "
-                 "(4.2.1), VRIO (4.3.1) and benchmarking (4.4.1). Share, again, is one factor among several."),
-                ("Weighted scoring", "For each axis, choose the factors, give each a weight so that the weights add up to 1, score the business from 1 "
-                 "to 5 on each and add weight × score. The result, between 1 and 5, is split into thirds: low below 2.33, medium up to 3.67, high "
-                 "above. The cell is therefore the result of explicit factors and weights, which can be discussed and changed, not an opinion."),
-                ("Three zones", "The three cells of the top-left corner form the <b>invest and grow</b> zone: attractive industries where the business "
-                 "is strong. The diagonal from bottom left to top right is <b>selective</b>: invest only for a clear purpose, such as improving the "
-                 "position or holding a profitable niche. The three cells of the bottom-right corner are <b>harvest or divest</b>: take the cash or "
-                 "exit (7.6.1)."),
-                ("GE against BCG", "Because it adds criteria the BCG leaves out, the GE can disagree with it: a business in a slow market can be a dog "
-                 "on the BCG and still sit in the selective centre of the GE if its industry is large and profitable and its brand strong. Its price "
-                 "is subjectivity: two analysts can choose different factors, weights and scores and place the same business in different cells."),
+                ("Industry attractiveness", "The vertical axis is external: industry attractiveness. Factors include market size and growth, margins, rivalry, "
+                                            "entry barriers, cyclicality and risk, fed by the five forces and PESTEL. A large, profitable but slow market can still "
+                                            "score high."),
+                ("Competitive position", "The horizontal axis is internal: the business's strength against rivals. Factors include relative share, brand, "
+                                         "quality, cost position, distribution and technology, drawn from the value chain, VRIO and benchmarking."),
+                ("Weighted scoring", "For each axis, choose factors, weight them to add up to 1, score from 1 to 5 and add weight × score. The result is "
+                                     "split into thirds: low below 2.33, medium up to 3.67, high above. The cell rests on explicit factors and weights, not "
+                                     "opinion."),
+                ("Three zones", "The three top-left cells are the <b>invest and grow</b> zone. The diagonal from bottom left to top right is "
+                                "<b>selective</b>: invest only for a clear purpose. The three bottom-right cells are <b>harvest or divest</b>: take the "
+                                "cash or exit."),
+                ("GE against BCG", "The GE can disagree with the BCG: a business in a slow market can be a dog on the BCG yet sit in the selective centre "
+                                   "if its industry is large and profitable and its brand strong. The price is subjectivity in factors, weights and "
+                                   "scores."),
             ],
-            how=["In an exam case, set out the factors and weights of each axis, score the business from the case data, show the two weighted sums, "
-                 "place it on the grid and name the zone and the strategy. If the BCG was asked too, say where the two matrices agree and why they "
-                 "differ."],
+            how=["Set out the factors and weights of each axis, score from the case data, show the two weighted sums, place the business "
+                 "and name the zone and strategy. If the BCG was asked too, say why the two differ."],
             case=dict(name="Inditex", ctx=[
-                "The course also places Inditex's brands on the GE matrix, with 2010 data: Zara alone in the invest-and-grow corner, most other "
-                "brands in the selective centre, and Oysho and Uterqüe in the bottom row, to harvest or rethink; Uterqüe was later folded into Massimo "
-                "Dutti. Fashion retail is a huge market with good margins for the leaders and fierce rivalry, which is why the factors matter more "
-                "than growth alone. The factors, weights and scores below are illustrative judgements from public facts, set to reproduce the "
-                "course's placement; they show how the scores are built, not the group's own assessment."]),
+                "The course also places Inditex's brands on the GE matrix, with 2010 data: Zara alone in the invest-and-grow corner, "
+                "most others in the selective centre, Oysho and Uterqüe in the bottom row, to harvest or rethink; Uterqüe was later "
+                "folded into Massimo Dutti. Fashion retail is a huge market with good margins for leaders and fierce rivalry. Factors, "
+                "weights and scores are illustrative."]),
             figs=[
                 dict(case=True, t="Weighted scoring: Zara's factors, not an opinion, put it top left", fig=B.ex_ge_score("en"),
                      cap="Zara's two weighted scores, factor by factor (illustrative weights and scores).",
@@ -576,33 +543,30 @@ CHAPTERS = [
                   "together."],
             cap="The ADL matrix without a company: four stages of maturity, five positions, the three zones and the direction in which each risk rises.",
             pts=[
-                ("Industry maturity", "The horizontal axis is the industry's stage in its life cycle (6.6.1), judged by its growth, the stability of "
-                 "its technology and market shares, the number of rivals and the entry barriers. Embryonic industries grow fast with unclear rules; "
-                 "growing ones attract entrants; mature ones have stable shares and known rules; ageing ones shrink and consolidate. It is the stage "
-                 "of the industry, not the growth of the firm's own sales."),
-                ("Competitive position", "The vertical axis has five levels. A <b>dominant</b> business sets the rules of its industry; a <b>strong</b> "
-                 "one can follow its own strategy without being threatened; a <b>favourable</b> one has strengths in some segments; a <b>weak</b> one "
-                 "survives but cannot sustain its results; a <b>marginal</b> one is barely viable. The judgement draws on share, but also on the value "
-                 "chain, VRIO and benchmarking."),
-                ("The two risks", "Industry risk is highest in young industries, where demand, technology and rules are still uncertain, and lowest in "
-                 "mature ones. Competitive risk is highest for weak and marginal positions, which can be pushed out. A mature industry therefore "
-                 "carries low industry risk, and the risk of a business in it depends mostly on its position."),
-                ("Three zones", "<b>Zone I, natural development</b>, covers strong positions at most stages: invest to grow with the market, or hold "
-                 "the lead and generate cash. <b>Zone II, selective development</b>, covers the middle: improve the position, find a niche or prove the "
-                 "business before investing more, often with a partner or a deadline. <b>Zone III, withdrawal</b>, covers weak positions in older "
-                 "industries: harvest the cash, sell or close (7.6.1)."),
-                ("ADL against BCG and GE", "ADL keeps the BCG's logic of an external and an internal axis but replaces market growth with the stage of "
-                 "the industry, which adds a reading of risk; like the GE, its position axis is a judgement over several factors. All three are "
-                 "simple and intuitive but only indicative: two dimensions, a static picture, and wrong decisions if they are read mechanically."),
+                ("Industry maturity", "The horizontal axis is the industry's life-cycle stage, judged by growth, stability of technology and shares, number "
+                                      "of rivals and entry barriers: embryonic (fast growth, unclear rules), growing (entrants arrive), mature (stable "
+                                      "shares) or ageing (shrinking, consolidating). It is the industry's stage, not the firm's sales growth."),
+                ("Competitive position", "The vertical axis has five levels. A <b>dominant</b> business sets the rules of its industry; a <b>strong</b> one "
+                                         "follows its own strategy unthreatened; a <b>favourable</b> one has strengths in some segments; a <b>weak</b> one "
+                                         "survives but cannot sustain results; a <b>marginal</b> one is barely viable."),
+                ("The two risks", "Industry risk is highest in young industries, where demand, technology and rules are uncertain, and lowest in mature "
+                                  "ones. Competitive risk is highest for weak and marginal positions. In a mature industry, risk depends mostly on "
+                                  "position."),
+                ("Three zones", "<b>Zone I, natural development</b>: strong positions; invest to grow with the market, or hold the lead and generate "
+                                "cash. <b>Zone II, selective development</b>: the middle; improve the position, find a niche or prove the business, "
+                                "often with a partner or a deadline. <b>Zone III, withdrawal</b>: weak positions in older industries; harvest, sell or "
+                                "close."),
+                ("ADL against BCG and GE", "ADL keeps the BCG's external and internal axes but replaces market growth with industry stage, adding a reading of "
+                                           "risk; like the GE, its position axis is a multi-factor judgement. All three are intuitive but only indicative: two "
+                                           "dimensions, a static picture."),
             ],
-            how=["In an exam case, justify the stage of each business's industry and its position with case facts, place it in its cell, name the zone "
-                 "and the two risks it carries, and give a strategy with its means and, in zone II, a deadline."],
+            how=["Justify each business's industry stage and position with case facts, place it, name the zone and the two risks, and "
+                 "give a strategy with means and, in zone II, a deadline."],
             case=dict(name="Inditex", ctx=[
-                "Inditex's businesses sit in industries at different stages. Mainstream fashion retail, which Zara leads, is mature; sportswear, where "
-                "Oysho has added activewear to its underwear and homewear, has kept growing; home goods, Zara Home's industry, is mature; and the "
-                "resale of second-hand clothing, which the group entered with Zara Pre-Owned in 2022, is still young. Uterqüe, a small accessories "
-                "brand in a mature industry, was folded into Massimo Dutti. The stages and positions below are judgements from public facts, not the "
-                "group's own assessment."]),
+                "Inditex's businesses sit in industries at different stages. Mainstream fashion retail, led by Zara, is mature; "
+                "sportswear, where Oysho added activewear to its underwear and homewear, has kept growing; home goods, Zara Home's "
+                "industry, is mature; second-hand resale, entered with Zara Pre-Owned in 2022, is still young. Uterqüe, a small "
+                "accessories brand in a mature industry, was folded into Massimo Dutti."]),
             figs=[
                 dict(case=True, t="Three zones: in mature industries, position alone sets the zone", fig=B.ex_adl_plot("en"),
                      cap="Three Inditex businesses in mature industries on a ladder of positions, and two in younger industries (stages and "
@@ -616,11 +580,14 @@ CHAPTERS = [
             ],
             trap="Do not confuse ADL's horizontal axis with market growth (BCG): it is the stage of the industry's life cycle. And a mature industry "
                  "carries <b>low</b> industry risk, not high: the rules are known and change slowly.",
-            more='<div class="tbl"><table><thead><tr><th>Matrix</th><th>External axis</th><th>Internal axis</th><th>Best for</th><th>Main limit</th></tr></thead><tbody>'
-                 "<tr><td>BCG</td><td>Market growth</td><td>Relative market share</td><td>Cash flows between businesses</td><td>Two variables only; share is not profit</td></tr>"
-                 "<tr><td>McKinsey/GE</td><td>Industry attractiveness (weighted)</td><td>Competitive position (weighted)</td><td>Prioritising investment with several criteria</td><td>Subjective weights and scores</td></tr>"
-                 "<tr><td>ADL</td><td>Industry maturity (4 stages)</td><td>Competitive position (5 levels)</td><td>Strategy and risk by life-cycle stage</td><td>Attractiveness reduced to maturity</td></tr>"
-                 "</tbody></table></div>",
+            more="<div class=\"tbl\"><table><thead><tr><th>Matrix</th><th>External axis</th><th>Internal axis</th><th>Best "
+                 "for</th><th>Main limit</th></tr></thead><tbody><tr><td>BCG</td><td>Market growth</td><td>Relative market "
+                 "share</td><td>Cash flows between businesses</td><td>Two variables only; share is not "
+                 "profit</td></tr><tr><td>McKinsey/GE</td><td>Industry attractiveness (weighted)</td><td>Competitive position "
+                 "(weighted)</td><td>Prioritising investment with several criteria</td><td>Subjective weights and "
+                 "scores</td></tr><tr><td>ADL</td><td>Industry maturity (4 stages)</td><td>Competitive position (5 "
+                 "levels)</td><td>Strategy and risk by life-cycle stage</td><td>Attractiveness reduced to "
+                 "maturity</td></tr></tbody></table></div>",
             sm=["Industry maturity (4 stages) × competitive position (5 levels); zone I natural, zone II selective, zone III withdrawal.",
                 "Maturity lowers industry risk, a strong position lowers competitive risk. Inditex: Zara zone I, Pre-Owned zone II, Uterqüe zone III."],
             rule="Stage of the industry × strength of the position = the risk the business can afford.",

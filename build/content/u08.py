@@ -161,46 +161,36 @@ CHAPTERS = [
             cap="The MIT CISR grid: four models, the digital advantage each relies on and the moves between them, drawn without companies: the "
                 "case places Netflix and its partners on it.",
             pts=[
-                ("Two axes", "The vertical axis measures knowledge of the end customer: a company that sells through agents, retailers or installers "
-                 "knows only part of who buys, what they use and why, while one that owns the relationship sees all of it. The horizontal axis is "
-                 "business design, read through control: in a value chain the company sets brand, price, contracts and data for its own products; in "
-                 "an ecosystem it opens its offer to third parties, even rivals, and takes a rent on each match. Both axes must be argued with "
-                 "evidence from the case, because a firm can look digital without having moved on either."),
-                ("Supplier", "The supplier sells through someone else's channel and competes on product and cost; its digital advantage is "
-                 "<b>content</b>, the product itself. As channels go digital, the intermediary owns the customer data and compares suppliers side by "
-                 "side, so price pressure grows and the industry consolidates: this is the model where power is lost. It still works for a firm whose "
-                 "product is so good that every channel must carry it, which links it to differentiation and to the buyer power of the "
-                 "channel."),
-                ("Omnichannel", "The omnichannel firm owns the relationship with the end customer across physical and digital channels while still "
-                 "running its own value chain. Its advantage is <b>customer experience</b>: it knows the customer's history and needs and bundles "
-                 "products around them instead of selling them in silos. It fails when the channels stay separate, so the customer is a stranger in "
-                 "each, or when it pushes only its own products while customers want choice, which is the opening an ecosystem exploits."),
-                ("Modular producer", "The modular producer makes a plug-and-play product or service that any ecosystem can connect through APIs, "
-                 "without owning the end customer. Its advantage is the <b>platform</b>: processes, data and infrastructure good and cheap enough to be "
-                 "chosen again and again. The market is hyper-competitive and only the best three or four of each category earn money, so it is a "
-                 "game of scale and cost, and most of the customer data stays with the partner that plugs it in."),
-                ("Ecosystem driver", "The ecosystem driver is the destination for a whole domain of customer needs: it owns the relationship, adds "
-                 "partners' and even rivals' offers, and collects a rent on each interaction plus the data from all of them. It needs all three "
-                 "advantages at once, content, experience and platform, and the governance to keep partners on board. MIT finds it the most "
-                 "profitable model, but each domain has room for only one or two, so it is a destination to earn, not a default recommendation."),
-                ("Moving between models", "The arrows are the usual paths. A supplier goes direct to capture the relationship and the data (towards "
-                 "omnichannel) or exposes its product through APIs (towards modular producer); an omnichannel firm becomes a driver by opening its "
-                 "platform to third parties; a modular producer adds the customer relationship. Every move has a cost and a risk, typically a conflict "
-                 "with the channel that sells today, so it must be justified with a number: the margin recovered, the revenue added or the data "
-                 "gained."),
+                ("Two axes", "The vertical axis measures knowledge of the end customer: selling through agents or retailers means knowing only part "
+                             "of who buys and why. The horizontal axis is business design, read through control: in a value chain the company sets "
+                             "brand, price, contracts and data; in an ecosystem it opens its offer to third parties, even rivals, and takes a rent "
+                             "on each match."),
+                ("Supplier", "The supplier sells through someone else's channel and competes on product and cost; its advantage is <b>content</b>. "
+                             "As channels go digital, the intermediary owns the customer data and compares suppliers, so price pressure grows: this "
+                             "is where power is lost."),
+                ("Omnichannel", "The omnichannel firm owns the end-customer relationship across physical and digital channels while running its own "
+                                "value chain. Its advantage is <b>customer experience</b>. It fails when channels stay separate or it pushes only its "
+                                "own products."),
+                ("Modular producer", "The modular producer makes a plug-and-play product that any ecosystem connects through APIs, without owning the end "
+                                     "customer. Its advantage is the <b>platform</b>: processes, data and infrastructure cheap enough to be chosen again and "
+                                     "again. Only the best three or four per category earn money."),
+                ("Ecosystem driver", "The ecosystem driver owns the relationship for a whole domain of customer needs, adds partners' and rivals' offers, "
+                                     "and collects a rent on each interaction plus the data. It needs content, experience and platform at once. MIT finds it "
+                                     "the most profitable model, but each domain has room for only one or two."),
+                ("Moving between models", "The arrows are the usual paths: a supplier goes direct (towards omnichannel) or exposes APIs (towards modular "
+                                          "producer); an omnichannel firm opens its platform to become a driver; a modular producer adds the customer "
+                                          "relationship. Each move risks conflict with today's channel, so justify it with a number."),
             ],
-            how=["In a case, place the company with evidence on both axes (who knows the customer, who controls brand, price, contracts and data), "
-                 "name the digital advantage it relies on and the risk of staying put, and propose one move with a number and its main risk. Do not "
-                 "jump to “become an ecosystem driver” unless the company already has the content, the experience and the platform to get there."],
+            how=["Place the company on both axes with evidence, name its digital advantage and the risk of staying put, and propose one "
+                 "move with a number and its main risk."],
             case=dict(name="Netflix", ctx=[
-                "Netflix was founded in 1997 and launched a DVD-by-mail subscription in 1999: members paid a monthly fee, and the company, not a "
-                "video store, owned the relationship and the rental history. It added streaming in 2007 and its own series with House of Cards in "
-                "2013, and in January 2016 it went live in 130 more countries at once. It built its own content-delivery network (Open Connect) and "
-                "runs most of its systems on Amazon Web Services, while telecom operators such as Movistar in Spain bundle it into their fibre and "
-                "TV packages. When studios such as Disney took their catalogues back to launch their own services, Netflix leaned on its own "
-                "productions; it added a cheaper plan with ads in 2022, began charging for password sharing in 2023 and ended 2024 with more than "
-                "300 million paid memberships. The case turns on how a mail-order subscription became the ecosystem driver of video entertainment, "
-                "and what each partner around it is. The insurer of the calculation slide is fictional."]),
+                "Netflix was founded in 1997 and launched a DVD-by-mail subscription in 1999: the company, not a video store, owned the "
+                "relationship and the rental history. It added streaming in 2007 and its own series with House of Cards in 2013, and in "
+                "January 2016 went live in 130 more countries. It built its own content-delivery network (Open Connect), runs most "
+                "systems on Amazon Web Services, and operators such as Movistar in Spain bundle it. When studios such as Disney took "
+                "their catalogues back, it leaned on its own productions; it added a plan with ads in 2022, charged for password "
+                "sharing from 2023 and ended 2024 with more than 300 million paid memberships. The insurer of the calculation slide is "
+                "fictional."]),
             figs=[
                 dict(t="Moving between models: what going direct is worth (worked example 1)", fig=B.calc_brisamar("en"),
                      cap="A fictional insurer that sells through agents weighs an app: the move from supplier towards omnichannel, with numbers.",
@@ -250,41 +240,31 @@ CHAPTERS = [
                    "divided by churn."],
             cap2="Selling through a retailer against selling direct, and the subscription chain from fee to LTV, without figures.",
             pts=[
-                ("Pipeline or platform", "A pipeline creates value in a line: it buys or makes a product, owns the stock and resells it at a margin, "
-                 "so it grows by adding capacity. A platform owns little of what changes hands; it provides the matching, payments, data and rules "
-                 "that let independent sides trade, and earns a commission (take rate) on each match. That is why it can grow faster than any "
-                 "pipeline, and why its risks differ: the sides can leave or use rival platforms at the same time, and regulators may ask who is "
-                 "responsible for the people working through it."),
-                ("Network effects", "In a platform each side attracts the other: more customers draw more sellers, and more sellers draw more "
-                 "customers. This cross-side network effect creates the chicken-and-egg problem, because at the start neither side has a reason to "
-                 "join, so platforms subsidise one side with low prices or promotions until the loop runs on its own. Once it runs it is a barrier to "
-                 "entry and the market tends towards one or two winners. The effect is only as wide as the network that matters: if the value "
-                 "comes from local density, each city is a separate battle."),
-                ("Platform unit economics", "The test of a platform is the contribution per order: commission and fees minus what is paid to the "
-                 "providers, promotions and payment costs. Fixed costs, technology, marketing and the local teams, are then covered by volume, so "
-                 "break-even orders = fixed costs ÷ contribution. Density links the two: more orders per provider hour and per square "
-                 "kilometre lower the cost of each order, while promotions bought to grow volume can make every extra order lose money."),
-                ("D2C", "Selling direct to the consumer removes the retailer and its margin, often the largest slice of the final price, but the "
-                 "brand then pays fulfilment, payments and the cost of acquiring each customer (CAC), which the retailer used to carry. The prize is "
-                 "the relationship and the data, what customers buy, use and abandon, which feeds pricing and new products. D2C pays when acquisition "
-                 "stays cheap and there is enough scale to dilute the fixed costs; at small scale a licence or a retailer is often worth more."),
-                ("Subscription", "A subscription turns a sale into a stream: the monthly fee × the gross margin gives the monthly margin, and dividing "
-                 "it by monthly churn gives the lifetime value (LTV), because the average life is 1 ÷ churn. The model is healthy when LTV is at "
-                 "least three times the cost of acquiring the subscriber and the payback, CAC ÷ monthly margin, is short. Churn is the lever "
-                 "with most effect: halving it doubles LTV, which is why subscription firms spend on retention, plan tiers and switching costs "
-                 "before they spend on acquisition."),
+                ("Pipeline or platform", "A pipeline buys or makes a product, owns the stock and resells it at a margin, so it grows by adding capacity. A "
+                                         "platform owns little of what changes hands; it provides matching, payments, data and rules for independent sides, and "
+                                         "earns a commission (take rate) on each match. It can grow faster, but its sides can leave or use rivals."),
+                ("Network effects", "Each side of a platform attracts the other. This cross-side network effect creates the chicken-and-egg problem, so "
+                                    "platforms subsidise one side until the loop runs alone; then the market tends towards one or two winners. If value "
+                                    "comes from local density, each city is a separate battle."),
+                ("Platform unit economics", "The test of a platform is the contribution per order: commission and fees minus provider payments, promotions and "
+                                            "payment costs. Volume covers fixed costs: break-even orders = fixed costs ÷ contribution. Promotions bought for volume "
+                                            "can make every extra order lose money."),
+                ("D2C", "Selling direct removes the retailer and its margin, but the brand then pays fulfilment, payments and the cost of "
+                        "acquiring each customer (CAC). The prize is the relationship and the data. D2C pays when acquisition stays cheap and "
+                        "scale dilutes fixed costs."),
+                ("Subscription", "A subscription turns a sale into a stream: monthly fee × gross margin gives the monthly margin, and dividing by "
+                                 "monthly churn gives the lifetime value (LTV), because average life is 1 ÷ churn. It is healthy when LTV is at least "
+                                 "three times CAC and the payback, CAC ÷ monthly margin, is short. Halving churn doubles LTV."),
             ],
-            how=["In a case, first say which model the company uses (pipeline, platform, D2C or subscription; many mix them), then compute its key "
-                 "number: contribution per order and break-even for a platform, the margin kept and the CAC for D2C, LTV ÷ CAC and payback for a "
-                 "subscription. Close with the lever that moves that number most."],
+            how=["Say which model the company uses, then compute its key number: contribution per order and break-even for a platform, "
+                 "margin kept and CAC for D2C, LTV ÷ CAC and payback for a subscription."],
             case=dict(name="Netflix and Glovo", ctx=[
-                "Glovo, founded in Barcelona in 2015, is a delivery platform: customers order food, groceries and other products from partner "
-                "restaurants and shops, and couriers bring them. It earns a commission from partners and a delivery fee from customers, competes "
-                "with Uber Eats and Just Eat city by city, and has been majority-owned by the German group Delivery Hero since 2022. Netflix "
-                "is the subscription side: a monthly fee per member, a cheaper plan with ads since 2022 and a charge for paid sharing since "
-                "2023, while studios that used to license their catalogues to it, such as Disney with Disney+, now also sell direct. The case asks "
-                "how each model makes money: Glovo's order economics and network effects, and the arithmetic of a subscription or a direct service. "
-                "All euro figures in the slides are illustrative; the Glovo order uses the numbers of worked example 3."]),
+                "Glovo, founded in Barcelona in 2015, is a delivery platform: customers order from partner restaurants and shops, and "
+                "couriers bring the order. It earns a commission from partners and a delivery fee from customers, competes with Uber "
+                "Eats and Just Eat city by city, and has been majority-owned by Delivery Hero since 2022. Netflix is the subscription "
+                "side: a monthly fee, a plan with ads since 2022 and a charge for paid sharing since 2023, while studios such as Disney "
+                "with Disney+ now also sell direct. Euro figures are illustrative; the Glovo order uses the numbers of worked example "
+                "3."]),
             figs=[
                 dict(case=True, t="Network effects: in each Glovo city partners and orders feed each other", fig=B.ex_glovo_loop("en"),
                      cap="The two loops of one Glovo city: cross-side (partners and customers) and density (orders per courier hour).",
@@ -330,41 +310,32 @@ CHAPTERS = [
             cap="The materiality matrix with its four zones, the three ESG pillars and the chain from a material topic to a target, without "
                 "companies: the case fills it with Ikea's topics.",
             pts=[
-                ("The three ESG pillars", "ESG groups the questions that outside investors ask: <b>environmental</b> (climate, pollution and waste, "
-                 "water, scarce resources), <b>social</b> (human rights, working conditions in the company and at its suppliers, product safety, "
-                 "equality, data) and <b>governance</b> (an independent board, executive pay, honest accounts, ethics and anti-corruption). Ratings "
-                 "and reporting rules such as the EU's push companies to report on all three, so ESG is first a language of risk and of access to "
-                 "capital. It does not say which topics matter most to a given company: that is the job of materiality."),
-                ("The SDGs", "The 17 SDGs are the UN's goals for 2030, from poverty and health to climate, oceans and responsible consumption. They "
-                 "are written for countries, so a company does not adopt all seventeen: it picks the two or three that its business really moves, "
-                 "through its products, its operations or its supply chain, and shows its contribution with indicators. Ticking many goals with no "
-                 "measurable link to the business is a sign of greenwashing rather than of strategy."),
-                ("The materiality matrix", "The matrix scores each topic on its importance to stakeholders (customers, employees, investors, "
-                 "regulators, communities) and on its impact on the business (revenue, cost, risk, capital). Topics above the threshold on both axes "
-                 "are <b>material</b> and enter the strategy; those that matter to stakeholders but less to the business are managed and reported; "
-                 "those that hit the business but worry few stakeholders are handled as ordinary costs or risks; the rest are monitored. Scores come "
-                 "from surveys, interviews and data, and the matrix must be refreshed, because a new law or a scandal can move a topic across the line."),
-                ("From topics to targets", "A material topic only counts once it becomes a target with a date, an indicator (KPI) that can be "
-                 "measured, an owner and a budget: the same SMART logic as any business goal. Targets are best set on the whole value "
-                 "chain, not only on the company's own sites, and linked to the SDG they serve. A matrix whose material corner has no targets, or "
-                 "targets with no indicator, is the most common form of greenwashing in practice."),
-                ("Why it creates value", "Sustainability creates value when it moves a branch of the profit tree: higher revenue from "
-                 "products customers prefer or that cut their own costs, lower cost from using less energy and material, lower risk from a secure "
-                 "supply or fewer fines and scandals, and a cheaper cost of capital from lenders and investors who reward good ESG ratings. If no "
-                 "branch moves, it is a cost the company must justify on other grounds, which is why the exam asks for the number."),
+                ("The three ESG pillars", "ESG groups the questions outside investors ask: <b>environmental</b> (climate, pollution and waste, water, scarce "
+                                          "resources), <b>social</b> (human rights, working conditions at the company and its suppliers, product safety, "
+                                          "equality, data) and <b>governance</b> (independent board, executive pay, honest accounts, ethics and anti-corruption). "
+                                          "It is a language of risk and access to capital; which topics matter most is the job of materiality."),
+                ("The SDGs", "The 17 SDGs are the UN's goals for 2030, written for countries, so a company picks the two or three its business "
+                             "really moves and shows its contribution with indicators. Ticking many goals with no measurable link is greenwashing."),
+                ("The materiality matrix", "The matrix scores each topic on importance to stakeholders (customers, employees, investors, regulators, communities) "
+                                           "and on impact on the business (revenue, cost, risk, capital). Topics above the threshold on both axes are "
+                                           "<b>material</b> and enter the strategy; the rest are managed, treated as ordinary risks or monitored. A new law or "
+                                           "scandal can move a topic."),
+                ("From topics to targets", "A material topic only counts once it is a target with a date, a measurable indicator (KPI), an owner and a budget. Set "
+                                           "targets on the whole value chain and link them to their SDG. Material topics without targets are the commonest "
+                                           "greenwashing."),
+                ("Why it creates value", "Sustainability creates value when it moves a branch of the profit tree: revenue from products customers prefer, lower "
+                                         "cost from less energy and material, lower risk, and a cheaper cost of capital from good ESG ratings. If no branch "
+                                         "moves, it is a cost; the exam asks for the number."),
             ],
-            how=["In a case, list the candidate topics under E, S and G, score them on both axes with a reason for each score and draw the matrix. "
-                 "Then turn the two or three material topics into targets with a KPI, a date and an owner, name the SDG each serves, and say which "
-                 "branch of the profit tree it moves."],
+            how=["List topics under E, S and G, score them on both axes with a reason and draw the matrix. Turn the two or three "
+                 "material ones into targets with KPI, date and owner, and name the SDG and profit-tree branch each moves."],
             case=dict(name="Ikea", ctx=[
-                "Ikea was founded in Sweden in 1943 and sells low-price, flat-pack furniture that customers carry home and assemble themselves. Its "
-                "scale makes its sustainability topics large: it is one of the world's biggest users of wood, it buys from suppliers in many "
-                "countries, and most of its climate footprint comes from the materials it buys and from the energy its products use in customers' "
-                "homes, not from its stores. Its strategy, People & Planet Positive, commits it to be climate positive by 2030, to use only "
-                "renewable or recycled materials by 2030 and to source its wood from more sustainable sources, FSC-certified or recycled; its "
-                "suppliers must follow a code of conduct called IWAY. Product safety is a topic too: in 2016 it recalled millions of chests of "
-                "drawers, the Malm among them, in North America after tip-over accidents. The case asks which of these topics are material and how "
-                "they become targets and value. The scores in the matrix and the euro figures are illustrative."]),
+                "Ikea was founded in Sweden in 1943 and sells low-price flat-pack furniture that customers assemble themselves. It is "
+                "one of the world's biggest users of wood; most of its climate footprint comes from purchased materials and the energy "
+                "its products use in customers' homes, not from its stores. Its strategy, People & Planet Positive, commits it to be "
+                "climate positive by 2030, to use only renewable or recycled materials by 2030 and to source wood from FSC-certified or "
+                "recycled sources; suppliers follow a code of conduct called IWAY. In 2016 it recalled millions of chests of drawers, "
+                "the Malm among them, in North America after tip-over accidents. Matrix scores and euro figures are illustrative."]),
             figs=[
                 dict(case=True, t="The materiality matrix: four of Ikea's nine topics clear 3.5 on both axes", fig=B.ex_ikea_matrix("en"),
                      cap="Ikea's topics with their two scores, grouped by the zone of the matrix they fall in (illustrative scores; the topics "
@@ -412,42 +383,32 @@ CHAPTERS = [
                    "90% cut first."],
             cap2="The three scopes along the value chain and the path from baseline to net, without figures.",
             pts=[
-                ("From linear to circular", "The linear economy takes raw materials, makes a product, uses it and throws it away, so value is lost "
-                 "at every disposal and the company's costs follow raw material prices. The circular economy designs products and business models so "
-                 "that products, parts and materials go round again: products last longer, are shared, repaired or resold, and materials return to "
-                 "production. It changes the business model, not only the factory: selling use instead of ownership, buying back used products or "
-                 "selling spare parts are strategic choices with their own revenue and cost."),
-                ("The R-ladder", "The ladder ranks the options by how much value they keep. At the top is design: refuse (R0) what is not needed, "
-                 "rethink (R1) how the product is used, reduce (R2) material and energy. Then come the loops that extend the life of the product: "
-                 "reuse (R3), repair (R4), refurbish (R5), remanufacture (R6) and repurpose (R7). At the bottom are the loops that keep only the "
-                 "material or its energy: recycle (R8) and recover (R9). The rule is to climb as high as the business allows, because recycling, "
-                 "where most companies start, is the loosest loop."),
-                ("Measuring it", "Circularity is measured per unit of service, not per product. MIPS (material input per unit of service) divides all "
-                 "the material used over a product's life by the service it gives, such as years of use or kilometres, so a longer or a second life "
-                 "lowers it even if the product weighs more. Life-cycle assessment (LCA) adds the environmental impacts of every stage, from "
-                 "extraction to disposal, and shows where the largest impact sits, which is where the next loop should be closed."),
-                ("Carbon by scope", "The GHG Protocol splits emissions into three scopes. Scope 1 is what the company burns itself, fuel in its "
-                 "boilers and vehicles; scope 2 the electricity and heat it buys; scope 3 everything else in its value chain, upstream in purchased "
-                 "materials and transport and downstream in the use and end of life of its products. For most companies scope 3 is by far the "
-                 "largest, so a plan that covers only its own sites misses most of the problem, and the levers sit in purchasing, product design and "
-                 "suppliers."),
-                ("Carbon neutral or net zero", "A company can call itself carbon neutral when it offsets whatever it still emits, however large the "
-                 "residual, which is why the claim is weak. Net-zero standards ask for cuts first, about 90% across all scopes, and allow removals "
-                 "only for the small residual. The order is fixed: measure by scope, cut where the tonnes are, then offset or remove the rest; offsets "
-                 "bought instead of cuts are a cost with no lasting advantage and a risk to reputation."),
+                ("From linear to circular", "The linear economy takes raw materials, makes a product and throws it away, so value is lost at every disposal and "
+                                            "costs follow raw material prices. The circular economy designs products and business models so that products, parts "
+                                            "and materials go round again: selling use instead of ownership, buying back used products, selling spare parts."),
+                ("The R-ladder", "The ladder ranks options by the value they keep. Top, design: refuse (R0), rethink (R1), reduce (R2). Then loops that "
+                                 "extend the product's life: reuse (R3), repair (R4), refurbish (R5), remanufacture (R6), repurpose (R7). Bottom: "
+                                 "recycle (R8) and recover (R9), which keep only material or energy. Climb as high as the business allows."),
+                ("Measuring it", "Circularity is measured per unit of service. MIPS (material input per unit of service) divides all the material used "
+                                 "over a product's life by the service it gives, so a longer or second life lowers it. Life-cycle assessment (LCA) adds "
+                                 "the impacts of every stage and shows where to close the next loop."),
+                ("Carbon by scope", "The GHG Protocol splits emissions into three scopes: scope 1 is what the company burns itself; scope 2 the electricity "
+                                    "and heat it buys; scope 3 everything else in its value chain, upstream and downstream. Scope 3 is usually by far the "
+                                    "largest, so the levers sit in purchasing, design and suppliers."),
+                ("Carbon neutral or net zero", "Carbon neutral only means offsetting whatever is still emitted, however large, so the claim is weak. Net-zero "
+                                               "standards ask for cuts first, about 90% across all scopes, and allow removals only for the small residual. Order: "
+                                               "measure by scope, cut where the tonnes are, then offset the rest."),
             ],
-            how=["In a case, place each of the company's circular moves on the R-ladder and say which rung it should climb next; compute a MIPS or a "
-                 "cost per unit of service if there are numbers. For carbon, split the emissions by scope, show which scope dominates, and build the "
-                 "plan cutting first with the largest levers, with offsets last."],
+            how=["Place each circular move on the R-ladder and say which rung to climb next; compute a MIPS if there are numbers. For "
+                 "carbon, split by scope, show which dominates and cut first with the largest levers, offsets last."],
             case=dict(name="Ikea", ctx=[
-                "Ikea has made the circular economy part of its business model. Its flat-pack furniture uses less material and ships "
-                "densely, it sells spare parts so that furniture lasts longer, and since around 2020 it has run a buy-back service in many countries "
-                "that takes used Ikea furniture from customers and resells it in its stores. Some of its kitchen fronts are made from recycled PET "
-                "bottles. Its goals for 2030 are to use only renewable or recycled materials and to be climate positive, reducing more greenhouse "
-                "gas across its value chain than that chain emits. Most of those emissions sit outside its own stores and trucks, in the materials "
-                "it buys, its suppliers' factories and the energy its products use in customers' homes, which is why it moved its whole lighting "
-                "range to LED and invests in wind and solar power. The case asks where Ikea stands on the R-ladder and where its carbon really is. "
-                "The bookcase kilograms and the split of the footprint in the slides are illustrative."]),
+                "Ikea has made the circular economy part of its business model. Flat-pack furniture uses less material and ships "
+                "densely, it sells spare parts so furniture lasts longer, and since around 2020 a buy-back service in many countries "
+                "resells used Ikea furniture in its stores. Some kitchen fronts are made from recycled PET bottles. Its 2030 goals are "
+                "to use only renewable or recycled materials and to be climate positive, reducing more greenhouse gas across its value "
+                "chain than the chain emits. Most emissions sit outside its stores and trucks, in purchased materials, suppliers' "
+                "factories and customers' use, which is why it moved its whole lighting range to LED and invests in wind and solar "
+                "power. Bookcase kilograms and footprint split are illustrative."]),
             figs=[
                 dict(case=True, t="The R-ladder: Ikea's moves sit on four rungs, from R2 to R8", fig=B.ex_ikea_ladder("en"),
                      cap="Ikea's circular moves on the R-ladder: design at the top, longer life in the middle, materials at the bottom.",
@@ -493,42 +454,32 @@ CHAPTERS = [
                    "how well it works."],
             cap2="The selection decision as a two-by-two and the measures built on it, without figures.",
             pts=[
-                ("The cycle follows the employee", "The cycle has three bands. <b>Attract and select</b> turns the strategy into a plan of jobs "
-                 "(job analysis, description and person specification), recruits candidates or cuts staff, and selects among them. <b>Develop</b> "
-                 "brings people into the job through orientation, training and management development. <b>Retain</b> appraises performance, pays "
-                 "and rewards, and offers a career, until the exit, through resignation, retirement or dismissal, starts the planning again. All of "
-                 "it happens inside an external environment of labour markets, labour law, unions and technology that the company does not control."),
-                ("Planning: recruit or decruit", "Planning compares the people the strategy needs with those the company has. A shortage is met by "
-                 "recruitment, internal or external, through job sites, referrals, campuses or headhunters; a surplus by decruitment, from attrition "
-                 "and early retirement to dismissals. Decruitment is costly and visible: in Spain an unfair dismissal costs 33 days of salary per year "
-                 "worked and a fair objective one 20, so plans built on attrition and early retirement are cheaper but slower, and the best people "
-                 "tend to leave first."),
-                ("Selection: valid and reliable", "Selection screens the pool that recruitment built. Each decision has four outcomes: two correct "
-                 "ones, hiring someone who succeeds and rejecting someone who would fail, and two errors, accepting someone who fails and rejecting "
-                 "someone who would have succeeded. A method is <b>valid</b> if its results predict performance in the job and <b>reliable</b> if it "
-                 "gives the same result every time; work samples and structured interviews are usually the most valid. The hit rate (good hires ÷ "
-                 "all hires) measures the method, and the funnel yield says how many candidates to attract for each hire."),
-                ("Develop and retain", "Orientation introduces new people to the job and the company; training builds skills on and off the job "
-                 "(rotation, mentoring, e-learning); management development prepares future managers formally or informally. Retention depends on "
-                 "appraisal, pay and career working together. Turnover is a cost, recruitment, training and lost productivity, so a company "
-                 "whose strategy depends on experienced people must invest more in this band than one that can replace them easily."),
-                ("Five strategic decisions", "The cycle is run by five policy choices: <b>selection and promotion</b> (make talent inside or buy it "
-                 "outside), <b>appraisal</b> (judge the process or the results), <b>incentives</b> (pay the position or the performance), "
-                 "<b>management development</b> (build skills or spot them) and <b>labour relations</b> (how the company deals with unions and "
-                 "employee participation). There is no single right answer: the choices must fit the competitive strategy, a cost leader "
-                 "standardising jobs, a differentiator investing in scarce skills, and they must be consistent with each other."),
+                ("The cycle follows the employee", "The cycle has three bands. <b>Attract and select</b> turns strategy into a plan of jobs (job analysis, description, "
+                                                   "person specification), recruits or cuts staff, and selects. <b>Develop</b> brings people into the job through "
+                                                   "orientation, training and management development. <b>Retain</b> appraises, pays and offers a career, until the exit "
+                                                   "restarts planning."),
+                ("Planning: recruit or decruit", "Planning compares the people the strategy needs with those the company has. A shortage is met by recruitment; a "
+                                                 "surplus by decruitment, from attrition and early retirement to dismissals. In Spain an unfair dismissal costs 33 days "
+                                                 "of salary per year worked and a fair objective one 20, so attrition is cheaper but slower."),
+                ("Selection: valid and reliable", "Each selection decision has four outcomes: two correct (hiring who succeeds, rejecting who would fail) and two errors. "
+                                                  "A method is <b>valid</b> if it predicts job performance and <b>reliable</b> if it gives the same result every time; "
+                                                  "work samples and structured interviews are usually the most valid. Hit rate = good hires ÷ all hires."),
+                ("Develop and retain", "Orientation introduces new people to the job; training builds skills (rotation, mentoring, e-learning); management "
+                                       "development prepares future managers. Retention needs appraisal, pay and career together. Turnover costs recruitment, "
+                                       "training and lost productivity."),
+                ("Five strategic decisions", "Five policy choices run the cycle: <b>selection and promotion</b> (make talent or buy it), <b>appraisal</b> (judge "
+                                             "process or results), <b>incentives</b> (pay position or performance), <b>management development</b> (build skills or "
+                                             "spot them) and <b>labour relations</b> (unions and participation). They must fit the competitive strategy and each "
+                                             "other."),
             ],
-            how=["In a case, walk the cycle stage by stage with the case facts, then state the five strategic decisions as the company takes them "
-                 "and test each against the strategy. If there are numbers, compute the cost of the people decision, severance against attrition or "
-                 "the cost per unit of a new contract, and say which option fits."],
+            how=["Walk the cycle stage by stage with the case facts, then state the five decisions and test each against the strategy. "
+                 "With numbers, compute the cost of the people decision (severance against attrition)."],
             case=dict(name="Glovo", ctx=[
-                "Glovo built its delivery network with couriers who worked as self-employed contractors: they signed up in the app, chose "
-                "their hours and were paid per order. The model was challenged in court and then in law. In September 2020 Spain's Supreme Court "
-                "ruled that a Glovo courier was an employee, not self-employed, and the 2021 Rider Law presumed an employment relationship for "
-                "couriers working through delivery platforms and required platforms to inform workers' representatives about the algorithms that "
-                "shape working conditions. In 2024 Glovo announced that it would move its couriers in Spain to employment contracts. The case asks "
-                "how the change of contract alters every stage of the HR cycle and each strategic decision, and what it costs. The plant of the "
-                "calculation slide is fictional and the euro figures are illustrative."]),
+                "Glovo built its delivery network with self-employed couriers who signed up in the app, chose their hours and were paid "
+                "per order. In September 2020 Spain's Supreme Court ruled that a Glovo courier was an employee, and the 2021 Rider Law "
+                "presumed an employment relationship for platform couriers and required platforms to inform workers' representatives "
+                "about the algorithms that shape working conditions. In 2024 Glovo announced it would move its couriers in Spain to "
+                "employment contracts. The plant of the calculation slide is fictional; euro figures are illustrative."]),
             figs=[
                 dict(t="Planning: cutting 60 jobs by dismissal or by attrition (worked example 6)", fig=B.calc_cut("en"),
                      cap="Severance against a soft plan for a fictional plant, with the numbers of worked example 6.",
@@ -579,41 +530,32 @@ CHAPTERS = [
                    "impossible to calculate."],
             cap2="The pay mix and the chain from goal to bonus with its formula, without figures.",
             pts=[
-                ("Appraisal: what is judged", "An appraisal can judge an overall impression, behaviours or results. The <b>written essay</b> and "
-                 "the <b>graphic rating scale</b> are cheap but vague; <b>multiperson comparison</b> ranks people against each other and carries legal "
-                 "and morale risks; the <b>critical incident</b> method records real examples of good and bad behaviour; <b>BARS</b> "
-                 "(behaviourally anchored rating scales) anchor each point of the scale in a real behaviour of the job; <b>MBO</b> (management by "
-                 "objectives, APO) judges results against goals agreed in advance; and <b>360°</b> feedback gathers the views of the boss, peers, "
-                 "reports and clients. The more specific the evidence, the more time the method costs."),
-                ("Matching the method to the job", "The right method depends on what the job controls. When the person controls measurable "
-                 "results, MBO judges what matters; when results depend on others or arrive late, behaviour-based methods such as BARS judge what the "
-                 "person can influence; for managers whose work is seen from many sides, 360° adds the views a boss alone misses. One method for "
-                 "everyone is cheaper, but it judges some jobs on things they do not control, which feels unfair and drives the wrong behaviour."),
-                ("Goals: SMART and FAST", "Goals link the appraisal to the strategy. <b>SMART</b> checks how each goal is written: specific, "
-                 "measurable, achievable, realistic and time-bound. <b>FAST</b> (frequently discussed, ambitious, specific, transparent) adds how "
-                 "goals are used during the year: reviewed often rather than once, stretching rather than safe, and visible so that teams can align. "
-                 "A goal that fails either test cannot be appraised fairly, and so cannot be paid fairly."),
-                ("The pay mix", "Total pay mixes several parts, each rewarding something different: <b>fixed salary</b> pays the job, skills, market "
-                 "and tenure; <b>variable pay</b> rewards this year's results; <b>shares</b> tie people to long-term value; <b>benefits</b> such as "
-                 "health insurance, meals or transport add tax and retention value; and <b>emotional salary</b>, flexibility, training and climate, "
-                 "rewards without money. The mix follows the strategy: more variable pay where results are measurable and individual, more fixed and "
-                 "long-term pay where cooperation and patience matter."),
-                ("Incentive design", "A bonus follows a chain, goal, appraisal of attainment, weight, points earned and pay, so bonus = target bonus × "
-                 "Σ (weight × attainment). People optimise what is weighted, so the weights must sit on the drivers of the strategy, few enough to "
-                 "matter, with floors and caps that limit gaming. A bonus on volume alone buys volume, often with discounts or promotions; one on "
-                 "short-term profit alone cuts investment. Balanced weights pay less for the wrong growth and more for the right one."),
+                ("Appraisal: what is judged", "An appraisal can judge impression, behaviours or results. The <b>written essay</b> and <b>graphic rating scale</b> are "
+                                              "cheap but vague; <b>multiperson comparison</b> ranks people against each other; the <b>critical incident</b> method "
+                                              "records real examples; <b>BARS</b> (behaviourally anchored rating scales) anchor each scale point in a real job "
+                                              "behaviour; <b>MBO</b> (management by objectives, APO) judges results against agreed goals; <b>360°</b> feedback "
+                                              "gathers boss, peers, reports and clients."),
+                ("Matching the method to the job", "The right method depends on what the job controls: MBO when the person controls measurable results; BARS when results "
+                                                   "depend on others or arrive late; 360° for managers seen from many sides. One method for everyone judges some jobs on "
+                                                   "things they do not control."),
+                ("Goals: SMART and FAST", "<b>SMART</b> checks how a goal is written: specific, measurable, achievable, realistic and time-bound. <b>FAST</b> "
+                                          "(frequently discussed, ambitious, specific, transparent) checks how goals are used during the year."),
+                ("The pay mix", "Total pay mixes parts: <b>fixed salary</b> pays the job, skills and tenure; <b>variable pay</b> this year's results; "
+                                "<b>shares</b> long-term value; <b>benefits</b> such as health insurance, meals or transport add tax and retention "
+                                "value; <b>emotional salary</b> (flexibility, training, climate) rewards without money. The mix follows the strategy."),
+                ("Incentive design", "Bonus = target bonus × Σ (weight × attainment). People optimise what is weighted, so put few weights on the drivers of "
+                                     "the strategy, with floors and caps. A bonus on volume alone buys volume with discounts; on short-term profit alone it "
+                                     "cuts investment."),
             ],
-            how=["In a case, match an appraisal method to each key job with a reason, rewrite one goal so that it passes SMART and FAST, and compute "
-                 "the bonus from the target, the weights and the attainment. Then show what the current scheme rewards and move the weights onto the "
-                 "drivers of the strategy."],
+            how=["Match a method to each key job with a reason, rewrite one goal to pass SMART and FAST, and compute the bonus from "
+                 "target, weights and attainment. Then move the weights onto the strategy's drivers."],
             case=dict(name="Glovo", ctx=[
                 "With self-employed couriers, Glovo appraised and rewarded through its app: an excellence score built from customer and "
-                "partner ratings, work in the busiest hours and reliability decided which couriers could book the next time slots first, and pay "
-                "came per order. When Spain's Supreme Court ruled in 2020 that a courier was an employee, this kind of scoring was part of the "
-                "evidence that the platform directed the work, and the 2021 Rider Law required platforms to share with workers' representatives the "
-                "rules of the algorithms that affect working conditions. With employed couriers and a large staff of city managers, support agents "
-                "and engineers, Glovo needs appraisal methods and incentives for very different jobs. The case asks how to appraise each job and "
-                "what a city manager's bonus should reward. The goals, weights and euro figures in the slides are illustrative."]),
+                "partner ratings, work in the busiest hours and reliability decided who booked the next time slots first, and pay came "
+                "per order. When Spain's Supreme Court ruled in 2020 that a courier was an employee, this scoring was part of the "
+                "evidence that the platform directed the work, and the 2021 Rider Law required platforms to share the algorithms' rules "
+                "with workers' representatives. Glovo also has city managers, support agents and engineers, so it needs methods and "
+                "incentives for very different jobs. Goals, weights and euro figures are illustrative."]),
             figs=[
                 dict(case=True, t="Appraisal: Glovo's score was cheap and specific but judged availability",
                      fig=B.ex_glovo_score("en"),

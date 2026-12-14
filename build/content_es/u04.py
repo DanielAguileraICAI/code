@@ -164,38 +164,29 @@ CHAPTERS = [
                   "el DAFO acaba en opciones."],
             cap="El DAFO cruzado sin empresa: de dónde sale cada casilla y la postura que da cada cruce.",
             pts=[
-                ("Fortalezas y debilidades", "Las fortalezas y las debilidades son internas y, sobre todo, relativas: una fortaleza es algo que la "
-                 "empresa hace mejor que los rivales con los que compite, y una debilidad, algo que hace peor. «Buenos diseñadores» no es una "
-                 "fortaleza si todos los competidores los tienen. La evidencia sale del análisis interno de esta unidad, la cadena de valor (4.2.1), "
-                 "la prueba VRIO (4.3.1) y el benchmarking (4.4.1), y de las cifras de la unidad 5; un elemento sin una cifra del caso es solo una "
-                 "opinión."),
-                ("Oportunidades y amenazas", "Las oportunidades y las amenazas son tendencias externas que la empresa no controla pero que cambian su "
-                 "demanda, sus costes o sus rivales. Salen del PESTEL (3.2.1) y de las cinco fuerzas (3.3.1), y la misma tendencia puede ser las dos "
-                 "cosas según la empresa: una norma nueva que sube los costes de todos amenaza a los rezagados y favorece a quien ya la cumple. Un "
-                 "hecho de la propia empresa nunca va aquí, por favorable que sea."),
-                ("Los cuatro cruces", "Cruzar las casillas convierte el diagnóstico en opciones. <b>FO</b> (ofensiva) usa una fortaleza para "
-                 "aprovechar una oportunidad; <b>FA</b> (defensiva) usa una fortaleza para frenar una amenaza; <b>DO</b> (reorientación) corrige una "
-                 "debilidad para poder aprovechar una oportunidad, a menudo con una alianza, una adquisición o formación (7.4.1); <b>DA</b> "
-                 "(supervivencia) limita el daño donde una debilidad se cruza con una amenaza, reduciendo la exposición, reestructurando o saliendo "
-                 "(7.6.1). Las diapositivas lo dicen en una línea: apoyarse en las fortalezas, trabajar las debilidades, aprovechar las oportunidades "
-                 "y proteger a la empresa de las amenazas."),
-                ("Límites de la herramienta", "El DAFO es un buen punto de partida, pero no un plan de acción: enumera, no elige. Una fortaleza no da "
-                 "una ventaja hasta que supera la prueba VRIO; su mirada al exterior es estrecha al lado del PESTEL y las cinco fuerzas; es una foto "
-                 "de un objetivo que se mueve; y tiende a empujar la estrategia en una sola dimensión. Por eso las opciones de las celdas se ponen "
-                 "después a prueba con las cifras y con las decisiones estratégicas de las unidades siguientes."),
+                ("Fortalezas y debilidades", "Las fortalezas y las debilidades son internas y relativas: una fortaleza es algo que la empresa hace mejor que los "
+                                             "rivales con los que compite. «Buenos diseñadores» no es una fortaleza si todos los competidores los tienen. Respalda "
+                                             "cada elemento con una cifra del caso; sin ella es solo una opinión."),
+                ("Oportunidades y amenazas", "Las oportunidades y las amenazas son tendencias externas que la empresa no controla, tomadas del PESTEL y de las cinco "
+                                             "fuerzas. La misma tendencia puede ser las dos cosas: una norma que sube los costes de todos amenaza a los rezagados y "
+                                             "favorece a quien ya la cumple. Un hecho de la propia empresa nunca va aquí."),
+                ("Los cuatro cruces", "Cruzar las casillas convierte el diagnóstico en opciones. <b>FO</b> (ofensiva) usa una fortaleza para aprovechar una "
+                                      "oportunidad; <b>FA</b> (defensiva) usa una fortaleza para frenar una amenaza; <b>DO</b> (reorientación) corrige una "
+                                      "debilidad para aprovechar una oportunidad, a menudo con una alianza, una adquisición o formación; <b>DA</b> "
+                                      "(supervivencia) limita el daño reduciendo la exposición, reestructurando o saliendo."),
+                ("Límites de la herramienta", "El DAFO enumera, no elige: una fortaleza no da una ventaja hasta que supera el VRIO, y la imagen es una foto estrecha. "
+                                              "Las opciones se ponen a prueba con las cifras y con las decisiones estratégicas de las unidades siguientes."),
             ],
-            how=["En un caso de examen, el DAFO se construye al final, con el análisis ya hecho, con tres o cuatro elementos por casilla y una cifra "
-                 "del caso en cada uno. Después se escribe una opción por cruce, como una frase completa que nombra las dos casillas que usa, y se dice "
-                 "qué opción respaldan las cifras."],
+            how=["El DAFO se construye al final: tres o cuatro elementos por casilla, cada uno con una cifra del caso. Se escribe una "
+                 "opción por cruce, nombrando sus dos casillas, y se dice cuál respaldan las cifras."],
             case=dict(name="Inditex", ctx=[
-                "Inditex, fundada por Amancio Ortega, abrió su primera tienda Zara en A Coruña en 1975 y hoy es el mayor grupo de distribución de moda "
-                "del mundo, dirigido desde Arteixo, con marcas como Zara, Pull&Bear, Massimo Dutti, Bershka, Stradivarius, Oysho y Zara Home. Su "
-                "modelo es la rapidez: los diseños nuevos llegan a las tiendas en semanas, buena parte de la colección se fabrica en lotes pequeños "
-                "en España y en países cercanos como Portugal, Marruecos y Turquía, y los centros logísticos de España reponen las tiendas dos veces "
-                "por semana. Zara aporta cerca del setenta por ciento de las ventas del grupo. Fuera, la compra online y la reventa siguen creciendo, "
-                "rivales online ultrarrápidos como Shein copian diseños a precios más bajos, la UE endurece sus normas sobre residuos textiles y en "
-                "2022 el grupo salió de Rusia. Los elementos de abajo son hechos públicos; los cruces son opciones sacadas de ellos, no el plan "
-                "anunciado del grupo."]),
+                "Inditex, fundada por Amancio Ortega, abrió su primera tienda Zara en A Coruña en 1975 y hoy es el mayor grupo de "
+                "distribución de moda del mundo, dirigido desde Arteixo, con marcas como Zara, Pull&Bear, Massimo Dutti, Bershka, "
+                "Stradivarius, Oysho y Zara Home. Su modelo es la rapidez: los diseños nuevos llegan a las tiendas en semanas, buena "
+                "parte de la colección se fabrica en lotes pequeños en España, Portugal, Marruecos y Turquía, y los centros logísticos "
+                "de España reponen las tiendas dos veces por semana. Zara aporta cerca del setenta por ciento de las ventas. Fuera, la "
+                "compra online y la reventa crecen, rivales ultrarrápidos como Shein copian diseños más baratos, la UE endurece sus "
+                "normas sobre residuos textiles y en 2022 el grupo salió de Rusia."]),
             figs=[
                 dict(case=True, t="Dentro y fuera: el DAFO de Inditex, un hecho público por elemento", fig=B.ex_swot_items("es"),
                      cap="El DAFO de Inditex con hechos públicos: fortalezas y debilidades relativas a los rivales, oportunidades y amenazas del entorno.",
@@ -233,41 +224,36 @@ CHAPTERS = [
                   "discontinua es una interrelación."],
             cap="La cadena de valor de Porter sin empresa: qué cubre cada una de las nueve actividades, el margen y una interrelación entre dos actividades.",
             pts=[
-                ("Actividades primarias", "Las cinco actividades primarias siguen al producto desde sus insumos hasta el comprador: la logística "
-                 "interna recibe y almacena los insumos, las operaciones los convierten en el producto, la logística externa lo almacena y lo entrega, "
-                 "marketing y ventas consiguen que el comprador lo elija y lo pague, y el servicio mantiene su valor después de la venta. Su peso "
-                 "varía con el sector: en la distribución de moda dominan la logística y las tiendas; en el software, las operaciones son pequeñas y "
-                 "el servicio grande. Para cada una, el análisis pregunta cuánto cuesta y cuánto añade a lo que paga el comprador."),
-                ("Actividades de apoyo", "Las cuatro actividades de apoyo recorren toda la cadena: aprovisionamiento (cómo y a quién se compra cada "
-                 "insumo), desarrollo tecnológico (I+D, diseño de producto y de proceso, TI), gestión de recursos humanos (selección, formación, "
-                 "retribución e incentivos en cada actividad) e infraestructura de la empresa (planificación, finanzas, jurídico, dirección y sus "
-                 "sistemas). Es fácil pasarlas por alto porque no fabrican nada, pero deciden lo bien que funciona cada actividad primaria, y a menudo "
-                 "una fortaleza organizativa se esconde aquí (las 7S, 10.2.1)."),
-                ("Margen", "El margen es el valor que pagan los compradores menos el coste total de las nueve actividades, así que crece de dos "
-                 "maneras: bajando el coste de algunas actividades (los inductores de coste de 6.2.1: escala, experiencia, ubicación) o subiendo lo "
-                 "que pagan los compradores gracias a una singularidad construida en ellas. Una actividad más cara no es un problema si sube el valor "
-                 "en más, así que el análisis debe leer los dos lados, coste y valor, actividad por actividad."),
-                ("Interrelaciones", "Las actividades no son independientes: cómo se gestiona una cambia el coste o el valor de otra. Un mejor diseño "
-                 "puede bajar los costes de servicio; una logística más rápida puede reducir el stock y las rebajas. Las interrelaciones también "
-                 "salen de la empresa, hacia las cadenas de proveedores y compradores, y ahí empiezan las decisiones de integración (7.2.1). Una "
-                 "ventaja construida sobre interrelaciones es más difícil de imitar que una basada en una sola actividad, porque el rival tiene que "
-                 "copiar todo el sistema (4.3.1)."),
-                ("Costear la cadena", "Para usar la cadena con cifras, se asignan los costes de la empresa a cada actividad, se hace lo mismo con un "
-                 "rival o un referente (4.4.1) y se comparan actividad por actividad, junto con lo que cada uno ingresa por unidad. La comparación "
-                 "muestra dónde la empresa es más barata o más cara y si el coste extra compra un precio más alto, lo que convierte la cadena de una "
-                 "lista en un diagnóstico del margen."),
+                ("Actividades primarias", "Las cinco actividades primarias siguen al producto desde los insumos hasta el comprador: logística interna, "
+                                          "operaciones, logística externa, marketing y ventas, y servicio. Su peso varía: en la distribución de moda dominan la "
+                                          "logística y las tiendas; en el software, el servicio es grande. Para cada una se pregunta cuánto cuesta y cuánto añade "
+                                          "al precio."),
+                ("Actividades de apoyo", "Las cuatro actividades de apoyo recorren toda la cadena: aprovisionamiento, desarrollo tecnológico, gestión de "
+                                         "recursos humanos e infraestructura de la empresa. No fabrican nada y es fácil pasarlas por alto, pero deciden lo bien "
+                                         "que funciona cada actividad primaria; a menudo una fortaleza organizativa se esconde aquí (las 7S)."),
+                ("Margen", "El margen es el valor que pagan los compradores menos el coste de las nueve actividades. Crece bajando el coste de "
+                           "algunas actividades (escala, experiencia, ubicación) o subiendo lo que pagan los compradores gracias a una "
+                           "singularidad. Una actividad más cara no es un problema si sube el valor en más."),
+                ("Interrelaciones", "Cómo se gestiona una actividad cambia el coste o el valor de otra: un mejor diseño baja los costes de servicio, una "
+                                    "logística más rápida reduce el stock y las rebajas. Las interrelaciones también llegan a las cadenas de proveedores y "
+                                    "compradores. Una ventaja construida sobre interrelaciones es más difícil de imitar que una basada en una sola "
+                                    "actividad."),
+                ("Costear la cadena", "Con cifras, se asignan los costes de la empresa a cada actividad, se hace lo mismo con un rival o referente y se "
+                                      "comparan actividad por actividad con lo que cada una ingresa por unidad. Así se ve si el coste extra compra un precio "
+                                      "más alto: un diagnóstico del margen."),
             ],
-            how=["En un caso de examen, las nueve casillas se rellenan con hechos del caso y no con las definiciones genéricas; después se señalan "
-                 "una o dos actividades, o la interrelación, en las que la empresa se diferencia de sus rivales y se dice qué hace eso al coste o al "
-                 "valor. Si el caso da costes, se construye la comparación actividad por actividad y se cierra con el margen."],
+            how=["Se rellenan las nueve casillas con hechos del caso, se señalan las actividades o la interrelación en que la empresa se "
+                 "diferencia de sus rivales y se dice qué hace eso al coste o al valor. Si hay costes, se comparan y se cierra con el "
+                 "margen."],
             case=dict(name="Inditex", ctx=[
-                "Inditex gestiona por sí misma la mayor parte de su cadena. Los diseñadores y los equipos comerciales de la sede de Arteixo deciden "
-                "qué fabricar; el tejido se compra de forma central; buena parte de la colección se fabrica en lotes pequeños en fábricas propias y "
-                "cercanas de España, Portugal, Marruecos y Turquía, mientras que los básicos de mayor duración llegan de Asia; todo pasa por los "
-                "centros logísticos de España, que envían a las tiendas dos veces por semana; los encargados de tienda informan de lo que se vende y "
-                "piden en consecuencia; y el grupo gasta poco en publicidad y confía en sus tiendas en calles principales y en su tienda online. "
-                "Fabricar cerca de España cuesta más que comprarlo todo en Asia, pero permite comprar por adelantado solo una parte de cada temporada "
-                "y vender más a precio completo. Los euros por prenda de abajo son ilustrativos, elegidos para que se vea cada punto de la teoría."]),
+                "Inditex gestiona por sí misma la mayor parte de su cadena. Los diseñadores y los equipos comerciales de la sede de "
+                "Arteixo deciden qué fabricar; el tejido se compra de forma central; buena parte de la colección se fabrica en lotes "
+                "pequeños en fábricas propias y cercanas de España, Portugal, Marruecos y Turquía, mientras que los básicos de mayor "
+                "duración llegan de Asia; los centros logísticos de España envían a las tiendas dos veces por semana; los encargados de "
+                "tienda informan de lo que se vende y piden en consecuencia; la publicidad es mínima y se confía en las tiendas en "
+                "calles principales y en la tienda online. Fabricar cerca de España cuesta más que comprar en Asia, pero permite "
+                "comprar por adelantado solo una parte de cada temporada y vender más a precio completo. Los euros por prenda son "
+                "ilustrativos."]),
             figs=[
                 dict(case=True, t="Actividades primarias y de apoyo: la rapidez nace en cuatro de nueve",
                      fig=B.ex_vc_chain("es"),
@@ -314,37 +300,31 @@ CHAPTERS = [
                   "dura mientras se mantienen sus fuentes."],
             cap="La escalera VRIO sin empresa: cada pregunta, el resultado cuando la respuesta es no y qué significa ese resultado.",
             pts=[
-                ("Recursos", "Los recursos son lo que la empresa posee o controla. Los tangibles se pueden ver y contar: plantas, tiendas, centros "
-                 "logísticos, sistemas, caja. Los intangibles no: marcas, reputación, saber hacer, patentes, relaciones con proveedores y clientes, "
-                 "cultura. Los intangibles suelen ser la fuente de ventaja más fuerte porque son más difíciles de comprar o copiar, y la mayoría "
-                 "nunca aparece en el balance."),
-                ("Capacidades", "Una capacidad es la habilidad de la empresa para combinar recursos de modo que den un resultado, como lanzar "
-                 "productos con rapidez o gestionar tiendas con un coste bajo. Vive en rutinas, las formas repetidas en que las personas se coordinan "
-                 "entre actividades, y por eso suele estar en las interrelaciones de la cadena de valor (4.2.1). Recursos corrientes pueden formar "
-                 "una capacidad extraordinaria, y es la capacidad, no cada recurso, la que suele superar la prueba."),
-                ("Las preguntas VRIO", "<b>Valioso</b>: ¿baja el coste o sube lo que paga el comprador? Si no, es una desventaja. <b>Raro</b>: ¿lo "
-                 "tienen pocos rivales? Si lo tienen muchos, solo da paridad. <b>Difícil de imitar</b>: ¿es costoso de copiar, sin un sustituto que "
-                 "haga lo mismo (la N de VRIN)? Si no, la ventaja es temporal. <b>Organización</b>: ¿la estructura, los sistemas y los incentivos "
-                 "permiten aprovecharlo? Si no, la ventaja queda sin explotar. Solo cuatro síes dan una ventaja competitiva sostenible."),
-                ("Fuentes de inimitabilidad", "Un recurso es difícil de imitar por cuatro razones: singularidad física (una ubicación, una licencia), "
-                 "dependencia de la trayectoria (se construyó a lo largo de una historia larga que no se compra deprisa), ambigüedad causal (los "
-                 "rivales no saben qué parte hace que funcione) y complejidad social (descansa en la confianza, la cultura y las relaciones). La "
-                 "ventaja dura mientras se mantienen, así que el análisis debe nombrar las que la protegen."),
-                ("Organización", "La O pregunta si la empresa está preparada para capturar el valor: estructura, sistemas de dirección, incentivos y "
-                 "cultura (las 7S, 10.2.1). Una empresa puede tener un recurso valioso, raro e inimitable y desperdiciarlo si las decisiones se toman "
-                 "en el sitio equivocado o se premia a las personas por otra cosa. Cuando falla la O, el remedio es organizativo, no un recurso nuevo."),
+                ("Recursos", "Los recursos son lo que la empresa posee o controla. Los tangibles se pueden contar: plantas, tiendas, sistemas, caja. "
+                             "Los intangibles no: marcas, saber hacer, patentes, relaciones, cultura. Los intangibles suelen ser la ventaja más "
+                             "fuerte, por ser más difíciles de copiar y no aparecer casi nunca en el balance."),
+                ("Capacidades", "Una capacidad es la habilidad de la empresa para combinar recursos en un resultado, como lanzar productos con rapidez. "
+                                "Vive en rutinas, así que suele estar en las interrelaciones de la cadena de valor, y es la capacidad, no cada recurso, "
+                                "la que suele superar la prueba."),
+                ("Las preguntas VRIO", "<b>Valioso</b>: ¿baja el coste o sube lo que paga el comprador? Si no, es una desventaja. <b>Raro</b>: ¿lo tienen "
+                                       "pocos rivales? Si no, solo paridad. <b>Difícil de imitar</b>: ¿es costoso de copiar, sin sustituto (la N de VRIN)? Si "
+                                       "no, es temporal. <b>Organización</b>: ¿la estructura, los sistemas y los incentivos permiten aprovecharlo? Si no, "
+                                       "queda sin explotar. Solo cuatro síes dan una ventaja competitiva sostenible."),
+                ("Fuentes de inimitabilidad", "Cuatro razones hacen difícil imitar un recurso: singularidad física (una ubicación, una licencia), dependencia de la "
+                                              "trayectoria (construido a lo largo de una historia larga), ambigüedad causal (los rivales no saben qué lo hace "
+                                              "funcionar) y complejidad social (confianza, cultura, relaciones). Hay que nombrar las que protegen la ventaja."),
+                ("Organización", "La O pregunta si la estructura, los sistemas, los incentivos y la cultura (las 7S) permiten a la empresa capturar el "
+                                 "valor. Un recurso valioso, raro e inimitable se desperdicia si las decisiones se toman en el sitio equivocado o se "
+                                 "premia otra cosa; el remedio es organizativo."),
             ],
-            how=["En un caso de examen, se enumeran los principales recursos de la empresa y la capacidad que los combina, y después se recorre la "
-                 "escalera recurso a recurso en una tabla breve, con la evidencia del caso detrás de cada sí y parando en el primer no. Se cierra "
-                 "diciendo qué recurso sostiene la ventaja y qué fuente de inimitabilidad la protege."],
+            how=["Se enumeran los principales recursos y la capacidad que los combina, se recorre la escalera recurso a recurso con "
+                 "evidencia del caso, parando en el primer no, y se nombra el recurso que sostiene la ventaja y lo que la protege."],
             case=dict(name="Inditex", ctx=[
-                "Uno a uno, los recursos de Inditex no son excepcionales: centros logísticos en España, fábricas propias y cercanas, tiendas en "
-                "calles principales, etiquetas RFID en sus prendas, un solo stock para tienda y online, diseñadores y equipos comerciales en Arteixo "
-                "y caja neta. Lo que a los rivales les ha costado igualar durante décadas es la forma en que el grupo los combina en una respuesta "
-                "rápida: diseños nuevos en tienda en semanas y reposición dos veces por semana, con los encargados de tienda decidiendo qué pedir. "
-                "El sistema se construyó paso a paso desde los primeros talleres del fundador en los años setenta, mientras muchas grandes cadenas "
-                "han intentado después acelerar sus propias cadenas de suministro. Las respuestas VRIO de abajo son juicios a partir de hechos "
-                "públicos, no la valoración del propio grupo."]),
+                "Uno a uno, los recursos de Inditex no son excepcionales: centros logísticos en España, fábricas propias y cercanas, "
+                "tiendas en calles principales, etiquetas RFID en las prendas, un solo stock para tienda y online, diseñadores y "
+                "equipos comerciales en Arteixo y caja neta. A los rivales les ha costado décadas igualar cómo el grupo los combina en "
+                "una respuesta rápida: diseños nuevos en tienda en semanas, reposición dos veces por semana, con los encargados de "
+                "tienda decidiendo qué pedir. Se construyó paso a paso desde los primeros talleres del fundador en los años setenta."]),
             figs=[
                 dict(case=True, t="Recursos y capacidades: activos corrientes forman la respuesta rápida",
                      fig=B.ex_vrio_resources("es"),
@@ -388,32 +368,27 @@ CHAPTERS = [
                   "con fecha."],
             cap="El benchmarking sin empresa: los cinco pasos, los tres tipos de referencia, cómo valorar la brecha y cómo obtener los datos.",
             pts=[
-                ("Elegir el KPI", "Se parte de un proceso que importa para la estrategia y se eligen los KPI (5.6.1) que lo miden: plazo, coste por "
-                 "unidad, porcentaje vendido a precio completo, rotación del stock, satisfacción del cliente. Un KPI elegido porque sus datos son "
-                 "fáciles de encontrar, y no porque mueva el margen, da una respuesta precisa a la pregunta equivocada."),
-                ("Elegir la referencia", "Hay tres tipos de referencia. El benchmarking <b>competitivo</b> compara con el mejor rival directo, "
-                 "normalmente del grupo estratégico de la empresa (3.5.1). El <b>interno</b> compara unidades del mismo grupo, lo que es fácil porque "
-                 "los datos están a mano. El <b>funcional</b> busca al mejor en una función en cualquier sector, y a menudo da los mayores saltos. Los "
-                 "datos se pueden comprar, intercambiar en una alianza, obtener en una fusión o traer contratando a personas o asesores que conozcan a "
-                 "la otra empresa."),
-                ("Medir la brecha en euros", "Una brecha en puntos porcentuales no dice a la dirección si merece la pena cerrarla, así que se "
-                 "convierte: la diferencia en el KPI × el volumen al que se aplica × el valor de una unidad del KPI. La cifra ordena las brechas, "
-                 "justifica la inversión necesaria para cerrarlas y se convierte en un objetivo con fecha, que después sigue el cuadro de mando "
-                 "integral (10.7.1)."),
-                ("Aprender cómo, después adaptar", "El resultado del mejor sale de un sistema, no de una práctica visible, así que el paso clave es "
-                 "entender el mecanismo que hay detrás de la brecha y adaptarlo a la propia cadena, recursos y clientes. Copiar una pieza visible sin "
-                 "el sistema que la sostiene añade coste y deja la brecha abierta, por la ambigüedad causal de 4.3.1."),
+                ("Elegir el KPI", "Se parte de un proceso que importa para la estrategia y se eligen KPI que lo miden: plazo, coste por unidad, "
+                                  "porcentaje vendido a precio completo, rotación del stock, satisfacción del cliente. Se eligen porque mueven el margen, "
+                                  "no porque sus datos sean fáciles de encontrar."),
+                ("Elegir la referencia", "El benchmarking <b>competitivo</b> compara con el mejor rival directo, normalmente del grupo estratégico. El "
+                                         "<b>interno</b> compara unidades del mismo grupo, con los datos a mano. El <b>funcional</b> busca al mejor en una "
+                                         "función en cualquier sector, y a menudo da los mayores saltos."),
+                ("Medir la brecha en euros", "Una brecha en puntos porcentuales se convierte en dinero: diferencia en el KPI × el volumen al que se aplica × el "
+                                             "valor de una unidad del KPI. Así se ordenan las brechas, se justifica la inversión y se fija un objetivo con fecha "
+                                             "para el cuadro de mando integral."),
+                ("Aprender cómo, después adaptar", "El resultado del mejor sale de un sistema, no de una práctica visible: hay que entender el mecanismo y adaptarlo a la "
+                                                   "propia cadena, recursos y clientes. Copiar una pieza visible añade coste y deja la brecha abierta, por la ambigüedad "
+                                                   "causal."),
             ],
-            how=["En un caso de examen, se nombran el proceso y su KPI, se elige y justifica la referencia, se ponen los dos valores lado a lado y se "
-                 "convierte la brecha en euros al año; después se explica el mecanismo que la produce y se propone un objetivo adaptado, con fecha y "
-                 "responsable."],
+            how=["Se nombran el proceso y el KPI, se justifica la referencia, se ponen los dos valores lado a lado y se convierte la "
+                 "brecha en euros al año; se explica el mecanismo y se propone un objetivo adaptado, con fecha y responsable."],
             case=dict(name="Inditex", ctx=[
-                "Inditex es la referencia frente a la que hacen benchmarking la mayoría de las cadenas de moda, porque vende a precio completo una "
-                "parte de su colección inusualmente grande: sus diseños llegan a las tiendas en semanas, así que compra a ciegas menos parte de cada "
-                "temporada y menos prendas acaban en rebajas. Las diapositivas de abajo toman una cadena de moda hipotética de gama media, del grupo "
-                "estratégico de Inditex, que compra sobre todo en Asia y planifica la temporada con meses de antelación. Sus cifras, y los valores que "
-                "se usan para el plazo, el porcentaje a precio completo, la rotación del stock y el peso online de Inditex, son ilustrativos, "
-                "elegidos para que se vea cada punto de la teoría."]),
+                "Inditex es la referencia frente a la que hacen benchmarking la mayoría de las cadenas de moda, porque vende a precio "
+                "completo una parte de su colección inusualmente grande: sus diseños llegan a las tiendas en semanas, así que compra a "
+                "ciegas menos parte de cada temporada y menos prendas acaban en rebajas. Las diapositivas toman una cadena hipotética "
+                "de gama media, del grupo estratégico de Inditex, que compra sobre todo en Asia y planifica la temporada con meses de "
+                "antelación; todas las cifras son ilustrativas."]),
             figs=[
                 dict(case=True, t="Elegir el KPI y la referencia: cuatro KPI frente a Inditex", fig=B.ex_bm_kpis("es"),
                      cap="Cuatro KPI de una cadena de gama media frente a Inditex, su referencia competitiva (cifras ilustrativas).",
@@ -455,36 +430,33 @@ CHAPTERS = [
                   "a estrellas y dilemas elegidos."],
             cap="La matriz BCG sin empresa: los ejes y los cortes, cada casilla con su perfil de caja y su estrategia, y los flujos de caja.",
             pts=[
-                ("Cuota relativa y crecimiento del mercado", "La cuota relativa son las ventas del negocio divididas entre las de su mayor rival, o "
-                 "entre las del segundo si el negocio lidera, así que solo supera 1 para el líder; se dibuja en escala logarítmica con el corte en 1. "
-                 "El crecimiento es el de todo el mercado, no el de la empresa, con un corte cerca del 10% anual en el curso. El área de cada círculo "
-                 "muestra las ventas del negocio, de modo que el dibujo enseña también cuánto pesa cada uno en el grupo."),
-                ("Estrellas", "Crecimiento alto y cuota alta: el negocio lidera un mercado que aún crece. Genera mucha caja, pero también necesita "
-                 "mucha, en capacidad y stock para mantener el liderazgo, así que su flujo de caja está más o menos equilibrado. La estrategia es "
-                 "invertir para seguir liderando, porque cuando el mercado se frene una estrella que conservó su cuota se convierte en vaca lechera."),
-                ("Vacas lecheras", "Crecimiento bajo y cuota alta: el líder de un mercado maduro. Su cuota le da el coste más bajo por la curva de "
-                 "experiencia y el mercado lento pide poca inversión, así que genera un gran excedente. La estrategia es mantener la posición, "
-                 "contener los costes y usar la caja para financiar el resto del grupo, sin dejar sin recursos a la propia vaca."),
-                ("Dilemas", "Crecimiento alto y cuota baja: el negocio está en un mercado atractivo pero por detrás del líder, así que consume mucha "
-                 "caja solo para no quedarse atrás. El grupo no puede apoyarlos a todos: debe elegir los pocos que pueden llegar a liderar, invertir "
-                 "con fuerza en ellos, creciendo solo, con alianzas o comprando (7.4.1), y dejar o vender el resto."),
-                ("Perros", "Crecimiento bajo y cuota baja: poca caja en ningún sentido y malas perspectivas. Las opciones son cosechar (inversión "
-                 "mínima y recoger la caja), reenfocarse en un nicho rentable, o vender el negocio o integrarlo en otro (7.6.1). La matriz solo los "
-                 "señala: un perro puede seguir siendo rentable o servir al resto del grupo, así que hay que mirar su margen antes de decidir."),
-                ("Equilibrio y límites", "Una cartera sana tiene vacas que financian estrellas y unos pocos dilemas elegidos, y pocos perros. La "
-                 "matriz es sencilla y muestra con claridad los flujos de caja, pero descansa en dos variables: la cuota no es beneficio, la "
-                 "definición del mercado cambia el resultado y se ignoran las sinergias entre negocios. Las matrices GE (4.6.1) y ADL (4.7.1) añaden "
-                 "los criterios que faltan."),
+                ("Cuota relativa y crecimiento del mercado", "La cuota relativa son las ventas del negocio divididas entre las de su mayor rival (o las del segundo si lidera), así "
+                                                             "que solo supera 1 para el líder; se dibuja en escala logarítmica con el corte en 1. El crecimiento es el de todo el "
+                                                             "mercado, con corte cerca del 10% anual. El área del círculo muestra las ventas."),
+                ("Estrellas", "Crecimiento alto y cuota alta: lidera un mercado que crece. Genera mucha caja pero necesita mucha en capacidad y "
+                              "stock, así que su flujo de caja está más o menos equilibrado. Invertir para seguir liderando: cuando el mercado se "
+                              "frene, una estrella que conservó su cuota se convierte en vaca lechera."),
+                ("Vacas lecheras", "Crecimiento bajo y cuota alta: el líder de un mercado maduro. La cuota le da el coste más bajo por la curva de "
+                                   "experiencia y pide poca inversión, así que genera un gran excedente: mantener la posición y usar la caja para "
+                                   "financiar el grupo."),
+                ("Dilemas", "Crecimiento alto y cuota baja: un mercado atractivo pero por detrás del líder, así que consume mucha caja. El grupo no "
+                            "puede apoyarlos a todos: invertir con fuerza en los pocos que pueden llegar a liderar, creciendo solo, con alianzas o "
+                            "comprando, y dejar o vender el resto."),
+                ("Perros", "Crecimiento bajo y cuota baja: poca caja en ningún sentido y malas perspectivas. Cosechar, reenfocarse en un nicho "
+                           "rentable, o vender el negocio o integrarlo en otro. La matriz solo señala un perro: hay que mirar su margen antes de "
+                           "decidir."),
+                ("Equilibrio y límites", "Una cartera sana tiene vacas que financian estrellas y unos pocos dilemas elegidos, y pocos perros. La matriz muestra "
+                                         "con claridad los flujos de caja pero usa solo dos variables: la cuota no es beneficio, la definición del mercado "
+                                         "cambia el resultado y se ignoran las sinergias. GE y ADL añaden criterios."),
             ],
-            how=["En un caso de examen, se calculan la cuota relativa y el crecimiento del mercado de cada negocio en una tabla breve, se sitúan en la "
-                 "matriz con círculos según las ventas, se dice de dónde sale la caja y adónde debe ir, y se añade una frase sobre lo que la matriz "
-                 "deja fuera."],
+            how=["Se calculan la cuota relativa y el crecimiento en una tabla breve, se sitúan los negocios con círculos según las "
+                 "ventas, se dice de dónde sale la caja y adónde debe ir, y se anota lo que la matriz deja fuera."],
             case=dict(name="Inditex", ctx=[
-                "Inditex es un grupo de marcas, cada una dirigida a un cliente distinto: Zara, la marca principal; Pull&Bear y Bershka para clientes "
-                "jóvenes; Stradivarius para mujeres jóvenes; Massimo Dutti en la gama alta; Oysho para lencería, ropa de casa y deporte; Zara Home "
-                "para el hogar; y Uterqüe para complementos, hasta que se integró en Massimo Dutti. El curso sitúa las marcas en la BCG con datos de "
-                "2015: Bershka estrella, Zara y Stradivarius vacas lecheras, Massimo Dutti, Oysho y Zara Home dilemas, y Pull&Bear y Uterqüe perros. "
-                "Las ventas de abajo son aproximadas, y los rivales y los crecimientos son ilustrativos, fijados para reproducir esa posición."]),
+                "Inditex es un grupo de marcas, cada una dirigida a un cliente distinto: Zara, la marca principal; Pull&Bear y Bershka "
+                "para jóvenes; Stradivarius para mujeres jóvenes; Massimo Dutti en la gama alta; Oysho para lencería, ropa de casa y "
+                "deporte; Zara Home para el hogar; Uterqüe para complementos, hasta que se integró en Massimo Dutti. El curso las sitúa "
+                "en la BCG con datos de 2015: Bershka estrella, Zara y Stradivarius vacas lecheras, Massimo Dutti, Oysho y Zara Home "
+                "dilemas, Pull&Bear y Uterqüe perros. Las ventas son aproximadas; los rivales y los crecimientos son ilustrativos."]),
             figs=[
                 dict(case=True, t="Cuota relativa y crecimiento: las cifras que sitúan cada marca (2015)",
                      fig=B.ex_bcg_calc("es"),
@@ -528,36 +500,30 @@ CHAPTERS = [
                   "(arriba a la izquierda) a salir."],
             cap="La matriz GE sin empresa: las nueve celdas en tres zonas, y los factores y la puntuación ponderada de cada eje.",
             pts=[
-                ("Atractivo de la industria", "El eje vertical es externo: lo atractivo que es el sector para cualquier empresa que esté en él. Sus "
-                 "factores incluyen el tamaño y el crecimiento del mercado, los márgenes medios, la intensidad de la rivalidad, las barreras de "
-                 "entrada, la ciclicidad y el riesgo, así que lo alimentan las cinco fuerzas (3.3.1) y el PESTEL (3.2.1). El crecimiento pasa a ser "
-                 "un factor entre varios, y un mercado grande y rentable pero lento puede puntuar alto."),
-                ("Posición competitiva", "El eje horizontal es interno: lo fuerte que es el negocio frente a sus rivales en ese sector. Sus factores "
-                 "incluyen la cuota relativa, la marca, la calidad del producto, la posición en costes, la distribución y la tecnología, así que se "
-                 "apoya en la cadena de valor (4.2.1), el VRIO (4.3.1) y el benchmarking (4.4.1). La cuota vuelve a ser un factor entre varios."),
-                ("Puntuación ponderada", "Para cada eje se eligen los factores, se da a cada uno un peso de modo que los pesos sumen 1, se puntúa el "
-                 "negocio de 1 a 5 en cada factor y se suma peso × nota. El resultado, entre 1 y 5, se divide en tercios: bajo por debajo de 2,33, "
-                 "medio hasta 3,67, alto por encima. La celda es, por tanto, el resultado de factores y pesos explícitos, que se pueden discutir y "
-                 "cambiar, no una opinión."),
-                ("Tres zonas", "Las tres celdas de la esquina superior izquierda forman la zona de <b>invertir y crecer</b>: sectores atractivos donde "
-                 "el negocio es fuerte. La diagonal de abajo a la izquierda a arriba a la derecha es <b>selectiva</b>: invertir solo con un fin claro, "
-                 "como mejorar la posición o mantener un nicho rentable. Las tres celdas de la esquina inferior derecha son <b>cosechar o "
-                 "desinvertir</b>: recoger la caja o salir (7.6.1)."),
-                ("La GE frente a la BCG", "Como añade criterios que la BCG deja fuera, la GE puede llevarle la contraria: un negocio de un mercado "
-                 "lento puede ser perro en la BCG y estar en el centro selectivo de la GE si su sector es grande y rentable y su marca fuerte. El "
-                 "precio es la subjetividad: dos analistas pueden elegir factores, pesos y notas distintos y situar el mismo negocio en celdas "
-                 "distintas."),
+                ("Atractivo de la industria", "El eje vertical es externo: el atractivo del sector. Sus factores incluyen el tamaño y el crecimiento del mercado, los "
+                                              "márgenes, la rivalidad, las barreras de entrada, la ciclicidad y el riesgo, alimentados por las cinco fuerzas y el "
+                                              "PESTEL. Un mercado grande y rentable pero lento puede puntuar alto."),
+                ("Posición competitiva", "El eje horizontal es interno: la fortaleza del negocio frente a sus rivales. Sus factores incluyen la cuota relativa, "
+                                         "la marca, la calidad, la posición en costes, la distribución y la tecnología, tomados de la cadena de valor, el VRIO y "
+                                         "el benchmarking."),
+                ("Puntuación ponderada", "Para cada eje se eligen factores, se les da un peso de modo que sumen 1, se puntúa de 1 a 5 y se suma peso × nota. El "
+                                         "resultado se divide en tercios: bajo por debajo de 2,33, medio hasta 3,67, alto por encima. La celda descansa en "
+                                         "factores y pesos explícitos, no en una opinión."),
+                ("Tres zonas", "Las tres celdas de arriba a la izquierda son la zona de <b>invertir y crecer</b>. La diagonal de abajo a la izquierda "
+                               "a arriba a la derecha es <b>selectiva</b>: invertir solo con un fin claro. Las tres celdas de abajo a la derecha son "
+                               "<b>cosechar o desinvertir</b>: recoger la caja o salir."),
+                ("La GE frente a la BCG", "La GE puede llevar la contraria a la BCG: un negocio de un mercado lento puede ser perro en la BCG y estar en el "
+                                          "centro selectivo si su sector es grande y rentable y su marca fuerte. El precio es la subjetividad en factores, pesos "
+                                          "y notas."),
             ],
-            how=["En un caso de examen, se exponen los factores y los pesos de cada eje, se puntúa el negocio con los datos del caso, se muestran las "
-                 "dos sumas ponderadas, se sitúa en la cuadrícula y se nombran la zona y la estrategia. Si también se pide la BCG, se dice en qué "
-                 "coinciden las dos matrices y por qué difieren."],
+            how=["Se exponen los factores y los pesos de cada eje, se puntúa con los datos del caso, se muestran las dos sumas "
+                 "ponderadas, se sitúa el negocio y se nombran la zona y la estrategia. Si también se pide la BCG, se dice por qué "
+                 "difieren."],
             case=dict(name="Inditex", ctx=[
-                "El curso también sitúa las marcas de Inditex en la matriz GE, con datos de 2010: Zara sola en la esquina de invertir y crecer, casi "
-                "todas las demás marcas en el centro selectivo, y Oysho y Uterqüe en la fila inferior, para cosechar o replantear; Uterqüe acabó "
-                "integrada en Massimo Dutti. La distribución de moda es un mercado enorme, con buenos márgenes para los líderes y una rivalidad "
-                "intensa, y por eso los factores pesan más que el crecimiento solo. Los factores, pesos y notas de abajo son juicios ilustrativos a "
-                "partir de hechos públicos, fijados para reproducir la posición del curso; muestran cómo se construyen las notas, no la valoración "
-                "del propio grupo."]),
+                "El curso también sitúa las marcas de Inditex en la matriz GE, con datos de 2010: Zara sola en la esquina de invertir y "
+                "crecer, casi todas las demás en el centro selectivo, Oysho y Uterqüe en la fila inferior, para cosechar o replantear; "
+                "Uterqüe acabó integrada en Massimo Dutti. La distribución de moda es un mercado enorme, con buenos márgenes para los "
+                "líderes y una rivalidad intensa. Los factores, pesos y notas son ilustrativos."]),
             figs=[
                 dict(case=True, t="Puntuación ponderada: los factores, no una opinión, sitúan a Zara",
                      fig=B.ex_ge_score("es"),
@@ -600,35 +566,32 @@ CHAPTERS = [
                   "sale de los dos riesgos juntos."],
             cap="La matriz ADL sin empresa: cuatro etapas de madurez, cinco posiciones, las tres zonas y el sentido en que sube cada riesgo.",
             pts=[
-                ("Madurez del sector", "El eje horizontal es la etapa del sector en su ciclo de vida (6.6.1), que se juzga por su crecimiento, la "
-                 "estabilidad de su tecnología y de las cuotas, el número de rivales y las barreras de entrada. Los sectores nuevos crecen deprisa con "
-                 "reglas poco claras; los que crecen atraen a nuevos competidores; los maduros tienen cuotas estables y reglas conocidas; los que "
-                 "están en declive se encogen y se concentran. Es la etapa del sector, no el crecimiento de las ventas propias."),
-                ("Posición competitiva", "El eje vertical tiene cinco niveles. Un negocio <b>dominante</b> marca las reglas de su sector; uno "
-                 "<b>fuerte</b> puede seguir su propia estrategia sin verse amenazado; uno <b>favorable</b> tiene fortalezas en algunos segmentos; uno "
-                 "<b>débil</b> sobrevive pero no puede sostener sus resultados; uno <b>marginal</b> apenas es viable. El juicio se apoya en la cuota, "
-                 "pero también en la cadena de valor, el VRIO y el benchmarking."),
-                ("Los dos riesgos", "El riesgo sectorial es máximo en los sectores jóvenes, donde la demanda, la tecnología y las reglas aún son "
-                 "inciertas, y mínimo en los maduros. El riesgo competitivo es máximo en las posiciones débiles y marginales, que pueden quedar "
-                 "fuera. Un sector maduro tiene, por tanto, un riesgo sectorial bajo, y el riesgo de un negocio en él depende sobre todo de su "
-                 "posición."),
-                ("Tres zonas", "La <b>zona I, desarrollo natural</b>, cubre las posiciones fuertes en casi todas las etapas: invertir para crecer con "
-                 "el mercado, o mantener el liderazgo y generar caja. La <b>zona II, desarrollo selectivo</b>, cubre el centro: mejorar la posición, "
-                 "buscar un nicho o demostrar el negocio antes de invertir más, a menudo con un socio o un plazo. La <b>zona III, retirada</b>, cubre "
-                 "las posiciones débiles en sectores viejos: cosechar la caja, vender o cerrar (7.6.1)."),
-                ("La ADL frente a la BCG y la GE", "La ADL mantiene la lógica de la BCG de un eje externo y otro interno, pero sustituye el "
-                 "crecimiento del mercado por la etapa del sector, lo que añade una lectura del riesgo; como en la GE, su eje de posición es un juicio "
-                 "sobre varios factores. Las tres son sencillas e intuitivas pero solo orientativas: dos dimensiones, una foto estática y decisiones "
-                 "erróneas si se leen de forma mecánica."),
+                ("Madurez del sector", "El eje horizontal es la etapa del sector en su ciclo de vida, que se juzga por el crecimiento, la estabilidad de la "
+                                       "tecnología y de las cuotas, el número de rivales y las barreras de entrada: nuevo (crece deprisa, reglas poco claras), "
+                                       "en crecimiento (llegan competidores), maduro (cuotas estables) o en declive (se encoge y se concentra). Es la etapa "
+                                       "del sector, no el crecimiento de las ventas propias."),
+                ("Posición competitiva", "El eje vertical tiene cinco niveles. Un negocio <b>dominante</b> marca las reglas de su sector; uno <b>fuerte</b> "
+                                         "sigue su propia estrategia sin verse amenazado; uno <b>favorable</b> tiene fortalezas en algunos segmentos; uno "
+                                         "<b>débil</b> sobrevive pero no sostiene sus resultados; uno <b>marginal</b> apenas es viable."),
+                ("Los dos riesgos", "El riesgo sectorial es máximo en los sectores jóvenes, donde la demanda, la tecnología y las reglas son inciertas, y "
+                                    "mínimo en los maduros. El riesgo competitivo es máximo en las posiciones débiles y marginales. En un sector maduro, el "
+                                    "riesgo depende sobre todo de la posición."),
+                ("Tres zonas", "La <b>zona I, desarrollo natural</b>: posiciones fuertes; invertir para crecer con el mercado, o mantener el liderazgo "
+                               "y generar caja. La <b>zona II, desarrollo selectivo</b>: el centro; mejorar la posición, buscar un nicho o demostrar "
+                               "el negocio, a menudo con un socio o un plazo. La <b>zona III, retirada</b>: posiciones débiles en sectores viejos; "
+                               "cosechar, vender o cerrar."),
+                ("La ADL frente a la BCG y la GE", "La ADL mantiene los ejes externo e interno de la BCG pero sustituye el crecimiento del mercado por la etapa del "
+                                                   "sector, lo que añade una lectura del riesgo; como en la GE, su eje de posición es un juicio sobre varios factores. Las "
+                                                   "tres son intuitivas pero solo orientativas: dos dimensiones, una foto estática."),
             ],
-            how=["En un caso de examen, se justifican con hechos del caso la etapa del sector de cada negocio y su posición, se sitúa en su celda, se "
-                 "nombran la zona y los dos riesgos que lleva, y se da una estrategia con sus medios y, en la zona II, un plazo."],
+            how=["Se justifican con hechos del caso la etapa del sector y la posición de cada negocio, se sitúa, se nombran la zona y "
+                 "los dos riesgos, y se da una estrategia con sus medios y, en la zona II, un plazo."],
             case=dict(name="Inditex", ctx=[
-                "Los negocios de Inditex están en sectores de etapas distintas. La distribución de moda general, que lidera Zara, es madura; la ropa "
-                "deportiva, donde Oysho ha sumado ropa de deporte a su lencería y ropa de casa, ha seguido creciendo; los artículos para el hogar, el "
-                "sector de Zara Home, son maduros; y la reventa de ropa de segunda mano, en la que el grupo entró con Zara Pre-Owned en 2022, aún es "
-                "joven. Uterqüe, una marca pequeña de complementos en un sector maduro, se integró en Massimo Dutti. Las etapas y posiciones de abajo "
-                "son juicios a partir de hechos públicos, no la valoración del propio grupo."]),
+                "Los negocios de Inditex están en sectores de etapas distintas. La distribución de moda general, que lidera Zara, es "
+                "madura; la ropa deportiva, donde Oysho ha sumado ropa de deporte a su lencería y ropa de casa, ha seguido creciendo; "
+                "los artículos para el hogar, el sector de Zara Home, son maduros; la reventa de ropa de segunda mano, en la que el "
+                "grupo entró con Zara Pre-Owned en 2022, aún es joven. Uterqüe, una marca pequeña de complementos en un sector maduro, "
+                "se integró en Massimo Dutti."]),
             figs=[
                 dict(case=True, t="Tres zonas: en los sectores maduros, solo la posición decide la zona", fig=B.ex_adl_plot("es"),
                      cap="Tres negocios de Inditex en sectores maduros sobre una escalera de posiciones, y dos en sectores más jóvenes (etapas y "
@@ -642,11 +605,14 @@ CHAPTERS = [
             ],
             trap="No hay que confundir el eje horizontal de la ADL con el crecimiento del mercado (BCG): es la etapa del ciclo de vida del sector. Y "
                  "un sector maduro tiene un riesgo sectorial <b>bajo</b>, no alto: las reglas se conocen y cambian despacio.",
-            more='<div class="tbl"><table><thead><tr><th>Matriz</th><th>Eje externo</th><th>Eje interno</th><th>Mejor para</th><th>Principal límite</th></tr></thead><tbody>'
-                 "<tr><td>BCG</td><td>Crecimiento del mercado</td><td>Cuota relativa de mercado</td><td>Flujos de caja entre negocios</td><td>Solo dos variables; cuota no es beneficio</td></tr>"
-                 "<tr><td>McKinsey/GE</td><td>Atractivo de la industria (ponderado)</td><td>Posición competitiva (ponderada)</td><td>Priorizar la inversión con varios criterios</td><td>Pesos y notas subjetivos</td></tr>"
-                 "<tr><td>ADL</td><td>Madurez del sector (4 etapas)</td><td>Posición competitiva (5 niveles)</td><td>Estrategia y riesgo según la etapa del ciclo de vida</td><td>Atractivo reducido a la madurez</td></tr>"
-                 "</tbody></table></div>",
+            more="<div class=\"tbl\"><table><thead><tr><th>Matriz</th><th>Eje externo</th><th>Eje interno</th><th>Mejor "
+                 "para</th><th>Principal límite</th></tr></thead><tbody><tr><td>BCG</td><td>Crecimiento del mercado</td><td>Cuota "
+                 "relativa de mercado</td><td>Flujos de caja entre negocios</td><td>Solo dos variables; cuota no es "
+                 "beneficio</td></tr><tr><td>McKinsey/GE</td><td>Atractivo de la industria (ponderado)</td><td>Posición competitiva "
+                 "(ponderada)</td><td>Priorizar la inversión con varios criterios</td><td>Pesos y notas "
+                 "subjetivos</td></tr><tr><td>ADL</td><td>Madurez del sector (4 etapas)</td><td>Posición competitiva (5 "
+                 "niveles)</td><td>Estrategia y riesgo según la etapa del ciclo de vida</td><td>Atractivo reducido a la "
+                 "madurez</td></tr></tbody></table></div>",
             sm=["Madurez del sector (4 etapas) × posición competitiva (5 niveles); zona I natural, zona II selectiva, zona III retirada.",
                 "La madurez baja el riesgo sectorial y una posición fuerte el competitivo. Inditex: Zara zona I, Pre-Owned zona II, Uterqüe zona III."],
             rule="Etapa del sector × fuerza de la posición = el riesgo que el negocio puede permitirse.",

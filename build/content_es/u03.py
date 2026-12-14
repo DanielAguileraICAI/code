@@ -159,44 +159,31 @@ CHAPTERS = [
             cap="Las dos capas del entorno, cada una con su herramienta, y las tres formas en que una empresa las vigila, sin ninguna empresa: el "
                 "caso de abajo las rellena.",
             pts=[
-                ("Entorno general", "La capa exterior reúne las fuerzas macro que afectan a la vez a todas las empresas de un país o región: la "
-                 "política y la regulación, el ciclo económico, la demografía y los valores, la tecnología, el clima y los recursos, y las leyes. "
-                 "Ninguna empresa puede cambiarlas, así que la pregunta nunca es si una tendencia es buena o mala en general, sino cómo mueve la "
-                 "demanda y los costes de este sector. El curso analiza esta capa con el PESTEL y el perfil estratégico, y con el Diamante "
-                 "de Porter cuando la pregunta es por qué un lugar es competitivo. Una tendencia va aquí solo si golpearía igual a todos los "
-                 "rivales."),
-                ("Entorno específico", "La capa interior es el sector: las empresas que venden lo mismo a los mismos clientes, y los proveedores, "
-                 "clientes, competidores potenciales y sustitutos con los que tratan. Aquí la empresa tiene cierto margen, porque puede negociar, "
-                 "diferenciarse o levantar barreras, y las fuerzas presionan de forma distinta a cada rival. Las cinco fuerzas miden cuánto "
-                 "beneficio deja esta capa, los grupos estratégicos muestran quiénes son los rivales más cercanos y el tamaño de mercado "
-                 " da su volumen y su crecimiento."),
-                ("Delimitar la frontera", "Antes de cualquier análisis hay que fijar el sector, el segmento y la geografía, porque la frontera decide "
-                 "qué cae en cada capa. Si el sector se define demasiado amplio («alimentación»), toda tendencia parece relevante; si se define "
-                 "demasiado estrecho («hamburguesas vendidas en el autoservicio en coche»), los sustitutos reales parecen ajenos. Una prueba útil: un "
-                 "rival vende el mismo producto a los mismos clientes, un sustituto cumple la misma función desde otro sector y una tendencia del "
-                 "entorno general afecta a los dos. Más allá de las dos capas queda el entorno no relevante, que el análisis puede dejar fuera."),
-                ("Observación y control del entorno", "La observación vigila a lo ancho para captar señales débiles antes de que aparezcan en las "
-                 "cifras; el control sigue después las tendencias ya detectadas. El curso distingue las <b>tendencias duras</b>, hechos medibles "
-                 "que ya están ocurriendo (el envejecimiento de la población, una ley ya aprobada), de las <b>tendencias blandas</b>, sucesos "
-                 "probables que pueden no ocurrir (un impuesto en debate, una tecnología aún en pruebas). Las duras llevan una previsión con cifra; "
-                 "las blandas, un escenario y una respuesta preparada. En los dos casos una tendencia solo cuenta cuando la cadena llega a la "
-                 "empresa: tendencia, efecto en el sector, efecto en la empresa, evidencia."),
-                ("Inteligencia competitiva", "La inteligencia competitiva recoge e interpreta información sobre los rivales para anticipar sus "
-                 "movimientos y acortar el tiempo de respuesta. Trabaja solo con fuentes públicas: informes anuales, ofertas de empleo, precios, "
-                 "licencias, patentes, redes sociales. Su resultado se suma a las previsiones y escenarios como oportunidades y amenazas del DAFO, "
-                 "y el análisis de la competencia de Porter lee a fondo al rival más cercano."),
+                ("Entorno general", "La capa exterior reúne las fuerzas macro que afectan a la vez a todas las empresas: política y regulación, ciclo "
+                                    "económico, demografía y valores, tecnología, clima y recursos, y leyes. Ninguna empresa puede cambiarlas. El curso la "
+                                    "analiza con el PESTEL y el Diamante de Porter. Una tendencia va aquí solo si golpea igual a todos los rivales."),
+                ("Entorno específico", "La capa interior es el sector: las empresas que venden lo mismo a los mismos clientes, con sus proveedores, clientes, "
+                                       "entrantes y sustitutos. Aquí la empresa tiene margen. Las cinco fuerzas miden su beneficio, los grupos estratégicos "
+                                       "muestran los rivales más cercanos y el tamaño de mercado da volumen y crecimiento."),
+                ("Delimitar la frontera", "Fija primero el sector, el segmento y la geografía, porque la frontera decide qué cae en cada capa. Demasiado amplio "
+                                          "(«alimentación») y toda tendencia parece relevante; demasiado estrecho y los sustitutos reales parecen ajenos."),
+                ("Observación y control del entorno", "La observación capta señales débiles; el control sigue las tendencias ya detectadas. Las <b>tendencias duras</b> son "
+                                                      "hechos medibles que ya ocurren (el envejecimiento de la población); las <b>tendencias blandas</b>, sucesos probables "
+                                                      "que pueden no ocurrir (un impuesto en debate). Las duras llevan una previsión con cifra; las blandas, un escenario. "
+                                                      "Una tendencia cuenta solo cuando la cadena llega a las cifras de la empresa."),
+                ("Inteligencia competitiva", "La inteligencia competitiva interpreta información pública sobre los rivales (informes, ofertas de empleo, precios, "
+                                             "patentes, redes sociales) para anticipar sus movimientos. Su resultado alimenta las oportunidades y amenazas del DAFO."),
             ],
-            how=["En el examen, responde cualquier pregunta sobre «el entorno» o los «factores externos» con estas dos capas y nombra la herramienta "
-                 "de cada una. Delimita la frontera en la primera línea, coloca cada hecho en su capa y escribe cada tendencia como una cadena que "
-                 "termina en las cifras de la propia empresa."],
+            how=["Responde cualquier pregunta sobre «el entorno» con estas dos capas y nombra la herramienta de cada una. Delimita la "
+                 "frontera en la primera línea y termina cada tendencia en las cifras de la propia empresa."],
             case=dict(name="McDonald's en EE. UU., 2015", ctx=[
-                "McDonald's, la mayor cadena de restaurantes del mundo, vivió entre 2012 y 2015 su peor etapa en décadas: las ventas cayeron, el "
-                "beneficio neto bajó cerca de un 15% en 2014 y ese año las ventas comparables cayeron por primera vez desde 2002. "
-                "Las causas venían de las dos capas. En el entorno general, un dólar fuerte reducía el valor del 70% de los ingresos que obtenía "
-                "fuera, una sequía disparaba el precio del vacuno y los clientes, sobre todo los millennials, querían comida fresca y de confianza. "
-                "En el sector, cadenas de fast casual como Chipotle y Panera y de hamburguesa gourmet como Shake Shack se llevaban a quienes estaban "
-                "dispuestos a pagar algo más, mientras Burger King y Wendy's se disputaban el resto. En 2015 un nuevo consejero delegado tenía que "
-                "decidir a cuál de estos cambios responder primero."]),
+                "McDonald's, la mayor cadena de restaurantes del mundo, vivió entre 2012 y 2015 su peor etapa en décadas: el beneficio "
+                "neto bajó cerca de un 15% en 2014 y ese año las ventas comparables cayeron por primera vez desde 2002. Las causas "
+                "venían de las dos capas. En el entorno general, un dólar fuerte reducía el 70% de los ingresos que obtenía fuera, una "
+                "sequía disparaba el precio del vacuno y los clientes, sobre todo los millennials, querían comida fresca y de "
+                "confianza. En el sector, cadenas de fast casual como Chipotle y Panera y de hamburguesa gourmet como Shake Shack se "
+                "llevaban a quienes pagaban algo más, mientras Burger King y Wendy's se disputaban el resto. En 2015 un nuevo consejero "
+                "delegado tenía que decidir a qué cambio responder primero."]),
             figs=[
                 dict(case=True, t="Dos capas: la caída de McDonald's en 2014 vino de las dos", fig=B.ex_env_layers("es"),
                      cap="Los resultados de McDonald's en 2014 con las presiones que los explican, ordenadas por capa; todos los hechos salen del caso.",
@@ -234,38 +221,32 @@ CHAPTERS = [
                   "abajo convierten una lista en un diagnóstico."],
             cap="El perfil estratégico como plantilla con una forma de ejemplo; las variables y las puntuaciones salen del caso.",
             pts=[
-                ("Seis dimensiones", "La política abarca la regulación, la estabilidad y la política comercial; la económica, el crecimiento, la "
-                 "inflación y los tipos de interés y de cambio; la sociocultural, la demografía, los hábitos y los valores; la tecnológica, las "
-                 "nuevas tecnologías y la automatización; la ecológica, el clima, los recursos y las emisiones; la legal, el derecho laboral, de "
-                 "consumo y de la competencia. El curso nombra también factores demográficos y globales, que encajan en la sociocultural y la "
-                 "económica. Las seis letras son una lista de control para no olvidar nada, no una tabla que haya que llenar: una dimensión sin nada "
-                 "relevante se queda vacía."),
-                ("Ámbito y variables clave", "Fija primero la geografía y el horizonte temporal, porque la misma tendencia puede ayudar en un mercado "
-                 "y perjudicar en otro. Después elige una o dos variables por dimensión que muevan los ingresos o los costes de este sector. "
-                 "«Inflación» es genérico; «la inflación lleva a los hogares hacia comidas más baratas» es una variable clave para una cadena de "
-                 "restaurantes. Bastan de cinco a ocho variables."),
+                ("Seis dimensiones", "La política abarca regulación y política comercial; la económica, crecimiento, inflación y tipos de interés y de "
+                                     "cambio; la sociocultural, demografía y valores; la tecnológica, nuevas tecnologías; la ecológica, clima y recursos; la "
+                                     "legal, derecho laboral, de consumo y de la competencia. Las letras son una lista de control, no una tabla que llenar."),
+                ("Ámbito y variables clave", "Fija primero la geografía y el horizonte temporal. Elige una o dos variables por dimensión que muevan los ingresos o "
+                                             "costes del sector: «inflación» es genérico, «la inflación lleva a los hogares hacia comidas más baratas» es una "
+                                             "variable clave. Bastan de cinco a ocho."),
                 ("Puntuar de MN a MP", "Cada variable se puntúa para la empresa del caso: muy negativa (MN, −2), negativa (N, −1), indiferente (I, 0), "
-                 "positiva (P, +1) o muy positiva (MP, +2). La puntuación une sentido e intensidad: un −2 amenaza el modelo de negocio, un −1 sube un "
-                 "coste o recorta la demanda. Cada puntuación necesita un hecho como evidencia; si no, es una opinión. La misma tendencia puede "
-                 "recibir notas opuestas para dos rivales, y por eso el perfil se construye para una empresa."),
-                ("Leer el perfil", "La suma da un veredicto aproximado sobre lo favorable que es el entorno, pero importa más la forma: un neto cercano "
-                 "a cero puede esconder una amenaza fuerte y una oportunidad fuerte que se anulan. Da el total de oportunidades y el de amenazas "
-                 "además del neto, y nombra los extremos. La estrategia debe aprovechar la oportunidad más fuerte y neutralizar la amenaza más fuerte."),
-                ("Del perfil al DAFO", "Las variables puntuadas pasan a ser las oportunidades (notas positivas) y las amenazas (notas negativas) del "
-                 "DAFO, ordenadas por puntuación. Las fortalezas y debilidades salen del interior de la empresa, y cruzarlas con "
-                 "una amenaza u oportunidad extrema da las primeras opciones estratégicas."),
+                                       "positiva (P, +1) o muy positiva (MP, +2). Cada nota necesita un hecho como evidencia. La misma tendencia puede puntuar "
+                                       "al revés para dos rivales."),
+                ("Leer el perfil", "Un neto cercano a cero puede esconder una amenaza fuerte y una oportunidad fuerte que se anulan: da el total de "
+                                   "oportunidades y el de amenazas además del neto, y nombra los extremos. La estrategia debe aprovechar la mayor "
+                                   "oportunidad y neutralizar la mayor amenaza."),
+                ("Del perfil al DAFO", "Las variables puntuadas pasan a ser las oportunidades (positivas) y amenazas (negativas) del DAFO, ordenadas por "
+                                       "puntuación. Cruzarlas con fortalezas y debilidades da las primeras opciones estratégicas."),
             ],
-            how=["En el examen, escribe cada factor como tendencia → efecto en la empresa → puntuación, con un hecho del caso; después ordénalos y di "
-                 "a cuáles dos debe responder la estrategia. Puntúa para la empresa del caso, nunca para el sector en general."],
+            how=["Escribe cada factor como tendencia → efecto en la empresa → puntuación, con un hecho del caso; ordénalos y di a cuáles "
+                 "dos debe responder la estrategia. Puntúa para la empresa, nunca para el sector en general."],
             case=dict(name="McDonald's en EE. UU., 2015", ctx=[
-                "En 2015 los estadounidenses comían fuera más que nunca: en abril de ese año su gasto en restaurantes superó por primera vez a su "
-                "gasto en supermercados. Pero el crecimiento no iba adonde McDonald's era fuerte. La preocupación por la obesidad y la demanda de "
-                "comida fresca y transparente llevaban a los jóvenes hacia cadenas como Chipotle y Panera, y una ley sanitaria obligaba a las grandes "
-                "cadenas a mostrar las calorías en la carta. Una sequía había reducido la cabaña bovina de EE. UU. a su mínimo desde 1951 y había "
-                "disparado el precio del vacuno. Fuera, donde McDonald's obtenía cerca del 70% de sus ingresos, un dólar fuerte reducía los "
-                "resultados, y Rusia cerró algunos de sus restaurantes en plena disputa por las sanciones. Del otro lado, el móvil abría un canal "
-                "nuevo: apps para pedir, pago con el móvil y tabletas para pedir en el restaurante. Las puntuaciones de abajo son el juicio de un "
-                "analista sobre estos hechos."]),
+                "En 2015 los estadounidenses comían fuera más que nunca: en abril su gasto en restaurantes superó por primera vez al "
+                "gasto en supermercados. Pero el crecimiento no iba adonde McDonald's era fuerte. La preocupación por la obesidad y la "
+                "demanda de comida fresca y transparente llevaban a los jóvenes hacia cadenas como Chipotle y Panera, y una ley "
+                "sanitaria obligaba a las grandes cadenas a mostrar las calorías en la carta. Una sequía había reducido la cabaña "
+                "bovina de EE. UU. a su mínimo desde 1951 y disparado el precio del vacuno. Fuera, donde McDonald's obtenía cerca del "
+                "70% de sus ingresos, un dólar fuerte reducía los resultados, y Rusia cerró algunos restaurantes en plena disputa por "
+                "las sanciones. Del otro lado, el móvil abría apps para pedir, pago móvil y tabletas para pedir. Las puntuaciones de "
+                "abajo son el juicio de un analista."]),
             figs=[
                 dict(case=True, t="Puntuar: cinco de los ocho hechos de McDonald's quedan bajo cero", fig=B.ex_pestel_profile("es"),
                      cap="El entorno de McDonald's en EE. UU. en 2015: ocho hechos del caso en los cinco niveles, de muy positivo (MP) a muy "
@@ -308,45 +289,37 @@ CHAPTERS = [
             cap="Las cinco fuerzas de Porter con las causas que hacen fuerte a cada una, sin ningún sector; las cuatro esquinas son los pasos del "
                 "análisis.",
             pts=[
-                ("Amenaza de nuevos entrantes", "Los entrantes traen capacidad nueva y ganas de ganar cuota, así que los establecidos tienen que "
-                 "mantener precios bajos o gastar para defenderse, entre o no alguien de verdad. La amenaza depende de las <b>barreras de entrada</b>: "
-                 "economías de escala, diferenciación y marca, necesidades de capital, costes de cambio, acceso a canales y locales, ventajas de "
-                 "coste independientes de la escala como las mejores ubicaciones, la regulación y la reacción que el recién llegado espera de los "
-                 "establecidos. Las barreras altas protegen el beneficio hasta que un formato nuevo las rodea."),
-                ("Poder de los proveedores", "Los proveedores se quedan con beneficio subiendo precios o bajando calidad. Son fuertes cuando unos "
-                 "pocos dominan, su insumo es crítico o único, cambiar de proveedor sale caro, el sector no es un cliente importante para ellos o "
-                 "pueden integrarse hacia delante y competir. Comprueba cada causa con evidencia en vez de suponer. Una subida del insumo causada "
-                 "por un golpe macro, una sequía o un impuesto, no es poder del proveedor: afecta a todos los compradores del insumo y va en el "
-                 "PESTEL."),
-                ("Poder de los clientes", "Los clientes se quedan con beneficio bajando precios o pidiendo más. Son fuertes cuando son pocos o compran "
-                 "en volumen, el producto es estándar, cambiar no cuesta nada, la compra pesa en su presupuesto, están bien informados o podrían "
-                 "fabricar el producto ellos mismos. Identifica bien al cliente: para un fabricante de alimentos es la cadena de supermercados, no "
-                 "el comprador final. Muchos clientes pequeños son débiles uno a uno, pero fuertes juntos cuando cambiar es gratis y los precios "
-                 "están a la vista."),
-                ("Amenaza de sustitutivos", "Un sustitutivo viene de otro sector y cumple la misma función para el cliente: una videollamada en vez "
-                 "de un viaje de negocios, un plato preparado del súper en vez de un restaurante. Los sustitutivos ponen techo al precio que puede "
-                 "cobrar el sector, y cuanto mejor es su relación calidad-precio y más barato el cambio, más bajo es el techo. Es fácil pasarlos por "
-                 "alto porque no parecen rivales, y por eso hay que definir antes el sector."),
-                ("Rivalidad entre competidores", "La rivalidad se come el beneficio con guerras de precios, promociones, publicidad y lanzamientos. "
-                 "Es intensa con muchos rivales o rivales parecidos, crecimiento lento, costes fijos altos, poca diferenciación o pocos costes de "
-                 "cambio, capacidad que se añade en grandes saltos y barreras de salida altas. La concentración ayuda a leerla: el <b>CR4</b> suma "
-                 "las cuotas de las cuatro mayores y el <b>IHH</b> (HHI) suma los cuadrados de todas las cuotas, así que las grandes pesan más; una "
-                 "fusión añade 2 × s1 × s2 al IHH. La concentración no basta: un mercado concentrado que crece poco puede competir con dureza."),
-                ("De las fuerzas al beneficio", "Puntúa cada fuerza de 1 (débil, buena para el beneficio) a 5 (fuerte) con su causa principal y su "
-                 "tendencia, y concluye sobre el sector: la media da un atractivo aproximado y la fuerza más intensa muestra por dónde se escapa el "
-                 "beneficio. Termina con los <b>factores clave de éxito</b>, lo que una empresa debe dominar para ganar dinero pese a las fuerzas. "
-                 "El modelo valora el sector, no a una empresa; las estrategias genéricas son formas de defenderse de cada fuerza."),
+                ("Amenaza de nuevos entrantes", "Los entrantes traen capacidad nueva y ganas de ganar cuota, así que los establecidos mantienen precios bajos entre o "
+                                                "no alguien. La amenaza depende de las <b>barreras de entrada</b>: escala, marca, necesidades de capital, costes de "
+                                                "cambio, acceso a canales y locales, regulación y la reacción esperada. Las barreras altas protegen el beneficio hasta "
+                                                "que un formato nuevo las rodea."),
+                ("Poder de los proveedores", "Los proveedores se quedan con beneficio subiendo precios o bajando calidad. Son fuertes cuando unos pocos dominan, su "
+                                             "insumo es crítico, cambiar sale caro o pueden integrarse hacia delante. Una subida por un golpe macro, como una "
+                                             "sequía, no es poder del proveedor: va en el PESTEL."),
+                ("Poder de los clientes", "Los clientes se quedan con beneficio bajando precios. Son fuertes cuando son pocos o compran en volumen, el producto "
+                                          "es estándar, cambiar es gratis o podrían fabricarlo ellos. Identifica bien al cliente: para un fabricante de alimentos "
+                                          "es la cadena de supermercados, no el comprador final."),
+                ("Amenaza de sustitutivos", "Un sustitutivo viene de otro sector y cumple la misma función: una videollamada en vez de un viaje de negocios. Ponen "
+                                            "techo al precio del sector. No parecen rivales, así que define antes el sector."),
+                ("Rivalidad entre competidores", "La rivalidad se come el beneficio con guerras de precios, promociones y lanzamientos. Es intensa con muchos rivales o "
+                                                 "parecidos, crecimiento lento, costes fijos altos, poca diferenciación y barreras de salida altas. El <b>CR4</b> suma "
+                                                 "las cuotas de las cuatro mayores; el <b>IHH</b> suma los cuadrados de todas las cuotas, y una fusión añade 2 × s1 × "
+                                                 "s2."),
+                ("De las fuerzas al beneficio", "Puntúa cada fuerza de 1 (débil, buena para el beneficio) a 5 (fuerte) con su causa y tendencia, y concluye: la media "
+                                                "da el atractivo y la fuerza más intensa muestra por dónde se escapa el beneficio. Termina con los <b>factores clave de "
+                                                "éxito</b>. El modelo valora el sector, no a una empresa."),
             ],
-            how=["En el examen, define el sector en una línea; después da a cada fuerza una nota, la causa con un hecho del caso y la tendencia, y "
-                 "cierra con la media, los factores clave de éxito y lo que implican para la empresa."],
+            how=["Define el sector en una línea, puntúa cada fuerza con un hecho del caso y su tendencia, y cierra con la media, los "
+                 "factores clave de éxito y lo que implican para la empresa."],
             case=dict(name="McDonald's en EE. UU., 2015", ctx=[
-                "El caso describe un mercado de comida rápida en EE. UU. presionado por varios lados. Las cadenas de hamburguesa gourmet como Five "
-                "Guys y Shake Shack crecieron diez veces más que la comida rápida tradicional entre 2008 y 2013, y el fast casual creció un 10,5% en "
-                "2014 frente al 6,1% de la comida rápida. Burger King, fusionado con Tim Hortons en 2014, atacaba con promociones; Wendy's, con "
-                "comida fresca preparada al momento, y Taco Bell, con lanzamientos constantes, se disputaban a los mismos clientes. En el lado de "
-                "la oferta, McDonald's compra vacuno, pollo y patata a una escala que ningún rival iguala, pero una sequía disparó el precio del "
-                "vacuno. Aquí el sector son las cadenas tradicionales de comida rápida de EE. UU.: el fast casual cuenta como sustitutivo y la "
-                "hamburguesa gourmet como entrante. Las notas de las fuerzas son el juicio de un analista sobre estos hechos."]),
+                "El caso describe un mercado de comida rápida en EE. UU. presionado por varios lados. Las cadenas de hamburguesa "
+                "gourmet como Five Guys y Shake Shack crecieron diez veces más que la comida rápida tradicional entre 2008 y 2013, y el "
+                "fast casual creció un 10,5% en 2014 frente al 6,1% de la comida rápida. Burger King, fusionado con Tim Hortons en "
+                "2014, atacaba con promociones; Wendy's, con comida fresca preparada al momento, y Taco Bell, con lanzamientos "
+                "constantes, se disputaban a los mismos clientes. McDonald's compra vacuno, pollo y patata a una escala que ningún "
+                "rival iguala, pero una sequía disparó el precio del vacuno. El sector aquí son las cadenas tradicionales de comida "
+                "rápida de EE. UU.: el fast casual cuenta como sustitutivo y la hamburguesa gourmet como entrante. Las notas de las "
+                "fuerzas son el juicio de un analista."]),
             figs=[
                 dict(case=True, t="Cinco fuerzas puntuadas: tres son altas y la media queda en 3,4", fig=B.ex_ff_case("es"),
                      cap="Las cinco fuerzas de la restauración rápida en EE. UU. en 2015, ordenadas por nota y con su causa en el caso; la línea "
@@ -395,46 +368,34 @@ CHAPTERS = [
                   "que gana una empresa en un clúster."],
             cap="El Diamante de Porter como plantilla, sin ningún lugar: el caso de abajo rellena cada vértice.",
             pts=[
-                ("Condiciones de los factores", "Los factores son los insumos que ofrece un lugar: trabajo, suelo, capital, infraestructuras y "
-                 "conocimiento. Porter separa los factores básicos, heredados y fáciles de encontrar en otra parte (mano de obra barata, materias "
-                 "primas), de los avanzados y especializados que se construyen invirtiendo: trabajadores formados en un oficio, institutos de "
-                 "investigación, infraestructuras específicas. Solo los segundos dan una ventaja duradera, porque los rivales no pueden copiarlos "
-                 "deprisa. La falta de factores básicos puede incluso ayudar, porque obliga a las empresas a innovar para sortearla."),
-                ("Condiciones de la demanda", "Un mercado nacional exigente y bien informado empuja a las empresas a mejorar antes que sus rivales "
-                 "extranjeros, y si los compradores nacionales anticipan lo que querrá el resto del mundo, las empresas locales llegan fuera con el "
-                 "producto adecuado. Importa más la calidad de la demanda que su tamaño: unos compradores sofisticados que se quejan pronto valen "
-                 "más que muchos fáciles de contentar."),
-                ("Sectores relacionados y de apoyo", "Tener cerca proveedores competitivos y sectores complementarios da acceso rápido a los "
-                 "insumos, trabajo conjunto en técnicas nuevas y un flujo constante de ideas entre empresas. La prueba es si los proveedores son "
-                 "competitivos a escala internacional: si exportan, llevan primero a sus clientes locales una calidad y una tecnología de nivel "
-                 "mundial."),
-                ("Estrategia, estructura y rivalidad", "La forma de crear, organizar y dirigir empresas cambia de un lugar a otro, y un lugar gana en "
-                 "los sectores en los que su manera habitual de dirigir empresas encaja con lo que el sector necesita. Una rivalidad local fuerte es "
-                 "el vértice más potente: rivales a pocos kilómetros no pueden culpar a los costes ni al gobierno, así que se empujan en coste, "
-                 "calidad y diseño, y los que sobreviven están listos para competir fuera."),
-                ("Gobierno y azar", "El gobierno no es un quinto determinante: actúa sobre los cuatro con la educación y la investigación, las normas, "
-                 "las infraestructuras y el apoyo a la exportación, y también puede debilitarlos. El azar recoge sucesos que nadie controla, como "
-                 "guerras, crisis, cambios bruscos en el precio de los insumos o inventos, que abren o cierran ventanas; un diamante fuerte permite "
-                 "a un lugar aprovechar un golpe en vez de sufrirlo."),
-                ("Clústeres", "Un clúster o distrito industrial es la concentración geográfica de empresas, proveedores e instituciones de una "
-                 "actividad: el lugar donde los cuatro determinantes se alimentan entre sí. Compensa de tres formas (la lista del curso): más "
-                 "<b>productividad</b>, porque proveedores especializados, trabajadores, información e infraestructuras están cerca; más "
-                 "<b>innovación</b>, porque los centros de investigación y los rivales de al lado obligan a innovar sin parar; y la creación de "
-                 "<b>nuevas empresas</b>, porque proveedores, bancos y conocimiento abaratan empezar. Elegir dónde instalarse fuera pondera los "
-                 "mismos clústeres."),
+                ("Condiciones de los factores", "Los factores son los insumos que ofrece un lugar: trabajo, suelo, capital, infraestructuras y conocimiento. Los "
+                                                "básicos son heredados y fáciles de encontrar en otra parte; los avanzados y especializados se construyen invirtiendo y "
+                                                "solo ellos dan una ventaja duradera. La falta de factores básicos puede ayudar, al obligar a innovar."),
+                ("Condiciones de la demanda", "Un mercado nacional exigente y bien informado empuja a las empresas a mejorar antes que sus rivales extranjeros. "
+                                              "Importa más la calidad de la demanda que su tamaño: unos compradores sofisticados que se quejan pronto valen más que "
+                                              "muchos fáciles."),
+                ("Sectores relacionados y de apoyo", "Tener cerca proveedores competitivos y sectores complementarios da acceso rápido a los insumos y un flujo de ideas. La "
+                                                     "prueba es si los proveedores son competitivos a escala internacional."),
+                ("Estrategia, estructura y rivalidad", "Un lugar gana donde su manera habitual de dirigir empresas encaja con el sector. La rivalidad local fuerte es el "
+                                                       "vértice más potente: rivales cercanos no pueden culpar a los costes ni al gobierno, así que se empujan en coste, "
+                                                       "calidad y diseño."),
+                ("Gobierno y azar", "El gobierno no es un quinto determinante: actúa sobre los cuatro con educación, normas, infraestructuras y apoyo a la "
+                                    "exportación. El azar recoge sucesos que nadie controla, como guerras, crisis o inventos; un diamante fuerte permite "
+                                    "aprovechar un golpe en vez de sufrirlo."),
+                ("Clústeres", "Un clúster es la concentración geográfica de empresas, proveedores e instituciones de una actividad, donde los cuatro "
+                              "determinantes se alimentan entre sí. Compensa de tres formas: más <b>productividad</b>, más <b>innovación</b> y "
+                              "<b>nuevas empresas</b>, porque proveedores, bancos y conocimiento abaratan empezar."),
             ],
-            how=["En el examen, usa el Diamante para «¿por qué este país o región es competitivo?» y para las preguntas de ubicación. Recorre los "
-                 "cuatro vértices con evidencia, muestra cómo se alimentan entre sí, añade el gobierno y el azar, y concluye sobre el vértice más "
-                 "débil, que es donde una empresa o un gobierno deben actuar primero."],
+            how=["Usa el Diamante para «¿por qué este país o región es competitivo?» y para las preguntas de ubicación. Recorre los "
+                 "cuatro vértices con evidencia, añade gobierno y azar, y concluye sobre el vértice más débil, donde actuar primero."],
             case=dict(name="Baldosa cerámica de Castellón", ctx=[
-                "España es uno de los grandes productores y exportadores mundiales de baldosas cerámicas, y casi todo el sector está en una sola "
-                "provincia, Castellón, en la costa mediterránea, donde municipios como Onda, l'Alcora y Vila-real reúnen decenas de fabricantes de "
-                "baldosas, la mayoría empresas familiares. A su alrededor crecieron fabricantes de fritas, esmaltes y colores líderes en el mundo, "
-                "los recubrimientos que dan a la baldosa su acabado, junto con proveedores de maquinaria y el Instituto de Tecnología Cerámica "
-                "(ITC), un centro de investigación ligado a la Universitat Jaume I. El clúster ha superado dos golpes: la crisis inmobiliaria de "
-                "2008, que vació el mercado nacional y empujó a exportar, y el alza del gas de 2022, un coste clave de los hornos cerámicos. Ninguna "
-                "empresa sola explica este éxito, y por eso el Diamante se aplica al lugar. Las notas de la última diapositiva son el juicio de un "
-                "analista."]),
+                "España es uno de los grandes productores y exportadores mundiales de baldosas cerámicas, y casi todo el sector está en "
+                "una provincia, Castellón, donde municipios como Onda, l'Alcora y Vila-real reúnen decenas de fabricantes, la mayoría "
+                "familiares. A su alrededor crecieron fabricantes de fritas, esmaltes y colores líderes en el mundo, junto con "
+                "proveedores de maquinaria y el Instituto de Tecnología Cerámica (ITC), un centro de investigación ligado a la "
+                "Universitat Jaume I. El clúster ha superado dos golpes: la crisis inmobiliaria de 2008, que vació el mercado nacional "
+                "y empujó a exportar, y el alza del gas de 2022, un coste clave de los hornos. Ninguna empresa sola explica este éxito, "
+                "así que el Diamante se aplica al lugar. Las notas de la última diapositiva son el juicio de un analista."]),
             figs=[
                 dict(case=True, t="Los cuatro vértices en un lugar: el clúster de Castellón en un mapa", fig=B.ex_diamond_case("es"),
                      cap="Un mapa esquemático del clúster de la baldosa cerámica de Castellón (no a escala): dónde está cada vértice del Diamante y "
@@ -478,39 +439,33 @@ CHAPTERS = [
                   "dan el perfil de respuesta de un rival."],
             cap="Un mapa de grupos estratégicos y el análisis de la competencia de Porter como plantillas, sin ningún sector.",
             pts=[
-                ("Grupos estratégicos", "Las empresas de un mismo sector no compiten todas igual entre sí. Las que toman las mismas decisiones "
-                 "estratégicas atienden a los mismos clientes con las mismas armas, así que la rivalidad es máxima dentro de un grupo y menor entre "
-                 "grupos. El mapa muestra los rivales reales de cada empresa, los directos de su grupo y los indirectos cercanos, y qué grupos sufren "
-                 "más cada una de las cinco fuerzas."),
-                ("Mapa de grupos estratégicos", "Las dos dimensiones deben ser decisiones estratégicas que separen a las empresas, y no deben moverse juntas. El "
-                 "precio y la calidad suelen subir juntos, así que todas las empresas caen en una diagonal y no aparece ningún grupo; el precio y la "
-                 "gama, o el precio y el ámbito geográfico, son independientes y separan a las empresas. Los buenos ejes salen de las decisiones "
-                 "genéricas: coste o diferenciación, ámbito amplio o estrecho. Dibuja cada grupo como una burbuja, de tamaño según sus "
-                 "ventas si hay datos."),
-                ("Barreras de movilidad", "Una barrera de movilidad es todo lo que encarece pasar de un grupo a otro: la marca y la "
-                 "credibilidad, la forma de organizar las operaciones, los activos específicos, los canales, la escala. Explica por qué los grupos "
-                 "rentables no se invaden de golpe y por qué un movimiento exige recursos nuevos (compruébalos con el VRIO). Los espacios "
-                 "vacíos del mapa son oportunidades que nadie ha visto o posiciones que nadie quiere: comprueba la demanda antes de ir allí."),
-                ("Análisis de la competencia", "Porter lee a un rival con cuatro componentes: sus <b>objetivos futuros</b> (qué le mueve, según sus "
-                 "dueños y directivos), su <b>estrategia actual</b> (cómo compite hoy), sus <b>supuestos</b> (lo que cree de sí mismo y del sector, "
-                 "a menudo deducido) y sus <b>capacidades</b> (fortalezas y debilidades). Juntos dan su <b>perfil de respuesta</b>: si está satisfecho "
-                 "con su posición, qué hará después, dónde es vulnerable y qué le provocaría más."),
-                ("Inteligencia competitiva", "La inteligencia competitiva mantiene el análisis al día: recoger señales públicas (resultados, ofertas "
-                 "de empleo, precios, lanzamientos, declaraciones), interpretarlas con los cuatro componentes, anticipar el movimiento y actuar antes. "
-                 "Por definición es legal y ética: solo fuentes públicas, sin hacerse pasar por otro ni obtener datos confidenciales. El movimiento "
-                 "probable de un rival es una tendencia blanda para el control del entorno y una amenaza para el DAFO."),
+                ("Grupos estratégicos", "Las empresas que toman las mismas decisiones estratégicas atienden a los mismos clientes con las mismas armas, así que "
+                                        "la rivalidad es máxima dentro de un grupo y menor entre grupos. El mapa muestra los rivales directos e indirectos de "
+                                        "cada empresa."),
+                ("Mapa de grupos estratégicos", "Los dos ejes deben ser decisiones estratégicas que separen a las empresas y no moverse juntas. Precio y calidad suben "
+                                                "juntos, así que todas caen en una diagonal; precio y gama, o precio y ámbito geográfico, son independientes. Dibuja "
+                                                "cada grupo como una burbuja del tamaño de sus ventas."),
+                ("Barreras de movilidad", "Una barrera de movilidad es todo lo que encarece pasar de un grupo a otro: marca, operaciones, activos específicos, "
+                                          "canales, escala. Explica por qué los grupos rentables no se invaden de golpe. Los espacios vacíos son oportunidades no "
+                                          "vistas o posiciones que nadie quiere: comprueba la demanda."),
+                ("Análisis de la competencia", "Porter lee a un rival con cuatro componentes: sus <b>objetivos futuros</b>, su <b>estrategia actual</b>, sus "
+                                               "<b>supuestos</b> sobre sí mismo y el sector y sus <b>capacidades</b>. Juntos dan su <b>perfil de respuesta</b>: si "
+                                               "está satisfecho, qué hará después, dónde es vulnerable."),
+                ("Inteligencia competitiva", "La inteligencia competitiva recoge señales públicas (resultados, ofertas de empleo, precios, lanzamientos), las "
+                                             "interpreta con los cuatro componentes, anticipa el movimiento y actúa antes. Es legal y ética por definición: solo "
+                                             "fuentes públicas. El movimiento probable de un rival es una amenaza para el DAFO."),
             ],
-            how=["En el examen, el detonante es «¿Cómo está posicionada la empresa frente a sus competidores?», que pregunta el caso McDonald's. "
-                 "Dibuja el mapa con dos ejes independientes, sitúa a la empresa con evidencia, nombra a sus rivales directos, muestra el movimiento "
-                 "que la tienta y la barrera que se lo impide, y después lee a su rival más cercano con los cuatro componentes."],
+            how=["El detonante es «¿Cómo está posicionada la empresa frente a sus competidores?». Dibuja el mapa con dos ejes "
+                 "independientes, sitúa a la empresa con evidencia, nombra a sus rivales directos, el movimiento que la tienta y la "
+                 "barrera que se lo impide, y lee a su rival más cercano."],
             case=dict(name="McDonald's en EE. UU., 2015", ctx=[
-                "McDonald's llevaba años intentando atender a todo tipo de cliente: en 2014 su carta en EE. UU. tenía 121 productos, frente a 33 en "
-                "1990, y la cocina se había vuelto lenta. Su autoservicio en coche tardaba unos 189 segundos, casi un minuto más que Wendy's, y quedó "
-                "última entre las grandes cadenas en el índice de satisfacción del cliente de 2015. También intentó retener a quienes se iban a la "
-                "hamburguesa gourmet: una hamburguesa Angus a 4–5 $, retirada en 2013 tras cuatro años porque el cliente no pagaba eso junto al "
-                "Dollar Menu, y en 2015 una hamburguesa Build Your Own que se pedía en tabletas y tardaba 7–8 minutos en prepararse. Su rival más "
-                "cercano, Burger King, controlado por el fondo 3G Capital y fusionado con Tim Hortons en 2014, competía con una carta sencilla, "
-                "ofertas por tiempo limitado y promociones agresivas."]),
+                "McDonald's llevaba años intentando atender a todo tipo de cliente: en 2014 su carta en EE. UU. tenía 121 productos, "
+                "frente a 33 en 1990, y la cocina se había vuelto lenta. Su autoservicio en coche tardaba unos 189 segundos, casi un "
+                "minuto más que Wendy's, y quedó última entre las grandes cadenas en el índice de satisfacción del cliente de 2015. "
+                "También intentó retener a quienes se iban a la hamburguesa gourmet: una hamburguesa Angus a 4–5 $, retirada en 2013 "
+                "tras cuatro años porque el cliente no pagaba eso junto al Dollar Menu, y en 2015 una hamburguesa Build Your Own pedida "
+                "en tabletas, que tardaba 7–8 minutos. Su rival más cercano, Burger King, controlado por 3G Capital y fusionado con Tim "
+                "Hortons en 2014, competía con una carta sencilla, ofertas por tiempo limitado y promociones agresivas."]),
             figs=[
                 dict(case=True, t="Mapa de grupos estratégicos: McDonald's, atrapado en un grupo saturado", fig=B.ex_groups_map("es"),
                      cap="Grupos estratégicos de la restauración en EE. UU. en 2015 según el precio por comida y la amplitud de la carta "
@@ -554,39 +509,33 @@ CHAPTERS = [
                   "mercado a lo que la empresa puede ganar."],
             cap="El tamaño de mercado como plantilla sin cifras: el caso de abajo pone un número en cada caja.",
             pts=[
-                ("Top-down", "El top-down trabaja desde la demanda: parte de una población que se pueda encontrar (habitantes, hogares, empresas), "
-                 "acótala con la parte que está en el segmento y la que compra, y multiplica por las compras al año y el precio medio. Es rápido y "
-                 "usa datos públicos, pero cada porcentaje es una suposición y los errores se multiplican a lo largo de la cadena, así que di de "
-                 "dónde sale cada cifra."),
-                ("Bottom-up", "El bottom-up trabaja desde la oferta: cuenta los puntos de venta o las empresas que atienden el mercado y multiplica "
-                 "por el volumen que vende cada uno y por el precio. Los datos de tiendas, capacidad o ventas por local suelen estar en el caso o se "
-                 "estiman con facilidad. Mide lo que se vende hoy, no lo que comprarían los clientes, así que se le escapa la demanda que nadie "
-                 "atiende todavía."),
-                ("Triangulación", "Como los dos métodos comparten pocos supuestos, una diferencia inferior al 20–30% entre ellos hace creíble la "
-                 "cifra; toma un número redondo entre ambos. Una diferencia mayor indica que un supuesto está mal, a menudo la frecuencia de compra o "
-                 "la parte que compra: encuéntralo antes de seguir. Una tercera comprobación, como las ventas del líder divididas entre su cuota de "
-                 "mercado, ayuda cuando hay datos."),
+                ("Top-down", "El top-down trabaja desde la demanda: parte de una población (habitantes, hogares, empresas), acótala con la parte que "
+                             "está en el segmento y la que compra, y multiplica por las compras al año y el precio. Cada porcentaje es una "
+                             "suposición y los errores se multiplican, así que di de dónde sale cada cifra."),
+                ("Bottom-up", "El bottom-up trabaja desde la oferta: cuenta los puntos de venta o empresas que atienden el mercado y multiplica por "
+                              "el volumen que vende cada uno y el precio. Mide lo que se vende hoy, así que se le escapa la demanda que nadie atiende "
+                              "todavía."),
+                ("Triangulación", "Una diferencia inferior al 20–30% entre los dos métodos hace creíble la cifra; toma un número redondo entre ambos. Una "
+                                  "diferencia mayor indica un supuesto errado, a menudo la frecuencia de compra: encuéntralo antes."),
                 ("TAM, SAM y SOM", "El <b>TAM</b> (mercado total direccionable) es todo el gasto en la necesidad; el <b>SAM</b> (mercado disponible "
-                 "atendible) es la parte que los productos, canales y geografía de la empresa pueden atender; el <b>SOM</b> (mercado obtenible) es la "
-                 "cuota que puede ganar de forma realista o, si ya está establecida, mantener. Una empresa nueva planifica con su SOM, no con el TAM. "
-                 "Una empresa establecida que ya tiene gran parte de su SAM solo puede crecer ampliando el SAM: productos, ocasiones o lugares nuevos."),
-                ("Tasa de crecimiento (TCAC)", "Un mercado es atractivo por su tamaño y por su crecimiento. Proyéctalo con tamaño × (1 + g)ⁿ, y calcula la tasa de "
-                 "crecimiento anual compuesta (TCAC) a partir de dos cifras: (final / inicial)^(1/años) − 1. Mira también dentro del total: la media "
-                 "puede esconder un segmento que crece deprisa y otro que se encoge, y el crecimiento de la empresa puede quedarse por detrás del "
-                 "mercado."),
+                                   "atendible) es la parte que los productos, canales y geografía de la empresa pueden atender; el <b>SOM</b> (mercado "
+                                   "obtenible) es la cuota que puede ganar o mantener de forma realista. Una empresa nueva planifica con su SOM, no con el "
+                                   "TAM."),
+                ("Tasa de crecimiento (TCAC)", "Un mercado es atractivo por su tamaño y su crecimiento. Proyéctalo con tamaño × (1 + g)ⁿ y calcula la tasa de "
+                                               "crecimiento anual compuesta (TCAC) como (final / inicial)^(1/años) − 1. La media puede esconder un segmento que crece "
+                                               "y otro que se encoge."),
             ],
-            how=["En el examen, el tamaño de mercado aparece en preguntas de entrada y de crecimiento. Escribe cada supuesto con su fuente en el caso, "
-                 "muestra la cadena de multiplicaciones, compruébala con el otro método y redondea el resultado; después acótalo a SAM y SOM y di "
-                 "qué significa la cifra para la empresa."],
+            how=["Escribe cada supuesto con su fuente en el caso, muestra la cadena de multiplicaciones, compruébala con el otro método "
+                 "y redondea; después acótalo a SAM y SOM y di qué significa la cifra para la empresa."],
             case=dict(name="McDonald's en EE. UU., 2015", ctx=[
-                "El caso da cifras suficientes para dimensionar el negocio de McDonald's en EE. UU. sin sus cuentas. El estadounidense típico come "
-                "fuera cinco veces por semana, y entre el 11 y el 12% de esas comidas se hacen en McDonald's. Un McDonald's típico de las afueras "
-                "atiende a unas 1.500 personas al día y vende unos 1,7 M$ al año, y la cadena tiene 14.300 restaurantes en EE. UU. Un estudio de "
-                "mercado citado en el caso situaba las ventas de la restauración rápida en EE. UU. en 183.000 M$ en 2012 y preveía 224.000 M$ para "
-                "2017. El caso también muestra adónde va el crecimiento: el fast casual creció un 10,5% en 2014 frente al 6,1% de la comida rápida, "
-                "mientras las ventas comparables de McDonald's caían por primera vez desde 2002. La población adulta está redondeada y el precio por "
-                "visita se deduce del caso, así que los resultados son estimaciones hechas con las cifras del caso, no las ventas publicadas de "
-                "McDonald's."]),
+                "El caso da cifras suficientes para dimensionar el negocio de McDonald's en EE. UU. sin sus cuentas. El estadounidense "
+                "típico come fuera cinco veces por semana, y entre el 11 y el 12% de esas comidas se hacen en McDonald's. Un McDonald's "
+                "típico de las afueras atiende a unas 1.500 personas al día y vende unos 1,7 M$ al año, y la cadena tiene 14.300 "
+                "restaurantes en EE. UU. Un estudio de mercado citado en el caso situaba las ventas de la restauración rápida en EE. "
+                "UU. en 183.000 M$ en 2012 y preveía 224.000 M$ para 2017. El fast casual creció un 10,5% en 2014 frente al 6,1% de la "
+                "comida rápida, mientras las ventas comparables de McDonald's caían por primera vez desde 2002. La población adulta "
+                "está redondeada y el precio por visita se deduce del caso, así que los resultados son estimaciones, no las ventas "
+                "publicadas de McDonald's."]),
             figs=[
                 dict(case=True, t="Triangulación: 23.200 M$ top-down y 24.300 M$ bottom-up, a un 5%", fig=B.ex_size_twoways("es"),
                      cap="Tres estimaciones de las ventas de McDonald's en EE. UU. en una escala, con las cifras del propio caso; los dos métodos "

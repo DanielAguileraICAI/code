@@ -150,52 +150,44 @@ CHAPTERS = [
             cap="Los cuatro resultados de formulación × implantación y los dos ajustes que necesita una estrategia, sin empresa: el caso de "
                 "abajo los rellena.",
             pts=[
-                ("Dos juicios, no uno", "Unos malos resultados pueden venir de una estrategia que no encaja con el mercado o de una organización que "
-                 "no supo ejecutar una estrategia sensata, y los resultados por sí solos no distinguen una cosa de la otra. Por eso la matriz hace dos "
-                 "preguntas, cada una con su propia evidencia: ¿es apropiada la estrategia formulada, encaja con los clientes, los rivales y la "
-                 "regulación analizados en las unidades 3 y 9? ¿Y es excelente la estrategia implantada, se montaron la estructura, los sistemas y "
-                 "las personas para llevarla a cabo? La formulación es trabajo de unos pocos altos directivos; la implantación implica a toda la "
-                 "organización y necesita gestión y liderazgo además de análisis, y por eso las dos pueden fallar por separado."),
-                ("Éxito", "El éxito es una estrategia apropiada bien ejecutada: la estrategia encaja con su mercado y la organización la lleva a "
-                 "cabo, así que en esta celda de la diagonal los dos juicios coinciden. Es la única celda en la que se cumplen según lo previsto los "
-                 "objetivos de crecimiento, valor o beneficio."),
-                ("Problema", "El problema es una estrategia sensata mal ejecutada: el plan encaja con el mercado, pero la organización no lo lleva a "
-                 "cabo, porque las tareas clave no están asignadas, los incentivos empujan en otra dirección o a las personas les faltan habilidades. "
-                 "Su peligro es la conclusión equivocada: los resultados se parecen a los de una mala estrategia, y los directivos tienen la tentación "
-                 "de abandonar un buen plan en lugar de arreglar su ejecución. El remedio es organizativo, estructura, sistemas, personas y liderazgo "
-                 "(10.3 a 10.6), no una estrategia nueva."),
+                ("Dos juicios, no uno", "Unos malos resultados pueden venir de una estrategia que no encaja con el mercado o de una organización que no supo "
+                                        "ejecutar una estrategia sensata, y los resultados por sí solos no distinguen una cosa de la otra. La matriz hace dos "
+                                        "preguntas: ¿es apropiada la estrategia formulada? ¿Y es excelente la estrategia implantada? Las dos fallan por "
+                                        "separado, porque la formulación es trabajo de unos pocos altos directivos y la implantación implica a toda la "
+                                        "organización."),
+                ("Éxito", "El éxito es una estrategia apropiada bien ejecutada, y la única celda en la que se cumplen los objetivos según lo "
+                          "previsto."),
+                ("Problema", "El problema es una estrategia sensata mal ejecutada: las tareas no están asignadas, los incentivos empujan en otra "
+                             "dirección o a las personas les faltan habilidades. Los resultados se parecen a los de una mala estrategia, y los "
+                             "directivos tienen la tentación de abandonar un buen plan; el remedio es organizativo, no una estrategia "
+                             "nueva."),
                 ("Rescate o ruina", "Rescate o ruina, que el curso también llama ruleta, es una estrategia débil ejecutada de forma excelente. Una "
-                 "buena ejecución puede rescatarla, porque una organización capaz nota que el plan no funciona y lo adapta por el camino, convirtiendo "
-                 "una estrategia deliberada en una emergente mejor; o puede arruinar antes a la empresa, empujándola con eficacia más lejos por el "
-                 "camino equivocado. Cuál de las dos cosas ocurre depende de si la organización lee sus resultados con honestidad, y por eso esta celda "
-                 "pide control estratégico (10.6.1): comprobar si siguen valiendo las premisas del plan."),
-                ("Fracaso", "El fracaso, una estrategia inapropiada mal ejecutada, es el otro extremo de la diagonal, donde los dos juicios vuelven a "
-                 "coincidir, y la celda más difícil de diagnosticar, porque cada problema oculta al otro: los directivos culpan a la ejecución de lo "
-                 "que es un error estratégico, o reescriben una estrategia que nunca se llegó a probar de verdad. La salida es fijar el orden: decidir "
-                 "primero la estrategia y luego alinear la organización con ella mediante las 7S."),
-                ("Dos ajustes", "Detrás de los dos ejes están los dos ajustes que necesita toda estrategia. El ajuste estratégico une la estrategia "
-                 "con el contexto externo, el mercado, los rivales y la regulación, y se comprueba con las herramientas de las unidades 3 y 9. El "
-                 "ajuste organizativo une la estrategia con la estructura, los sistemas, las personas y la cultura de la empresa, y se comprueba con "
-                 "las 7S. Una estrategia que rompe el primer ajuste está en la columna de la derecha; una que rompe solo el segundo está en problema."),
-                ("Por qué falla la implantación", "El curso da seis causas previsibles: lleva más tiempo del previsto; las tareas clave no se definen "
-                 "ni se coordinan; al personal le faltan habilidades y formación; intervienen hechos que la empresa no controla; los jefes de "
-                 "departamento lideran con debilidad; y el sistema de información no sigue el avance. Abrir muchos frentes a la vez, varios países o "
-                 "productos lanzados juntos, las multiplica, y por eso un despliegue por etapas es menos arriesgado que uno simultáneo. Cada causa "
-                 "remite a una sección posterior de esta unidad, de la estructura (10.3.1) a los sistemas de control (10.6.1)."),
+                                    "organización capaz puede rescatarla adaptando el plan por el camino, convirtiendo una estrategia deliberada en una "
+                                    "emergente mejor, o arruinar antes a la empresa empujándola con eficacia por el camino equivocado. Pide control "
+                                    "estratégico: comprobar si siguen valiendo las premisas del plan."),
+                ("Fracaso", "El fracaso, una estrategia inapropiada mal ejecutada, es la celda más difícil de diagnosticar, porque cada problema "
+                            "oculta al otro: los directivos culpan a la ejecución de lo que es un error estratégico, o reescriben una estrategia "
+                            "que nunca se probó de verdad. Se decide primero la estrategia y luego se alinea la organización con las 7S."),
+                ("Dos ajustes", "Los ejes reflejan dos ajustes. El ajuste estratégico une la estrategia con el mercado, los rivales y la regulación; el "
+                                "ajuste organizativo la une con la estructura, los sistemas, las personas y la cultura, y se comprueba con las 7S. "
+                                "Romper el primero sitúa a la estrategia en la columna de la derecha; romper solo el segundo, en problema."),
+                ("Por qué falla la implantación", "El curso da seis causas previsibles: lleva más tiempo del previsto; las tareas clave no se definen ni se coordinan; al "
+                                                  "personal le faltan habilidades y formación; intervienen hechos externos; los jefes de departamento lideran con "
+                                                  "debilidad; el sistema de información no sigue el avance. Muchos frentes a la vez las multiplican, y por eso un "
+                                                  "despliegue por etapas es menos arriesgado que uno simultáneo."),
             ],
-            how=["Para usar la matriz en un caso, se empieza por lo real frente a lo previsto en cada unidad y se sitúa cada unidad con una evidencia "
-                 "por eje: un hecho del mercado para la columna y un hecho de la organización para la fila. La celda da el remedio: arreglar la "
-                 "ejecución en problema, decidir antes la estrategia en fracaso, hacer control estratégico en rescate o ruina."],
+            how=["Se sitúa cada unidad con un hecho del mercado para la columna y uno de la organización para la fila. La celda da el "
+                 "remedio: arreglar la ejecución en problema, decidir antes la estrategia en fracaso, hacer control estratégico en "
+                 "rescate o ruina."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "Mapfre nació en España en 1933 como mutua de seguros; hoy es un grupo cotizado cuyo accionista mayoritario, con cerca del 70% de las "
-                "acciones, es la Fundación Mapfre. Desde los años ochenta se expandió por Latinoamérica, sobre todo comprando aseguradoras locales, "
-                "hasta estar presente en prácticamente todos los países de la región; Brasil se convirtió en su mayor mercado después de España, y en "
-                "2024 Latinoamérica fue la región que más aportó al beneficio del grupo. El seguro se regula país por país: cada país autoriza a las "
-                "aseguradoras, fija las reglas de capital y tiene su propio supervisor, las pólizas las venden agentes, corredores y bancos locales, y "
-                "los resultados se obtienen en monedas locales. En Brasil Mapfre vende también en las oficinas de Banco do Brasil, en una alianza "
-                "formada en 2010 y reorganizada en 2018. El caso gira en torno a cómo un grupo, con una marca y unos valores, implanta una estrategia "
-                "en países tan distintos, y a cómo saber, cuando un país pierde dinero, si falla la estrategia o su ejecución. Las cifras de los "
-                "países en las diapositivas son ilustrativas."]),
+                "Mapfre nació en España en 1933 como mutua de seguros; hoy es un grupo cotizado cuyo accionista mayoritario, con cerca "
+                "del 70% de las acciones, es la Fundación Mapfre. Desde los años ochenta se expandió por Latinoamérica, sobre todo "
+                "comprando aseguradoras locales; Brasil es su mayor mercado después de España, y en 2024 Latinoamérica fue la región "
+                "que más aportó al beneficio del grupo. El seguro se regula país por país: cada uno autoriza a las aseguradoras, fija "
+                "las reglas de capital y tiene su propio supervisor, las pólizas las venden agentes, corredores y bancos locales, y los "
+                "resultados se obtienen en monedas locales. En Brasil Mapfre vende también en las oficinas de Banco do Brasil, en una "
+                "alianza formada en 2010 y reorganizada en 2018. El caso pregunta si falla la estrategia o su ejecución cuando un país "
+                "pierde dinero. Las cifras de los países en las diapositivas son ilustrativas."]),
             figs=[
                 dict(case=True, t="Ajuste estratégico: el mercado exige lo local y Mapfre responde en local",
                      fig=B.ex_fit("es"),
@@ -237,42 +229,37 @@ CHAPTERS = [
                   "las blandas, en morado, tardan años."],
             cap="Las 7S de McKinsey con una definición de una línea para cada S, sin empresa.",
             pts=[
-                ("Siete piezas, todas conectadas", "Lo importante del modelo no es la lista sino los vínculos. Una nueva estrategia necesita una "
-                 "estructura que dé a alguien el poder de llevarla a cabo, sistemas que la midan y la paguen, personas con las habilidades para hacerla "
-                 "y un estilo y unos valores que la hagan sentir correcta; si una pieza se queda como estaba, tira de las demás hacia atrás. Por eso las "
-                 "7S son la prueba del ajuste organizativo, el segundo eje de la matriz de 10.1.1, y por eso arreglar una S suele exigir cambiar otras "
-                 "dos o tres."),
-                ("Las S duras: estrategia, estructura, sistemas", "La estrategia es el plan para ganar, dónde competir y cómo; la estructura es quién "
-                 "depende de quién y dónde se toman las decisiones (10.3.1); los sistemas son los procesos, la informática, los presupuestos, los KPI "
-                 "y los incentivos con los que se hace y se retribuye el trabajo (10.6.1). Son fáciles de describir y una decisión de la dirección "
-                 "puede cambiarlos en meses. Los sistemas merecen atención especial, porque los incentivos son la palanca más directa sobre la "
-                 "conducta: un bonus que premia lo que no es gana a cualquier discurso sobre la estrategia."),
-                ("Las S blandas: estilo, personal, habilidades", "El estilo es cómo se comportan, deciden y reparten su tiempo los altos directivos; el "
-                 "personal es quiénes son las personas y cómo se seleccionan, se desarrollan y se retienen (el ciclo de RR. HH., 8.5.1); las "
-                 "habilidades son aquello en lo que es buena la organización en su conjunto. Son más difíciles de ver y más lentas de cambiar, a menudo "
-                 "años, porque viven en hábitos y carreras. Personal y habilidades se confunden con facilidad: el personal cuenta y describe a las "
-                 "personas; las habilidades describen las capacidades de la organización."),
-                ("Los valores compartidos en el centro", "Los valores compartidos son las creencias centrales que mantienen unidas a las otras seis; "
-                 "están en el centro porque todas las demás S se leen a través de ellos. Los valores facilitan mucho la implantación cuando encajan con "
-                 "la estrategia y la dificultan mucho cuando no: un valor que un día construyó la empresa, la obsesión por la perfección o por la "
-                 "prudencia, puede volverse rigidez cuando la estrategia pide rapidez o adaptación local. Los valores se declaran en la misión (2.1.1), "
-                 "pero la prueba es si la conducta los sigue."),
-                ("Juzgar cada S y nombrar el eslabón más débil", "Una respuesta con las 7S juzga cada S frente a la estrategia, alineada o no, con "
-                 "evidencia del caso, y termina con un veredicto: qué S rompe la cadena y qué cambiar primero. Cualquier S puede ser el eslabón más "
-                 "débil si se argumenta, pero dos tipos aparecen a menudo: sistemas que premian conductas contrarias a la estrategia y una estrategia "
-                 "tan vaga que no hay nada con lo que alinearse. Como las S duras cambian en meses y las blandas en años, el plan empieza por las duras "
-                 "y sigue trabajando las blandas con el proceso de cambio de 10.4.1."),
+                ("Siete piezas, todas conectadas", "Lo importante del modelo de las 7S son los vínculos, no la lista. Una nueva estrategia necesita una estructura que dé "
+                                                   "a alguien el poder de llevarla a cabo, sistemas que la midan y la paguen, personas con las habilidades, y un estilo y "
+                                                   "unos valores que encajen; una pieza que se queda como estaba tira de las demás hacia atrás. Arreglar una S suele "
+                                                   "exigir cambiar otras dos o tres."),
+                ("Las S duras: estrategia, estructura, sistemas", "La estrategia es el plan para ganar; la estructura es quién depende de quién y dónde se toman las decisiones; los "
+                                                                  "sistemas son los procesos, la informática, los presupuestos, los KPI y los incentivos con los que se hace y se "
+                                                                  "retribuye el trabajo. Pueden cambiar en meses. Los incentivos son la palanca más directa sobre la conducta: un bonus "
+                                                                  "que premia lo que no es gana a cualquier discurso."),
+                ("Las S blandas: estilo, personal, habilidades", "El estilo es cómo se comportan y deciden los altos directivos; el personal es quiénes son las personas y cómo se "
+                                                                 "seleccionan, se desarrollan y se retienen; las habilidades son aquello en lo que es buena la organización en su "
+                                                                 "conjunto. Son más lentas de cambiar, a menudo años. No hay que confundir personal (las personas) con habilidades (las "
+                                                                 "capacidades de la organización)."),
+                ("Los valores compartidos en el centro", "Los valores compartidos son las creencias centrales que mantienen unidas a las otras seis. Facilitan la implantación "
+                                                         "cuando encajan con la estrategia y la dificultan cuando no: un valor que un día construyó la empresa, como la "
+                                                         "perfección o la prudencia, puede volverse rigidez cuando la estrategia pide rapidez o adaptación local."),
+                ("Juzgar cada S y nombrar el eslabón más débil", "Una respuesta con las 7S juzga cada S frente a la estrategia con evidencia del caso y termina con un veredicto: qué S "
+                                                                 "rompe la cadena y qué cambiar primero. Dos eslabones débiles aparecen a menudo: sistemas que premian conductas "
+                                                                 "contrarias a la estrategia y una estrategia demasiado vaga para alinearse con ella. Las S duras cambian en meses y las "
+                                                                 "blandas en años, así que se empieza por las duras."),
             ],
-            how=["Una pregunta de 7S se responde con una línea corta por S, siempre en el mismo orden, cada una con lo que es en el caso, la evidencia "
-                 "(una cifra o una cita) y si encaja con la estrategia; después se nombra el eslabón más débil y se dice por qué. En una multinacional "
-                 "se añade la pregunta en la que suele girar el caso: qué S fija el grupo para todos los países y cuáles adapta cada país."],
+            how=["Una línea corta por S, siempre en el mismo orden: lo que es en el caso, la evidencia (una cifra o una cita) y si "
+                 "encaja con la estrategia; después se nombra el eslabón más débil. En una multinacional se añade qué S de las 7S fija "
+                 "el grupo para todos los países y cuáles adapta cada país."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "Mapfre dirige Latinoamérica con una sola marca y los mismos valores corporativos en todas partes, mientras sus compañías de país, la "
-                "mayoría aseguradoras locales que compró, mantienen su propia dirección, sus productos y sus redes de agentes. Su visión declarada es "
-                "ser la aseguradora global de confianza, y entre sus valores están la solvencia, la integridad, el servicio y la innovación; su "
-                "accionista mayoritario, la Fundación Mapfre, tiene cerca del 70% de las acciones, lo que da un estilo prudente y de largo plazo. La "
-                "pregunta de las 7S para el caso es si las siete piezas encajan con una estrategia de adaptación local bajo estándares de grupo. Los "
-                "veredictos de las diapositivas son un juicio a partir de hechos públicos, no la evaluación de la propia Mapfre."]),
+                "Mapfre dirige Latinoamérica con una sola marca y los mismos valores corporativos en todas partes, mientras sus "
+                "compañías de país, la mayoría aseguradoras locales que compró, mantienen su propia dirección, sus productos y sus "
+                "redes de agentes. Su visión es ser la aseguradora global de confianza, sus valores incluyen la solvencia, la "
+                "integridad, el servicio y la innovación, y la Fundación Mapfre tiene cerca del 70% de las acciones, lo que da un "
+                "estilo prudente y de largo plazo. La pregunta es si las 7S encajan con una estrategia de adaptación local bajo "
+                "estándares de grupo. Los veredictos de las diapositivas son un juicio a partir de hechos públicos, no la evaluación de "
+                "la propia Mapfre."]),
             figs=[
                 dict(case=True, t="Las S duras: los sistemas de Mapfre tiran en dos sentidos; el resto, en uno",
                      fig=B.ex_7s("es"),
@@ -318,43 +305,40 @@ CHAPTERS = [
             side2=["Los mismos ejes que la matriz de internacionalización de 9.2.1; cada celda muestra el organigrama que encaja con esa estrategia."],
             cap2="Las cuatro estrategias internacionales con el organigrama que encaja con cada una, sin empresa.",
             pts=[
-                ("La regla de Chandler", "Chandler estudió cómo cambiaron su organización las grandes empresas estadounidenses de principios del siglo "
-                 "XX a medida que crecían, y encontró siempre la misma secuencia: una nueva estrategia creaba problemas administrativos que la "
-                 "estructura anterior no podía resolver, los resultados se resentían y solo entonces se rediseñaba la estructura. La lección para un "
-                 "caso es leer primero la estrategia y después preguntar si la estructura la deja funcionar: quién tiene autoridad para llevarla a "
-                 "cabo, dónde se toman las decisiones y a qué distancia están quienes conocen el mercado de quienes deciden."),
-                ("De la simple a la funcional", "Una empresa pequeña tiene una estructura simple: el fundador lo decide casi todo. El crecimiento en "
-                 "tamaño lleva a una estructura funcional, con departamentos de producción, ventas y finanzas, que aporta especialización, economías de "
-                 "escala y un control estrecho. Su debilidad aparece cuando la empresa añade productos o mercados: cada decisión que cruza funciones "
-                 "sube hasta arriba, que se satura y se vuelve lenta. La integración vertical (7.2.1) mantiene una estructura funcional centralizada, "
-                 "porque las etapas de una misma cadena de valor deben coordinarse desde el centro."),
-                ("Divisiones y holdings", "La diversificación relacionada (7.3.1) pide una estructura multidivisional, la forma M: divisiones por "
-                 "producto o mercado, cada una con sus funciones y un directivo responsable de sus resultados, bajo una sede que asigna el capital y "
-                 "comparte recursos entre ellas. Da foco y una responsabilidad clara a costa de duplicar funciones y de que las divisiones compitan por "
-                 "los recursos. La diversificación no relacionada lleva a un holding: empresas independientes controladas por sus resultados "
-                 "financieros desde un centro pequeño, el estilo de control financiero de 10.6.1."),
-                ("Salir al exterior", "La expansión internacional suele empezar con una división internacional que agrupa el negocio exterior mientras "
-                 "es pequeño; encaja con la estrategia internacional, el modelo del país de origen replicado fuera. Cuando el negocio exterior crece, "
-                 "la estructura debe seguir a la estrategia internacional de 9.2.1: una estrategia de estandarización global encaja con divisiones "
-                 "mundiales de producto dirigidas desde la sede; una multidoméstica, con filiales por país o región con mucha autonomía; una "
-                 "transnacional necesita una matriz de producto y país con derechos de decisión claros (10.5.1)."),
-                ("Límites de la regla", "La regla se estudió en estrategias de crecimiento, la transición es lenta y desigual, y cambiar solo la "
-                 "estructura rara vez arregla una estrategia: los sistemas, las personas y el estilo deben seguirla (10.2.1). La influencia también va "
-                 "en sentido contrario, porque la estructura condiciona lo que ven los directivos y, por tanto, qué estrategias proponen. Y nunca se "
-                 "debe recomendar una matriz por reflejo: da a las personas dos jefes y frena las decisiones, así que solo compensa cuando de verdad "
-                 "importan a la vez el producto y el país."),
+                ("La regla de Chandler", "Chandler estudió cómo reorganizaron las grandes empresas estadounidenses de principios del siglo XX a medida que "
+                                         "crecían y encontró siempre la misma secuencia: una nueva estrategia creaba problemas administrativos que la estructura "
+                                         "anterior no podía resolver, los resultados se resentían y solo entonces se rediseñaba la estructura. En un caso, se "
+                                         "lee primero la estrategia y después se pregunta si la estructura la deja funcionar: quién tiene autoridad, dónde se "
+                                         "toman las decisiones y a qué distancia están quienes conocen el mercado de quienes deciden."),
+                ("De la simple a la funcional", "Una empresa pequeña tiene una estructura simple: el fundador lo decide casi todo. El crecimiento lleva a una "
+                                                "estructura funcional (producción, ventas, finanzas), con especialización, economías de escala y control estrecho, pero "
+                                                "cada decisión que cruza funciones sube hasta una cúpula saturada. La integración vertical la mantiene centralizada, "
+                                                "porque una cadena de valor debe coordinarse desde el centro."),
+                ("Divisiones y holdings", "La diversificación relacionada pide la estructura multidivisional o forma M: divisiones por producto o mercado, cada "
+                                          "una con sus funciones y un directivo responsable de sus resultados, bajo una sede que asigna el capital. Da foco y "
+                                          "responsabilidad clara a costa de duplicar funciones y de competencia por los recursos. La diversificación no "
+                                          "relacionada lleva a un holding: empresas independientes controladas por sus resultados financieros desde un centro "
+                                          "pequeño."),
+                ("Salir al exterior", "La expansión internacional suele empezar con una división internacional, que encaja con la estrategia internacional de "
+                                      "replicar fuera el modelo del país de origen. Después la estructura sigue a la estrategia: la global encaja con "
+                                      "divisiones mundiales de producto dirigidas desde la sede; la multidoméstica, con filiales por país o región con mucha "
+                                      "autonomía; la transnacional necesita una matriz de producto y país con derechos de decisión claros."),
+                ("Límites de la regla", "La regla se estudió en estrategias de crecimiento y la transición es lenta y desigual. Cambiar solo la estructura rara "
+                                        "vez arregla una estrategia: los sistemas, las personas y el estilo deben seguirla. Nunca se debe recomendar una matriz "
+                                        "por reflejo: da a las personas dos jefes y frena las decisiones, así que solo compensa cuando de verdad importan a la "
+                                        "vez el producto y el país."),
             ],
-            how=["En un caso, se nombra la estrategia, su vía de crecimiento y su estrategia internacional, después la estructura que tiene la "
-                 "empresa, y se dice si encajan; si no, se recomienda la estructura que sigue a la estrategia, con quién depende de quién y qué decide "
-                 "cada nivel (10.5.1)."],
+            how=["Se nombra la estrategia, su vía de crecimiento y su estrategia internacional, después la estructura que tiene la "
+                 "empresa, y se dice si encajan; si no, se recomienda la estructura que sigue a la estrategia, con quién depende de "
+                 "quién y qué decide cada nivel."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "La organización de Mapfre cambió a la vez que su estrategia. Empezó como una única mutua de seguros en España; añadió ramos "
-                "relacionados como el seguro de vida, el reaseguro (Mapfre Re), la asistencia y los grandes riesgos de empresas; y desde los años "
-                "ochenta salió al exterior, sobre todo comprando aseguradoras locales en Latinoamérica. Sus informes anuales de 2018 a 2020 describen "
-                "el resultado: unidades de negocio (seguros, reaseguro, asistencia y riesgos globales) cruzadas con áreas territoriales (Iberia, "
-                "Latinoamérica e Internacional) y áreas regionales, con Latinoamérica dividida en Brasil, LatAm Norte (México, Centroamérica y "
-                "República Dominicana) y LatAm Sur. Bajo las regiones, cada país tiene una aseguradora autorizada localmente con su propia dirección y "
-                "su consejo, porque el seguro se autoriza, se supervisa y se vende país por país."]),
+                "Mapfre empezó como una única mutua de seguros en España; añadió ramos relacionados como el seguro de vida, el "
+                "reaseguro (Mapfre Re), la asistencia y los grandes riesgos de empresas; y desde los años ochenta salió al exterior, "
+                "sobre todo comprando aseguradoras locales en Latinoamérica. Sus informes anuales de 2018 a 2020 describen unidades de "
+                "negocio (seguros, reaseguro, asistencia y riesgos globales) cruzadas con áreas territoriales (Iberia, Latinoamérica e "
+                "Internacional) y áreas regionales, con Latinoamérica dividida en Brasil, LatAm Norte (México, Centroamérica y "
+                "República Dominicana) y LatAm Sur. Cada país tiene una aseguradora autorizada localmente con su propia dirección y su "
+                "consejo."]),
             figs=[
                 dict(case=True, t="La estructura sigue a la estrategia: cada etapa de Mapfre añadió una capa",
                      fig=B.ex_structure_path("es"),
@@ -397,40 +381,37 @@ CHAPTERS = [
             cap="Las tres fases de Lewin, los tres niveles de resistencia y las cinco tácticas que la reducen, sin empresa.",
             pts=[
                 ("Detonante y agente", "El cambio empieza con síntomas, resultados que caen y grupos de interés que se quejan, y necesita un agente, "
-                 "normalmente la alta dirección. El agente cambia cosas formales, la estructura, los procesos, los sistemas y la política de RR. HH., "
-                 "y debe mover también las informales, la conducta de personas y grupos y la cultura, que no obedecen a una decisión. El cambio puede "
-                 "ser gradual, mediante estrategias emergentes, o amplio y planificado, mediante estrategias deliberadas; cuanto mayor es la distancia "
-                 "entre la forma de trabajar anterior y la nueva estrategia, más necesita el plan las tres fases."),
-                ("Descongelación", "Nadie cambia lo que cree que funciona. La descongelación hace sentir la necesidad del cambio: muestra con cifras la "
-                 "brecha entre resultados y plan, el coste de no hacer nada y lo que seguirá igual, lo que reduce el miedo a lo desconocido. Saltársela "
-                 "es el error más común: anunciar una nueva estructura a personas que no ven ningún problema crea resistencia, no cambio."),
-                ("Cambio", "En la fase de cambio la organización pasa a la nueva estructura, los nuevos sistemas y la nueva conducta. Funciona mejor con "
-                 "una secuencia clara, empezando por las S duras que pueden cambiar rápido (10.2.1), con pruebas piloto y victorias rápidas que "
-                 "demuestren que la nueva forma funciona, y con las personas afectadas participando en el diseño, para que el plan sea también suyo y "
-                 "no solo de la dirección."),
-                ("Recongelación", "La recongelación fija la nueva forma de trabajar, para que sobreviva cuando la atención se va a otra parte: "
-                 "incentivos y KPI que premian la nueva conducta (10.6.1), rutinas, formación y acogida que la enseñan a los recién llegados, y "
-                 "directivos que dan ejemplo. Sin ella la organización vuelve a sus viejos hábitos en pocos meses, y por eso el nuevo bonus y el nuevo "
-                 "cuadro de mando pertenecen a esta fase."),
-                ("Tres niveles de resistencia", "La resistencia individual nace de la personalidad, los hábitos, el miedo a lo desconocido y la "
-                 "pérdida de derechos adquiridos. La resistencia de grupo nace de la defensa de los intereses y el poder del grupo. La resistencia "
-                 "organizativa nace de la estructura actual, las rutinas de gestión y la cultura, y sobrevive a las personas que la crearon. Quienes se "
-                 "resisten son grupos de interés, así que se pueden ordenar por poder, legitimidad y urgencia (2.3.1) para decidir a cuáles atender "
-                 "primero."),
-                ("Cinco tácticas", "El curso da cinco tácticas: información y comunicación, participación y compromiso, negociación e incentivos, "
-                 "difusión rápida del cambio y apoyo de personas clave. Cada una encaja con una resistencia distinta: la información responde al miedo "
-                 "a lo desconocido, la participación a un grupo que pierde control, la negociación a alguien con poder real y algo que perder, la "
-                 "difusión rápida a rutinas que si no sobrevivirían en paralelo, y una persona clave respetada arrastra al resto. Una respuesta sólida "
-                 "nombra cada resistencia con evidencia del caso y le da su propia táctica."),
+                                       "normalmente la alta dirección. El agente cambia cosas formales (estructura, procesos, sistemas, política de RR. HH.) y "
+                                       "debe mover también las informales (conducta, cultura), que no obedecen a una decisión. El cambio puede ser gradual, "
+                                       "mediante estrategias emergentes, o planificado, mediante estrategias deliberadas; cuanto mayor es la distancia con la "
+                                       "nueva estrategia, más necesita el plan las tres fases."),
+                ("Descongelación", "La descongelación hace sentir la necesidad del cambio: muestra con cifras la brecha entre resultados y plan y el coste "
+                                   "de no hacer nada, y lo que seguirá igual, lo que reduce el miedo a lo desconocido. Saltársela es el error más común: "
+                                   "anunciar una nueva estructura a personas que no ven ningún problema crea resistencia, no cambio."),
+                ("Cambio", "En la fase de cambio la organización pasa a la nueva estructura, los nuevos sistemas y la nueva conducta. Funciona "
+                           "mejor con una secuencia clara que empiece por las S duras, con pilotos y victorias rápidas, y con las personas "
+                           "afectadas participando en el diseño."),
+                ("Recongelación", "La recongelación fija la nueva forma de trabajar: incentivos y KPI que la premian, rutinas, formación y acogida, y "
+                                  "directivos que dan ejemplo. Sin ella la organización vuelve atrás en pocos meses, y por eso el nuevo bonus y el nuevo "
+                                  "cuadro de mando pertenecen a esta fase."),
+                ("Tres niveles de resistencia", "La resistencia individual nace de la personalidad, los hábitos, el miedo a lo desconocido y la pérdida de derechos "
+                                                "adquiridos; la de grupo, de la defensa de los intereses y el poder del grupo; la organizativa, de la estructura "
+                                                "actual, las rutinas y la cultura. Quienes se resisten son grupos de interés, así que se ordenan por poder, legitimidad "
+                                                "y urgencia."),
+                ("Cinco tácticas", "El curso da cinco tácticas: información y comunicación, participación y compromiso, negociación e incentivos, difusión "
+                                   "rápida del cambio y apoyo de personas clave. Cada una encaja con una resistencia distinta: la información responde al "
+                                   "miedo a lo desconocido, la participación a un grupo que pierde control, la negociación a alguien con poder real y algo "
+                                   "que perder. Cada resistencia recibe su propia táctica, con evidencia del caso."),
             ],
-            how=["El plan se escribe como un calendario: el detonante, las tres fases con acciones fechadas y una señal medible de avance, y una tabla "
-                 "de resistencias con el nivel de cada una y la táctica y la oferta concreta que le encajan."],
+            how=["El plan se escribe como un calendario: el detonante, las tres fases con acciones fechadas y una señal medible de "
+                 "avance, y una tabla de resistencias con la táctica y la oferta concreta de cada una."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "Mapfre creció en Latinoamérica sobre todo comprando aseguradoras locales y convirtiéndolas en compañías Mapfre: una marca, las reglas "
-                "de grupo de solvencia, riesgo e información, y el reaseguro a través del grupo, manteniendo los equipos locales y las redes de agentes "
-                "que tienen a los clientes. Cada una de esas integraciones es un proceso de cambio, y sus resistencias son previsibles: los directivos "
-                "de la compañía comprada, que pierden autonomía; sus agentes y corredores, que pueden llevarse a sus clientes; y su personal y sus "
-                "rutinas. Las diapositivas aplican Lewin a una integración ilustrativa; los meses, los ratios y las ofertas no son los de Mapfre."]),
+                "Mapfre creció en Latinoamérica sobre todo comprando aseguradoras locales y convirtiéndolas en compañías Mapfre: una "
+                "marca, las reglas de grupo de solvencia, riesgo e información, y el reaseguro a través del grupo, manteniendo los "
+                "equipos locales y las redes de agentes que tienen a los clientes. Las resistencias son previsibles: los directivos de "
+                "la compañía comprada, que pierden autonomía; sus agentes y corredores, que pueden llevarse a sus clientes; y su "
+                "personal y sus rutinas. Las diapositivas aplican Lewin a una integración ilustrativa; los meses, los ratios y las "
+                "ofertas no son los de Mapfre."]),
             figs=[
                 dict(case=True, t="Descongelar, cambiar, recongelar: la aseguradora comprada, del 104% al 96%",
                      fig=B.ex_change_plan("es"),
@@ -476,43 +457,40 @@ CHAPTERS = [
             cap2="Una plantilla de gobierno: propietarios, consejo, consejero delegado y sede, responsables de unidad, y los derechos de decisión "
                  "entre ellos, sin empresa.",
             pts=[
-                ("Gestión y liderazgo", "La gestión y el liderazgo responden a problemas distintos. La gestión afronta la complejidad: planifica, "
-                 "presupuesta, organiza y controla, con la autoridad del puesto. El liderazgo afronta el cambio: marca una dirección, alinea a las "
-                 "personas con ella y las motiva, con tanta influencia como autoridad. Mucha gestión sin liderazgo da una burocracia asfixiante; mucho "
-                 "liderazgo sin gestión da seguidores entusiastas y ningún control. Implantar una estrategia nueva necesita los dos, y por eso el curso "
-                 "trata el liderazgo como parte de la implantación."),
-                ("Las cuatro actividades del líder", "El curso da al líder estratégico cuatro actividades: marcar la dirección, leyendo el entorno y "
-                 "los grupos de interés y convirtiéndolos en una visión que la gente entiende; diseñar la organización, la estructura, los sistemas y "
-                 "los incentivos que la llevan a cabo (10.3 y 10.6); crear una cultura de excelencia y ética, con el ejemplo, códigos de conducta y "
-                 "recompensas a la conducta correcta; y gestionar la presión política, conociendo la estructura de poder, negociando y creando "
-                 "consenso. La inteligencia emocional, autoconocimiento, autocontrol, motivación, empatía y habilidad social, es lo que hace funcionar "
-                 "las dos últimas."),
-                ("El estilo sigue a la dirección estratégica", "Ningún estilo es el mejor en todas las situaciones. El crecimiento pide un "
-                 "emprendedor, innovador y dispuesto a asumir riesgos; la cosecha o el crecimiento estable, un profesional, estable y que trabaja en "
-                 "equipo y acepta cambios pequeños; la estabilidad, un conservador, eficiente y centrado en las prioridades; la supervivencia, un "
-                 "visionario, fuerte, analítico, exigente y flexible con los recursos. En un caso, primero se nombra la dirección de cada negocio (las "
-                 "herramientas de cartera de la unidad 4 ayudan) y después se dice si el perfil de su líder encaja con ella."),
-                ("Fuentes de poder", "El poder de un líder viene del puesto, poder legítimo (la autoridad del cargo), de recompensa, coercitivo y de "
-                 "información, o de la persona, poder experto (lo que sabe el líder) y referente (cuánto se identifica la gente con él). El cambio "
-                 "necesita los dos tipos: el puesto da el derecho a decidir y la persona da a los demás un motivo para seguirle, lo que importa sobre "
-                 "todo cuando el líder debe ganarse a gente a la que no llega la jerarquía, como el personal de un socio."),
+                ("Gestión y liderazgo", "La gestión afronta la complejidad: planifica, presupuesta, organiza y controla, con la autoridad del puesto. El "
+                                        "liderazgo afronta el cambio: marca una dirección, alinea a las personas y las motiva, con tanta influencia como "
+                                        "autoridad. Solo gestión da una burocracia asfixiante; solo liderazgo da seguidores entusiastas y ningún control. Una "
+                                        "estrategia nueva necesita los dos."),
+                ("Las cuatro actividades del líder", "El líder estratégico tiene cuatro actividades: marcar la dirección, convirtiendo el entorno y los grupos de interés en "
+                                                     "una visión; diseñar la organización, la estructura, los sistemas y los incentivos; crear una cultura de "
+                                                     "excelencia y ética, con el ejemplo, códigos de conducta y recompensas; y gestionar la presión política mediante la "
+                                                     "negociación y el consenso. La inteligencia emocional (autoconocimiento, autocontrol, motivación, empatía, habilidad "
+                                                     "social) hace funcionar las dos últimas."),
+                ("El estilo sigue a la dirección estratégica", "Ningún estilo es el mejor en todas partes. El crecimiento pide un emprendedor, innovador y dispuesto a asumir riesgos; "
+                                                               "la cosecha o el crecimiento estable, un profesional, estable y que trabaja en equipo; la estabilidad, un conservador, "
+                                                               "eficiente y centrado en las prioridades; la supervivencia, un visionario, fuerte, analítico, exigente y flexible con "
+                                                               "los recursos. En un caso, primero se nombra la dirección de cada negocio y después se dice si el perfil de su líder "
+                                                               "encaja."),
+                ("Fuentes de poder", "El poder de un líder viene del puesto (poder legítimo, de recompensa, coercitivo y de información) o de la persona "
+                                     "(poder experto, lo que sabe el líder, y referente, cuánto se identifica la gente con él). El cambio necesita los dos: "
+                                     "el puesto da el derecho a decidir y la persona da un motivo para seguirle, lo que importa sobre todo con gente a la "
+                                     "que no llega la jerarquía, como el personal de un socio."),
                 ("Gobierno corporativo", "El gobierno corporativo fija quién tiene qué rol, quién depende de quién, quién decide qué y cómo controlan el "
-                 "resultado los propietarios y el consejo. En una multinacional la parte clave es el reparto de los derechos de decisión entre la sede y "
-                 "las unidades: la sede se queda lo que da escala y confianza, como la marca, el capital, los estándares comunes y la decisión de entrar "
-                 "en un mercado o salir de él; las unidades deciden lo que ve el cliente, como productos, precios, canales y contratación local. El "
-                 "consejo controla con un cuadro de mando (10.7.1) y reglas claras de salida de un negocio (7.6.1)."),
+                                         "resultado los propietarios y el consejo. En una multinacional la clave es el reparto de los derechos de decisión: la "
+                                         "sede se queda lo que da escala y confianza (marca, capital, estándares comunes, entrar en un mercado o salir de él); "
+                                         "las unidades deciden lo que ve el cliente (productos, precios, canales, contratación local)."),
             ],
-            how=["En un caso, se diagnostica a cada actor frente a las actividades del líder, se dice si el estilo y el poder de cada líder encajan con "
-                 "la dirección de su negocio y se propone un gobierno con roles, líneas de dependencia y derechos de decisión; se termina con cómo lo "
-                 "controlará el consejo."],
+            how=["Se diagnostica a cada actor frente a las actividades del líder, se dice si el estilo y el poder de cada líder encajan "
+                 "con la dirección del negocio y se propone un gobierno con roles, líneas de dependencia y derechos de decisión; se "
+                 "termina con cómo lo controlará el consejo."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "El gobierno de Mapfre empieza por su propietario: la Fundación Mapfre tiene cerca del 70% de las acciones a través de Cartera Mapfre, "
-                "un accionista mayoritario de largo plazo, y el resto cotiza en Madrid. El consejo de MAPFRE S.A., con consejeros independientes, "
-                "supervisa una dirección de grupo en Madrid que dirige Latinoamérica mediante un área territorial y tres áreas regionales; cada "
-                "compañía de país es una aseguradora autorizada localmente, con su propio consejo, que responde ante su propio supervisor. En Brasil "
-                "parte del negocio se comparte con un socio: los seguros de vida, agrarios y de hogar vendidos en las oficinas de Banco do Brasil se "
-                "gestionan junto con el banco. El reparto de los derechos de decisión de la diapositiva es una lectura del caso, no el reglamento "
-                "interno de Mapfre, y las situaciones de país de la segunda diapositiva son ilustrativas."]),
+                "La Fundación Mapfre tiene cerca del 70% de las acciones a través de Cartera Mapfre, un accionista mayoritario de largo "
+                "plazo; el resto cotiza en Madrid. El consejo de MAPFRE S.A., con consejeros independientes, supervisa una dirección de "
+                "grupo en Madrid que dirige Latinoamérica mediante un área territorial y tres áreas regionales; cada compañía de país "
+                "es una aseguradora autorizada localmente, con su propio consejo, que responde ante su propio supervisor. En Brasil los "
+                "seguros de vida, agrarios y de hogar vendidos en las oficinas de Banco do Brasil se gestionan junto con el banco. El "
+                "reparto de derechos de decisión de la diapositiva es una lectura del caso, no el reglamento de Mapfre, y las "
+                "situaciones de país de la segunda diapositiva son ilustrativas."]),
             figs=[
                 dict(case=True, t="Gobierno: el grupo Mapfre se queda capital y marca; los países, el mercado",
                      fig=B.ex_gov("es"),
@@ -562,43 +540,40 @@ CHAPTERS = [
             cap2="El ciclo de control con sus dos niveles, cuatro formas de controlar, dos estilos de planificación y los tres errores al fijar "
                  "objetivos, sin empresa.",
             pts=[
-                ("El ciclo de control", "El control es un ciclo: planificar, ejecutar, medir, comparar con el plan y corregir. Funciona a dos niveles. "
-                 "El control de la implantación mira atrás y pregunta si el plan se está ejecutando como se pretendía; el control estratégico mira "
-                 "adelante y pregunta si siguen valiendo las premisas del plan, el mercado, los rivales y la regulación. Una empresa que solo hace el "
-                 "primero puede ejecutar a la perfección una estrategia muerta, la celda de rescate o ruina de 10.1.1."),
-                ("Cuatro formas de controlar", "El curso distingue la supervisión directa, en la que unas pocas personas toman o revisan las "
-                 "decisiones, que funciona en empresas pequeñas o en una crisis; los sistemas culturales, en los que la selección, la socialización y "
-                 "las recompensas llevan a las personas a controlarse a sí mismas; los objetivos de desempeño, KPI que dejan a la unidad libre para "
-                 "elegir cómo pero la atan a las cifras; y los mercados internos, en los que las unidades se compran y se venden entre sí a precios "
-                 "acordados. Las grandes multinacionales combinan las tres últimas: una cultura compartida, objetivos por unidad y precios internos "
-                 "para los servicios compartidos."),
-                ("Planificación estratégica o control financiero", "Dos estilos de planificación describen la relación del centro con sus unidades. En "
-                 "la planificación estratégica el centro participa en la redacción de los planes, asigna los recursos y controla cómo se ejecuta la "
-                 "estrategia, con menos autonomía y más apoyo para las unidades; encaja con negocios relacionados que comparten recursos. En el control "
-                 "financiero cada unidad redacta su propio plan y responde estrictamente de sus resultados financieros, con mucha autonomía y bonus "
-                 "altos; encaja con una cartera de negocios no relacionados, el holding de 10.3.1."),
-                ("Centros de responsabilidad", "Una unidad es un centro de costes si su directivo controla solo los costes (se mide por coste por "
-                 "unidad, defectos, eficiencia); un centro de ingresos si controla las ventas pero no los precios ni los costes (volumen o valor de "
-                 "ventas); un centro de beneficios si controla precios y costes (margen operativo); un centro de inversión si además decide sus "
-                 "inversiones (ROI = beneficio / capital empleado, comparado con el coste del capital); y un centro de gasto discrecional si es una "
-                 "función de apoyo cuyo resultado es difícil de medir (crecimiento de su presupuesto). La regla es medir a cada directivo por lo que de "
-                 "verdad controla: quien responde de una cifra que no puede mover no aprende nada de ella."),
-                ("Se obtiene lo que se mide", "Un KPI no es neutral: dice a las personas qué importa, y ellas lo entregan. El curso nombra tres "
-                 "errores: una medida inadecuada, fácil de contar más que importante, como el volumen en lugar del margen; un nivel inadecuado, tan "
-                 "alto que se ignora o tan bajo que se cumple sin esfuerzo; y una competencia interna excesiva, rankings que no dan a las unidades "
-                 "ningún motivo para compartir. El diseño de la retribución (8.6.1) sigue la misma lógica: premiar lo que necesita la estrategia y "
-                 "comprobar qué conducta premiará un indicador antes de adoptarlo."),
+                ("El ciclo de control", "El control es un ciclo: planificar, ejecutar, medir, comparar con el plan y corregir. El control de la implantación "
+                                        "mira atrás y pregunta si el plan se ejecuta como se pretendía; el control estratégico mira adelante y pregunta si "
+                                        "siguen valiendo sus premisas (mercado, rivales, regulación). Una empresa que solo hace el primero puede ejecutar a la "
+                                        "perfección una estrategia muerta."),
+                ("Cuatro formas de controlar", "El curso distingue la supervisión directa, en la que unas pocas personas toman o revisan las decisiones (empresas "
+                                               "pequeñas, crisis); los sistemas culturales, en los que la selección, la socialización y las recompensas llevan a las "
+                                               "personas a controlarse a sí mismas; los objetivos de desempeño, KPI que dejan a la unidad libre para elegir cómo pero "
+                                               "la atan a las cifras; y los mercados internos, en los que las unidades comercian a precios acordados. Las grandes "
+                                               "multinacionales combinan las tres últimas."),
+                ("Planificación estratégica o control financiero", "En la planificación estratégica el centro ayuda a redactar los planes, asigna los recursos y controla la ejecución, "
+                                                                   "con menos autonomía y más apoyo; encaja con negocios relacionados que comparten recursos. En el control financiero "
+                                                                   "cada unidad redacta su propio plan y responde estrictamente de sus resultados financieros, con mucha autonomía y bonus "
+                                                                   "altos; encaja con negocios no relacionados, el holding."),
+                ("Centros de responsabilidad", "Una unidad es un centro de costes si su directivo controla solo los costes (coste por unidad, defectos); un centro de "
+                                               "ingresos si controla las ventas pero no los precios ni los costes (volumen o valor de ventas); un centro de beneficios "
+                                               "si controla precios y costes (margen operativo); un centro de inversión si controla además las inversiones (ROI = "
+                                               "beneficio / capital empleado, comparado con el coste del capital); un centro de gasto discrecional si es una función "
+                                               "de apoyo cuyo resultado es difícil de medir (crecimiento de su presupuesto). Se mide a cada directivo por lo que "
+                                               "controla."),
+                ("Se obtiene lo que se mide", "Un KPI dice a las personas qué importa, y ellas lo entregan. El curso nombra tres errores: una medida inadecuada, "
+                                              "fácil de contar más que importante, como el volumen en lugar del margen; un nivel inadecuado, tan alto que se ignora o "
+                                              "tan bajo que se cumple sin esfuerzo; y una competencia interna excesiva, rankings que no dan a las unidades ningún "
+                                              "motivo para compartir."),
             ],
-            how=["En un caso, se clasifica cada unidad como centro de responsabilidad según lo que controla su directivo, se comprueba si su KPI y su "
-                 "bonus encajan con ese centro y con la estrategia, y se calcula con las cifras del caso qué premia el KPI actual; después se propone "
-                 "la medida corregida."],
+            how=["Se clasifica cada unidad como centro de responsabilidad según lo que controla su directivo, se comprueba si su KPI y "
+                 "su bonus encajan con ese centro y con la estrategia, se calcula con las cifras del caso qué premia el KPI actual y se "
+                 "propone la medida corregida."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "Cada compañía de país de Mapfre fija sus propias tarifas, suscribe sus propios riesgos y mantiene el capital que exige su supervisor "
-                "local; el grupo fija reglas comunes de solvencia, riesgo e información y lee todos los resultados en euros. Eso concreta las "
-                "preguntas de control: qué tipo de centro de responsabilidad es cada unidad, por qué se debe pagar al director de país de una "
-                "aseguradora cuando el volumen de primas es fácil de comprar con precios bajos, y cómo juzgar a un país cuya moneda cae frente al euro, "
-                "como han hecho el peso argentino y el real brasileño en los últimos años. Las unidades, las carteras de pólizas y los tipos de cambio "
-                "de las diapositivas son ilustrativos."]),
+                "Cada compañía de país de Mapfre fija sus propias tarifas, suscribe sus propios riesgos y mantiene el capital que exige "
+                "su supervisor local; el grupo fija reglas comunes de solvencia, riesgo e información y lee todos los resultados en "
+                "euros. Las preguntas de control: qué centro de responsabilidad es cada unidad, por qué se debe pagar al director de "
+                "país cuando el volumen de primas es fácil de comprar con precios bajos, y cómo juzgar a un país cuya moneda cae frente "
+                "al euro, como han hecho el peso argentino y el real brasileño recientemente. Las unidades, las carteras de pólizas y "
+                "los tipos de cambio de las diapositivas son ilustrativos."]),
             figs=[
                 dict(case=True, t="Centros de responsabilidad: la compañía de país es un centro de inversión",
                      fig=B.ex_centres("es"),
@@ -648,39 +623,39 @@ CHAPTERS = [
             cap="Las cuatro perspectivas del cuadro de mando integral con sus preguntas e indicadores típicos, y las cuatro columnas de cada "
                 "objetivo, sin empresa.",
             pts=[
-                ("Por qué equilibrar", "Los resultados financieros son indicadores retrasados: dicen lo que ya ha pasado y llegan tarde para "
-                 "corregirlo. El cuadro de mando los equilibra con indicadores no financieros y adelantados, sobre clientes, procesos, personas y "
-                 "sistemas, que se mueven antes y explican los resultados financieros que vendrán. También equilibra el corto plazo con el largo, y la "
-                 "visión de los accionistas con la de los clientes y los empleados; por eso al menos la mitad de los indicadores de un buen cuadro de "
-                 "mando son no financieros."),
-                ("Perspectiva financiera", "Responde a cómo ven la estrategia los accionistas: crecimiento de los ingresos, márgenes, rentabilidad de "
-                 "los activos o de los fondos propios (5.6.1) y productividad. Está en lo alto del mapa porque todos los demás objetivos deberían acabar "
-                 "notándose aquí; un objetivo que no lleva a ningún resultado financiero o le falta un eslabón o no es estratégico."),
-                ("Perspectiva de clientes", "Responde a cómo ven los clientes a la empresa, en los segmentos a los que apunta la estrategia: cuota de "
-                 "mercado, captación, retención, satisfacción y rentabilidad por cliente. Convierte la propuesta de valor en resultados medibles, así "
-                 "que debe seguir a la estrategia competitiva de la unidad 6: un líder en costes y un diferenciador no miden lo mismo."),
-                ("Procesos internos", "Responde a en qué pocos procesos debe destacar la empresa para cumplir los objetivos de clientes: plazos de "
-                 "entrega, defectos, peso de las ventas de productos nuevos y tiempo de desarrollo, y en servicios la rapidez y la calidad del propio "
-                 "servicio. Son las actividades de la cadena de valor (4.2.1) donde se construye la ventaja, medidas mientras ocurren y no después."),
-                ("Aprendizaje y crecimiento", "Responde a cómo sigue mejorando la empresa: las habilidades, los sistemas de información y la cultura de "
-                 "los que dependen los procesos, medidos con la satisfacción y la retención del personal, la formación, las sugerencias aplicadas y la "
-                 "información disponible para quien la necesita. Está en la base del mapa porque todo lo demás se apoya en ella, y es la perspectiva "
-                 "que más a menudo se deja vacía."),
-                ("El mapa estratégico y las cuatro columnas", "El mapa estratégico dibuja los objetivos de las cuatro perspectivas con flechas que se "
-                 "leen «si esto mejora, aquello mejora», del aprendizaje a los procesos, a los clientes y a los resultados financieros; sin las flechas "
-                 "el cuadro de mando es un panel de indicadores, no una estrategia. Después cada objetivo recibe las cuatro columnas del curso: el "
-                 "objetivo, su indicador, una meta numérica con fecha, como un objetivo SMART (2.2.1), y la acción que la moverá. Hay que mantenerlo "
-                 "corto, uno o dos objetivos por perspectiva, y atar a él los incentivos de 10.6.1."),
+                ("Por qué equilibrar", "Los resultados financieros son indicadores retrasados: dicen lo que ya ha pasado, tarde para corregirlo. El cuadro de "
+                                       "mando los equilibra con indicadores no financieros y adelantados (clientes, procesos, personas, sistemas) que se "
+                                       "mueven antes y explican los resultados que vendrán. Al menos la mitad de los indicadores de un buen cuadro de mando "
+                                       "son no financieros."),
+                ("Perspectiva financiera", "Responde a cómo ven la estrategia los accionistas: crecimiento de los ingresos, márgenes, rentabilidad de los activos "
+                                           "o de los fondos propios y productividad. Está en lo alto porque todos los demás objetivos deberían notarse aquí; un "
+                                           "objetivo que no lleva a ningún resultado financiero o le falta un eslabón o no es estratégico."),
+                ("Perspectiva de clientes", "Responde a cómo ven los clientes a la empresa, en los segmentos objetivo: cuota de mercado, captación, retención, "
+                                            "satisfacción y rentabilidad por cliente. Debe seguir a la estrategia competitiva: un líder en costes y un "
+                                            "diferenciador no miden lo mismo."),
+                ("Procesos internos", "Responde a en qué pocos procesos debe destacar la empresa para cumplir los objetivos de clientes: plazos de entrega, "
+                                      "defectos, peso de las ventas de productos nuevos y tiempo de desarrollo, y en servicios la rapidez y la calidad del "
+                                      "servicio. Son las actividades de la cadena de valor donde se construye la ventaja."),
+                ("Aprendizaje y crecimiento", "Responde a cómo sigue mejorando la empresa: las habilidades, los sistemas de información y la cultura de los que "
+                                              "dependen los procesos, medidos con la satisfacción y la retención del personal, la formación, las sugerencias "
+                                              "aplicadas y la información disponible. Está en la base porque todo se apoya en ella, y es la perspectiva que más a "
+                                              "menudo se deja vacía."),
+                ("El mapa estratégico y las cuatro columnas", "El mapa estratégico dibuja los objetivos de las cuatro perspectivas con flechas que se leen «si esto mejora, aquello "
+                                                              "mejora», del aprendizaje a los procesos, a los clientes y a los resultados financieros; sin las flechas el cuadro de "
+                                                              "mando es un panel de indicadores, no una estrategia. Cada objetivo recibe cuatro columnas: el objetivo, su indicador, "
+                                                              "una meta numérica con fecha, como un objetivo SMART, y la acción. Se mantiene corto, uno o dos objetivos por "
+                                                              "perspectiva."),
             ],
-            how=["En un caso, el mapa se construye desde abajo: qué deben aprender las personas y los sistemas, en qué procesos hay que destacar, qué "
-                 "deben ver los clientes y qué resultados se siguen. Cada objetivo lleva un indicador, el valor de hoy calculado con el caso, una meta "
-                 "con fecha y una acción, y se dice qué corrige el cuadro de mando en el sistema de control actual."],
+            how=["El mapa se construye desde abajo: qué deben aprender las personas y los sistemas, en qué procesos hay que destacar, "
+                 "qué deben ver los clientes y qué resultados se siguen. Cada objetivo lleva un indicador, el valor de hoy sacado del "
+                 "caso, una meta con fecha y una acción, y se dice qué corrige el cuadro de mando en el sistema de control actual."],
             case=dict(name="Mapfre en Latinoamérica", ctx=[
-                "En una aseguradora la parte financiera del mapa está bien definida: el ratio combinado, siniestros más gastos sobre primas, dice si la "
-                "suscripción gana dinero (11.4.1), y la rentabilidad del capital que debe mantener cada país dice si el negocio vale ese capital. Lo "
-                "que los mueve es menos visible: tarificar bien cada riesgo, retener a los buenos clientes, pagar rápido los siniestros, y agentes y "
-                "empleados del banco que venden los productos adecuados. El cuadro de mando de las diapositivas es uno ilustrativo para una compañía de "
-                "país de Mapfre: su ratio combinado del 96% es el 68% + 28% del ejemplo resuelto 6, y las demás cifras son ilustrativas."]),
+                "En una aseguradora la parte financiera del mapa está bien definida: el ratio combinado, siniestros más gastos sobre "
+                "primas, dice si la suscripción gana dinero, y la rentabilidad del capital que debe mantener cada país dice si el "
+                "negocio vale ese capital. Lo que los mueve es tarificar bien cada riesgo, retener a los buenos clientes, pagar rápido "
+                "los siniestros, y agentes y empleados del banco que venden los productos adecuados. El cuadro de mando de las "
+                "diapositivas es uno ilustrativo para una compañía de país de Mapfre: su ratio combinado del 96% es el 68% + 28% del "
+                "ejemplo resuelto 6, y las demás cifras son ilustrativas."]),
             figs=[
                 dict(case=True, t="Mapa estratégico: agentes formados y siniestros rápidos bajan el ratio",
                      fig=B.ex_bsc_map("es"),

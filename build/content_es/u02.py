@@ -151,40 +151,32 @@ CHAPTERS = [
             side=["En horizontal, cada nivel responde una pregunta y debe superar una prueba. En vertical, los objetivos se vuelven más específicos, más medibles y de más corto plazo."],
             cap="La jerarquía de objetivos dibujada sin empresa: el caso de abajo llena cada nivel y lo contrasta con lo que la empresa hace de verdad.",
             pts=[
-                ("Propósito y visión", "El propósito es la contribución más allá del beneficio que da sentido a la organización; la visión es la imagen "
-                 "de dónde quiere estar dentro de diez años o más. Las dos buscan inspirar y mantenerse estables mucho tiempo, por eso muchas empresas "
-                 "las funden en una sola declaración. Su prueba es que todavía descarten algo: una visión que cualquier empresa podría firmar, como ser "
-                 "la mejor o la líder, no orienta nada. La visión es un destino, no una descripción del presente, y confundirla con la misión es el "
-                 "error más frecuente en una respuesta de examen."),
-                ("Misión", "La misión es la razón de ser de hoy, y una buena misión nombra tres elementos: qué hace la empresa, para quién (los clientes "
-                 "o necesidades que atiende) y sobre qué ventaja gana, es decir, los recursos y capacidades que pone a prueba el VRIO. "
-                 "También debe hablar a los grupos de interés clave. Una misión que nombra un resultado en lugar de una actividad, o "
-                 "que podría ser de cualquier rival, no supera la prueba. Tampoco está grabada en piedra: debe cambiar cuando cambian las condiciones "
-                 "competitivas."),
-                ("Valores", "Los valores son los pocos principios que guían el comportamiento cuando ninguna regla dice qué hacer, y a través de ellos la "
-                 "cultura decide cómo se ejecuta de verdad la estrategia; las 7S los revisan como valores compartidos. Una lista de virtudes no "
-                 "es un conjunto de valores: un valor es real solo cuando explica decisiones, a ser posible decisiones que le cuestan algo a la empresa. "
-                 "Un valor que ninguna decisión refleja es decoración, y uno que contradice la misión avisa de que chocarán en la primera elección difícil."),
-                ("Objetivos estratégicos", "Los objetivos traducen la misión en lo que se va a medir: el indicador, la cifra y la fecha. Pueden ser "
-                 "financieros o no, deben ser exigentes y se convierten en la referencia de los incentivos y del control, por eso necesitan la prueba "
-                 "SMART. La condición clave aquí es la trazabilidad: cada objetivo debe servir a un elemento de la misión, o la organización "
-                 "acabará esforzándose por resultados que nadie eligió."),
-                ("Coherencia", "La jerarquía funciona como una cadena, así que la prueba de verdad es la coherencia. Hacia abajo, comprueba que cada nivel "
-                 "concreta el de arriba; hacia arriba, que cada objetivo y cada decisión del caso remontan a la misión. Un hueco en cualquier punto ya es "
-                 "un diagnóstico, por ejemplo una misión que promete innovación con objetivos que solo cuentan ventas. Cuando el entorno cambia lo "
-                 "suficiente, los niveles de abajo se reescriben; lo que debe sobrevivir son el propósito y los valores."),
+                ("Propósito y visión", "El propósito es la contribución más allá del beneficio que da sentido a la organización; la visión es dónde quiere "
+                                       "estar dentro de diez años o más. Ambas deben seguir descartando algo: una visión que cualquier empresa podría firmar, "
+                                       "como ser la mejor, no orienta nada. Confundir visión y misión es el error más frecuente en examen."),
+                ("Misión", "La misión es la razón de ser de hoy y nombra qué hace la empresa, para quién y sobre qué ventaja gana (lo que "
+                           "comprueba el VRIO). Una que nombra un resultado en lugar de una actividad, o que podría ser de cualquier rival, no "
+                           "supera la prueba."),
+                ("Valores", "Los valores son los pocos principios que guían el comportamiento cuando ninguna regla dice qué hacer; las 7S los "
+                            "revisan como valores compartidos. Un valor es real solo si explica decisiones costosas; el que contradice la misión "
+                            "avisa de un choque."),
+                ("Objetivos estratégicos", "Los objetivos traducen la misión en indicador, cifra y fecha, y son la referencia de los incentivos y del control, por "
+                                           "eso necesitan la prueba SMART. Cada objetivo debe remontar a un elemento de la misión."),
+                ("Coherencia", "La jerarquía es una cadena, así que la prueba es la coherencia: cada nivel concreta el de arriba y cada objetivo "
+                               "remonta a la misión. Un hueco es un diagnóstico, como una misión que promete innovación con objetivos que solo cuentan "
+                               "ventas. Si el entorno cambia, se reescriben los niveles de abajo; propósito y valores sobreviven."),
             ],
-            how=["En un caso, redacta o evalúa cada nivel por orden y después comprueba la cadena: ¿nombra la misión qué, para quién y la ventaja?, "
-                 "¿demuestran los valores las decisiones?, ¿remontan los objetivos a la misión? Responde a «Evalúa la misión» en tres pasos: los tres "
-                 "elementos, la coherencia con lo que hace la empresa en el caso y una reformulación."],
+            how=["Evalúa cada nivel por orden y comprueba la cadena: ¿nombra la misión qué, para quién y la ventaja?, ¿demuestran los "
+                 "valores las decisiones?, ¿remontan los objetivos a la misión? Responde a «Evalúa la misión» en tres pasos: los tres "
+                 "elementos, la coherencia con el caso y una reformulación."],
             case=dict(name="El Bulli", ctx=[
-                "El Bulli, el restaurante de Ferran Adrià en cala Montjoi, cerca de Roses, tenía tres estrellas Michelin y fue elegido mejor "
-                "restaurante del mundo cinco veces (2002 y de 2006 a 2009). Abría solo unos seis meses al año y servía a unos 8.000 comensales por "
-                "temporada, elegidos entre unos dos millones de peticiones, mientras el equipo creativo dedicaba el resto del año a inventar el menú "
-                "siguiente en un taller en Barcelona. Cada plato se catalogaba y se publicaba: en 2011 el repertorio sumaba 1.846 platos. El "
-                "restaurante en sí perdía dinero y se sostenía con libros, conferencias y consultoría para empresas de alimentación. El 30 de julio "
-                "de 2011 cerró como restaurante para convertirse en una fundación dedicada a la creatividad. El Bulli nunca publicó sus declaraciones "
-                "en esta forma: los niveles de abajo están redactados a partir de los hechos del caso, como los redactaría una respuesta de examen."]),
+                "El Bulli, el restaurante de Ferran Adrià en cala Montjoi, cerca de Roses, tenía tres estrellas Michelin y fue elegido "
+                "mejor restaurante del mundo cinco veces (2002 y de 2006 a 2009). Abría unos seis meses al año y servía a unos 8.000 "
+                "comensales por temporada, elegidos entre unos dos millones de peticiones, mientras el equipo creativo dedicaba el "
+                "resto del año a inventar el menú siguiente en un taller en Barcelona. Cada plato se catalogaba y publicaba: 1.846 en "
+                "2011. El restaurante perdía dinero y se sostenía con libros, conferencias y consultoría. El 30 de julio de 2011 cerró "
+                "para convertirse en una fundación dedicada a la creatividad. Los niveles de abajo están redactados a partir de los "
+                "hechos del caso, como lo haría una respuesta de examen."]),
             figs=[
                 dict(case=True, t="Propósito y visión: crear antes que crecer, 1 plaza por 250 peticiones", fig=B.ex_mvv_purpose("es"),
                      cap="El propósito de El Bulli redactado a partir del caso, y cuatro cosas que persigue un restaurante normal y que descarta.",
@@ -225,37 +217,33 @@ CHAPTERS = [
             side=["Tres letras se comprueban leyendo la meta; alcanzable y relevante (en naranja) exigen análisis. La cascada baja un objetivo plurianual a resultados clave trimestrales."],
             cap="Las letras SMART con la prueba de cada una, y los niveles desde el objetivo estratégico hasta las tareas, dibujados sin empresa.",
             pts=[
-                ("Objetivos estratégicos", "Los objetivos están en la base de la jerarquía de objetivos: convierten la misión en cifras y fechas. "
-                 "Pueden ser financieros, como la facturación o el margen, o no, como la cuota de mercado, la calidad o las personas, y deben exigir a la "
-                 "organización en lugar de describir lo que haría de todos modos. Además se convierten en la referencia de los incentivos y del control, "
-                 "lo que les da un poder que la misión no tiene: la gente persigue aquello por lo que se la mide."),
-                ("La prueba SMART", "Específico significa una variable y un ámbito; medible, una unidad y una fuente; y temporal, una fecha y otra para "
-                 "la revisión. Esas tres se comprueban leyendo el enunciado. Alcanzable y relevante no: alcanzable exige cuentas, el crecimiento que "
-                 "implica la meta frente al histórico y la capacidad, y relevante exige remontar el objetivo hasta un elemento de la misión. Alcanzable "
-                 "no significa fácil, pero una meta en la que nadie cree deja de guiar el comportamiento y se ignora en silencio."),
-                ("OKR", "Un OKR separa la dirección de la medida. El objetivo es cualitativo e inspirador y cubre un trimestre; los resultados clave, de "
-                 "dos a cinco, van cada uno de un valor inicial a una meta y se puntúan de 0 a 1 como (alcanzado − inicio) / (meta − inicio). Una media "
-                 "en torno a 0,6–0,7 indica metas bien exigentes, mientras que un 1,0 cada trimestre indica que eran demasiado fáciles. Las "
-                 "diapositivas del curso contrastan también SMART con los objetivos FAST: frecuentes, ambiciosos, específicos y transparentes."),
-                ("Resultados clave, iniciativas y KPI", "Tres cosas se confunden a menudo. Un resultado clave es un logro que demuestra que se cumple el "
-                 "objetivo; una iniciativa es el trabajo que se hace para mover un resultado clave y simplemente está hecha o no; un KPI es un indicador "
-                 "que se vigila siempre, con o sin meta, y que el cuadro de mando integral enlaza en un mapa estratégico. "
-                 "Escribir tareas como resultados clave es el error clásico: un equipo puede terminar todas las tareas sin mover ningún resultado."),
-                ("Lo que se mide es lo que se hace", "Como las recompensas siguen a los objetivos, una sola cifra invita a cumplirla a costa de todo lo "
-                 "que deja fuera: volumen a costa del margen, rapidez a costa de la calidad. La defensa es un conjunto de resultados clave que se "
-                 "protegen entre sí, de modo que ninguna cifra pueda alcanzarse sacrificando otra, con incentivos ligados al conjunto y no a un solo "
-                 "número. Aquí se unen los objetivos con los sistemas de control de la empresa."),
+                ("Objetivos estratégicos", "Los objetivos convierten la misión en cifras y fechas. Pueden ser financieros (facturación, margen) o no (cuota de "
+                                           "mercado, calidad, personas), y deben exigir. Anclan incentivos y control: la gente persigue aquello por lo que se la "
+                                           "mide."),
+                ("La prueba SMART", "Específico es una variable y un ámbito; medible, una unidad y una fuente; temporal, una fecha y otra de revisión. "
+                                    "Alcanzable exige cuentas (el crecimiento implícito frente al histórico y la capacidad) y relevante exige remontar "
+                                    "hasta la misión."),
+                ("OKR", "Un OKR separa dirección y medida: un objetivo cualitativo para un trimestre y de dos a cinco resultados clave "
+                        "puntuados de 0 a 1 como (alcanzado − inicio) / (meta − inicio). Una media de 0,6–0,7 indica metas bien exigentes; un "
+                        "1,0 cada trimestre, demasiado fáciles. Las diapositivas contrastan también SMART con los objetivos FAST: frecuentes, "
+                        "ambiciosos, específicos y transparentes."),
+                ("Resultados clave, iniciativas y KPI", "Un resultado clave es un logro que demuestra que se cumple el objetivo; una iniciativa es el trabajo para moverlo; un "
+                                                        "KPI es un indicador que se vigila siempre, enlazado por el cuadro de mando integral en un mapa estratégico. Escribir "
+                                                        "tareas como resultados clave es el error clásico."),
+                ("Lo que se mide es lo que se hace", "Como las recompensas siguen a los objetivos, una sola cifra invita a cumplirla a costa de lo que deja fuera: volumen a "
+                                                     "costa del margen. La defensa son resultados clave que se protegen entre sí, con incentivos ligados al conjunto."),
             ],
-            how=["Pasa las cinco letras a cada meta del caso y calcula siempre la A con las cifras del caso: el crecimiento que exige la meta frente a "
-                 "lo que la empresa ha conseguido. Después reformula la meta para que la supere y añade los resultados clave e indicadores que la impulsarán."],
+            how=["Pasa las cinco letras a cada meta y calcula la A con las cifras del caso: el crecimiento que exige frente a lo "
+                 "conseguido. Después reformula la meta para que la supere, con sus resultados clave."],
             case=dict(name="Termoibérica", ctx=[
-                "Termoibérica es el caso de clase del curso, una empresa ficticia: un fabricante de bombas de calor de Paterna (Valencia) que vende a "
-                "través de unos 1.400 instaladores en España y Portugal. En diciembre de 2022 su consejo fijó la meta de obtener el 30% de la "
-                "facturación fuera de Iberia en 2027, y en 2024 entró en México, Chile y Marruecos. A finales de 2026 las ventas fuera eran de 21 M€, "
-                "en torno al 10% del grupo frente al 18% previsto, y las tres operaciones perdían dinero. Las metas se fijaban en unidades vendidas, "
-                "el 80% del bonus de cada director de país dependía del volumen y el consejo solo veía ventas y margen. El Anexo 1 da las ventas de "
-                "Iberia (192 M€) y, para México, un margen operativo del −8,5%, 35 instaladores certificados, 4,8 reclamaciones por 100 equipos y un "
-                "plazo de entrega de seis semanas; el crecimiento del 2% para Iberia es un supuesto."]),
+                "Termoibérica es el caso ficticio de clase del curso: un fabricante de bombas de calor de Paterna (Valencia) que vende "
+                "a través de unos 1.400 instaladores en España y Portugal. En diciembre de 2022 su consejo fijó la meta de obtener el "
+                "30% de la facturación fuera de Iberia en 2027, y en 2024 entró en México, Chile y Marruecos. A finales de 2026 las "
+                "ventas fuera eran de 21 M€, en torno al 10% del grupo frente al 18% previsto, y las tres operaciones perdían dinero. "
+                "Las metas se fijaban en unidades vendidas, el 80% del bonus de cada director de país dependía del volumen y el consejo "
+                "solo veía ventas y margen. El Anexo 1 da las ventas de Iberia (192 M€) y, para México, un margen operativo del −8,5%, "
+                "35 instaladores certificados, 4,8 reclamaciones por 100 equipos y un plazo de entrega de seis semanas; el 2% de "
+                "crecimiento de Iberia es un supuesto."]),
             figs=[
                 dict(case=True, t="SMART: «30% fuera en 2027» cumple cuatro letras y falla la A", fig=B.ex_smart("es"),
                      cap="La meta del consejo escrita, con las palabras que cumplen cada letra, y una reformulación que cumple las cinco.",
@@ -295,41 +283,37 @@ CHAPTERS = [
             side=["Cuantos más círculos ocupa un grupo, más atención recibe; la matriz fija después la acción según poder e interés, de vigilar a gestionar de cerca."],
             cap="Las clases de Mitchell, numeradas del 1 al 7, y la matriz poder-interés de Mendelow, dibujadas sin empresa.",
             pts=[
-                ("Quiénes son los grupos de interés", "Un grupo de interés es cualquier grupo cuyos fines dependen de la empresa o que puede influir en "
-                 "los fines de la empresa: dentro, accionistas, directivos y trabajadores; fuera, clientes, proveedores, prestamistas, el Estado, la "
-                 "comunidad y la sociedad. Sus fines solo coinciden en parte, así que en la práctica la empresa es una coalición cuya dirección se "
-                 "negocia. La misión debe hablar a los grupos clave, y una estrategia que ignora a uno poderoso se lo encontrará en la "
-                 "implantación, casi siempre como resistencia al cambio."),
-                ("Poder", "El poder es la capacidad de imponer la propia voluntad a la empresa, mediante la propiedad, el control de un recurso escaso, la "
-                 "ley o la capacidad de bloquear. Es el atributo que resuelve los conflictos: cuando los fines chocan, gana el grupo con más poder, y por "
-                 "eso las cinco fuerzas hablan del poder de clientes y proveedores. El poder no es fijo: un grupo que se organiza, encuentra "
-                 "alternativas o gana una palanca lo adquiere, y el que pierde su palanca queda al margen."),
-                ("Legitimidad", "La legitimidad es la percepción de que la reclamación de un grupo es apropiada, por un contrato, un derecho, un motivo "
-                 "moral o el riesgo que asume. Un grupo legítimo sin poder puede ser desoído, pero ignorarlo daña la reputación y puede dar poder a otros "
-                 "que hagan suya su causa. Sin legitimidad, el poder por sí solo produce un grupo durmiente o peligroso, al que la empresa debe vigilar "
-                 "más que atender."),
-                ("Urgencia", "La urgencia es el grado en que una reclamación exige atención inmediata, porque esperar es costoso o el asunto es crítico "
-                 "para el grupo. Es el atributo más volátil: aparece con un acontecimiento, como un cierre, una crisis o un plazo, y se desvanece cuando "
-                 "este pasa. Como la urgencia se mueve, las clases también se mueven, así que el mapa es una foto que hay que volver a dibujar en cada "
-                 "etapa de un cambio."),
-                ("Siete clases", "Los tres atributos se combinan en siete clases. Con un atributo el grupo es latente: durmiente (poder), discrecional "
-                 "(legitimidad) o exigente (urgencia). Con dos es expectante: dominante (poder y legitimidad), peligroso (poder y urgencia) o dependiente "
-                 "(legitimidad y urgencia, de modo que necesita que otros actúen por él). Con los tres es definitivo y hay que atenderlo primero. No "
-                 "todas las clases tienen miembros en cada caso, y decirlo forma parte de una buena respuesta."),
-                ("Matriz poder-interés", "La matriz de Mendelow sitúa cada grupo según su poder sobre la empresa y su interés en lo que hace, y lee una "
-                 "acción por cuadrante: gestionar de cerca (poder alto, interés alto), mantener satisfecho (poder alto, interés bajo), mantener "
-                 "informado (poder bajo, interés alto) y vigilar (bajos en los dos). Complementa las clases: las clases dicen quién importa y la matriz "
-                 "dice cómo tratar a cada grupo. Los movimientos que hay que vigilar son los de grupos que ganan poder, como un equipo que se organiza."),
+                ("Quiénes son los grupos de interés", "Un grupo de interés es cualquier grupo cuyos fines dependen de la empresa o que puede influir en ellos: dentro, "
+                                                      "accionistas, directivos y trabajadores; fuera, clientes, proveedores, prestamistas, el Estado, la comunidad. Sus fines "
+                                                      "solo coinciden en parte, así que la dirección se negocia. Ignorar a un grupo poderoso es encontrarlo como resistencia "
+                                                      "al cambio."),
+                ("Poder", "El poder es la capacidad de imponer la propia voluntad a la empresa, mediante la propiedad, un recurso escaso, la ley "
+                          "o la capacidad de bloquear. Resuelve los conflictos: gana el grupo con más poder. No es fijo: organizarse o hallar una "
+                          "palanca lo da."),
+                ("Legitimidad", "La legitimidad es la percepción de que una reclamación es apropiada, por un contrato, un derecho, un motivo moral o el "
+                                "riesgo asumido. Un grupo legítimo sin poder puede ser desoído, pero ignorarlo daña la reputación. Poder sin "
+                                "legitimidad produce un grupo durmiente o peligroso."),
+                ("Urgencia", "La urgencia es el grado en que una reclamación exige atención inmediata. Es el atributo más volátil: aparece con un "
+                             "acontecimiento, como un cierre o un plazo, y se desvanece después, así que el mapa debe redibujarse en cada etapa de "
+                             "un cambio."),
+                ("Siete clases", "Los tres atributos forman siete clases. Con uno, latente: durmiente (poder), discrecional (legitimidad) o exigente "
+                                 "(urgencia). Con dos, expectante: dominante (poder y legitimidad), peligroso (poder y urgencia) o dependiente "
+                                 "(legitimidad y urgencia). Con los tres, definitivo: se atiende primero. No todas las clases tienen miembros en cada "
+                                 "caso; dilo."),
+                ("Matriz poder-interés", "La matriz de Mendelow sitúa cada grupo por poder e interés y da una acción por cuadrante: gestionar de cerca (alto, "
+                                         "alto), mantener satisfecho (poder alto, interés bajo), mantener informado (poder bajo, interés alto), vigilar (bajo, "
+                                         "bajo). Las clases dicen quién importa; la matriz, cómo tratar a cada uno."),
             ],
-            how=["En un caso, enumera los grupos, marca el poder, la legitimidad y la urgencia de cada uno, nombra la clase y da una acción concreta de "
-                 "la matriz; después di qué conflicto anticipa el mapa y quién lo ganará. Si el caso describe un cambio, vuelve a dibujar el mapa en cada etapa."],
+            how=["Enumera los grupos, marca poder, legitimidad y urgencia, nombra la clase y da una acción de la matriz; después di qué "
+                 "conflicto anticipa el mapa y quién lo gana. Redibuja el mapa en cada etapa de un cambio."],
             case=dict(name="El Bulli", ctx=[
-                "Los grupos de El Bulli son fáciles de enumerar y difíciles de contentar a la vez. Los propietarios, Ferran Adrià y su socio Juli Soler, "
-                "decidían qué era el restaurante y cuándo abría. Un equipo creativo tenía el saber hacer; los críticos y las guías lo eligieron mejor "
-                "restaurante del mundo cinco veces; las empresas pagaban su consultoría y sus libros, que financiaban el resto; cocineros en prácticas "
-                "llegaban de todo el mundo para aprender; unos 8.000 comensales por temporada se elegían entre unos dos millones de peticiones; y "
-                "cocinas de todas partes copiaban sus técnicas. Cuando el restaurante cerró en 2011 para convertirse en fundación, los mismos grupos se "
-                "encontraron en otra situación. Las puntuaciones de poder e interés de abajo, de 1 a 5, son juicios ilustrativos sacados del caso."]),
+                "Los grupos de El Bulli son fáciles de enumerar y difíciles de contentar a la vez. Los propietarios, Ferran Adrià y su "
+                "socio Juli Soler, decidían qué era el restaurante y cuándo abría. Un equipo creativo tenía el saber hacer; críticos y "
+                "guías lo eligieron mejor restaurante del mundo cinco veces; empresas pagaban su consultoría y sus libros, que "
+                "financiaban el resto; cocineros en prácticas llegaban de todo el mundo; unos 8.000 comensales por temporada se elegían "
+                "entre unos dos millones de peticiones; cocinas de todas partes copiaban sus técnicas. Cuando cerró en 2011 para "
+                "convertirse en fundación, los mismos grupos se encontraron en otra situación. Las puntuaciones de poder e interés de "
+                "abajo, de 1 a 5, son ilustrativas."]),
             figs=[
                 dict(case=True, t="Siete clases: los dueños son definitivos; los comensales, discrecionales", fig=B.ex_stk_classes("es"),
                      cap="Siete grupos de El Bulli ordenados por cuántos atributos tienen, con el motivo de cada clase.",
@@ -367,34 +351,27 @@ CHAPTERS = [
             side=["El value stick reparte el valor creado entre las partes; el beneficio económico pregunta si la parte de la empresa paga su capital, y el encaje, si casa con su sector."],
             cap="El value stick dibujado sin cifras: el caso de abajo pone euros ilustrativos en cada franja.",
             pts=[
-                ("Valor creado", "El valor que crea una empresa es lo que sus clientes estarían dispuestos a pagar por la oferta menos el mínimo que "
-                 "aceptarían sus proveedores de insumos, trabajo y capital. Solo se mueve con dos líneas: la diferenciación sube la disposición a pagar "
-                 "y la eficiencia en costes baja el coste. Una empresa puede crear mucho valor y no quedarse con nada, por eso la pregunta siguiente es "
-                 "siempre quién lo captura."),
-                ("Valor capturado", "El precio y el coste reparten el valor creado en tres partes: el cliente se queda la disposición a pagar menos el "
-                 "precio, la empresa se queda el precio menos el coste y los proveedores reciben el coste menos su propio mínimo. Quién se lleva más "
-                 "depende del poder de negociación, como en las cinco fuerzas: los clientes poderosos bajan el precio y los proveedores poderosos suben el "
-                 "coste. Las estrategias genéricas son las dos formas de ensanchar la parte de la empresa: subir la disposición a pagar o bajar "
-                 "el coste."),
-                ("Beneficio económico", "El beneficio contable no basta, porque el capital inmovilizado en el negocio tiene un coste: la rentabilidad que "
-                 "sus dueños podrían obtener en otra parte con un riesgo parecido. El beneficio económico es el beneficio después de impuestos menos el "
-                 "coste del capital por el capital empleado, y solo cuando es positivo la empresa crea valor para sus accionistas. Un negocio puede dar "
-                 "beneficios en la contabilidad y aun así destruir valor, y el precio que remunera el capital es la referencia honesta para juzgar si un "
-                 "negocio podría sostenerse."),
-                ("Encaje empresa-sector", "Los objetivos y valores, los recursos y capacidades y la estructura y sistemas de la empresa deben encajar con "
-                 "los clientes, competidores y proveedores de su sector. El encaje es lo que convierte el valor creado en valor que la empresa puede "
-                 "conservar en el tiempo: una empresa construida para un entorno pierde su ventaja cuando el entorno cambia o cuando sus propios "
-                 "objetivos se alejan de él. Un desajuste es un diagnóstico, y el remedio es cambiar la empresa o llevarla adonde encaje."),
+                ("Valor creado", "El valor que crea una empresa es lo que sus clientes pagarían por la oferta menos el mínimo que aceptarían sus "
+                                 "proveedores de insumos, trabajo y capital. La diferenciación sube la disposición a pagar y la eficiencia en costes "
+                                 "baja el coste. Una empresa puede crear mucho valor y no quedarse con nada, así que pregunta quién lo captura."),
+                ("Valor capturado", "El precio y el coste reparten el valor en tres: el cliente se queda la disposición a pagar menos el precio, la empresa "
+                                    "el precio menos el coste, los proveedores el coste menos su mínimo. El poder de negociación decide el reparto, como en "
+                                    "las cinco fuerzas. Las estrategias genéricas ensanchan la parte de la empresa."),
+                ("Beneficio económico", "El capital tiene un coste: la rentabilidad que sus dueños podrían obtener en otra parte con un riesgo parecido. El "
+                                        "beneficio económico es el beneficio después de impuestos menos el coste del capital por el capital empleado; solo si "
+                                        "es positivo la empresa crea valor. Un negocio puede dar beneficios contables y aun así destruir valor."),
+                ("Encaje empresa-sector", "Los objetivos y valores, los recursos y capacidades y la estructura y sistemas de la empresa deben encajar con los "
+                                          "clientes, competidores y proveedores de su sector. El encaje convierte el valor creado en valor conservado. Un "
+                                          "desajuste es un diagnóstico: cambiar la empresa o llevarla adonde encaje."),
             ],
-            how=["En un caso, pon cifras al value stick, disposición a pagar, precio, coste y mínimo del proveedor, y di quién se queda qué. Después "
-                 "calcula el beneficio económico con el capital y su coste, y cierra con el encaje: ¿casa la organización de la empresa con su sector y, "
-                 "si no, qué debe cambiar?"],
+            how=["Pon cifras al value stick (disposición a pagar, precio, coste, mínimo del proveedor) y di quién se queda qué. Calcula "
+                 "el beneficio económico y cierra con el encaje: ¿casa la empresa con su sector y, si no, qué debe cambiar?"],
             case=dict(name="El Bulli", ctx=[
-                "El Bulli es el caso más claro de una empresa que creó un valor enorme y no capturó nada. Los comensales habrían pagado mucho más que "
-                "el precio del menú: unos dos millones de peticiones competían por unas 8.000 plazas por temporada. Aun así, el restaurante perdía "
-                "dinero y se mantenía con los libros, las conferencias y la consultoría que salían de su reputación, y en 2011 cerró como restaurante "
-                "y se convirtió en fundación. Los euros de abajo son ilustrativos, elegidos para que se vea cada punto de la teoría: una disposición a "
-                "pagar de 1.000 €, un precio de 250 € y un coste de 300 € por comensal, un mínimo del proveedor de 200 € y 5 M€ de capital al 8%."]),
+                "El Bulli creó un valor enorme y no capturó nada. Los comensales habrían pagado mucho más que el precio del menú: unos "
+                "dos millones de peticiones competían por unas 8.000 plazas por temporada. Aun así, el restaurante perdía dinero, "
+                "sostenido por los libros, conferencias y consultoría que salían de su reputación, y en 2011 se convirtió en fundación. "
+                "Los euros de abajo son ilustrativos: disposición a pagar de 1.000 €, precio de 250 € y coste de 300 € por comensal, "
+                "mínimo del proveedor de 200 € y 5 M€ de capital al 8%."]),
             figs=[
                 dict(case=True, t="Valor capturado: El Bulli creaba 800 € por comensal y se quedaba −50 €", fig=B.ex_val_split("es"),
                      cap="El valor que crea un comensal, repartido entre comensales, proveedores y El Bulli (euros ilustrativos).",
@@ -431,41 +408,36 @@ CHAPTERS = [
             side=["Cada vuelta del ciclo termina en una decisión, perseverar o pivotar; la tabla de la derecha clasifica qué se está cambiando y cuánto."],
             cap="El ciclo crear-medir-aprender, la decisión de pivotar o perseverar y los tipos de innovación, dibujados sin empresa.",
             pts=[
-                ("Startup e hipótesis", "Una startup aún no sabe quiénes son sus clientes ni por qué pagarán, así que su plan es un conjunto de "
-                 "hipótesis, no de hechos. El método pide dos en particular: la hipótesis de valor (¿lo quieren los clientes?) y la hipótesis de "
-                 "crecimiento (¿cómo lo encontrarán los clientes nuevos?). El orden importa: primero se prueba la suposición que, si fuera falsa, "
-                 "acabaría con el negocio, porque cada euro gastado en construir encima de ella está en riesgo."),
-                ("Producto mínimo viable", "El MVP es el producto más barato que genera aprendizaje validado sobre la hipótesis más arriesgada. Puede "
-                 "ser un vídeo, una página de aterrizaje, un servicio hecho a mano detrás de una web o un prototipo; lo que lo hace viable es que pone a "
-                 "prueba la hipótesis, no que esté terminado. El error habitual es construir demasiado antes de la primera prueba, lo que convierte un "
-                 "experimento barato en un lanzamiento caro."),
-                ("Medir: métricas accionables", "Una prueba necesita una métrica que una causa y efecto y un umbral fijado antes de que lleguen los "
-                 "datos. Las métricas accionables, como la conversión por canal, el coste de adquirir un cliente o la retención por cohorte, le dicen "
-                 "al equipo qué cambiar; las métricas de vanidad, como las visitas totales o las altas acumuladas, solo suben y no enseñan nada. Un "
-                 "test A/B prueba dos versiones a la vez para poder atribuir la diferencia al cambio."),
-                ("Pivotar o perseverar", "Si el resultado supera el umbral, la startup persevera y prueba la siguiente hipótesis más arriesgada; si no, "
-                 "pivota. Un pivote es un cambio estructurado de un bloque del modelo de negocio, como el segmento de clientes, el canal, el modelo de "
-                 "ingresos o el producto, manteniendo la visión. No es empezar de nuevo: lo aprendido se queda, y solo se sustituye la hipótesis que falló."),
-                ("Innovación", "La innovación puede ser de producto, de proceso o de gestión, e incremental o radical. La innovación de producto domina "
-                 "al principio del ciclo de vida de un sector y la de proceso más tarde, cuando ya existe un diseño dominante. El Lean Startup "
-                 "es un método para gestionar la innovación de producto y de modelo de negocio en condiciones de incertidumbre, y también lo usan las "
-                 "empresas establecidas para negocios nuevos que su planificación habitual no sabe evaluar."),
-                ("Financiar la búsqueda", "La financiación sigue a las pruebas. En la primera etapa, los fundadores, la familia y los amigos, las "
-                 "aceleradoras y los business angels pagan la idea y las primeras pruebas; en la semilla y las primeras rondas, el capital riesgo paga "
-                 "cuando hay pruebas de demanda; las rondas de crecimiento y escala y, al final, una salida mediante venta o salida a bolsa llegan cuando "
-                 "el modelo funciona. Cada etapa capta más dinero con menos incertidumbre, y lo que la startup puede enseñar decide quién financiará la siguiente."),
+                ("Startup e hipótesis", "Una startup aún no sabe quiénes son sus clientes ni por qué pagarán, así que su plan es un conjunto de hipótesis: la "
+                                        "de valor (¿lo quieren los clientes?) y la de crecimiento (¿cómo lo encontrarán los nuevos?). Primero se prueba la "
+                                        "suposición que, si fuera falsa, acabaría con el negocio."),
+                ("Producto mínimo viable", "El MVP es el producto más barato que genera aprendizaje validado sobre la hipótesis más arriesgada: un vídeo, una "
+                                           "página de aterrizaje, un servicio hecho a mano o un prototipo. Es viable porque prueba la hipótesis, no porque esté "
+                                           "terminado."),
+                ("Medir: métricas accionables", "Una prueba necesita una métrica que una causa y efecto y un umbral fijado antes de que lleguen los datos. Las métricas "
+                                                "accionables (conversión por canal, coste de adquirir un cliente, retención por cohorte) dicen qué cambiar; las de "
+                                                "vanidad (visitas totales, altas acumuladas) solo suben. Un test A/B prueba dos versiones a la vez."),
+                ("Pivotar o perseverar", "Si el resultado supera el umbral, la startup persevera y prueba la siguiente hipótesis más arriesgada; si no, pivota. "
+                                         "Un pivote es un cambio estructurado de un bloque del modelo de negocio (segmento, canal, modelo de ingresos, producto) "
+                                         "manteniendo la visión."),
+                ("Innovación", "La innovación puede ser de producto, de proceso o de gestión, e incremental o radical. La de producto domina al "
+                               "principio del ciclo de vida de un sector, la de proceso después, cuando ya existe un diseño dominante."),
+                ("Financiar la búsqueda", "La financiación sigue a las pruebas. Fundadores, familia y amigos, aceleradoras y business angels pagan la idea; el "
+                                          "capital riesgo paga en semilla y primeras rondas cuando hay demanda probada; las rondas de crecimiento y escala, y "
+                                          "luego la salida por venta o salida a bolsa, llegan cuando el modelo funciona."),
             ],
-            how=["En un caso, nombra la hipótesis más arriesgada, diseña el MVP más barato que pueda demostrar que es falsa, elige una métrica "
-                 "accionable con un umbral fijado de antemano y di qué harías si falla: qué bloque del modelo de negocio pivotarías."],
+            how=["Nombra la hipótesis más arriesgada, diseña el MVP más barato que pueda refutarla, elige una métrica accionable con "
+                 "umbral fijado de antemano y di qué bloque pivotarías si falla."],
             case=dict(name="Dropbox", ctx=[
-                "Dropbox es la historia clásica del Lean Startup. Drew Houston y Arash Ferdowsi la fundaron en 2007, con la ayuda de la aceleradora Y "
-                "Combinator, para mantener los archivos sincronizados entre ordenadores. Una sincronización fiable era difícil y lenta de construir, "
-                "así que antes de terminarla Houston publicó un vídeo corto que mostraba cómo funcionaría el producto, y la lista de espera de la beta "
-                "saltó de unas 5.000 a 75.000 personas en una noche. Tras el lanzamiento, los anuncios en buscadores resultaron costar de 233 a 388 $ "
-                "por cliente ganado para un producto de 99 $ al año, así que Dropbox pasó a un programa de recomendación que daba espacio gratis extra "
-                "tanto a quien invitaba como al amigo que se daba de alta, y que subió las altas un 60% de forma permanente. Los usuarios registrados "
-                "pasaron de 100.000 en septiembre de 2008 a 4 millones en enero de 2010, y la empresa salió a bolsa en el Nasdaq en 2018. Las cifras "
-                "proceden de las charlas públicas de Houston; los umbrales de las diapositivas son ilustrativos."]),
+                "Dropbox es la historia clásica del Lean Startup. Drew Houston y Arash Ferdowsi la fundaron en 2007, con la ayuda de la "
+                "aceleradora Y Combinator, para mantener los archivos sincronizados entre ordenadores. Sincronizar de forma fiable era "
+                "lento de construir, así que antes de terminarlo Houston publicó un vídeo corto que mostraba cómo funcionaría, y la "
+                "lista de espera de la beta saltó de unas 5.000 a 75.000 personas en una noche. Tras el lanzamiento, los anuncios en "
+                "buscadores costaban de 233 a 388 $ por cliente para un producto de 99 $ al año, así que Dropbox pasó a un programa de "
+                "recomendación que daba espacio gratis extra a quien invitaba y al amigo, y que subió las altas un 60% de forma "
+                "permanente. Los usuarios registrados pasaron de 100.000 en septiembre de 2008 a 4 millones en enero de 2010, y salió a "
+                "bolsa en el Nasdaq en 2018. Las cifras proceden de las charlas públicas de Houston; los umbrales de las diapositivas "
+                "son ilustrativos."]),
             figs=[
                 dict(case=True, t="Producto mínimo viable: Dropbox probó la demanda con un vídeo", fig=B.ex_lean_mvp("es"),
                      cap="Lo que Dropbox aún no construyó, lo que construyó en su lugar, lo que eso probaba y la lista de espera frente a un umbral ilustrativo.",
@@ -505,35 +477,32 @@ CHAPTERS = [
             side=["Se lee de derecha a izquierda: quién paga y por qué, y después lo que hace falta para entregarlo. En naranja, los bloques que una startup sustituye por hipótesis."],
             cap="Los nueve bloques y la pregunta que responde cada uno, dibujados sin empresa.",
             pts=[
-                ("El lado del valor", "La mitad derecha parte de los segmentos de clientes, los grupos para los que la empresa crea valor y que pagan, y "
-                 "de la propuesta de valor, la necesidad que la empresa cubre a cada segmento y por qué ella y no un rival. Los canales y la relación "
-                 "con clientes dicen cómo se llega a cada segmento, cómo se le atiende y cómo se le retiene, y las fuentes de ingresos dicen por qué "
-                 "pagan los clientes, cómo y cuánto. Un negocio puede servir a más de un segmento; en una plataforma, dos segmentos se necesitan entre "
-                 "sí y cada uno necesita su propia propuesta."),
-                ("El lado de la eficiencia", "La mitad izquierda enumera lo que hace falta para entregar la propuesta: las actividades clave que la "
-                 "empresa debe hacer bien, los recursos clave que necesita, los socios clave que suministran o hacen parte del trabajo y la estructura de "
-                 "costes que resulta. Aquí se aplican la cadena de valor y la prueba VRIO: las actividades y recursos escasos y "
-                 "difíciles de copiar son donde vive la ventaja del modelo."),
-                ("Leer el lienzo", "El lienzo se lee como un sistema, no como nueve listas: las fuentes de ingresos deben superar la estructura de costes, "
-                 "y cada bloque debe apoyar la propuesta de valor. Su uso principal en un caso es la comparación: escribe dos modelos uno al lado del "
-                 "otro, y los bloques que difieren son los que explican la diferencia de resultados. Un lienzo que podría describir a cualquier empresa "
-                 "del sector todavía no ha encontrado lo que esta tiene de particular."),
-                ("El Lean Canvas", "El Lean Canvas de Ash Maurya mantiene los segmentos, la propuesta de valor (como propuesta única de valor), los "
-                 "canales, los costes y los ingresos, y cambia cuatro bloques para una startup que aún no conoce su modelo: el problema sustituye a los "
-                 "socios clave, la solución a las actividades clave, las métricas clave a los recursos clave y la ventaja injusta a la relación con "
-                 "clientes. Cada bloque es una hipótesis que se prueba con el ciclo crear-medir-aprender, y «ninguna todavía» es una respuesta honesta para la "
-                 "ventaja injusta al principio."),
+                ("El lado del valor", "La mitad derecha parte de los segmentos de clientes, los grupos para los que la empresa crea valor y que pagan, y de "
+                                      "la propuesta de valor, la necesidad que cubre a cada segmento y por qué ella y no un rival. Los canales y la relación "
+                                      "con clientes dicen cómo se llega a cada uno y se le retiene; las fuentes de ingresos, qué, cómo y cuánto pagan."),
+                ("El lado de la eficiencia", "La mitad izquierda enumera lo que hace falta para entregar la propuesta: actividades clave, recursos clave, socios "
+                                             "clave y la estructura de costes resultante. Aquí se aplican la cadena de valor y el VRIO: las actividades y recursos "
+                                             "escasos y difíciles de copiar sostienen la ventaja del modelo."),
+                ("Leer el lienzo", "El lienzo se lee como un sistema, no como nueve listas: las fuentes de ingresos deben superar la estructura de costes "
+                                   "y cada bloque debe apoyar la propuesta de valor. Su uso principal es comparar: los bloques que difieren entre dos "
+                                   "modelos explican la diferencia de resultados."),
+                ("El Lean Canvas", "El Lean Canvas de Ash Maurya mantiene los segmentos, la propuesta de valor, los canales, los costes y los ingresos, y "
+                                   "cambia cuatro bloques para una startup que aún no conoce su modelo: el problema sustituye a los socios clave, la "
+                                   "solución a las actividades clave, las métricas clave a los recursos clave y la ventaja injusta a la relación con "
+                                   "clientes. Cada bloque es una hipótesis para el ciclo crear-medir-aprender."),
             ],
-            how=["En un caso, llena los nueve bloques con hechos del caso y di después qué bloques sostienen la ventaja y cómo cubren los ingresos los "
-                 "costes. Para comparar dos modelos, escribe solo los bloques que difieren; para una startup, usa el Lean Canvas y nombra su bloque más arriesgado."],
+            how=["Llena los nueve bloques con hechos del caso y di qué bloques sostienen la ventaja y cómo cubren los ingresos los "
+                 "costes. Para comparar dos modelos, escribe solo los bloques que difieren; para una startup, usa el Lean Canvas y "
+                 "nombra su bloque más arriesgado."],
             case=dict(name="Airbnb", ctx=[
-                "Airbnb nació en 2007, cuando sus fundadores, apurados para pagar el alquiler, pusieron colchones hinchables en su piso de San "
-                "Francisco y los alquilaron a visitantes de un congreso de diseño con los hoteles llenos. En 2008 lanzaron AirBed & Breakfast, una web "
-                "para alquilar una cama o una habitación libre, que pasó a llamarse Airbnb en 2009 y creció hasta ser un mercado de millones de "
-                "viviendas en todo el mundo. Airbnb no es dueña de ninguna habitación: los anfitriones las anuncian, los huéspedes las reservan y Airbnb "
-                "cobra una tarifa de servicio por cada reserva, durante años dividida en torno a un 3% al anfitrión y un 14% al huésped, aunque las "
-                "tasas varían por mercado y la empresa ha ido pasando muchos anuncios a una tarifa única que paga el anfitrión. Los lienzos de abajo "
-                "están redactados a partir de esta historia pública, no sacados de documentos de Airbnb."]),
+                "Airbnb nació en 2007, cuando sus fundadores, apurados para pagar el alquiler, pusieron colchones hinchables en su piso "
+                "de San Francisco y los alquilaron a visitantes de un congreso de diseño con los hoteles llenos. En 2008 lanzaron "
+                "AirBed & Breakfast, una web para alquilar una cama o una habitación libre, que pasó a llamarse Airbnb en 2009 y creció "
+                "hasta ser un mercado de millones de viviendas en todo el mundo. Airbnb no es dueña de ninguna habitación: los "
+                "anfitriones las anuncian, los huéspedes las reservan y cobra una tarifa de servicio por reserva, durante años en torno "
+                "a un 3% al anfitrión y un 14% al huésped, aunque varía por mercado y muchos anuncios han pasado a una tarifa única que "
+                "paga el anfitrión. Los lienzos de abajo están redactados a partir de esta historia pública, no de documentos de "
+                "Airbnb."]),
             figs=[
                 dict(case=True, t="El lado del valor: Airbnb sirve a dos segmentos que se necesitan", fig=B.ex_bmc_platform("es"),
                      cap="El lado del valor de Airbnb a partir de información pública: dos segmentos, cada uno con su propuesta, unidos a través de la plataforma.",

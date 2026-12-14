@@ -139,47 +139,36 @@ CHAPTERS = [
                   "el bucle rojo lleva los resultados al análisis."],
             cap="El proceso estratégico con las herramientas de la asignatura en cada fase, dibujado sin empresa: el caso de abajo lo rellena.",
             pts=[
-                ("Misión y objetivos", "Por encima de las tres fases están la misión, la visión y los valores, que dicen para qué existe la "
-                 "empresa, y los objetivos, que convierten ese propósito en metas con una cifra y una fecha (2.1.1, 2.2.1). Son la vara de medir "
-                 "de todo lo que hay debajo: una opción que gana dinero pero traiciona la misión es una mala estrategia, y un objetivo que el "
-                 "análisis demuestra inalcanzable hay que reescribirlo antes de juzgar cualquier estrategia con él."),
-                ("Análisis", "El análisis pregunta dónde está la empresa. Fuera, lee el entorno general y el sector (PESTEL, cinco fuerzas, grupos "
-                 "estratégicos, unidad 3); dentro, busca qué hace mejor que sus rivales y qué le falta (cadena de valor, VRIO, carteras, unidad 4), "
-                 "con los números de la unidad 5 para medir ambas cosas. Termina en un DAFO (4.1.1), el puente hacia la fase siguiente, porque "
-                 "cruzar fortalezas y debilidades con oportunidades y amenazas produce las opciones entre las que elegir. Un análisis que enumera "
-                 "hechos sin decir qué significan para la decisión no ha terminado su trabajo."),
-                ("Formulación", "La formulación elige entre esas opciones: dónde compite la empresa y cómo crece (estrategia corporativa, "
-                 "unidades 7 y 9), cómo gana cada negocio a sus rivales (estrategia competitiva, unidad 6) y cómo ayudan la tecnología, la "
-                 "sostenibilidad y el talento (unidad 8). Una buena formulación elige una opción y renuncia a las demás, y se puede rastrear hasta "
-                 "el análisis: aprovecha una fortaleza, responde a una amenaza o cierra una carencia que reveló el DAFO. El paso 1.2.1 muestra los "
-                 "tres niveles en los que se toman estas decisiones."),
-                ("Implantación", "La implantación hace real la estrategia elegida mediante la estructura, las personas, los sistemas, la cultura y "
-                 "el liderazgo (unidad 10; las 7S en 10.2.1). Es donde fracasan la mayoría de las estrategias, porque una buena elección ejecutada "
-                 "por una organización pensada para la anterior da los mismos resultados que una mala elección. La matriz formulación × "
-                 "implantación (10.1.1) separa las dos causas, y la diferencia importa en un caso: una pide una estrategia nueva, la otra arreglar "
-                 "cómo se ejecuta la actual."),
-                ("Control", "El control compara lo ocurrido con lo que prometían los objetivos y devuelve la diferencia al inicio: un nuevo "
-                 "análisis y, si hace falta, una nueva formulación. Necesita indicadores fijados de antemano, financieros y no financieros, que es "
-                 "lo que ordena el cuadro de mando integral (10.7.1). El ciclo es lo que convierte la estrategia en un proceso y no en un plan "
-                 "escrito una vez: el entorno cambia, la empresa aprende y la estrategia se revisa."),
+                ("Misión y objetivos", "La misión, la visión y los valores dicen para qué existe la empresa; los objetivos lo convierten en metas con una "
+                                       "cifra y una fecha. Todo lo de debajo se juzga con ellos: una opción rentable que traiciona la misión es una mala "
+                                       "estrategia."),
+                ("Análisis", "El análisis pregunta dónde está la empresa: fuera, el entorno y el sector (PESTEL, cinco fuerzas, grupos "
+                             "estratégicos); dentro, qué hace mejor que sus rivales y qué le falta (cadena de valor, VRIO, carteras). Termina en un "
+                             "DAFO, cuyos cruces producen las opciones. Unos hechos sin lo que significan para la decisión aún no son un análisis."),
+                ("Formulación", "La formulación elige entre esas opciones: dónde competir y crecer (corporativa), cómo gana cada negocio (competitiva) "
+                                "y cómo ayudan la tecnología, la sostenibilidad y el talento. Una buena elige una opción, renuncia a las demás y se "
+                                "rastrea hasta el DAFO: aprovecha una fortaleza, responde a una amenaza o cierra una carencia."),
+                ("Implantación", "La implantación hace real la estrategia mediante la estructura, las personas, los sistemas, la cultura y el liderazgo "
+                                 "(las 7S). Aquí fracasan la mayoría de las estrategias: una buena elección ejecutada por una organización pensada para "
+                                 "la anterior rinde como una mala. La matriz formulación × implantación distingue las dos causas."),
+                ("Control", "El control compara los resultados con los objetivos y devuelve la diferencia al análisis. Necesita indicadores fijados "
+                            "de antemano, financieros y no financieros, como en el cuadro de mando integral. El ciclo convierte la estrategia en un "
+                            "proceso y no en un plan escrito una vez."),
             ],
-            how=["Para usar el marco en un caso, sitúa cada pregunta en su fase antes de responder: «¿qué tendencias importan?» es análisis, "
-                 "«¿qué debe hacer?» es formulación, «¿por qué no funciona el plan?» es implantación y control. La fase te dice qué herramientas "
-                 "abrir, qué puedes dar por hecho de preguntas anteriores y cómo debe terminar la respuesta: con un diagnóstico, una elección o una "
-                 "corrección."],
+            how=["Sitúa primero cada pregunta en su fase: «¿qué tendencias importan?» es análisis, «¿qué debe hacer?» es formulación, "
+                 "«¿por qué no funciona el plan?» es implantación y control. La fase te da las herramientas y el final: un diagnóstico, "
+                 "una elección o una corrección."],
             case=dict(name="LEGO", ctx=[
-                "LEGO, el fabricante danés del ladrillo de plástico, es de propiedad privada: hoy, un 75% pertenece a KIRKBI, la sociedad de la "
-                "familia fundadora Kirk Kristiansen, y un 25% a la Fundación LEGO. A comienzos de los años 2000 se había alejado mucho del ladrillo: "
-                "parques temáticos Legoland, videojuegos, ropa y líneas nuevas de juguetes que exigían miles de piezas nuevas, mientras los "
-                "videojuegos competían por el tiempo de los niños y los ladrillos compatibles más baratos competían en precio. En 2003 las ventas "
-                "cayeron más de un cuarto y la empresa perdió unos 1.400 millones de coronas danesas antes de impuestos; en 2004 perdió unos 1.900 "
-                "millones, el peor resultado de su historia. Ese año Jørgen Vig Knudstorp se convirtió en el primer consejero delegado ajeno a la "
-                "familia fundadora. Su plan puso primero la supervivencia y después el crecimiento: volver al ladrillo, vender o ceder en licencia "
-                "lo que quedaba fuera de él, reducir la complejidad y arreglar la cadena de suministro. LEGO volvió a tener beneficios en 2005 y en "
-                "2014, con el impulso de La LEGO película, sus ventas del semestre superaron a las de Mattel y fue el mayor fabricante de juguetes "
-                "del mundo. El caso muestra las tres fases funcionando: un diagnóstico, una elección entre opciones y la ejecución y el control que "
-                "la hicieron rentable. Las opciones de las diapositivas son una lectura del caso, no datos del caso, y la curva de beneficio es un "
-                "esbozo de su forma; las cifras rotuladas son datos públicos redondeados."]),
+                "LEGO, el fabricante danés del ladrillo, es de propiedad privada: un 75% es de KIRKBI, la sociedad de la familia "
+                "fundadora Kirk Kristiansen, y un 25% de la Fundación LEGO. A comienzos de los años 2000 se había ido hacia parques "
+                "Legoland, videojuegos, ropa y líneas de juguetes que exigían miles de piezas nuevas, mientras los videojuegos y los "
+                "ladrillos compatibles más baratos le quitaban clientes. En 2003 las ventas cayeron más de un cuarto y perdió unos "
+                "1.400 millones de coronas danesas antes de impuestos; en 2004 perdió unos 1.900 millones, el peor resultado de su "
+                "historia. Ese año Jørgen Vig Knudstorp fue el primer consejero delegado ajeno a la familia: primero sobrevivir y "
+                "después crecer; volver al ladrillo, vender o ceder en licencia el resto, reducir la complejidad y arreglar la cadena "
+                "de suministro. LEGO volvió a ganar dinero en 2005 y en 2014, con el impulso de La LEGO película, sus ventas del "
+                "semestre superaron a las de Mattel y fue el mayor fabricante de juguetes del mundo. Las opciones son una lectura del "
+                "caso; las cifras rotuladas son datos públicos redondeados."]),
             figs=[
                 dict(case=True, t="El proceso en LEGO: un diagnóstico, una elección, la ejecución y beneficios", fig=B.ex_lego_curve("es"),
                      cap="El proceso estratégico de LEGO de 2003 a 2014. La curva de beneficio es un esbozo ilustrativo de su forma; los puntos "
@@ -224,40 +213,32 @@ CHAPTERS = [
                   "de debajo y depende de él."],
             cap="Los tres niveles de la estrategia con la pregunta que responde cada uno, dibujados sin empresa: el caso de abajo los rellena.",
             pts=[
-                ("Estrategia corporativa", "El nivel corporativo mira la empresa como una cartera: en qué sectores y países está, si crecer, "
-                 "integrarse, diversificar o salir, y cómo se reparten el dinero y el talento entre los negocios. Sus herramientas son Ansoff y los "
-                 "métodos de crecimiento (7.1.1, 7.4.1), la integración vertical (7.2.1), la diversificación (7.3.1), las matrices de cartera "
-                 "(4.5.1, 4.6.1) y la estrategia internacional (unidad 9). Se decide arriba, y su prueba es si el conjunto vale más que los "
-                 "negocios por separado."),
-                ("Estrategia competitiva", "El nivel competitivo trabaja dentro de un negocio: cómo gana más que sus rivales, con un coste más bajo "
-                 "o con algo único por lo que el cliente paga, en todo el mercado o en un nicho (6.1.1). Sus herramientas son las estrategias "
-                 "genéricas de Porter, el reloj de Bowman y el océano azul (unidad 6), apoyadas en la cadena de valor y el VRIO (unidad 4). Como "
-                 "se fija negocio a negocio, un grupo con varios negocios puede llevar una estrategia competitiva distinta en cada uno, y no debe "
-                 "imponer una sola a todos."),
-                ("Estrategia funcional", "El nivel funcional convierte la forma de competir en lo que cada área hace cada día: qué fabrica "
-                 "operaciones y cómo, qué promete marketing, a quién contrata RR. HH. y cómo le paga, cómo lo financia todo finanzas. Las "
-                 "decisiones funcionales son donde la estrategia se hace visible y donde está la mayor parte de su coste. También son el primer "
-                 "sitio donde mirar cuando una estrategia que parece correcta sobre el papel no da resultados (7S, 10.2.1; control, 10.6.1)."),
-                ("Cómo encajan los niveles", "Cada nivel enmarca al de debajo y depende de él: la elección corporativa de un negocio fija el "
-                 "terreno, la estrategia competitiva fija en qué hay que ser excelente y las funciones deben cumplir exactamente eso. El encaje "
-                 "funciona en los dos sentidos. Una diferenciación ejecutada por funciones pensadas para el bajo coste fracasa, y un negocio cuyas "
-                 "funciones cumplen la estrategia con un coste que no recupera necesita una respuesta del nivel de arriba. En un caso, comprueba la "
-                 "cadena de arriba abajo."),
+                ("Estrategia corporativa", "El nivel corporativo mira la empresa como una cartera: en qué sectores y países, si crecer, integrarse, diversificar o "
+                                           "salir, y cómo se reparten el dinero y el talento. Herramientas: Ansoff, la integración, la diversificación, las "
+                                           "matrices de cartera y la estrategia internacional. Su prueba: ¿vale el conjunto más que los negocios por separado?"),
+                ("Estrategia competitiva", "El nivel competitivo trabaja dentro de un negocio: un coste más bajo o algo único por lo que el cliente paga, en todo "
+                                           "el mercado o en un nicho. Herramientas: las estrategias genéricas de Porter, el reloj de Bowman y el océano azul, "
+                                           "apoyadas en la cadena de valor y el VRIO. Cada negocio de un grupo puede competir de forma distinta."),
+                ("Estrategia funcional", "El nivel funcional convierte la forma de competir en el trabajo diario: qué fabrica operaciones, qué promete "
+                                         "marketing, a quién contrata RR. HH. y cómo le paga, cómo lo financia finanzas. Aquí la estrategia se hace visible y "
+                                         "cuesta dinero, y aquí, con las 7S, se mira primero cuando una estrategia que parece correcta no da resultados."),
+                ("Cómo encajan los niveles", "Cada nivel enmarca al de debajo: la elección corporativa fija el terreno, la estrategia competitiva fija en qué hay "
+                                             "que ser excelente y las funciones lo cumplen. Una diferenciación ejecutada por funciones pensadas para el bajo coste "
+                                             "fracasa. Comprueba la cadena de arriba abajo."),
             ],
-            how=["Para usar el marco, fíjate en el verbo de la pregunta: entrar, comprar, salir o crecer apuntan al nivel corporativo; competir, "
-                 "posicionarse o ganar, al competitivo; organizar, contratar, pagar o medir, al funcional. Responde en ese nivel con sus "
-                 "herramientas y comprueba en una línea que los niveles de arriba y de abajo son coherentes con tu respuesta."],
+            how=["Fíjate en el verbo: entrar, comprar, salir o crecer apuntan al nivel corporativo; competir, posicionarse o ganar, al "
+                 "competitivo; organizar, contratar, pagar o medir, al funcional. Responde en ese nivel y comprueba en una línea que los "
+                 "niveles de arriba y de abajo encajan."],
             case=dict(name="LEGO", ctx=[
-                "En 2004 LEGO era un grupo de negocios construidos alrededor del ladrillo: el negocio del juguete con sus muchos temas, algunos con "
-                "licencia (Star Wars desde 1999), cuatro parques temáticos Legoland, videojuegos, ropa y otros productos de marca. La recuperación "
-                "actuó en todos los niveles. En el corporativo, LEGO eligió qué negocios conservar: en 2005 vendió cerca del 70% de los parques "
-                "Legoland a Merlin Entertainments, propiedad del fondo Blackstone, cedió en licencia sus videojuegos a estudios externos y centró el "
-                "grupo en el ladrillo. En el de negocio, eligió cómo gana el negocio del juguete: un sistema de juego con un precio superior, en el "
-                "que cada ladrillo encaja con todos, renovado con temas con licencia, en lugar de una guerra de precios con las copias baratas. En el "
-                "funcional, operaciones redujo a la mitad el número de piezas únicas y arregló la cadena de suministro, tras una subcontratación a "
-                "Flextronics que se deshizo en 2008; marketing se volcó en los adultos aficionados y las comunidades en internet, más tarde con LEGO "
-                "Ideas, donde los aficionados proponen sets; y desarrollo de producto trabajó con costes objetivo. Las cifras son datos públicos "
-                "redondeados."]),
+                "En 2004 LEGO era un grupo construido alrededor del ladrillo: juguetes con muchos temas, algunos con licencia (Star "
+                "Wars desde 1999), cuatro parques Legoland, videojuegos, ropa y otros productos de marca. La recuperación actuó en "
+                "todos los niveles. Corporativo: en 2005 vendió cerca del 70% de los parques Legoland a Merlin Entertainments, "
+                "propiedad de Blackstone, cedió en licencia sus videojuegos y se centró en el ladrillo. Competitivo: un sistema de "
+                "juego de precio superior, en el que cada ladrillo encaja con todos, renovado con temas con licencia, en lugar de una "
+                "guerra de precios con las copias. Funcional: operaciones redujo a la mitad las piezas únicas y arregló la cadena de "
+                "suministro, tras una subcontratación a Flextronics que se deshizo en 2008; marketing se volcó en los adultos "
+                "aficionados y las comunidades en internet, más tarde LEGO Ideas; desarrollo de producto trabajó con costes objetivo. "
+                "Las cifras son datos públicos redondeados."]),
             figs=[
                 dict(case=True, t="Tres niveles en LEGO: fuera parques, ganar con el ladrillo, menos piezas", fig=B.ex_lego_levels("es"),
                      cap="LEGO desde 2004 en cada nivel de la estrategia, dibujado como cajas dentro de cajas: cada nivel trabaja dentro del marco "
@@ -300,33 +281,28 @@ CHAPTERS = [
                   "Derecha: cada argumento en tres pasos."],
             cap="La pirámide de la respuesta y los tres pasos de cada argumento, dibujados sin empresa: el caso de abajo los rellena.",
             pts=[
-                ("Primero la conclusión", "La primera frase responde a la pregunta tal como se hace, con una posición que el corrector pueda "
-                 "comprobar: no un tema, sino una afirmación que podría ser falsa. Escribirla primero te obliga a decidir antes de escribir y deja "
-                 "que el corrector lea cada párrafo posterior como apoyo. Si la pregunta tiene varias partes, cada parte lleva su conclusión, en el "
-                 "orden en que se pregunta."),
-                ("Argumentos de apoyo", "Los argumentos son las razones por las que la conclusión es cierta. No deben solaparse, para que cada uno "
-                 "aporte algo, y juntos deben bastar para sostener la conclusión. Dos o tres es el número justo: uno parece poco, cinco diluyen el "
-                 "más fuerte. Quédate con los que deciden la pregunta y deja fuera el resto: recorrer todas las herramientas puntúa como una "
-                 "lista de definiciones."),
-                ("Herramienta, dato, implicación", "Cada argumento se escribe en tres pasos: la herramienta de la asignatura y lo que dice; la "
-                 "evidencia del caso que la aplica, idealmente una cifra calculada con los anexos; y la implicación, el «por tanto…» que lo "
-                 "une a la conclusión. Una herramienta sin datos es una definición, unos datos sin herramienta son una descripción, y cualquiera de "
-                 "las dos sin implicación deja al corrector terminar el razonamiento."),
-                ("Recomendación", "La respuesta termina con lo que debe hacer la empresa: la acción, cómo se lleva a cabo, para cuándo y el "
-                 "indicador con su meta que mostrará que funciona. El indicador une la respuesta al control y hace la "
-                 "recomendación comprobable. Una recomendación que serviría para cualquier empresa («mejorar la calidad») puntúa poco; una que "
-                 "nombra la palanca, la fecha y la cifra puntúa entera."),
+                ("Primero la conclusión", "La primera frase responde a la pregunta tal como se hace, con una posición que el corrector pueda comprobar: una "
+                                          "afirmación que podría ser falsa, no un tema. Si la pregunta tiene varias partes, cada una lleva su conclusión, en el "
+                                          "orden en que se pregunta."),
+                ("Argumentos de apoyo", "Los argumentos son las razones por las que la conclusión se sostiene: sin solaparse y suficientes juntos. Dos o tres "
+                                        "es lo justo: uno parece poco, cinco diluyen el más fuerte. Recorrer todas las herramientas puntúa como una lista de "
+                                        "definiciones."),
+                ("Herramienta, dato, implicación", "Cada argumento tiene tres pasos: la herramienta de la asignatura; la evidencia del caso, idealmente una cifra "
+                                                   "calculada con los anexos; y la implicación, el «por tanto…» que vuelve a la conclusión. Una herramienta sin datos es "
+                                                   "una definición, y unos datos sin herramienta son una descripción."),
+                ("Recomendación", "Termina con lo que debe hacer la empresa: la acción, cómo, para cuándo y el indicador con su meta que mostrará que "
+                                  "funciona. «Mejorar la calidad» sirve para cualquier empresa y puntúa poco; la palanca, la fecha y la cifra puntúan "
+                                  "entera."),
             ],
-            how=["En el examen, escribe la frase de conclusión antes que nada, después un párrafo corto por argumento (herramienta, cifra del caso, "
-                 "por tanto…) y al final la recomendación. Dedica el tiempo que vale la pregunta: una de dos puntos merece el doble de palabras que "
-                 "una de uno."],
+            how=["Primero la frase de conclusión, después un párrafo corto por argumento (herramienta, cifra del caso, por tanto…) y al "
+                 "final la recomendación. Reparte las palabras por puntos: una pregunta de dos puntos merece el doble que una de uno."],
             case=dict(name="McDonald's", ctx=[
-                "La segunda pregunta de la asignatura sobre McDonald's es cómo está posicionado frente a sus principales competidores. El caso da "
-                "lo que la respuesta necesita: su fuerza tradicional (comida rápida, barata y homogénea de una red que compra a una escala que "
-                "ningún rival iguala), los rivales a cada lado (Burger King y Wendy's en comida rápida; Chipotle, Panera y hamburgueserías premium "
-                "como Shake Shack en fast casual) y las cifras que muestran qué falló: una carta de 121 productos, un autoservicio en coche casi un "
-                "minuto más lento que el de Wendy's, la peor satisfacción del cliente entre las grandes cadenas y menos visitas de jóvenes. Cinco "
-                "productos siguen haciendo cerca del 30% de sus ventas. La recomendación de abajo es una opción defendible, no la solución del caso."]),
+                "La segunda pregunta de la asignatura sobre McDonald's es cómo está posicionado frente a sus principales competidores. "
+                "El caso da su fuerza (comida rápida, barata y homogénea comprada a una escala que ningún rival iguala), los rivales a "
+                "cada lado (Burger King y Wendy's en comida rápida; Chipotle, Panera y Shake Shack en fast casual) y lo que falló: 121 "
+                "productos en la carta, un autoservicio en coche casi un minuto más lento que el de Wendy's, la peor satisfacción entre "
+                "las grandes cadenas y menos jóvenes. Cinco productos siguen haciendo cerca del 30% de sus ventas. La recomendación de "
+                "abajo es una opción defendible, no la solución del caso."]),
             figs=[
                 dict(case=True, t="La pirámide en prosa: la respuesta sobre McDonald's, con cada parte marcada",
                      fig=B.ex_mcd_answer("es"),

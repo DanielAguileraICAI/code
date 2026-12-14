@@ -476,42 +476,31 @@ CHAPTERS = [
             cap="The profit equation of an illustrative short-haul airline with the industry's typical figures: of 100 seats, 82.5 pay the costs, 3.5 "
                 "make the profit and 14 fly empty.",
             pts=[
-                ("A perishable seat", "The product is the seat-kilometre, one seat flown one kilometre, and it cannot be stored: a seat that takes off "
-                 "empty is revenue lost for ever, while the flight costs almost the same full or half-empty. This is why airlines manage revenue "
-                 "rather than set a price. Revenue management sells the same seat cheap months ahead and dear in the last days, trying to fill the "
-                 "aircraft at the highest average fare. Every business that sells perishable capacity, from hotels to trains and delivery networks "
-                 "(11.2.1), runs on the same logic."),
-                ("Revenue: yield and ancillaries", "Revenue is seats × load factor × yield × distance. The yield mixes fare classes, from the cheapest "
-                 "seat to business, with ancillaries: bags, seat choice, priority boarding and food, plus cargo in the hold and miles sold to card "
-                 "issuers. Unbundling the fare lets an airline show a low headline price on comparison sites, where buyers compare, and recover yield "
-                 "on extras they buy later one by one. Revenue per seat-km (RASK) is yield × load factor, and it is the number to set against CASK."),
-                ("Costs: 70% committed before take-off", "About 70% of the costs are fixed once the schedule is set: aircraft leases or "
-                 "depreciation, crews, slots, IT, insurance and marketing. The variable 30% is fuel, airport and navigation charges, maintenance per "
-                 "flight hour, catering, CO₂ allowances and commissions. Such a split means very high operating leverage (5.3.1): an extra passenger "
-                 "on a scheduled flight is almost pure profit and a missing one almost pure loss. Fuel, the largest variable line, is bought at world "
-                 "prices, so airlines hedge it months ahead to buy time when the oil price jumps (PESTEL, 3.2.1)."),
-                ("The break-even load factor", "CASK divided by yield is the share of seats that must be sold to cover every cost, the airline form of "
-                 "break-even (5.2.1). A typical short-haul airline with a CASK of 6.6 cents and a yield of 8.0 cents needs 82.5% of its seats and "
-                 "sells 86%, a cushion of 3.5 points: that is why net margins are only 3–5% and a few points of load factor or fuel decide the year. "
-                 "A high load factor proves nothing on its own, because a full plane sold at low yields can lose money; the actual load factor is "
-                 "always read against the break-even one."),
-                ("Why the industry earns little", "The five forces (3.3.1) explain the thin margins. Suppliers are strong: two aircraft makers, a few "
-                 "engine makers, airports with scarce slots, fuel at world prices and unionised pilots. Rivalry is intense because seats are "
-                 "identical, capacity comes in large steps and exit barriers are high, while leisure travellers compare fares and switch at no cost, "
-                 "and high-speed rail substitutes on short routes. An airline earns above the average only with a structural cost gap, the low-cost "
-                 "model of cost leadership (6.1.1), or with positions rivals cannot copy, such as slots at congested hubs."),
+                ("A perishable seat", "The product is the seat-kilometre, and it cannot be stored: an empty seat is revenue lost for ever, while the flight "
+                                      "costs almost the same full or half-empty. So airlines sell the same seat cheap months ahead and dear in the last days, "
+                                      "to fill the aircraft at the highest average fare."),
+                ("Revenue: yield and ancillaries", "Revenue is seats × load factor × yield × distance. Yield mixes fare classes with ancillaries (bags, seats, boarding, "
+                                                   "food), cargo and miles sold to card issuers. Revenue per seat-km (RASK) is yield × load factor, to set against CASK."),
+                ("Costs: 70% committed before take-off", "About 70% of costs are fixed once the schedule is set (leases, crews, slots, IT, insurance, marketing); the variable "
+                                                         "30% is fuel, airport charges, maintenance, catering, CO₂ allowances and commissions. Operating leverage is very high: "
+                                                         "an extra passenger is almost pure profit, a missing one pure loss. Fuel is hedged months ahead."),
+                ("The break-even load factor", "CASK / yield is the share of seats that must be sold to cover every cost, the airline break-even. With a CASK of 6.6 "
+                                               "cents and a yield of 8.0 cents, it needs 82.5% of seats and sells 86%, a cushion of 3.5 points: net margins are only "
+                                               "3–5%. Read the load factor against the break-even one; a full plane at low yields can lose money."),
+                ("Why the industry earns little", "Suppliers are strong (two aircraft makers, scarce slots, fuel at world prices, unionised pilots). Rivalry is intense: "
+                                                  "identical seats, high exit barriers, leisure travellers who switch at no cost, and high-speed rail on short routes. "
+                                                  "Only a structural cost gap (low-cost model) or positions rivals cannot copy, such as hub slots, earns above average."),
             ],
-            how=["In an airline case, write the profit equation first: the load factor against the break-even load factor, then yield and CASK one "
-                 "by one. Explain any change by the line it moves (a fuel shock raises CASK, a price war cuts the yield), quantify it with CASK / "
-                 "yield as in worked example 1, and only then name the strategy: cost leadership (6.1.1) or a merger for slots and network (7.5.1)."],
+            how=["Write the profit equation first: load factor against break-even, then yield and CASK. Explain any change by the line "
+                 "it moves (fuel raises CASK, a price war cuts yield), quantify it with CASK / yield as in worked example 1, then name "
+                 "the strategy: cost leadership or a merger."],
             case=dict(name="Ryanair", ctx=[
-                "Ryanair is Europe's largest airline by passengers, with about 200 million a year, and the clearest example of the low-cost model. "
-                "Since the early 1990s it has flown a fleet built almost entirely on the Boeing 737, with one cabin class and as many seats as the "
-                "aircraft allows. It turns its planes around in about 25 minutes, flies to secondary and regional airports that charge less, and sells "
-                "almost every ticket on its own website and app. The fare is low and everything else is paid for separately: bags, priority boarding, "
-                "reserved seats, food on board. In normal years its load factor is above 90%, well above the industry's, and it hedges most of its "
-                "fuel a year or more ahead. The case turns on one question: how an airline makes margins several times the industry's 3–5%. The "
-                "euros per seat and per passenger in the slides are rounded and illustrative, in the order of magnitude of its recent annual results."]),
+                "Ryanair is Europe's largest airline by passengers, about 200 million a year, and the clearest low-cost example. Since "
+                "the early 1990s it has flown almost only Boeing 737s, with one cabin class and as many seats as fit. It turns planes "
+                "around in about 25 minutes, uses cheaper secondary airports and sells almost every ticket on its own website and app. "
+                "The fare is low and the rest is paid separately: bags, priority boarding, seats, food. Its load factor is above 90% in "
+                "normal years and it hedges most fuel a year or more ahead. The case turns on how it makes margins several times the "
+                "industry's 3–5%. The euros in the slides are rounded and illustrative."]),
             figs=[
                 dict(case=True, t="Costs: Ryanair flies a seat for about 40% less than a network carrier", fig=B.air_cost("en"),
                      cap="The cost of one seat on a short-haul flight, a network carrier against Ryanair, and the four activities where the gap is "
@@ -555,45 +544,35 @@ CHAPTERS = [
             cap="The five legs of a parcel's journey with their typical share of the delivery cost (approximate), and the two business models that "
                 "earn from them, drawn without a company.",
             pts=[
-                ("Selling capacity", "A logistics firm sells the movement and storage of goods: transport by road, rail, air and sea, warehousing, "
-                 "e-commerce fulfilment and returns, customs clearance and whole contracts run for a shipper (3PL). Revenue is a price per parcel, "
-                 "pallet, container or contract times volume, but the cost is set by the capacity, which costs almost the same whether it is full or "
-                 "not. Like an airline seat (11.1.1), an empty slot in a truck or a hub is lost for good, so the business is less about the price than "
-                 "about filling what has already been paid for."),
-                ("Own the assets or organise them", "Asset-heavy carriers, integrators, postal operators and shipping lines own fleets, hubs and IT, "
-                 "and earn price × volume on a network that pays only when it is full. Asset-light forwarders and brokers own almost nothing: they buy "
-                 "that capacity, add know-how in routing and customs, and earn the spread between what the shipper pays and what the capacity costs. "
-                 "For a shipper the same choice is make or buy (7.2.1): run the logistics itself when the activity is specific to its promise, "
-                 "critical and large enough to fill the assets, and buy it from a third party when it is a commodity."),
-                ("Costs: utilisation is the profit", "About 70% of an asset-heavy carrier's costs are fixed: fleet, sorting hubs, warehouses, "
-                 "tracking IT and most of the labour; the variable 30% is fuel or electricity, tolls and packaging. Cost per parcel is therefore fixed "
-                 "cost / volume + variable cost: a truck half full costs 0.7 / 0.5 + 0.3 = 1.70 per parcel against 1.08 at 90%, about 1.6 times more. "
-                 "That is operating leverage (5.3.1), and it is why the industry lives on route optimisation, load planning and hub density. Capacity "
-                 "also comes in steps: volume that needs a new hub or more vans makes fixed costs jump, so a price cut to fill capacity is tested with "
-                 "break-even (5.2.1) on both sides of the step."),
-                ("The last mile", "Delivering to the door takes about 40–50% of the cost of a parcel, because each stop serves one address, drivers "
-                 "lose time between doors and a failed first attempt means a second trip. Its cost per parcel falls with density, the parcels a route "
-                 "delivers per hour: more volume per street, consolidated orders, and lockers and pick-up points that turn many doors into one stop. "
-                 "The KPIs are drops per route-hour, the first-attempt delivery rate and the cost per drop; the trends are e-commerce volumes with free "
-                 "returns, electric vans for low-emission zones and the rising cost of drivers."),
-                ("Why margins are thin", "The five forces (3.3.1) keep logistics a low-margin industry. Rivalry is high in fragmented road haulage and "
-                 "in services that shippers see as commodities and buy by tender; large shippers hold real power, because they can switch carriers or "
-                 "bring the work in-house; suppliers matter through fuel and, more and more, scarce drivers. Entry is easy with one van and very hard "
-                 "for an integrated network with hubs, aircraft, IT and customs licences, which is where scale protects the leaders. Shocks travel "
-                 "fast: a fuel spike or a closed shipping route (PESTEL, 3.2.1) moves the cost of the whole network at once."),
+                ("Selling capacity", "A logistics firm sells the movement and storage of goods: transport, warehousing, e-commerce fulfilment and returns, "
+                                     "customs clearance and whole contracts for a shipper (3PL). Capacity costs almost the same full or not, so, like an "
+                                     "airline seat, an empty slot in a truck or hub is lost for good: the business is filling what is already paid for."),
+                ("Own the assets or organise them", "Asset-heavy carriers, integrators, postal operators and shipping lines own fleets, hubs and IT and earn price × volume "
+                                                    "on a network that pays only when full. Asset-light forwarders and brokers buy capacity, add routing and customs "
+                                                    "know-how, and earn the spread. For a shipper it is make or buy: run it in-house when specific, critical and large "
+                                                    "enough to fill the assets; buy it when a commodity."),
+                ("Costs: utilisation is the profit", "About 70% of an asset-heavy carrier's costs are fixed (fleet, hubs, warehouses, IT, labour); the variable 30% is fuel "
+                                                     "or electricity, tolls and packaging. Cost per parcel = fixed / volume + variable: a truck half full costs 0.7 / 0.5 + "
+                                                     "0.3 = 1.70 per parcel against 1.08 at 90%, about 1.6 times more. Hence route optimisation, load planning and hub "
+                                                     "density. Capacity comes in steps, so test a price cut to fill it with break-even on both sides of the step."),
+                ("The last mile", "Delivering to the door takes about 40–50% of a parcel's cost: each stop serves one address and a failed first attempt "
+                                  "means a second trip. Cost per parcel falls with density, parcels per route-hour: consolidated orders, lockers, pick-up "
+                                  "points. KPIs: drops per route-hour, first-attempt delivery rate, cost per drop."),
+                ("Why margins are thin", "Rivalry is high in fragmented road haulage and in services bought by tender as commodities; large shippers can switch "
+                                         "carriers or go in-house; fuel and scarce drivers give suppliers weight. Entry is easy with one van and very hard for "
+                                         "an integrated network of hubs, aircraft, IT and customs licences, where scale protects the leaders."),
             ],
-            how=["In a logistics question, find first how full the assets are and which leg carries the cost, usually the last mile. Then decide make "
-                 "or buy with transaction costs (7.2.1), test any volume-for-price trade with break-even and the step in fixed costs (5.2.1), and use "
-                 "the operations template (12.6.1) when the question is where to put a warehouse."],
+            how=["Find how full the assets are and which leg carries the cost, usually the last mile. Then decide make or buy with "
+                 "transaction costs, test any volume-for-price trade with break-even and the fixed-cost step, and use the operations "
+                 "template for warehouse location."],
             case=dict(name="Amazon's delivery network", ctx=[
-                "Amazon began as an online retailer that handed its parcels to carriers and the postal service. In the 2010s, after carriers struggled "
-                "to cope with its peak volumes, it started building its own network: fulfilment centres that store, pick and pack, sort centres, "
-                "delivery stations, its own trailers and cargo aircraft (Amazon Air) and, since 2018, a Delivery Service Partner programme in which "
-                "small independent firms drive Amazon-branded vans on Amazon's routes. It added lockers and pick-up points, ordered 100,000 electric "
-                "vans from Rivian in 2019, and in 2023 split its US network into regions so that more orders ship from nearby buildings, travel fewer "
-                "kilometres and are handled fewer times. It also sells the network to the sellers on its marketplace, who pay it to store and deliver "
-                "their goods (Fulfillment by Amazon). The case turns on two questions of this chapter: which legs of the journey to own, and how to make "
-                "the last mile cheap. The euros in the slides are illustrative."]),
+                "Amazon began as an online retailer that handed its parcels to carriers and the postal service. In the 2010s, after "
+                "carriers struggled with its peak volumes, it built its own network: fulfilment, sort and delivery centres, trailers, "
+                "cargo aircraft (Amazon Air) and, since 2018, a Delivery Service Partner programme in which small independent firms "
+                "drive Amazon-branded vans. It added lockers and pick-up points, ordered 100,000 electric vans from Rivian in 2019, and "
+                "in 2023 split its US network into regions so orders ship from nearby buildings. It sells the network to marketplace "
+                "sellers too (Fulfillment by Amazon). The case turns on which legs to own and how to make the last mile cheap. The "
+                "euros in the slides are illustrative."]),
             figs=[
                 dict(case=True, t="Own the assets: Amazon took its delivery legs in-house, 2014–2023", fig=B.lg_make("en"),
                      cap="Amazon's moves into its own delivery network, year by year, and the legs of a parcel's journey it runs after each one "
@@ -632,46 +611,37 @@ CHAPTERS = [
             cap="Top: the spread between deposit and loan rates becomes net interest income. Bottom left: €100 of revenue of a typical retail bank, "
                 "down to profit. Bottom right: payments, a fee business that banks and card networks share.",
             pts=[
-                ("The spread: net interest income", "Deposits are the bank's raw material and its cheapest funding. NII is loans × loan rate − "
-                 "deposits × deposit rate, and its ratio to assets, the net interest margin (NIM), is the first KPI. In a typical retail bank NII is "
-                 "about 70% of revenue, so profit follows the interest-rate cycle: when central banks raise rates, loan rates, many of them floating, "
-                 "reprice faster than deposit rates and NII booms; when they cut, the spread narrows again. Lending more than the bank collects in "
-                 "deposits forces it to borrow in wholesale markets at higher rates, which is why the loan-to-deposit ratio matters as much as loan "
-                 "growth."),
-                ("Fees and payments", "The rest of the revenue is fees: cards, accounts, transfers, asset management and insurance sold in the "
-                 "branches. Fees do not depend on rates, so they cushion the cycle, and universal banks earn most of their revenue from them through "
-                 "wealth management, trading and investment banking. Payments are a business of their own: card networks lend nothing and take a small "
-                 "fee on each transaction, volume × take rate, the same formula as a platform (8.2.1), shared with the merchant's and the cardholder's "
-                 "banks (in the EU, interchange on consumer cards is capped at 0.2% for debit and 0.3% for credit)."),
-                ("Cost-to-income", "Operating costs over revenue, the cost-to-income ratio, measures efficiency: about 50% in a typical retail bank, "
-                 "and lower is better. Between 45% and 60% of a bank's costs are fixed, branches, staff, IT, compliance and security, so the ratio "
-                 "improves quickly with scale and with channels that cost less per customer, and worsens as soon as revenue falls. That operating "
-                 "leverage (5.3.1) explains the industry's two cost levers: closing branches as customers move to the mobile app, and mergers, whose "
-                 "main synergies are closing overlapping branches and joining IT systems (7.5.1)."),
-                ("Cost of risk and capital", "Some loans are never repaid, and the provisions set aside for them, the cost of risk, are a cost like "
-                 "any other, measured as a share of loans. A wider spread usually pays for riskier borrowers, so NII and credit losses must be read "
-                 "together: a market with high margins and high defaults can earn less than one with thin margins and safe loans. Because a bank lends "
-                 "many times its own funds, regulators require a minimum of capital (the CET1 ratio), and the result is judged by the return on equity "
-                 "against the cost of that equity (5.6.1), not by profit alone."),
-                ("The forces on a bank", "Rivalry is high in mortgages and deposits, products that customers compare on price and can switch from an "
-                 "app; it is lower in wealth management and corporate banking. A full bank is protected from entry by the licence, the capital and "
-                 "the trust it needs, but fintechs enter by unbundling one profitable piece, payments, foreign exchange or consumer credit, while "
-                 "big-tech wallets and buy-now-pay-later take the payment relationship. The central bank sets the cost of money for everyone (PESTEL, "
-                 "3.2.1), so a rate cut squeezes all banks at once and sends them to fees, costs or mergers."),
+                ("The spread: net interest income", "Deposits are the bank's raw material and cheapest funding. NII is loans × loan rate − deposits × deposit rate; its "
+                                                    "ratio to assets, the net interest margin (NIM), is the first KPI. NII is about 70% of a retail bank's revenue, so "
+                                                    "profit follows the rate cycle: when rates rise, loan rates reprice faster than deposit rates; when they fall, the "
+                                                    "spread narrows. Lending beyond deposits forces costlier wholesale funding, so watch the loan-to-deposit ratio."),
+                ("Fees and payments", "The rest is fees: cards, accounts, transfers, asset management, insurance. They do not depend on rates, so they "
+                                      "cushion the cycle. Card networks lend nothing and take a small fee per transaction, volume × take rate, shared with "
+                                      "the merchant's and cardholder's banks (EU interchange is capped at 0.2% for debit and 0.3% for credit)."),
+                ("Cost-to-income", "The cost-to-income ratio, operating costs over revenue, measures efficiency: about 50% in a typical retail bank. "
+                                   "Between 45% and 60% of costs are fixed (branches, staff, IT, compliance), so it improves with scale and worsens when "
+                                   "revenue drops. Hence the two cost levers: closing branches as customers move to the app, and mergers that join "
+                                   "branches and IT."),
+                ("Cost of risk and capital", "Some loans are never repaid; the provisions set aside, the cost of risk, are a share of loans. A wider spread usually "
+                                             "pays for riskier borrowers, so read NII and credit losses together. Regulators require minimum capital (the CET1 "
+                                             "ratio), and the result is judged by return on equity against the cost of equity, not by profit alone."),
+                ("The forces on a bank", "Rivalry is high in mortgages and deposits, compared on price and switched from an app; lower in wealth management and "
+                                         "corporate banking. Licence, capital and trust protect a full bank, but fintechs unbundle one profitable piece "
+                                         "(payments, foreign exchange, consumer credit), and big-tech wallets and buy-now-pay-later take the payment "
+                                         "relationship. A rate cut squeezes all banks and sends them to fees, costs or mergers."),
             ],
-            how=["In a banking case, build the profit from its parts: NII from loans, deposits and their rates, plus fees, minus operating costs "
-                 "(cost-to-income) and credit losses (cost of risk). Quantify any shock with that waterfall, as worked example 3 does for a rate cut, "
-                 "and only then choose the lever: fees (growth template, 12.4.1), costs (profitability, 12.3.1) or a merger for cost synergies (7.5.1, "
-                 "template 12.2.1)."],
+            how=["Build profit from its parts: NII, plus fees, minus operating costs (cost-to-income) and credit losses (cost of risk). "
+                 "Quantify any shock with that waterfall, as worked example 3 does for a rate cut, then choose the lever: fees, costs or "
+                 "a merger for cost synergies."],
             case=dict(name="BBVA", ctx=[
-                "BBVA is Spain's second-largest bank by assets and one of the most international Spanish banks. BBVA México, the largest bank in "
-                "Mexico, is its biggest source of profit, and it also owns Garanti BBVA in Turkey and banks in several South American countries. It was "
-                "one of the first large European banks to bet on digital banking, and today most of its retail sales come through the mobile app and "
-                "the web, which keeps its cost-to-income ratio around 40%, well below the typical retail bank's (approximate). In 2023 and 2024 it "
-                "reported record profits, as the European Central Bank's rate rises widened the spread on Spanish loans, many of them linked to "
-                "Euribor; the cuts that began in 2024 squeeze that spread back. The case turns on how the same bank earns so differently in Spain and "
-                "in Mexico. The figures in the slides are rounded or illustrative: approximate shares of its recent results, worked example 3's book "
-                "for the rate cut, and per-loan figures that only show the direction of the public data."]),
+                "BBVA is Spain's second-largest bank by assets and one of its most international. BBVA México, the largest bank in "
+                "Mexico, is its biggest source of profit; it also owns Garanti BBVA in Turkey and banks in several South American "
+                "countries. It bet early on digital banking: most retail sales come through the app and web, keeping its cost-to-income "
+                "ratio around 40%, well below a typical retail bank (approximate). In 2023 and 2024 it reported record profits as the "
+                "European Central Bank's rate rises widened the spread on Spanish loans, many linked to Euribor; the cuts that began in "
+                "2024 squeeze it back. The case turns on why the same bank earns so differently in Spain and Mexico. The figures in the "
+                "slides are rounded or illustrative: worked example 3's book for the rate cut, and per-loan figures that only show "
+                "direction."]),
             figs=[
                 dict(case=True, t="The spread: ECB rate cuts take a quarter off a Spanish book's profit", fig=B.bk_rates("en"),
                      cap="Worked example 3 as an illustrative Spanish loan book: loans reprice from 4.5% to 3.8% and deposits from 1.0% to 0.7%, with "
@@ -718,46 +688,38 @@ CHAPTERS = [
             cap="Left: the inverted production cycle of insurance. Right: where €100 of premium goes in a typical non-life insurer, a combined ratio of "
                 "95%, plus the investment income of the float.",
             pts=[
-                ("Paid first, pays later", "An insurer sells a promise: it collects the premium today and pays a claim only if, and when, the insured "
-                 "event happens. Pooling thousands of similar risks makes the total of claims predictable even when each one is not, the law of large "
-                 "numbers on which the business rests. This inverts the production cycle of most industries, where costs come before revenue: here "
-                 "the revenue arrives first and the cost is known only later, within a year or two in short-tail lines such as motor and home, over "
-                 "decades in long-tail ones such as liability or life."),
-                ("Pricing risk: the loss ratio", "The premium is set from the expected cost of claims, estimated with risk tables and past loss "
-                 "ratios, plus costs and a margin. The loss ratio, claims over premiums, is the core of the business, and it goes wrong in predictable "
-                 "ways: inflation in repair or medical costs that the old price did not foresee, catastrophes that climate change makes more frequent, "
-                 "and adverse selection, when the worst risks are the keenest buyers. Reinsurance passes part of the large risks to other insurers, at "
-                 "a price that rises after bad years."),
-                ("Running costs and distribution", "Running costs over premiums form the expense ratio. Between 55% and 70% of them are fixed, staff, "
-                 "claims adjusters, IT and call centres, so scale lowers the ratio; the variable part is mostly the commission paid to whoever sells "
-                 "the policy. Distribution decides who holds the customer: tied agents and own offices, brokers, bank branches (bancassurance) or "
-                 "direct online sales, each with a different cost and a different hold on renewals. Because rules, channels and claim costs differ by "
-                 "country, insurance is a textbook multidomestic business (9.2.1), usually entered by buying a local insurer or partnering with a bank "
-                 "(9.3.1)."),
-                ("The combined ratio and the float", "The combined ratio adds the loss and expense ratios: below 100% the insurer earns on "
-                 "underwriting, above it claims and costs exceed the premiums. On top, the float earns investment income until the claims are paid, "
-                 "which is why long-tail insurers can live with a combined ratio slightly above 100% and why higher interest rates lift insurers' "
-                 "profits. The two results must be kept apart, because underwriting is judged by the combined ratio alone. Regulators require capital "
-                 "to cover future claims (Solvency II in the EU), and the return is judged against it."),
-                ("Why price wars are dangerous", "Rivalry is high in motor and home, lines that renew every year and that customers compare on price "
-                 "sites; it is lower in complex commercial risks. Because claims are known only later, an insurer that cuts its prices looks profitable "
-                 "for a year and pays for it when the claims arrive. Power also sits with whoever controls distribution, agents, brokers and banks, and "
-                 "with the repair shops and hospitals that set claim costs, while entry needs capital, licences and trust, so insurtechs usually enter "
-                 "one niche backed by an established insurer. That is why the combined ratio is the first financial KPI of an insurer's Balanced "
-                 "Scorecard (10.7.1)."),
+                ("Paid first, pays later", "An insurer sells a promise: it collects the premium today and pays a claim only if the insured event happens. Pooling "
+                                           "thousands of similar risks makes total claims predictable, the law of large numbers. Revenue comes first and cost "
+                                           "later: within a year or two in short-tail lines (motor, home), over decades in long-tail ones (liability, life)."),
+                ("Pricing risk: the loss ratio", "The premium is the expected cost of claims, from risk tables and past loss ratios, plus costs and a margin. The loss "
+                                                 "ratio, claims over premiums, goes wrong in predictable ways: repair or medical inflation, climate catastrophes, and "
+                                                 "adverse selection, when the worst risks are the keenest buyers. Reinsurance passes large risks to other insurers, at a "
+                                                 "price that rises after bad years."),
+                ("Running costs and distribution", "Running costs over premiums form the expense ratio. Between 55% and 70% are fixed (staff, adjusters, IT, call "
+                                                   "centres), so scale lowers it; the variable part is mostly commission. Distribution decides who holds the customer: "
+                                                   "tied agents, brokers, bank branches (bancassurance) or direct online. Rules, channels and claim costs differ by "
+                                                   "country, so insurance is multidomestic, entered by buying a local insurer or partnering with a bank."),
+                ("The combined ratio and the float", "The combined ratio adds the loss and expense ratios: below 100% the insurer earns on underwriting, above it claims and "
+                                                     "costs exceed premiums. The float earns investment income until claims are paid, so long-tail insurers can live with "
+                                                     "slightly above 100% and higher interest rates lift profits. Underwriting is judged by the combined ratio alone. "
+                                                     "Regulators require capital to cover future claims (Solvency II in the EU)."),
+                ("Why price wars are dangerous", "Rivalry is high in motor and home, which renew yearly and are compared on price sites; lower in complex commercial "
+                                                 "risks. An insurer that cuts prices looks profitable for a year and pays when claims arrive. Power sits with "
+                                                 "distributors (agents, brokers, banks) and with the repair shops and hospitals that set claim costs; entry needs "
+                                                 "capital, licences and trust, so insurtechs enter one niche backed by an incumbent. The combined ratio is the first "
+                                                 "financial KPI of its Balanced Scorecard."),
             ],
-            how=["In an insurance case, split the result into its two engines: underwriting, judged by the combined ratio (loss ratio + expense "
-                 "ratio), and the investment income of the float. Quantify any shock on the combined ratio first, as worked example 2 does with a price "
-                 "war; for an international question treat insurance as multidomestic (9.2.1) and choose the entry mode and the controls country by "
-                 "country (9.3.1, 10.7.1)."],
+            how=["Split the result into underwriting, judged by the combined ratio (loss + expense ratio), and the float's investment "
+                 "income. Quantify any shock on the combined ratio first, as worked example 2 does with a price war; for international "
+                 "questions treat insurance as multidomestic, with entry mode and controls country by country."],
             case=dict(name="Mapfre", ctx=[
-                "Mapfre is Spain's largest insurer and a leader in motor and home insurance, and it is the course case for strategy in Latin America "
-                "(module 10). In Spain it sells through its own network of offices and agents and through bank alliances (bancassurance), and online "
-                "through Verti, its direct insurer; MAPFRE RE is its reinsurance arm. Latin America, with Brazil and Mexico among its largest markets, "
-                "brings a large share of its premiums, and every country has its own regulator, capital rules, distribution channels and claim costs. "
-                "In 2022–2023 repair-cost inflation pushed motor claims up across Spanish insurers, who raised their prices, while higher interest "
-                "rates lifted their investment income. The case turns on how an insurer keeps the combined ratio under 100% in many different "
-                "markets. The slides use worked example 2's figures as an illustrative Mapfre non-life book in one country."]),
+                "Mapfre is Spain's largest insurer and a leader in motor and home insurance, and the course case for strategy in Latin "
+                "America (module 10). In Spain it sells through its own offices and agents, bank alliances (bancassurance) and online "
+                "through Verti, its direct insurer; MAPFRE RE is its reinsurance arm. Latin America, with Brazil and Mexico among its "
+                "largest markets, brings a large share of premiums, and each country has its own regulator, capital rules, channels and "
+                "claim costs. In 2022–2023 repair-cost inflation pushed motor claims up, insurers raised prices, and higher interest "
+                "rates lifted investment income. The case turns on how an insurer keeps the combined ratio under 100% in many markets. "
+                "The slides use worked example 2's figures as an illustrative Mapfre non-life book in one country."]),
             figs=[
                 dict(case=True, t="Pricing risk: repair inflation takes the book to 100% until prices rise",
                      fig=B.ins_ratio("en"),
@@ -801,48 +763,41 @@ CHAPTERS = [
             cap="The three segments of oil and gas with their profit formula, how profit moves through a price cycle and their KPIs; below, the typical "
                 "cost structure of a refinery and the power chain from generation to retail. The energy transition reshapes all of them.",
             pts=[
-                ("Three businesses, three formulas", "Upstream earns (oil price − lifting cost) × barrels, minus the depreciation of the investment that "
-                 "found and developed the field; midstream earns a tariff × the volume it moves or stores; downstream earns the refining margin, the "
-                 "spread of products over crude, × the barrels it processes, plus the fuel margin of its service stations. The formulas explain why "
-                 "one oil-price shock has opposite effects: it lifts upstream at once, barely touches a pipeline and can squeeze a refiner whose crude "
-                 "rises faster than its products. An integrated group owns several segments that partly offset each other, which is one of the "
-                 "reasons to integrate vertically (7.2.1)."),
-                ("Upstream: a bet on the price", "Upstream is a price taker: crude and gas sell at world prices, so its only levers are cost and volume. "
-                 "Most of its money is spent before the first barrel, on seismic surveys, dry wells, drilling and platforms, and that investment is "
-                 "sunk. Two break-even prices follow. The cash break-even, the lifting cost, is the price below which it pays to shut the well; the "
-                 "full-cycle break-even, lifting cost plus investment per barrel, is the price below which no new field should be approved. Between "
-                 "the two the field keeps pumping but earns back nothing of its capital. New fields are judged by NPV under several price scenarios "
-                 "(5.4.1), and the reserve replacement ratio says whether the company is living off its past."),
-                ("Midstream and grids: paid for capacity", "Pipelines, storage terminals and electricity grids are infrastructure with very high fixed "
-                 "costs, long lives and the economics of a natural monopoly, so they are paid by tariffs: a regulated return on the asset base, or "
-                 "long take-or-pay contracts that pay whether the capacity is used or not. They earn on volume and on the rules, not on the commodity "
-                 "price, which gives them stable cash flows and low risk. Their exposure is political and legal (PESTEL, 3.2.1): a regulator that "
-                 "cuts the allowed return cuts their profit directly."),
-                ("Downstream: the refining margin", "Crude is about 85% of a refiner's costs, so revenue and cost both move with the oil price and the "
-                 "business lives on the spread between them. That refining margin is set by the supply and demand of products, diesel, gasoline and "
-                 "jet fuel, not by the crude price itself: it collapses when demand falls and soars when products are short. Most other costs are "
-                 "fixed, so each extra dollar of margin per barrel goes almost straight to profit across hundreds of thousands of barrels a day, "
-                 "operating leverage (5.3.1) on the margin rather than on volume. Utilisation and complexity, the ability to turn cheaper crude into "
-                 "more valuable products, decide which refiners earn most."),
-                ("Forces and the transition", "Producers are price takers in a commodity market, so they compete on cost, not on price; the owners of "
-                 "the resource, host governments and national oil companies, hold strong supplier power, and billions of capital with decades-long "
-                 "paybacks keep entrants out. The long-term threat is substitutes (3.3.1): renewables, electric cars and heat pumps cut oil demand, "
-                 "and EU carbon prices make every barrel dearer to burn. That is why energy cases are portfolio cases: refining and upstream as cash "
-                 "cows that fund renewable question marks (BCG, 4.5.1), related diversification into power (7.3.1) and the ESG pressure on the whole "
-                 "group (8.3.1)."),
+                ("Three businesses, three formulas", "Upstream earns (oil price − lifting cost) × barrels, minus depreciation of the investment; midstream a tariff × volume "
+                                                     "moved or stored; downstream the refining margin, the spread of products over crude, × barrels, plus fuel margin at "
+                                                     "service stations. So one oil-price shock has opposite effects: it lifts upstream, barely touches a pipeline and can "
+                                                     "squeeze a refiner. An integrated group's segments partly offset each other, a reason to integrate vertically."),
+                ("Upstream: a bet on the price", "Upstream is a price taker: crude and gas sell at world prices, so its levers are cost and volume. Most money is spent "
+                                                 "before the first barrel (seismic, dry wells, drilling, platforms) and is sunk. The cash break-even, the lifting cost, "
+                                                 "is the price below which it pays to shut the well; the full-cycle break-even, lifting cost plus investment per barrel, "
+                                                 "is the price below which no new field should be approved. In between, the field pumps but earns back none of its "
+                                                 "capital. Fields are judged by NPV under several price scenarios."),
+                ("Midstream and grids: paid for capacity", "Pipelines, storage terminals and grids have very high fixed costs, long lives and natural-monopoly economics, so they "
+                                                           "are paid by tariffs: a regulated return on the asset base, or take-or-pay contracts that pay whether capacity is used "
+                                                           "or not. They earn on volume and rules, not commodity price, so cash flows are stable. A regulator that cuts the "
+                                                           "allowed return cuts profit directly."),
+                ("Downstream: the refining margin", "Crude is about 85% of a refiner's costs, so revenue and cost both move with the oil price and the business lives on "
+                                                    "the spread. The refining margin is set by supply and demand of products (diesel, gasoline, jet fuel), not by crude: it "
+                                                    "collapses when demand falls and soars when products are short. Other costs are mostly fixed, so each extra dollar per "
+                                                    "barrel goes almost straight to profit. Utilisation and complexity, turning cheaper crude into more valuable products, "
+                                                    "decide who earns most."),
+                ("Forces and the transition", "Producers are price takers, so they compete on cost; resource owners (host governments, national oil companies) hold "
+                                              "strong supplier power, and billions of capital with decades-long paybacks keep entrants out. The long-term threat is "
+                                              "substitutes: renewables, electric cars, heat pumps and EU carbon prices. So energy cases are portfolio cases: refining "
+                                              "and upstream as cash cows funding renewable question marks (BCG), related diversification into power, ESG pressure."),
             ],
-            how=["In an energy case, name the segment and write its formula first: price, tariff or margin. Then move the variable the case gives "
-                 "(an oil-price shock, a swing in the refining margin, a cut in the regulated return), quantify it with the segment's break-even or "
-                 "with margin × throughput, and only then discuss the portfolio and the transition (BCG, 4.5.1; diversification, 7.3.1; ESG, 8.3.1)."],
+            how=["Name the segment and write its formula first: price, tariff or margin. Move the variable the case gives (oil-price "
+                 "shock, refining-margin swing, cut in the regulated return), quantify it with the segment's break-even or margin × "
+                 "throughput, then discuss portfolio and transition."],
             case=dict(name="Repsol", ctx=[
-                "Repsol is Spain's largest oil and gas group and an integrated one. It produces oil and gas in several countries, runs five refineries "
-                "in Spain (Cartagena, A Coruña, Bilbao through Petronor, Puertollano and Tarragona) with close to 0.9 million barrels a day of "
-                "capacity, and sells fuel through one of the largest service-station networks in the country. In 2019 it became the first oil company "
-                "to commit to net zero emissions by 2050, and since then it has grown its renewable power, its power and gas retail and its renewable "
-                "fuels, which it began producing from waste at Cartagena. In 2022 it sold 25% of its upstream business to the US fund EIG, and that "
-                "same year refining margins soared when the invasion of Ukraine left Europe short of diesel; Spain answered with a temporary windfall "
-                "tax on energy companies. The case turns on how a group with three profit formulas pays for its transition. The dollars per barrel in "
-                "the slides are illustrative, except the refining margins, which are approximate."]),
+                "Repsol is Spain's largest oil and gas group, and an integrated one. It produces oil and gas in several countries, runs "
+                "five refineries in Spain (Cartagena, A Coruña, Bilbao through Petronor, Puertollano and Tarragona) with close to 0.9 "
+                "million barrels a day of capacity, and sells fuel through one of the country's largest service-station networks. In "
+                "2019 it became the first oil company to commit to net zero emissions by 2050, and has since grown renewable power, "
+                "power and gas retail and renewable fuels made from waste at Cartagena. In 2022 it sold 25% of its upstream business to "
+                "the US fund EIG, and refining margins soared when the invasion of Ukraine left Europe short of diesel; Spain answered "
+                "with a temporary windfall tax. The case turns on how a group with three profit formulas pays for its transition. The "
+                "dollars per barrel in the slides are illustrative, except the refining margins, which are approximate."]),
             figs=[
                 dict(case=True, t="Three formulas: a barrel earns Repsol $30 upstream, $8 refining, $3 retail", fig=B.nrg_barrel("en"),
                      cap="One barrel through Repsol's chain with oil at $80: what each segment pays, spends and keeps (illustrative dollars per barrel).",
@@ -887,45 +842,40 @@ CHAPTERS = [
             cap="The industry hourglass, an illustrative profit pool per €100 of revenue and the typical split between fixed and variable costs, drawn "
                 "without a company.",
             pts=[
-                ("An hourglass industry", "Many Tier 2 suppliers of steel, chemicals and chips sell to fewer Tier 1 suppliers of complete systems, "
-                 "brakes, seats and electronics, who sell to a handful of carmakers; below them sit many dealers and millions of drivers and fleets. "
-                 "The carmaker keeps design, final assembly and the brand and buys most of the value of the car, so its purchasing power and its "
-                 "supplier relationships are a large part of its cost position. Power along the chain shifts: the chip shortage of 2021–2022 stopped "
-                 "plants and showed how strong a concentrated supplier can be (five forces, 3.3.1), and the battery gives cell makers the same leverage."),
-                ("Volume pays the plant and the platform", "Developing a model, tooling a plant and meeting safety and emission rules cost billions "
-                 "before the first sale, so 50–60% of the costs are fixed and the cost per car falls steeply with volume, economies of scale (6.2.1) "
-                 "in their purest form. Carmakers chase that scale by sharing platforms, common floors, axles, engines and electronics, across models "
-                 "and brands, so that one development bill is spread over millions of cars; it is also why the industry consolidates and allies "
-                 "(7.4.1, 7.5.1). The price of scale is rigidity: a platform or a plant built for one technology is hard to turn to the next."),
-                ("Plant utilisation decides the margin", "A car plant typically breaks even at about 75–80% of its capacity. Below that, its fixed "
-                 "costs are spread over too few cars and every car short of break-even costs its whole contribution: operating leverage (5.3.1) works "
-                 "in both directions. Exit barriers are high, because plants employ thousands, unions and governments resist closures and the "
-                 "machinery is dedicated, so capacity outlives demand and the industry carries chronic overcapacity. The answers are those of "
-                 "break-even (5.2.1) and restructuring (7.6.1): add volume, share the plant with other models or partners, or cut capacity so that "
-                 "the demand that is left fills it."),
-                ("The profit after the sale", "Each car sold opens ten years or more of spare parts, repairs and maintenance, and often a loan or a "
-                 "lease through the carmaker's own bank. These streams earn margins around 15% against a few per cent on the new car, so in the "
-                 "illustrative pool new cars bring 75% of revenue but less than half of the profit. Dealers, franchised or paid a commission in the "
-                 "newer agency model, own the relationship that feeds this pool. Electric cars need less maintenance, which shrinks it, while "
-                 "connected software opens a new one of updates and subscriptions."),
-                ("Forces and the electric shift", "Rivalry is high, with overcapacity, promotions and high exit barriers, and buyers compare and "
-                 "negotiate at the dealer or buy in fleets. Electrification lowers the entry barrier, because an electric car has fewer parts and no "
-                 "engine to master, and entrants with cheaper batteries press on price. The battery, a large share of an electric car's cost, becomes "
-                 "a make-or-buy question (vertical integration, 7.2.1) often solved with joint ventures (7.4.1). Why a region wins in cars is a Diamond "
-                 "question (3.4.1): supplier parks, skilled labour, demanding buyers and rivalry around the plants."),
+                ("An hourglass industry", "Many Tier 2 suppliers of steel, chemicals and chips sell to fewer Tier 1 suppliers of complete systems (brakes, seats, "
+                                          "electronics), who sell to a handful of carmakers; below them sit dealers and drivers. The carmaker keeps design, "
+                                          "assembly and brand and buys most of the car's value, so purchasing power is part of its cost position. Power shifts: "
+                                          "the chip shortage of 2021–2022 stopped plants, and the battery gives cell makers the same leverage."),
+                ("Volume pays the plant and the platform", "Developing a model, tooling a plant and meeting safety and emission rules cost billions before the first sale, so "
+                                                           "50–60% of costs are fixed and cost per car falls steeply with volume, economies of scale in their purest form. "
+                                                           "Carmakers share platforms (floors, axles, engines, electronics) across models and brands, and consolidate and ally. "
+                                                           "The price is rigidity: a platform built for one technology is hard to turn to the next."),
+                ("Plant utilisation decides the margin", "A car plant typically breaks even at about 75–80% of capacity. Below that, every car short of break-even costs its "
+                                                         "whole contribution: operating leverage works both ways. Exit barriers are high (jobs, unions, governments, dedicated "
+                                                         "machinery), so capacity outlives demand and overcapacity is chronic. Answers: add volume, share the plant with other "
+                                                         "models or partners, or cut capacity."),
+                ("The profit after the sale", "Each car sold opens ten years or more of spare parts, repairs, maintenance, and often a loan or lease through the "
+                                              "carmaker's own bank. These streams earn margins around 15% against a few per cent on the new car: in the illustrative "
+                                              "pool new cars bring 75% of revenue but less than half the profit. Dealers, franchised or on commission in the agency "
+                                              "model, own the relationship. Electric cars need less maintenance; connected software opens updates and subscriptions."),
+                ("Forces and the electric shift", "Rivalry is high (overcapacity, promotions, exit barriers) and buyers negotiate at the dealer or buy in fleets. "
+                                                  "Electrification lowers entry barriers: fewer parts, no engine to master, entrants with cheaper batteries pressing on "
+                                                  "price. The battery, a large share of an electric car's cost, is a make-or-buy question, often solved with joint "
+                                                  "ventures. Why a region wins in cars is a Diamond question: supplier parks, skilled labour, demanding buyers, local "
+                                                  "rivalry."),
             ],
-            how=["In a car case, start from the plant and the platform: utilisation against break-even, and the volume over which development is "
-                 "spread. Then look after the sale, at the profit pool of parts, service and finance, and only then at strategy: make or buy batteries "
-                 "(7.2.1), alliances (7.4.1), restructuring an under-used plant (7.6.1) or the regional cluster (3.4.1)."],
+            how=["Start from the plant and platform: utilisation against break-even, and the volume spreading development. Then the "
+                 "profit pool of parts, service and finance, then strategy: make or buy batteries, alliances, restructuring an "
+                 "under-used plant, or the regional cluster."],
             case=dict(name="Volkswagen Group", ctx=[
-                "Volkswagen Group is Europe's largest carmaker, with brands that range from Skoda, SEAT and Cupra to Volkswagen, Audi and Porsche. From "
-                "2012 it built most of its compact and mid-size cars on one shared platform, the MQB, so a Volkswagen Golf, an Audi A3, a SEAT León "
-                "and a Skoda Octavia share their floor and much of what lies under it; SEAT's Martorell plant near Barcelona builds the León and the "
-                "Cupra Formentor on it. Volkswagen Financial Services finances and leases a large part of the cars the group sells. The electric shift "
-                "has tested its scale: in China, where it was long the market leader, it lost ground to cheaper local electric brands; it is building "
-                "its own battery cells through PowerCo, with a plant in Sagunto (Valencia); and in December 2024 it agreed with its German unions to "
-                "cut about 35,000 jobs by 2030 and reduce the capacity of its German plants. The case turns on how a carmaker whose profit rests on "
-                "volume adjusts when the volume falls. The euros in the slides are illustrative."]),
+                "Volkswagen Group is Europe's largest carmaker, with brands from Skoda, SEAT and Cupra to Volkswagen, Audi and Porsche. "
+                "From 2012 it built most compact and mid-size cars on one shared platform, the MQB, so a Volkswagen Golf, Audi A3, SEAT "
+                "León and Skoda Octavia share their floor; SEAT's Martorell plant near Barcelona builds the León and Cupra Formentor on "
+                "it. Volkswagen Financial Services finances and leases a large part of its cars. The electric shift has tested its "
+                "scale: in China, where it long led, it lost ground to cheaper local electric brands; it builds its own battery cells "
+                "through PowerCo, with a plant in Sagunto (Valencia); and in December 2024 it agreed with its German unions to cut "
+                "about 35,000 jobs by 2030 and reduce German plant capacity. The case turns on how a carmaker whose profit rests on "
+                "volume adjusts when volume falls. The euros in the slides are illustrative."]),
             figs=[
                 dict(case=True, t="Volume pays the platform: Volkswagen spreads one bill over four brands",
                      fig=B.au_platform("en"),
@@ -965,42 +915,39 @@ CHAPTERS = [
             cap="A typical drug's timeline with the attrition at each stage, its illustrative annual cash flows and the industry's split between fixed "
                 "and variable costs.",
             pts=[
-                ("A long, risky pipeline", "Of about 10,000 molecules screened, a few hundred reach preclinical tests, about five enter clinical trials "
-                 "and one is approved. Phase I tests safety, Phase II efficacy and Phase III the effect on thousands of patients, and each phase has "
-                 "its own probability of success, lowest in Phase II. All of it is paid before any revenue, so a company needs a portfolio of projects "
-                 "at different stages, and the ADL matrix (4.7.1) suits it well, because every drug has a clear life cycle."),
-                ("Fixed costs and very high gross margins", "R&amp;D and trials, regulatory work, the sales force and certified plants make 70–80% of "
-                 "the costs fixed, while the variable cost of a dose, the active ingredient, packaging and distribution, is small. Once a drug is "
-                 "approved its gross margin is very high and every extra sale is almost pure contribution, the operating leverage of 5.3.1 at its most "
-                 "extreme. The same structure explains why large drug makers spend 15–20% of their sales on R&amp;D and why a few blockbusters carry "
-                 "the whole company."),
-                ("Patent life and the cliff", "A patent runs about 20 years from filing, but filing happens early in development, so a drug usually "
-                 "reaches the market with about ten years of protection left. When the patent expires, generic copies sold on price take most of the "
-                 "sales within a year: the patent cliff. Branded and generic makers are therefore two strategic groups with opposite models, "
-                 "innovation against cost. A company whose sales rest on a few drugs near expiry has a revenue gap that it must fill before the cliff, "
-                 "with launches, licences or acquisitions."),
-                ("Valuing the pipeline: risk-adjusted NPV", "A drug in development is not worth its sales if approved: it is worth those sales times "
-                 "its probability of success, minus the cost still to be spent. A Phase II drug with a 15% chance, €300m still to spend and a value "
-                 "of €2.5bn if approved is worth 0.15 × 2,500 − 300 = €75m (NPV, 5.4.1). The same logic decides the deals: licensing or co-developing "
-                 "shares the risk and the profit with a partner (alliances, 7.4.1), and buying a biotech buys its probabilities at a price (M&amp;A, "
-                 "7.5.1) that is only worth paying if the risk-adjusted sales justify it."),
-                ("Who sets the price", "Under patent, rivalry is about innovation, not price, and entry is hard: scale in R&amp;D, approvals and sales "
-                 "forces protect the incumbents, while biotech start-ups enter through science and then partner or sell. The strongest force is the "
-                 "buyer: in Europe national health systems act as single buyers that set prices and reimbursement, and in the United States insurers "
-                 "and benefit managers negotiate hard. Suppliers of active ingredients are concentrated in Asia, and the substitutes are other "
-                 "therapies and, after expiry, generics. Patients, payers and regulators make stakeholder management (2.3.1) part of the strategy."),
+                ("A long, risky pipeline", "Of about 10,000 molecules screened, a few hundred reach preclinical tests, about five enter clinical trials and one is "
+                                           "approved. Phase I tests safety, Phase II efficacy and Phase III the effect on thousands of patients, each with its own "
+                                           "probability of success, lowest in Phase II. All of it is paid before any revenue, so a company needs a portfolio of "
+                                           "projects at different stages, and the ADL matrix suits it."),
+                ("Fixed costs and very high gross margins", "R&amp;D and trials, regulatory work, the sales force and certified plants make 70–80% of costs fixed, while the "
+                                                            "variable cost of a dose is small. Once approved, a drug has a very high gross margin and every extra sale is almost "
+                                                            "pure contribution: operating leverage at its most extreme. Hence 15–20% of sales spent on R&amp;D, and a few "
+                                                            "blockbusters carrying the company."),
+                ("Patent life and the cliff", "A patent runs about 20 years from filing, but filing happens early, so a drug reaches the market with about ten years "
+                                              "of protection left. When it expires, generics sold on price take most of the sales within a year: the patent cliff. "
+                                              "Branded and generic makers are two strategic groups, innovation against cost. A company resting on a few drugs near "
+                                              "expiry must fill the gap with launches, licences or acquisitions."),
+                ("Valuing the pipeline: risk-adjusted NPV", "A drug in development is worth its sales if approved times its probability of success, minus the cost still to be "
+                                                            "spent. A Phase II drug with a 15% chance, €300m still to spend and €2.5bn value if approved is worth 0.15 × 2,500 − "
+                                                            "300 = €75m (NPV). Licensing or co-developing shares risk and profit; buying a biotech (M&amp;A) buys its "
+                                                            "probabilities, worth paying only if risk-adjusted sales justify it."),
+                ("Who sets the price", "Under patent, rivalry is about innovation, not price, and entry is hard: scale in R&amp;D, approvals and sales forces "
+                                       "protect incumbents, while biotech start-ups enter through science and then partner or sell. The strongest force is the "
+                                       "buyer: European national health systems set prices and reimbursement, and US insurers and benefit managers negotiate "
+                                       "hard. Substitutes are other therapies and, after expiry, generics."),
             ],
-            how=["In a pharma case, place each drug on its life: its phase and probability of success, or the patent years it has left. Value "
-                 "pipeline decisions with a risk-adjusted NPV (5.4.1), check whether a patent cliff opens a revenue gap, and only then choose how to "
-                 "fill it: develop, license or partner (7.4.1), or buy (7.5.1)."],
+            how=["Place each drug on its life: phase and probability of success, or patent years left. Value pipeline decisions with a "
+                 "risk-adjusted NPV, check whether a patent cliff opens a revenue gap, then choose how to fill it: develop, license or "
+                 "partner, or buy."],
             case=dict(name="Pfizer", ctx=[
-                "Pfizer is one of the world's largest pharmaceutical companies, and its recent history shows every stage of a drug's life. Lipitor, "
-                "the cholesterol drug it launched in 1997, became the best-selling drug in the world, with sales of about $13bn a year at its peak; "
-                "its US exclusivity ended at the end of 2011 and generics took most of its sales within a year. In 2020 Pfizer developed a COVID "
-                "vaccine with the German biotech BioNTech in under a year, sharing costs and profits, and with the vaccine and its Paxlovid pill its "
-                "revenue reached about $100bn in 2022 before falling to about $58bn in 2023 as demand faded. With several large drugs losing "
-                "exclusivity before 2030, it bought the cancer biotech Seagen for about $43bn in 2023. The case turns on how a company that lives on "
-                "patents keeps its revenue when they expire. The figures in the slides are approximate."]),
+                "Pfizer is one of the world's largest pharmaceutical companies, and its history shows every stage of a drug's life. "
+                "Lipitor, the cholesterol drug launched in 1997, became the world's best-selling drug, with about $13bn a year at its "
+                "peak; US exclusivity ended at the end of 2011 and generics took most of its sales within a year. In 2020 Pfizer "
+                "developed a COVID vaccine with the German biotech BioNTech in under a year, sharing costs and profits; with the "
+                "vaccine and its Paxlovid pill, revenue reached about $100bn in 2022 before falling to about $58bn in 2023. With "
+                "several large drugs losing exclusivity before 2030, it bought the cancer biotech Seagen for about $43bn in 2023. The "
+                "case turns on how a company that lives on patents keeps its revenue when they expire. The figures in the slides are "
+                "approximate."]),
             figs=[
                 dict(case=True, t="Patent cliff: Lipitor lost 60% of its sales in the first year of generics", fig=B.ph_lipitor("en"),
                      cap="Lipitor's worldwide sales before and after its US exclusivity ended in November 2011 (approximate).",
@@ -1043,45 +990,40 @@ CHAPTERS = [
             cap="The sales tree of one store; where €100 of sales typically go in a supermarket, a fashion store and a restaurant (approximate); and "
                 "the three ways to organise the business.",
             pts=[
-                ("The sales tree", "Sales per store are footfall × conversion × average ticket, and the chain's sales are that figure × the number of "
-                 "stores, plus online. The split matters because each branch has its own drivers: footfall depends on location, brand and opening "
-                 "hours, conversion on staff, stock on the shelf and queues, and the ticket on the basket, upselling and bundles. It is the revenue "
-                 "side of the profit tree (5.1.1). Growth must also be read in two parts: like-for-like sales in the same stores, the sign of a "
-                 "healthy concept, and sales from new stores, which can hide a concept in decline."),
-                ("Where each euro goes", "The product is the largest cost, and its share defines the format. A supermarket sells goods that cost about "
-                 "three quarters of the price; a fashion chain that designs its own collections keeps a gross margin above half; a restaurant spends "
-                 "about 30% on food and another 30% on staff, the prime cost that must stay under 60–65% of sales. Staff and rent are largely fixed "
-                 "for each store, so once a store is open its margin moves with its sales, the operating leverage of 5.3.1 at store level. A store "
-                 "pays its way when its contribution covers its rent and staff (break-even, 5.2.1), the test for opening or closing one."),
-                ("Margin × speed: the KPIs", "A thin margin is not a weak business if the stock turns fast. The profit earned on the stock a retailer "
-                 "holds is its margin on each euro times the number of times that stock is sold in a year, so a supermarket that keeps a few cents per "
-                 "euro can earn as much on its capital as a fashion chain that keeps twelve. The KPIs follow from this: like-for-like sales, sales per "
-                 "square metre, gross margin and markdowns, stock turns, waste in fresh food, and rent as a share of sales. And because shoppers pay at "
-                 "the till while suppliers are paid weeks later, a fast-turning retailer runs on negative working capital: its suppliers fund the "
-                 "shelves."),
-                ("Own stores, franchise or marketplace", "With own stores the chain keeps the whole store margin and carries the "
-                 "rent, the staff and the stock. A franchise splits it: the franchisee invests in and runs the store, and the franchisor earns a royalty "
-                 "on sales plus rent or fees, a smaller but steadier income on far less capital, which is also why franchising is an entry mode abroad "
-                 "(9.3.1). A marketplace sells other sellers' goods for a commission and logistics fees and holds no stock, the platform model of "
-                 "8.2.1. The choice decides who carries the risk, and hides the chapter's trap: a franchisor's revenue is not the network's sales."),
-                ("Thin margins and the ways out", "The five forces (3.3.1) press on every format. Rivalry is intense in fragmented "
-                 "markets with constant promotions, shoppers compare prices on every street and online at no switching cost, and substitutes keep "
-                 "coming: online shops, cooking at home, second-hand clothes. Landlords of prime sites and delivery apps hold real supplier power. A "
-                 "retailer earns above the average with a cost gap built across its value chain (4.2.1), with sourcing, logistics and stores run for "
-                 "cost, or with a differentiation shoppers pay for (6.1.1), such as fast fashion or the experience of a place; either must rest on "
-                 "resources rivals cannot copy quickly (VRIO, 4.3.1)."),
+                ("The sales tree", "Sales per store are footfall × conversion × average ticket; chain sales are that × number of stores, plus online. "
+                                   "Footfall depends on location, brand and hours, conversion on staff, stock and queues, ticket on basket and upselling. "
+                                   "Read growth in two parts: like-for-like sales, the sign of a healthy concept, and sales from new stores, which can "
+                                   "hide a concept in decline."),
+                ("Where each euro goes", "The product is the largest cost, and its share defines the format. A supermarket's goods cost about three quarters of "
+                                         "the price; a fashion chain designing its own collections keeps a gross margin above half; a restaurant spends about "
+                                         "30% on food and 30% on staff, the prime cost that must stay under 60–65% of sales. Staff and rent are largely fixed "
+                                         "per store, so margin moves with sales. A store pays its way when its contribution covers rent and staff (break-even)."),
+                ("Margin × speed: the KPIs", "A thin margin is not a weak business if stock turns fast: profit on stock is margin per euro times the times it is "
+                                             "sold in a year, so a supermarket keeping a few cents per euro can earn as much on capital as a fashion chain keeping "
+                                             "twelve. KPIs: like-for-like sales, sales per square metre, gross margin and markdowns, stock turns, fresh-food waste, "
+                                             "rent as a share of sales. Shoppers pay at the till while suppliers are paid weeks later, so a fast-turning retailer "
+                                             "runs on negative working capital."),
+                ("Own stores, franchise or marketplace", "With own stores the chain keeps the whole margin and carries rent, staff and stock. A franchise splits it: the "
+                                                         "franchisee invests and runs the store, and the franchisor earns a royalty on sales plus rent or fees, smaller but "
+                                                         "steadier income on far less capital, also an entry mode abroad. A marketplace sells others' goods for a commission and "
+                                                         "logistics fees, with no stock. The trap: a franchisor's revenue is not the network's sales."),
+                ("Thin margins and the ways out", "Rivalry is intense in fragmented markets with constant promotions, shoppers compare prices at no switching cost, and "
+                                                  "substitutes keep coming: online shops, cooking at home, second-hand clothes. Landlords of prime sites and delivery "
+                                                  "apps hold supplier power. A retailer earns above average with a cost gap across its value chain or a differentiation "
+                                                  "shoppers pay for (fast fashion, the experience of a place), resting on resources rivals cannot copy quickly (VRIO)."),
             ],
-            how=["In a retail or restaurant case, start with the sales tree and say which branch moved (footfall, conversion or ticket) and whether "
-                 "growth is like-for-like or from new stores. Then place the format's cost structure, check the store's break-even and its stock turns, "
-                 "and say who keeps the margin, own stores, franchise or marketplace, before proposing a strategy."],
+            how=["Start with the sales tree: which branch moved (footfall, conversion or ticket), and is growth like-for-like or from "
+                 "new stores? Then place the format's cost structure, check break-even and stock turns, and say who keeps the margin "
+                 "(own stores, franchise or marketplace) before proposing a strategy."],
             case=dict(name="Mercadona", ctx=[
-                "Mercadona is Spain's largest supermarket chain, with about 1,600 stores in Spain, a network in Portugal since 2019 and roughly a "
-                "quarter of Spanish grocery sales. In 1993 it dropped promotions for a policy of everyday low prices, “Siempre Precios Bajos”, and it "
-                "fills a large share of its shelves with its own brands, such as Hacendado, Deliplus and Bosque Verde, made by long-term suppliers it "
-                "calls “totaler”. It carries a narrower assortment than its rivals, employs more than 100,000 people on permanent contracts and serves "
-                "online orders from dedicated warehouses, the “colmenas”. With sales of close to €40bn a year, it keeps a net margin of only a few "
-                "percent. The case turns on how a retailer that keeps a few cents of each euro builds such a large and steady profit. The figures per "
-                "store, per €100 and per stock turn in the slides are rounded and illustrative."]),
+                "Mercadona is Spain's largest supermarket chain, with about 1,600 stores in Spain, a network in Portugal since 2019 and "
+                "roughly a quarter of Spanish grocery sales. In 1993 it dropped promotions for everyday low prices, “Siempre Precios "
+                "Bajos”, and fills much of its shelves with own brands such as Hacendado, Deliplus and Bosque Verde, made by long-term "
+                "suppliers it calls “totaler”. It carries a narrower assortment than rivals, employs more than 100,000 people on "
+                "permanent contracts and serves online orders from dedicated warehouses, the “colmenas”. With sales of close to €40bn a "
+                "year, it keeps a net margin of only a few percent. The case turns on how a retailer that keeps a few cents of each "
+                "euro builds such a large and steady profit. The figures per store, per €100 and per stock turn in the slides are "
+                "rounded and illustrative."]),
             figs=[
                 dict(case=True, t="Sales tree: almost every Mercadona visitor buys, so it grows on visits", fig=B.rt_tree("en"),
                      cap="An illustrative fashion store and Mercadona store, from visitors to buyers to sales a day, and what one more point of "
@@ -1125,38 +1067,37 @@ CHAPTERS = [
             cap="Press, streaming and a delivery platform side by side: the money flows, a typical cost structure (approximate) and the main KPIs; "
                 "the platform figures are per order and illustrative.",
             pts=[
-                ("A fixed cost spread over the audience", "A newsroom, a film or a platform's software costs the same whether ten thousand or ten "
-                 "million people use it, and serving one more costs almost nothing. Average cost therefore falls with every new reader, member or "
-                 "order, and the largest player can spend more on content and still charge less per head: economies of scale that push these markets "
-                 "towards a few leaders, which is why relative share matters (BCG, 4.5.1). The other side is operating leverage (5.3.1): when the "
-                 "audience shrinks the fixed cost stays, and losses mount fast."),
-                ("Who pays: three revenue models", "The press sells readers to advertisers: circulation sets the price of the space, the cover price "
-                 "is often below the variable cost to buy volume, and the copy perishes overnight. Streaming charges subscribers a monthly fee, so "
-                 "revenue is subscribers × ARPU, and a subscriber can leave with one click. A platform charges both sides, a commission to the seller "
-                 "and a fee to the buyer, and keeps only its take rate of the gross value that passes through it (8.2.1). Many firms now mix the "
-                 "models, adding advertising to subscriptions or subscriptions to news, because a second payer lowers the price the first one sees."),
-                ("The KPIs that decide", "In subscription the equation is subscribers × ARPU, minus churn: the share that leaves each month is the leak "
-                 "that new content and new subscribers must refill, and the cost of acquiring a subscriber must stay below its lifetime value (5.5.1). "
-                 "Content spend over revenue shows how far the fixed cost has been diluted. In the press the numbers are paid circulation, digital "
-                 "subscribers and advertising yield; in a platform, orders, gross merchandise value, take rate and contribution per order, the unit "
-                 "economics that show whether growth earns or burns money (worked example 4)."),
-                ("Forces and threats", "The five forces (3.3.1) explain why few media firms earn well. Rivals fight for the same hours of attention, "
-                 "buyers cancel or switch apps at no cost, and suppliers with must-have content, studios and sports leagues, capture much of the value; "
-                 "free substitutes, social media, video platforms and games, cap the price. Entry is cheap for a website and very expensive for a "
-                 "global content library or a city-by-city delivery network protected by network effects. Technology keeps redrawing the industry, "
-                 "which is why press cases are about strategy in decline (life cycle, 6.6.1) and streaming cases about digital business models (8.1.1)."),
+                ("A fixed cost spread over the audience", "A newsroom, a film or a platform's software costs the same whether ten thousand or ten million people use it, and one "
+                                                          "more costs almost nothing. Average cost falls with every new reader or member, so the largest player can spend more on "
+                                                          "content and charge less per head: scale pushes these markets towards a few leaders, hence relative share (BCG). The "
+                                                          "flip side is operating leverage: when the audience shrinks, the fixed cost stays."),
+                ("Who pays: three revenue models", "The press sells readers to advertisers: circulation sets the price of the space, the cover price is often below "
+                                                   "variable cost, and the copy perishes overnight. Streaming charges a monthly fee, so revenue is subscribers × ARPU, and "
+                                                   "a subscriber leaves with one click. A platform charges both sides and keeps only its take rate of the gross value "
+                                                   "passing through. Many firms mix models, because a second payer lowers the price the first sees."),
+                ("The KPIs that decide", "In subscription the equation is subscribers × ARPU, minus churn, the monthly leak that new content and subscribers "
+                                         "must refill; acquisition cost must stay below lifetime value. Content spend over revenue shows how far fixed cost is "
+                                         "diluted. Press: paid circulation, digital subscribers, advertising yield. Platform: orders, gross merchandise value, "
+                                         "take rate and contribution per order, the unit economics that show whether growth earns or burns money (worked example "
+                                         "4)."),
+                ("Forces and threats", "Rivals fight for the same hours of attention, buyers cancel or switch apps at no cost, suppliers with must-have "
+                                       "content (studios, sports leagues) capture much of the value, and free substitutes (social media, video, games) cap the "
+                                       "price. Entry is cheap for a website and very expensive for a global content library or a delivery network protected by "
+                                       "network effects. Press cases are about strategy in decline (life cycle), streaming cases about digital business "
+                                       "models."),
             ],
-            how=["In a media case, say first who pays and write the revenue formula: audience × advertising yield, subscribers × ARPU, or orders × "
-                 "take rate. Then set the fixed cost against the scale it is spread over, and judge growth by its unit economics (5.5.1): churn against "
-                 "acquisition cost in a subscription, contribution per order in a platform."],
+            how=["Say first who pays and write the revenue formula: audience × advertising yield, subscribers × ARPU, or orders × take "
+                 "rate. Then set fixed cost against the scale spreading it, and judge growth by unit economics: churn against "
+                 "acquisition cost, or contribution per order."],
             case=dict(name="Netflix", ctx=[
-                "Netflix, the course case for digital business models (M6), was founded in 1997 to rent DVDs by post, started streaming in 2007 and "
-                "launched its first major original series, House of Cards, in 2013. It now streams in almost every country and had more than 300 "
-                "million paid memberships at the end of 2024. It spends about $17bn a year in cash on content, from global hits to local productions "
-                "such as the Spanish Money Heist (La casa de papel), and has added an ad-supported plan (November 2022), a charge for accounts shared "
-                "outside the household (from 2023) and live events. From 2025 it stopped reporting its number of members and asked to be judged on "
-                "revenue and operating margin. The case turns on a fixed-cost model: what happens to profit when a content bill that stops growing is "
-                "spread over more and more members. The figures in the slides are rounded from its annual reports and approximate."]),
+                "Netflix, the course case for digital business models (M6), was founded in 1997 to rent DVDs by post, started streaming "
+                "in 2007 and launched its first major original series, House of Cards, in 2013. It streams in almost every country and "
+                "had more than 300 million paid memberships at the end of 2024. It spends about $17bn a year in cash on content, from "
+                "global hits to local productions such as the Spanish Money Heist (La casa de papel), and has added an ad-supported "
+                "plan (November 2022), a charge for accounts shared outside the household (from 2023) and live events. From 2025 it "
+                "stopped reporting members and asked to be judged on revenue and operating margin. The case turns on a fixed-cost "
+                "model: what happens to profit when a content bill that stops growing is spread over more members. The figures in the "
+                "slides are rounded and approximate."]),
             figs=[
                 dict(case=True, t="A fixed cost: Netflix's content bill fell from 70% to 45% of revenue", fig=B.md_scale("en"),
                      cap="Netflix's revenue and content cash spend in 2019, 2021 and 2024, and what they mean per member (approximate, rounded from "
@@ -1195,49 +1136,44 @@ CHAPTERS = [
             cap="The value system of an industrial maker that sells through professionals and its typical cost structure per €100 of sales, drawn "
                 "without a company: the case below fills it in.",
             pts=[
-                ("Who buys: the channel chooses the brand", "In a B2B2C chain the end customer buys comfort, safety or a lower bill and relies on a "
-                 "professional to choose the equipment. Distributors hold stock and give credit; installers recommend the brand, fit it and answer for "
-                 "it when it fails, so their trust decides what gets sold. This changes how every tool of the course is applied: in the five forces "
-                 "(3.3.1) buyer power is measured at the distributors and installers, in the customer perspective of the Balanced Scorecard (10.7.1) "
-                 "their satisfaction is the indicator, and the marketing budget goes to training and loyalty programmes for professionals rather than "
-                 "to consumer advertising."),
-                ("Revenue: units, then the installed base", "Revenue starts with units sold to distributors and installers at a price that must leave "
-                 "each of them a margin, so the maker's price is set backwards from the installed price the end customer accepts. Spare parts, warranty "
-                 "and paid service, maintenance contracts and training follow for the life of each unit, and they earn higher margins than the unit "
-                 "itself. Selling service on the installed base, often called servitisation, makes revenue steadier and ties the installer to the "
-                 "brand, because the maker that supports him best is the one he keeps recommending."),
-                ("Costs: a buyer of components", "Purchased components and materials take about 55% of sales, direct labour about 10% and "
-                 "logistics and warranty about 5%, so roughly 70% of the cost moves with each unit; plant overheads, R&amp;D and the sales and installer "
-                 "programme add about 20% of fixed cost and leave a margin near 10%. With so much variable cost, operating leverage (5.3.1) is moderate, "
-                 "but price becomes a dangerous lever: each euro of discount comes straight out of a contribution of about 30%. A 20% price cut leaves a "
-                 "third of the contribution per unit, so volume would have to triple just to stand still (break-even, 5.2.1; worked example 5). "
-                 "Purchasing, plant utilisation and a lean range are the cost levers."),
-                ("KPIs: lead time, quality, the network", "Because the advantage sits in the channel, the indicators that decide "
-                 "are the ones installers feel: lead time and on-time delivery, warranty claims per 100 units, spare parts in stock, the number of "
-                 "certified installers and their loyalty, together with plant OEE and the share of revenue from service. A trained, certified and loyal "
-                 "installer network is valuable, rare, slow to imitate and organised around the firm, so it passes the VRIO test (4.3.1) where the "
-                 "product alone would not. These indicators belong in the control system (10.6.1): measuring a subsidiary only on units sold rewards "
-                 "discounts and neglects the network that creates the margin."),
-                ("The forces that squeeze the margin", "Suppliers are strong, because compressors and other key components come from a few global makers "
-                 "and make up most of the cost. Distributors are concentrated and negotiate, while installers are fragmented but decide the brand. Large "
-                 "groups from lower-cost countries enter with scale and prices well below the local makers', and regulation moves demand both ways: "
-                 "subsidies for efficient equipment pull it, new refrigerant and efficiency rules force redesigns. The course's answer is "
-                 "differentiation (6.1.1) on what rivals cannot copy quickly, the network and the service, rather than matching their price; abroad the "
-                 "same advantage has to be rebuilt market by market (9.2.1, 9.3.1), because a channel does not travel with the product."),
+                ("Who buys: the channel chooses the brand", "In a B2B2C chain the end customer buys comfort, safety or a lower bill and relies on a professional to choose the "
+                                                            "equipment. Distributors hold stock and give credit; installers recommend, fit and answer for the brand, so their trust "
+                                                            "decides what sells. Hence buyer power in the five forces is measured at distributors and installers, their "
+                                                            "satisfaction is the Balanced Scorecard customer indicator, and marketing goes to training and loyalty programmes for "
+                                                            "professionals."),
+                ("Revenue: units, then the installed base", "Units are sold to distributors and installers at a price that leaves each a margin, so the maker's price is set "
+                                                            "backwards from the installed price the end customer accepts. Spare parts, warranty and paid service, maintenance "
+                                                            "contracts and training follow for each unit's life at higher margins. Selling service on the installed base, "
+                                                            "servitisation, steadies revenue and ties the installer to the brand."),
+                ("Costs: a buyer of components", "Components and materials take about 55% of sales, direct labour about 10% and logistics and warranty about 5%, so "
+                                                 "roughly 70% of cost moves with each unit; plant overheads, R&amp;D and the sales and installer programme add about 20% "
+                                                 "fixed and leave a margin near 10%. Each euro of discount comes straight out of a contribution of about 30%: a 20% "
+                                                 "price cut leaves a third of the contribution per unit, so volume would have to triple to stand still (break-even; "
+                                                 "worked example 5)."),
+                ("KPIs: lead time, quality, the network", "The advantage sits in the channel, so the decisive indicators are the ones installers feel: lead time and on-time "
+                                                          "delivery, warranty claims per 100 units, spare parts in stock, certified installers and their loyalty, plus plant OEE "
+                                                          "and the share of revenue from service. A trained, certified, loyal installer network is valuable, rare, slow to "
+                                                          "imitate and organised around the firm: it passes VRIO where the product alone would not. Measuring a subsidiary only "
+                                                          "on units sold rewards discounts and neglects that network."),
+                ("The forces that squeeze the margin", "Suppliers are strong: compressors and other key components come from a few global makers and are most of the cost. "
+                                                       "Distributors are concentrated and negotiate; installers are fragmented but decide the brand. Groups from lower-cost "
+                                                       "countries enter with scale and much lower prices, and regulation moves demand both ways: subsidies pull it, new "
+                                                       "refrigerant and efficiency rules force redesigns. The answer is differentiation on network and service, not matching "
+                                                       "price; abroad it must be rebuilt market by market, because a channel does not travel with the product."),
             ],
-            how=["In an industrial case, draw the value system and name who chooses the brand. Then test any price move with the cost structure "
-                 "(contribution per unit before and after, as in worked example 5), show with the channel KPIs where the advantage lies, and conclude "
-                 "with the strategy that protects the margin (differentiation, 6.1.1) and the indicators that will control it (10.6.1, 10.7.1)."],
+            how=["Draw the value system and name who chooses the brand. Test any price move with the cost structure (contribution per "
+                 "unit before and after, as in worked example 5), show with channel KPIs where the advantage lies, and conclude with the "
+                 "strategy that protects the margin (differentiation) and the indicators that control it."],
             case=dict(name="Termoibérica", ctx=[
-                "Termoibérica is the teacher's class case, a fictional company built for the course. It makes air-source heat pumps and ventilation "
-                "units in Paterna (Valencia) and in 2023 sold €184m with 920 staff and a 9.8% operating margin, above the European industry average. "
-                "Its edge is a reliable product designed for the Mediterranean climate and a network of 1,400 installers in Spain and Portugal that it "
-                "trains, certifies and keeps loyal with a points programme: 92% of its sales go through these installers and professional "
-                "distributors, and end customers hardly know the brand. Compressors and heat exchangers are bought from Asian and European suppliers. "
-                "With 23% of the Iberian market and Japanese and Chinese groups entering with prices about 20% lower, the board decided to grow in "
-                "Mexico, Chile and Morocco, and two years later all three operations were losing money. The case turns on whether an advantage built "
-                "in the channel can be carried to other countries. The unit price and costs of the second slide are the assumptions of worked "
-                "example 5, not figures from the case."]),
+                "Termoibérica is a fictional class case built for the course. It makes air-source heat pumps and ventilation units in "
+                "Paterna (Valencia) and in 2023 sold €184m with 920 staff and a 9.8% operating margin, above the European industry "
+                "average. Its edge is a reliable product designed for the Mediterranean climate and a network of 1,400 installers in "
+                "Spain and Portugal that it trains, certifies and keeps loyal with a points programme: 92% of sales go through these "
+                "installers and professional distributors, and end customers hardly know the brand. Compressors and heat exchangers "
+                "come from Asian and European suppliers. With 23% of the Iberian market and Japanese and Chinese groups entering at "
+                "prices about 20% lower, the board decided to grow in Mexico, Chile and Morocco, and two years later all three "
+                "operations were losing money. The case turns on whether an advantage built in the channel can be carried abroad. The "
+                "unit price and costs of the second slide are the assumptions of worked example 5, not case figures."]),
             figs=[
                 dict(case=True, t="Who buys: installers and distributors bring 92% of Termoibérica's sales", fig=B.ind_chain("en"),
                      cap="Who chooses the brand at Termoibérica: the share of sales that goes through professionals and what keeps its 1,400 "
@@ -1283,49 +1219,46 @@ CHAPTERS = [
             cap="Left: the contracts of a building project; right: where the price of a new home typically goes (approximate); bottom: the frame for "
                 "public-sector cases. No company is drawn: the case below fills the frame in.",
             pts=[
-                ("A chain of contracts", "A building project links firms that each take one slice of the work and one slice of the risk. The developer "
-                 "carries the market risk, because it buys land years before it knows the sale price. The general contractor carries the execution "
-                 "risk under a fixed price; subcontractors in each trade carry their own and are usually paid last; architects and engineers sell "
-                 "hours and answer for the design; banks lend against pre-sales and the asset; the town hall sets the timing through permits. Reading "
-                 "a case means placing each firm in this web and asking who absorbs a delay, a cost overrun or a fall in prices, because the margin "
-                 "each one earns should match the risk it carries."),
-                ("Where the money goes", "In a new home, land takes about 30% of the price, construction about 45%, soft costs such as design, permits "
-                 "and insurance about 8%, finance and sales about 5%, and the developer keeps about 12%. The contractor's own margin is a thin 3–5% of "
-                 "its price, architects charge 2–10% of the project cost, and cement and brick makers are often local monopolies because heavy "
-                 "materials do not travel far. The developer earns more because it carries the land and market risk, and its result is judged on the "
-                 "capital it ties up, with the IRR and the margin on cost (5.4.1), while buyers' down payments and pre-sales fund part of the works."),
-                ("Fixed price: the contractor's margin", "The general contractor agrees a price before it knows its final cost, so every overrun in "
-                 "materials, labour, delays or design errors comes out of a margin of a few percent. Its forces (3.3.1) are hard: public tenders "
-                 "decided mostly on price, powerful clients that pay late, local cement suppliers and scarce skilled subcontractors. It lives on volume, "
-                 "a large backlog and cash: clients' advances finance the works, which is why large contractors run high financial leverage and why a "
-                 "slowdown in new orders soon becomes a cash problem. Contingencies in the bid, price-revision clauses and joint ventures for large "
-                 "projects (7.4.1) are the ways to share the risk."),
-                ("Concessions and the cycle", "Some builders move up the chain. In a concession, a form of public-private partnership, the firm finances "
-                 "and builds an asset such as a toll road and then collects its revenue for decades. Its value is the NPV of those cash flows (5.4.1), "
-                 "large and steady if traffic grows, which makes concessions far more profitable than building, but exposed to traffic, interest-rate "
-                 "and regulatory risk. The whole sector moves with the macro cycle (PESTEL, 3.2.1): interest rates set the cost of every mortgage and "
-                 "project loan, booms lift every player, recessions let developers with cash buy land cheaply, and a jump in material prices can wipe "
-                 "out fixed-price contracts signed before it."),
-                ("The public-sector frame", "When the client is a public administration, the goal is not profit but a policy outcome, such as waiting "
-                 "days, coverage or emissions, per euro of a fixed budget. The course frame starts from the market (target citizens, providers, "
-                 "benchmarks with other regions), the capabilities (infrastructure, its peak capacity and utilisation, and staff), the incentives and "
-                 "actions, and the funding with its constraint (taxes, user fees, EU funds, debt). Delivery can be direct, through a tender with a fixed "
-                 "budget or outcome-based payments, or through a public-private partnership. Objectives must be SMART (2.2.1), the stakeholder map "
-                 "(2.3.1) shows who must agree, and worked example 6 applies the whole frame to a waiting list."),
+                ("A chain of contracts", "A building project links firms that each take a slice of work and risk. The developer carries market risk, buying land "
+                                         "years before it knows the sale price. The general contractor carries execution risk under a fixed price; "
+                                         "subcontractors carry their own and are paid last; architects and engineers sell hours and answer for design; banks "
+                                         "lend against pre-sales and the asset; the town hall sets timing through permits. In a case, ask who absorbs a delay, "
+                                         "an overrun or a price fall: each margin should match the risk carried."),
+                ("Where the money goes", "In a new home, land takes about 30% of the price, construction about 45%, soft costs (design, permits, insurance) "
+                                         "about 8%, finance and sales about 5%, and the developer keeps about 12%. The contractor's margin is a thin 3–5%, "
+                                         "architects charge 2–10% of project cost, and cement and brick makers are often local monopolies because heavy "
+                                         "materials do not travel. The developer earns more because it carries land and market risk, and is judged on capital "
+                                         "tied up, with the IRR and margin on cost."),
+                ("Fixed price: the contractor's margin", "The general contractor agrees a price before knowing its final cost, so every overrun in materials, labour, delays or "
+                                                         "design errors comes out of a margin of a few percent. Its forces are hard: public tenders decided on price, powerful "
+                                                         "clients that pay late, local cement suppliers, scarce skilled subcontractors. It lives on volume, backlog and cash: "
+                                                         "clients' advances finance the works, so a slowdown in orders soon becomes a cash problem. Bid contingencies, "
+                                                         "price-revision clauses and joint ventures share the risk."),
+                ("Concessions and the cycle", "In a concession, a form of public-private partnership, the firm finances and builds an asset such as a toll road and "
+                                              "collects its revenue for decades. Its value is the NPV of those cash flows: far more profitable than building, but "
+                                              "exposed to traffic, interest-rate and regulatory risk. The sector follows the macro cycle: interest rates set the cost "
+                                              "of every mortgage and project loan, recessions let cash-rich developers buy land cheaply, and a jump in material "
+                                              "prices can wipe out earlier fixed-price contracts."),
+                ("The public-sector frame", "For a public administration the goal is a policy outcome (waiting days, coverage, emissions) per euro of a fixed "
+                                            "budget, not profit. The course frame covers the market (target citizens, providers, benchmarks with other regions), "
+                                            "capabilities (infrastructure, peak capacity and utilisation, staff), incentives and actions, and funding with its "
+                                            "constraint (taxes, user fees, EU funds, debt). Delivery can be direct, by tender with a fixed budget or outcome-based "
+                                            "payments, or through a public-private partnership. Objectives must be SMART; worked example 6 applies the frame to a "
+                                            "waiting list."),
             ],
-            how=["In a construction case, draw the contract web and say who carries each risk before judging any margin: the developer on its land "
-                 "and sales (IRR, 5.4.1), the contractor on its fixed price (margin, backlog, cash), the concessionaire on traffic. In a public case, "
-                 "write objective → funding constraint → delivery → outcome per euro, and make every proposal say where the money comes from."],
+            how=["Draw the contract web and say who carries each risk before judging any margin: the developer on land and sales (IRR), "
+                 "the contractor on its fixed price (margin, backlog, cash), the concessionaire on traffic. In a public case, write "
+                 "objective → funding constraint → delivery → outcome per euro, and say where the money comes from."],
             case=dict(name="Ferrovial", ctx=[
-                "Ferrovial is a Spanish-born infrastructure group that builds and runs roads, airports and other infrastructure in Europe and North "
-                "America. Its construction arm, which includes Budimex in Poland and Webber in Texas, brings most of the group's revenue at margins of "
-                "a few percent. Most of its value lies in toll-road concessions it financed, built and now operates for decades: the 407 ETR, an "
-                "electronic toll highway north of Toronto leased for 99 years from 1999, in which it holds a stake of over 40%, and managed lanes in "
-                "Texas, Virginia and North Carolina whose tolls rise with congestion. It sold most of its stake in Heathrow airport in 2024, moved its "
-                "corporate seat to the Netherlands in 2023 and listed in New York in 2024, close to where most of its toll roads are. The case turns "
-                "on where profit sits in the construction chain: with the builder who carries the execution risk for a thin margin, or with the owner "
-                "of the asset who collects its cash flows for decades. The shares, margins and cash flows in the slides are approximate or "
-                "illustrative."]),
+                "Ferrovial is a Spanish-born infrastructure group that builds and runs roads, airports and other infrastructure in "
+                "Europe and North America. Its construction arm, including Budimex in Poland and Webber in Texas, brings most of its "
+                "revenue at margins of a few percent. Most of its value lies in toll-road concessions it financed, built and operates "
+                "for decades: the 407 ETR, an electronic toll highway north of Toronto leased for 99 years from 1999, in which it holds "
+                "over 40%, and managed lanes in Texas, Virginia and North Carolina whose tolls rise with congestion. It sold most of "
+                "its Heathrow stake in 2024, moved its corporate seat to the Netherlands in 2023 and listed in New York in 2024, close "
+                "to most of its toll roads. The case turns on where profit sits in the construction chain: with the builder who carries "
+                "execution risk for a thin margin, or the asset owner who collects cash flows for decades. The shares, margins and cash "
+                "flows in the slides are approximate or illustrative."]),
             figs=[
                 dict(case=True, t="Where the money goes: toll roads earn Ferrovial over half its profit",
                      fig=B.con_pool("en"),

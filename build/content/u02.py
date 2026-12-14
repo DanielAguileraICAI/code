@@ -151,39 +151,29 @@ CHAPTERS = [
             side=["Read across: each level answers one question and must pass one test. Read down: the goals become more specific, more measurable and shorter term."],
             cap="The hierarchy of goals drawn without a company: the case below fills each level and checks it against what the company actually does.",
             pts=[
-                ("Purpose and vision", "Purpose is the contribution beyond profit that gives the organisation its meaning; vision is the picture of where "
-                 "it wants to be in ten years or more. Both are meant to inspire and to stay stable for long periods, which is why many companies merge "
-                 "them into one statement. Their test is that they still rule something out: a vision that any company could sign, such as being the "
-                 "best or the leader, orients nothing. The vision is a destination, not a description of today, and confusing it with the mission is "
-                 "the most common error in an exam answer."),
-                ("Mission", "The mission is today's reason to exist, and a good one names three elements: what the company does, for whom (the customers "
-                 "or needs it serves) and on what advantage it wins, meaning the resources and capabilities that the VRIO test checks. It "
-                 "should also speak to the key stakeholders. A mission that names an outcome instead of an activity, or that could belong to any "
-                 "rival, fails the test. Nor is a mission set in stone: it should change when the competitive conditions change."),
-                ("Values", "Values are the few principles that guide behaviour when no rule says what to do, and through them the culture shapes how "
-                 "the strategy is actually carried out; the 7S check them as shared values. A list of virtues is not a set of values: a value "
-                 "is real only when it explains decisions, ideally decisions that cost the company something. A value that no decision reflects is "
-                 "decoration, and one that contradicts the mission warns that the two will clash at the first hard choice."),
-                ("Strategic objectives", "Objectives translate the mission into what will be measured: the indicator, the amount and the date. They can "
-                 "be financial or not, they should stretch, and they become the benchmark for incentives and control, which is why they need the SMART "
-                 "check. The condition that matters here is traceability: every objective should serve an element of the mission, or the "
-                 "organisation ends up working hard towards results that nobody chose."),
-                ("Coherence", "The hierarchy works as a chain, so the real test is coherence. Read down to see whether each level makes the one above "
-                 "concrete, and read up to see whether every objective and every decision in the case traces back to the mission. A gap anywhere is a "
-                 "diagnosis in itself, for example a mission that promises innovation with objectives that only count sales. When the environment "
-                 "changes enough, the lower levels are rewritten; what should survive is the purpose and the values."),
+                ("Purpose and vision", "Purpose is the contribution beyond profit that gives the organisation its meaning; vision is where it wants to be in "
+                                       "ten years or more. Both must still rule something out: a vision any company could sign, such as being the best, "
+                                       "orients nothing. Confusing vision with mission is the commonest exam error."),
+                ("Mission", "The mission is today's reason to exist and names what the company does, for whom, and on what advantage it wins (what "
+                            "the VRIO test checks). One that names an outcome instead of an activity, or could belong to any rival, fails."),
+                ("Values", "Values are the few principles that guide behaviour when no rule says what to do; the 7S check them as shared values. A "
+                           "value is real only if it explains costly decisions; one that contradicts the mission warns of a clash."),
+                ("Strategic objectives", "Objectives translate the mission into indicator, amount and date, and become the benchmark for incentives and control, "
+                                         "hence the SMART check. Every objective should trace back to an element of the mission."),
+                ("Coherence", "The hierarchy is a chain, so the test is coherence: each level makes the one above concrete, and every objective "
+                              "traces to the mission. A gap is a diagnosis, such as a mission promising innovation with objectives that only count "
+                              "sales. When the environment changes, lower levels are rewritten; purpose and values survive."),
             ],
-            how=["In a case, draft or assess each level in order and then check the chain: does the mission name what, for whom and the advantage, "
-                 "are the values proved by decisions, do the objectives trace back to the mission? Answer “Assess the mission” in three moves: the "
-                 "three elements, coherence with what the company does in the case, and a rewrite."],
+            how=["Assess each level in order, then check the chain: does the mission name what, for whom and the advantage; do decisions "
+                 "prove the values; do objectives trace to the mission? Answer “Assess the mission” in three moves: the three elements, "
+                 "coherence with the case, a rewrite."],
             case=dict(name="El Bulli", ctx=[
-                "El Bulli, Ferran Adrià's restaurant at Cala Montjoi near Roses, held three Michelin stars and was named the best restaurant in the "
-                "world five times (2002 and 2006 to 2009). It opened only about six months a year and served some 8,000 diners a season, chosen from "
-                "about two million requests, while the creative team spent the rest of the year inventing the next menu in a workshop in Barcelona. "
-                "Every dish was catalogued and published: by 2011 the repertoire counted 1,846 dishes. The restaurant itself lost money and was "
-                "sustained by books, talks and consulting for food companies. On 30 July 2011 it closed as a restaurant to become a foundation devoted "
-                "to creativity. El Bulli never published its statements in this form: the levels below are drafted from the case facts, as an exam "
-                "answer would draft them."]),
+                "El Bulli, Ferran Adrià's restaurant at Cala Montjoi near Roses, held three Michelin stars and was named best "
+                "restaurant in the world five times (2002 and 2006 to 2009). It opened about six months a year and served some 8,000 "
+                "diners a season, chosen from about two million requests, while the creative team spent the rest of the year inventing "
+                "the next menu in a Barcelona workshop. Every dish was catalogued and published: 1,846 by 2011. The restaurant lost "
+                "money, sustained by books, talks and consulting. On 30 July 2011 it closed to become a foundation devoted to "
+                "creativity. The levels below are drafted from the case facts, as an exam answer would."]),
             figs=[
                 dict(case=True, t="Purpose and vision: creativity over growth, 1 seat per 250 requests", fig=B.ex_mvv_purpose("en"),
                      cap="El Bulli's purpose drafted from the case, and four things a restaurant normally pursues that it rules out.",
@@ -223,36 +213,31 @@ CHAPTERS = [
             side=["Three letters are checked by reading the target; achievable and relevant (orange) need analysis. The cascade turns a multi-year objective into quarterly key results."],
             cap="The SMART letters with the test for each, and the levels from a strategic objective down to tasks, drawn without a company.",
             pts=[
-                ("Strategic objectives", "Objectives sit at the bottom of the hierarchy of goals: they turn the mission into amounts and dates. "
-                 "They can be financial, such as revenue or margin, or not, such as market share, quality or people, and they should stretch the "
-                 "organisation rather than describe what it would do anyway. They also become the reference for incentives and control, which "
-                 "gives them a power the mission does not have: people pursue what they are measured on."),
-                ("The SMART check", "Specific means one variable and one scope, measurable means a unit and a source, and time-bound means a date and a "
-                 "date to review; those three can be checked by reading the wording. Achievable and relevant cannot. Achievable needs arithmetic, the "
-                 "growth the target implies compared with history and capacity, and relevant needs tracing the objective up to an element of the "
-                 "mission. Achievable does not mean easy, but a target nobody believes stops steering behaviour and is quietly ignored."),
-                ("OKRs", "An OKR separates direction from measurement. The objective is qualitative and inspiring and covers one quarter; the key "
-                 "results, two to five, each run from a start value to a target and are scored from 0 to 1 as (reached − start) / (target − start). "
-                 "An average around 0.6–0.7 means the targets were a good stretch, while 1.0 every quarter means they were too easy. The course slides "
-                 "also contrast SMART with FAST goals: frequently discussed, ambitious, specific and transparent."),
-                ("Key results, initiatives and KPIs", "Three things are often confused. A key result is an outcome that proves the objective is met; an "
-                 "initiative is work done to move a key result and is simply done or not done; a KPI is an indicator watched all the time, with or "
-                 "without a target, which the Balanced Scorecard links in a strategy map. Writing tasks as key results is the classic "
-                 "mistake: a team can finish every task and move no result."),
-                ("What gets measured gets done", "Because rewards follow objectives, a single number invites people to hit it at the expense of "
-                 "everything it leaves out: volume at the expense of margin, speed at the expense of quality. The defence is a set of key results that "
-                 "guard each other, so that no number can be reached by sacrificing another, with incentives tied to the whole set rather than to one "
-                 "figure. This is where objectives meet the firm's control systems."),
+                ("Strategic objectives", "Objectives turn the mission into amounts and dates. They can be financial (revenue, margin) or not (market share, "
+                                         "quality, people), and should stretch. They anchor incentives and control: people pursue what they are measured on."),
+                ("The SMART check", "Specific means one variable and one scope, measurable a unit and a source, time-bound a date and a review date. "
+                                    "Achievable needs arithmetic (the growth implied against history and capacity) and relevant needs tracing up to the "
+                                    "mission."),
+                ("OKRs", "An OKR separates direction from measurement: a qualitative objective for one quarter, and two to five key results "
+                         "scored from 0 to 1 as (reached − start) / (target − start). An average of 0.6–0.7 means a good stretch; 1.0 every "
+                         "quarter means too easy. The slides also contrast SMART with FAST goals: frequently discussed, ambitious, specific, "
+                         "transparent."),
+                ("Key results, initiatives and KPIs", "A key result is an outcome proving the objective is met; an initiative is work done to move it; a KPI is an indicator "
+                                                      "watched all the time, linked by the Balanced Scorecard in a strategy map. Writing tasks as key results is the classic "
+                                                      "mistake."),
+                ("What gets measured gets done", "Because rewards follow objectives, a single number invites hitting it at the expense of what it leaves out: volume "
+                                                 "over margin. The defence is key results that guard each other, with incentives tied to the whole set."),
             ],
-            how=["Run the five letters on every target in a case, and always compute the A with the case numbers: the growth the target needs against "
-                 "what the company has achieved. Then rewrite the target so that it passes, and attach the key results and indicators that will drive it."],
+            how=["Run the five letters on every target and compute the A with the case numbers: the growth needed against what was "
+                 "achieved. Then rewrite the target so it passes, with its key results."],
             case=dict(name="Termoibérica", ctx=[
-                "Termoibérica is the course's class case, a fictional company: a heat-pump maker from Paterna (Valencia) that sells through about 1,400 "
-                "installers in Spain and Portugal. In December 2022 its board set the target of earning 30% of revenue outside Iberia by 2027, and in "
-                "2024 it entered Mexico, Chile and Morocco. By the end of 2026 sales abroad were €21m, about 10% of the group against the 18% planned, "
-                "and all three operations were losing money. Targets were set in units sold, 80% of each country manager's bonus depended on volume, "
-                "and the board saw only sales and margin. Exhibit 1 gives Iberia's sales (€192m) and, for Mexico, a −8.5% operating margin, 35 "
-                "certified installers, 4.8 claims per 100 units and a six-week lead time; the 2% growth for Iberia is an assumption."]),
+                "Termoibérica is the course's fictional class case: a heat-pump maker from Paterna (Valencia) selling through about "
+                "1,400 installers in Spain and Portugal. In December 2022 its board set a target of 30% of revenue outside Iberia by "
+                "2027, and in 2024 it entered Mexico, Chile and Morocco. By end 2026 sales abroad were €21m, about 10% of the group "
+                "against 18% planned, and all three operations lost money. Targets were in units sold, 80% of each country manager's "
+                "bonus depended on volume, and the board saw only sales and margin. Exhibit 1 gives Iberia's sales (€192m) and, for "
+                "Mexico, a −8.5% operating margin, 35 certified installers, 4.8 claims per 100 units and a six-week lead time; Iberia's "
+                "2% growth is an assumption."]),
             figs=[
                 dict(case=True, t="SMART: “30% abroad by 2027” passes four letters and fails the A", fig=B.ex_smart("en"),
                      cap="The board's target written out, with the words that pass each letter, and a rewrite that passes all five.",
@@ -292,38 +277,35 @@ CHAPTERS = [
             side=["The more circles a group sits in, the more attention it gets; the grid then sets the action by power and interest, from monitor to manage closely."],
             cap="Mitchell's classes, numbered 1 to 7, and Mendelow's power–interest grid, drawn without a company.",
             pts=[
-                ("Who the stakeholders are", "A stakeholder is any group whose goals depend on the company or that can influence the company's goals: "
-                 "inside, shareholders, managers and workers; outside, customers, suppliers, lenders, the state, the community and society. Their goals "
-                 "overlap only in part, so the company is in practice a coalition whose direction is negotiated. The mission should speak to the "
-                 "key groups, and a strategy that ignores a powerful one will meet it at implementation, usually as resistance to change."),
-                ("Power", "Power is the ability to impose one's will on the company, through ownership, control of a scarce resource, the law or the "
-                 "capacity to disrupt. It is the attribute that settles conflicts: when goals collide, the group with more power gets its way, which is "
-                 "why the five forces speak of buyer and supplier power. Power is not fixed: a group that organises, finds alternatives or "
-                 "gains a lever acquires it, and one that loses its lever drops to the margins."),
-                ("Legitimacy", "Legitimacy is the perception that a group's claim is proper, because of a contract, a right, a moral claim or the risk "
-                 "it bears. A legitimate group without power can be overruled, but ignoring it damages reputation and can hand power to others who take "
-                 "up its cause. Without legitimacy, power alone makes a dormant or a dangerous stakeholder, one the company must watch rather than serve."),
-                ("Urgency", "Urgency is the degree to which a claim calls for immediate attention, because delay is costly or the issue is critical to "
-                 "the group. It is the most volatile attribute: it appears with an event, such as a closure, a crisis or a deadline, and fades when the "
-                 "event passes. Because urgency moves, the classes move too, so the map is a snapshot that must be redrawn at every stage of a change."),
-                ("Seven classes", "The three attributes combine into seven classes. With one attribute a group is latent: dormant (power), discretionary "
-                 "(legitimacy) or demanding (urgency). With two it is expectant: dominant (power and legitimacy), dangerous (power and urgency) or "
-                 "dependent (legitimacy and urgency, so it needs others to act for it). With all three it is definitive and must be attended to first. "
-                 "Not every class has a member in every case, and saying so is part of a good answer."),
-                ("Power–interest grid", "Mendelow's grid places each group by its power over the company and its interest in what the company does, and "
-                 "reads one action per quadrant: manage closely (high power, high interest), keep satisfied (high power, low interest), keep informed "
-                 "(low power, high interest) and monitor (low on both). It complements the classes: the classes say who matters, the grid says how to "
-                 "handle each group. The moves to watch are groups gaining power, such as a team that organises."),
+                ("Who the stakeholders are", "A stakeholder is any group whose goals depend on the company or that can influence them: inside, shareholders, "
+                                             "managers and workers; outside, customers, suppliers, lenders, the state, the community. Their goals overlap only "
+                                             "partly, so direction is negotiated. Ignoring a powerful group means meeting it as resistance to change."),
+                ("Power", "Power is the ability to impose one's will on the company, through ownership, a scarce resource, the law or the "
+                          "capacity to disrupt. It settles conflicts: the more powerful group wins. It is not fixed: organising or finding a "
+                          "lever gains it."),
+                ("Legitimacy", "Legitimacy is the perception that a claim is proper, through a contract, a right, a moral claim or the risk borne. A "
+                               "legitimate group without power can be overruled, but ignoring it damages reputation. Power without legitimacy makes a "
+                               "dormant or dangerous stakeholder."),
+                ("Urgency", "Urgency is the degree to which a claim calls for immediate attention. It is the most volatile attribute: it appears "
+                            "with an event, such as a closure or a deadline, and fades after it, so the map must be redrawn at every stage of a "
+                            "change."),
+                ("Seven classes", "The three attributes form seven classes. With one, latent: dormant (power), discretionary (legitimacy) or demanding "
+                                  "(urgency). With two, expectant: dominant (power and legitimacy), dangerous (power and urgency) or dependent "
+                                  "(legitimacy and urgency). With all three, definitive: attend to it first. Not every class has a member in every case; "
+                                  "say so."),
+                ("Power–interest grid", "Mendelow's grid places each group by power and interest and gives one action per quadrant: manage closely (high, "
+                                        "high), keep satisfied (high power, low interest), keep informed (low power, high interest), monitor (low, low). The "
+                                        "classes say who matters, the grid how to handle each."),
             ],
-            how=["In a case, list the groups, mark power, legitimacy and urgency for each, name the class and give one concrete action from the grid; "
-                 "then say which conflict the map predicts and who will win it. If the case describes a change, redraw the map for each stage."],
+            how=["List the groups, mark power, legitimacy and urgency, name the class and give one grid action; then say which conflict "
+                 "the map predicts and who wins. Redraw the map per stage of a change."],
             case=dict(name="El Bulli", ctx=[
-                "El Bulli's groups are easy to list and hard to please at once. The owners, Ferran Adrià and his partner Juli Soler, decided what the "
-                "restaurant was and when it opened. A creative team carried the know-how; critics and guides named it the best restaurant in the world "
-                "five times; companies paid for its consulting and its books, which funded the rest; trainee cooks came from all over the world to "
-                "learn; about 8,000 diners a season were chosen from some two million requests; and kitchens everywhere copied its techniques. When the "
-                "restaurant closed in 2011 to become a foundation, the same groups faced a different situation. The power and interest scores below, "
-                "from 1 to 5, are illustrative judgements drawn from the case."]),
+                "El Bulli's groups are easy to list and hard to please at once. The owners, Ferran Adrià and his partner Juli Soler, "
+                "decided what the restaurant was and when it opened. A creative team carried the know-how; critics and guides named it "
+                "best restaurant in the world five times; companies paid for its consulting and books, which funded the rest; trainee "
+                "cooks came from all over the world; about 8,000 diners a season were chosen from some two million requests; kitchens "
+                "everywhere copied its techniques. When it closed in 2011 to become a foundation, the same groups faced a different "
+                "situation. The power and interest scores below, from 1 to 5, are illustrative."]),
             figs=[
                 dict(case=True, t="Seven classes: El Bulli's owners are definitive, its diners discretionary", fig=B.ex_stk_classes("en"),
                      cap="Seven El Bulli groups ranked by how many attributes they hold, with the reason for each class.",
@@ -361,31 +343,26 @@ CHAPTERS = [
             side=["The stick splits value created into what each party keeps; economic profit asks if the firm's share pays for its capital; fit, if the firm suits its industry."],
             cap="The value stick drawn without numbers: the case below puts illustrative euros on each band.",
             pts=[
-                ("Value created", "The value a firm creates is what its customers would be willing to pay for the offer minus the minimum its suppliers "
-                 "of inputs, labour and capital would accept. It moves with two lines only: differentiation raises the willingness to pay, and cost "
-                 "efficiency lowers the cost. A firm can create a great deal of value and still keep none of it, which is why the next question is "
-                 "always who captures it."),
-                ("Value captured", "Price and cost split the value created into three parts: the customer keeps willingness to pay minus price, the firm "
-                 "keeps price minus cost, and suppliers get cost minus their own floor. Who gets more depends on bargaining power, as in the five forces: "
-                 "powerful buyers push the price down and powerful suppliers push the cost up. The generic strategies are the two ways of "
-                 "widening the firm's slice, raising the willingness to pay or lowering the cost."),
-                ("Economic profit", "Accounting profit is not enough, because the capital tied up in the business has a cost: the return its owners "
-                 "could earn elsewhere at similar risk. Economic profit is profit after tax minus the cost of capital times the capital used, and only "
-                 "when it is positive does the firm create value for its shareholders. A business can be profitable in the accounts and still destroy "
-                 "value, and the price that earns the cost of capital is the honest benchmark for judging whether a business could pay its way."),
-                ("Firm–industry fit", "The firm's goals and values, resources and capabilities, and structure and systems must fit its industry's "
-                 "customers, competitors and suppliers. Fit is what turns value created into value the firm can keep over time: a firm built for one "
-                 "environment loses its advantage when the environment changes or when its own goals pull away from it. A misfit is a diagnosis, and "
-                 "the remedy is to change the firm or to move it to where it fits."),
+                ("Value created", "The value a firm creates is what customers would pay for the offer minus the minimum its suppliers of inputs, labour "
+                                  "and capital would accept. Differentiation raises willingness to pay, cost efficiency lowers cost. A firm can create "
+                                  "much value and keep none, so ask who captures it."),
+                ("Value captured", "Price and cost split the value in three: the customer keeps willingness to pay minus price, the firm price minus cost, "
+                                   "suppliers cost minus their floor. Bargaining power decides the split, as in the five forces. The generic strategies "
+                                   "widen the firm's slice."),
+                ("Economic profit", "Capital has a cost: the return owners could earn elsewhere at similar risk. Economic profit is profit after tax minus "
+                                    "the cost of capital times the capital used; only when positive does the firm create value. A business can be "
+                                    "profitable in the accounts and still destroy value."),
+                ("Firm–industry fit", "The firm's goals and values, resources and capabilities, and structure and systems must fit its industry's customers, "
+                                      "competitors and suppliers. Fit turns value created into value kept. A misfit is a diagnosis: change the firm or move "
+                                      "it to where it fits."),
             ],
-            how=["In a case, put numbers on the stick, willingness to pay, price, cost and the suppliers' floor, and say who keeps what. Then compute "
-                 "economic profit with the capital and its cost, and close with the fit: does the firm's set-up suit its industry, and if not, what must change?"],
+            how=["Put numbers on the stick (willingness to pay, price, cost, suppliers' floor) and say who keeps what. Compute economic "
+                 "profit, and close with the fit: does the set-up suit the industry, and if not, what must change?"],
             case=dict(name="El Bulli", ctx=[
-                "El Bulli is the clearest case of a firm that created enormous value and captured none of it. Diners would have paid far more than the "
-                "menu's price: about two million requests competed for some 8,000 seats a season. Yet the restaurant lost money and was kept alive by "
-                "the books, talks and consulting work built on its reputation, and in 2011 it closed as a restaurant and became a foundation. The euros "
-                "below are illustrative, chosen to make each point of the theory visible: a willingness to pay of €1,000, a price of €250 and a cost "
-                "of €300 per diner, a suppliers' floor of €200, and €5m of capital at 8%."]),
+                "El Bulli created enormous value and captured none of it. Diners would have paid far more than the menu price: about "
+                "two million requests competed for some 8,000 seats a season. Yet the restaurant lost money, kept alive by books, talks "
+                "and consulting built on its reputation, and in 2011 became a foundation. The euros below are illustrative: willingness "
+                "to pay €1,000, price €250 and cost €300 per diner, suppliers' floor €200, and €5m of capital at 8%."]),
             figs=[
                 dict(case=True, t="Value captured: El Bulli created €800 a diner and kept −€50", fig=B.ex_val_split("en"),
                      cap="The value one diner creates, split between diners, suppliers and El Bulli (illustrative euros).",
@@ -421,41 +398,33 @@ CHAPTERS = [
             side=["Each turn of the loop ends in one decision, persevere or pivot; the grid on the right classifies what is being changed and by how much."],
             cap="The build–measure–learn loop, the pivot-or-persevere decision and the types of innovation, drawn without a company.",
             pts=[
-                ("Startup and hypothesis", "A startup does not yet know who its customers are or what they will pay for, so its plan is a set of "
-                 "hypotheses rather than facts. The method asks for two in particular: the value hypothesis (do customers want it?) and the growth "
-                 "hypothesis (how will new customers find it?). The order matters: test first the assumption that would kill the business if it were "
-                 "false, because every euro spent building on top of it is at risk."),
-                ("Minimum viable product", "The MVP is the cheapest product that produces validated learning about the riskiest hypothesis. It can be a "
-                 "video, a landing page, a service run by hand behind a website or a prototype; what makes it viable is that it tests the hypothesis, "
-                 "not that it is finished. The common mistake is to build too much before the first test, which turns a cheap experiment into an "
-                 "expensive launch."),
-                ("Measure: actionable metrics", "A test needs a metric that links cause and effect and a threshold fixed before the data arrive. "
-                 "Actionable metrics, such as conversion by channel, the cost to acquire a customer or retention by cohort, tell the team what to "
-                 "change; vanity metrics, such as total visits or cumulative sign-ups, only go up and teach nothing. A split test (A/B) runs two "
-                 "versions at once so that the difference can be put down to the change."),
-                ("Pivot or persevere", "If the result beats the threshold the startup perseveres and tests the next riskiest hypothesis; if not, it "
-                 "pivots. A pivot is a structured change to one block of the business model, such as the customer segment, the channel, the revenue "
-                 "model or the product, while the vision stays. It is not starting again: what the team has learned stays, and only the hypothesis "
-                 "that failed is replaced."),
-                ("Innovation", "Innovation can be of product, of process or of management, and incremental or radical. Product innovation dominates "
-                 "early in an industry's life cycle and process innovation later, once a dominant design exists. Lean Startup is a method for "
-                 "managing product and business-model innovation under uncertainty, and established firms use it too, for new businesses their usual "
-                 "planning cannot evaluate."),
-                ("Funding the search", "Funding follows the evidence. In the first stage the founders, friends and family, accelerators and business "
-                 "angels pay for the idea and the first tests; in the seed and early stages venture capital pays once there is proof of demand; growth "
-                 "and scale rounds, and finally an exit through a sale or a stock-market listing, come when the model works. Each stage raises more "
-                 "money at lower uncertainty, and what the startup can show decides who will fund the next one."),
+                ("Startup and hypothesis", "A startup does not yet know who its customers are or what they will pay for, so its plan is a set of hypotheses: the "
+                                           "value hypothesis (do customers want it?) and the growth hypothesis (how will new customers find it?). Test first the "
+                                           "assumption that would kill the business if false."),
+                ("Minimum viable product", "The MVP is the cheapest product that produces validated learning about the riskiest hypothesis: a video, a landing "
+                                           "page, a service run by hand or a prototype. It is viable because it tests the hypothesis, not because it is finished."),
+                ("Measure: actionable metrics", "A test needs a metric linking cause and effect and a threshold fixed before the data arrive. Actionable metrics "
+                                                "(conversion by channel, cost to acquire a customer, retention by cohort) tell the team what to change; vanity metrics "
+                                                "(total visits, cumulative sign-ups) only go up. A split test (A/B) runs two versions at once."),
+                ("Pivot or persevere", "If the result beats the threshold the startup perseveres and tests the next riskiest hypothesis; if not, it pivots. A "
+                                       "pivot is a structured change to one block of the business model (segment, channel, revenue model, product) while the "
+                                       "vision stays."),
+                ("Innovation", "Innovation can be of product, process or management, and incremental or radical. Product innovation dominates early in "
+                               "an industry's life cycle, process innovation later, once a dominant design exists."),
+                ("Funding the search", "Funding follows the evidence. Founders, friends and family, accelerators and business angels pay for the idea; venture "
+                                       "capital pays at seed and early stages once demand is proved; growth and scale rounds, then an exit through a sale or "
+                                       "listing, come when the model works."),
             ],
-            how=["In a case, name the riskiest hypothesis, design the cheapest MVP that could prove it wrong, choose one actionable metric with a "
-                 "threshold set beforehand, and say what you would do if it fails: which block of the business model you would pivot."],
+            how=["Name the riskiest hypothesis, design the cheapest MVP that could disprove it, choose one actionable metric with a "
+                 "threshold set beforehand, and say which block you would pivot if it fails."],
             case=dict(name="Dropbox", ctx=[
-                "Dropbox is the classic Lean Startup story. Drew Houston and Arash Ferdowsi started it in 2007, with the help of the Y Combinator "
-                "accelerator, to keep files in sync across computers. Reliable syncing was hard and slow to build, so before it was finished Houston "
-                "posted a short video showing how the product would work, and the beta waiting list jumped from about 5,000 to 75,000 people "
-                "overnight. After launch, search advertising turned out to cost $233 to $388 to win a customer for a product that cost $99 a year, so "
-                "Dropbox switched to a referral programme that gave extra free space both to the user who invited and to the friend who joined, which "
-                "permanently raised sign-ups by 60%. Registered users grew from 100,000 in September 2008 to 4 million in January 2010, and the "
-                "company listed on Nasdaq in 2018. The figures come from Houston's public talks; the thresholds in the slides are illustrative."]),
+                "Dropbox is the classic Lean Startup story. Drew Houston and Arash Ferdowsi started it in 2007, helped by the Y "
+                "Combinator accelerator, to keep files in sync across computers. Reliable syncing was slow to build, so before it was "
+                "finished Houston posted a short video showing how it would work, and the beta waiting list jumped from about 5,000 to "
+                "75,000 people overnight. After launch, search advertising cost $233 to $388 to win a customer for a $99-a-year "
+                "product, so Dropbox switched to a referral programme giving extra free space to both inviter and friend, which "
+                "permanently raised sign-ups by 60%. Registered users grew from 100,000 in September 2008 to 4 million in January 2010, "
+                "and it listed on Nasdaq in 2018. The figures come from Houston's public talks; the slide thresholds are illustrative."]),
             figs=[
                 dict(case=True, t="Minimum viable product: Dropbox tested demand with a video", fig=B.ex_lean_mvp("en"),
                      cap="What Dropbox did not build yet, what it built instead, what that tested, and the waiting list against an illustrative threshold.",
@@ -495,32 +464,28 @@ CHAPTERS = [
             side=["Read right to left: who pays and why, then what it takes to deliver it. The orange tags mark the blocks a startup replaces with hypotheses."],
             cap="The nine blocks and the question each one answers, drawn without a company.",
             pts=[
-                ("The value side", "The right half starts from the customer segments, the groups for whom the company creates value and who pay, and "
-                 "the value proposition, the job the company does for each segment and why it rather than a rival. Channels and customer relationships "
-                 "say how each segment is reached, served and kept, and revenue streams say what customers pay for, how and how much. A business can "
-                 "serve more than one segment; in a platform two segments need each other, and each needs its own proposition."),
-                ("The efficiency side", "The left half lists what it takes to deliver the proposition: the key activities the company must do well, the "
-                 "key resources it needs, the key partners who supply or do part of the work, and the cost structure that results. This is where the "
-                 "value chain and the VRIO test apply: the activities and resources that are rare and hard to copy are where the "
-                 "advantage of the model lives."),
-                ("Reading the canvas", "The canvas is read as a system, not as nine lists: the revenue streams must exceed the cost structure, and each "
-                 "block should support the value proposition. Its main use in a case is comparison: write two models side by side, and the blocks that "
-                 "differ are the ones that explain the difference in results. A canvas that could describe any company in the industry has not yet "
-                 "found what is particular about this one."),
-                ("The Lean Canvas", "Ash Maurya's Lean Canvas keeps segments, the value proposition (as a unique value proposition), channels, costs and "
-                 "revenue, and swaps four blocks for a startup that does not yet know its model: problem replaces key partners, solution replaces key "
-                 "activities, key metrics replace key resources and unfair advantage replaces customer relationships. Each block is a hypothesis to "
-                 "test with the build–measure–learn loop, and “none yet” is an honest answer for the unfair advantage at the start."),
+                ("The value side", "The right half starts from the customer segments, the groups the company creates value for and who pay, and the value "
+                                   "proposition, the job done for each segment and why it rather than a rival. Channels and customer relationships say how "
+                                   "each is reached and kept; revenue streams say what, how and how much customers pay."),
+                ("The efficiency side", "The left half lists what delivering the proposition takes: key activities, key resources, key partners and the "
+                                        "resulting cost structure. The value chain and VRIO apply here: rare, hard-to-copy activities and resources hold the "
+                                        "model's advantage."),
+                ("Reading the canvas", "Read the canvas as a system, not nine lists: revenue streams must exceed the cost structure, and each block should "
+                                       "support the value proposition. Its main use is comparison: the blocks that differ between two models explain the "
+                                       "difference in results."),
+                ("The Lean Canvas", "Ash Maurya's Lean Canvas keeps segments, the value proposition, channels, costs and revenue, and swaps four blocks for "
+                                    "a startup that does not yet know its model: problem replaces key partners, solution key activities, key metrics key "
+                                    "resources, unfair advantage customer relationships. Each block is a hypothesis for the build–measure–learn loop."),
             ],
-            how=["In a case, fill the nine blocks with facts from the case, then say which blocks carry the advantage and how revenue covers cost. To "
-                 "compare two models, write only the blocks that differ; for a startup, use the Lean Canvas and name its riskiest block."],
+            how=["Fill the nine blocks with case facts, then say which carry the advantage and how revenue covers cost. To compare two "
+                 "models, write only the blocks that differ; for a startup, use the Lean Canvas and name its riskiest block."],
             case=dict(name="Airbnb", ctx=[
-                "Airbnb began in 2007, when its founders, short of rent, put air mattresses in their San Francisco flat and rented them to visitors to "
-                "a design conference whose hotels were full. In 2008 they launched AirBed & Breakfast, a website to rent out a spare bed or room, which "
-                "became Airbnb in 2009 and grew into a marketplace of millions of homes around the world. Airbnb owns none of the rooms: hosts list "
-                "them, guests book them, and Airbnb earns a service fee on each booking, for years split into about 3% charged to the host and around "
-                "14% to the guest, although rates vary by market and the company has been moving many listings to a single fee paid by the host. The "
-                "canvases below are drafted from this public story, not taken from Airbnb's own documents."]),
+                "Airbnb began in 2007, when its founders, short of rent, put air mattresses in their San Francisco flat and rented them "
+                "to visitors to a design conference whose hotels were full. In 2008 they launched AirBed & Breakfast, a website to rent "
+                "out a spare bed or room, which became Airbnb in 2009 and grew into a marketplace of millions of homes worldwide. "
+                "Airbnb owns none of the rooms: hosts list them, guests book them, and it earns a service fee on each booking, for "
+                "years about 3% charged to the host and around 14% to the guest, though rates vary by market and many listings have "
+                "moved to a single host-paid fee. The canvases below are drafted from this public story, not from Airbnb's documents."]),
             figs=[
                 dict(case=True, t="The value side: Airbnb serves two segments that need each other", fig=B.ex_bmc_platform("en"),
                      cap="Airbnb's value side drafted from public information: two segments, each with its own proposition, joined through the platform.",

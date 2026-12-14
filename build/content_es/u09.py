@@ -140,56 +140,41 @@ CHAPTERS = [
                   "que piden las preguntas de examen."],
             cap="Motivos y riesgos de salir al exterior, la solución de cada riesgo y los dos cálculos que les ponen cifras, dibujados sin empresa.",
             pts=[
-                ("Motivos: por qué salir fuera", "El crecimiento manda cuando el mercado nacional está saturado: una empresa con mucha cuota en "
-                 "casa solo crece quitando clientes a sus rivales, mientras que un país nuevo añade clientes. Salir fuera también reparte los "
-                 "costes fijos (investigación, una plataforma, una marca) entre más unidades y baja el coste medio; es la lógica de volumen y coste "
-                 "que ADDING pone a prueba después. Repartir el riesgo significa depender menos de una sola economía, una sola moneda y un "
-                 "solo regulador. Aprender es el motivo más sutil: la innovación inversa diseña productos más sencillos y baratos para los "
-                 "mercados emergentes y luego los vende en casa. Un motivo solo convence con una cifra: el tamaño del mercado, la cuota en casa, "
-                 "la diferencia de coste."),
-                ("Dónde y cuándo", "Las economías de localización nacen de situar cada actividad donde mejor funciona: la investigación donde "
-                 "está el talento, la producción donde es barata o cerca del cliente, el servicio junto al comprador. La respuesta puede cambiar "
-                 "de una actividad a otra, y esa es la raíz de la estrategia transnacional. El momento también cuenta: entrar antes que un "
-                 "rival permite asegurarse clientes, proveedores y los mejores socios, y las empresas siguen a menudo a sus clientes de casa. "
-                 "Entrar pronto tiene un precio, porque el primero paga por crear el mercado y por aprender unas reglas que los siguientes "
-                 "encuentran ya escritas."),
-                ("Riesgo político y económico", "El riesgo político va de los disturbios y los cambios arbitrarios de normas a la expropiación de "
-                 "activos; es mayor donde las instituciones son débiles y los gobiernos pueden reescribir las reglas para las empresas extranjeras "
-                 "cuando ya han invertido. Se gestiona diversificando entre países, construyendo coaliciones con los grupos de interés locales y "
-                 "tomando socios locales, y se mide con calificaciones de riesgo país e índices de corrupción. El riesgo económico amenaza los "
-                 "activos de la empresa dentro del mercado, sobre todo por la piratería y las falsificaciones donde la propiedad intelectual se "
-                 "protege mal; se reduce protegiendo esa propiedad y controlando el canal. Ambos crecen con el capital comprometido en el país, "
-                 "y por eso pesan en el modo de entrada."),
-                ("Riesgo de divisa", "Las ventas cobradas en moneda local valen menos en casa cuando esa moneda cae: valor en casa = ventas "
-                 "locales ÷ tipo de cambio, de modo que si el tipo sube un 20% (más unidades locales por dólar o por euro), las mismas ventas "
-                 "valen un sexto menos en casa sin perder un solo cliente. El daño depende de dónde estén los costes. Si están en la misma moneda "
-                 "que las ventas, el margen local no cambia y solo encoge su valor convertido, una cobertura natural; si están fijados en la "
-                 "moneda de casa, una caída puede convertir un beneficio en pérdidas. Los contratos a plazo y las opciones cubren los próximos "
-                 "meses, pero solo casar costes e ingresos protege una posición a largo plazo."),
-                ("Riesgo de gestión", "El riesgo de gestión nace de la distancia entre la sede y el país: idioma, cultura, rentas, canales de "
-                 "distribución y formas de hacer negocios que los directivos de casa no conocen. Se nota cuando las decisiones tomadas en la sede "
-                 "no encajan en el mercado, como una tienda, un precio o una forma de pago copiados de casa. Se gestiona dando a los directivos "
-                 "locales poder real de decisión, contratando a gente que conoce el mercado y aprendiendo antes de comprometerse; CAGE es "
-                 "la herramienta que mide esa distancia para cada par de países."),
-                ("La deslocalización y sus costes ocultos", "Deslocalizar es llevar una actividad a otro país; externalizar "
-                 "es encargarla a otra empresa, y las dos cosas pueden combinarse. El ahorro visible es la diferencia entre la oferta "
-                 "exterior y el coste en casa, pero el coste real suma transporte y aranceles, coordinación y viajes, respuestas más lentas entre "
-                 "husos horarios, rotación y formación del personal, la protección de la propiedad intelectual y la subida de salarios en el país "
-                 "barato. Esos costes ocultos pueden reducir el ahorro a la mitad y crecen con la complejidad de la actividad, así que la decisión "
-                 "compara costes reales a varios años, no ofertas."),
+                ("Motivos: por qué salir fuera", "El crecimiento manda cuando el mercado nacional está saturado: una empresa con mucha cuota en casa solo crece quitando "
+                                                 "clientes a sus rivales, mientras que un país nuevo añade clientes. Salir fuera también reparte los costes fijos entre "
+                                                 "más unidades y reduce la dependencia de una sola economía y una sola moneda. Aprender es el motivo más sutil: la "
+                                                 "innovación inversa diseña productos más baratos para los mercados emergentes y luego los vende en casa."),
+                ("Dónde y cuándo", "Las economías de localización nacen de situar cada actividad donde mejor funciona: la investigación donde está el "
+                                   "talento, la producción donde es barata o cerca del cliente, la raíz de la estrategia transnacional. Entrar antes que "
+                                   "un rival permite asegurarse clientes y socios, pero el primero paga por crear el mercado."),
+                ("Riesgo político y económico", "El riesgo político va de los disturbios y los cambios arbitrarios de normas a la expropiación, y es mayor donde las "
+                                                "instituciones son débiles; se gestiona diversificando entre países y tomando socios locales, y se mide con "
+                                                "calificaciones de riesgo país e índices de corrupción. El riesgo económico amenaza los activos dentro del mercado, "
+                                                "sobre todo por la piratería y las falsificaciones donde la propiedad intelectual se protege mal."),
+                ("Riesgo de divisa", "Las ventas en moneda local valen menos en casa cuando esa moneda cae: valor en casa = ventas locales ÷ tipo de cambio, "
+                                     "de modo que si el tipo sube un 20%, las mismas ventas valen un sexto menos. Los costes en la misma moneda que las "
+                                     "ventas son una cobertura natural; los costes fijados en la moneda de casa pueden convertir un beneficio en pérdidas. "
+                                     "Los contratos a plazo y las opciones cubren meses; casar costes e ingresos protege el largo plazo."),
+                ("Riesgo de gestión", "El riesgo de gestión nace de la distancia entre la sede y el país: idioma, cultura, rentas, canales y formas de hacer "
+                                      "negocios que los directivos de casa no conocen. Se gestiona dando a los directivos locales poder real de decisión, "
+                                      "contratando a gente que conoce el mercado y aprendiendo antes de comprometerse; CAGE mide esa distancia."),
+                ("La deslocalización y sus costes ocultos", "Deslocalizar es llevar una actividad a otro país; externalizar es encargarla a otra empresa. El coste real suma "
+                                                            "transporte y aranceles, coordinación, husos horarios, rotación y formación, protección de la propiedad intelectual y "
+                                                            "subida de salarios. Esos costes ocultos pueden reducir el ahorro a la mitad, así que se comparan costes reales a "
+                                                            "varios años, no ofertas."),
             ],
-            how=["En un caso, dar a cada motivo su cifra y a cada riesgo su solución, país por país; después convertir la exposición a la divisa "
-                 "y cualquier deslocalización en los dos cálculos del marco. Si se alega el reparto del riesgo como motivo, comprobar que el país "
-                 "nuevo no añade más riesgo del que reparte."],
+            how=["Da a cada motivo su cifra y a cada riesgo su solución, país por país; convierte la exposición a la divisa y cualquier "
+                 "deslocalización en los dos cálculos. Comprueba que un motivo de repartir el riesgo no añade más riesgo del que "
+                 "reparte."],
             case=dict(name="Amazon en la India", ctx=[
-                "Amazon lanzó Amazon.in en 2013, quince años después de sus primeras tiendas fuera, como un marketplace de vendedores indios, y "
-                "Jeff Bezos comprometió 2.000 M$ en 2014 y 3.000 M$ más en 2016 para construirlo. La India ofrecía unos 1.400 millones de "
-                "habitantes, cientos de millones de nuevos internautas y un comercio minorista casi todo físico, mientras que la compra del 77% de "
-                "Flipkart, el líder local, por Walmart por 16.000 M$ en 2018 mostró que un rival con mucho dinero corría hacia el mismo "
-                "mercado. Los riesgos llegaron pronto: en febrero de 2019 nuevas normas de inversión extranjera prohibieron a los marketplaces "
-                "vender productos de vendedores en los que tuvieran participación, y la rupia pasó de unas 61 a unas 84 por dólar entre 2014 y "
-                "2024. Amazon tiene además en la India algunos de sus mayores centros de ingeniería. Las ventas de la diapositiva de divisa y el "
-                "índice de la de deslocalización son ilustrativos, elegidos para que se vea cada punto de la teoría."]),
+                "Amazon lanzó Amazon.in en 2013, quince años después de sus primeras tiendas fuera, como un marketplace de vendedores "
+                "indios; Jeff Bezos comprometió 2.000 M$ en 2014 y 3.000 M$ más en 2016. La India ofrecía unos 1.400 millones de "
+                "habitantes, cientos de millones de nuevos internautas y un comercio minorista casi todo físico, mientras que la compra "
+                "del 77% de Flipkart por Walmart por 16.000 M$ en 2018 mostró a un rival corriendo hacia el mismo mercado. En febrero "
+                "de 2019 nuevas normas prohibieron a los marketplaces vender productos de vendedores en los que tuvieran participación, "
+                "y la rupia pasó de unas 61 a unas 84 por dólar entre 2014 y 2024. Amazon tiene además en la India algunos de sus "
+                "mayores centros de ingeniería. Las ventas de la diapositiva de divisa y el índice de la de deslocalización son "
+                "ilustrativos, elegidos para que se vea cada punto de la teoría."]),
             figs=[
                 dict(case=True, t="Motivos: crecimiento y el reloj de un rival, una apuesta de 5.000 M$",
                      fig=B.ex_motives("es"),
@@ -241,51 +226,38 @@ CHAPTERS = [
             cap="La matriz de internacionalización: cuatro estrategias situadas por las dos presiones del mercado y las señales que elevan cada "
                 "una, dibujadas sin empresa.",
             pts=[
-                ("Dos presiones que se leen en el mercado", "La presión por reducir costes es alta cuando el producto se acerca a una commodity, "
-                 "los rivales tienen plantas de bajo coste, los compradores comparan precios y los aranceles o el transporte pesan en el precio. "
-                 "La presión por adaptación local es alta cuando difieren gustos y necesidades, cuando difieren normas técnicas, infraestructuras "
-                 "y canales y cuando los gobiernos exigen contenido local. Las dos son hechos del mercado, leídos en la evidencia del caso, no "
-                 "decisiones de la empresa: la estrategia es la decisión. Las presiones pueden cambiar de un país a otro, así que la misma empresa "
-                 "puede estar en un cuadrante distinto en cada mercado."),
-                ("Industria global o multidoméstica", "La industria fija el punto de partida. En una industria global la posición de una empresa "
-                 "en un país depende de su posición en otros: unos pocos rivales grandes compiten en todas partes con productos parecidos en "
-                 "mercados abiertos, y la escala decide. En una industria multidoméstica cada país es un campo de batalla aparte, con rivales "
-                 "locales y mercados cerrados o distintos. Dos preguntas sitúan una industria: ¿es global la estructura de la oferta (pocos "
-                 "jugadores gigantes, grandes economías de escala) y son accesibles los mercados (normas, hábitos y canales parecidos)? Cuando las "
-                 "respuestas no coinciden, la industria queda en medio y la respuesta transnacional es la natural."),
-                ("Estrategia internacional", "Con las dos presiones bajas, la empresa lleva fuera el producto y el saber hacer de la matriz con "
-                 "pocos cambios y dirige los países desde la sede. Es barata de gestionar y mantiene intacta la competencia central, lo que "
-                 "funciona mientras el producto sea lo bastante único para que los clientes lo acepten tal cual. Falla por los dos lados cuando "
-                 "suben las presiones: ni busca la escala y las localizaciones más baratas de la estrategia global ni se adapta como la "
-                 "multidoméstica, y los rivales locales que encajan mejor en el mercado se quedan con los clientes."),
-                ("Estandarización global", "Con presión por costes alta y presión por adaptación baja, la empresa vende un producto estándar en "
-                 "todo el mundo, lo fabrica en pocas plantas dimensionadas para la escala en las localizaciones más baratas y decide en el centro. "
-                 "Gana en coste y en calidad uniforme. Un producto estándar no basta: sin economías de escala y de localización la estrategia es "
-                 "internacional, no global. Su debilidad es la situación contraria: donde gustos, normas o canales sí difieren, un único producto "
-                 "deja hueco a los rivales que se adaptan, y pocas plantas concentran la exposición a aranceles, transporte y divisa."),
-                ("Estrategia multidoméstica", "Con presión por adaptación alta y presión por costes baja, cada país adapta productos, precios y "
-                 "canales y decide en gran medida por sí mismo. Encaja en mercados que difieren en gustos y regulación y detecta pronto los nichos "
-                 "locales. El coste es la duplicación: cada país repite actividades, la empresa pierde economías de escala y de localización, el "
-                 "conocimiento circula mal entre filiales y los países pueden adaptar de más productos que no lo necesitaban. Se rompe cuando sube "
-                 "la competencia en precio, y por eso las multidomésticas suelen derivar hacia el modelo transnacional."),
-                ("Estrategia transnacional", "Con las dos presiones altas, la empresa decide actividad a actividad: unas se estandarizan y "
-                 "centralizan para ganar escala (plataforma, tecnología central, marca), otras se adaptan a cada país (gama, canal, pago, servicio), "
-                 "y el conocimiento fluye en los dos sentidos entre la sede y las filiales. Es la estrategia más difícil de coordinar, porque los "
-                 "directivos tienen que aceptar una mezcla de decisiones centrales y locales. En un caso no basta con nombrar el cuadrante: la "
-                 "respuesta puntúa cuando dice qué actividades se estandarizan, cuáles se adaptan y por qué."),
+                ("Dos presiones que se leen en el mercado", "La presión por reducir costes es alta cuando el producto se acerca a una commodity, los rivales tienen plantas de bajo "
+                                                            "coste, los compradores comparan precios y los aranceles o el transporte pesan en el precio. La presión por adaptación "
+                                                            "local es alta cuando difieren gustos, normas, infraestructuras y canales y los gobiernos exigen contenido local. Las "
+                                                            "dos son hechos leídos en el caso; la estrategia es la decisión."),
+                ("Industria global o multidoméstica", "En una industria global unos pocos rivales grandes compiten en todas partes con productos parecidos, la posición de "
+                                                      "una empresa en un país depende de su posición en otros y la escala decide. En una industria multidoméstica cada país "
+                                                      "es un campo de batalla aparte, con rivales locales. Dos preguntas sitúan una industria: ¿es global la estructura de la "
+                                                      "oferta y son accesibles los mercados?"),
+                ("Estrategia internacional", "Con las dos presiones bajas, la empresa lleva fuera el producto y el saber hacer de la matriz con pocos cambios y "
+                                             "dirige los países desde la sede. Es barata y mantiene intacta la competencia central, pero cuando suben las presiones "
+                                             "no tiene ni escala global ni adaptación local."),
+                ("Estandarización global", "Con presión por costes alta y presión por adaptación baja, la empresa vende un producto estándar en todo el mundo, lo "
+                                           "fabrica en pocas plantas dimensionadas para la escala en las localizaciones más baratas y decide en el centro. Gana en "
+                                           "coste; sin economías de escala y de localización es internacional, no global. Donde difieren gustos o normas, ganan "
+                                           "los rivales que se adaptan."),
+                ("Estrategia multidoméstica", "Con presión por adaptación alta y presión por costes baja, cada país adapta productos, precios y canales y decide en "
+                                              "gran medida por sí mismo. Detecta pronto los nichos locales, pero duplica actividades, pierde escala y transfiere mal "
+                                              "el conocimiento. Se rompe cuando sube la competencia en precio."),
+                ("Estrategia transnacional", "Con las dos presiones altas, la empresa decide actividad a actividad: unas se estandarizan y centralizan para ganar "
+                                             "escala (plataforma, tecnología central, marca), otras se adaptan a cada país (gama, canal, pago, servicio), y el "
+                                             "conocimiento fluye en los dos sentidos. Es la más difícil de coordinar. Di qué actividades son cuáles y por qué."),
             ],
-            how=["Situar primero la industria (global o multidoméstica), después cada país con evidencia en los dos ejes, y comparar la estrategia "
-                 "que la empresa sigue de verdad con la que piden las presiones: la diferencia entre ambas explica los resultados. Terminar con el "
-                 "reparto actividad a actividad."],
+            how=["Sitúa primero la industria (global o multidoméstica), después cada país en los dos ejes con evidencia, y compara la "
+                 "estrategia que sigue la empresa con la que piden las presiones. Termina con el reparto actividad a actividad."],
             case=dict(name="Amazon en China y la India", ctx=[
-                "Amazon entró en China en 2004 comprando la librería online Joyo.com y la gestionó casi como su tienda de EE. UU., con las "
-                "decisiones clave tomadas en Seattle. Los compradores chinos estaban acostumbrados a Taobao, donde los vendedores publicaban gratis, "
-                "los compradores chateaban con ellos antes de comprar y Alipay retenía el pago hasta la entrega; Alibaba y JD.com se quedaron con el "
-                "mercado, y en 2019 Amazon cerró su marketplace nacional en China con una cuota estimada inferior al 1%. En la India, donde entró "
-                "en 2013, encontró las mismas dos presiones altas, compradores sensibles al precio y fuertes descuentos de Flipkart por un lado, "
-                "pago contra reembolso, muchos idiomas y una ley que solo permite a las empresas extranjeras un marketplace por otro, pero mantuvo "
-                "la plataforma global adaptando la tienda, y llegó a ser uno de los dos líderes del mercado. Las posiciones en la matriz se leen "
-                "en el caso, no se miden."]),
+                "Amazon entró en China en 2004 comprando la librería online Joyo.com y la gestionó casi como su tienda de EE. UU., con "
+                "las decisiones clave tomadas en Seattle. Los compradores chinos estaban acostumbrados a Taobao, donde los vendedores "
+                "publicaban gratis, los compradores chateaban con ellos y Alipay retenía el pago hasta la entrega; Alibaba y JD.com se "
+                "quedaron con el mercado, y en 2019 Amazon cerró su marketplace nacional en China con una cuota estimada inferior al "
+                "1%. En la India, donde entró en 2013, encontró las mismas dos presiones altas (compradores sensibles al precio, "
+                "descuentos de Flipkart, pago contra reembolso, muchos idiomas, una ley que solo permite a las empresas extranjeras un "
+                "marketplace), pero mantuvo la plataforma global adaptando la tienda, y llegó a ser uno de los dos líderes del mercado."]),
             figs=[
                 dict(case=True, t="Estrategia internacional: fracasó en China; adaptarse ganó en la India",
                      fig=B.ex_matrix("es"),
@@ -331,47 +303,38 @@ CHAPTERS = [
             cap="Los cuatro modos de entrada como una escalera de propiedad y control frente a inversión y riesgo, con los criterios para "
                 "compararlos, dibujados sin empresa.",
             pts=[
-                ("Una escalera de control y compromiso", "Los cuatro modos intercambian lo mismo: cuanto más posee la empresa, más controla su "
-                 "tecnología, su marca y su calidad, y más dinero compromete y puede perder si el país sale mal. Subir también significa aprender "
-                 "más sobre el terreno y poder coordinar el país con el resto del grupo, algo que necesitan las estrategias global y transnacional. "
-                 "No hay un peldaño mejor en general, sino el mejor para lo que hay que proteger en este país, y una empresa puede estar en "
-                 "peldaños distintos en países distintos a la vez."),
-                ("Exportación", "Exportar es vender desde casa, directamente o a través de agentes y distribuidores locales. Necesita poca "
-                 "inversión, mantiene la producción en casa con sus economías de escala y de experiencia y permite probar un mercado antes de "
-                 "comprometerse; para un primer paso fuera es el modo habitual. Sus límites son el transporte y las barreras comerciales, que "
-                 "pueden dejar el producto fuera de precio, y la dependencia de agentes que conocen a los clientes mejor que el exportador y pueden "
-                 "servir también a sus rivales."),
-                ("Licencias y franquicias", "Una licencia permite a una empresa local usar una tecnología o una marca a cambio de un canon; una "
-                 "franquicia añade todo el método de negocio y unos estándares estrictos, y es habitual en servicios. Las dos son rápidas y "
-                 "baratas, porque el socio invierte y asume la mayor parte del riesgo. El precio es el control: la empresa no puede coordinar el "
-                 "país con el resto de su red, renuncia a las economías de escala y de localización y corre el riesgo de formar a un futuro rival; "
-                 "por eso las empresas cuya ventaja es una tecnología o un sistema integrado rara vez la licencian."),
-                ("Alianzas y empresas mixtas", "En una empresa mixta dos empresas son dueñas juntas de una sociedad nueva; una "
-                 "alianza es un acuerdo de cooperación más laxo. El socio aporta conocimiento local, permisos, una red y cobertura política, y "
-                 "comparte el coste y el riesgo; en algunos países la ley hace del socio local la única vía de entrada. El control se comparte por "
-                 "contrato, así que los estándares no pueden imponerse de forma unilateral, y los objetivos de los socios se separan con el tiempo: "
-                 "muchas empresas mixtas terminan con un socio comprando al otro o con una ruptura."),
-                ("Filiales propias", "Una filial propia da el control total de la tecnología, la marca y la calidad y permite coordinar el país con "
-                 "la red global. Creada desde cero, es lenta, pero encaja exactamente con el modelo de la empresa; comprada, es rápida "
-                 "y aporta clientes, plantilla y saber hacer, pero con una prima y con una cultura y unos activos que pueden no encajar. Es el modo "
-                 "más caro y más arriesgado, porque todo el capital está en juego si el país falla."),
-                ("Elegir, con cifras", "La elección sale de unas pocas preguntas: qué hay que proteger (tecnología, marca y calidad piden "
-                 "control), con qué rapidez hay que moverse (comprar es la vía más rápida), cuánto conocimiento local falta (lo aporta un socio o "
-                 "una adquisición), qué permite la ley y qué hacen los aranceles a la exportación. La distancia CAGE alimenta la respuesta, "
-                 "porque un país lejano aumenta el valor del conocimiento local. Después hay que poner cifras al compromiso: inversión inicial, "
-                 "plazo de recuperación y el margen necesario para alcanzarlo."),
+                ("Una escalera de control y compromiso", "Los cuatro modos intercambian lo mismo: cuanto más posee la empresa, más controla su tecnología, su marca y su "
+                                                         "calidad, y más dinero compromete y puede perder. No hay un peldaño mejor en general, sino el mejor para lo que hay que "
+                                                         "proteger en este país."),
+                ("Exportación", "Exportar es vender desde casa, directamente o a través de agentes y distribuidores locales. Necesita poca inversión y "
+                                "permite probar un mercado: el primer paso habitual. Sus límites son el transporte, las barreras comerciales y la "
+                                "dependencia de agentes que pueden servir también a sus rivales."),
+                ("Licencias y franquicias", "Una licencia permite a una empresa local usar una tecnología o una marca a cambio de un canon; una franquicia añade "
+                                            "todo el método de negocio y unos estándares estrictos, y es habitual en servicios. Las dos son rápidas y baratas, "
+                                            "porque el socio invierte y asume el riesgo. El precio es el control y el riesgo de formar a un futuro rival."),
+                ("Alianzas y empresas mixtas", "En una empresa mixta dos empresas son dueñas juntas de una sociedad nueva; una alianza es un acuerdo más laxo. El "
+                                               "socio aporta conocimiento local, permisos, una red y cobertura política, y comparte coste y riesgo; en algunos países "
+                                               "la ley hace del socio la única vía de entrada. El control se comparte y los objetivos se separan: muchas terminan con "
+                                               "una compra o una ruptura."),
+                ("Filiales propias", "Una filial propia da el control total de la tecnología, la marca y la calidad. Creada desde cero, es lenta pero encaja "
+                                     "con el modelo de la empresa; comprada, es rápida y aporta clientes y saber hacer, pero con una prima y con una cultura "
+                                     "que puede no encajar. Es el modo más caro y más arriesgado."),
+                ("Elegir, con cifras", "Se elige según lo que hay que proteger (tecnología, marca y calidad piden control), la rapidez (comprar es lo más "
+                                       "rápido), el conocimiento local que falta, lo que permite la ley y lo que hacen los aranceles a la exportación. Una "
+                                       "distancia CAGE grande aumenta el valor del conocimiento local. Después, cifras del compromiso: inversión, plazo de "
+                                       "recuperación y margen necesario."),
             ],
-            how=["Para cada país, nombrar el modo, justificarlo con control, compromiso, rapidez, conocimiento local y riesgo, y comprobar qué "
-                 "permiten la ley y los aranceles. Después añadir el plazo de recuperación de la inversión y decir si la culpa de unos malos "
-                 "resultados es del modo o de la estrategia."],
+            how=["Para cada país, nombra el modo y justifícalo con control, compromiso, rapidez, conocimiento local y riesgo, "
+                 "comprobando ley y aranceles. Añade el plazo de recuperación y di si la culpa de unos malos resultados es del modo o de "
+                 "la estrategia."],
             case=dict(name="Amazon en los mercados emergentes", ctx=[
-                "Amazon ha usado todos los peldaños de la escalera. En China compró la librería online Joyo.com en 2004, abrió una tienda en Tmall, "
-                "de Alibaba, en 2015 y, tras cerrar su marketplace nacional en 2019, siguió vendiendo productos importados a compradores chinos "
-                "desde el extranjero. En la India, donde las empresas extranjeras de comercio online solo pueden operar un marketplace y no vender "
-                "stock propio, creó Amazon.in desde cero en 2013 y formó una empresa mixta con Catamaran Ventures, dueña de Cloudtail, durante años "
-                "su mayor vendedor, hasta que los cambios de normas llevaron a su fin en 2022. En el Golfo compró Souq.com en 2017, la relanzó como "
-                "Amazon.ae en 2019 y la usó para entrar en Arabia Saudí y Egipto. Las valoraciones y las cifras de recuperación de las "
-                "diapositivas son ilustrativas."]),
+                "Amazon ha usado todos los peldaños. En China compró la librería online Joyo.com en 2004, abrió una tienda en Tmall, de "
+                "Alibaba, en 2015 y, tras cerrar su marketplace nacional en 2019, siguió vendiendo productos importados desde el "
+                "extranjero. En la India, donde las empresas extranjeras de comercio online solo pueden operar un marketplace, creó "
+                "Amazon.in desde cero en 2013 y formó una empresa mixta con Catamaran Ventures, dueña de Cloudtail, durante años su "
+                "mayor vendedor, hasta que los cambios de normas la acabaron en 2022. En el Golfo compró Souq.com en 2017, la relanzó "
+                "como Amazon.ae en 2019 y la usó para entrar en Arabia Saudí y Egipto. Las valoraciones y las cifras de recuperación de "
+                "las diapositivas son ilustrativas."]),
             figs=[
                 dict(case=True, t="Una escalera de control y compromiso: un peldaño distinto en cada país",
                      fig=B.ex_entry_ladder("es"),
@@ -417,44 +380,40 @@ CHAPTERS = [
                   "una fila y lejos en otra."],
             cap="El marco CAGE: las cuatro distancias, qué hace crecer cada una y las industrias a las que más perjudica, dibujado sin empresa.",
             pts=[
-                ("La distancia es de un par", "CAGE no puntúa lo atractivo que es un país; mide lo lejos que está de un país de origen concreto, "
-                 "así que el mismo mercado está cerca para una empresa y lejos para otra. La distancia tiene un coste: reduce el comercio y la "
-                 "inversión entre países y encarece servirlos, de modo que el tamaño del mercado debe descontarse por la distancia antes de "
-                 "comparar países. La puntuación es siempre para un par y siempre con evidencia: origen → destino, una fila por dimensión."),
-                ("Distancia cultural", "La distancia cultural crece con idiomas, religiones, etnias y normas sociales distintos, y con la falta de "
-                 "redes y de confianza entre los dos países. Perjudica a los productos con mucho contenido lingüístico (medios, interfaces de "
-                 "software), a los ligados a la identidad nacional (alimentación, bebidas) y a cualquier compra que dependa de la confianza, como "
-                 "pagar por adelantado a un vendedor lejano. Se reduce traduciendo y localizando, contratando directivos locales y construyendo "
-                 "confianza paso a paso."),
-                ("Distancia administrativa", "La distancia administrativa nace de no compartir bloque comercial, moneda, sistema jurídico ni lazos "
-                 "políticos, y de instituciones hostiles o débiles. Perjudica sobre todo donde los gobiernos ven una industria como estratégica y "
-                 "la protegen: energía, telecomunicaciones, finanzas, datos y plataformas. Es la distancia que menos controla la empresa, porque "
-                 "las reglas pueden cambiar después de invertir, y eso la une al riesgo político y a la elección del modo de entrada."),
-                ("Distancia geográfica", "La distancia geográfica es más que kilómetros: cuentan las fronteras, la calidad del transporte y las "
-                 "comunicaciones, el tamaño del país y sus husos horarios. Perjudica a los bienes de poco valor por kilo, a los frágiles o "
-                 "perecederos y a los servicios que se prestan in situ, y encarece la supervisión de las operaciones. Se supera produciendo o "
-                 "almacenando en el país, construyendo redes logísticas y dirigiendo las operaciones desde dentro de la región."),
+                ("La distancia es de un par", "CAGE mide lo lejos que está un país de un país de origen concreto, no lo atractivo que es, así que el mismo mercado "
+                                              "está cerca para una empresa y lejos para otra. La distancia reduce el comercio y encarece servir, así que el tamaño "
+                                              "del mercado se descuenta por la distancia. Puntúa cada par con evidencia: origen → destino, una fila por dimensión."),
+                ("Distancia cultural", "La distancia cultural crece con idiomas, religiones, etnias y normas sociales distintos, y con la falta de confianza. "
+                                       "Perjudica a los productos con mucho contenido lingüístico, a los ligados a la identidad nacional (alimentación, "
+                                       "bebidas) y a las compras que dependen de la confianza. Se reduce localizando y contratando directivos locales."),
+                ("Distancia administrativa", "La distancia administrativa nace de no compartir bloque comercial, moneda, sistema jurídico ni lazos políticos, y de "
+                                             "instituciones hostiles o débiles. Perjudica sobre todo en industrias estratégicas: energía, telecomunicaciones, "
+                                             "finanzas, datos y plataformas. Es la que menos controla la empresa, porque las reglas pueden cambiar después de "
+                                             "invertir."),
+                ("Distancia geográfica", "La distancia geográfica es más que kilómetros: cuentan las fronteras, la calidad del transporte y las comunicaciones, "
+                                         "el tamaño del país y los husos horarios. Perjudica a los bienes de poco valor por kilo, a los frágiles o perecederos y "
+                                         "a los servicios que se prestan in situ. Se supera produciendo o almacenando en el país."),
                 ("Distancia económica", "La distancia económica refleja diferencias de renta por habitante, de coste y calidad de los recursos y de "
-                 "infraestructuras. Perjudica a los productos cuya demanda depende de la renta y a los modelos de negocio pensados para clientes "
-                 "ricos, que compran cestas mayores y pagan con tarjeta. Es la única distancia que también puede atraer: el arbitraje de costes, la "
-                 "búsqueda de mano de obra y recursos más baratos, busca a propósito la distancia económica, que es la lógica de la "
-                 "deslocalización."),
-                ("Qué distancia pesa", "Las cuatro distancias no pesan lo mismo en todas las industrias, así que el análisis termina nombrando la "
-                 "una o las dos que importan para este negocio y cómo las superará la estrategia. Una empresa puede acortar una distancia (adaptar "
-                 "el producto, tomar un socio, construir logística local) o elegir países donde sea pequeña, que es la lógica de empezar por la región. "
-                 "Una cifra sostiene el argumento: los días de entrega de más, los meses de licencias, la parte de la renta que se lleva una compra."),
+                                        "infraestructuras. Perjudica a los productos cuya demanda depende de la renta y a los modelos pensados para clientes "
+                                        "ricos que pagan con tarjeta. También puede atraer: el arbitraje de costes la busca a propósito, la lógica de la "
+                                        "deslocalización."),
+                ("Qué distancia pesa", "Las cuatro distancias no pesan lo mismo en todas las industrias, así que nombra la una o las dos que importan y cómo "
+                                       "las supera la estrategia: adaptar el producto, tomar un socio, construir logística local o elegir países donde la "
+                                       "distancia es pequeña. Ponle cifra: días de entrega de más, meses de licencias, parte de la renta que se lleva una "
+                                       "compra."),
             ],
-            how=["Puntuar el par en las cuatro filas con evidencia, decir qué distancias pesan en esta industria y poner cifra al menos a una; "
-                 "después, decir qué cambia la empresa para acortar cada distancia, o por qué debería elegir un país más cercano."],
+            how=["Puntúa el par en las cuatro filas con evidencia, di qué distancias pesan y pon cifra al menos a una; después di qué "
+                 "cambia la empresa para acortar cada una, o por qué debería elegir un país más cercano."],
             case=dict(name="Amazon en la India y China", ctx=[
-                "Vistas desde Seattle, la India y China están lejos en casi todas las distancias. La India tiene 22 lenguas oficiales y muchos "
-                "compradores online primerizos que desconfían de pagar por adelantado; sus normas solo permiten a las empresas extranjeras de "
-                "comercio online operar un marketplace y se endurecieron en 2019; es un país enorme, con carreteras y direcciones desiguales; y su "
-                "renta por habitante es de una treintava parte de la de EE. UU., con pocas tarjetas de crédito. La distancia de China era sobre "
-                "todo cultural y administrativa: compradores acostumbrados a chatear con los vendedores y a comprar como entretenimiento, normas de "
-                "internet propias y fuertes campeones locales. Amazon respondió a las distancias de la India una a una, con idiomas indios, pago "
-                "contra reembolso, su propia red de reparto y tiendas de barrio como puntos de recogida, mientras que en China gestionó una tienda "
-                "pensada para compradores estadounidenses. Las rentas están redondeadas; las puntuaciones se leen en el caso."]),
+                "Vistas desde Seattle, la India y China están lejos en casi todas las distancias. La India tiene 22 lenguas oficiales y "
+                "muchos compradores online primerizos que desconfían de pagar por adelantado; sus normas solo permiten a las empresas "
+                "extranjeras de comercio online operar un marketplace y se endurecieron en 2019; sus carreteras y direcciones son "
+                "desiguales; su renta por habitante es de una treintava parte de la de EE. UU., con pocas tarjetas de crédito. La "
+                "distancia de China era sobre todo cultural y administrativa: compradores acostumbrados a chatear con los vendedores, "
+                "normas de internet propias y fuertes campeones locales. Amazon respondió a las distancias de la India una a una, con "
+                "idiomas indios, pago contra reembolso, su propia red de reparto y tiendas de barrio como puntos de recogida, mientras "
+                "que en China gestionó una tienda pensada para compradores estadounidenses. Las rentas están redondeadas; las "
+                "puntuaciones se leen en el caso."]),
             figs=[
                 dict(case=True, t="La distancia es de un par: EE. UU. → India, lejos en tres; → China, en dos",
                      fig=B.ex_cage_grid("es"),
@@ -499,49 +458,41 @@ CHAPTERS = [
             cap="La ficha de valor ADDING: la ecuación del valor, las seis letras, el término que mueve cada una y la prueba que la demuestra, "
                 "dibujada sin empresa.",
             pts=[
-                ("Valor, no volumen", "Salir fuera siempre añade ventas; la pregunta es si añade valor. La ecuación lo deja claro: el volumen "
-                 "multiplica el margen, así que más unidades con margen negativo multiplican una pérdida. El riesgo y el conocimiento quedan fuera "
-                 "del paréntesis porque cambian el valor de los beneficios futuros, no el de los de hoy. Una ficha creíble puntúa cada letra con "
-                 "evidencia, encuentra dos o tres fuertes y dice cuáles son débiles; una ficha con las seis letras altas es señal de que el "
-                 "análisis no se ha hecho."),
-                ("Aumentar el volumen", "Más países significan más unidades sobre las que el modelo de negocio gana su margen. La prueba es que "
-                 "cada unidad extra deje un margen positivo: el volumen es valor solo cuando el precio supera el coste de servir a los nuevos "
-                 "clientes, incluido el de llegar a ellos en un mercado lejano. Crecer deprisa en un mercado donde la empresa pierde dinero "
-                 "en cada pedido suma volumen y resta valor, así que esta letra se lee siempre junto con las demás."),
-                ("Disminuir costes", "El volumen baja los costes cuando los costes fijos (desarrollo, tecnología, compras, marca) se reparten entre "
-                 "más países, y cuando las actividades se llevan a localizaciones más baratas. La prueba es un coste por unidad más bajo. "
-                 "Falla cuando cada país nuevo necesita sus propios activos, como una red local, productos adaptados o equipos separados, de modo "
-                 "que cada mercado carga con sus propios costes fijos y la economía de escala nunca llega."),
+                ("Valor, no volumen", "Salir fuera siempre añade ventas; la pregunta es si añade valor. El volumen multiplica el margen, así que más unidades "
+                                      "con margen negativo multiplican una pérdida. El riesgo y el conocimiento quedan fuera del paréntesis porque cambian el "
+                                      "valor de los beneficios futuros. Puntúa cada letra con evidencia y di cuáles son débiles: con las seis altas, el "
+                                      "análisis no se ha hecho."),
+                ("Aumentar el volumen", "Más países significan más unidades sobre las que el modelo de negocio gana su margen. La prueba es que cada unidad "
+                                        "extra deje un margen positivo: el volumen es valor solo cuando el precio supera el coste de servir a los nuevos "
+                                        "clientes, incluido el de llegar a ellos."),
+                ("Disminuir costes", "El volumen baja los costes cuando los costes fijos (desarrollo, tecnología, compras, marca) se reparten entre más "
+                                     "países, y cuando las actividades se llevan a localizaciones más baratas. La prueba es un coste por unidad más bajo; "
+                                     "falla cuando cada país nuevo necesita sus propios activos."),
                 ("Diferenciar", "Salir fuera puede subir la disposición a pagar cuando la marca, la calidad o la confianza de la empresa valen más "
-                 "donde la oferta local es más débil, o cuando la adaptación local hace que el producto encaje mejor. La prueba es un sobreprecio o "
-                 "una ganancia de cuota que los rivales no pueden igualar. Falla cuando la singularidad de la empresa no es relevante para los "
-                 "compradores locales, que es lo que comprueba la prueba RATs."),
-                ("Mejorar el atractivo de la industria", "Salir fuera puede mejorar la propia industria: más poder de negociación frente a "
-                 "proveedores o compradores y menos rivalidad, por ejemplo cuando unos pocos jugadores globales se encuentran en muchos mercados y "
-                 "evitan las guerras de precios, porque un ataque en un país invita a una respuesta en otro. La prueba es la evidencia de menos "
-                 "rivalidad o de mejores condiciones tras la entrada. Es débil cuando el movimiento solo añade un rival más a un mercado "
-                 "saturado, lo que sube la rivalidad en lugar de bajarla."),
-                ("Normalizar el riesgo", "Normalizar el riesgo significa beneficios más estables para el grupo, porque las economías y las monedas "
-                 "de los países no se mueven a la vez y un mal año en uno se compensa con un buen año en otro. La prueba son unos beneficios del "
-                 "grupo que varían menos que los de cualquier país por separado. Es la letra que más se alega y menos se cumple, porque un "
-                 "mercado emergente suele añadir al grupo riesgo político, de divisa y regulatorio en lugar de repartirlo."),
-                ("Generar conocimiento", "Operar fuera enseña a la empresa cosas que puede usar en otros sitios: productos nuevos, procesos más "
-                 "baratos, formas de servir a clientes de renta baja. La prueba es la evidencia de que lo aprendido se usa en otros países, no solo "
-                 "que se adquiere; es la letra detrás de la innovación inversa y de la estrategia transnacional, en la que el conocimiento "
-                 "fluye en los dos sentidos. Es una fuente real de valor, pero lenta y difícil de medir, así que no justifica sola un "
-                 "movimiento."),
+                                "donde la oferta local es más débil, o cuando la adaptación hace que el producto encaje mejor. La prueba es un "
+                                "sobreprecio o una ganancia de cuota que los rivales no pueden igualar; RATs comprueba si la singularidad es relevante."),
+                ("Mejorar el atractivo de la industria", "Salir fuera puede mejorar la propia industria: más poder de negociación frente a proveedores o compradores y menos "
+                                                         "rivalidad, por ejemplo cuando unos pocos jugadores globales coinciden en muchos mercados y evitan las guerras de "
+                                                         "precios. La prueba es la evidencia de menos rivalidad o de mejores condiciones."),
+                ("Normalizar el riesgo", "Normalizar el riesgo significa beneficios más estables para el grupo, porque las economías y las monedas no se mueven "
+                                         "a la vez. La prueba son unos beneficios del grupo que varían menos que los de cualquier país por separado. Es la letra "
+                                         "que más se alega y menos se cumple: un mercado emergente suele añadir riesgo."),
+                ("Generar conocimiento", "Operar fuera enseña a la empresa cosas que puede usar en otros sitios: productos nuevos, procesos más baratos, formas "
+                                         "de servir a clientes de renta baja. La prueba es la evidencia de que lo aprendido se usa en otros países; es la letra "
+                                         "detrás de la innovación inversa y de la estrategia transnacional, pero es lenta y difícil de medir."),
             ],
-            how=["Ir letra a letra con evidencia del caso y, si se puede, una cifra por letra; después decir sobre qué dos o tres letras se apoya "
-                 "la estrategia. La ficha también remite a la matriz: disminuir costes inclina hacia lo global, diferenciar por ajuste local hacia "
-                 "lo multidoméstico y el conocimiento en los dos sentidos hacia lo transnacional."],
+            how=["Ve letra a letra con evidencia del caso y, si puedes, una cifra por letra; después di sobre qué dos o tres letras se "
+                 "apoya la estrategia. Disminuir costes inclina hacia lo global, diferenciar por ajuste local hacia lo multidoméstico y "
+                 "el conocimiento en los dos sentidos hacia lo transnacional."],
             case=dict(name="Amazon en la India y China", ctx=[
-                "Las dos grandes apuestas de Amazon en mercados emergentes dan fichas opuestas. En la India llegó a cientos de millones de "
-                "compradores potenciales, ganó confianza con productos auténticos, entregas fiables y Prime, lanzado en 2016 a un precio indio, y "
-                "aprendió a servir a clientes que pagan en efectivo y hablan muchos idiomas; pero pelea con Flipkart y Reliance con fuertes "
-                "descuentos, sus filiales indias han declarado grandes pérdidas y tuvo que construir el reparto y los pagos desde cero. En China "
-                "nunca pasó de una cuota pequeña frente a Alibaba y JD.com y en 2019 cerró su marketplace nacional, pero mantuvo las actividades que "
-                "sí creaban valor: los productos importados vendidos desde el extranjero, los vendedores chinos que abastecen sus tiendas de fuera "
-                "y su negocio de nube AWS. Las puntuaciones y las cifras por pedido son ilustrativas."]),
+                "Las dos grandes apuestas de Amazon en mercados emergentes dan fichas opuestas. En la India llegó a cientos de millones "
+                "de compradores potenciales, ganó confianza con productos auténticos, entregas fiables y Prime, lanzado en 2016 a un "
+                "precio indio, y aprendió a servir a clientes que pagan en efectivo y hablan muchos idiomas; pero pelea con Flipkart y "
+                "Reliance con fuertes descuentos, sus filiales indias han declarado grandes pérdidas y construyó el reparto y los pagos "
+                "desde cero. En China nunca pasó de una cuota pequeña frente a Alibaba y JD.com y en 2019 cerró su marketplace "
+                "nacional, pero mantuvo lo que sí creaba valor: productos importados vendidos desde el extranjero, vendedores chinos "
+                "que abastecen sus tiendas de fuera y su negocio de nube AWS. Las puntuaciones y las cifras por pedido son "
+                "ilustrativas."]),
             figs=[
                 dict(case=True, t="La ficha: la India se apoya en tres letras fuertes; China, en ninguna",
                      fig=B.ex_adding_score("es"),
@@ -590,45 +541,37 @@ CHAPTERS = [
             cap="Regional frente a global, con la prueba RATs para lo que la empresa lleva fuera y la prueba CATs para lo que obtiene allí, "
                 "dibujado sin empresa.",
             pts=[
-                ("Lo regional antes que lo global", "Los países de una misma región comparten más idioma, cultura, sistema jurídico, "
-                 "infraestructuras y nivel de renta, así que están más cerca en todas las distancias CAGE y es más barato servirlos. Por "
-                 "eso la mayoría de las grandes empresas vende sobre todo en su región de origen, y las empresas de verdad globales, con ventas "
-                 "equilibradas entre América, Europa y Asia, son una pequeña minoría. Empezar por la región permite aprender fuera con poca "
-                 "distancia antes de llevar el modelo a mercados donde todas las distancias son altas."),
-                ("Bloques comerciales", "Las zonas de libre comercio y las uniones aduaneras, como la Unión Europea, el T-MEC entre EE. UU., "
-                 "México y Canadá, Mercosur o la ASEAN, eliminan aranceles y armonizan estándares entre sus miembros, lo que acorta la distancia "
-                 "administrativa dentro del bloque y la alarga frente a los de fuera. Una planta o un centro dentro de un bloque puede servir a "
-                 "toda la región, así que los bloques deciden tanto dónde entra una empresa como en qué orden. También suben lo que está en juego "
-                 "al elegir una base: una empresa fuera del bloque paga los aranceles que sus rivales regionales no pagan."),
-                ("RATs: lo que la empresa lleva fuera", "Una capacidad que gana en casa solo crea valor fuera si supera tres pruebas. Relevante: "
-                 "los clientes locales valoran lo que aporta. Apropiable: es la empresa, y no un socio o un imitador, la que captura el beneficio "
-                 "que genera. Transferible: se puede trasladar sin perder su valor, algo fácil con el software y las marcas y difícil con las redes, "
-                 "las relaciones y el saber hacer que está en las personas. Las pruebas se aplican solo a las pocas capacidades que explican la "
-                 "ventaja en casa, no a todo lo que hace la empresa."),
-                ("CATs: lo que la empresa obtiene fuera", "Cuando la capacidad viene de fuera, a través de un socio o de una adquisición, las "
-                 "pruebas cambian. Complementaria: cubre un hueco que la empresa no puede cubrir sola, como clientes, conocimiento local o permisos. "
-                 "Apropiable: la empresa puede quedarse con el valor, algo más fácil con la propiedad que con un socio que puede marcharse o una "
-                 "plataforma que se queda con los clientes. Transferible: puede usarse en otros países del grupo. CATs es la prueba que hay detrás "
-                 "de elegir entre alianzas y adquisiciones en la escalera de modos de entrada."),
-                ("Cuando una capacidad falla una prueba", "Una prueba fallida es una decisión, no un veredicto. Una capacidad que no es relevante "
-                 "hay que adaptarla o evitar el mercado; una que no es apropiable hay que protegerla con propiedad o con contrato; una que no es "
-                 "transferible hay que reconstruirla en el país nuevo, y el plan debe presupuestar el tiempo y el dinero que cuesta. Una adquisición "
-                 "es a menudo el atajo para las capacidades que no se pueden trasladar, siempre que los activos comprados superen a su vez la "
-                 "prueba CATs."),
+                ("Lo regional antes que lo global", "Los países de una misma región comparten más idioma, cultura, sistema jurídico, infraestructuras y renta, así que "
+                                                    "están más cerca en todas las distancias CAGE y es más barato servirlos. La mayoría de las grandes empresas vende sobre "
+                                                    "todo en su región de origen; las verdaderamente globales son una pequeña minoría. Empezar por la región permite "
+                                                    "aprender con poca distancia."),
+                ("Bloques comerciales", "Las zonas de libre comercio y las uniones aduaneras, como la Unión Europea, el T-MEC entre EE. UU., México y Canadá, "
+                                        "Mercosur o la ASEAN, eliminan aranceles y armonizan estándares, lo que acorta la distancia administrativa dentro del "
+                                        "bloque y la alarga frente a los de fuera. Una planta o un centro dentro de un bloque puede servir a toda la región."),
+                ("RATs: lo que la empresa lleva fuera", "Una capacidad que gana en casa solo crea valor fuera si supera tres pruebas. Relevante: los clientes locales valoran "
+                                                        "lo que aporta. Apropiable: es la empresa, y no un socio o un imitador, la que captura el beneficio. Transferible: se "
+                                                        "puede trasladar sin perder valor, algo fácil con el software y las marcas y difícil con el saber hacer que está en las "
+                                                        "personas."),
+                ("CATs: lo que la empresa obtiene fuera", "Cuando la capacidad viene de fuera, a través de un socio o una adquisición, las pruebas cambian. Complementaria: cubre "
+                                                          "un hueco que la empresa no puede cubrir sola, como clientes, conocimiento local o permisos. Apropiable: la empresa "
+                                                          "puede quedarse con el valor, más fácil con la propiedad que con un socio que puede marcharse. Transferible: usable en "
+                                                          "otros países del grupo. CATs está detrás de elegir entre alianzas y adquisiciones."),
+                ("Cuando una capacidad falla una prueba", "Una prueba fallida es una decisión, no un veredicto. No relevante: adaptar o evitar el mercado. No apropiable: "
+                                                          "protegerla con propiedad o con contrato. No transferible: reconstruirla en el país nuevo, presupuestando tiempo y "
+                                                          "dinero; una adquisición suele ser el atajo, si los activos comprados superan a su vez la prueba CATs."),
             ],
-            how=["Construir el argumento regional con la distancia y los bloques comerciales, después aplicar RATs a las dos o tres capacidades que "
-                 "hacen ganar a la empresa en casa y CATs a lo que aportan socios o adquisiciones; terminar con lo que hay que adaptar, proteger o "
+            how=["Construye el argumento regional con la distancia y los bloques comerciales, aplica RATs a las capacidades que hacen "
+                 "ganar en casa y CATs a lo que aportan socios o adquisiciones; termina con lo que hay que adaptar, proteger o "
                  "reconstruir."],
             case=dict(name="Amazon fuera de casa", ctx=[
-                "Veinticinco años después de sus primeras tiendas fuera, Amazon sigue haciendo la mayor parte de sus ventas en casa: en 2023 su "
-                "segmento Norteamérica aportó en torno al 61% de las ventas netas, el segmento Internacional en torno al 23% y AWS, el negocio de "
-                "nube, en torno al 16%. Primero llegaron los mercados ricos, con rentas altas y pago con tarjeta (Reino Unido y Alemania en 1998, "
-                "Francia y Japón en 2000, Italia y España en 2010–11), mientras que los mercados emergentes, lejanos en todas las distancias, "
-                "llegaron por otras vías: China en 2004 por adquisición, la India en 2013, el Golfo en 2017 con Souq.com, y después Arabia Saudí y "
-                "Egipto en 2020–21. Su plataforma tecnológica y su promesa de productos auténticos entregados a tiempo viajaron a todas partes, "
-                "pero cada país necesitó sus propios almacenes y su red de reparto, y su tienda al estilo de EE. UU. con pago con tarjeta no encajó "
-                "en la India ni en China. Fuera compró Souq.com, formó una empresa mixta dueña de un gran vendedor indio y abrió una tienda en "
-                "Tmall, de Alibaba. Los porcentajes por segmento están redondeados."]),
+                "Veinticinco años después de sus primeras tiendas fuera, Amazon sigue haciendo la mayor parte de sus ventas en casa: en "
+                "2023 su segmento Norteamérica aportó en torno al 61% de las ventas netas, el segmento Internacional en torno al 23% y "
+                "AWS en torno al 16%. Primero llegaron los mercados ricos con pago con tarjeta (Reino Unido y Alemania en 1998, Francia "
+                "y Japón en 2000, Italia y España en 2010–11); los mercados emergentes, lejanos en todas las distancias, llegaron por "
+                "otras vías: China en 2004 por adquisición, la India en 2013, el Golfo en 2017 con Souq.com, y después Arabia Saudí y "
+                "Egipto en 2020–21. Su plataforma tecnológica y su promesa de productos auténticos entregados a tiempo viajaron a todas "
+                "partes, pero cada país necesitó sus propios almacenes y su red de reparto, y su tienda al estilo de EE. UU. con pago "
+                "con tarjeta no encajó en la India ni en China. Los porcentajes por segmento están redondeados."]),
             figs=[
                 dict(case=True, t="Lo regional antes que lo global: Norteamérica aún da el 61% de las ventas",
                      fig=B.ex_regional("es"),

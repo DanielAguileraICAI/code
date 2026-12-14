@@ -502,47 +502,37 @@ CHAPTERS = [
             cap="La ecuación del beneficio de una aerolínea ilustrativa de corto radio con las cifras típicas del sector: de 100 asientos, 82,5 pagan "
                 "los costes, 3,5 dan el beneficio y 14 vuelan vacíos.",
             pts=[
-                ("Un asiento perecedero", "El producto es el asiento-kilómetro, un asiento volado un kilómetro, y no se puede almacenar: un asiento que "
-                 "despega vacío es un ingreso perdido para siempre, mientras que el vuelo cuesta casi lo mismo lleno que medio vacío. Por eso las "
-                 "aerolíneas gestionan ingresos en lugar de fijar un precio. La gestión de ingresos vende el mismo asiento barato "
-                 "meses antes y caro en los últimos días, para llenar el avión a la tarifa media más alta posible. Todo negocio que vende capacidad "
-                 "perecedera, de los hoteles a los trenes y las redes de reparto (11.2.1), funciona con la misma lógica."),
-                ("Ingresos: yield y extras", "El ingreso es asientos × factor de ocupación × yield × distancia. El yield mezcla clases "
-                 "de tarifa, del asiento más barato a business, con ingresos complementarios: equipaje, elección de asiento, embarque prioritario y "
-                 "comida, más la carga en bodega y las millas vendidas a los emisores de tarjetas. Desagregar la tarifa permite a la aerolínea mostrar "
-                 "un precio bajo en los comparadores, donde el cliente compara, y recuperar yield con extras que compra después, uno a uno. El ingreso "
-                 "por asiento-km (RASK) es yield × factor de ocupación, y es la cifra que se enfrenta al CASK."),
-                ("Costes: 70% comprometido antes de volar", "Cerca del 70% de los costes es fijo en cuanto se fija la programación: "
-                 "arrendamiento o amortización de los aviones, tripulaciones, slots, sistemas, seguros y marketing. El 30% variable es combustible, "
-                 "tasas de aeropuerto y de navegación, mantenimiento por hora de vuelo, catering, derechos de emisión de CO₂ y comisiones. Un reparto "
-                 "así supone un apalancamiento operativo muy alto (5.3.1): un pasajero más en un vuelo programado es casi beneficio puro, y uno menos, "
-                 "casi pérdida pura. El combustible, la mayor partida variable, se compra a precios mundiales, por lo que las aerolíneas lo cubren con "
-                 "meses de antelación para ganar tiempo cuando el petróleo se dispara (PESTEL, 3.2.1)."),
-                ("El factor de ocupación de equilibrio", "El CASK dividido por el yield es la parte de los asientos que hay que vender para cubrir todos "
-                 "los costes, la forma que toma el punto muerto (5.2.1) en una aerolínea. Una aerolínea típica de corto radio con un CASK de 6,6 "
-                 "céntimos y un yield de 8,0 céntimos necesita el 82,5% de sus asientos y vende el 86%, un colchón de 3,5 puntos: por eso los márgenes "
-                 "netos son solo del 3–5% y unos pocos puntos de ocupación o de combustible deciden el año. Una ocupación alta no prueba nada por sí "
-                 "sola, porque un avión lleno vendido con yields bajos puede perder dinero; la ocupación real se lee siempre frente a la de equilibrio."),
-                ("Por qué el sector gana poco", "Las cinco fuerzas (3.3.1) explican los márgenes estrechos. Los proveedores son fuertes: dos fabricantes "
-                 "de aviones, pocos fabricantes de motores, aeropuertos con slots escasos, combustible a precios mundiales y pilotos sindicados. La "
-                 "rivalidad es intensa porque los asientos son idénticos, la capacidad llega en grandes saltos y las barreras de salida son altas, "
-                 "mientras que el viajero de ocio compara tarifas y cambia sin coste, y el tren de alta velocidad sustituye al avión en las rutas cortas. "
-                 "Una aerolínea gana por encima de la media solo con una diferencia estructural de costes, el modelo de bajo coste del liderazgo en "
-                 "costes (6.1.1), o con posiciones que los rivales no pueden copiar, como los slots en aeropuertos saturados."),
+                ("Un asiento perecedero", "El producto es el asiento-kilómetro, y no se puede almacenar: un asiento vacío es un ingreso perdido para siempre, "
+                                          "mientras que el vuelo cuesta casi lo mismo lleno que medio vacío. Por eso las aerolíneas venden el mismo asiento "
+                                          "barato meses antes y caro en los últimos días, para llenar el avión a la tarifa media más alta."),
+                ("Ingresos: yield y extras", "El ingreso es asientos × factor de ocupación × yield × distancia. El yield mezcla clases de tarifa con ingresos "
+                                             "complementarios (equipaje, asiento, embarque prioritario, comida), la carga y las millas vendidas a emisores de "
+                                             "tarjetas. El ingreso por asiento-km (RASK) es yield × factor de ocupación, y se enfrenta al CASK."),
+                ("Costes: 70% comprometido antes de volar", "Cerca del 70% de los costes es fijo en cuanto se fija la programación (arrendamiento o amortización, tripulaciones, "
+                                                            "slots, sistemas, seguros, marketing); el 30% variable es combustible, tasas de aeropuerto, mantenimiento, catering, "
+                                                            "derechos de CO₂ y comisiones. El apalancamiento operativo es muy alto: un pasajero más es casi beneficio puro, y uno "
+                                                            "menos, pérdida pura. El combustible se cubre con meses de antelación."),
+                ("El factor de ocupación de equilibrio", "El CASK dividido por el yield es la parte de los asientos que hay que vender para cubrir todos los costes, el punto "
+                                                         "muerto de una aerolínea. Con un CASK de 6,6 céntimos y un yield de 8,0 céntimos necesita el 82,5% de sus asientos y "
+                                                         "vende el 86%, un colchón de 3,5 puntos: los márgenes netos son solo del 3–5%. La ocupación real se lee frente a la de "
+                                                         "equilibrio; un avión lleno con yields bajos puede perder dinero."),
+                ("Por qué el sector gana poco", "Los proveedores son fuertes (dos fabricantes de aviones, slots escasos, combustible a precios mundiales, pilotos "
+                                                "sindicados). La rivalidad es intensa: asientos idénticos, barreras de salida altas, viajeros de ocio que cambian sin "
+                                                "coste y tren de alta velocidad en rutas cortas. Solo una diferencia estructural de costes (bajo coste) o posiciones "
+                                                "que los rivales no pueden copiar, como los slots de un hub, gana por encima de la media."),
             ],
-            how=["En un caso de aerolínea, escribe primero la ecuación del beneficio: el factor de ocupación frente al de equilibrio, y después el "
-                 "yield y el CASK por separado. Explica cada cambio por la partida que mueve (un shock del combustible sube el CASK, una guerra de "
-                 "precios baja el yield), cuantifícalo con CASK / yield como en el ejemplo resuelto 1 y solo entonces nombra la estrategia: liderazgo "
-                 "en costes (6.1.1) o una fusión por slots y red (7.5.1)."],
+            how=["Escribe primero la ecuación del beneficio: factor de ocupación frente al de equilibrio, y después yield y CASK. "
+                 "Explica cada cambio por la partida que mueve (el combustible sube el CASK, una guerra de precios baja el yield), "
+                 "cuantifícalo con CASK / yield como en el ejemplo resuelto 1 y nombra entonces la estrategia: liderazgo en costes o una "
+                 "fusión."],
             case=dict(name="Ryanair", ctx=[
-                "Ryanair es la mayor aerolínea de Europa por pasajeros, con unos 200 millones al año, y el ejemplo más claro del modelo de bajo coste. "
-                "Desde principios de los años noventa vuela una flota construida casi entera sobre el Boeing 737, con una sola clase y tantos asientos "
-                "como admite el avión. Hace las escalas en unos 25 minutos, vuela a aeropuertos secundarios y regionales que cobran menos y vende casi "
-                "todos sus billetes en su propia web y su app. La tarifa es baja y todo lo demás se paga aparte: equipaje, embarque prioritario, asiento "
-                "reservado, comida a bordo. En años normales su factor de ocupación supera el 90%, muy por encima del sector, y cubre la mayor parte de "
-                "su combustible con un año o más de antelación. El caso gira en torno a una pregunta: cómo consigue una aerolínea márgenes varias veces "
-                "superiores al 3–5% del sector. Los euros por asiento y por pasajero de las diapositivas están redondeados y son ilustrativos, del "
-                "orden de magnitud de sus últimos resultados anuales."]),
+                "Ryanair es la mayor aerolínea de Europa por pasajeros, unos 200 millones al año, y el ejemplo más claro del modelo de "
+                "bajo coste. Desde principios de los años noventa vuela casi solo Boeing 737, con una sola clase y tantos asientos como "
+                "caben. Hace las escalas en unos 25 minutos, usa aeropuertos secundarios más baratos y vende casi todos sus billetes en "
+                "su web y su app. La tarifa es baja y lo demás se paga aparte: equipaje, embarque prioritario, asiento, comida. Su "
+                "factor de ocupación supera el 90% en años normales y cubre la mayor parte de su combustible con un año o más de "
+                "antelación. El caso gira en torno a cómo logra márgenes varias veces superiores al 3–5% del sector. Los euros de las "
+                "diapositivas están redondeados y son ilustrativos."]),
             figs=[
                 dict(case=True, t="Costes: Ryanair vuela cada asiento un 40% más barato que una de red", fig=B.air_cost("es"),
                      cap="El coste de un asiento en un vuelo de corto radio, una aerolínea de red frente a Ryanair, y las cuatro actividades en las "
@@ -586,51 +576,40 @@ CHAPTERS = [
             cap="Las cinco etapas del recorrido de un paquete con su parte típica del coste de la entrega (aproximada) y los dos modelos de negocio "
                 "que ganan con ellas, dibujados sin ninguna empresa.",
             pts=[
-                ("Vender capacidad", "Una empresa logística vende el movimiento y el almacenaje de mercancías: transporte por carretera, ferrocarril, "
-                 "avión y barco, almacenaje, preparación de pedidos de comercio electrónico y devoluciones, despacho de aduanas y contratos completos "
-                 "gestionados para un cargador (3PL). El ingreso es un precio por paquete, palé, contenedor o contrato por el volumen, pero el coste lo "
-                 "fija la capacidad, que cuesta casi lo mismo llena que vacía. Como el asiento de una aerolínea (11.1.1), un hueco vacío en un camión o "
-                 "en un hub se pierde para siempre, así que el negocio depende menos del precio que de llenar lo que ya está pagado."),
-                ("Tener los activos u organizarlos", "Los operadores con activos propios, integradores, operadores postales y navieras, tienen flotas, "
-                 "hubs y sistemas, y ganan precio × volumen con una red que solo es rentable cuando va llena. Los transitarios y brókers sin activos "
-                 "casi no tienen nada: compran esa capacidad, añaden saber hacer en rutas y aduanas y ganan el diferencial entre lo que paga el cargador "
-                 "y lo que cuesta la capacidad. Para un cargador, la misma decisión es fabricar o comprar (7.2.1): hacer la logística él mismo cuando la "
-                 "actividad es específica de su promesa, crítica y bastante grande para llenar los activos, y comprarla a un tercero cuando es un "
-                 "servicio indiferenciado."),
-                ("Costes: la utilización es el beneficio", "Cerca del 70% de los costes de un operador con activos propios es fijo: "
-                 "flota, hubs de clasificación, almacenes, sistemas de seguimiento y la mayor parte del personal; el 30% variable es combustible o "
-                 "electricidad, peajes y embalaje. El coste por paquete es, por tanto, coste fijo / volumen + coste variable: un camión medio lleno "
-                 "cuesta 0,7 / 0,5 + 0,3 = 1,70 por paquete frente a 1,08 al 90%, cerca de 1,6 veces más. Es apalancamiento operativo (5.3.1), y por eso "
-                 "el sector vive de optimizar rutas, planificar cargas y concentrar volumen en sus hubs. La capacidad, además, crece a saltos: el "
-                 "volumen que exige un hub nuevo o más furgonetas hace saltar los costes fijos, así que una bajada de precio para llenar capacidad se "
-                 "comprueba con el punto muerto (5.2.1) a los dos lados del salto."),
-                ("La última milla", "Llevar el paquete hasta la puerta se lleva cerca del 40–50% de su coste, porque cada parada sirve a una sola "
-                 "dirección, el repartidor pierde tiempo entre puertas y un primer intento fallido obliga a un segundo viaje. Su coste por paquete baja "
-                 "con la densidad, los paquetes que una ruta entrega por hora: más volumen por calle, pedidos agrupados, y taquillas y puntos de recogida "
-                 "que convierten muchas puertas en una sola parada. Los KPI son las entregas por hora de ruta, la tasa de entrega al primer intento y el "
-                 "coste por entrega; las tendencias, los volúmenes del comercio electrónico con devoluciones gratuitas, las furgonetas eléctricas para "
-                 "las zonas de bajas emisiones y el coste creciente de los conductores."),
-                ("Por qué los márgenes son estrechos", "Las cinco fuerzas (3.3.1) mantienen la logística como un sector de márgenes bajos. La rivalidad "
-                 "es alta en el transporte por carretera, muy fragmentado, y en servicios que los cargadores ven como indiferenciados y compran por "
-                 "licitación; los grandes cargadores tienen mucho poder, porque pueden cambiar de operador o internalizar el trabajo; los proveedores "
-                 "pesan por el combustible y, cada vez más, por la escasez de conductores. Entrar es fácil con una furgoneta y muy difícil con una red "
-                 "integrada de hubs, aviones, sistemas y licencias de aduanas, que es donde la escala protege a los líderes. Los sobresaltos se "
-                 "propagan deprisa: un repunte del combustible o una ruta marítima cerrada (PESTEL, 3.2.1) mueven a la vez el coste de toda la red."),
+                ("Vender capacidad", "Una empresa logística vende el movimiento y el almacenaje de mercancías: transporte, almacenaje, preparación de "
+                                     "pedidos de comercio electrónico y devoluciones, despacho de aduanas y contratos completos para un cargador (3PL). La "
+                                     "capacidad cuesta casi lo mismo llena que vacía, así que, como el asiento de una aerolínea, un hueco vacío en un camión "
+                                     "o en un hub se pierde para siempre: el negocio es llenar lo que ya está pagado."),
+                ("Tener los activos u organizarlos", "Los operadores con activos propios, integradores, operadores postales y navieras, tienen flotas, hubs y sistemas y "
+                                                     "ganan precio × volumen con una red que solo es rentable llena. Los transitarios y brókers sin activos compran "
+                                                     "capacidad, añaden saber hacer en rutas y aduanas y ganan el diferencial. Para un cargador es fabricar o comprar: "
+                                                     "hacerlo él mismo si es específico, crítico y bastante grande para llenar los activos; comprarlo si es indiferenciado."),
+                ("Costes: la utilización es el beneficio", "Cerca del 70% de los costes de un operador con activos propios es fijo (flota, hubs, almacenes, sistemas, personal); "
+                                                           "el 30% variable es combustible o electricidad, peajes y embalaje. Coste por paquete = fijo / volumen + variable: un "
+                                                           "camión medio lleno cuesta 0,7 / 0,5 + 0,3 = 1,70 por paquete frente a 1,08 al 90%, cerca de 1,6 veces más. De ahí la "
+                                                           "optimización de rutas, la planificación de cargas y la densidad de hubs. La capacidad crece a saltos, así que una "
+                                                           "bajada de precio para llenarla se comprueba con el punto muerto a los dos lados del salto."),
+                ("La última milla", "Llevar el paquete hasta la puerta se lleva cerca del 40–50% de su coste: cada parada sirve a una sola dirección y un "
+                                    "primer intento fallido obliga a un segundo viaje. El coste por paquete baja con la densidad, los paquetes por hora de "
+                                    "ruta: pedidos agrupados, taquillas, puntos de recogida. KPI: entregas por hora de ruta, tasa de entrega al primer "
+                                    "intento, coste por entrega."),
+                ("Por qué los márgenes son estrechos", "La rivalidad es alta en el transporte por carretera, muy fragmentado, y en servicios que se compran por licitación "
+                                                       "como indiferenciados; los grandes cargadores pueden cambiar de operador o internalizar; el combustible y la escasez de "
+                                                       "conductores dan peso a los proveedores. Entrar es fácil con una furgoneta y muy difícil con una red integrada de hubs, "
+                                                       "aviones, sistemas y licencias de aduanas, donde la escala protege a los líderes."),
             ],
-            how=["En una pregunta de logística, averigua primero cómo de llenos van los activos y qué etapa concentra el coste, casi siempre la última "
-                 "milla. Después decide fabricar o comprar con los costes de transacción (7.2.1), comprueba cualquier cambio de precio por volumen con "
-                 "el punto muerto y el salto de los costes fijos (5.2.1) y usa la plantilla de operaciones (12.6.1) cuando la pregunta sea dónde poner "
-                 "un almacén."],
+            how=["Averigua cómo de llenos van los activos y qué etapa concentra el coste, casi siempre la última milla. Después decide "
+                 "fabricar o comprar con los costes de transacción, comprueba cualquier cambio de precio por volumen con el punto muerto "
+                 "y el salto de los costes fijos, y usa la plantilla de operaciones para ubicar un almacén."],
             case=dict(name="la red de reparto de Amazon", ctx=[
-                "Amazon empezó como un comercio en línea que entregaba sus paquetes a empresas de mensajería y al servicio postal. En la década de 2010, "
-                "después de que esas empresas no pudieran con sus picos de volumen, empezó a construir su propia red: centros de distribución que "
-                "almacenan, preparan y embalan, centros de clasificación, estaciones de reparto, remolques y aviones de carga propios (Amazon Air) y, "
-                "desde 2018, un programa de empresas colaboradoras de reparto (Delivery Service Partners), pequeñas empresas independientes que conducen "
-                "furgonetas con la marca de Amazon en rutas de Amazon. Añadió taquillas y puntos de recogida, encargó 100.000 furgonetas eléctricas a "
-                "Rivian en 2019 y en 2023 dividió su red de Estados Unidos en regiones, para que más pedidos salgan de edificios cercanos, recorran menos "
-                "kilómetros y se manipulen menos veces. Además vende esa red a los vendedores de su marketplace, que le pagan por almacenar y entregar "
-                "sus productos (Fulfillment by Amazon). El caso gira en torno a dos preguntas de este capítulo: qué etapas del recorrido tener en propiedad "
-                "y cómo abaratar la última milla. Los euros de las diapositivas son ilustrativos."]),
+                "Amazon empezó como un comercio en línea que entregaba sus paquetes a empresas de mensajería y al servicio postal. En "
+                "la década de 2010, tras no poder esas empresas con sus picos de volumen, construyó su propia red: centros de "
+                "distribución, clasificación y reparto, remolques, aviones de carga (Amazon Air) y, desde 2018, un programa de empresas "
+                "colaboradoras de reparto (Delivery Service Partners), pequeñas empresas independientes que conducen furgonetas con su "
+                "marca. Añadió taquillas y puntos de recogida, encargó 100.000 furgonetas eléctricas a Rivian en 2019 y en 2023 dividió "
+                "su red de Estados Unidos en regiones, para que los pedidos salgan de edificios cercanos. También vende la red a los "
+                "vendedores de su marketplace (Fulfillment by Amazon). El caso gira en torno a qué etapas tener en propiedad y cómo "
+                "abaratar la última milla. Los euros de las diapositivas son ilustrativos."]),
             figs=[
                 dict(case=True, t="Tener los activos: Amazon se quedó las etapas de su reparto, 2014–2023",
                      fig=B.lg_make("es"),
@@ -675,52 +654,42 @@ CHAPTERS = [
                 "100 € de ingresos de un banco minorista típico, hasta el beneficio. Abajo a la derecha: los pagos, un negocio de comisiones que se "
                 "reparten los bancos y las redes de tarjetas.",
             pts=[
-                ("El diferencial: el margen de intereses", "Los depósitos son la materia prima del banco y su financiación más barata. El margen de "
-                 "intereses es préstamos × tipo de los préstamos − depósitos × tipo de los depósitos, y su relación con los activos, el NIM, es el primer "
-                 "KPI. En un banco minorista típico supone cerca del 70% de los ingresos, así que el beneficio sigue el ciclo de tipos de interés: cuando "
-                 "los bancos centrales suben los tipos, los préstamos, muchos de ellos a tipo variable, se revisan antes que los depósitos y el margen "
-                 "de intereses se dispara; cuando los bajan, el diferencial vuelve a estrecharse. Prestar más de lo que el banco capta en depósitos le "
-                 "obliga a financiarse en los mercados mayoristas a tipos más altos; por eso la ratio de préstamos sobre depósitos importa tanto como "
-                 "el crecimiento del crédito."),
-                ("Comisiones y pagos", "El resto de los ingresos son comisiones: tarjetas, cuentas, transferencias, gestión de activos y seguros "
-                 "vendidos en las oficinas. Las comisiones no dependen de los tipos, así que amortiguan el ciclo, y los bancos universales obtienen de "
-                 "ellas la mayor parte de sus ingresos con la gestión de patrimonios, el trading y la banca de inversión. Los pagos son un negocio "
-                 "propio: las redes de tarjetas no prestan nada y cobran una pequeña comisión por cada operación, volumen × comisión, la "
-                 "misma fórmula que una plataforma (8.2.1), que comparten con los bancos del comercio y del titular de la tarjeta (en la UE, la tasa de "
-                 "intercambio de las tarjetas de consumo está limitada al 0,2% en débito y al 0,3% en crédito)."),
-                ("El ratio de eficiencia", "Los costes operativos sobre los ingresos, el ratio de eficiencia, miden la eficiencia: cerca del 50% en un "
-                 "banco minorista típico, y cuanto más bajo, mejor. Entre el 45% y el 60% de los costes de un banco es fijo, oficinas, plantilla, "
-                 "sistemas, cumplimiento normativo y seguridad, así que el ratio mejora deprisa con la escala y con canales que cuestan menos por "
-                 "cliente, y empeora en cuanto caen los ingresos. Ese apalancamiento operativo (5.3.1) explica las dos palancas de costes del sector: "
-                 "cerrar oficinas a medida que los clientes pasan a la app, y las fusiones, cuyas sinergias principales son cerrar oficinas duplicadas "
-                 "y unir los sistemas (7.5.1)."),
-                ("El coste del riesgo y el capital", "Algunos préstamos nunca se devuelven, y las provisiones que se dotan para ellos, el coste del "
-                 "riesgo, son un coste como cualquier otro, medido como porcentaje de los préstamos. Un diferencial más amplio suele pagar prestatarios "
-                 "más arriesgados, así que el margen de intereses y las pérdidas crediticias se leen juntos: un mercado con márgenes altos y mucha "
-                 "morosidad puede ganar menos que uno con márgenes estrechos y préstamos seguros. Como un banco presta muchas veces sus fondos propios, "
-                 "los reguladores exigen un capital mínimo (la ratio CET1), y el resultado se juzga por la rentabilidad sobre recursos propios frente "
-                 "al coste de esos recursos (5.6.1), no solo por el beneficio."),
-                ("Las fuerzas sobre un banco", "La rivalidad es alta en hipotecas y depósitos, productos que el cliente compara por precio y puede "
-                 "cambiar desde una app; es menor en la gestión de patrimonios y la banca de empresas. A un banco completo lo protegen de la entrada la "
-                 "licencia, el capital y la confianza que necesita, pero las fintechs entran desagregando una pieza rentable, los pagos, el cambio de "
-                 "divisas o el crédito al consumo, mientras que las carteras digitales de las grandes tecnológicas y el «compra ahora, paga después» se "
-                 "quedan con la relación de pago. El banco central fija el coste del dinero para todos (PESTEL, 3.2.1), así que una bajada de tipos "
-                 "aprieta a la vez a todos los bancos y los empuja hacia las comisiones, los costes o las fusiones."),
+                ("El diferencial: el margen de intereses", "Los depósitos son la materia prima del banco y su financiación más barata. El margen de intereses es préstamos × tipo "
+                                                           "de los préstamos − depósitos × tipo de los depósitos; su relación con los activos, el NIM, es el primer KPI. Supone "
+                                                           "cerca del 70% de los ingresos de un banco minorista, así que el beneficio sigue el ciclo de tipos: cuando suben, los "
+                                                           "préstamos se revisan antes que los depósitos; cuando bajan, el diferencial se estrecha. Prestar más de lo que se capta "
+                                                           "obliga a una financiación mayorista más cara, por eso importa la ratio de préstamos sobre depósitos."),
+                ("Comisiones y pagos", "El resto son comisiones: tarjetas, cuentas, transferencias, gestión de activos, seguros. No dependen de los tipos, así "
+                                       "que amortiguan el ciclo. Las redes de tarjetas no prestan nada y cobran una pequeña comisión por operación, volumen × "
+                                       "comisión, que comparten con los bancos del comercio y del titular (en la UE, la tasa de intercambio está limitada al "
+                                       "0,2% en débito y al 0,3% en crédito)."),
+                ("El ratio de eficiencia", "El ratio de eficiencia, costes operativos sobre ingresos, mide la eficiencia: cerca del 50% en un banco minorista "
+                                           "típico. Entre el 45% y el 60% de los costes es fijo (oficinas, plantilla, sistemas, cumplimiento), así que mejora con "
+                                           "la escala y empeora cuando caen los ingresos. De ahí las dos palancas de costes: cerrar oficinas a medida que los "
+                                           "clientes pasan a la app, y fusiones que unen oficinas y sistemas."),
+                ("El coste del riesgo y el capital", "Algunos préstamos nunca se devuelven; las provisiones dotadas, el coste del riesgo, son un porcentaje de los "
+                                                     "préstamos. Un diferencial más amplio suele pagar prestatarios más arriesgados, así que el margen de intereses y las "
+                                                     "pérdidas crediticias se leen juntos. Los reguladores exigen un capital mínimo (la ratio CET1), y el resultado se juzga "
+                                                     "por la rentabilidad sobre recursos propios frente a su coste, no solo por el beneficio."),
+                ("Las fuerzas sobre un banco", "La rivalidad es alta en hipotecas y depósitos, que se comparan por precio y se cambian desde una app; menor en gestión "
+                                               "de patrimonios y banca de empresas. La licencia, el capital y la confianza protegen a un banco completo, pero las "
+                                               "fintechs desagregan una pieza rentable (pagos, divisas, crédito al consumo), y las carteras digitales de las grandes "
+                                               "tecnológicas y el «compra ahora, paga después» se quedan con la relación de pago. Una bajada de tipos aprieta a todos "
+                                               "los bancos y los empuja hacia comisiones, costes o fusiones."),
             ],
-            how=["En un caso de banca, construye el beneficio por partes: el margen de intereses a partir de préstamos, depósitos y sus tipos, más las "
-                 "comisiones, menos los costes operativos (ratio de eficiencia) y las pérdidas crediticias (coste del riesgo). Cuantifica cualquier "
-                 "shock con esa cascada, como hace el ejemplo resuelto 3 con una bajada de tipos, y solo entonces elige la palanca: comisiones "
-                 "(plantilla de crecimiento, 12.4.1), costes (rentabilidad, 12.3.1) o una fusión por sinergias de costes (7.5.1, plantilla 12.2.1)."],
+            how=["Construye el beneficio por partes: margen de intereses, más comisiones, menos costes operativos (ratio de eficiencia) "
+                 "y pérdidas crediticias (coste del riesgo). Cuantifica cualquier shock con esa cascada, como hace el ejemplo resuelto 3 "
+                 "con una bajada de tipos, y elige la palanca: comisiones, costes o una fusión por sinergias de costes."],
             case=dict(name="BBVA", ctx=[
-                "BBVA es el segundo banco español por activos y uno de los bancos españoles más internacionales. BBVA México, el mayor banco de México, "
-                "es su principal fuente de beneficio, y además tiene Garanti BBVA en Turquía y bancos en varios países de Sudamérica. Fue uno de los "
-                "primeros grandes bancos europeos en apostar por la banca digital, y hoy la mayor parte de sus ventas minoristas llega por la app y la "
-                "web, lo que mantiene su ratio de eficiencia en torno al 40%, muy por debajo del de un banco minorista típico (aproximado). En 2023 y "
-                "2024 obtuvo beneficios récord, porque las subidas de tipos del Banco Central Europeo ampliaron el diferencial de los préstamos en "
-                "España, muchos de ellos ligados al euríbor; las bajadas que empezaron en 2024 vuelven a estrecharlo. El caso gira en torno a cómo el "
-                "mismo banco gana de forma tan distinta en España y en México. Las cifras de las diapositivas están redondeadas o son ilustrativas: "
-                "pesos aproximados de sus últimos resultados, la cartera del ejemplo resuelto 3 para la bajada de tipos y cifras por préstamo que solo "
-                "muestran la dirección de los datos públicos."]),
+                "BBVA es el segundo banco español por activos y uno de los más internacionales. BBVA México, el mayor banco de México, "
+                "es su principal fuente de beneficio; además tiene Garanti BBVA en Turquía y bancos en varios países de Sudamérica. "
+                "Apostó pronto por la banca digital: la mayor parte de sus ventas minoristas llega por la app y la web, lo que mantiene "
+                "su ratio de eficiencia en torno al 40%, muy por debajo de un banco minorista típico (aproximado). En 2023 y 2024 "
+                "obtuvo beneficios récord, porque las subidas de tipos del Banco Central Europeo ampliaron el diferencial de los "
+                "préstamos en España, muchos ligados al euríbor; las bajadas que empezaron en 2024 lo estrechan de nuevo. El caso gira "
+                "en torno a por qué el mismo banco gana de forma tan distinta en España y en México. Las cifras de las diapositivas "
+                "están redondeadas o son ilustrativas: la cartera del ejemplo resuelto 3 para la bajada de tipos y cifras por préstamo "
+                "que solo muestran la dirección."]),
             figs=[
                 dict(case=True, t="El diferencial: las bajadas del BCE restan un cuarto del beneficio",
                      fig=B.bk_rates("es"),
@@ -771,49 +740,45 @@ CHAPTERS = [
             cap="Izquierda: el ciclo productivo invertido del seguro. Derecha: a dónde van 100 € de prima en una aseguradora de no vida típica, con un "
                 "ratio combinado del 95%, más los ingresos financieros del float.",
             pts=[
-                ("Cobra primero, paga después", "Una aseguradora vende una promesa: cobra hoy la prima y paga un siniestro solo si ocurre el hecho "
-                 "asegurado, y cuando ocurre. Agrupar miles de riesgos parecidos hace previsible el total de los siniestros aunque cada uno no lo sea: es "
-                 "la ley de los grandes números sobre la que descansa el negocio. Esto invierte el ciclo productivo de la mayoría de los sectores, donde "
-                 "los costes llegan antes que los ingresos: aquí el ingreso llega primero y el coste solo se conoce después, en uno o dos años en los "
-                 "ramos de cola corta como autos y hogar, y durante décadas en los de cola larga como la responsabilidad civil o vida."),
-                ("Precio del riesgo: la siniestralidad", "La prima se fija con el coste esperado de los siniestros, estimado con tablas de riesgo y "
-                 "siniestralidades pasadas, más los costes y un margen. La siniestralidad, siniestros sobre primas, es el núcleo del negocio, y falla de "
-                 "formas previsibles: una inflación de los costes de reparación o médicos que el precio anterior no preveía, catástrofes que el cambio "
-                 "climático hace más frecuentes y la selección adversa, cuando los peores riesgos son los compradores más interesados. El reaseguro "
-                 "traslada parte de los grandes riesgos a otras aseguradoras, a un precio que sube después de los años malos."),
-                ("Costes de funcionamiento y distribución", "Los costes de funcionamiento sobre las primas forman el ratio de gastos. Entre el 55% y el "
-                 "70% son fijos, plantilla, peritos, sistemas y centros de llamadas, así que la escala baja el ratio; la parte variable es sobre todo la "
-                 "comisión de quien vende la póliza. La distribución decide quién tiene al cliente: agentes exclusivos y oficinas propias, corredores, "
-                 "oficinas bancarias (bancaseguros) o venta directa en línea, cada uno con un coste distinto y un control distinto de las renovaciones. "
-                 "Como las normas, los canales y el coste de los siniestros cambian de un país a otro, el seguro es un negocio multidoméstico de manual "
-                 "(9.2.1), en el que se suele entrar comprando una aseguradora local o aliándose con un banco (9.3.1)."),
-                ("El ratio combinado y el float", "El ratio combinado suma la siniestralidad y el ratio de gastos: por debajo del 100%, la aseguradora "
-                 "gana con el negocio técnico; por encima, los siniestros y los costes superan a las primas. Además, el float genera ingresos "
-                 "financieros hasta que se pagan los siniestros; por eso las aseguradoras de cola larga pueden vivir con un ratio combinado algo "
-                 "superior al 100% y por eso los tipos de interés más altos elevan sus beneficios. Los dos resultados se separan, porque el negocio "
-                 "técnico se juzga solo por el ratio combinado. Los reguladores exigen capital para cubrir los siniestros futuros (Solvencia II en la "
-                 "UE), y la rentabilidad se juzga frente a él."),
-                ("El peligro de las guerras de precios", "La rivalidad es alta en autos y hogar, ramos que se renuevan cada año y que el "
-                 "cliente compara en los comparadores; es menor en los riesgos empresariales complejos. Como los siniestros se conocen después, una "
-                 "aseguradora que baja precios parece rentable durante un año y lo paga cuando llegan los siniestros. El poder también está en quien "
-                 "controla la distribución, agentes, corredores y bancos, y en los talleres y hospitales que fijan el coste de los siniestros, mientras "
-                 "que entrar exige capital, licencias y confianza, así que las insurtech suelen entrar en un nicho con el respaldo de una aseguradora "
-                 "establecida. Por eso el ratio combinado es el primer KPI financiero del cuadro de mando integral de una "
-                 "aseguradora (10.7.1)."),
+                ("Cobra primero, paga después", "Una aseguradora vende una promesa: cobra hoy la prima y paga un siniestro solo si ocurre el hecho asegurado. Agrupar "
+                                                "miles de riesgos parecidos hace previsible el total de los siniestros, la ley de los grandes números. El ingreso llega "
+                                                "primero y el coste después: en uno o dos años en los ramos de cola corta (autos, hogar), durante décadas en los de "
+                                                "cola larga (responsabilidad civil, vida)."),
+                ("Precio del riesgo: la siniestralidad", "La prima es el coste esperado de los siniestros, según tablas de riesgo y siniestralidades pasadas, más los costes y "
+                                                         "un margen. La siniestralidad, siniestros sobre primas, falla de formas previsibles: inflación de reparaciones o costes "
+                                                         "médicos, catástrofes climáticas y selección adversa, cuando los peores riesgos son los compradores más interesados. El "
+                                                         "reaseguro traslada grandes riesgos a otras aseguradoras, a un precio que sube tras los años malos."),
+                ("Costes de funcionamiento y distribución", "Los costes de funcionamiento sobre las primas forman el ratio de gastos. Entre el 55% y el 70% es fijo (plantilla, "
+                                                            "peritos, sistemas, centros de llamadas), así que la escala lo baja; la parte variable es sobre todo comisión. La "
+                                                            "distribución decide quién tiene al cliente: agentes exclusivos, corredores, oficinas bancarias (bancaseguros) o venta "
+                                                            "directa en línea. Normas, canales y coste de los siniestros cambian por país, así que el seguro es multidoméstico, y "
+                                                            "se entra comprando una aseguradora local o aliándose con un banco."),
+                ("El ratio combinado y el float", "El ratio combinado suma la siniestralidad y el ratio de gastos: por debajo del 100% la aseguradora gana con el negocio "
+                                                  "técnico; por encima, siniestros y costes superan a las primas. El float genera ingresos financieros hasta que se pagan "
+                                                  "los siniestros, así que las de cola larga viven con algo más del 100% y los tipos más altos elevan los beneficios. El "
+                                                  "negocio técnico se juzga solo por el ratio combinado. Los reguladores exigen capital para cubrir siniestros futuros "
+                                                  "(Solvencia II en la UE)."),
+                ("El peligro de las guerras de precios", "La rivalidad es alta en autos y hogar, que se renuevan cada año y se comparan en comparadores; menor en riesgos "
+                                                         "empresariales complejos. Una aseguradora que baja precios parece rentable un año y lo paga cuando llegan los "
+                                                         "siniestros. El poder está en los distribuidores (agentes, corredores, bancos) y en los talleres y hospitales que fijan "
+                                                         "el coste de los siniestros; entrar exige capital, licencias y confianza, así que las insurtech entran en un nicho con "
+                                                         "el respaldo de una aseguradora establecida. El ratio combinado es el primer KPI financiero de su cuadro de mando "
+                                                         "integral."),
             ],
-            how=["En un caso de seguros, separa el resultado en sus dos motores: el negocio técnico, que se juzga por el ratio combinado "
-                 "(siniestralidad + ratio de gastos), y los ingresos financieros del float. Cuantifica cualquier shock primero sobre el ratio combinado, "
-                 "como hace el ejemplo resuelto 2 con una guerra de precios; en una pregunta internacional, trata el seguro como multidoméstico (9.2.1) "
-                 "y elige el modo de entrada y los controles país por país (9.3.1, 10.7.1)."],
+            how=["Separa el resultado en negocio técnico, que se juzga por el ratio combinado (siniestralidad + ratio de gastos), y los "
+                 "ingresos financieros del float. Cuantifica cualquier shock primero sobre el ratio combinado, como hace el ejemplo "
+                 "resuelto 2 con una guerra de precios; en preguntas internacionales trata el seguro como multidoméstico, con modo de "
+                 "entrada y controles país por país."],
             case=dict(name="Mapfre", ctx=[
-                "Mapfre es la mayor aseguradora de España y líder en seguros de autos y de hogar, y es el caso del curso para la estrategia en "
-                "Latinoamérica (módulo 10). En España vende a través de su propia red de oficinas y agentes y de alianzas con bancos (bancaseguros), y "
-                "en línea a través de Verti, su aseguradora directa; MAPFRE RE es su filial de reaseguro. Latinoamérica, con Brasil y México entre sus "
-                "mayores mercados, aporta una parte importante de sus primas, y cada país tiene su propio supervisor, sus normas de capital, sus "
-                "canales de distribución y su coste de los siniestros. En 2022–2023 la inflación de los costes de reparación disparó los siniestros de "
-                "autos en todas las aseguradoras españolas, que subieron sus precios, mientras los tipos de interés más altos elevaban sus ingresos "
-                "financieros. El caso gira en torno a cómo mantiene una aseguradora el ratio combinado por debajo del 100% en mercados muy distintos. "
-                "Las diapositivas usan las cifras del ejemplo resuelto 2 como cartera de no vida ilustrativa de Mapfre en un país."]),
+                "Mapfre es la mayor aseguradora de España y líder en seguros de autos y de hogar, y es el caso del curso para la "
+                "estrategia en Latinoamérica (módulo 10). En España vende a través de su red de oficinas y agentes, de alianzas con "
+                "bancos (bancaseguros) y en línea con Verti, su aseguradora directa; MAPFRE RE es su filial de reaseguro. "
+                "Latinoamérica, con Brasil y México entre sus mayores mercados, aporta una parte importante de sus primas, y cada país "
+                "tiene su propio supervisor, normas de capital, canales y coste de los siniestros. En 2022–2023 la inflación de "
+                "reparaciones disparó los siniestros de autos, las aseguradoras subieron precios y los tipos más altos elevaron sus "
+                "ingresos financieros. El caso gira en torno a cómo mantiene una aseguradora el ratio combinado por debajo del 100% en "
+                "muchos mercados. Las diapositivas usan las cifras del ejemplo resuelto 2 como cartera de no vida ilustrativa de Mapfre "
+                "en un país."]),
             figs=[
                 dict(case=True, t="Precio del riesgo: la inflación lleva al 100% hasta que suben las primas",
                      fig=B.ins_ratio("es"),
@@ -865,53 +830,45 @@ CHAPTERS = [
                 "sus KPI; debajo, la estructura de costes típica de una refinería y la cadena eléctrica, de la generación a la comercialización. La "
                 "transición energética los transforma todos.",
             pts=[
-                ("Tres negocios, tres fórmulas", "El upstream gana (precio del crudo − coste de extracción) × barriles, menos la amortización de la "
-                 "inversión que encontró y desarrolló el yacimiento; el midstream gana una tarifa × el volumen que transporta o almacena; el downstream "
-                 "gana el margen de refino, el diferencial de los productos sobre el crudo, × los barriles que procesa, más el margen del carburante "
-                 "en sus estaciones de servicio. Las fórmulas explican por qué un mismo shock del petróleo tiene efectos opuestos: sube al instante el "
-                 "beneficio del upstream, apenas toca un oleoducto y puede estrechar el de un refinador cuyo crudo sube más deprisa que sus productos. "
-                 "Un grupo integrado tiene varios segmentos que se compensan en parte, y esa es una de las razones para integrarse verticalmente "
-                 "(7.2.1)."),
-                ("Upstream: una apuesta al precio", "El upstream es precio-aceptante: el crudo y el gas se venden a precios mundiales, así que sus únicas "
-                 "palancas son el coste y el volumen. Casi todo su dinero se gasta antes del primer barril, en sísmica, pozos secos, perforación y "
-                 "plataformas, y esa inversión es un coste hundido. De ahí salen dos precios de equilibrio. El de caja, el coste de extracción, es el "
-                 "precio por debajo del cual conviene cerrar el pozo; el de ciclo completo, extracción más inversión por barril, es el precio por "
-                 "debajo del cual no debe aprobarse ningún yacimiento nuevo. Entre los dos, el yacimiento sigue bombeando pero no recupera nada de su "
-                 "capital. Los yacimientos nuevos se juzgan con el VAN en varios escenarios de precio (5.4.1), y la tasa de reposición de reservas "
-                 "dice si la empresa vive de su pasado."),
-                ("Midstream y redes: se cobra la capacidad", "Oleoductos, gasoductos, terminales de almacenamiento y redes eléctricas son "
-                 "infraestructuras con costes fijos muy altos, vidas largas y la economía de un monopolio natural, así que se pagan con tarifas: una "
-                 "rentabilidad regulada sobre la base de activos o contratos largos take-or-pay que pagan se use o no la capacidad. Ganan por volumen y "
-                 "por las reglas, no por el precio de la materia prima, lo que les da flujos de caja estables y poco riesgo. Su exposición es política "
-                 "y legal (PESTEL, 3.2.1): un regulador que recorta la rentabilidad reconocida recorta su beneficio directamente."),
-                ("Downstream: el margen de refino", "El crudo supone cerca del 85% de los costes de un refinador, así que ingresos y costes se mueven "
-                 "con el precio del petróleo y el negocio vive del diferencial entre ambos. Ese margen de refino lo fija la oferta y la demanda de "
-                 "productos, gasóleo, gasolina y queroseno, no el precio del crudo: se hunde cuando cae la demanda y se dispara cuando faltan productos. "
-                 "Casi todos los demás costes son fijos, de modo que cada dólar más de margen por barril va casi entero al beneficio a lo largo de "
-                 "cientos de miles de barriles al día: apalancamiento operativo (5.3.1) sobre el margen y no sobre el volumen. La utilización y la "
-                 "complejidad, la capacidad de convertir crudo más barato en productos más valiosos, deciden qué refinerías ganan más."),
-                ("Fuerzas y transición", "Los productores son precio-aceptantes en un mercado de materias primas, así que compiten en coste y no en "
-                 "precio; los dueños del recurso, gobiernos anfitriones y petroleras nacionales, tienen un fuerte poder como proveedores, y miles de "
-                 "millones de capital con plazos de recuperación de décadas frenan a los entrantes. La amenaza a largo plazo son los sustitutivos "
-                 "(3.3.1): las renovables, el coche eléctrico y las bombas de calor recortan la demanda de petróleo, y el precio del carbono en la UE "
-                 "encarece cada barril que se quema. Por eso los casos de energía son casos de cartera: el refino y el upstream como vacas lecheras que "
-                 "financian dilemas renovables (BCG, 4.5.1), la diversificación relacionada hacia la electricidad (7.3.1) y la presión ASG sobre todo "
-                 "el grupo (8.3.1)."),
+                ("Tres negocios, tres fórmulas", "El upstream gana (precio del crudo − coste de extracción) × barriles, menos la amortización de la inversión; el "
+                                                 "midstream, una tarifa × el volumen que transporta o almacena; el downstream, el margen de refino, el diferencial de "
+                                                 "los productos sobre el crudo, × barriles, más el margen del carburante en sus estaciones. Así, un mismo shock del "
+                                                 "petróleo tiene efectos opuestos: sube el upstream, apenas toca un oleoducto y puede estrechar al refinador. Los "
+                                                 "segmentos de un grupo integrado se compensan en parte, una razón para integrarse verticalmente."),
+                ("Upstream: una apuesta al precio", "El upstream es precio-aceptante: el crudo y el gas se venden a precios mundiales, así que sus palancas son el coste y "
+                                                    "el volumen. Casi todo el dinero se gasta antes del primer barril (sísmica, pozos secos, perforación, plataformas) y es "
+                                                    "coste hundido. El equilibrio de caja, el coste de extracción, es el precio por debajo del cual conviene cerrar el "
+                                                    "pozo; el de ciclo completo, extracción más inversión por barril, es el precio por debajo del cual no debe aprobarse "
+                                                    "ningún yacimiento. Entre los dos, el yacimiento bombea pero no recupera nada de su capital. Los yacimientos se juzgan "
+                                                    "con el VAN en varios escenarios de precio."),
+                ("Midstream y redes: se cobra la capacidad", "Oleoductos, terminales de almacenamiento y redes tienen costes fijos muy altos, vidas largas y economía de monopolio "
+                                                             "natural, así que se pagan con tarifas: una rentabilidad regulada sobre la base de activos o contratos take-or-pay que "
+                                                             "pagan se use o no la capacidad. Ganan por volumen y por las reglas, no por el precio de la materia prima, así que sus "
+                                                             "flujos son estables. Un regulador que recorta la rentabilidad reconocida recorta su beneficio directamente."),
+                ("Downstream: el margen de refino", "El crudo supone cerca del 85% de los costes de un refinador, así que ingresos y costes se mueven con el petróleo y el "
+                                                    "negocio vive del diferencial. El margen de refino lo fijan la oferta y la demanda de productos (gasóleo, gasolina, "
+                                                    "queroseno), no el crudo: se hunde cuando cae la demanda y se dispara cuando faltan productos. Los demás costes son "
+                                                    "casi todos fijos, así que cada dólar más por barril va casi entero al beneficio. La utilización y la complejidad, "
+                                                    "convertir crudo más barato en productos más valiosos, deciden quién gana más."),
+                ("Fuerzas y transición", "Los productores son precio-aceptantes, así que compiten en coste; los dueños del recurso (gobiernos anfitriones, "
+                                         "petroleras nacionales) tienen un fuerte poder como proveedores, y miles de millones de capital con recuperación de "
+                                         "décadas frenan a los entrantes. La amenaza a largo plazo son los sustitutivos: renovables, coche eléctrico, bombas de "
+                                         "calor y el precio del carbono en la UE. Por eso son casos de cartera: refino y upstream como vacas lecheras que "
+                                         "financian dilemas renovables (BCG), diversificación relacionada hacia la electricidad y presión ASG."),
             ],
-            how=["En un caso de energía, nombra primero el segmento y escribe su fórmula: precio, tarifa o margen. Después mueve la variable que da el "
-                 "caso (un shock del crudo, un vaivén del margen de refino, un recorte de la rentabilidad regulada), cuantifícala con el equilibrio del "
-                 "segmento o con margen × volumen procesado y solo entonces habla de la cartera y de la transición (BCG, 4.5.1; diversificación, "
-                 "7.3.1; ASG, 8.3.1)."],
+            how=["Nombra el segmento y escribe su fórmula: precio, tarifa o margen. Mueve la variable que da el caso (shock del crudo, "
+                 "vaivén del margen de refino, recorte de la rentabilidad regulada), cuantifícala con el equilibrio del segmento o con "
+                 "margen × volumen procesado, y después habla de cartera y transición."],
             case=dict(name="Repsol", ctx=[
-                "Repsol es el mayor grupo de petróleo y gas de España, y un grupo integrado. Produce petróleo y gas en varios países, opera cinco "
-                "refinerías en España (Cartagena, A Coruña, Bilbao a través de Petronor, Puertollano y Tarragona) con cerca de 0,9 millones de "
-                "barriles al día de capacidad y vende carburante a través de una de las mayores redes de estaciones de servicio del país. En 2019 fue "
-                "la primera petrolera en comprometerse a cero emisiones netas en 2050, y desde entonces ha hecho crecer su generación renovable, su "
-                "comercialización de electricidad y gas y sus combustibles renovables, que empezó a producir a partir de residuos en Cartagena. En "
-                "2022 vendió el 25% de su negocio de upstream al fondo estadounidense EIG, y ese mismo año los márgenes de refino se dispararon cuando "
-                "la invasión de Ucrania dejó a Europa sin gasóleo suficiente; España respondió con un gravamen temporal sobre las empresas energéticas. "
-                "El caso gira en torno a cómo paga su transición un grupo con tres fórmulas de beneficio. Los dólares por barril de las diapositivas "
-                "son ilustrativos, salvo los márgenes de refino, que son aproximados."]),
+                "Repsol es el mayor grupo de petróleo y gas de España, y un grupo integrado. Produce petróleo y gas en varios países, "
+                "opera cinco refinerías en España (Cartagena, A Coruña, Bilbao a través de Petronor, Puertollano y Tarragona) con cerca "
+                "de 0,9 millones de barriles al día de capacidad y vende carburante en una de las mayores redes de estaciones de "
+                "servicio del país. En 2019 fue la primera petrolera en comprometerse a cero emisiones netas en 2050, y desde entonces "
+                "ha hecho crecer su generación renovable, su comercialización de electricidad y gas y sus combustibles renovables, "
+                "hechos a partir de residuos en Cartagena. En 2022 vendió el 25% de su upstream al fondo estadounidense EIG, y los "
+                "márgenes de refino se dispararon cuando la invasión de Ucrania dejó a Europa sin gasóleo suficiente; España respondió "
+                "con un gravamen temporal. El caso gira en torno a cómo paga su transición un grupo con tres fórmulas de beneficio. Los "
+                "dólares por barril de las diapositivas son ilustrativos, salvo los márgenes de refino, que son aproximados."]),
             figs=[
                 dict(case=True, t="Tres fórmulas: el barril deja 30 $ en upstream, 8 $ en refino, 3 $ en venta",
                      fig=B.nrg_barrel("es"),
@@ -961,52 +918,47 @@ CHAPTERS = [
             cap="El reloj de arena del sector, un reparto del beneficio ilustrativo por cada 100 € de ingresos y el reparto típico entre "
                 "costes fijos y variables, sin ninguna empresa.",
             pts=[
-                ("Un sector en reloj de arena", "Muchos proveedores Tier 2 de acero, química y chips venden a menos proveedores Tier 1 de sistemas "
-                 "completos, frenos, asientos y electrónica, que venden a un puñado de fabricantes; debajo están muchos concesionarios y millones de "
-                 "conductores y flotas. El fabricante se queda el diseño, el montaje final y la marca, y compra la mayor parte del valor del coche, así "
-                 "que su poder de compra y su relación con los proveedores pesan mucho en su posición de costes. El poder en la cadena se desplaza: la "
-                 "escasez de chips de 2021–2022 paró plantas y mostró la fuerza de un proveedor concentrado (cinco fuerzas, 3.3.1), y la batería da a "
-                 "los fabricantes de celdas la misma palanca."),
-                ("El volumen paga planta y plataforma", "Desarrollar un modelo, equipar una planta y cumplir las normas de seguridad y emisiones "
-                 "cuesta miles de millones antes de la primera venta, así que el 50–60% de los costes es fijo y el coste por coche cae con fuerza con "
-                 "el volumen: economías de escala (6.2.1) en estado puro. Los fabricantes persiguen esa escala compartiendo plataformas, suelos, ejes, "
-                 "motores y electrónica comunes entre modelos y marcas, para repartir una sola factura de desarrollo entre millones de coches; por eso "
-                 "también el sector se concentra y se alía (7.4.1, 7.5.1). El precio de la escala es la rigidez: una plataforma o una planta pensada "
-                 "para una tecnología cuesta mucho reconvertirla a la siguiente."),
-                ("La utilización de planta fija el margen", "Una planta de coches suele alcanzar el punto muerto hacia el 75–80% de su capacidad. "
-                 "Por debajo, sus costes fijos se reparten entre demasiados pocos coches, y cada coche que falta para el punto muerto cuesta toda su "
-                 "contribución: el apalancamiento operativo (5.3.1) funciona en los dos sentidos. Las barreras de salida son altas, porque las plantas "
-                 "emplean a miles de personas, sindicatos y gobiernos se resisten a los cierres y la maquinaria es específica, así que la capacidad "
-                 "sobrevive a la demanda y el sector arrastra un exceso de capacidad crónico. Las respuestas son las del punto muerto (5.2.1) y la "
-                 "reestructuración (7.6.1): ganar volumen, compartir la planta con otros modelos o socios, o recortar capacidad para que la demanda que "
-                 "queda la llene."),
-                ("El beneficio después de la venta", "Cada coche vendido abre diez años o más de recambios, reparaciones y mantenimiento, y a menudo un "
-                 "préstamo o un leasing a través del banco del propio fabricante. Estas fuentes ganan márgenes de cerca del 15%, frente a unos pocos "
-                 "puntos en el coche nuevo, así que en el reparto ilustrativo el coche nuevo aporta el 75% de los ingresos pero menos de la mitad del "
-                 "beneficio. Los concesionarios, franquiciados o pagados con una comisión en el nuevo modelo de agencia, son dueños de la relación que "
-                 "alimenta esa bolsa. El coche eléctrico necesita menos mantenimiento, lo que la encoge, mientras que el software conectado abre otra "
-                 "de actualizaciones y suscripciones."),
-                ("Fuerzas y giro eléctrico", "La rivalidad es alta, con exceso de capacidad, promociones y barreras de salida altas, y los compradores "
-                 "comparan y negocian en el concesionario o compran por flotas. La electrificación baja la barrera de entrada, porque un coche "
-                 "eléctrico tiene menos piezas y ningún motor de combustión que dominar, y los entrantes con baterías más baratas presionan el precio. "
-                 "La batería, una parte grande del coste de un eléctrico, se convierte en una decisión de fabricar o comprar (integración vertical, "
-                 "7.2.1) que a menudo se resuelve con empresas mixtas (7.4.1). Por qué una región gana en coches es una pregunta del "
-                 "Diamante (3.4.1): parques de proveedores, mano de obra cualificada, compradores exigentes y rivalidad alrededor de las plantas."),
+                ("Un sector en reloj de arena", "Muchos proveedores Tier 2 de acero, química y chips venden a menos proveedores Tier 1 de sistemas completos (frenos, "
+                                                "asientos, electrónica), que venden a un puñado de fabricantes; debajo están los concesionarios y los conductores. El "
+                                                "fabricante se queda el diseño, el montaje y la marca, y compra la mayor parte del valor del coche, así que su poder de "
+                                                "compra pesa en su posición de costes. El poder se desplaza: la escasez de chips de 2021–2022 paró plantas, y la "
+                                                "batería da a los fabricantes de celdas la misma palanca."),
+                ("El volumen paga planta y plataforma", "Desarrollar un modelo, equipar una planta y cumplir las normas de seguridad y emisiones cuesta miles de millones antes "
+                                                        "de la primera venta, así que el 50–60% de los costes es fijo y el coste por coche cae con fuerza con el volumen: "
+                                                        "economías de escala en estado puro. Los fabricantes comparten plataformas (suelos, ejes, motores, electrónica) entre "
+                                                        "modelos y marcas, y se concentran y se alían. El precio es la rigidez: una plataforma pensada para una tecnología "
+                                                        "cuesta reconvertirla a la siguiente."),
+                ("La utilización de planta fija el margen", "Una planta de coches suele alcanzar el punto muerto hacia el 75–80% de su capacidad. Por debajo, cada coche que falta "
+                                                            "cuesta toda su contribución: el apalancamiento operativo funciona en los dos sentidos. Las barreras de salida son "
+                                                            "altas (empleos, sindicatos, gobiernos, maquinaria específica), así que la capacidad sobrevive a la demanda y el exceso "
+                                                            "de capacidad es crónico. Respuestas: ganar volumen, compartir la planta con otros modelos o socios, o recortar "
+                                                            "capacidad."),
+                ("El beneficio después de la venta", "Cada coche vendido abre diez años o más de recambios, reparaciones, mantenimiento, y a menudo un préstamo o leasing "
+                                                     "con el banco del propio fabricante. Estas fuentes ganan márgenes de cerca del 15%, frente a unos pocos puntos en el "
+                                                     "coche nuevo: en el reparto ilustrativo el coche nuevo aporta el 75% de los ingresos pero menos de la mitad del "
+                                                     "beneficio. Los concesionarios, franquiciados o con comisión en el modelo de agencia, son dueños de la relación. El "
+                                                     "eléctrico necesita menos mantenimiento; el software conectado abre actualizaciones y suscripciones."),
+                ("Fuerzas y giro eléctrico", "La rivalidad es alta (exceso de capacidad, promociones, barreras de salida) y los compradores negocian en el "
+                                             "concesionario o compran por flotas. La electrificación baja las barreras de entrada: menos piezas, ningún motor que "
+                                             "dominar, entrantes con baterías más baratas que presionan el precio. La batería, una parte grande del coste de un "
+                                             "eléctrico, es una decisión de fabricar o comprar, a menudo resuelta con empresas mixtas. Por qué una región gana en "
+                                             "coches es una pregunta del Diamante: parques de proveedores, mano de obra cualificada, compradores exigentes, "
+                                             "rivalidad local."),
             ],
-            how=["En un caso de automoción, empieza por la planta y la plataforma: la utilización frente al punto muerto y el volumen entre el que se "
-                 "reparte el desarrollo. Después mira lo que pasa tras la venta, el reparto del beneficio de recambios, taller y financiación, y solo "
-                 "entonces la estrategia: fabricar o comprar baterías (7.2.1), alianzas (7.4.1), reestructurar una planta infrautilizada (7.6.1) o el "
-                 "clúster regional (3.4.1)."],
+            how=["Empieza por la planta y la plataforma: utilización frente al punto muerto y volumen que reparte el desarrollo. Después "
+                 "el reparto del beneficio de recambios, taller y financiación, y la estrategia: fabricar o comprar baterías, alianzas, "
+                 "reestructurar una planta infrautilizada o el clúster regional."],
             case=dict(name="Grupo Volkswagen", ctx=[
-                "El grupo Volkswagen es el mayor fabricante de coches de Europa, con marcas que van de Skoda, SEAT y Cupra a Volkswagen, Audi y "
-                "Porsche. Desde 2012 hace la mayoría de sus compactos y berlinas medias sobre una plataforma común, la MQB, de modo que un Volkswagen "
-                "Golf, un Audi A3, un SEAT León y un Skoda Octavia comparten el suelo y buena parte de lo que va debajo; la planta de SEAT en Martorell, "
-                "cerca de Barcelona, fabrica sobre ella el León y el Cupra Formentor. Volkswagen Financial Services financia y alquila una parte grande "
-                "de los coches que vende el grupo. El giro eléctrico ha puesto a prueba su escala: en China, donde fue durante años líder del mercado, "
-                "ha perdido terreno frente a marcas eléctricas locales más baratas; fabrica sus propias celdas de batería a través de PowerCo, con una "
-                "planta en Sagunto (Valencia); y en diciembre de 2024 acordó con sus sindicatos alemanes recortar unos 35.000 empleos hasta 2030 y "
-                "reducir la capacidad de sus plantas en Alemania. El caso gira en torno a cómo se ajusta un fabricante cuyo beneficio descansa en el "
-                "volumen cuando el volumen cae. Los euros de las diapositivas son ilustrativos."]),
+                "El grupo Volkswagen es el mayor fabricante de coches de Europa, con marcas de Skoda, SEAT y Cupra a Volkswagen, Audi y "
+                "Porsche. Desde 2012 hace la mayoría de sus compactos y berlinas medias sobre una plataforma común, la MQB, de modo que "
+                "un Volkswagen Golf, un Audi A3, un SEAT León y un Skoda Octavia comparten el suelo; la planta de SEAT en Martorell, "
+                "cerca de Barcelona, fabrica sobre ella el León y el Cupra Formentor. Volkswagen Financial Services financia y alquila "
+                "una parte grande de sus coches. El giro eléctrico ha puesto a prueba su escala: en China, donde fue líder durante "
+                "años, ha perdido terreno frente a marcas eléctricas locales más baratas; fabrica sus propias celdas a través de "
+                "PowerCo, con una planta en Sagunto (Valencia); y en diciembre de 2024 acordó con sus sindicatos alemanes recortar unos "
+                "35.000 empleos hasta 2030 y reducir la capacidad de sus plantas alemanas. El caso gira en torno a cómo se ajusta un "
+                "fabricante cuyo beneficio descansa en el volumen cuando el volumen cae. Los euros de las diapositivas son "
+                "ilustrativos."]),
             figs=[
                 dict(case=True, t="El volumen paga: Volkswagen reparte una plataforma entre cuatro marcas", fig=B.au_platform("es"),
                      cap="Cuatro compactos del grupo Volkswagen sobre la plataforma MQB y una factura ilustrativa de la plataforma por coche con tres "
@@ -1051,47 +1003,43 @@ CHAPTERS = [
             cap="El calendario típico de un fármaco con el descarte en cada etapa, sus flujos de caja anuales ilustrativos y el reparto del sector "
                 "entre costes fijos y variables.",
             pts=[
-                ("Una cartera larga y arriesgada", "De unas 10.000 moléculas cribadas, unos cientos llegan a las pruebas preclínicas, unas cinco entran "
-                 "en ensayos clínicos y una se aprueba. La fase I prueba la seguridad, la fase II la eficacia y la fase III el efecto en miles de "
-                 "pacientes, y cada fase tiene su propia probabilidad de éxito, la más baja en la fase II. Todo eso se paga antes de ingresar nada, así "
-                 "que una empresa necesita una cartera de proyectos en etapas distintas, y la matriz ADL (4.7.1) le encaja bien, porque cada fármaco "
-                 "tiene un ciclo de vida claro."),
-                ("Costes fijos y márgenes brutos muy altos", "La I+D y los ensayos, los asuntos regulatorios, la red de ventas y las plantas "
-                 "certificadas hacen que el 70–80% de los costes sea fijo, mientras que el coste variable de una dosis, el principio activo, el envase "
-                 "y la distribución, es pequeño. Una vez aprobado, el fármaco tiene un margen bruto muy alto y cada venta adicional es casi "
-                 "contribución pura: el apalancamiento operativo de 5.3.1 en su forma más extrema. La misma estructura explica por qué las grandes "
-                 "farmacéuticas gastan el 15–20% de sus ventas en I+D y por qué unos pocos superventas sostienen toda la empresa."),
-                ("La vida de la patente y la caída", "Una patente dura unos 20 años desde su solicitud, pero se solicita pronto en el desarrollo, así "
-                 "que un fármaco suele llegar al mercado con unos diez años de protección por delante. Cuando expira, las copias genéricas vendidas "
-                 "por precio se llevan la mayor parte de las ventas en un año: la caída de patente. Los fabricantes de marca y los de "
-                 "genéricos son por eso dos grupos estratégicos con modelos opuestos, innovación frente a coste. Una empresa cuyas ventas descansan en "
-                 "pocos fármacos cerca de expirar tiene un hueco de ingresos que debe llenar antes de la caída, con lanzamientos, licencias o "
-                 "adquisiciones."),
-                ("La cartera: VAN ajustado por riesgo", "Un fármaco en desarrollo no vale sus ventas si se aprobara: vale esas ventas por su "
-                 "probabilidad de éxito, menos el coste que queda por gastar. Un fármaco en fase II con un 15% de probabilidad, 300 M€ por gastar y un "
-                 "valor de 2.500 M€ si se aprueba vale 0,15 × 2.500 − 300 = 75 M€ (VAN, 5.4.1). La misma lógica decide los acuerdos: licenciar o "
-                 "codesarrollar reparte el riesgo y el beneficio con un socio (alianzas, 7.4.1), y comprar una biotecnológica compra sus "
-                 "probabilidades a un precio (fusiones y adquisiciones, 7.5.1) que solo merece la pena pagar si las ventas ajustadas por riesgo lo "
-                 "justifican."),
-                ("Quién fija el precio", "Bajo patente, la rivalidad es de innovación y no de precio, y entrar es difícil: la escala en I+D, las "
-                 "aprobaciones y las redes de ventas protegen a los que ya están, mientras que las biotecnológicas emergentes entran por la ciencia y "
-                 "después se alían o se venden. La fuerza más fuerte es el comprador: en Europa los sistemas nacionales de salud actúan como compradores "
-                 "únicos que fijan precios y reembolsos, y en Estados Unidos las aseguradoras y los gestores de prestaciones negocian con dureza. Los "
-                 "proveedores de principios activos están concentrados en Asia, y los sustitutivos son otras terapias y, tras la expiración, los "
-                 "genéricos. Pacientes, pagadores y reguladores hacen de la gestión de los grupos de interés (2.3.1) parte de la estrategia."),
+                ("Una cartera larga y arriesgada", "De unas 10.000 moléculas cribadas, unos cientos llegan a las pruebas preclínicas, unas cinco entran en ensayos "
+                                                   "clínicos y una se aprueba. La fase I prueba la seguridad, la fase II la eficacia y la fase III el efecto en miles de "
+                                                   "pacientes, cada una con su probabilidad de éxito, la más baja en la fase II. Todo se paga antes de ingresar nada, así "
+                                                   "que hace falta una cartera de proyectos en etapas distintas, y la matriz ADL le encaja."),
+                ("Costes fijos y márgenes brutos muy altos", "La I+D y los ensayos, los asuntos regulatorios, la red de ventas y las plantas certificadas hacen que el 70–80% de los "
+                                                             "costes sea fijo, mientras que el coste variable de una dosis es pequeño. Una vez aprobado, el fármaco tiene un margen "
+                                                             "bruto muy alto y cada venta adicional es casi contribución pura: apalancamiento operativo en su forma más extrema. De "
+                                                             "ahí el 15–20% de las ventas gastado en I+D y unos pocos superventas que sostienen la empresa."),
+                ("La vida de la patente y la caída", "Una patente dura unos 20 años desde su solicitud, pero se solicita pronto, así que un fármaco llega al mercado con "
+                                                     "unos diez años de protección por delante. Cuando expira, los genéricos vendidos por precio se llevan la mayor parte de "
+                                                     "las ventas en un año: la caída de patente. Los fabricantes de marca y los de genéricos son dos grupos estratégicos, "
+                                                     "innovación frente a coste. Una empresa apoyada en pocos fármacos cerca de expirar debe llenar el hueco con "
+                                                     "lanzamientos, licencias o adquisiciones."),
+                ("La cartera: VAN ajustado por riesgo", "Un fármaco en desarrollo vale sus ventas si se aprueba por su probabilidad de éxito, menos el coste que queda por "
+                                                        "gastar. Un fármaco en fase II con un 15% de probabilidad, 300 M€ por gastar y un valor de 2.500 M€ si se aprueba vale "
+                                                        "0,15 × 2.500 − 300 = 75 M€ (VAN). Licenciar o codesarrollar reparte riesgo y beneficio; comprar una biotecnológica "
+                                                        "(fusiones y adquisiciones) compra sus probabilidades, y solo merece la pena si las ventas ajustadas por riesgo lo "
+                                                        "justifican."),
+                ("Quién fija el precio", "Bajo patente, la rivalidad es de innovación y no de precio, y entrar es difícil: la escala en I+D, las aprobaciones y "
+                                         "las redes de ventas protegen a los que ya están, mientras que las biotecnológicas emergentes entran por la ciencia y "
+                                         "después se alían o se venden. La fuerza más fuerte es el comprador: los sistemas nacionales de salud europeos fijan "
+                                         "precios y reembolsos, y en Estados Unidos aseguradoras y gestores de prestaciones negocian con dureza. Los "
+                                         "sustitutivos son otras terapias y, tras la expiración, los genéricos."),
             ],
-            how=["En un caso farmacéutico, sitúa cada fármaco en su vida: su fase y su probabilidad de éxito, o los años de patente que le quedan. "
-                 "Valora las decisiones sobre la cartera con un VAN ajustado por riesgo (5.4.1), comprueba si una caída de patente abre un hueco de "
-                 "ingresos y solo entonces elige cómo llenarlo: desarrollar, licenciar o aliarse (7.4.1), o comprar (7.5.1)."],
+            how=["Sitúa cada fármaco en su vida: fase y probabilidad de éxito, o años de patente restantes. Valora las decisiones de "
+                 "cartera con un VAN ajustado por riesgo, comprueba si una caída de patente abre un hueco de ingresos y elige cómo "
+                 "llenarlo: desarrollar, licenciar o aliarse, o comprar."],
             case=dict(name="Pfizer", ctx=[
-                "Pfizer es una de las mayores farmacéuticas del mundo, y su historia reciente muestra todas las etapas de la vida de un fármaco. "
-                "Lipitor, el medicamento contra el colesterol que lanzó en 1997, llegó a ser el fármaco más vendido del mundo, con unas ventas de unos "
-                "13.000 M$ al año en su mejor momento; su exclusividad en EE. UU. terminó a finales de 2011 y los genéricos se llevaron la mayor parte "
-                "de sus ventas en un año. En 2020 Pfizer desarrolló una vacuna contra la COVID con la biotecnológica alemana BioNTech en menos de un "
-                "año, repartiendo costes y beneficios, y con la vacuna y su píldora Paxlovid sus ingresos llegaron a unos 100.000 M$ en 2022 antes de "
-                "caer a unos 58.000 M$ en 2023 al desaparecer la demanda. Con varios fármacos grandes que pierden la exclusividad antes de 2030, compró "
-                "la biotecnológica oncológica Seagen por unos 43.000 M$ en 2023. El caso gira en torno a cómo mantiene sus ingresos una empresa que "
-                "vive de las patentes cuando estas expiran. Las cifras de las diapositivas son aproximadas."]),
+                "Pfizer es una de las mayores farmacéuticas del mundo, y su historia muestra todas las etapas de la vida de un fármaco. "
+                "Lipitor, el medicamento contra el colesterol lanzado en 1997, llegó a ser el más vendido del mundo, con unos 13.000 M$ "
+                "al año en su mejor momento; su exclusividad en EE. UU. terminó a finales de 2011 y los genéricos se llevaron la mayor "
+                "parte de sus ventas en un año. En 2020 Pfizer desarrolló una vacuna contra la COVID con la biotecnológica alemana "
+                "BioNTech en menos de un año, repartiendo costes y beneficios; con la vacuna y su píldora Paxlovid, sus ingresos "
+                "llegaron a unos 100.000 M$ en 2022 antes de caer a unos 58.000 M$ en 2023. Con varios fármacos grandes que pierden la "
+                "exclusividad antes de 2030, compró la biotecnológica oncológica Seagen por unos 43.000 M$ en 2023. El caso gira en "
+                "torno a cómo mantiene sus ingresos una empresa que vive de las patentes cuando estas expiran. Las cifras de las "
+                "diapositivas son aproximadas."]),
             figs=[
                 dict(case=True, t="Caída de patente: Lipitor perdió el 60% de sus ventas con los genéricos", fig=B.ph_lipitor("es"),
                      cap="Ventas mundiales de Lipitor antes y después del fin de su exclusividad en EE. UU. en noviembre de 2011 (aproximadas).",
@@ -1137,49 +1085,43 @@ CHAPTERS = [
             cap="El árbol de ventas de una tienda; a dónde van normalmente 100 € de ventas en un supermercado, una tienda de moda y un restaurante "
                 "(aproximado); y las tres formas de organizar el negocio.",
             pts=[
-                ("El árbol de ventas", "Las ventas por tienda son afluencia × conversión × ticket medio, y las de la cadena, esa cifra × el número de "
-                 "tiendas, más el canal online. La descomposición importa porque cada rama tiene sus propios motores: la afluencia depende de la "
-                 "ubicación, la marca y el horario; la conversión, del personal, del stock en el lineal y de las colas; y el ticket, de la cesta, la "
-                 "venta cruzada y los packs. Es el lado de los ingresos del árbol de rentabilidad (5.1.1). El crecimiento se lee además en dos partes: "
-                 "las ventas comparables en las mismas tiendas, la señal de un concepto sano, y las ventas de tiendas nuevas, que "
-                 "pueden esconder un concepto en declive."),
-                ("A dónde va cada euro", "El producto es el mayor coste, y su peso define el formato. Un supermercado vende mercancía que cuesta cerca "
-                 "de tres cuartas partes del precio; una cadena de moda que diseña sus colecciones conserva un margen bruto superior a la mitad; un "
-                 "restaurante gasta cerca de un 30% en comida y otro 30% en personal, el coste primo, que debe quedar por debajo del 60–65% de las "
-                 "ventas. El personal y el alquiler son en buena parte fijos en cada tienda, así que, una vez abierta, su margen se mueve con sus "
-                 "ventas: el apalancamiento operativo (5.3.1) a escala de tienda. Una tienda se paga cuando su contribución cubre su alquiler y su "
-                 "personal (punto muerto, 5.2.1), la prueba para abrirla o cerrarla."),
-                ("Margen × rotación: los KPI", "Un margen fino no es un mal negocio si el stock rota rápido. El beneficio que se gana sobre el stock es "
-                 "el margen de cada euro por el número de veces que ese stock se vende en un año, de modo que un supermercado que se queda unos "
-                 "céntimos por euro puede ganar sobre su capital tanto como una cadena de moda que se queda doce. De ahí salen los KPI: ventas "
-                 "comparables, ventas por m², margen bruto y rebajas, rotación del stock, mermas en el fresco y alquiler sobre ventas. Y como el cliente "
-                 "paga en caja mientras que el proveedor cobra semanas después, un distribuidor que rota rápido trabaja con capital circulante "
-                 "negativo: sus proveedores financian los lineales."),
-                ("Tienda propia, franquicia o marketplace", "Con tiendas propias, la cadena se queda todo el margen de la "
-                 "tienda y asume el alquiler, el personal y el stock. La franquicia lo reparte: el franquiciado invierte en la tienda y la gestiona, y "
-                 "el franquiciador cobra un royalty sobre las ventas más alquiler o cuotas, un ingreso menor pero más estable con mucho menos capital; "
-                 "por eso la franquicia es también un modo de entrada en el exterior (9.3.1). Un marketplace vende productos de otros a cambio de una "
-                 "comisión y tarifas logísticas, sin stock propio: el modelo de plataforma de 8.2.1. La elección decide quién asume el riesgo y "
-                 "esconde la trampa del capítulo: los ingresos del franquiciador no son las ventas de la red."),
-                ("Márgenes finos y las salidas", "Las cinco fuerzas (3.3.1) aprietan a todos los formatos. La rivalidad es "
-                 "intensa en mercados fragmentados con promociones constantes, el cliente compara precios en cada calle y en internet sin coste de "
-                 "cambio, y no dejan de llegar sustitutivos: la tienda online, cocinar en casa, la ropa de segunda mano. Los propietarios de los mejores "
-                 "locales y las apps de reparto tienen un poder de proveedor real. Un distribuidor gana por encima de la media con una diferencia de "
-                 "costes construida en toda su cadena de valor (4.2.1), con compras, logística y tiendas gestionadas para el coste, o con una "
-                 "diferenciación por la que el cliente paga (6.1.1), como la moda rápida o la experiencia de un lugar; las dos deben apoyarse en "
-                 "recursos que los rivales no puedan copiar deprisa (VRIO, 4.3.1)."),
+                ("El árbol de ventas", "Las ventas por tienda son afluencia × conversión × ticket medio; las de la cadena, esa cifra × el número de tiendas, "
+                                       "más el canal online. La afluencia depende de la ubicación, la marca y el horario; la conversión, del personal, el "
+                                       "stock y las colas; el ticket, de la cesta y la venta cruzada. El crecimiento se lee en dos partes: las ventas "
+                                       "comparables, señal de un concepto sano, y las de tiendas nuevas, que pueden esconder un concepto en declive."),
+                ("A dónde va cada euro", "El producto es el mayor coste, y su peso define el formato. Un supermercado vende mercancía que cuesta cerca de tres "
+                                         "cuartas partes del precio; una cadena de moda que diseña sus colecciones conserva un margen bruto superior a la mitad; "
+                                         "un restaurante gasta cerca de un 30% en comida y otro 30% en personal, el coste primo, que debe quedar por debajo del "
+                                         "60–65% de las ventas. Personal y alquiler son en buena parte fijos por tienda, así que el margen se mueve con las "
+                                         "ventas. Una tienda se paga cuando su contribución cubre alquiler y personal (punto muerto)."),
+                ("Margen × rotación: los KPI", "Un margen fino no es un mal negocio si el stock rota rápido: el beneficio sobre el stock es el margen por euro por las "
+                                               "veces que se vende en un año, así que un supermercado que se queda unos céntimos por euro puede ganar sobre su capital "
+                                               "tanto como una cadena de moda que se queda doce. KPI: ventas comparables, ventas por m², margen bruto y rebajas, "
+                                               "rotación del stock, mermas en el fresco, alquiler sobre ventas. El cliente paga en caja y el proveedor cobra semanas "
+                                               "después, así que quien rota rápido trabaja con capital circulante negativo."),
+                ("Tienda propia, franquicia o marketplace", "Con tiendas propias, la cadena se queda todo el margen y asume alquiler, personal y stock. La franquicia lo reparte: "
+                                                            "el franquiciado invierte y gestiona la tienda, y el franquiciador cobra un royalty sobre las ventas más alquiler o "
+                                                            "cuotas, un ingreso menor pero más estable con mucho menos capital, y también un modo de entrada en el exterior. Un "
+                                                            "marketplace vende productos de otros por una comisión y tarifas logísticas, sin stock. La trampa: los ingresos del "
+                                                            "franquiciador no son las ventas de la red."),
+                ("Márgenes finos y las salidas", "La rivalidad es intensa en mercados fragmentados con promociones constantes, el cliente compara precios sin coste de "
+                                                 "cambio y no dejan de llegar sustitutivos: tienda online, cocinar en casa, ropa de segunda mano. Los propietarios de "
+                                                 "los mejores locales y las apps de reparto tienen poder como proveedores. Un distribuidor gana por encima de la media "
+                                                 "con una diferencia de costes en su cadena de valor o con una diferenciación por la que el cliente paga (moda rápida, "
+                                                 "la experiencia de un lugar), apoyada en recursos que los rivales no copien deprisa (VRIO)."),
             ],
-            how=["En un caso de distribución o restauración, empieza por el árbol de ventas y di qué rama se movió (afluencia, conversión o ticket) y "
-                 "si el crecimiento es comparable o de tiendas nuevas. Después sitúa la estructura de costes del formato, comprueba el punto muerto de "
-                 "la tienda y su rotación, y di quién se queda el margen, tiendas propias, franquicia o marketplace, antes de proponer una estrategia."],
+            how=["Empieza por el árbol de ventas: qué rama se movió (afluencia, conversión o ticket) y si el crecimiento es comparable o "
+                 "de tiendas nuevas. Después sitúa la estructura de costes del formato, comprueba punto muerto y rotación, y di quién se "
+                 "queda el margen (tiendas propias, franquicia o marketplace) antes de proponer una estrategia."],
             case=dict(name="Mercadona", ctx=[
-                "Mercadona es la mayor cadena de supermercados de España, con unas 1.600 tiendas en España, una red en Portugal desde 2019 y cerca de "
-                "una cuarta parte de las ventas de alimentación del país. En 1993 abandonó las promociones por una política de precios siempre bajos, "
-                "«Siempre Precios Bajos», y llena buena parte de sus lineales con marcas propias, como Hacendado, Deliplus y Bosque Verde, fabricadas "
-                "por proveedores a largo plazo a los que llama «totaler». Tiene un surtido más corto que sus rivales, emplea a más de 100.000 personas "
-                "con contrato indefinido y sirve los pedidos online desde almacenes dedicados, las «colmenas». Con unas ventas cercanas a los 40.000 "
-                "millones de euros al año, mantiene un margen neto de solo unos pocos puntos. El caso gira en torno a cómo un distribuidor que se queda "
-                "unos céntimos de cada euro construye un beneficio tan grande y estable. Las cifras por tienda, por cada 100 € y por rotación de las "
+                "Mercadona es la mayor cadena de supermercados de España, con unas 1.600 tiendas en España, una red en Portugal desde "
+                "2019 y cerca de una cuarta parte de las ventas de alimentación del país. En 1993 abandonó las promociones por precios "
+                "siempre bajos, «Siempre Precios Bajos», y llena buena parte de sus lineales con marcas propias, como Hacendado, "
+                "Deliplus y Bosque Verde, fabricadas por proveedores a largo plazo a los que llama «totaler». Tiene un surtido más "
+                "corto que sus rivales, emplea a más de 100.000 personas con contrato indefinido y sirve los pedidos online desde "
+                "almacenes dedicados, las «colmenas». Con unas ventas cercanas a los 40.000 millones de euros al año, mantiene un "
+                "margen neto de solo unos pocos puntos. El caso gira en torno a cómo un distribuidor que se queda unos céntimos de cada "
+                "euro construye un beneficio tan grande y estable. Las cifras por tienda, por cada 100 € y por rotación de las "
                 "diapositivas están redondeadas y son ilustrativas."]),
             figs=[
                 dict(case=True, t="Árbol de ventas: en Mercadona casi todo visitante compra; crece con visitas", fig=B.rt_tree("es"),
@@ -1228,42 +1170,40 @@ CHAPTERS = [
             cap="Prensa, streaming y una plataforma de reparto lado a lado: los flujos de dinero, una estructura de costes típica (aproximada) y los "
                 "KPI principales; las cifras de la plataforma son por pedido e ilustrativas.",
             pts=[
-                ("Un coste fijo repartido en la audiencia", "Una redacción, una película o el software de una plataforma cuestan lo mismo si los "
-                 "usan diez mil personas o diez millones, y atender a una más no cuesta casi nada. El coste medio baja, por tanto, con cada nuevo "
-                 "lector, suscriptor o pedido, y el mayor puede gastar más en contenido y aun así cobrar menos por cabeza: economías de escala que "
-                 "empujan estos mercados hacia unos pocos líderes, y por eso importa la cuota relativa (BCG, 4.5.1). La otra cara es el apalancamiento "
-                 "operativo (5.3.1): cuando la audiencia se encoge, el coste fijo se queda y las pérdidas crecen deprisa."),
-                ("Quién paga: tres modelos de ingresos", "La prensa vende lectores a los anunciantes: la difusión fija el precio del espacio, el precio "
-                 "de portada suele quedar por debajo del coste variable para ganar volumen y el ejemplar caduca en una noche. El streaming cobra a los "
-                 "suscriptores una cuota mensual, así que el ingreso es suscriptores × ARPU, y un suscriptor se va con un clic. Una plataforma cobra a "
-                 "los dos lados, una comisión al vendedor y una tarifa al comprador, y solo se queda su comisión sobre el valor bruto que "
-                 "pasa por ella (8.2.1). Muchas empresas mezclan hoy los modelos, añadiendo publicidad a la suscripción o suscripciones a las noticias, "
-                 "porque un segundo pagador baja el precio que ve el primero."),
-                ("Los KPI que deciden", "En la suscripción, la ecuación es suscriptores × ARPU menos la tasa de abandono: la parte que se va cada "
-                 "mes es la fuga que deben rellenar el contenido nuevo y los nuevos suscriptores, y el coste de captar un suscriptor debe quedar por "
-                 "debajo de su valor del ciclo de vida (5.5.1). El gasto en contenido sobre los ingresos muestra cuánto se ha diluido el coste fijo. En "
-                 "la prensa, las cifras son la difusión de pago, los suscriptores digitales y el rendimiento publicitario; en una plataforma, pedidos, "
-                 "valor bruto de los pedidos (GMV), comisión y contribución por pedido, la economía unitaria que dice si el crecimiento gana o quema "
-                 "dinero (ejemplo resuelto 4)."),
-                ("Fuerzas y amenazas", "Las cinco fuerzas (3.3.1) explican por qué pocos medios ganan bien. Los rivales luchan por las mismas horas de "
-                 "atención, los clientes cancelan o cambian de app sin coste y los proveedores con contenido imprescindible, estudios y ligas "
-                 "deportivas, se quedan buena parte del valor; los sustitutivos gratuitos, redes sociales, plataformas de vídeo y videojuegos, ponen "
-                 "techo al precio. Entrar es barato para una web y muy caro para un catálogo global de contenidos o para una red de reparto ciudad a "
-                 "ciudad protegida por efectos de red. La tecnología redibuja el sector una y otra vez, y por eso los casos de prensa tratan de la "
-                 "estrategia en declive (ciclo de vida, 6.6.1) y los de streaming de los modelos de negocio digitales (8.1.1)."),
+                ("Un coste fijo repartido en la audiencia", "Una redacción, una película o el software de una plataforma cuestan lo mismo si los usan diez mil personas o diez "
+                                                            "millones, y atender a una más no cuesta casi nada. El coste medio baja con cada nuevo lector o suscriptor, así que el "
+                                                            "mayor puede gastar más en contenido y cobrar menos por cabeza: la escala empuja estos mercados hacia unos pocos "
+                                                            "líderes, de ahí la cuota relativa (BCG). La otra cara es el apalancamiento operativo: cuando la audiencia se encoge, "
+                                                            "el coste fijo se queda."),
+                ("Quién paga: tres modelos de ingresos", "La prensa vende lectores a los anunciantes: la difusión fija el precio del espacio, el precio de portada suele quedar "
+                                                         "por debajo del coste variable y el ejemplar caduca en una noche. El streaming cobra una cuota mensual, así que el "
+                                                         "ingreso es suscriptores × ARPU, y un suscriptor se va con un clic. Una plataforma cobra a los dos lados y solo se "
+                                                         "queda su comisión sobre el valor bruto que pasa por ella. Muchas empresas mezclan modelos, porque un segundo pagador "
+                                                         "baja el precio que ve el primero."),
+                ("Los KPI que deciden", "En la suscripción, la ecuación es suscriptores × ARPU menos la tasa de abandono, la fuga mensual que deben rellenar el "
+                                        "contenido nuevo y los nuevos suscriptores; el coste de captación debe quedar por debajo del valor del ciclo de vida. "
+                                        "El gasto en contenido sobre ingresos muestra cuánto se ha diluido el coste fijo. Prensa: difusión de pago, "
+                                        "suscriptores digitales, rendimiento publicitario. Plataforma: pedidos, valor bruto de los pedidos (GMV), comisión y "
+                                        "contribución por pedido, la economía unitaria que dice si el crecimiento gana o quema dinero (ejemplo resuelto 4)."),
+                ("Fuerzas y amenazas", "Los rivales luchan por las mismas horas de atención, los clientes cancelan o cambian de app sin coste, los proveedores "
+                                       "con contenido imprescindible (estudios, ligas deportivas) se quedan buena parte del valor y los sustitutivos gratuitos "
+                                       "(redes sociales, vídeo, videojuegos) ponen techo al precio. Entrar es barato para una web y muy caro para un catálogo "
+                                       "global o una red de reparto protegida por efectos de red. Los casos de prensa tratan de la estrategia en declive "
+                                       "(ciclo de vida) y los de streaming de los modelos de negocio digitales."),
             ],
-            how=["En un caso de medios, di primero quién paga y escribe la fórmula de ingresos: audiencia × rendimiento publicitario, suscriptores × "
-                 "ARPU o pedidos × comisión. Después enfrenta el coste fijo a la escala sobre la que se reparte y juzga el crecimiento por su economía "
-                 "unitaria (5.5.1): abandono frente a coste de captación en una suscripción, contribución por pedido en una plataforma."],
+            how=["Di primero quién paga y escribe la fórmula de ingresos: audiencia × rendimiento publicitario, suscriptores × ARPU o "
+                 "pedidos × comisión. Enfrenta el coste fijo a la escala que lo reparte y juzga el crecimiento por su economía unitaria: "
+                 "abandono frente a coste de captación, o contribución por pedido."],
             case=dict(name="Netflix", ctx=[
-                "Netflix, el caso del curso para los modelos de negocio digitales (M6), nació en 1997 para alquilar DVD por correo, pasó al streaming en "
-                "2007 y estrenó su primera gran serie propia, House of Cards, en 2013. Hoy emite en casi todos los países y tenía más de 300 millones "
-                "de suscripciones de pago a finales de 2024. Gasta unos 17.000 millones de dólares al año en contenido, de éxitos globales a "
-                "producciones locales como la española La casa de papel, y ha añadido un plan con anuncios (noviembre de 2022), un cargo por las "
-                "cuentas compartidas fuera del hogar (desde 2023) y eventos en directo. Desde 2025 dejó de publicar su número de suscriptores y pidió "
-                "que se la juzgue por ingresos y margen operativo. El caso gira en torno a un modelo de costes fijos: qué le pasa al beneficio cuando "
-                "una factura de contenidos que deja de crecer se reparte entre cada vez más suscriptores. Las cifras de las diapositivas están "
-                "redondeadas a partir de sus informes anuales y son aproximadas."]),
+                "Netflix, el caso del curso para los modelos de negocio digitales (M6), nació en 1997 para alquilar DVD por correo, "
+                "pasó al streaming en 2007 y estrenó su primera gran serie propia, House of Cards, en 2013. Emite en casi todos los "
+                "países y tenía más de 300 millones de suscripciones de pago a finales de 2024. Gasta unos 17.000 millones de dólares "
+                "al año en contenido, de éxitos globales a producciones locales como la española La casa de papel, y ha añadido un plan "
+                "con anuncios (noviembre de 2022), un cargo por las cuentas compartidas fuera del hogar (desde 2023) y eventos en "
+                "directo. Desde 2025 dejó de publicar su número de suscriptores y pidió que se la juzgue por ingresos y margen "
+                "operativo. El caso gira en torno a un modelo de costes fijos: qué le pasa al beneficio cuando una factura de "
+                "contenidos que deja de crecer se reparte entre más suscriptores. Las cifras de las diapositivas están redondeadas y "
+                "son aproximadas."]),
             figs=[
                 dict(case=True, t="Un coste fijo: el contenido de Netflix pasó del 70% al 45% de los ingresos", fig=B.md_scale("es"),
                      cap="Ingresos y gasto en contenido de Netflix en 2019, 2021 y 2024, y lo que suponen por suscriptor (aproximado, redondeado de "
@@ -1306,53 +1246,48 @@ CHAPTERS = [
             cap="El sistema de valor de un fabricante industrial que vende a través de profesionales y su estructura de costes típica por cada 100 € "
                 "de ventas, sin ninguna empresa: el caso de abajo la rellena.",
             pts=[
-                ("Quién compra: el canal elige la marca", "En una cadena B2B2C el cliente final compra confort, seguridad o una factura más baja y "
-                 "confía en un profesional para elegir el equipo. Los distribuidores tienen el stock y dan crédito; los instaladores recomiendan la "
-                 "marca, la instalan y responden por ella cuando falla, así que su confianza decide qué se vende. Esto cambia cómo se aplica cada "
-                 "herramienta del curso: en las cinco fuerzas (3.3.1) el poder del cliente se mide en los distribuidores y los instaladores, en la "
-                 "perspectiva de clientes del cuadro de mando integral (10.7.1) el indicador es su satisfacción, y el presupuesto de marketing va a "
-                 "formación y programas de fidelización de profesionales, no a publicidad para el consumidor."),
-                ("Ingresos: equipos, luego base instalada", "El ingreso empieza con los equipos vendidos a distribuidores e instaladores a un "
-                 "precio que debe dejar margen a cada uno de ellos, de modo que el precio del fabricante se fija hacia atrás, desde el precio instalado "
-                 "que acepta el cliente final. Los recambios, la garantía y el servicio de pago, los contratos de mantenimiento y la formación llegan "
-                 "durante toda la vida de cada equipo y dejan más margen que el propio equipo. Vender servicio sobre la base instalada, lo que suele "
-                 "llamarse servitización, hace los ingresos más estables y ata al instalador a la marca, porque sigue recomendando al fabricante que "
-                 "mejor le atiende."),
-                ("Costes: un comprador de componentes", "Los componentes y materiales comprados se llevan cerca del 55% de las ventas, la "
-                 "mano de obra directa cerca del 10% y la logística y las garantías cerca del 5%, así que alrededor del 70% del coste se mueve con cada "
-                 "equipo; los gastos generales de planta, la I+D y el programa comercial y de instaladores suman cerca de un 20% de coste fijo y dejan un "
-                 "margen próximo al 10%. Con tanto coste variable, el apalancamiento operativo (5.3.1) es moderado, pero el precio se convierte en una "
-                 "palanca peligrosa: cada euro de descuento sale directamente de una contribución de cerca del 30%. Una bajada de precio del 20% deja "
-                 "un tercio de la contribución por equipo, así que el volumen tendría que triplicarse solo para quedarse igual (punto muerto, 5.2.1; "
-                 "ejemplo resuelto 5). Las compras, la utilización de la planta y una gama ajustada son las palancas de coste."),
-                ("KPI: plazo, calidad y la red", "Como la ventaja está en el canal, los indicadores que deciden son los que nota el "
-                 "instalador: plazo de entrega y entregas a tiempo, reclamaciones en garantía por cada 100 equipos, recambios disponibles, el número de "
-                 "instaladores certificados y su fidelidad, junto con el OEE de la planta y el peso de los ingresos de servicio. Una red de instaladores "
-                 "formados, certificados y fieles es valiosa, rara, lenta de imitar y está organizada en torno a la empresa, así que supera la prueba "
-                 "VRIO (4.3.1) donde el producto solo no la superaría. Estos indicadores pertenecen al sistema de control (10.6.1): medir una filial "
-                 "solo por equipos vendidos premia los descuentos y descuida la red que crea el margen."),
-                ("Las fuerzas que aprietan el margen", "Los proveedores son fuertes, porque los compresores y otros componentes clave vienen de unos "
-                 "pocos fabricantes mundiales y son la mayor parte del coste. Los distribuidores están concentrados y negocian, mientras que los "
-                 "instaladores están fragmentados pero deciden la marca. Grandes grupos de países con costes más bajos entran con escala y precios muy "
-                 "por debajo de los fabricantes locales, y la regulación mueve la demanda en los dos sentidos: las subvenciones a los equipos "
-                 "eficientes tiran de ella, y las nuevas normas sobre refrigerantes y eficiencia obligan a rediseñar. La respuesta del curso es la "
-                 "diferenciación (6.1.1) en lo que los rivales no pueden copiar deprisa, la red y el servicio, en lugar de igualar su precio; fuera, "
-                 "esa misma ventaja hay que reconstruirla mercado a mercado (9.2.1, 9.3.1), porque el canal no viaja con el producto."),
+                ("Quién compra: el canal elige la marca", "En una cadena B2B2C el cliente final compra confort, seguridad o una factura más baja y confía en un profesional para "
+                                                          "elegir el equipo. Los distribuidores tienen el stock y dan crédito; los instaladores recomiendan, instalan y responden "
+                                                          "por la marca, así que su confianza decide qué se vende. Por eso el poder del cliente en las cinco fuerzas se mide en "
+                                                          "distribuidores e instaladores, su satisfacción es el indicador de clientes del cuadro de mando integral, y el "
+                                                          "marketing va a formación y fidelización de profesionales."),
+                ("Ingresos: equipos, luego base instalada", "Los equipos se venden a distribuidores e instaladores a un precio que deja margen a cada uno, de modo que el precio "
+                                                            "del fabricante se fija hacia atrás, desde el precio instalado que acepta el cliente final. Recambios, garantía y "
+                                                            "servicio de pago, contratos de mantenimiento y formación llegan durante toda la vida de cada equipo, con más margen. "
+                                                            "Vender servicio sobre la base instalada, la servitización, estabiliza los ingresos y ata al instalador a la marca."),
+                ("Costes: un comprador de componentes", "Los componentes y materiales se llevan cerca del 55% de las ventas, la mano de obra directa cerca del 10% y la "
+                                                        "logística y las garantías cerca del 5%, así que alrededor del 70% del coste se mueve con cada equipo; los gastos "
+                                                        "generales de planta, la I+D y el programa comercial y de instaladores suman cerca de un 20% fijo y dejan un margen "
+                                                        "próximo al 10%. Cada euro de descuento sale directamente de una contribución de cerca del 30%: una bajada de precio "
+                                                        "del 20% deja un tercio de la contribución por equipo, así que el volumen tendría que triplicarse para quedarse igual "
+                                                        "(punto muerto; ejemplo resuelto 5)."),
+                ("KPI: plazo, calidad y la red", "La ventaja está en el canal, así que los indicadores que deciden son los que nota el instalador: plazo y entregas a "
+                                                 "tiempo, reclamaciones en garantía por cada 100 equipos, recambios disponibles, instaladores certificados y su "
+                                                 "fidelidad, más el OEE de la planta y el peso de los ingresos de servicio. Una red de instaladores formados, "
+                                                 "certificados y fieles es valiosa, rara, lenta de imitar y está organizada en torno a la empresa: supera la prueba VRIO "
+                                                 "donde el producto solo no. Medir una filial solo por equipos vendidos premia los descuentos y descuida esa red."),
+                ("Las fuerzas que aprietan el margen", "Los proveedores son fuertes: los compresores y otros componentes clave vienen de unos pocos fabricantes mundiales y "
+                                                       "son la mayor parte del coste. Los distribuidores están concentrados y negocian; los instaladores están fragmentados "
+                                                       "pero deciden la marca. Grupos de países con costes más bajos entran con escala y precios muy inferiores, y la "
+                                                       "regulación mueve la demanda en los dos sentidos: las subvenciones tiran de ella, las nuevas normas de refrigerantes y "
+                                                       "eficiencia obligan a rediseñar. La respuesta es la diferenciación en red y servicio, no igualar el precio; fuera hay "
+                                                       "que reconstruirla mercado a mercado, porque el canal no viaja con el producto."),
             ],
-            how=["En un caso industrial, dibuja el sistema de valor y di quién elige la marca. Después contrasta cualquier movimiento de precio con la "
-                 "estructura de costes (contribución por equipo antes y después, como en el ejemplo resuelto 5), muestra con los KPI del canal dónde "
-                 "está la ventaja y concluye con la estrategia que protege el margen (diferenciación, 6.1.1) y los indicadores que la controlarán "
-                 "(10.6.1, 10.7.1)."],
+            how=["Dibuja el sistema de valor y di quién elige la marca. Contrasta cualquier movimiento de precio con la estructura de "
+                 "costes (contribución por equipo antes y después, como en el ejemplo resuelto 5), muestra con los KPI del canal dónde "
+                 "está la ventaja y concluye con la estrategia que protege el margen (diferenciación) y los indicadores que la "
+                 "controlan."],
             case=dict(name="Termoibérica", ctx=[
-                "Termoibérica es el caso de clase del profesor, una empresa ficticia creada para el curso. Fabrica bombas de calor aerotérmicas y "
-                "equipos de ventilación en Paterna (Valencia) y en 2023 vendió 184 M€ con 920 empleados y un margen operativo del 9,8%, por encima de "
-                "la media del sector europeo. Su ventaja es un producto fiable diseñado para el clima mediterráneo y una red de 1.400 instaladores en "
-                "España y Portugal a los que forma, certifica y fideliza con un programa de puntos: el 92% de sus ventas pasa por estos instaladores y "
-                "por distribuidores profesionales, y el cliente final apenas conoce la marca. Los compresores y los intercambiadores de calor se "
-                "compran a proveedores asiáticos y europeos. Con el 23% del mercado ibérico y grupos japoneses y chinos entrando con precios cerca de "
-                "un 20% más bajos, el consejo decidió crecer en México, Chile y Marruecos, y dos años después las tres operaciones perdían dinero. El "
-                "caso gira en torno a si una ventaja construida en el canal puede llevarse a otros países. El precio y los costes por equipo de la "
-                "segunda diapositiva son los supuestos del ejemplo resuelto 5, no cifras del caso."]),
+                "Termoibérica es un caso de clase ficticio creado para el curso. Fabrica bombas de calor aerotérmicas y equipos de "
+                "ventilación en Paterna (Valencia) y en 2023 vendió 184 M€ con 920 empleados y un margen operativo del 9,8%, por encima "
+                "de la media del sector europeo. Su ventaja es un producto fiable diseñado para el clima mediterráneo y una red de "
+                "1.400 instaladores en España y Portugal a los que forma, certifica y fideliza con un programa de puntos: el 92% de sus "
+                "ventas pasa por estos instaladores y por distribuidores profesionales, y el cliente final apenas conoce la marca. Los "
+                "compresores y los intercambiadores de calor vienen de proveedores asiáticos y europeos. Con el 23% del mercado ibérico "
+                "y grupos japoneses y chinos entrando con precios cerca de un 20% más bajos, el consejo decidió crecer en México, Chile "
+                "y Marruecos, y dos años después las tres operaciones perdían dinero. El caso gira en torno a si una ventaja construida "
+                "en el canal puede llevarse al exterior. El precio y los costes por equipo de la segunda diapositiva son los supuestos "
+                "del ejemplo resuelto 5, no cifras del caso."]),
             figs=[
                 dict(case=True, t="Quién compra: instaladores y distribuidores traen el 92% de las ventas",
                      fig=B.ind_chain("es"),
@@ -1403,55 +1338,54 @@ CHAPTERS = [
             cap="Izquierda: los contratos de un proyecto de edificación; derecha: a dónde va normalmente el precio de una vivienda nueva (aproximado); "
                 "abajo: el marco para los casos del sector público. No aparece ninguna empresa: el caso de abajo rellena el marco.",
             pts=[
-                ("Una cadena de contratos", "Un proyecto de edificación une a empresas que asumen cada una una parte de la obra y una parte del riesgo. "
-                 "La promotora asume el riesgo de mercado, porque compra el suelo años antes de conocer el precio de venta. La constructora asume el "
-                 "riesgo de ejecución con un precio cerrado; los subcontratistas de cada oficio asumen el suyo y suelen cobrar los últimos; arquitectos "
-                 "e ingenieros venden horas y responden del proyecto; los bancos prestan con la garantía de las preventas y del activo; el ayuntamiento "
-                 "marca los tiempos con las licencias. Leer un caso es situar a cada empresa en esta red y preguntar quién absorbe un retraso, un "
-                 "sobrecoste o una caída de precios, porque el margen de cada una debe corresponder al riesgo que asume."),
+                ("Una cadena de contratos", "Un proyecto de edificación une a empresas que asumen cada una una parte de la obra y del riesgo. La promotora asume el "
+                                            "riesgo de mercado, porque compra el suelo años antes de conocer el precio de venta. La constructora asume el riesgo de "
+                                            "ejecución con un precio cerrado; los subcontratistas asumen el suyo y cobran los últimos; arquitectos e ingenieros "
+                                            "venden horas y responden del proyecto; los bancos prestan con la garantía de las preventas y del activo; el "
+                                            "ayuntamiento marca los tiempos con las licencias. En un caso, pregunta quién absorbe un retraso, un sobrecoste o una "
+                                            "caída de precios: cada margen debe corresponder al riesgo asumido."),
                 ("A dónde va el dinero", "En una vivienda nueva, el suelo se lleva cerca del 30% del precio; la construcción, cerca del 45%; los costes "
-                 "indirectos como el proyecto, las licencias y los seguros, cerca del 8%; la financiación y la comercialización, cerca del 5%; y la "
-                 "promotora se queda cerca del 12%. El margen propio de la constructora es un escaso 3–5% de su precio, los arquitectos cobran un 2–10% "
-                 "del coste del proyecto, y los fabricantes de cemento y ladrillo son a menudo monopolios locales porque los materiales pesados no "
-                 "viajan lejos. La promotora gana más porque asume el riesgo del suelo y del mercado, y su resultado se juzga sobre el capital que "
-                 "inmoviliza, con la TIR y el margen sobre coste (5.4.1), mientras las entregas a cuenta y las preventas financian parte de la obra."),
-                ("Precio cerrado: el margen de la obra", "La constructora pacta un precio antes de conocer su coste final, así que cada "
-                 "sobrecoste en materiales, mano de obra, retrasos o errores de proyecto sale de un margen de pocos puntos. Sus fuerzas (3.3.1) son "
-                 "duras: licitaciones públicas decididas sobre todo por precio, clientes poderosos que pagan tarde, proveedores locales de cemento y "
-                 "subcontratistas cualificados escasos. Vive del volumen, de una cartera de pedidos grande y de la caja: los anticipos de los clientes "
-                 "financian la obra, por eso las grandes constructoras operan con mucho apalancamiento financiero y una caída de los pedidos nuevos se "
-                 "convierte pronto en un problema de caja. Los imprevistos en la oferta, las cláusulas de revisión de precios y las uniones temporales "
-                 "para los grandes proyectos (7.4.1) son las formas de repartir el riesgo."),
-                ("Concesiones y ciclo", "Algunas constructoras suben por la cadena. En una concesión, una forma de colaboración público-privada (CPP), la "
-                 "empresa financia y construye un activo como una autopista de peaje y después cobra sus ingresos durante décadas. Su valor es el VAN "
-                 "de esos flujos de caja (5.4.1), grande y estable si el tráfico crece, lo que hace las concesiones mucho más rentables que construir, "
-                 "pero expuestas al riesgo de tráfico, de tipos de interés y regulatorio. Todo el sector se mueve con el ciclo macroeconómico (PESTEL, "
-                 "3.2.1): los tipos de interés fijan el coste de cada hipoteca y de cada préstamo promotor, los auges hacen ganar a todos, las "
-                 "recesiones dejan a las promotoras con caja comprar suelo barato, y un salto en el precio de los materiales puede borrar los contratos "
-                 "a precio cerrado firmados antes."),
-                ("El marco del sector público", "Cuando el cliente es una administración pública, el objetivo no es el beneficio sino un resultado de "
-                 "política pública, como los días de espera, la cobertura o las emisiones, por euro de un presupuesto cerrado. El marco del curso parte "
-                 "del mercado (ciudadanos objetivo, proveedores, comparación con otras regiones), las capacidades (la infraestructura, su capacidad punta "
-                 "y su utilización, y el personal), los incentivos y acciones, y la financiación con su restricción (impuestos, tasas de los usuarios, "
-                 "fondos europeos, deuda). La prestación puede ser directa, mediante una licitación con presupuesto cerrado o pagos por resultados, o "
-                 "mediante una colaboración público-privada. Los objetivos deben ser SMART (2.2.1), el mapa de grupos de interés (2.3.1) muestra quién "
-                 "tiene que estar de acuerdo, y el ejemplo resuelto 6 aplica el marco entero a una lista de espera."),
+                                         "indirectos (proyecto, licencias, seguros), cerca del 8%; la financiación y la comercialización, cerca del 5%; y la "
+                                         "promotora se queda cerca del 12%. El margen de la constructora es un escaso 3–5%, los arquitectos cobran un 2–10% del "
+                                         "coste del proyecto, y los fabricantes de cemento y ladrillo son a menudo monopolios locales porque los materiales "
+                                         "pesados no viajan. La promotora gana más porque asume el riesgo del suelo y del mercado, y se juzga sobre el capital "
+                                         "inmovilizado, con la TIR y el margen sobre coste."),
+                ("Precio cerrado: el margen de la obra", "La constructora pacta un precio antes de conocer su coste final, así que cada sobrecoste en materiales, mano de obra, "
+                                                         "retrasos o errores de proyecto sale de un margen de pocos puntos. Sus fuerzas son duras: licitaciones públicas "
+                                                         "decididas por precio, clientes poderosos que pagan tarde, proveedores locales de cemento, subcontratistas cualificados "
+                                                         "escasos. Vive del volumen, la cartera de pedidos y la caja: los anticipos de los clientes financian la obra, así que "
+                                                         "una caída de los pedidos se convierte pronto en un problema de caja. Imprevistos en la oferta, cláusulas de revisión "
+                                                         "de precios y uniones temporales reparten el riesgo."),
+                ("Concesiones y ciclo", "En una concesión, una forma de colaboración público-privada, la empresa financia y construye un activo como una "
+                                        "autopista de peaje y cobra sus ingresos durante décadas. Su valor es el VAN de esos flujos: mucho más rentable que "
+                                        "construir, pero expuesta al riesgo de tráfico, de tipos de interés y regulatorio. El sector sigue el ciclo "
+                                        "macroeconómico: los tipos fijan el coste de cada hipoteca y préstamo promotor, las recesiones dejan a las promotoras "
+                                        "con caja comprar suelo barato, y un salto en el precio de los materiales puede borrar contratos a precio cerrado "
+                                        "firmados antes."),
+                ("El marco del sector público", "Para una administración pública el objetivo es un resultado de política pública (días de espera, cobertura, emisiones) "
+                                                "por euro de un presupuesto cerrado, no el beneficio. El marco del curso abarca el mercado (ciudadanos objetivo, "
+                                                "proveedores, comparación con otras regiones), las capacidades (infraestructura, capacidad punta y utilización, "
+                                                "personal), los incentivos y acciones, y la financiación con su restricción (impuestos, tasas, fondos europeos, deuda). "
+                                                "La prestación puede ser directa, mediante licitación con presupuesto cerrado o pagos por resultados, o mediante "
+                                                "colaboración público-privada. Los objetivos deben ser SMART; el ejemplo resuelto 6 aplica el marco a una lista de "
+                                                "espera."),
             ],
-            how=["En un caso de construcción, dibuja la red de contratos y di quién asume cada riesgo antes de juzgar ningún margen: la promotora el "
-                 "del suelo y las ventas (TIR, 5.4.1), la constructora el de su precio cerrado (margen, cartera de pedidos, caja), la concesionaria el "
-                 "del tráfico. En un caso público, escribe objetivo → restricción de financiación → prestación → resultado por euro, y haz que cada "
-                 "propuesta diga de dónde sale el dinero."],
+            how=["Dibuja la red de contratos y di quién asume cada riesgo antes de juzgar ningún margen: la promotora el del suelo y las "
+                 "ventas (TIR), la constructora el de su precio cerrado (margen, cartera de pedidos, caja), la concesionaria el del "
+                 "tráfico. En un caso público, escribe objetivo → restricción de financiación → prestación → resultado por euro, y di de "
+                 "dónde sale el dinero."],
             case=dict(name="Ferrovial", ctx=[
-                "Ferrovial es un grupo de infraestructuras de origen español que construye y gestiona autopistas, aeropuertos y otras infraestructuras "
-                "en Europa y Norteamérica. Su negocio de construcción, que incluye Budimex en Polonia y Webber en Texas, aporta la mayor parte de los "
-                "ingresos del grupo con márgenes de pocos puntos. La mayor parte de su valor está en concesiones de autopistas de peaje que financió, "
-                "construyó y explota durante décadas: la 407 ETR, una autopista de peaje electrónico al norte de Toronto arrendada por 99 años desde "
-                "1999, en la que tiene una participación de más del 40%, y carriles de peaje dinámico en Texas, Virginia y Carolina del Norte cuyas "
-                "tarifas suben con la congestión. En 2024 vendió la mayor parte de su participación en el aeropuerto de Heathrow, en 2023 trasladó su "
-                "sede social a los Países Bajos y en 2024 empezó a cotizar en Nueva York, cerca de donde están la mayoría de sus autopistas. El caso "
-                "gira en torno a dónde está el beneficio en la cadena de la construcción: en quien construye y asume el riesgo de ejecución por un "
-                "margen escaso, o en el dueño del activo que cobra sus flujos de caja durante décadas. Los repartos, márgenes y flujos de las "
-                "diapositivas son aproximados o ilustrativos."]),
+                "Ferrovial es un grupo de infraestructuras de origen español que construye y gestiona autopistas, aeropuertos y otras "
+                "infraestructuras en Europa y Norteamérica. Su negocio de construcción, que incluye Budimex en Polonia y Webber en "
+                "Texas, aporta la mayor parte de sus ingresos con márgenes de pocos puntos. La mayor parte de su valor está en "
+                "concesiones de autopistas de peaje que financió, construyó y explota durante décadas: la 407 ETR, una autopista de "
+                "peaje electrónico al norte de Toronto arrendada por 99 años desde 1999, en la que tiene más del 40%, y carriles de "
+                "peaje dinámico en Texas, Virginia y Carolina del Norte cuyas tarifas suben con la congestión. En 2024 vendió la mayor "
+                "parte de su participación en Heathrow, en 2023 trasladó su sede social a los Países Bajos y en 2024 empezó a cotizar "
+                "en Nueva York, cerca de la mayoría de sus autopistas. El caso gira en torno a dónde está el beneficio en la cadena de "
+                "la construcción: en quien construye y asume el riesgo de ejecución por un margen escaso, o en el dueño del activo que "
+                "cobra flujos de caja durante décadas. Los repartos, márgenes y flujos de las diapositivas son aproximados o "
+                "ilustrativos."]),
             figs=[
                 dict(case=True, t="A dónde va el dinero: más de la mitad del beneficio sale de los peajes",
                      fig=B.con_pool("es"),

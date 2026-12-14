@@ -330,39 +330,32 @@ CHAPTERS = [
             side=["La matriz cruza la fuente de la ventaja con cuánto mercado atiende la empresa; las barras muestran que ambas vías actúan sobre margen = precio − coste unitario."],
             cap="Las estrategias genéricas de Porter y las dos palancas del margen sobre las que actúan, sin cifras: el caso de abajo les pone números.",
             pts=[
-                ("Por qué solo hay dos palancas", "El margen de cada unidad es su precio menos su coste unitario, así que una empresa solo puede ganar "
-                 "más que sus rivales con un coste más bajo o cobrando un precio más alto. Todo lo demás en esta unidad sirve para construir una de esas "
-                 "dos diferencias (la cadena de valor, 6.2.1) o para protegerla (las cinco fuerzas, 6.3.1). Además, la diferencia debe durar: una ventaja "
-                 "que los rivales copian en un año es una salida adelantada, no una ventaja."),
-                ("Liderazgo en costes", "El líder en costes busca ser el productor de menor coste de todo el sector y cobrar un precio cercano a la media, "
-                 "de modo que su diferencia de coste se convierte en más margen, y en una guerra de precios puede bajar más que nadie y seguir ganando "
-                 "dinero. El coste bajo sale de la escala, de la curva de experiencia y de procesos sin nada que el cliente medio no valore, y por eso esta "
-                 "estrategia persigue cuota y productos estándar. Su límite es el producto: el cliente tiene que seguir viéndolo comparable, o el líder "
-                 "tendrá que hacer descuentos hasta perder su ventaja de coste."),
+                ("Por qué solo hay dos palancas", "El margen de cada unidad es su precio menos su coste unitario, así que una empresa solo gana más que sus rivales con "
+                                                  "un coste más bajo o un precio más alto. Una diferencia que los rivales copian en un año es una salida adelantada, no "
+                                                  "una ventaja."),
+                ("Liderazgo en costes", "El líder en costes busca ser el productor de menor coste de todo el sector a un precio cercano a la media, así que su "
+                                        "diferencia se convierte en margen y gana las guerras de precios. Su coste sale de la escala, la curva de experiencia y "
+                                        "procesos sin adornos, y por eso persigue cuota y productos estándar."),
                 ("Diferenciación", "El diferenciador ofrece algo que los clientes de todo el mercado valoran y no encuentran en otro sitio, y cobra un "
-                 "sobreprecio por ello. La singularidad siempre cuesta algo, mejores insumos, servicio, marca, así que la prueba no es que el precio sea alto "
-                 "sino que el sobreprecio supere el coste extra de ser único. Como los clientes fieles tienen menos alternativas reales, la diferenciación "
-                 "también suaviza la rivalidad y el poder del cliente: así protege el margen."),
-                ("Enfoque en costes y enfoque en diferenciación", "El enfoque aplica una de las dos lógicas a un solo segmento, nicho o región que los rivales generalistas atienden mal, porque "
-                 "su oferta está pensada para el cliente medio. No es una tercera fuente de beneficio: dentro del nicho la empresa sigue necesitando un "
-                 "coste más bajo (enfoque en costes) o una singularidad por la que valga la pena pagar (enfoque en diferenciación). Su fuerza es el ajuste "
-                 "con un segmento y su debilidad, el tamaño: si el nicho se reduce o un rival generalista se adapta a él, la ventaja desaparece."),
-                ("Atrapado a mitad de camino", "La empresa que intenta ser barata y especial a la vez sin liderar ninguna de las dos acaba con un precio "
-                 "medio y un coste por encima de la media: el menor margen del sector y ninguna defensa cuando bajan los precios. La curva en U de Porter "
-                 "(el dibujo pequeño de este capítulo) muestra una rentabilidad alta en los dos extremos y la más baja en medio. La salida es elegir, bajar "
-                 "el coste al nivel del líder o invertir en una singularidad que el cliente pague, y el curso insiste en hacerlo."),
+                                   "sobreprecio. El sobreprecio debe superar el coste extra de ser único. Los clientes fieles suavizan la rivalidad y el "
+                                   "poder del cliente."),
+                ("Enfoque en costes y enfoque en diferenciación", "El enfoque aplica una de las dos lógicas a un solo segmento, nicho o región que los rivales generalistas atienden mal: "
+                                                                  "enfoque en costes o en diferenciación. No es una tercera fuente de beneficio. Su debilidad es el tamaño: si el nicho "
+                                                                  "se reduce o un rival generalista se adapta, la ventaja desaparece."),
+                ("Atrapado a mitad de camino", "La empresa que intenta ser barata y especial sin liderar ninguna de las dos acaba con un precio medio y un coste por "
+                                               "encima de la media. La curva en U de Porter muestra una rentabilidad alta en los dos extremos y la más baja en medio. "
+                                               "La salida es elegir."),
             ],
-            how=["Para usar el marco en un caso, nombra la estrategia y demuéstrala con las dos comparaciones en las que se apoya: el precio de la empresa "
-                 "frente al de sus rivales y su coste unitario frente al de ellos. Después localiza en la cadena de valor dónde se construye la diferencia "
-                 "(6.2.1) y comprueba si resiste las cinco fuerzas (6.3.1)."],
+            how=["Nombra la estrategia y demuéstrala con el precio y el coste unitario frente a los rivales. Después localiza en la "
+                 "cadena de valor dónde se construye la diferencia y comprueba si resiste las cinco fuerzas."],
             case=dict(name="Starbucks", ctx=[
-                "Starbucks vende el café como una experiencia: la cafetería como “tercer lugar” entre la casa y el trabajo, granos de arábica que tuesta "
-                "ella misma, bebidas preparadas al momento por baristas formados, tiendas propias en zonas de paso y una app de fidelización. Sus rivales "
-                "ocupan las otras casillas de la matriz de Porter: McDonald's llevó el espresso a precios de comida rápida con McCafé, los supermercados "
-                "venden cápsulas para casa y los tostadores de especialidad atienden a los entendidos. El caso gira en torno a una pregunta: ¿seguirán los "
-                "clientes pagando el sobreprecio? Starbucks respondió a McCafé sin bajar sus precios: vendió una segunda marca más barata, Seattle's Best, a "
-                "través de Burger King y Subway, y en 2008 cerró sus tiendas de EE. UU. una tarde para volver a formar a sus baristas. Los euros por taza de "
-                "las diapositivas son ilustrativos, elegidos para que se vea cada punto de la teoría."]),
+                "Starbucks vende el café como una experiencia: la cafetería como “tercer lugar” entre la casa y el trabajo, arábica que "
+                "tuesta ella misma, bebidas preparadas al momento por baristas formados, tiendas propias en zonas de paso y una app de "
+                "fidelización. Sus rivales ocupan las otras casillas de la matriz de Porter: McDonald's llevó el espresso a precios de "
+                "comida rápida con McCafé, los supermercados venden cápsulas y los tostadores de especialidad atienden a los "
+                "entendidos. Starbucks respondió a McCafé sin bajar precios: vendió una segunda marca más barata, Seattle's Best, a "
+                "través de Burger King y Subway, y en 2008 cerró sus tiendas de EE. UU. una tarde para volver a formar a sus baristas. "
+                "Los euros por taza son ilustrativos."]),
             figs=[
                 dict(case=True, t="Estrategias genéricas: Starbucks es el diferenciador amplio del café", fig=B.ex_tree("es"),
                      cap="Dos preguntas, la fuente de la ventaja y después el ámbito, sitúan a cada competidor del mercado del café; posiciones leídas del caso, no cuotas de mercado.",
@@ -405,56 +398,40 @@ CHAPTERS = [
                   "diferenciador. La empresa elige columna a columna."],
             cap="La cadena de valor de Porter con los dos tipos de inductor en cada actividad primaria y en las de apoyo, dibujada sin ninguna empresa.",
             pts=[
-                ("La cadena localiza la ventaja", "La estrategia genérica (6.1.1) nombra la diferencia que busca la empresa, un coste más bajo o un "
-                 "precio más alto; la cadena de valor (4.2.1) muestra dónde se construye esa diferencia. Cada una de las cinco actividades primarias y "
-                 "de las cuatro de apoyo tiene un coste y puede añadir algo que el cliente valora, y el margen es lo que paga el cliente menos el coste "
-                 "de todas ellas. Una diferencia de coste o un sobreprecio es, por tanto, la suma de muchas diferencias pequeñas, actividad a actividad, "
-                 "y así es como se demuestra una ventaja en lugar de afirmarla. También explica por qué una ventaja bien construida es difícil de "
-                 "copiar: el rival tiene que igualar un sistema de actividades que encajan entre sí, no un truco aislado (VRIO, 4.3.1)."),
-                ("Inductores de coste", "Un inductor de coste es un factor estructural que fija el coste de una actividad: la escala, que reparte los "
-                 "costes fijos y compra en mejores condiciones; la utilización de la capacidad; la ubicación, cerca de insumos baratos o en una red "
-                 "densa; el diseño del producto y del proceso, con menos piezas, pasos y opciones; y una estructura ligera. El líder en costes gestiona "
-                 "cada actividad con estos inductores, y por eso acepta una oferta más estrecha y estándar: cada opción que elimina es un coste que deja "
-                 "de soportar. Un inductor solo crea ventaja si los rivales no pueden alcanzarlo con la misma facilidad; un poder de compra que tiene "
-                 "cualquier rival grande es paridad, no liderazgo."),
-                ("La curva de experiencia", "El inductor de coste más fuerte en muchos sectores es el aprendizaje: trabajadores, procesos y "
-                 "proveedores mejoran con la producción acumulada. En una curva del 80%, cada duplicación del volumen acumulado baja el coste unitario "
-                 "un 20%, de modo que 100 € con 1.000 unidades pasan a 80 € con 2.000, 64 € con 4.000 y 51 € con 8.000. La empresa con más volumen "
-                 "acumulado tiene el coste más bajo; por eso los líderes en costes persiguen la cuota y por eso la matriz BCG (4.5.1) usa la cuota "
-                 "relativa como aproximación del coste relativo. La curva deja de proteger cuando cambia la tecnología, porque el proceso nuevo empieza "
-                 "su propia curva y la experiencia antigua vale poco, y cuando la carrera por el volumen vuelve a la empresa demasiado rígida para "
-                 "seguir a la demanda."),
-                ("Inductores de singularidad", "Un inductor de singularidad es lo que hace que una actividad valga más para el cliente: mejores "
-                 "insumos, menos defectos, funciones que el rival no tiene, imagen, la ubicación adecuada, un servicio más rápido o más personal. Junto "
-                 "con la eficiencia, el lado del coste, forman los cuatro pilares de la ventaja: eficiencia, calidad, innovación y respuesta al cliente. Un "
-                 "diferenciador gasta en los inductores que el cliente ve y está dispuesto a pagar, y la prueba es la de 6.1.1: el sobreprecio que "
-                 "consiguen debe superar lo que cuestan. La singularidad construida en varias actividades que se refuerzan entre sí dura más que una "
-                 "sola función, que un rival puede copiar en una temporada."),
-                ("Interrelaciones y renuncias", "Las actividades están interrelacionadas: una decisión en una cambia el coste o el valor de otra, y "
-                 "una misma actividad puede gestionarse para el bajo coste o para la singularidad, pero rara vez para las dos cosas. Por eso un "
-                 "diferenciador sigue controlando el coste, pero solo en las actividades que el cliente no nota, y por eso un líder en costes no puede "
-                 "bajar la calidad por debajo de lo que el cliente acepta como comparable. El movimiento peligroso es un ahorro en una actividad "
-                 "visible: baja el coste unitario, pero quita parte de lo que justificaba el sobreprecio. Hay que evaluarlo como una subida de precio, "
-                 "frente a la parte de los clientes que la empresa puede permitirse perder (punto muerto, 5.2.1)."),
-                ("Palancas digitales", "La tecnología digital añade palancas a las tres estrategias. En coste, reduce los costes de transacción, con "
-                 "pedidos y pagos que no necesitan personal, y elimina intermediarios. En diferenciación, permite la personalización masiva y ofertas "
-                 "personales basadas en los datos del cliente. En enfoque, permite a una empresa pequeña llegar online a un nicho disperso y responderle "
-                 "deprisa. Como cualquier rival puede comprar las mismas herramientas, una palanca digital rara vez crea ventaja por sí sola: la crea "
-                 "cuando refuerza las actividades en las que ya se apoya la estrategia, y puede erosionarla cuando su rapidez desplaza la experiencia "
-                 "por la que pagaba el cliente."),
+                ("La cadena localiza la ventaja", "La cadena de valor muestra dónde se construye la diferencia: cada una de las cinco actividades primarias y las cuatro "
+                                                  "de apoyo tiene un coste y puede añadir valor, y el margen es lo que paga el cliente menos todas ellas. Una ventaja es "
+                                                  "la suma de muchas diferencias pequeñas, y por eso es difícil de copiar: el rival tiene que igualar un sistema entero "
+                                                  "de actividades que encajan."),
+                ("Inductores de coste", "Un inductor de coste es un factor estructural que fija el coste de una actividad: escala, utilización de la capacidad, "
+                                        "ubicación, diseño del producto y del proceso, y estructura ligera. El líder en costes gestiona cada actividad con "
+                                        "ellos y acepta una oferta más estrecha. Un inductor que tiene cualquier rival grande es paridad, no liderazgo."),
+                ("La curva de experiencia", "El inductor de coste más fuerte suele ser el aprendizaje. En una curva del 80%, cada duplicación del volumen acumulado "
+                                            "baja el coste unitario un 20%: 100 € con 1.000 unidades pasan a 80 € con 2.000, 64 € con 4.000 y 51 € con 8.000. Por "
+                                            "eso los líderes en costes persiguen la cuota y la matriz BCG usa la cuota relativa como aproximación del coste "
+                                            "relativo. Una tecnología nueva empieza otra curva."),
+                ("Inductores de singularidad", "Un inductor de singularidad hace que una actividad valga más para el cliente: insumos, menos defectos, funciones, "
+                                               "imagen, ubicación, servicio. Junto con la eficiencia, forman los cuatro pilares de la ventaja: eficiencia, calidad, "
+                                               "innovación y respuesta al cliente. La singularidad repartida en actividades que se refuerzan dura más que una sola "
+                                               "función, que un rival copia en una temporada."),
+                ("Interrelaciones y renuncias", "Las actividades están interrelacionadas, y una se gestiona para el bajo coste o para la singularidad, pero rara vez "
+                                                "para las dos. Un diferenciador controla el coste solo donde el cliente no lo nota. Un ahorro en una actividad visible "
+                                                "quita parte de lo que justificaba el sobreprecio, así que se evalúa como una subida de precio frente a la parte de "
+                                                "clientes que la empresa puede permitirse perder (punto muerto)."),
+                ("Palancas digitales", "La tecnología digital añade palancas: menores costes de transacción y sin intermediarios, personalización masiva con "
+                                       "datos del cliente, alcance a un nicho disperso. Cualquier rival puede comprar las mismas herramientas, así que una "
+                                       "palanca crea ventaja solo si refuerza aquello en lo que ya se apoya la estrategia."),
             ],
-            how=["En la respuesta a un caso no hay que recitar las nueve actividades. Se parte de la estrategia nombrada en 6.1.1 y se toman las tres "
-                 "o cuatro actividades en las que el caso da evidencia: se dice si la empresa baja ahí el coste o añade singularidad, con el hecho que "
-                 "lo demuestra. Después se busca una interrelación, un ahorro que toca lo que el cliente ve, y se pone a prueba con cifras."],
+            how=["No recites las nueve actividades. Toma las tres o cuatro con evidencia en el caso, di si la empresa baja ahí el coste "
+                 "o añade singularidad, y comprueba con cifras cualquier ahorro que toque lo que el cliente ve."],
             case=dict(name="Starbucks", ctx=[
-                "El sobreprecio de Starbucks no es una sola característica, sino una cadena de decisiones. Compra solo café arábica con sus propias "
-                "normas de compra ética, lo tuesta en sus propias plantas, hace que baristas formados preparen cada bebida al momento, gestiona ella "
-                "misma la mayoría de sus tiendas de EE. UU. en lugar de franquiciarlas e, históricamente, ha gastado poco en publicidad: la marca la "
-                "llevan las tiendas, los vasos y, más tarde, su app Rewards. Todo eso cuesta dinero, así que el resto de la cadena tiene que "
-                "gestionarse para el coste. En febrero de 2007 Howard Schultz avisó en un memorando interno de que algunas medidas de eficiencia, como "
-                "las cafeteras automáticas que tapaban al barista y las bolsas selladas que dejaban la tienda sin aroma a café, estaban convirtiendo la "
-                "experiencia en un producto básico; un año después, de vuelta como consejero delegado, cerró las tiendas de EE. UU. tres horas para "
-                "volver a formar a los baristas. Los euros por taza son ilustrativos y los mismos que en 6.1.1."]),
+                "El sobreprecio de Starbucks es una cadena de decisiones: solo arábica con sus propias normas de compra ética, tostado "
+                "en sus plantas, bebidas preparadas al momento por baristas formados, la mayoría de sus tiendas de EE. UU. gestionadas "
+                "por ella y no franquiciadas, y poca publicidad, de modo que la marca la llevan las tiendas, los vasos y, más tarde, la "
+                "app Rewards. Todo eso cuesta dinero, así que el resto de la cadena debe gestionarse para el coste. En febrero de 2007 "
+                "Howard Schultz avisó en un memorando interno de que medidas de eficiencia, como las cafeteras automáticas que tapaban "
+                "al barista y las bolsas selladas que dejaban la tienda sin aroma, convertían la experiencia en un producto básico; un "
+                "año después, de vuelta como consejero delegado, cerró las tiendas de EE. UU. tres horas para volver a formar a los "
+                "baristas. Los euros por taza son ilustrativos."]),
             figs=[
                 dict(t="El cálculo: la curva de experiencia del 80%", fig=calc_experience(),
                      cap="Nuestra empresa con 10.000 unidades y un rival con 40.000 en la misma curva del 80% (ejemplo resuelto 3): cada duplicación de la producción baja el coste unitario un 20%.",
@@ -500,44 +477,37 @@ CHAPTERS = [
             cap="Cómo defienden el margen el liderazgo en costes, la diferenciación y el enfoque frente a cada fuerza (celdas blancas), y sus riesgos "
                 "típicos (fila roja).",
             pts=[
-                ("Liderazgo en costes: defensa por precio", "El líder en costes puede fijar su precio en un nivel en el que los rivales dejan "
-                 "de ganar dinero y él sigue teniendo margen, así que una guerra de precios hace daño primero a los demás. Los clientes solo pueden "
-                 "bajar su precio hasta el coste del siguiente rival más eficiente, lo que deja intacta su ventaja; la escala y la experiencia son una "
-                 "barrera de coste que los entrantes deben superar antes de ganar nada; y un coste bajo deja margen para absorber una subida de los "
-                 "insumos. Los sustitutivos atraen menos porque su precio ya es bajo. Todas estas defensas duran exactamente lo que dure la diferencia de coste."),
-                ("Diferenciación: defensa por fidelidad", "Los clientes que valoran algo único tienen menos alternativas reales y comparan "
-                 "menos los precios, lo que suaviza a la vez la rivalidad y el poder del cliente. La fidelidad a la marca es una barrera que los "
-                 "entrantes tienen que pagar para superar, y el margen más alto deja espacio para absorber una subida de un proveedor o para "
-                 "trasladarla al precio. La defensa vive en la percepción del cliente: solo aguanta mientras el cliente ve la diferencia, y por eso un "
-                 "diferenciador atacado defiende la experiencia en lugar de bajar el precio."),
-                ("Enfoque: defensa por ajuste", "Una empresa enfocada atiende a un segmento mejor que los rivales generalistas porque toda su "
-                 "cadena de valor está pensada para ese cliente. Dentro del nicho toma prestada una de las dos defensas, un coste más bajo o una "
-                 "singularidad que el segmento paga, y su conocimiento especializado disuade a los entrantes. Su punto débil es el tamaño: con poco "
-                 "volumen compra peor a los proveedores, así que el margen tiene que salir del ajuste, no de la escala."),
-                ("Riesgos del liderazgo en costes", "La ventaja en costes fracasa de formas típicas: los rivales copian el proceso o alcanzan la misma "
-                 "escala; se encarece el insumo del que depende, como la energía o la mano de obra de un país; una tecnología nueva empieza otra curva "
-                 "de experiencia y deja sin valor la anterior; y la obsesión por el volumen y los productos estándar vuelve a la empresa demasiado "
-                 "rígida para ver que el cliente ya quiere otra cosa. Una ventaja basada en un único insumo barato es la más frágil de todas."),
-                ("Riesgos de la diferenciación", "La singularidad fracasa cuando el cliente deja de valorarla o recibe más de la que quiere, cuando el "
-                 "sobreprecio crece más que la diferencia que percibe (una recesión lo hace de golpe), cuando los rivales copian lo visible a un precio "
-                 "menor, y cuando las extensiones de línea o el crecimiento rápido diluyen la marca. La imitación y los sustitutivos suelen romper "
-                 "primero la defensa, porque dan al cliente casi todo el valor por menos dinero. Entonces falla la prueba de 6.1.1: el sobreprecio cae "
-                 "por debajo del coste extra de la singularidad y el diferenciador gana menos por unidad que el líder en costes."),
-                ("Riesgos del enfoque", "Una empresa enfocada pierde cuando su ventaja en coste se erosiona porque el segmento es demasiado pequeño para "
-                 "dar escala, cuando los rivales generalistas adaptan su oferta al nicho, cuando nuevos entrantes enfocados lo dividen aún más o cuando "
-                 "el propio nicho se reduce. Su defensa es más estrecha que la de una estrategia amplia y hay que renovarla a medida que cambia el segmento."),
+                ("Liderazgo en costes: defensa por precio", "El líder en costes puede fijar un precio al que los rivales pierden dinero y él sigue teniendo margen. Los clientes "
+                                                            "solo pueden bajar su precio hasta el coste del siguiente rival, la escala es una barrera para los entrantes, el coste "
+                                                            "bajo absorbe subidas de insumos y los sustitutivos atraen menos. Cada defensa dura lo que dure la diferencia de coste."),
+                ("Diferenciación: defensa por fidelidad", "Los clientes que valoran algo único tienen menos alternativas y comparan menos los precios, lo que suaviza la "
+                                                          "rivalidad y el poder del cliente. La fidelidad a la marca es una barrera para los entrantes, y el margen absorbe la "
+                                                          "subida de un proveedor. La defensa vive en la percepción del cliente, y por eso un diferenciador atacado defiende la "
+                                                          "experiencia en lugar de bajar el precio."),
+                ("Enfoque: defensa por ajuste", "Una empresa enfocada atiende a un segmento mejor que los generalistas porque toda su cadena de valor está pensada para "
+                                                "ese cliente, y su conocimiento especializado disuade a los entrantes. Su punto débil es el tamaño: con poco volumen "
+                                                "compra peor."),
+                ("Riesgos del liderazgo en costes", "La ventaja en costes fracasa cuando los rivales copian el proceso o alcanzan la misma escala, cuando se encarece su "
+                                                    "insumo clave, cuando una tecnología nueva empieza otra curva de experiencia y cuando la obsesión por el volumen vuelve "
+                                                    "a la empresa demasiado rígida para ver que el cliente quiere otra cosa. Una ventaja basada en un único insumo barato "
+                                                    "es la más frágil."),
+                ("Riesgos de la diferenciación", "La singularidad fracasa cuando el cliente deja de valorarla, cuando el sobreprecio crece más que la diferencia "
+                                                 "percibida (una recesión lo hace de golpe), cuando los rivales copian lo visible más barato y cuando las extensiones de "
+                                                 "línea o el crecimiento rápido diluyen la marca. La imitación y los sustitutivos suelen romper primero la defensa."),
+                ("Riesgos del enfoque", "Una empresa enfocada pierde cuando su segmento es demasiado pequeño para dar escala, cuando los generalistas se "
+                                        "adaptan al nicho, cuando nuevos entrantes dividen el segmento o cuando el nicho se reduce. Su defensa es más estrecha "
+                                        "y hay que renovarla."),
             ],
-            how=["En un caso, se toma la estrategia nombrada en 6.1.1 y se escribe una frase por fuerza: ¿la contiene la estrategia, y con qué hecho? "
-                 "Después se nombra el riesgo principal, la fuerza con más probabilidades de romper la defensa, y se le pone una cifra: cuánto margen "
-                 "se pierde si esa fuerza aprieta."],
+            how=["Escribe una frase por fuerza: ¿la contiene la estrategia, y con qué hecho? Después nombra la fuerza con más "
+                 "probabilidades de romper la defensa y ponle una cifra al margen que se pierde."],
             case=dict(name="Starbucks", ctx=[
-                "Todas las fuerzas han puesto a prueba la diferenciación de Starbucks. Los rivales copiaron el producto central: Dunkin' añadió bebidas "
-                "de espresso en los años 2000 y McDonald's extendió las bebidas de espresso de McCafé por todo EE. UU. en 2008 y 2009, a precios más "
-                "bajos. Los sustitutivos crecieron en casa con las máquinas de cápsulas, y Starbucks respondió vendiendo su propio café para casa: el "
-                "soluble VIA desde 2009 y las cápsulas K-Cup desde 2011. La recesión de 2008 hizo además que el sobreprecio pareciera excesivo, justo "
-                "cuando el crecimiento rápido había estirado la marca. Los entrantes, los clientes y los proveedores, en cambio, rara vez la han "
-                "apretado: la marca y la red de tiendas son difíciles de igualar, millones de clientes individuales tienen poco poder y el margen "
-                "absorbe las subidas del precio del arábica. Los euros por taza son ilustrativos y los mismos que en 6.1.1."]),
+                "Todas las fuerzas han puesto a prueba la diferenciación de Starbucks. Los rivales copiaron el producto central: "
+                "Dunkin' añadió bebidas de espresso en los años 2000 y McDonald's extendió McCafé por todo EE. UU. en 2008 y 2009, a "
+                "precios más bajos. Los sustitutivos crecieron en casa con las máquinas de cápsulas, y Starbucks respondió con el "
+                "soluble VIA desde 2009 y las cápsulas K-Cup desde 2011. La recesión de 2008 hizo que el sobreprecio pareciera "
+                "excesivo, justo cuando el crecimiento rápido había estirado la marca. Los entrantes, los clientes y los proveedores "
+                "rara vez la han apretado: la marca y la red de tiendas son difíciles de igualar, millones de clientes tienen poco "
+                "poder y el margen absorbe las subidas del arábica. Los euros por taza son ilustrativos."]),
             figs=[
                 dict(case=True, t="Diferenciación: defensa por fidelidad; rivales y sustitutivos la atraviesan",
                      fig=B.ex_pressure("es"),
@@ -579,42 +549,37 @@ CHAPTERS = [
             cap="El reloj estratégico: el precio en el eje horizontal y el valor añadido percibido en el vertical; el cuarto sombreado reúne las "
                 "rutas que suelen fracasar.",
             pts=[
-                ("Dos ejes, juzgados por el cliente", "El reloj mide el precio y el valor añadido percibido en relación con la media del mercado, tal "
-                 "como los ve el cliente. El valor percibido es lo que el cliente cree que recibe, calidad, imagen, servicio, comodidad, y puede ser "
-                 "distinto de la calidad real o del coste de ofrecerlo. Una ruta es una dirección de movimiento desde la media, y una posición solo dura "
-                 "mientras los rivales no se mueven: cuando se mueven, la media se mueve con ellos."),
-                ("Rutas de precio (1 y 2)", "La ruta 1, sin adornos, ofrece un producto básico al precio más bajo a los clientes que deciden solo por "
-                 "precio; la ruta 2 ofrece más o menos el mismo valor percibido que los rivales a un precio menor. Las dos necesitan una estructura de "
-                 "costes que pague el precio bajo, así que se apoyan en el liderazgo en costes (6.1.1): una empresa en la ruta 2 sin el coste más bajo "
-                 "empieza una guerra de precios que no puede ganar, porque los rivales pueden seguirla y nada en el valor retiene al cliente."),
-                ("La ruta híbrida (3)", "La ruta 3 ofrece más valor percibido a menor precio, la combinación contra la que advertía Porter. Funciona "
-                 "cuando el modelo de negocio da las dos cosas a la vez, de modo que el coste bajo y el valor extra salen de las mismas decisiones: por "
-                 "ejemplo, el cliente hace parte del trabajo, o la escala se concentra en las pocas cosas que el cliente más valora. Es la ruta de los "
-                 "aspirantes que más deprisa ganan cuota y la más difícil de contestar para los establecidos."),
-                ("Rutas de diferenciación (4 y 5)", "La ruta 4 ofrece más valor percibido a un precio igual o mayor al mercado amplio; la ruta 5 "
-                 "ofrece mucho más valor a un segmento con un sobreprecio claro, el enfoque en diferenciación de 6.1.1. Las dos funcionan solo mientras "
-                 "la diferencia de valor que percibe el cliente sea al menos tan grande como la diferencia de precio. La empresa tiene que renovar lo "
-                 "que la hace distinta: si los rivales lo copian, o ella misma lo diluye, se desliza hacia la ruta 6 sin tocar su precio."),
-                ("Rutas de fracaso (6, 7 y 8)", "La ruta 6 sube el precio sin más valor, y solo funciona si los rivales también suben; la ruta 7 sube "
-                 "el precio y baja el valor, algo que solo aguanta un monopolio; la ruta 8 recorta el valor al mismo precio y pierde cuota en cuanto el "
-                 "cliente lo nota. Las empresas rara vez eligen estas rutas: caen en ellas cuando su valor percibido se queda atrás, por imitación, por "
-                 "una marca diluida o por descuidar la calidad, y por eso el reloj se lee a lo largo del tiempo, no una sola vez."),
-                ("Relación valor-precio", "Para situar a las empresas con cifras se construyen índices con la media del mercado en 100, tanto para el "
-                 "precio como para el valor percibido, y se divide el valor entre el precio. Por encima de 1, el cliente recibe más de lo que paga y la "
-                 "empresa debería ganar cuota; por debajo de 1, está en la zona de fracaso o cerca de ella. El cociente une el reloj con la prueba de "
-                 "Porter: el índice de precio de un diferenciador puede estar muy por encima de 100 siempre que su índice de valor esté aún más arriba."),
+                ("Dos ejes, juzgados por el cliente", "El reloj mide el precio y el valor añadido percibido en relación con la media del mercado, tal como los ve el cliente. "
+                                                      "El valor percibido (calidad, imagen, servicio) puede ser distinto de la calidad real o del coste. Una ruta es un "
+                                                      "movimiento desde la media, y una posición solo dura mientras los rivales no se mueven."),
+                ("Rutas de precio (1 y 2)", "La ruta 1, sin adornos, ofrece un producto básico al precio más bajo a los clientes que deciden solo por precio; la "
+                                            "ruta 2 ofrece más o menos el mismo valor percibido a un precio menor. Las dos se apoyan en el liderazgo en costes: la "
+                                            "ruta 2 sin el coste más bajo empieza una guerra de precios que no puede ganar."),
+                ("La ruta híbrida (3)", "La ruta 3 ofrece más valor percibido a menor precio, la combinación contra la que advertía Porter. Funciona cuando el "
+                                        "modelo de negocio da las dos cosas con las mismas decisiones, por ejemplo si el cliente hace parte del trabajo. Es la "
+                                        "ruta de los aspirantes que más deprisa ganan cuota y la más difícil de contestar para los establecidos."),
+                ("Rutas de diferenciación (4 y 5)", "La ruta 4 ofrece más valor percibido a un precio igual o mayor al mercado amplio; la ruta 5 ofrece mucho más valor a "
+                                                    "un segmento con un sobreprecio claro, el enfoque en diferenciación. Las dos funcionan solo mientras la diferencia de "
+                                                    "valor sea al menos tan grande como la de precio; si la diferencia se copia o se diluye, la empresa se desliza hacia la "
+                                                    "ruta 6."),
+                ("Rutas de fracaso (6, 7 y 8)", "La ruta 6 sube el precio sin más valor, y solo funciona si los rivales también suben; la ruta 7 sube el precio y baja "
+                                                "el valor, algo que solo aguanta un monopolio; la ruta 8 recorta el valor al mismo precio y pierde cuota en cuanto el "
+                                                "cliente lo nota. Las empresas caen en ellas cuando su valor percibido se queda atrás."),
+                ("Relación valor-precio", "Para situar a las empresas con cifras, se indexan precio y valor percibido con la media del mercado en 100 y se divide "
+                                          "el valor entre el precio. Por encima de 1 la empresa debería ganar cuota; por debajo de 1 está en la zona de fracaso o "
+                                          "cerca de ella. El índice de precio de un diferenciador puede estar muy por encima de 100 si su índice de valor está "
+                                          "aún más arriba."),
             ],
-            how=["En un caso, se sitúa a la empresa y a dos o tres rivales en el reloj con índices construidos con datos del caso (listas de precios, "
-                 "valoraciones, reseñas, evolución de la cuota), se calcula la relación valor-precio de cada uno y se dice hacia dónde se desliza cada "
-                 "cual. Una empresa que pierde cuota sin cambiar su precio suele deslizarse hacia la ruta 6 o la 8: el remedio es recuperar el valor "
-                 "percibido o bajar el precio."],
+            how=["Sitúa a la empresa y a dos o tres rivales con índices construidos con datos del caso (listas de precios, valoraciones, "
+                 "reseñas, evolución de la cuota), calcula la relación valor-precio y di hacia dónde se desliza cada uno. Una empresa "
+                 "que pierde cuota sin cambiar su precio se desliza hacia la ruta 6 o la 8."],
             case=dict(name="Starbucks", ctx=[
-                "Visto desde el cliente, el mercado del café se reparte por todo el reloj. Las cápsulas de supermercado dan la taza más barata en casa, "
-                "McDonald's vende bebidas de espresso con la marca McCafé a precios de comida rápida, las cadenas intermedias cobran más o menos el "
-                "precio medio por una experiencia corriente, Starbucks cobra un sobreprecio claro por su experiencia y los tostadores de especialidad "
-                "cobran aún más por café de origen único. En 2007 y 2008 la posición de la propia Starbucks se movió: Howard Schultz avisó de que la "
-                "experiencia se estaba diluyendo, McCafé estrechó la diferencia a un precio menor y, con la recesión, cayeron las ventas comparables "
-                "de Starbucks en EE. UU. Los precios salen de 6.1.1, con los 2,50 € de la cafetería media como 100; las notas de valor percibido son "
+                "Visto desde el cliente, el mercado del café se reparte por todo el reloj. Las cápsulas de supermercado dan la taza más "
+                "barata en casa, McDonald's vende espresso con la marca McCafé a precios de comida rápida, las cadenas intermedias "
+                "cobran más o menos la media, Starbucks cobra un sobreprecio claro y los tostadores de especialidad cobran más por café "
+                "de origen único. En 2007 y 2008 la posición de Starbucks se movió: Howard Schultz avisó de que la experiencia se "
+                "diluía, McCafé estrechó la diferencia a un precio menor y, con la recesión, cayeron las ventas comparables de "
+                "Starbucks en EE. UU. Los precios toman los 2,50 € de la cafetería media como 100; las notas de valor percibido son "
                 "ilustrativas."]),
             figs=[
                 dict(case=True, t="Precio y valor: Starbucks da más de lo que cobra, la intermedia menos",
@@ -656,40 +621,33 @@ CHAPTERS = [
             cap="Un lienzo esquemático, con notas de 0 a 5 en los factores en los que compite un sector, y las cuatro acciones que convierten la "
                 "curva del sector en una nueva.",
             pts=[
-                ("Océano rojo e innovación en valor", "En un océano rojo los factores de competencia están dados, así que cada empresa elige entre más "
-                 "valor a un coste mayor o menos coste con menos valor, la elección de Porter en 6.1.1, y cada punto de cuota que gana es una pérdida "
-                 "de un rival. La innovación en valor rompe esa disyuntiva cambiando los propios factores: al abandonar lo que el cliente valora poco, "
-                 "la empresa ahorra lo suficiente para pagar lo que valora mucho. El objetivo no es ganar a los rivales en su curva, sino dibujar otra "
-                 "que atraiga demanda nueva y haga irrelevante la comparación con ellos durante un tiempo."),
-                ("El lienzo estratégico", "El lienzo pone en su eje horizontal los factores en los que compite el sector, precio incluido, y puntúa la "
-                 "oferta de cada competidor en cada factor; al unir las notas sale la curva de valor de cada uno. Cuando las curvas de los principales "
-                 "rivales tienen la misma forma, el sector es un océano rojo que compite en grado, no en tipo. Una curva nueva sólida tiene foco, "
-                 "porque no invierte en todos los factores, divergencia, porque su forma es distinta de la de los rivales, y un eslogan que la resume "
-                 "en pocas palabras."),
-                ("Eliminar y reducir", "Estas dos acciones bajan la estructura de costes. Eliminar pregunta qué factores que el sector da por sentados "
-                 "deben desaparecer del todo; reducir, cuáles deben quedar muy por debajo del estándar del sector. Apuntan a factores que los rivales "
-                 "sobreofrecen porque se copian unos a otros, no porque el cliente los valore. Sin estas dos acciones, la curva nueva es solo una "
-                 "diferenciación que cuesta más, dentro del mismo océano rojo."),
-                ("Incrementar y crear", "Estas dos acciones suben el valor para el cliente. Incrementar pregunta qué factores deben quedar muy por "
-                 "encima del estándar del sector; crear, qué factores no ha ofrecido nunca el sector. Apuntan a lo que los clientes, y sobre todo los "
-                 "no clientes, más valorarían y nadie les da, y son lo que atrae demanda nueva al mercado. Sin ellas, la curva nueva es solo una copia "
-                 "más barata de la antigua, una guerra de precios con otro nombre."),
-                ("No clientes e imitación", "La demanda nueva sale de los no clientes: los que están a punto de dejar el sector, los que lo rechazan y "
-                 "los que nunca lo han considerado. Atenderlos es lo que vuelve azul el océano, porque la empresa crece sin quitar cuota a los rivales. "
-                 "La ventaja es temporal: en cuanto la curva nueva demuestra que es rentable, los rivales la copian y el agua se vuelve roja, así que la "
-                 "empresa tiene que defenderla con las herramientas de 6.3.1 o volver a dibujarla."),
+                ("Océano rojo e innovación en valor", "En un océano rojo los factores de competencia están dados, así que cada empresa elige entre más valor a mayor coste o "
+                                                      "menos valor a menor coste. La innovación en valor rompe esa disyuntiva cambiando los factores: abandonar lo que el "
+                                                      "cliente valora poco paga lo que valora mucho. El objetivo es una curva distinta que atraiga demanda nueva."),
+                ("El lienzo estratégico", "El lienzo pone en su eje horizontal los factores en los que compite el sector, precio incluido, y puntúa a cada "
+                                          "competidor en cada uno; al unir las notas sale su curva de valor. Cuando las curvas de los rivales tienen la misma "
+                                          "forma, el sector es un océano rojo. Una curva nueva sólida tiene foco, divergencia y un eslogan."),
+                ("Eliminar y reducir", "Estas dos acciones bajan la estructura de costes. Eliminar pregunta qué factores que el sector da por sentados deben "
+                                       "desaparecer; reducir, cuáles deben quedar muy por debajo del estándar. Apuntan a lo que los rivales sobreofrecen "
+                                       "porque se copian unos a otros, no porque el cliente lo valore."),
+                ("Incrementar y crear", "Estas dos acciones suben el valor para el cliente. Incrementar pregunta qué factores deben quedar muy por encima del "
+                                        "estándar; crear, cuáles no ha ofrecido nunca el sector. Apuntan a lo que más valorarían los no clientes. Sin ellas, la "
+                                        "curva es solo una copia más barata, una guerra de precios con otro nombre."),
+                ("No clientes e imitación", "La demanda nueva sale de los no clientes: los que están a punto de dejar el sector, los que lo rechazan y los que "
+                                            "nunca lo han considerado. La empresa crece sin quitar cuota. La ventaja es temporal: los rivales copian una curva "
+                                            "rentable y el agua se vuelve roja."),
             ],
-            how=["En un caso, se dibuja un lienzo pequeño con la empresa y dos rivales en cinco a ocho factores, se rellena la matriz ERRC con "
-                 "elementos del caso y se demuestra la innovación en valor con cifras: el coste por unidad debe bajar mientras sube el valor para el "
-                 "cliente objetivo. Se nombra a los no clientes que atrae la curva nueva y se estima cuánto tardarán los rivales en copiarla."],
+            how=["Dibuja un lienzo pequeño con la empresa y dos rivales en cinco a ocho factores, rellena la matriz ERRC con el caso y "
+                 "demuestra la innovación en valor con cifras: el coste unitario baja mientras sube el valor para el cliente objetivo. "
+                 "Nombra a los no clientes que atrae."],
             case=dict(name="Starbucks y Luckin en China", ctx=[
-                "Starbucks entró en China en 1999 y se convirtió en la principal cadena de café del país vendiendo la misma experiencia que en EE. UU., "
-                "la cafetería como «tercer lugar», a precios muy por encima de otras bebidas. Luckin Coffee, fundada en 2017, no intentó ganarle en esa "
-                "curva. Tomaba los pedidos solo a través de su app, abrió tiendas pequeñas de recogida y cocinas de reparto en lugar de grandes "
-                "cafeterías, usó cupones en la app para vender muy por debajo de los precios de Starbucks y lanzó bebidas de sabores nuevos a gran "
-                "ritmo. En 2019 ya tenía más tiendas en China que Starbucks, y en 2023 sus ventas allí superaron a las de Starbucks. El camino no fue "
-                "fácil: en 2020 reconoció que parte de las ventas que había comunicado eran inventadas y fue excluida de cotización en el Nasdaq. Las "
-                "notas del lienzo y los euros por taza son ilustrativos; la taza de Starbucks es la de 6.1.1."]),
+                "Starbucks entró en China en 1999 y se convirtió en la principal cadena de café vendiendo la misma experiencia de "
+                "«tercer lugar» que en EE. UU., a precios muy por encima de otras bebidas. Luckin Coffee, fundada en 2017, no intentó "
+                "ganarle en esa curva. Tomaba los pedidos solo a través de su app, abrió tiendas pequeñas de recogida y cocinas de "
+                "reparto en lugar de grandes cafeterías, usó cupones en la app para vender muy por debajo de los precios de Starbucks y "
+                "lanzó bebidas de sabores nuevos a gran ritmo. En 2019 ya tenía más tiendas en China que Starbucks, y en 2023 sus "
+                "ventas allí la superaron. En 2020 reconoció que parte de las ventas comunicadas eran inventadas y fue excluida de "
+                "cotización en el Nasdaq. Las notas del lienzo y los euros por taza son ilustrativos."]),
             figs=[
                 dict(case=True, t="Lienzo estratégico: Luckin se separa donde Starbucks más invierte",
                      fig=B.ex_divergence("es"),
@@ -735,41 +693,38 @@ CHAPTERS = [
                    "señales de un declive favorable o desfavorable."],
             cap2="La matriz del declive y las señales que hacen un declive favorable o desfavorable; cosechar o vender se decide con valores actuales.",
             pts=[
-                ("Emergente", "El sector es nuevo: los costes de arranque son altos, la demanda es lenta, la tecnología y los estándares son inciertos, "
-                 "y también lo es la forma que tomará el propio sector. La empresa tiene tres decisiones: dar forma al sector a su favor (estándares, "
-                 "precios, la manera de vender el producto); elegir cuándo entrar, como pionera, que gana imagen, aprendizaje y los mejores insumos y "
-                 "canales pero paga por educar al cliente, o como seguidora, que aprende de los errores del pionero; y gestionar el riesgo con finanzas "
-                 "estrictas y flexibilidad."),
-                ("Crecimiento", "Las ventas crecen deprisa y atraen a rivales, pero hay sitio para todos, así que las empresas compiten por ganar "
-                 "clientes nuevos más que por quitárselos unas a otras. Es la etapa de construir una oferta de marca y diferenciada, de estimular la "
-                 "demanda de la marca propia y de financiar la capacidad y la cadena de valor que siguen a la demanda. La cuota que se gana ahora es "
-                 "barata y se convierte después en ventaja en costes a través de la curva de experiencia (6.2.1)."),
-                ("Madurez", "El crecimiento se frena al ritmo de la economía; la capacidad supera a la demanda, los productos y procesos se "
-                 "estandarizan, los clientes son expertos y sensibles al precio, y llegan rivales internacionales. Ahora solo se crece quitando cuota a "
-                 "los rivales, así que el beneficio depende de una ventaja sólida, menor coste, mejor servicio o el segmento más rentable, o de cambiar "
-                 "de terreno: salir al exterior, productos nuevos, comprar rivales o diversificar (Ansoff, 7.1.1). La madurez es la etapa más larga, y "
-                 "la matriz ADL (4.7.1) la lee junto con la posición competitiva de la empresa."),
-                ("Declive", "La demanda cae para siempre, por sustitutivos, nuevas necesidades o la demografía, y el sector se llena de exceso de "
-                 "capacidad, guerras de precios y concentración; una recesión, que termina, no es declive. La matriz de la segunda figura cruza la "
-                 "estructura del declive con las fortalezas de la empresa. Un declive favorable, lento y previsible, con bolsas de demanda estable y "
-                 "barreras de salida bajas, permite a una empresa fuerte liderar lo que queda o quedarse con un nicho; uno desfavorable, rápido e "
-                 "incierto, con rivales atrapados por activos específicos, pide una desinversión rápida, temprana, mientras los compradores aún pagan."),
-                ("Cosechar o vender", "Cosechar es reducir la inversión al mínimo y sacar la caja mientras el negocio se encoge; vender es aceptar hoy "
-                 "el precio de un comprador. La elección es una comparación de valores actuales (5.4.1): se descuenta la caja que aún dará la cosecha, "
-                 "se suma lo que valgan los activos al final y se compara el total con la oferta. Cuanto más rápido es el declive, menos vale la "
-                 "cosecha, y cosechar puede acelerar el propio declive, porque el cliente nota la falta de inversión."),
+                ("Emergente", "El sector es nuevo: los costes de arranque son altos, la demanda es lenta y la tecnología y los estándares son "
+                              "inciertos. La empresa decide cómo dar forma al sector, cuándo entrar, como pionera (imagen, aprendizaje, mejores "
+                              "insumos, pero el coste de educar al cliente) o como seguidora (aprende de los errores del pionero), y cómo gestionar "
+                              "el riesgo."),
+                ("Crecimiento", "Las ventas crecen deprisa y atraen a rivales, pero hay sitio para todos, así que las empresas compiten por clientes "
+                                "nuevos más que por quitárselos unas a otras. Hay que construir una oferta de marca y diferenciada y financiar la "
+                                "capacidad. La cuota que se gana ahora es barata y se convierte después en ventaja en costes con la curva de "
+                                "experiencia."),
+                ("Madurez", "El crecimiento se frena al ritmo de la economía; la capacidad supera a la demanda, los productos se estandarizan, los "
+                            "clientes son sensibles al precio y llegan rivales internacionales. Solo se crece quitando cuota a los rivales, así que "
+                            "el beneficio exige una ventaja sólida o cambiar de terreno: salir al exterior, productos nuevos, comprar rivales, "
+                            "diversificar. La matriz ADL lee la madurez junto con la posición competitiva de la empresa."),
+                ("Declive", "La demanda cae para siempre, por sustitutivos, nuevas necesidades o la demografía; una recesión, que termina, no es "
+                            "declive. La matriz del declive cruza la estructura del declive con las fortalezas de la empresa. Un declive favorable "
+                            "(lento, previsible, barreras de salida bajas) permite a una empresa fuerte liderar lo que queda o quedarse con un "
+                            "nicho; uno desfavorable (rápido, incierto, rivales atrapados por activos específicos) pide desinvertir pronto."),
+                ("Cosechar o vender", "Cosechar es reducir la inversión al mínimo y sacar la caja mientras el negocio se encoge; vender es aceptar hoy el "
+                                      "precio de un comprador. Se comparan valores actuales: se descuenta la caja de la cosecha, se suma lo que valgan los "
+                                      "activos al final y se compara con la oferta. Cosechar puede acelerar el declive."),
             ],
-            how=["En un caso, primero se nombra la etapa del sector con evidencia (tasa de crecimiento, número de rivales, presión en precios, "
-                 "sustitutivos) y después se comprueba que la estrategia encaja con ella. Si el sector, o uno de los formatos de la empresa, está en "
-                 "declive, se sitúa en la matriz del declive y se confirma la celda con cifras: el valor actual de cosechar frente al precio de vender ya."],
+            how=["Nombra primero la etapa del sector con evidencia (tasa de crecimiento, número de rivales, presión en precios, "
+                 "sustitutivos) y comprueba que la estrategia encaja. Para un declive, usa la matriz del declive y compara el valor "
+                 "actual de cosechar con el precio de vender ya."],
             case=dict(name="Starbucks", ctx=[
-                "La historia de Starbucks recorre el ciclo de vida del sector de las cafeterías que ayudó a crear. Abrió en 1971 en Seattle como "
-                "vendedora de café en grano; Howard Schultz, inspirado por los bares de espresso de Milán, la compró en 1987 y la convirtió en una "
-                "cadena de cafeterías, que salió a bolsa en 1992. Llegó a unas 15.000 tiendas en 2007 y abrió fuera de Norteamérica desde 1996. En "
-                "EE. UU. el mercado maduró después: en 2008 Starbucks cerró unas 600 tiendas con malos resultados y buscó crecer en China, en el café "
-                "para casa y en su app. Uno de sus formatos sí entró en declive: compró la cadena de tiendas de té Teavana en 2012 por 620 millones de "
-                "dólares y, como la afluencia a los centros comerciales seguía cayendo, decidió en 2017 cerrar todas las tiendas Teavana, aunque "
-                "conservó la marca para los tés que vende en sus cafeterías y en supermercados."]),
+                "La historia de Starbucks recorre el ciclo de vida del sector de las cafeterías que ayudó a crear. Abrió en 1971 en "
+                "Seattle como vendedora de café en grano; Howard Schultz, inspirado por los bares de espresso de Milán, la compró en "
+                "1987 y la convirtió en una cadena de cafeterías, que salió a bolsa en 1992. Llegó a unas 15.000 tiendas en 2007 y "
+                "abrió fuera de Norteamérica desde 1996. El mercado de EE. UU. maduró: en 2008 Starbucks cerró unas 600 tiendas con "
+                "malos resultados y buscó crecer en China, en el café para casa y en su app. Un formato sí entró en declive: compró la "
+                "cadena de té Teavana en 2012 por 620 millones de dólares y, como la afluencia a los centros comerciales seguía "
+                "cayendo, decidió en 2017 cerrar todas las tiendas Teavana, conservando la marca para los tés de sus cafeterías y de "
+                "los supermercados."]),
             figs=[
                 dict(t="El cálculo: mapas de carreteras, ¿cosechar o vender ya?", fig=calc_road_maps(),
                      cap="Un fabricante ficticio de mapas de carreteras impresos que pierde un 25% de ventas al año frente a las apps de navegación, con una oferta de 9 M€ sobre la mesa (ejemplo resuelto 6).",

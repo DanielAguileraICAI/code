@@ -203,48 +203,33 @@ CHAPTERS = [
                   "The first three branches decide whether to enter; the last three decide how, and whether that way pays."],
             cap="The market-entry template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("The market: size, growth and rules", "Start with size and growth, because they set the prize: the market's value, units × price, estimated "
-                 "top-down or bottom-up as in 3.6.1, and its growth rate, which also places the market in its life cycle (6.6.1). A young market "
-                 "grows fast but must still be taught to buy; a mature one is large but contested. PESTEL (3.2.1) adds the rules of the game, from "
-                 "limits on foreign ownership to tariffs and consumer habits, and each factor should be written as an opportunity or a threat with "
-                 "its effect on the numbers, not as a list."),
-                ("The competition and its reaction", "Size is not profit. The five forces (3.3.1) say how much of the market's value the "
-                 "players keep: strong local rivals, powerful buyers or cheap substitutes shrink the margin a newcomer can earn. Strategic groups "
-                 "(3.5.1) then place the entrant: which group it joins and how high the mobility barriers into it are. The forward-looking question "
-                 "is the incumbents' reaction, because a price war in the first year changes every number on the economics branch; the answer "
-                 "should say what rivals are likely to do and why."),
-                ("Fit: what travels and what is missing", "A company wins abroad with what travels. VRIO (4.3.1) tests which of its resources still give an advantage "
-                 "in the new market: a brand or a process may travel, a local network does not. CAGE distance (9.4.1) measures what separates the "
-                 "two markets on four axes, cultural, administrative, geographic and economic, and each distance becomes a cost or an adaptation. "
-                 "The output of this branch is a short list of capability gaps, each paired with the way the company will close it: adapt, partner "
-                 "or build."),
-                ("The economics: the break-even share", "The economics branch turns the analysis into one comparison. Break-even (5.2.1) gives the volume that covers the "
-                 "fixed costs of being in the market, fixed costs / unit contribution; divided by the market's units it becomes the break-even "
-                 "share. Payback and NPV (5.4.1) add time, since an entry usually loses money in its first years. The verdict compares the "
-                 "break-even share with the share the company can credibly win by year 3, the share the competition and fit branches have just "
-                 "made plausible, and checks it against a proven benchmark such as a mature unit at home."),
-                ("The entry mode", "The entry modes of 9.3.1 run from exporting and licensing, through franchising and joint ventures, to "
-                 "acquisitions and wholly owned subsidiaries: each step adds control and margin, but also fixed costs, capital and risk. That is "
-                 "why the mode changes the economics: a partner carries the local fixed costs and keeps part of the margin, so the break-even share "
-                 "falls, and so does the profit at high volume. The choice follows build, ally or buy (7.4.1): ally where local knowledge or "
-                 "permission is missing, own where control matters and the volume pays for it, and plan the sequence from one to the other."),
-                ("The risks and the decision", "The last branch lists what would break the plan, country rules, barriers that rise once "
-                 "the company is in, rivals' reaction, and tests the economics against it, for example the payback at half the planned share. SWOT "
-                 "(4.1.1) is useful here as a summary of the earlier branches, not as a new list. The decision then follows the rule: enter if the "
-                 "share the company can win beats the break-even share of a mode it can carry, through that mode, with a KPI and a date to check "
-                 "it; when the gap is thin, run a pilot first."),
+                ("The market: size, growth and rules", "Start with size and growth, which set the prize: market value, units × price, and a growth rate that also places it in "
+                                                       "its life cycle. PESTEL adds the rules of the game, each factor written as an opportunity or a threat with its effect "
+                                                       "on the numbers."),
+                ("The competition and its reaction", "Size is not profit: the five forces say how much value players keep, and strong rivals, powerful buyers or cheap "
+                                                     "substitutes shrink a newcomer's margin. Ask how incumbents will react, since a first-year price war changes every "
+                                                     "number."),
+                ("Fit: what travels and what is missing", "A company wins abroad with what travels. VRIO tests which resources still give an advantage there: a brand may travel, "
+                                                          "a local network does not. CAGE distance measures cultural, administrative, geographic and economic gaps."),
+                ("The economics: the break-even share", "The economics branch is one comparison. Break-even volume = fixed costs / unit contribution, divided by the market's "
+                                                        "units to give the break-even share; payback and NPV add time. Set it against the share the company can credibly win by "
+                                                        "year 3."),
+                ("The entry mode", "Entry modes run from exporting and licensing, through franchising and joint ventures, to acquisitions and "
+                                   "subsidiaries: each step adds control and margin, but also fixed costs, capital and risk. A partner carries local fixed "
+                                   "costs, so the break-even share falls, and so does profit at high volume."),
+                ("The risks and the decision", "The last branch lists what would break the plan, country rules, rising barriers, rivals' reaction, and tests the "
+                                               "economics against it, for example payback at half the planned share. Rule: enter if the share the company can win "
+                                               "beats the break-even share of a mode it can carry; if the gap is thin, pilot first."),
             ],
-            how=["To use the template in a case, draw the six branches before reading the exhibits in detail, answer the ones the exhibits feed "
-                 "with a number each, and end with the two shares compared and a mode chosen. Two branches answered with case figures and a "
-                 "decision score more than six branches named without data."],
+            how=["Draw the six branches first, answer those the exhibits feed with a number each, and end with the two shares compared "
+                 "and a mode chosen."],
             case=dict(name="Starbucks in China", ctx=[
-                "Starbucks opened its first store in mainland China in Beijing in 1999, in a country that drank tea, where coffee was a luxury and "
-                "most people drank a few cups a year. Foreign retailers then faced strict ownership rules, so it entered region by region with "
-                "local partners, licensees and joint ventures in the north, the east and the south, and adapted the stores: more seats, tea-based "
-                "drinks and local food. As each region grew it bought its partners out; in 2017 it paid about $1.3bn for the half of the East China "
-                "joint venture it did not own, some 1,300 stores, and from then on ran every mainland store itself. China became its second-largest "
-                "market, although from 2017 app-based rivals such as Luckin Coffee competed hard on price. Prices, costs and store counts in the "
-                "economics slides are illustrative, chosen to make each point of the template visible."]),
+                "Starbucks opened its first mainland China store in Beijing in 1999, in a tea-drinking country where coffee was a "
+                "luxury. Under strict foreign-ownership rules it entered region by region with local partners, licensees and joint "
+                "ventures in the north, east and south, adapting stores with more seats, tea-based drinks and local food. In 2017 it "
+                "paid about $1.3bn for the half of the East China joint venture it did not own, some 1,300 stores, and has since run "
+                "every mainland store itself. China became its second-largest market, though from 2017 app-based rivals such as Luckin "
+                "Coffee competed hard on price. Prices, costs and store counts in the slides are illustrative."]),
             figs=[
                 dict(case=True, t="Can we win there? CAGE: three high distances, each with its own answer", fig=B.ex_entry_cage("en"),
                      cap="The four CAGE distances between the US and China in 1999, and how Starbucks answered each.",
@@ -297,43 +282,30 @@ CHAPTERS = [
                   "Walk-away price = standalone value + present value of synergies − integration costs (7.5.1)."],
             cap="The M&amp;A template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("Buy, build or ally", "An acquisition is one of three ways to get a capability, and the most expensive: build, ally or "
-                 "buy (7.4.1). Buying wins when speed matters, when the capability is hard to build and when a suitable target exists; an "
-                 "alliance wins when the need is partial or uncertain; building wins when control and learning matter more than time. The branch "
-                 "starts from the goal in Ansoff's terms (7.1.1), more of the same market, a new market or a new product, and asks what building it "
-                 "would cost and how long it would take, because that is the benchmark the price must beat."),
-                ("The standalone value", "The standalone value is what the target is worth as it is, run by its current owners: "
-                 "its market (five forces, 3.3.1), the position of its businesses (BCG and GE, 4.5.1 and 4.6.1) and its cash flows (NPV, 5.4.1). In "
-                 "a case it is usually estimated with a multiple, EBITDA × the sector's multiple, or read from the share price before any bid. It "
-                 "is the floor of the negotiation: the target's shareholders will not sell for less, so everything paid above it, the premium, "
-                 "has to come from synergies."),
-                ("The synergies", "Synergies are the extra value created by combining the two firms. Cost synergies come from overlaps in the "
-                 "value chain (4.2.1), one head office, merged purchasing, shared distribution; they are fairly certain and quick. Revenue "
-                 "synergies come from selling more together, through cross-selling, new channels or bundles; they are often larger but slower "
-                 "and less certain, so they deserve a lower probability. Each synergy is worth its present value, yearly amount after tax / "
-                 "discount rate (7.5.1), and a careful answer shows cost and revenue synergies separately."),
-                ("The walk-away price", "The walk-away price adds up the bridge: standalone value + PV of synergies − integration costs, "
-                 "the one-off costs of merging systems, people and brands. Any price below it shares the synergies between the two sets of "
-                 "shareholders; a price above it destroys value for the buyer however good the strategy is. The premium therefore has a hard "
-                 "ceiling, and a bidding war is the moment it is usually crossed: the winner's curse is paying more than the synergies are worth "
-                 "because a rival bid."),
-                ("Risks after signing, and the decision", "Most deals fail after signing, not at it. Regulators can block the deal or demand disposals; the "
-                 "funding can strain the buyer's balance sheet; integration is where synergies are won or lost, because two cultures, structures "
-                 "and systems must become one (7S, 10.2.1) and the change must be managed (Lewin, 10.4.1); rivals and customers react too (3.3.1). "
-                 "The decision follows the rule: buy only below the walk-away price, with a plan for who integrates what, and treat revenue "
-                 "synergies as the uncertain part of the value."),
+                ("Buy, build or ally", "An acquisition is one of three ways to get a capability, and the most expensive: build, ally or buy. Buy when speed "
+                                       "matters and the capability is hard to build; ally when the need is partial or uncertain; build when control and "
+                                       "learning matter more than time."),
+                ("The standalone value", "The standalone value is what the target is worth as it is, usually EBITDA × the sector's multiple, or the share price "
+                                         "before any bid. It is the floor of the negotiation: everything paid above it, the premium, must come from synergies."),
+                ("The synergies", "Synergies are the extra value created by combining the two firms. Cost synergies are fairly certain and quick; revenue "
+                                  "synergies are often larger but less certain, so give them a lower probability. Each is worth yearly amount after tax / "
+                                  "discount rate."),
+                ("The walk-away price", "The walk-away price is standalone value + PV of synergies − integration costs, the one-off costs of merging systems, "
+                                        "people and brands. Above it, value is destroyed for the buyer, and a bidding war is where it is usually crossed: the "
+                                        "winner's curse."),
+                ("Risks after signing, and the decision", "Most deals fail after signing, not at it. Regulators can block the deal, and integration is where synergies are won or "
+                                                          "lost, as two cultures and systems become one (7S) and the change is managed (Lewin). Rule: buy only below the "
+                                                          "walk-away price, with a plan for who integrates what."),
             ],
-            how=["To use the template in a case, answer why buy before how much, build the value bridge from the exhibits (standalone value, "
-                 "synergies after tax at a discount rate, integration costs) and compare the price with the walk-away price; then name the two or "
-                 "three risks that would erase the synergies."],
+            how=["Answer why buy before how much, build the value bridge from the exhibits, compare the price with the walk-away price, "
+                 "and name the two or three risks that would erase the synergies."],
             case=dict(name="Disney and 21st Century Fox", ctx=[
-                "In December 2017 Disney agreed to buy most of 21st Century Fox, Rupert Murdoch's film and television group, for $52.4bn in Disney "
-                "shares. The assets were the 20th Century Fox studio (Avatar, X-Men and, on television, The Simpsons), the FX and National "
-                "Geographic channels, Star India, 30% of the streaming service Hulu and 39% of the British broadcaster Sky. Disney was preparing "
-                "its own streaming service, Disney+, and had decided to stop licensing its films to Netflix. In June 2018 Comcast bid $65bn in "
-                "cash, and Disney answered with $71.3bn in cash and shares; Comcast withdrew in July and the deal closed in March 2019. To win "
-                "approval Disney had to sell Fox's 22 regional sports networks, and it announced about $2bn a year of cost savings. The discount "
-                "rate and the integration cost in the price slide are illustrative."]),
+                "In December 2017 Disney agreed to buy most of 21st Century Fox, Rupert Murdoch's film and television group, for "
+                "$52.4bn in Disney shares. The assets included the 20th Century Fox studio (Avatar, X-Men, The Simpsons), the FX and "
+                "National Geographic channels, Star India, 30% of Hulu and 39% of Sky. Disney was preparing Disney+ and had decided to "
+                "stop licensing its films to Netflix. In June 2018 Comcast bid $65bn in cash and Disney answered with $71.3bn in cash "
+                "and shares; Comcast withdrew in July and the deal closed in March 2019. Disney sold Fox's 22 regional sports networks "
+                "for approval and announced about $2bn a year of cost savings. The discount rate and integration cost are illustrative."]),
             figs=[
                 dict(case=True, t="Why buy? Building or licensing could not fill Disney+ by 2019", fig=B.ex_ma_modes("en"),
                      cap="Build, ally or buy compared for Disney's goal: a large library for its own streaming service.",
@@ -389,40 +361,33 @@ CHAPTERS = [
                   "A lever is worth proposing only if it acts on the node that moved, with its € effect."],
             cap="The profitability template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("Us or the whole industry", "The first question separates two very different cases. If rivals' margins fall too, the "
-                 "cause is in the industry, a new entrant, a substitute, buyers gaining power or a maturing life cycle (five forces, 3.3.1; 6.6.1), "
-                 "and the answer is strategic. If rivals earn well while the company does not, the cause is inside, and benchmarking (4.4.1) "
-                 "against the closest rival points to where: price, volume, cost per unit or mix. One comparison of margins and shares is enough "
-                 "to know which case you are in."),
-                ("The revenue driver that fell", "The profit tree (5.1.1) splits revenue into customers × frequency × spend (or units × price), "
-                 "and the change in each driver is multiplied out to its euro effect. The point is to find the node that moved, because each node "
-                 "has different causes: fewer customers is a problem of attraction or of rivals, a lower price a problem of positioning or of "
-                 "buyer power. A bridge from last year's profit to this year's, driver by driver, makes the diagnosis visible."),
-                ("The cost drivers and operating leverage", "Costs split into variable costs per unit and fixed costs in total, and each is traced to its drivers "
-                 "in the value chain (4.2.1; cost drivers, 6.2.1): input prices, scale, capacity use, wages. The split also explains why small "
-                 "changes in volume or price produce large swings in profit: the degree of operating leverage, DOL = contribution / profit "
-                 "(5.3.1), multiplies any change in sales into a larger change in profit when fixed costs are high, in both directions."),
-                ("Levers that fit the strategy", "Levers are then chosen for the node that moved, and they must fit the generic strategy "
-                 "(6.1.1). A cost leader protects its cost gap and can remove irritants that cost little; a differentiator protects what buyers "
-                 "pay for and cuts costs only where they do not notice. A price cut needs the volume test, volume needed = margin / (margin − "
-                 "cut) − 1, and Bowman's clock (6.4.1) warns that cutting price without a cost advantage drifts toward the routes that fail."),
-                ("Buying scale, and the decision", "When the cause is structural, too little scale in a consolidating industry, a merger can "
-                 "cut costs faster than any internal lever, and the M&amp;A template (12.2.1) applies, with cost synergies compared with the "
-                 "profit gap. The decision follows the rule: act on the node that moved with two or three levers that fit the strategy, each with "
-                 "its euro effect and a KPI, and never cut costs to cure a revenue problem."),
+                ("Us or the whole industry", "The first question separates two cases. If rivals' margins fall too, the cause is in the industry and the answer is "
+                                             "strategic. If rivals earn well and the company does not, the cause is inside, and benchmarking shows where: price, "
+                                             "volume, cost per unit or mix."),
+                ("The revenue driver that fell", "The profit tree splits revenue into customers × frequency × spend (or units × price), and each driver's change is "
+                                                 "multiplied out to its euro effect. Find the node that moved: fewer customers means attraction or rivals, a lower price "
+                                                 "means positioning or buyer power."),
+                ("The cost drivers and operating leverage", "Costs split into variable costs per unit and fixed costs in total, each traced to its drivers: input prices, scale, "
+                                                            "capacity use, wages. Operating leverage, DOL = contribution / profit, magnifies any change in sales when fixed costs "
+                                                            "are high, both ways."),
+                ("Levers that fit the strategy", "Choose levers for the node that moved, and fit them to the generic strategy: a cost leader protects its cost gap; a "
+                                                 "differentiator cuts costs only where buyers do not notice. A price cut needs the volume test, volume needed = margin / "
+                                                 "(margin − cut) − 1."),
+                ("Buying scale, and the decision", "When the cause is structural, too little scale in a consolidating industry, a merger can cut costs faster than any "
+                                                   "internal lever, and the M&amp;A template applies. Rule: act on the node that moved with two or three levers, each with "
+                                                   "its euro effect and a KPI; never cut costs to cure a revenue problem."),
             ],
-            how=["To use the template in a case, compare the company's margin with a rival's first, then rebuild the profit tree from the exhibits "
-                 "for two years and find the node that moved; propose two or three levers on that node, each with its € effect, and check that "
-                 "each fits the strategy."],
+            how=["Compare the margin with a rival's, rebuild the profit tree for two years, find the node that moved, and propose two or "
+                 "three levers on it, each with its € effect and a check that it fits the strategy."],
             case=dict(name="Ryanair, 2013 to 2015", ctx=[
-                "Ryanair is Europe's largest low-cost airline and its cost leader. In autumn 2013 it issued two profit warnings: to fill its planes "
-                "it had cut fares, and profit after tax for the year to March 2014 fell 8%, to €523m, its first fall in five years, while easyJet, "
-                "with allocated seats and main airports, reported record profits. Customers and the press complained about Ryanair's fees and "
-                "manners, and its chief executive conceded that the airline had to stop annoying customers for no reason. The answer was a "
-                "programme called Always Getting Better: allocated seating, a second free small bag, lower fees, a new website and app, a Business "
-                "Plus fare and more flights to main airports. In the year to March 2015 Ryanair carried 11% more passengers, filled 88% of its "
-                "seats and raised profit by 66%, to €867m. Its bids for Aer Lingus had been blocked by the European Commission in 2007 and 2013. "
-                "Profit per passenger is computed from the reported totals."]),
+                "Ryanair is Europe's largest low-cost airline and its cost leader. In autumn 2013 it issued two profit warnings: to "
+                "fill its planes it had cut fares, and profit after tax for the year to March 2014 fell 8%, to €523m, its first fall in "
+                "five years, while easyJet, with allocated seats and main airports, reported record profits. Customers complained about "
+                "Ryanair's fees and manners, and its chief executive conceded it had to stop annoying them for no reason. The answer, "
+                "Always Getting Better, brought allocated seating, a second free small bag, lower fees, a new website and app, a "
+                "Business Plus fare and more flights to main airports. In the year to March 2015 Ryanair carried 11% more passengers, "
+                "filled 88% of its seats and raised profit by 66%, to €867m. The European Commission had blocked its Aer Lingus bids in "
+                "2007 and 2013. Profit per passenger is computed from the reported totals."]),
             figs=[
                 dict(case=True, t="Us or the industry? easyJet's profit rose 22% as Ryanair's fell 8%", fig=B.ex_profit_peer("en"),
                      cap="Profit change of Ryanair and of its closest rival, easyJet, in their 2014 financial years (reported; Ryanair after "
@@ -475,38 +440,32 @@ CHAPTERS = [
                   "Options are added safest first until their risk-weighted value covers the gap."],
             cap="The growth template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("The growth gap", "The target must first be a SMART objective (2.2.1): a number and a date. Then compute where the "
-                 "business goes without new action, its momentum, base × (1 + g)ⁿ with g the growth of its markets. The growth gap is the target "
-                 "minus the momentum, and it is the size of the problem the strategy must solve: a target that looks ambitious can hide a small "
-                 "gap if the market grows fast, and a modest one a large gap if the market is flat."),
-                ("Where to grow: Ansoff", "Ansoff's matrix (7.1.1) lists the places to look: market penetration, more of the same to the same "
-                 "customers; market development, the same products to new customers or countries; product development, new products for current "
-                 "customers; and diversification, both new. Risk rises from penetration to diversification, so each option is sized, € if it "
-                 "works, with market sizing (3.6.1), and weighted by a probability that falls the further it moves from what the company knows."),
-                ("Funding the best-placed businesses", "In a company with several businesses the money should flow to the units with the best "
-                 "position in the most attractive markets. The BCG matrix (4.5.1) reads market growth against relative share; the McKinsey/GE "
-                 "matrix (4.6.1) reads market attractiveness against competitive strength with more factors. Both give a verdict per unit, "
-                 "invest, hold, harvest or divest, and the growth plan takes cash from the units to harvest and puts it into those to grow."),
-                ("How to grow: build, ally or buy", "Each option can be pursued organically, through an alliance or by acquisition (build, ally or buy, 7.4.1). "
-                 "Building keeps control and costs less but is slow; buying is fast but expensive and risky; an alliance shares both. Abroad the "
-                 "same choice appears as the entry modes of 9.3.1. The rule of thumb: buy what you need fast, ally for what you cannot do alone, "
-                 "build what you must control."),
-                ("Feasibility and the decision", "The last branch tests feasibility: the capabilities each option needs (VRIO, 4.3.1), what "
-                 "the corporate centre can add to it (parenting, 7.3.1) and the funding, with the NPV of each option (5.4.1). The decision follows "
-                 "the rule: add risk-weighted options, safest first, until they cover the gap; enter diversification only where a capability "
-                 "links it to the core; and keep a plan B for the largest option, because it carries the most risk."),
+                ("The growth gap", "The target must first be a SMART objective: a number and a date. The momentum is where the business goes without new "
+                                   "action, base × (1 + g)ⁿ with g the growth of its markets; the growth gap, target minus momentum, is the problem to "
+                                   "solve."),
+                ("Where to grow: Ansoff", "Ansoff's matrix lists where to look: market penetration, the same products to the same customers; market development, "
+                                          "new customers or countries; product development, new products; and diversification, both new. Risk rises along that "
+                                          "order, so size each option in € and weight it by a falling probability."),
+                ("Funding the best-placed businesses", "In a multi-business company the money should flow to the units best placed in the most attractive markets. The BCG "
+                                                       "matrix reads market growth against relative share; the McKinsey/GE matrix, attractiveness against competitive "
+                                                       "strength. Verdicts: invest, hold, harvest or divest."),
+                ("How to grow: build, ally or buy", "Each option can be pursued organically, through an alliance or by acquisition: build, ally or buy. Building keeps "
+                                                    "control but is slow; buying is fast but expensive and risky; an alliance shares both. Rule of thumb: buy what you need "
+                                                    "fast, ally for what you cannot do alone, build what you must control."),
+                ("Feasibility and the decision", "The last branch tests feasibility: the capabilities each option needs (VRIO), what the corporate centre can add "
+                                                 "(parenting) and the funding, with each option's NPV. Rule: add risk-weighted options, safest first, until they cover "
+                                                 "the gap; diversify only where a capability links it to the core."),
             ],
-            how=["To use the template in a case, compute the momentum and the gap first, place the case's options in Ansoff's boxes with a € figure "
-                 "and a probability each, add them until the gap is covered and say how each will be pursued: a target without the gap "
-                 "arithmetic is only a wish."],
+            how=["Compute the momentum and the gap first, place the case's options in Ansoff's boxes with a € figure and a probability "
+                 "each, and add them until the gap is covered: a target without the gap arithmetic is only a wish."],
             case=dict(name="Apple's services, 2016 to 2020", ctx=[
-                "In January 2017, with iPhone sales no longer growing, Apple set a public goal: to double its services revenue, $24.3bn in fiscal "
-                "2016, by 2020, about 19% a year. Services meant the App Store, iCloud storage, AppleCare, Apple Pay and Apple Music, launched in "
-                "2015 after Apple bought Beats in 2014 for about $3bn. To reach the goal Apple sold more services to its own users, launched new "
-                "ones in 2019, Apple Arcade, Apple TV+, News+ and the Apple Card, issued with Goldman Sachs, bundled them as Apple One in 2020, "
-                "and offered Apple Music and its TV app on other makers' devices. By 2020 about 1.5 billion Apple devices were in use, and services "
-                "earned a gross margin of about two-thirds, roughly double that of its hardware. Services revenue reached $53.8bn in fiscal 2020. "
-                "The momentum rate and the size and probability of each option are illustrative."]),
+                "In January 2017, with iPhone sales no longer growing, Apple set a public goal: to double its services revenue, $24.3bn "
+                "in fiscal 2016, by 2020, about 19% a year. Services meant the App Store, iCloud, AppleCare, Apple Pay and Apple Music, "
+                "launched in 2015 after Apple bought Beats in 2014 for about $3bn. Apple sold more services to its own users, launched "
+                "Apple Arcade, Apple TV+, News+ and the Apple Card (with Goldman Sachs) in 2019, bundled them as Apple One in 2020, and "
+                "put Apple Music and its TV app on other makers' devices. By 2020 about 1.5 billion Apple devices were in use, and "
+                "services earned a gross margin of about two-thirds, roughly double that of hardware. Services revenue reached $53.8bn "
+                "in fiscal 2020. The momentum rate and the size and probability of each option are illustrative."]),
             figs=[
                 dict(case=True, t="How big is the growth gap? About $13bn above momentum by 2020", fig=B.ex_growth_gap("en"),
                      cap="Apple's services revenue from fiscal 2016 to the 2020 goal: momentum, then risk-weighted options (illustrative), and "
@@ -562,37 +521,32 @@ CHAPTERS = [
                   "LTV = yearly contribution per customer / churn; an LTV/CAC of about 3 or more is healthy (5.5.1)."],
             cap="The business-model template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("How each model makes money", "Describe each model with the Business Model Canvas (2.6.1), or place it on the digital business "
-                 "model grid (8.1.1): who pays, for what, how often and through which channel. The output is revenue per customer per year under "
-                 "each model. Two models with the same customers can differ completely here: a one-off sale earns a large amount once and little "
-                 "after, a subscription a smaller amount every period, for as long as the customer stays."),
-                ("What each model costs", "The cost side has three parts: the cost of acquiring a customer (CAC), the cost of serving one each "
-                 "year and the fixed cost of the platform. Unit economics (5.5.1) turns them into a contribution per customer per year. The split "
-                 "between fixed and variable costs also sets each model's operating leverage (5.3.1): a platform with high fixed costs and almost "
-                 "no cost per extra customer is very profitable once it is large, and fragile while it is small."),
-                ("What a customer is worth", "The lifetime value joins the two: LTV = yearly contribution / churn, since a churn of 10% a year "
-                 "means a customer stays ten years on average. Comparing LTV with CAC gives the verdict per customer: about 3 or more is healthy, "
-                 "below 1 each new customer destroys value. Churn is the key assumption, because LTV is inversely proportional to it: doubling "
-                 "churn halves the value of every customer, so the comparison should always be repeated at a higher churn."),
-                ("Scale and the risks of switching", "The fixed costs then set the scale: break-even customers = fixed costs / "
-                 "contribution per customer (5.2.1). Switching models has a transition cost: revenue that used to arrive at once now arrives over "
-                 "years, so the company sees a dip in revenue and cash before the base rebuilds. Platforms (8.2.1) add their own risks, reaching "
-                 "critical mass and depending on another platform's rules, and rivals may use the switch to take customers."),
-                ("Fit with the strategy, and the decision", "The model must fit the strategy (6.1.1) and the resources (VRIO, 4.3.1): a "
-                 "subscription suits a product used often, with high switching costs, by a company able to keep improving it; a one-off sale suits "
-                 "a product bought rarely. The decision follows the rule: choose the model with the better LTV/CAC that the company can fund "
-                 "through the transition, after stressing churn, its key assumption, and name the capabilities that must be built."),
+                ("How each model makes money", "Describe each model with the Business Model Canvas, or the digital business model grid: who pays, for what, how often "
+                                               "and through which channel. The output is revenue per customer per year: a one-off sale earns a large amount once, a "
+                                               "subscription a smaller amount every period."),
+                ("What each model costs", "The cost side has three parts: the cost of acquiring a customer (CAC), the cost of serving one each year and the fixed "
+                                          "cost of the platform. Unit economics turns them into a yearly contribution per customer; a platform with high fixed "
+                                          "costs is very profitable once large, and fragile while small."),
+                ("What a customer is worth", "Lifetime value is LTV = yearly contribution / churn, since a churn of 10% a year means a customer stays ten years. LTV "
+                                             "against CAC gives the verdict: about 3 or more is healthy, below 1 each new customer destroys value. Doubling churn "
+                                             "halves LTV, so repeat the comparison at a higher churn."),
+                ("Scale and the risks of switching", "Fixed costs set the scale: break-even customers = fixed costs / contribution per customer. Switching models has a "
+                                                     "transition cost: revenue that arrived at once now arrives over years, so revenue and cash dip before the base "
+                                                     "rebuilds."),
+                ("Fit with the strategy, and the decision", "The model must fit the strategy and the resources (VRIO): a subscription suits a product used often, with high "
+                                                            "switching costs; a one-off sale a product bought rarely. Rule: choose the model with the better LTV/CAC that the "
+                                                            "company can fund through the transition, after stressing churn."),
             ],
-            how=["To use the template in a case, build a per-customer table for each model (revenue, contribution, churn, LTV, CAC), repeat it at a "
-                 "worse churn, then check the scale, the cash needed during the switch and the fit with the strategy before recommending one."],
+            how=["Build a per-customer table for each model (revenue, contribution, churn, LTV, CAC), repeat it at a worse churn, then "
+                 "check scale, cash needed during the switch and fit with the strategy."],
             case=dict(name="Adobe: from Creative Suite to Creative Cloud", ctx=[
-                "Until 2012 Adobe sold its design software, Photoshop, Illustrator and InDesign among others, as Creative Suite licences: a "
-                "customer paid once, up to about $2,600 for the full collection, and then decided whether to buy each paid upgrade; many skipped "
-                "several, and pirated copies were common. In 2012 Adobe launched Creative Cloud, the same tools for a monthly fee, about $50 for "
-                "all of them, with cloud storage and continuous updates, and in May 2013 it stopped selling new Creative Suite versions. Users "
-                "protested with an online petition that gathered tens of thousands of signatures, and revenue fell 8% in fiscal 2013, to $4.06bn, "
-                "as income that used to arrive at once began to arrive month by month. From 2015 revenue grew fast, reaching $7.3bn in fiscal "
-                "2017. The upgrade pattern, the margin and the churn rates in the lifetime-value slides are illustrative."]),
+                "Until 2012 Adobe sold Photoshop, Illustrator, InDesign and other design software as Creative Suite licences: a "
+                "customer paid once, up to about $2,600 for the full collection, then decided whether to buy each paid upgrade; many "
+                "skipped several, and pirated copies were common. In 2012 Adobe launched Creative Cloud, the same tools for about $50 a "
+                "month, with cloud storage and continuous updates, and in May 2013 it stopped selling new Creative Suite versions. "
+                "Users protested with an online petition of tens of thousands of signatures, and revenue fell 8% in fiscal 2013, to "
+                "$4.06bn, as income that arrived at once began to arrive monthly. From 2015 revenue grew fast, reaching $7.3bn in "
+                "fiscal 2017. The upgrade pattern, margin and churn rates in the lifetime-value slides are illustrative."]),
             figs=[
                 dict(case=True, t="What is a customer worth? More by subscription, while churn stays low", fig=B.ex_bm_ltv("en"),
                      cap="Lifetime value of one customer under each model at two churn rates (illustrative).",
@@ -641,39 +595,33 @@ CHAPTERS = [
             cap="The operations template drawn without a company: one row per stage of the flow, with its course tool and its number, and the "
                 "decision rule.",
             pts=[
-                ("The demand to serve", "Operations start from demand: units per period, their peaks and the backlog, read from the "
-                 "profit tree (5.1.1) or sized as in 3.6.1. The gap between demand and the capacity the company can deliver is the problem to "
-                 "solve, and peaks matter as much as the average, because a plant sized for the average fails at every peak. A backlog of orders "
-                 "is the clearest sign that the constraint is on the supply side, not in the market."),
-                ("Supply: buying better", "Supply is the first stage of the flow. Supplier power (3.3.1) says how much room there is to negotiate: "
-                 "a few suppliers of a critical input hold both the margin and the timing. Make or buy (7.2.1) asks whether a stage should be done "
-                 "in-house, when it is specific, uncertain and frequent, or bought outside. The number to compute is each input's weight in the "
-                 "cost of sales, because a few inputs usually carry most of it."),
-                ("Production: where capacity is lost", "Production is where hidden capacity usually sits. The OEE splits the losses into "
-                 "three: availability (stops, breakdowns, changeovers), performance (cycles slower than designed) and quality (scrap and rework). "
-                 "Multiplied, they show how much of the rated capacity becomes good units; an OEE of 60% means that 40% of the capacity is paid "
-                 "for and lost. Each loss is a cost driver of the value chain (4.2.1; 6.2.1) with its own fix, and the bottleneck stage is where "
-                 "a point of OEE is worth most."),
-                ("Distribution: reaching the customer", "Distribution covers storage, transport and the last mile. Transaction costs (7.2.1) again "
-                 "decide what to keep in-house: a specific, frequent activity such as delivery to one's own customers may be worth owning, a "
-                 "standard one is cheaper outsourced. Its numbers are the cost per delivery, the days of stock and the share of goods damaged, "
-                 "and it often becomes the next bottleneck once production is fixed."),
-                ("Service, and the decision", "The last stage is what the customer sees: lead time, fill rate, defects and claims, "
-                 "the process indicators of the balanced scorecard (10.7.1). The decision follows the rule: relieve the bottleneck and raise the "
-                 "OEE before buying capacity; invest only when hidden capacity cannot close the gap, in the fastest form available, and test the "
-                 "investment's NPV (5.4.1). Then watch the next stage, because the bottleneck moves."),
+                ("The demand to serve", "Operations start from demand: units per period, peaks and backlog. The gap between demand and deliverable capacity is "
+                                        "the problem, and peaks matter as much as the average, because a plant sized for the average fails at every peak. A "
+                                        "backlog shows the constraint is on the supply side."),
+                ("Supply: buying better", "Supply is the first stage of the flow. Supplier power says how much room there is to negotiate; make or buy asks "
+                                          "whether a stage should be in-house, when it is specific, uncertain and frequent. Compute each input's weight in the "
+                                          "cost of sales."),
+                ("Production: where capacity is lost", "Production is where hidden capacity usually sits. The OEE multiplies availability (stops, breakdowns), performance "
+                                                       "(slow cycles) and quality (scrap, rework); an OEE of 60% means 40% of capacity is paid for and lost. At the bottleneck "
+                                                       "a point of OEE is worth most."),
+                ("Distribution: reaching the customer", "Distribution covers storage, transport and the last mile. Transaction costs decide what to keep in-house: a specific, "
+                                                        "frequent activity such as delivery to one's own customers may be worth owning. Its numbers are cost per delivery, days "
+                                                        "of stock and share of goods damaged."),
+                ("Service, and the decision", "The last stage is what the customer sees: lead time, fill rate, defects and claims. Rule: relieve the bottleneck and "
+                                              "raise the OEE before buying capacity; invest only when hidden capacity cannot close the gap, and test its NPV. Then "
+                                              "watch the next stage, because the bottleneck moves."),
             ],
-            how=["To use the template in a case, walk the flow from demand to service with one number per stage, find the stage that limits "
-                 "output, compute its OEE and the capacity a realistic improvement would free, and only then compare it with new capacity."],
+            how=["Walk the flow from demand to service with one number per stage, find the limiting stage, compute its OEE and the "
+                 "capacity a realistic improvement would free, and only then compare it with new capacity."],
             case=dict(name="Tesla's Model 3, 2017–2018", ctx=[
-                "Tesla unveiled the Model 3, its first mass-market car, in March 2016 and took about 325,000 reservations in the first week. "
-                "Production began in July 2017 with a promise of 5,000 cars a week by the end of the year, but Tesla built 260 in the third "
-                "quarter and 2,425 in the fourth. The battery-module line at its Nevada Gigafactory was slow at first, and final assembly at "
-                "Fremont relied on so much automation that robots stopped or ran slowly; Tesla halted the lines in February and April 2018 to fix "
-                "them, and its chief executive admitted that excessive automation had been a mistake. Tesla removed robots, put people back on "
-                "some stations and in June 2018 added a third assembly line in a tent outside the factory. In the last week of June it built about "
-                "5,000 Model 3s; output rose from 9,766 cars in the first quarter of 2018 to 53,239 in the third, when delivering the cars became "
-                "the next bottleneck. The OEE rates in the slides are illustrative."]),
+                "Tesla unveiled the Model 3, its first mass-market car, in March 2016 and took about 325,000 reservations in the first "
+                "week. Production began in July 2017 with a promise of 5,000 cars a week by year-end, but Tesla built 260 in the third "
+                "quarter and 2,425 in the fourth. The battery-module line at its Nevada Gigafactory was slow, and final assembly at "
+                "Fremont relied on so much automation that robots stopped or ran slowly; Tesla halted the lines in February and April "
+                "2018, and its chief executive admitted excessive automation had been a mistake. Tesla removed robots, put people back "
+                "on some stations and in June 2018 added a third assembly line in a tent. In the last week of June it built about 5,000 "
+                "Model 3s; output rose from 9,766 cars in the first quarter of 2018 to 53,239 in the third, when delivery became the "
+                "next bottleneck. The OEE rates are illustrative."]),
             figs=[
                 dict(case=True, t="How much demand must we serve? 325,000 reservations: supply was the limit", fig=B.ex_ops_demand("en"),
                      cap="Model 3 reservations in the first week against cars built per quarter and per week, 2017 to 2018 (reported).",
@@ -721,42 +669,37 @@ CHAPTERS = [
                   "Plan on the SOM, the share you can win, never on the TAM."],
             cap="The launch template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("The problem and who has it", "A launch starts from a problem, not from a product. The Lean Canvas (2.6.1) puts the problem, the "
-                 "segment that has it and the way it is solved today at the top, because if nobody has the problem nothing else matters. The "
-                 "evidence is the share of interviewed customers who describe the problem unprompted and what they would pay to have it solved "
-                 "(willingness to pay); the way they solve it today is the real competitor."),
-                ("Market size: TAM, SAM, SOM", "Market sizing (3.6.1) moves in three steps: the TAM, everyone who could use the product; the "
-                 "SAM, the part the business model can serve; and the SOM, the share the company can realistically win in its first years. Only "
-                 "the SOM pays the bills, so the plan is built on it, in euros by year 3, and in a model where few users pay it is the paying "
-                 "share that counts: a huge TAM with a tiny paying share can be a small business."),
-                ("The edge over substitutes", "The edge is measured against the substitutes customers use today, not against an ideal. The "
-                 "ERRC grid (6.5.1) shows what the new offer eliminates, reduces, raises and creates compared with them, and the generic "
-                 "strategies (6.1.1) say whether it competes on price or on uniqueness. The number is the price against the substitutes, or the "
-                 "money and time the customer saves."),
-                ("The unit economics", "Unit economics (5.5.1) asks what one customer brings and costs: the CAC, the contribution per "
-                 "year and the LTV. Break-even (5.2.1) gives the number of customers that covers the fixed costs, and the cash in the bank gives "
-                 "the months of runway before the money runs out. In a freemium model the calculation is made per paying customer, because free "
-                 "users only cost."),
-                ("Reaching the first customers", "The channels block of the canvas (2.6.1) chooses the first segment, the early adopters who "
-                 "feel the problem most, and the channel that reaches them, with a CAC per channel; partners can lower the CAC by lending their "
-                 "customers. A product whose CAC is higher than what its customers pay over their life cannot grow by spending more: it needs a "
-                 "cheaper channel."),
-                ("A cheap test, and the decision", "Lean Startup (2.5.1) turns the riskiest assumption into an experiment: build "
-                 "the smallest thing that tests it (the MVP), measure one metric against a threshold set before the test, and learn: persevere, "
-                 "iterate or pivot. The decision follows the rule: launch at scale only when the SOM clears the break-even customers and the MVP "
-                 "clears its threshold; otherwise iterate on the assumption that failed."),
+                ("The problem and who has it", "A launch starts from a problem, not a product. The Lean Canvas puts the problem, the segment that has it and how it is "
+                                               "solved today at the top. The evidence is the share of interviewed customers who describe it unprompted and what they "
+                                               "would pay to solve it."),
+                ("Market size: TAM, SAM, SOM", "Market sizing has three steps: the TAM, everyone who could use the product; the SAM, the part the business model can "
+                                               "serve; and the SOM, the share the company can realistically win in its first years. Build the plan on the SOM, in "
+                                               "euros by year 3."),
+                ("The edge over substitutes", "The edge is measured against the substitutes customers use today, not an ideal. The ERRC grid shows what the new offer "
+                                              "eliminates, reduces, raises and creates against them; the number is the price against substitutes, or the money and "
+                                              "time saved."),
+                ("The unit economics", "Unit economics asks what one customer brings and costs: the CAC, the contribution per year and the LTV. Break-even "
+                                       "gives the customers that cover the fixed costs, and cash in the bank gives the months of runway. In freemium, "
+                                       "calculate per paying customer."),
+                ("Reaching the first customers", "The channels block of the canvas chooses the first segment, the early adopters who feel the problem most, and the "
+                                                 "channel that reaches them, with a CAC per channel. A product whose CAC exceeds what customers pay over their life "
+                                                 "needs a cheaper channel."),
+                ("A cheap test, and the decision", "Lean Startup turns the riskiest assumption into an experiment: build the smallest thing that tests it (the MVP), "
+                                                   "measure one metric against a threshold set beforehand, and persevere, iterate or pivot. Rule: launch at scale only "
+                                                   "when the SOM clears the break-even customers and the MVP its threshold."),
             ],
-            how=["To use the template in a case, name the riskiest assumption first, then size the SOM against the break-even customers, compute "
-                 "the CAC and the LTV per paying customer, and propose an MVP with its metric and thresholds."],
+            how=["Name the riskiest assumption first, size the SOM against the break-even customers, compute the CAC and LTV per paying "
+                 "customer, and propose an MVP with its metric and thresholds."],
             case=dict(name="Dropbox, 2007–2010", ctx=[
-                "Dropbox began in 2007, when its founder, then a student who kept forgetting his USB stick, wrote software to keep files in sync "
-                "between computers, and joined the Y Combinator start-up programme with a co-founder. A sync service that works on every system "
-                "is hard to build, so before finishing it they posted a three-minute video of the prototype aimed at early adopters: the beta "
-                "waiting list went from about 5,000 people to 75,000 overnight. Dropbox launched in 2008 as freemium, 2 GB free and more space "
-                "for a fee. Paid search ads cost it $233 to $388 to win one paying customer for a product that cost $99 a year, so it switched to "
-                "a referral programme that gave free space to both the user and the friend, which raised sign-ups by 60% for good. Users grew "
-                "from about 100,000 in 2008 to around 4 million in early 2010. When it listed in 2018 it had over 500 million registered users, "
-                "about 11 million of them paying, and $1.1bn of revenue in 2017. The thresholds of the test are illustrative."]),
+                "Dropbox began in 2007, when its founder, a student who kept forgetting his USB stick, wrote software to keep files in "
+                "sync between computers, and joined the Y Combinator start-up programme with a co-founder. A sync service that works on "
+                "every system is hard to build, so before finishing it they posted a three-minute video of the prototype aimed at early "
+                "adopters: the beta waiting list went from about 5,000 people to 75,000 overnight. Dropbox launched in 2008 as "
+                "freemium, 2 GB free and more space for a fee. Paid search ads cost $233 to $388 per paying customer for a product that "
+                "cost $99 a year, so it switched to a referral programme giving free space to both user and friend, which raised "
+                "sign-ups by 60% for good. Users grew from about 100,000 in 2008 to around 4 million in early 2010. When it listed in "
+                "2018 it had over 500 million registered users, about 11 million paying, and $1.1bn of revenue in 2017. The test "
+                "thresholds are illustrative."]),
             figs=[
                 dict(case=True, t="Is the market big enough? Plan on the payers: about 2% of users", fig=B.ex_launch_som("en"),
                      cap="Dropbox's users, payers and revenue at its 2018 listing.",
@@ -809,39 +752,32 @@ CHAPTERS = [
                   "The quadrants of 10.1.1: success, trouble, rescue or ruin, failure."],
             cap="The turnaround template drawn without a company: one row per branch, with its course tool and its number, and the decision rule.",
             pts=[
-                ("Locating the gap", "A turnaround starts by locating the problem: actual against plan, unit by unit, product by product, "
-                 "country by country, as the exhibits show it (12.9.1). Attainment = actual / plan and the margin of each unit usually reveal that "
-                 "the gap is concentrated, in a few countries, the newest stores or one product line. Locating it prevents the commonest mistake, "
-                 "treating the whole company for a disease that sits in one part of it."),
-                ("Wrong strategy or wrong execution", "The formulation × implementation matrix (10.1.1) crosses the quality of the strategy "
-                 "with the quality of its execution: success when both are good, trouble when a good strategy is executed badly, rescue or ruin "
-                 "when good execution carries a bad strategy, failure when both are bad. The strategy is tested against the market (five forces, "
-                 "3.3.1): does the position still fit, do prices and shares hold against rivals? Execution is tested with the 7S (10.2.1) and the "
-                 "structure (10.3.1): are systems, people, skills and style aligned with the strategy?"),
-                ("What to fix: change, repair or exit", "The answer depends on the quadrant. A wrong strategy is changed; a good strategy badly executed is repaired "
-                 "through the S that are weak, with a change plan (Lewin, 10.4.1): unfreeze, change, refreeze. Units that cannot be saved are "
-                 "closed or sold (exit, 7.6.1), comparing the cost of leaving with the cost of staying, and an entry mode that does not work can "
-                 "be changed (9.3.1). Most real turnarounds combine the three."),
-                ("How the board will know", "Every decision needs a measure. Control systems (10.6.1) and the balanced scorecard "
-                 "(10.7.1) turn the turnaround into five to eight KPIs, each with a target and a date, mixing leading indicators such as customer "
-                 "traffic, satisfaction or staff turnover with lagging ones such as margin and profit. An exit rule, the level at which a unit or "
-                 "a project is closed, keeps the plan honest."),
-                ("The CEO's proposal", "The integrating answer is a proposal in the voice of the chief executive: the diagnosis in "
-                 "one sentence, the quadrant, three decisions with dates (what changes, what is repaired, what is closed), a revised target with "
-                 "its arithmetic, and the KPIs. The rule behind it: separate strategy from execution before deciding, change what does not fit, "
-                 "repair what is badly run, exit what cannot be saved, and tie each decision to a KPI."),
+                ("Locating the gap", "A turnaround starts by locating the problem: actual against plan, unit by unit, product by product, country by "
+                                     "country. Attainment = actual / plan usually shows a concentrated gap, which avoids treating the whole company for a "
+                                     "disease in one part."),
+                ("Wrong strategy or wrong execution", "The formulation × implementation matrix crosses the quality of the strategy with that of its execution: success when "
+                                                      "both are good, trouble when a good strategy is badly executed, rescue or ruin when good execution carries a bad "
+                                                      "strategy, failure when both are bad. Test execution with the 7S."),
+                ("What to fix: change, repair or exit", "The answer depends on the quadrant. A wrong strategy is changed; a good strategy badly executed is repaired through "
+                                                        "the weak S with a change plan (Lewin): unfreeze, change, refreeze. Units that cannot be saved are closed or sold."),
+                ("How the board will know", "Every decision needs a measure. Control systems and the balanced scorecard turn the turnaround into five to eight "
+                                            "KPIs, each with a target and a date, mixing leading indicators such as customer traffic with lagging ones such as "
+                                            "margin. An exit rule keeps the plan honest."),
+                ("The CEO's proposal", "The integrating answer is a proposal in the chief executive's voice: the diagnosis in one sentence, the quadrant, "
+                                       "three dated decisions (change, repair, close), a revised target with its arithmetic, and the KPIs."),
             ],
-            how=["To use the template in a case, rebuild actual against plan by unit to locate the gap, place the company on the matrix with "
-                 "evidence on both axes, use the 7S for the execution side, and end with three dated decisions and their KPIs."],
+            how=["Rebuild actual against plan by unit to locate the gap, place the company on the matrix with evidence on both axes, use "
+                 "the 7S for execution, and end with three dated decisions and their KPIs."],
             case=dict(name="Starbucks, 2007–2010", ctx=[
-                "In 2006 Starbucks announced a long-term goal of 40,000 stores worldwide and was opening several stores a day. In February 2007 "
-                "its chairman, Howard Schultz, warned in an internal memo that growth had diluted the experience: automatic espresso machines "
-                "blocked the view of the barista, flavour-locked bags meant coffee was no longer ground in the store, and the stores had become "
-                "alike. From late 2007 US store traffic fell, and in January 2008 Schultz returned as chief executive. He slowed openings, closed "
-                "600 US stores, about 70% of them opened since 2006, and 61 of the 84 in Australia, shut some 7,100 US stores for an afternoon to "
-                "retrain baristas, launched Pike Place Roast, ground in the store, installed lower espresso machines, added a loyalty programme and "
-                "gathered about 10,000 store managers in New Orleans. Net earnings fell from $673m in fiscal 2007 to $316m in fiscal 2008, then "
-                "reached a record $946m in fiscal 2010."]),
+                "In 2006 Starbucks announced a goal of 40,000 stores worldwide and was opening several a day. In February 2007 its "
+                "chairman, Howard Schultz, warned in an internal memo that growth had diluted the experience: automatic espresso "
+                "machines blocked the view of the barista, flavour-locked bags meant coffee was no longer ground in the store, and the "
+                "stores had become alike. From late 2007 US store traffic fell, and in January 2008 Schultz returned as chief "
+                "executive. He slowed openings, closed 600 US stores, about 70% of them opened since 2006, and 61 of the 84 in "
+                "Australia, shut some 7,100 US stores for an afternoon to retrain baristas, launched Pike Place Roast, ground in the "
+                "store, installed lower espresso machines, added a loyalty programme and gathered about 10,000 store managers in New "
+                "Orleans. Net earnings fell from $673m in fiscal 2007 to $316m in fiscal 2008, then reached a record $946m in fiscal "
+                "2010."]),
             figs=[
                 dict(case=True, t="Where is the gap? In the newest US stores, as earnings halved", fig=B.ex_turn_gap("en"),
                      cap="Starbucks' net earnings and store count, fiscal 2006 to 2010 (reported, rounded).",
@@ -895,31 +831,26 @@ CHAPTERS = [
                   "result becomes evidence in an argument."],
             cap="The three calculations that turn an exhibit into a diagnosis, drawn without a company: the case below applies them.",
             pts=[
-                ("Change against a reference", "A number alone says nothing; against a reference it says whether things are getting better or "
-                 "worse, and by how much. The reference can be last year (growth), the plan or objective (variance), or a rival or the "
-                 "market (relative performance), and the question decides which: a question about the plan needs actual against plan, a question "
-                 "about position needs the company against its rivals. The change is (new − reference) / reference, and a fall in one line is "
-                 "traced to the lines that cause it, as in the profit tree."),
-                ("Proportion: shares and margins", "Ratios put figures in proportion: profit over sales gives the margin, each part over the total "
-                 "gives its weight, sales over stores or customers gives the productivity of each. They show what absolute numbers hide: a "
-                 "business can grow its sales while its margin shrinks, or a small unit can lose most of the money. They also make firms of "
-                 "different sizes comparable, which is why the course's numbers are mostly ratios."),
-                ("Non-financial signals", "Financial results are the end of a chain that starts with customers and operations. Satisfaction "
-                 "scores, service times, complaints, staff turnover and market share move first and explain why the money moved. They are the "
-                 "evidence for implementation questions (7S) and the indicators of the Balanced Scorecard; a diagnosis that stops "
-                 "at the financial numbers describes the symptom, not the cause."),
-                ("From numbers to a diagnosis", "The three calculations end in one sentence: where the problem is, how big it is and why. Every "
-                 "number in that sentence should be one you calculated, not one you copied, and it should point to a decision. Check the units, "
-                 "years and sources before using a figure, and round sensibly: the marker wants the reasoning, not the decimals."),
+                ("Change against a reference", "A number alone says nothing; against a reference it says whether things are better or worse, and by how much. The "
+                                               "reference can be last year (growth), the plan (variance), or a rival or the market, and the question decides which. "
+                                               "Change = (new − reference) / reference."),
+                ("Proportion: shares and margins", "Ratios put figures in proportion: profit over sales gives the margin, each part over the total its weight, sales over "
+                                                   "stores or customers their productivity. They show what absolute numbers hide, such as sales growing while the margin "
+                                                   "shrinks."),
+                ("Non-financial signals", "Financial results are the end of a chain that starts with customers and operations. Satisfaction, service times, "
+                                          "complaints, staff turnover and market share move first and explain why the money moved; they evidence implementation "
+                                          "questions (7S). Stopping at financial numbers describes the symptom, not the cause."),
+                ("From numbers to a diagnosis", "The three calculations end in one sentence: where the problem is, how big it is and why. Every number in it should be "
+                                                "one you calculated, and it should point to a decision. The marker wants the reasoning, not the decimals."),
             ],
-            how=["In the exam, spend the first minutes with the exhibits and a calculator: two or three changes against the right reference, one or "
-                 "two ratios, and the signals that explain them. Write each result next to the question it answers, so that it ends up as evidence "
-                 "in an argument."],
+            how=["In the exam, spend the first minutes with the exhibits and a calculator: two or three changes against the right "
+                 "reference, one or two ratios, and the signals that explain them, each result written next to the question it answers."],
             case=dict(name="McDonald's", ctx=[
-                "The McDonald's case closes with eleven exhibits: the share price against the stock market, five years of financial data, monthly "
-                "US sales, the size of the US quick-service market, economic and food-price series, the growth of the menu and the customer "
-                "satisfaction scores of the restaurant chains. Together they hold the evidence for every course question, but only once they are "
-                "transformed. The financial data cover the whole company in millions of dollars; the satisfaction scores run from 0 to 100."]),
+                "The McDonald's case closes with eleven exhibits: the share price against the stock market, five years of financial "
+                "data, monthly US sales, the size of the US quick-service market, economic and food-price series, the growth of the "
+                "menu and the customer satisfaction scores of the restaurant chains. They hold the evidence for every course question, "
+                "but only once transformed. The financial data cover the whole company in millions of dollars; the satisfaction scores "
+                "run from 0 to 100."]),
             figs=[
                 dict(case=True, t="Change against a reference: net income −14.8%, 31 points behind the market",
                      fig=B.ex_mcd_change("en"),

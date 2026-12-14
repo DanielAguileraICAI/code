@@ -164,52 +164,36 @@ CHAPTERS = [
             cap="La matriz del MIT CISR: cuatro modelos, la ventaja digital en que se apoya cada uno y los movimientos entre ellos, sin empresas: el "
                 "caso sitúa en ella a Netflix y a sus socios.",
             pts=[
-                ("Dos ejes", "El eje vertical mide el conocimiento del cliente final: una empresa que vende a través de agentes, minoristas o "
-                 "instaladores solo sabe en parte quién compra, qué usa y por qué, mientras que la que es dueña de la relación lo ve todo. El eje "
-                 "horizontal es el diseño del negocio, leído a través del control: en una cadena de valor la empresa fija la marca, el precio, los "
-                 "contratos y los datos de sus propios productos; en un ecosistema abre su oferta a terceros, incluso rivales, y cobra una renta por "
-                 "cada encuentro. Los dos ejes se argumentan con evidencias del caso, porque una empresa puede parecer digital sin haberse movido en "
-                 "ninguno."),
-                ("Proveedor", "El proveedor vende a través del canal de otro y compite en producto y coste; su ventaja digital es el "
-                 "<b>contenido</b>, el propio producto. A medida que los canales se digitalizan, el intermediario se queda con los datos del cliente "
-                 "y compara proveedores uno al lado de otro, así que la presión sobre el precio crece y el sector se concentra: es el modelo en el "
-                 "que se pierde poder. Sigue funcionando para una empresa cuyo producto es tan bueno que todos los canales deben tenerlo, lo que lo "
-                 "une a la diferenciación y al poder de negociación del canal."),
-                ("Omnicanal", "La empresa omnicanal es dueña de la relación con el cliente final en canales físicos y digitales, pero sigue "
-                 "gestionando su propia cadena de valor. Su ventaja es la <b>experiencia de cliente</b>: conoce su historial y sus necesidades y "
-                 "agrupa los productos en torno a ellas en lugar de venderlos por separado. Fracasa cuando los canales siguen aislados, de modo que el "
-                 "cliente es un desconocido en cada uno, o cuando empuja solo sus propios productos mientras el cliente quiere elegir, que es el "
-                 "hueco que aprovecha un ecosistema."),
-                ("Productor modular", "El productor modular hace un producto o servicio listo para conectar que cualquier ecosistema puede integrar "
-                 "mediante API, sin ser dueño del cliente final. Su ventaja es la <b>plataforma</b>: procesos, datos e infraestructura lo bastante "
-                 "buenos y baratos como para que lo elijan una y otra vez. El mercado es muy competitivo y solo los tres o cuatro mejores de cada "
-                 "categoría ganan dinero, así que es un juego de escala y coste, y la mayor parte de los datos del cliente se queda en el "
-                 "socio que lo integra."),
-                ("Impulsor del ecosistema", "El impulsor del ecosistema es el destino de todo un ámbito de necesidades del cliente: es dueño de la "
-                 "relación, añade ofertas de socios e incluso de rivales, y cobra una renta por cada interacción además de quedarse con los datos de "
-                 "todas ellas. Necesita las tres ventajas a la vez, contenido, experiencia y plataforma, y una gobernanza que mantenga a los socios "
-                 "dentro. Para el MIT es el modelo más rentable, pero en cada ámbito solo caben uno o dos, así que es un destino que hay que ganarse, "
-                 "no una recomendación por defecto."),
-                ("Moverse entre modelos", "Las flechas son los caminos habituales. Un proveedor va directo para captar la relación y los datos "
-                 "(hacia omnicanal) u ofrece su producto mediante API (hacia productor modular); una empresa omnicanal se convierte en impulsora "
-                 "abriendo su plataforma a terceros; un productor modular añade la relación con el cliente. Cada movimiento tiene un coste y un "
-                 "riesgo, normalmente un conflicto con el canal que vende hoy, así que se justifica con un número: el margen recuperado, los ingresos "
-                 "añadidos o los datos ganados."),
+                ("Dos ejes", "El eje vertical mide el conocimiento del cliente final: vender a través de agentes o minoristas es saber solo en parte "
+                             "quién compra y por qué. El eje horizontal es el diseño del negocio, leído a través del control: en una cadena de valor "
+                             "la empresa fija marca, precio, contratos y datos; en un ecosistema abre su oferta a terceros, incluso rivales, y cobra "
+                             "una renta por cada encuentro."),
+                ("Proveedor", "El proveedor vende a través del canal de otro y compite en producto y coste; su ventaja es el <b>contenido</b>. A "
+                              "medida que los canales se digitalizan, el intermediario se queda con los datos del cliente y compara proveedores, así "
+                              "que la presión sobre el precio crece: aquí se pierde poder."),
+                ("Omnicanal", "La empresa omnicanal es dueña de la relación con el cliente final en canales físicos y digitales, pero gestiona su "
+                              "propia cadena de valor. Su ventaja es la <b>experiencia de cliente</b>. Fracasa cuando los canales siguen aislados o "
+                              "empuja solo sus propios productos."),
+                ("Productor modular", "El productor modular hace un producto listo para conectar que cualquier ecosistema integra mediante API, sin ser dueño "
+                                      "del cliente final. Su ventaja es la <b>plataforma</b>: procesos, datos e infraestructura lo bastante baratos como para "
+                                      "que lo elijan una y otra vez. Solo los tres o cuatro mejores de cada categoría ganan dinero."),
+                ("Impulsor del ecosistema", "El impulsor del ecosistema es dueño de la relación en todo un ámbito de necesidades del cliente, añade ofertas de "
+                                            "socios y rivales, y cobra una renta por cada interacción además de los datos. Necesita contenido, experiencia y "
+                                            "plataforma a la vez. Para el MIT es el modelo más rentable, pero en cada ámbito solo caben uno o dos."),
+                ("Moverse entre modelos", "Las flechas son los caminos habituales: un proveedor va directo (hacia omnicanal) u ofrece API (hacia productor "
+                                          "modular); una empresa omnicanal abre su plataforma para ser impulsora; un productor modular añade la relación con el "
+                                          "cliente. Cada movimiento arriesga un conflicto con el canal actual, así que se justifica con un número."),
             ],
-            how=["En un caso, sitúa la empresa con evidencias en los dos ejes (quién conoce al cliente, quién controla marca, precio, contratos y "
-                 "datos), nombra la ventaja digital en que se apoya y el riesgo de quedarse donde está, y propón un movimiento con un número y su "
-                 "riesgo principal. No saltes a «convertirse en impulsor del ecosistema» salvo que la empresa ya tenga el contenido, la experiencia "
-                 "y la plataforma para llegar."],
+            how=["Sitúa la empresa en los dos ejes con evidencias, nombra su ventaja digital y el riesgo de quedarse donde está, y "
+                 "propón un movimiento con un número y su riesgo principal."],
             case=dict(name="Netflix", ctx=[
-                "Netflix se fundó en 1997 y en 1999 lanzó una suscripción de DVD por correo: los miembros pagaban una cuota mensual y era la "
-                "empresa, no un videoclub, la dueña de la relación y del historial de alquileres. Añadió el streaming en 2007 y sus propias series "
-                "con House of Cards en 2013, y en enero de 2016 se lanzó a la vez en 130 países más. Construyó su propia red de distribución de "
-                "contenidos (Open Connect) y tiene la mayoría de sus sistemas en Amazon Web Services, mientras que operadoras como Movistar en España "
-                "la incluyen en sus paquetes de fibra y televisión. Cuando estudios como Disney recuperaron sus catálogos para lanzar sus propios "
-                "servicios, Netflix se apoyó en sus producciones; en 2022 añadió un plan más barato con anuncios, en 2023 empezó a cobrar por "
-                "compartir cuenta y cerró 2024 con más de 300 millones de suscripciones de pago. El caso gira en torno a cómo una suscripción por "
-                "correo se convirtió en el impulsor del ecosistema del entretenimiento en vídeo, y qué es cada socio a su alrededor. La aseguradora "
-                "de la diapositiva de cálculo es ficticia."]),
+                "Netflix se fundó en 1997 y en 1999 lanzó una suscripción de DVD por correo: era la empresa, no un videoclub, la dueña "
+                "de la relación y del historial de alquileres. Añadió el streaming en 2007 y sus propias series con House of Cards en "
+                "2013, y en enero de 2016 se lanzó en 130 países más. Construyó su propia red de distribución de contenidos (Open "
+                "Connect), tiene la mayoría de sus sistemas en Amazon Web Services y operadoras como Movistar en España la incluyen en "
+                "sus paquetes. Cuando estudios como Disney recuperaron sus catálogos, se apoyó en sus producciones; en 2022 añadió un "
+                "plan con anuncios, desde 2023 cobra por compartir cuenta y cerró 2024 con más de 300 millones de suscripciones de "
+                "pago. La aseguradora de la diapositiva de cálculo es ficticia."]),
             figs=[
                 dict(t="Moverse entre modelos: lo que vale ir directo (ejemplo resuelto 1)", fig=B.calc_brisamar("es"),
                      cap="Una aseguradora ficticia que vende a través de agentes estudia una app: el paso de proveedor hacia omnicanal, con números.",
@@ -260,45 +244,33 @@ CHAPTERS = [
                    "dividido por el abandono."],
             cap2="Vender a través de un minorista frente a vender directo, y la cadena de la suscripción de la cuota al LTV, sin cifras.",
             pts=[
-                ("Modelo lineal o plataforma", "Un modelo lineal crea valor en línea: compra o fabrica un producto, es dueño del stock y "
-                 "lo revende con margen, así que crece añadiendo capacidad. Una plataforma apenas posee lo que cambia de manos; pone el "
-                 "emparejamiento, los cobros, los datos y las reglas que permiten a lados independientes comerciar, y cobra una comisión "
-                 "por cada encuentro. Por eso puede crecer más deprisa que cualquier modelo lineal, y por eso sus riesgos son otros: los lados pueden "
-                 "irse o usar plataformas rivales a la vez, y los reguladores pueden preguntar quién responde de las personas que trabajan a través "
-                 "de ella."),
-                ("Efectos de red", "En una plataforma cada lado atrae al otro: más clientes atraen más vendedores, y más vendedores atraen más "
-                 "clientes. Este efecto de red cruzado crea el problema del huevo y la gallina, porque al principio ningún lado tiene motivos para "
-                 "entrar, así que las plataformas subvencionan a un lado con precios bajos o promociones hasta que el bucle funciona solo. Cuando "
-                 "funciona, es una barrera de entrada y el mercado tiende a uno o dos ganadores. El efecto llega hasta donde llega la red que "
-                 "importa: si el valor viene de la densidad local, cada ciudad es una batalla aparte."),
-                ("La economía unitaria de la plataforma", "La prueba de una plataforma es la contribución por pedido: comisión y tarifas menos lo "
-                 "que se paga a los proveedores, las promociones y los costes de cobro. Los costes fijos, tecnología, marketing y equipos locales, "
-                 "se cubren luego con volumen, de modo que pedidos de equilibrio = costes fijos ÷ contribución. La densidad une las dos "
-                 "cosas: más pedidos por hora de proveedor y por kilómetro cuadrado bajan el coste de cada pedido, mientras que las promociones "
-                 "compradas para crecer pueden hacer que cada pedido adicional pierda dinero."),
-                ("D2C", "Vender directo al consumidor elimina al minorista y su margen, a menudo la mayor parte del precio final, pero la marca pasa "
-                 "a pagar la logística, los cobros y el coste de captar a cada cliente (CAC), que antes soportaba el minorista. El premio es la "
-                 "relación y los datos, qué compran, usan y abandonan los clientes, que alimentan los precios y los nuevos productos. El D2C compensa "
-                 "cuando captar clientes sigue siendo barato y hay escala suficiente para diluir los costes fijos; a poca escala, una licencia o un "
-                 "minorista suelen valer más."),
-                ("Suscripción", "Una suscripción convierte una venta en un flujo: la cuota mensual × el margen bruto da el margen mensual, y al "
-                 "dividirlo por la tasa de abandono mensual sale el valor del cliente en su vida (LTV), porque la vida media es 1 ÷ abandono. "
-                 "El modelo está sano cuando el LTV es al menos tres veces el coste de captar al suscriptor y el plazo de recuperación, CAC ÷ margen "
-                 "mensual, es corto. El abandono es la palanca con más efecto: reducirlo a la mitad duplica el LTV, por eso las empresas de "
-                 "suscripción gastan en retención, niveles de plan y costes de cambio antes que en captación."),
+                ("Modelo lineal o plataforma", "Un modelo lineal compra o fabrica un producto, es dueño del stock y lo revende con margen, así que crece añadiendo "
+                                               "capacidad. Una plataforma apenas posee lo que cambia de manos; pone emparejamiento, cobros, datos y reglas para lados "
+                                               "independientes, y cobra una comisión por cada encuentro. Puede crecer más deprisa, pero sus lados pueden irse o usar "
+                                               "rivales."),
+                ("Efectos de red", "Cada lado de una plataforma atrae al otro. Este efecto de red cruzado crea el problema del huevo y la gallina, así que "
+                                   "las plataformas subvencionan a un lado hasta que el bucle funciona solo; después el mercado tiende a uno o dos "
+                                   "ganadores. Si el valor viene de la densidad local, cada ciudad es una batalla aparte."),
+                ("La economía unitaria de la plataforma", "La prueba de una plataforma es la contribución por pedido: comisión y tarifas menos pagos a proveedores, promociones y "
+                                                          "costes de cobro. El volumen cubre los costes fijos: pedidos de equilibrio = costes fijos ÷ contribución. Las "
+                                                          "promociones compradas para ganar volumen pueden hacer que cada pedido adicional pierda dinero."),
+                ("D2C", "Vender directo elimina al minorista y su margen, pero la marca paga la logística, los cobros y el coste de captar a "
+                        "cada cliente (CAC). El premio es la relación y los datos. El D2C compensa cuando captar sigue siendo barato y la "
+                        "escala diluye los costes fijos."),
+                ("Suscripción", "Una suscripción convierte una venta en un flujo: cuota mensual × margen bruto da el margen mensual, y al dividirlo por "
+                                "el abandono mensual sale el valor del cliente en su vida (LTV), porque la vida media es 1 ÷ abandono. Está sana cuando "
+                                "el LTV es al menos tres veces el CAC y el plazo de recuperación, CAC ÷ margen mensual, es corto. Reducir el abandono a "
+                                "la mitad duplica el LTV."),
             ],
-            how=["En un caso, di primero qué modelo usa la empresa (lineal, plataforma, D2C o suscripción; muchas los mezclan) y calcula después su "
-                 "número clave: contribución por pedido y punto muerto para una plataforma, el margen que se queda y el CAC para el D2C, LTV ÷ CAC "
-                 "y plazo de recuperación para una suscripción. Cierra con la palanca que más mueve ese número."],
+            how=["Di qué modelo usa la empresa y calcula su número clave: contribución por pedido y punto muerto para una plataforma, "
+                 "margen que se queda y CAC para el D2C, LTV ÷ CAC y plazo de recuperación para una suscripción."],
             case=dict(name="Netflix y Glovo", ctx=[
-                "Glovo, fundada en Barcelona en 2015, es una plataforma de reparto: los clientes piden comida, compra y otros productos a "
-                "restaurantes y tiendas asociados, y los repartidores los llevan. Cobra una comisión a los socios y una tarifa de envío al cliente, "
-                "compite con Uber Eats y Just Eat ciudad a ciudad, y desde 2022 su accionista mayoritario es el grupo alemán Delivery Hero. Netflix "
-                "es el lado de la suscripción: una cuota mensual por miembro, un plan más barato con anuncios desde 2022 y un cobro por "
-                "compartir cuenta desde 2023, mientras que estudios que antes le licenciaban sus catálogos, como Disney con Disney+, ahora también "
-                "venden directo. El caso pregunta cómo gana dinero cada modelo: la economía de un pedido de Glovo y sus efectos de red, y la "
-                "aritmética de una suscripción o de un servicio directo. Todas las cifras en euros de las diapositivas son ilustrativas; el pedido de "
-                "Glovo usa los números del ejemplo resuelto 3."]),
+                "Glovo, fundada en Barcelona en 2015, es una plataforma de reparto: los clientes piden a restaurantes y tiendas "
+                "asociados y los repartidores llevan el pedido. Cobra una comisión a los socios y una tarifa de envío al cliente, "
+                "compite con Uber Eats y Just Eat ciudad a ciudad, y desde 2022 su accionista mayoritario es Delivery Hero. Netflix es "
+                "el lado de la suscripción: una cuota mensual, un plan con anuncios desde 2022 y un cobro por compartir cuenta desde "
+                "2023, mientras que estudios como Disney con Disney+ ahora también venden directo. Las cifras en euros son "
+                "ilustrativas; el pedido de Glovo usa los números del ejemplo resuelto 3."]),
             figs=[
                 dict(case=True, t="Efectos de red: en cada ciudad de Glovo, socios y pedidos se alimentan", fig=B.ex_glovo_loop("es"),
                      cap="Los dos bucles de una ciudad de Glovo: el cruzado (socios y clientes) y el de densidad (pedidos por hora de repartidor).",
@@ -346,44 +318,36 @@ CHAPTERS = [
             cap="La matriz de materialidad con sus cuatro zonas, los tres pilares ASG y la cadena de un tema material a un objetivo, sin empresas: el "
                 "caso la llena con los temas de Ikea.",
             pts=[
-                ("Los tres pilares ASG", "ASG agrupa las preguntas que hacen los inversores externos: <b>ambiental</b> (clima, contaminación y "
-                 "residuos, agua, recursos escasos), <b>social</b> (derechos humanos, condiciones laborales en la empresa y en sus proveedores, "
-                 "seguridad del producto, igualdad, datos) y <b>gobernanza</b> (un consejo independiente, la retribución de los directivos, cuentas "
-                 "fiables, ética y anticorrupción). Las calificaciones y las normas de información, como las de la UE, empujan a las empresas a "
-                 "informar de los tres, así que ASG es ante todo un lenguaje de riesgo y de acceso al capital. No dice qué temas importan más a una "
-                 "empresa concreta: eso es tarea de la materialidad."),
-                ("Los ODS", "Los 17 ODS son las metas de la ONU para 2030, desde la pobreza y la salud hasta el clima, los océanos y el consumo "
-                 "responsable. Están escritos para países, así que una empresa no adopta los diecisiete: elige los dos o tres que su negocio mueve de "
-                 "verdad, a través de sus productos, sus operaciones o su cadena de suministro, y muestra su contribución con indicadores. Marcar "
-                 "muchos objetivos sin un vínculo medible con el negocio es señal de greenwashing más que de estrategia."),
-                ("La matriz de materialidad", "La matriz puntúa cada tema por su importancia para los grupos de interés (clientes, empleados, "
-                 "inversores, reguladores, comunidades) y por su impacto en el negocio (ingresos, costes, riesgo, capital). Los temas por encima del "
-                 "umbral en los dos ejes son <b>materiales</b> y entran en la estrategia; los que importan a los grupos de interés pero menos al "
-                 "negocio se gestionan e informan; los que afectan al negocio pero preocupan a pocos se tratan como costes o riesgos ordinarios; el "
-                 "resto se vigila. Las puntuaciones salen de encuestas, entrevistas y datos, y la matriz debe actualizarse, porque una ley nueva o un "
-                 "escándalo pueden mover un tema al otro lado de la línea."),
-                ("De los temas a los objetivos", "Un tema material solo cuenta cuando se convierte en un objetivo con fecha, un indicador (KPI) "
-                 "medible, un responsable y un presupuesto: la misma lógica SMART que cualquier objetivo de negocio. Los objetivos se "
-                 "fijan mejor sobre toda la cadena de valor, no solo sobre los centros propios, y se ligan al ODS al que sirven. Una matriz cuya "
-                 "esquina material no tiene objetivos, u objetivos sin indicador, es la forma más común de greenwashing en la práctica."),
-                ("Por qué crea valor", "La sostenibilidad crea valor cuando mueve una rama del árbol del beneficio: más ingresos por "
-                 "productos que el cliente prefiere o que bajan sus propios costes, menos coste por usar menos energía y material, menos riesgo por un "
-                 "suministro seguro o menos multas y escándalos, y un coste del capital más bajo por financiadores e inversores que premian una buena "
-                 "calificación ASG. Si no se mueve ninguna rama, es un coste que la empresa debe justificar por otras razones; por eso el examen pide "
-                 "el número."),
+                ("Los tres pilares ASG", "ASG agrupa las preguntas de los inversores externos: <b>ambiental</b> (clima, contaminación y residuos, agua, recursos "
+                                         "escasos), <b>social</b> (derechos humanos, condiciones laborales en la empresa y sus proveedores, seguridad del "
+                                         "producto, igualdad, datos) y <b>gobernanza</b> (consejo independiente, retribución de directivos, cuentas fiables, "
+                                         "ética y anticorrupción). Es un lenguaje de riesgo y de acceso al capital; qué temas importan más lo decide la "
+                                         "materialidad."),
+                ("Los ODS", "Los 17 ODS son las metas de la ONU para 2030, escritas para países, así que una empresa elige los dos o tres que su "
+                            "negocio mueve de verdad y muestra su contribución con indicadores. Marcar muchos sin un vínculo medible es "
+                            "greenwashing."),
+                ("La matriz de materialidad", "La matriz puntúa cada tema por su importancia para los grupos de interés (clientes, empleados, inversores, "
+                                              "reguladores, comunidades) y por su impacto en el negocio (ingresos, costes, riesgo, capital). Los temas por encima del "
+                                              "umbral en los dos ejes son <b>materiales</b> y entran en la estrategia; el resto se gestionan, se tratan como riesgos "
+                                              "ordinarios o se vigilan. Una ley nueva o un escándalo pueden mover un tema."),
+                ("De los temas a los objetivos", "Un tema material solo cuenta cuando es un objetivo con fecha, un indicador (KPI) medible, un responsable y un "
+                                                 "presupuesto. Fija los objetivos sobre toda la cadena de valor y vincúlalos a su ODS. Temas materiales sin objetivos "
+                                                 "son el greenwashing más común."),
+                ("Por qué crea valor", "La sostenibilidad crea valor cuando mueve una rama del árbol del beneficio: ingresos por productos que el cliente "
+                                       "prefiere, menos coste por usar menos energía y material, menos riesgo y un coste del capital más bajo por una buena "
+                                       "calificación ASG. Si no se mueve ninguna rama, es un coste; el examen pide el número."),
             ],
-            how=["En un caso, enumera los temas candidatos bajo A, S y G, puntúalos en los dos ejes con una razón para cada puntuación y dibuja la "
-                 "matriz. Después convierte los dos o tres temas materiales en objetivos con un KPI, una fecha y un responsable, nombra el ODS al que "
-                 "sirve cada uno y di qué rama del árbol del beneficio mueve."],
+            how=["Enumera temas bajo A, S y G, puntúalos en los dos ejes con una razón y dibuja la matriz. Convierte los dos o tres "
+                 "materiales en objetivos con KPI, fecha y responsable, y nombra el ODS y la rama del árbol del beneficio que mueve cada "
+                 "uno."],
             case=dict(name="Ikea", ctx=[
-                "Ikea se fundó en Suecia en 1943 y vende muebles baratos en embalaje plano que el cliente lleva a casa y monta él mismo. Su tamaño "
-                "hace grandes sus temas de sostenibilidad: es uno de los mayores usuarios de madera del mundo, compra a proveedores de muchos países "
-                "y la mayor parte de su huella climática viene de los materiales que compra y de la energía que usan sus productos en casa de los "
-                "clientes, no de sus tiendas. Su estrategia, People & Planet Positive, la compromete a ser clima positivo en 2030, a usar solo "
-                "materiales renovables o reciclados en 2030 y a obtener la madera de fuentes más sostenibles, certificada FSC o reciclada; sus "
-                "proveedores deben cumplir un código de conducta llamado IWAY. La seguridad del producto también es un tema: en 2016 retiró en "
-                "Norteamérica millones de cómodas, entre ellas la Malm, tras accidentes por vuelco. El caso pregunta qué temas son materiales y cómo "
-                "se convierten en objetivos y en valor. Las puntuaciones de la matriz y las cifras en euros son ilustrativas."]),
+                "Ikea se fundó en Suecia en 1943 y vende muebles baratos en embalaje plano que el cliente monta él mismo. Es uno de los "
+                "mayores usuarios de madera del mundo; la mayor parte de su huella climática viene de los materiales que compra y de la "
+                "energía que usan sus productos en casa de los clientes, no de sus tiendas. Su estrategia, People & Planet Positive, la "
+                "compromete a ser clima positivo en 2030, a usar solo materiales renovables o reciclados en 2030 y a obtener la madera "
+                "de fuentes certificadas FSC o recicladas; los proveedores cumplen un código de conducta llamado IWAY. En 2016 retiró "
+                "en Norteamérica millones de cómodas, entre ellas la Malm, tras accidentes por vuelco. Las puntuaciones de la matriz y "
+                "las cifras en euros son ilustrativas."]),
             figs=[
                 dict(case=True, t="La matriz de materialidad: cuatro temas de Ikea superan 3,5 en los dos ejes",
                      fig=B.ex_ikea_matrix("es"),
@@ -432,44 +396,36 @@ CHAPTERS = [
                    "exige recortar antes en torno al 90%."],
             cap2="Los tres alcances a lo largo de la cadena de valor y el recorrido de la base al neto, sin cifras.",
             pts=[
-                ("De lineal a circular", "La economía lineal extrae materias primas, fabrica un producto, lo usa y lo tira, así que se pierde valor "
-                 "en cada desecho y los costes de la empresa siguen a los precios de las materias primas. La economía circular diseña productos y "
-                 "modelos de negocio para que productos, piezas y materiales vuelvan a circular: los productos duran más, se comparten, se reparan o "
-                 "se revenden, y los materiales vuelven a producción. Cambia el modelo de negocio, no solo la fábrica: vender el uso en lugar de la "
-                 "propiedad, recomprar productos usados o vender piezas de repuesto son decisiones estratégicas con sus propios ingresos y costes."),
-                ("La escalera de las R", "La escalera ordena las opciones según cuánto valor conservan. Arriba está el diseño: rechazar (R0) lo que "
-                 "no hace falta, repensar (R1) cómo se usa el producto, reducir (R2) material y energía. Después vienen los bucles que alargan la vida "
-                 "del producto: reutilizar (R3), reparar (R4), restaurar (R5), refabricar (R6) y readaptar (R7). Abajo están los bucles que solo "
-                 "conservan el material o su energía: reciclar (R8) y recuperar (R9). La regla es subir tan alto como permita el negocio, porque "
-                 "reciclar, por donde empiezan casi todas las empresas, es el bucle más largo."),
-                ("Medirlo", "La circularidad se mide por unidad de servicio, no por producto. El MIPS (material por unidad de servicio) divide todo "
-                 "el material usado en la vida del producto entre el servicio que da, como años de uso o kilómetros, de modo que una vida más larga o "
-                 "una segunda vida lo bajan aunque el producto pese más. El análisis de ciclo de vida (ACV) suma los impactos ambientales de cada "
-                 "etapa, de la extracción al desecho, y muestra dónde está el mayor impacto, que es donde conviene cerrar el siguiente bucle."),
-                ("El carbono por alcance", "El GHG Protocol divide las emisiones en tres alcances. El alcance 1 es lo que quema la propia empresa, "
-                 "el combustible de sus calderas y vehículos; el alcance 2, la electricidad y el calor que compra; el alcance 3, todo lo demás de su "
-                 "cadena de valor, aguas arriba en materiales y transporte comprados y aguas abajo en el uso y el fin de vida de sus productos. En "
-                 "casi todas las empresas el alcance 3 es con diferencia el mayor, así que un plan que solo cubre sus centros propios deja fuera la "
-                 "mayor parte del problema, y las palancas están en compras, diseño del producto y proveedores."),
-                ("Neutro en carbono o cero neto", "Una empresa puede llamarse neutra en carbono cuando compensa todo lo que sigue emitiendo, por "
-                 "grande que sea el residual, y por eso la afirmación es débil. Las normas de cero neto piden recortar primero, en torno al 90% en "
-                 "todos los alcances, y solo admiten absorciones para el pequeño residual. El orden es fijo: medir por alcance, recortar donde están "
-                 "las toneladas y después compensar o absorber el resto; las compensaciones compradas en lugar de recortes son un coste sin ventaja "
-                 "duradera y un riesgo para la reputación."),
+                ("De lineal a circular", "La economía lineal extrae materias primas, fabrica un producto y lo tira, así que se pierde valor en cada desecho y "
+                                         "los costes siguen a los precios de las materias primas. La economía circular diseña productos y modelos de negocio "
+                                         "para que productos, piezas y materiales vuelvan a circular: vender el uso en lugar de la propiedad, recomprar "
+                                         "productos usados, vender piezas de repuesto."),
+                ("La escalera de las R", "La escalera ordena las opciones según el valor que conservan. Arriba, el diseño: rechazar (R0), repensar (R1), reducir "
+                                         "(R2). Después, los bucles que alargan la vida del producto: reutilizar (R3), reparar (R4), restaurar (R5), refabricar "
+                                         "(R6), readaptar (R7). Abajo: reciclar (R8) y recuperar (R9), que solo conservan material o energía. Sube tan alto como "
+                                         "permita el negocio."),
+                ("Medirlo", "La circularidad se mide por unidad de servicio. El MIPS (material por unidad de servicio) divide todo el material "
+                            "usado en la vida del producto entre el servicio que da, así que una vida más larga o una segunda vida lo bajan. El "
+                            "análisis de ciclo de vida (ACV) suma los impactos de cada etapa y muestra dónde cerrar el siguiente bucle."),
+                ("El carbono por alcance", "El GHG Protocol divide las emisiones en tres alcances: el alcance 1 es lo que quema la propia empresa; el alcance 2, "
+                                           "la electricidad y el calor que compra; el alcance 3, todo lo demás de su cadena de valor, aguas arriba y aguas abajo. "
+                                           "El alcance 3 suele ser con diferencia el mayor, así que las palancas están en compras, diseño y proveedores."),
+                ("Neutro en carbono o cero neto", "Neutro en carbono solo significa compensar lo que aún se emite, por grande que sea, así que la afirmación es débil. "
+                                                  "Las normas de cero neto piden recortar primero, en torno al 90% en todos los alcances, y admiten absorciones solo para "
+                                                  "el pequeño residual. Orden: medir por alcance, recortar donde están las toneladas y después compensar el resto."),
             ],
-            how=["En un caso, sitúa cada movimiento circular de la empresa en la escalera de las R y di qué peldaño debería subir después; calcula un "
-                 "MIPS o un coste por unidad de servicio si hay números. Para el carbono, divide las emisiones por alcance, muestra qué alcance "
-                 "domina y construye el plan recortando primero con las palancas mayores, con las compensaciones al final."],
+            how=["Sitúa cada movimiento circular en la escalera de las R y di qué peldaño subir después; calcula un MIPS si hay números. "
+                 "Para el carbono, divide por alcance, muestra cuál domina y recorta primero con las palancas mayores, con las "
+                 "compensaciones al final."],
             case=dict(name="Ikea", ctx=[
-                "Ikea ha hecho de la economía circular parte de su modelo de negocio. Sus muebles en embalaje plano usan menos material y "
-                "viajan muy compactos, vende piezas de repuesto para que los muebles duren más y desde alrededor de 2020 tiene en muchos países un "
-                "servicio de recompra que compra a los clientes muebles de Ikea usados y los revende en sus tiendas. Algunos de sus frentes de "
-                "cocina están hechos con botellas de PET recicladas. Sus metas para 2030 son usar solo materiales renovables o reciclados y ser clima "
-                "positivo, reduciendo más gases de efecto invernadero en su cadena de valor de los que esa cadena emite. La mayor parte de esas "
-                "emisiones está fuera de sus tiendas y camiones, en los materiales que compra, las fábricas de sus proveedores y la energía que "
-                "usan sus productos en casa de los clientes; por eso pasó toda su iluminación a LED e invierte en energía eólica y solar. El caso "
-                "pregunta dónde está Ikea en la escalera de las R y dónde está de verdad su carbono. Los kilos de la estantería y el reparto de la "
-                "huella en las diapositivas son ilustrativos."]),
+                "Ikea ha hecho de la economía circular parte de su modelo de negocio. Sus muebles en embalaje plano usan menos material "
+                "y viajan muy compactos, vende piezas de repuesto para que duren más y desde alrededor de 2020 un servicio de recompra "
+                "en muchos países revende en sus tiendas muebles de Ikea usados. Algunos frentes de cocina están hechos con botellas de "
+                "PET recicladas. Sus metas para 2030 son usar solo materiales renovables o reciclados y ser clima positivo, reduciendo "
+                "más gases de efecto invernadero en su cadena de valor de los que esta emite. La mayor parte de las emisiones está "
+                "fuera de sus tiendas y camiones, en los materiales comprados, las fábricas de los proveedores y el uso por los "
+                "clientes; por eso pasó toda su iluminación a LED e invierte en energía eólica y solar. Los kilos de la estantería y el "
+                "reparto de la huella son ilustrativos."]),
             figs=[
                 dict(case=True, t="La escalera de las R: Ikea ocupa cuatro peldaños, de R2 a R8",
                      fig=B.ex_ikea_ladder("es"),
@@ -517,47 +473,35 @@ CHAPTERS = [
                    "miden lo bien que funciona."],
             cap2="La decisión de selección como una matriz de dos por dos y las medidas que se construyen sobre ella, sin cifras.",
             pts=[
-                ("El ciclo sigue al empleado", "El ciclo tiene tres franjas. <b>Atraer y seleccionar</b> convierte la estrategia en un plan de "
-                 "puestos (análisis, descripción y perfil del puesto), recluta candidatos o reduce plantilla y elige entre ellos. <b>Desarrollar</b> "
-                 "incorpora a las personas al puesto mediante la acogida, la formación y el desarrollo directivo. <b>Retener</b> evalúa el "
-                 "desempeño, retribuye y recompensa y ofrece una carrera, hasta que la salida, por baja voluntaria, jubilación o despido, reinicia la "
-                 "planificación. Todo ocurre dentro de un entorno externo de mercado laboral, legislación laboral, sindicatos y tecnología que la "
-                 "empresa no controla."),
-                ("Planificar: reclutar o reducir plantilla", "La planificación compara las personas que necesita la estrategia con las que tiene la "
-                 "empresa. Un déficit se cubre con reclutamiento, interno o externo, mediante portales de empleo, referencias, universidades o "
-                 "headhunters; un exceso, con una reducción de plantilla que va del desgaste natural y la jubilación anticipada a los despidos. "
-                 "Reducir plantilla es caro y visible: en España un despido improcedente cuesta 33 días de salario por año trabajado y uno objetivo "
-                 "procedente 20, así que los planes basados en el desgaste y la jubilación anticipada son más baratos pero más lentos, y los mejores "
-                 "suelen irse primero."),
-                ("Selección: válida y fiable", "La selección filtra el grupo de candidatos que formó el reclutamiento. Cada decisión tiene cuatro "
-                 "resultados: dos correctos, contratar a quien tendrá éxito y rechazar a quien fracasaría, y dos errores, aceptar a quien fracasa y "
-                 "rechazar a quien habría tenido éxito. Un método es <b>válido</b> si sus resultados predicen el desempeño en el puesto y "
-                 "<b>fiable</b> si da el mismo resultado cada vez; las muestras de trabajo y las entrevistas estructuradas suelen ser las más "
-                 "válidas. La tasa de acierto (buenas contrataciones ÷ todos los contratados) mide el método, y el rendimiento del embudo dice "
-                 "cuántos candidatos hay que atraer por cada contratación."),
-                ("Desarrollar y retener", "La acogida presenta a los nuevos el puesto y la empresa; la formación crea capacidades dentro y fuera del "
-                 "puesto (rotación, mentoría, e-learning); el desarrollo directivo prepara a los futuros directivos de forma formal o informal. La "
-                 "retención depende de que la evaluación, la retribución y la carrera funcionen juntas. La rotación es un coste, "
-                 "reclutamiento, formación y productividad perdida, así que una empresa cuya estrategia depende de personas con experiencia debe "
-                 "invertir más en esta franja que una que puede sustituirlas con facilidad."),
-                ("Cinco decisiones estratégicas", "El ciclo se dirige con cinco decisiones de política: <b>selección y promoción</b> (formar el "
-                 "talento dentro o comprarlo fuera), <b>evaluación</b> (juzgar el proceso o los resultados), <b>incentivos</b> (pagar el puesto o el "
-                 "rendimiento), <b>desarrollo directivo</b> (formar capacidades o detectarlas) y <b>relaciones laborales</b> (cómo trata la empresa "
-                 "con los sindicatos y la participación de los empleados). No hay una única respuesta correcta: deben encajar con la estrategia "
-                 "competitiva, un líder en costes que estandariza puestos, un diferenciador que invierte en capacidades escasas, y ser coherentes "
-                 "entre sí."),
+                ("El ciclo sigue al empleado", "El ciclo tiene tres franjas. <b>Atraer y seleccionar</b> convierte la estrategia en un plan de puestos (análisis, "
+                                               "descripción y perfil del puesto), recluta o reduce plantilla y elige. <b>Desarrollar</b> incorpora a las personas al "
+                                               "puesto mediante acogida, formación y desarrollo directivo. <b>Retener</b> evalúa, retribuye y ofrece una carrera, "
+                                               "hasta que la salida reinicia la planificación."),
+                ("Planificar: reclutar o reducir plantilla", "La planificación compara las personas que necesita la estrategia con las que tiene la empresa. Un déficit se cubre con "
+                                                             "reclutamiento; un exceso, con reducción de plantilla, del desgaste natural y la jubilación anticipada a los despidos. "
+                                                             "En España un despido improcedente cuesta 33 días de salario por año trabajado y uno objetivo procedente 20, así que el "
+                                                             "desgaste es más barato pero más lento."),
+                ("Selección: válida y fiable", "Cada decisión de selección tiene cuatro resultados: dos correctos (contratar a quien tendrá éxito, rechazar a quien "
+                                               "fracasaría) y dos errores. Un método es <b>válido</b> si predice el desempeño en el puesto y <b>fiable</b> si da el "
+                                               "mismo resultado cada vez; las muestras de trabajo y las entrevistas estructuradas suelen ser las más válidas. Tasa de "
+                                               "acierto = buenas contrataciones ÷ todos los contratados."),
+                ("Desarrollar y retener", "La acogida presenta a los nuevos el puesto; la formación crea capacidades (rotación, mentoría, e-learning); el "
+                                          "desarrollo directivo prepara a los futuros directivos. La retención necesita evaluación, retribución y carrera juntas. "
+                                          "La rotación cuesta reclutamiento, formación y productividad perdida."),
+                ("Cinco decisiones estratégicas", "Cinco decisiones de política dirigen el ciclo: <b>selección y promoción</b> (formar el talento o comprarlo), "
+                                                  "<b>evaluación</b> (juzgar el proceso o los resultados), <b>incentivos</b> (pagar el puesto o el rendimiento), "
+                                                  "<b>desarrollo directivo</b> (formar capacidades o detectarlas) y <b>relaciones laborales</b> (sindicatos y "
+                                                  "participación). Deben encajar con la estrategia competitiva y entre sí."),
             ],
-            how=["En un caso, recorre el ciclo etapa por etapa con los hechos del caso, enuncia después las cinco decisiones estratégicas tal como las "
-                 "toma la empresa y contrasta cada una con la estrategia. Si hay números, calcula el coste de la decisión sobre personas, "
-                 "indemnizaciones frente a desgaste o el coste por unidad de un contrato nuevo, y di qué opción encaja."],
+            how=["Recorre el ciclo etapa por etapa con los hechos del caso, enuncia las cinco decisiones y contrasta cada una con la "
+                 "estrategia. Con números, calcula el coste de la decisión sobre personas (indemnizaciones frente a desgaste)."],
             case=dict(name="Glovo", ctx=[
-                "Glovo construyó su red de reparto con repartidores que trabajaban como autónomos: se daban de alta en la app, elegían sus "
-                "horas y cobraban por pedido. El modelo se cuestionó en los tribunales y después en la ley. En septiembre de 2020 el Tribunal "
-                "Supremo declaró que un repartidor de Glovo era trabajador por cuenta ajena, no autónomo, y la Ley Rider de 2021 presumió la "
-                "relación laboral de los repartidores que trabajan a través de plataformas digitales y obligó a informar a los representantes de los "
-                "trabajadores sobre los algoritmos que afectan a las condiciones de trabajo. En 2024 Glovo anunció que pasaría a sus repartidores en "
-                "España a contratos laborales. El caso pregunta cómo cambia el contrato cada etapa del ciclo de RR. HH. y cada decisión estratégica, "
-                "y cuánto cuesta. La planta de la diapositiva de cálculo es ficticia y las cifras en euros son ilustrativas."]),
+                "Glovo construyó su red de reparto con repartidores autónomos que se daban de alta en la app, elegían sus horas y "
+                "cobraban por pedido. En septiembre de 2020 el Tribunal Supremo declaró que un repartidor de Glovo era trabajador por "
+                "cuenta ajena, y la Ley Rider de 2021 presumió la relación laboral de los repartidores de plataformas y obligó a "
+                "informar a los representantes de los trabajadores sobre los algoritmos que afectan a las condiciones de trabajo. En "
+                "2024 Glovo anunció que pasaría a sus repartidores en España a contratos laborales. La planta de la diapositiva de "
+                "cálculo es ficticia; las cifras en euros son ilustrativas."]),
             figs=[
                 dict(t="Planificar: suprimir 60 puestos, despidos o desgaste (ejemplo resuelto 6)", fig=B.calc_cut("es"),
                      cap="Indemnizaciones frente a un plan suave en una planta ficticia, con los números del ejemplo resuelto 6.",
@@ -609,47 +553,34 @@ CHAPTERS = [
                    "calcularlo."],
             cap2="El mix retributivo y la cadena del objetivo al bonus con su fórmula, sin cifras.",
             pts=[
-                ("Evaluación: qué se juzga", "Una evaluación puede juzgar una impresión global, comportamientos o resultados. El <b>ensayo "
-                 "escrito</b> y la <b>escala gráfica</b> son baratos pero vagos; la <b>comparación multipersonal</b> ordena a las personas entre sí "
-                 "y tiene riesgos legales y de clima; el <b>incidente crítico</b> recoge ejemplos reales de buenas y malas conductas; las <b>BARS</b> "
-                 "(escalas de calificación ancladas en conductas) anclan cada punto de la escala en una conducta real del puesto; la <b>APO</b> "
-                 "(dirección por objetivos, MBO) juzga resultados frente a objetivos pactados de antemano; y el <b>360°</b> reúne las opiniones del "
-                 "jefe, los compañeros, los colaboradores y los clientes. Cuanto más específica es la evidencia, más tiempo cuesta el método."),
-                ("Ajustar el método al puesto", "El método adecuado depende de lo que controla el puesto. Cuando la persona controla resultados "
-                 "medibles, la APO juzga lo que importa; cuando los resultados dependen de otros o llegan tarde, los métodos de conducta como las "
-                 "BARS juzgan lo que la persona puede influir; para directivos cuyo trabajo se ve desde muchos lados, el 360° añade las opiniones que "
-                 "un jefe solo no ve. Un único método para todos es más barato, pero juzga algunos puestos por cosas que no controlan, lo que parece "
-                 "injusto y lleva a conductas equivocadas."),
-                ("Objetivos: SMART y FAST", "Los objetivos unen la evaluación con la estrategia. <b>SMART</b> revisa cómo se redacta cada "
-                 "objetivo: específico, medible, alcanzable, realista y con plazo. <b>FAST</b> (tratado a menudo, ambicioso, específico, "
-                 "transparente) añade cómo se usan los objetivos durante el año: revisados a menudo y no una sola vez, exigentes y no cómodos, y "
-                 "visibles para que los equipos se alineen. Un objetivo que no pasa una de las dos pruebas no se puede evaluar con justicia, y por "
-                 "tanto tampoco pagar con justicia."),
-                ("El mix retributivo", "La retribución total mezcla varias partes, y cada una premia algo distinto: el <b>salario fijo</b> paga el "
-                 "puesto, las capacidades, el mercado y la antigüedad; el <b>variable</b> premia los resultados del año; las <b>acciones</b> atan a "
-                 "las personas al valor a largo plazo; los <b>beneficios sociales</b>, como el seguro médico, la comida o el transporte, aportan "
-                 "valor fiscal y de retención; y el <b>salario emocional</b>, flexibilidad, formación y clima, premia sin dinero. El mix sigue a la "
-                 "estrategia: más variable donde los resultados son medibles e individuales, más fijo y largo plazo donde importan la cooperación y la "
-                 "paciencia."),
-                ("Diseño de incentivos", "Un bonus sigue una cadena, objetivo, evaluación del logro, peso, puntos obtenidos y pago, de modo que "
-                 "bonus = bonus objetivo × Σ (peso × logro). La gente optimiza lo que pesa, así que los pesos deben estar en los inductores de la "
-                 "estrategia, pocos para que importen, con mínimos y topes que limiten las trampas. Un bonus solo sobre volumen compra volumen, a "
-                 "menudo con descuentos o promociones; uno solo sobre el beneficio a corto plazo recorta la inversión. Unos pesos equilibrados pagan "
-                 "menos por el crecimiento equivocado y más por el correcto."),
+                ("Evaluación: qué se juzga", "Una evaluación puede juzgar una impresión, comportamientos o resultados. El <b>ensayo escrito</b> y la <b>escala "
+                                             "gráfica</b> son baratos pero vagos; la <b>comparación multipersonal</b> ordena a las personas entre sí; el "
+                                             "<b>incidente crítico</b> recoge ejemplos reales; las <b>BARS</b> (escalas de calificación ancladas en conductas) "
+                                             "anclan cada punto de la escala en una conducta real del puesto; la <b>APO</b> (dirección por objetivos, MBO) juzga "
+                                             "resultados frente a objetivos pactados; el <b>360°</b> reúne a jefe, compañeros, colaboradores y clientes."),
+                ("Ajustar el método al puesto", "El método adecuado depende de lo que controla el puesto: APO cuando la persona controla resultados medibles; BARS "
+                                                "cuando los resultados dependen de otros o llegan tarde; 360° para directivos vistos desde muchos lados. Un único "
+                                                "método para todos juzga algunos puestos por cosas que no controlan."),
+                ("Objetivos: SMART y FAST", "<b>SMART</b> revisa cómo se redacta un objetivo: específico, medible, alcanzable, realista y con plazo. <b>FAST</b> "
+                                            "(tratado a menudo, ambicioso, específico, transparente) revisa cómo se usan los objetivos durante el año."),
+                ("El mix retributivo", "La retribución total mezcla partes: el <b>salario fijo</b> paga el puesto, las capacidades y la antigüedad; el "
+                                       "<b>variable</b>, los resultados del año; las <b>acciones</b>, el valor a largo plazo; los <b>beneficios sociales</b>, "
+                                       "como seguro médico, comida o transporte, aportan valor fiscal y de retención; el <b>salario emocional</b> "
+                                       "(flexibilidad, formación, clima) premia sin dinero. El mix sigue a la estrategia."),
+                ("Diseño de incentivos", "Bonus = bonus objetivo × Σ (peso × logro). La gente optimiza lo que pesa, así que pon pocos pesos en los inductores de "
+                                         "la estrategia, con mínimos y topes. Un bonus solo sobre volumen compra volumen con descuentos; solo sobre el beneficio "
+                                         "a corto plazo recorta la inversión."),
             ],
-            how=["En un caso, asigna un método de evaluación a cada puesto clave con una razón, reescribe un objetivo para que pase SMART y FAST y "
-                 "calcula el bonus a partir del objetivo, los pesos y el logro. Después muestra qué premia el esquema actual y lleva los pesos a los "
-                 "inductores de la estrategia."],
+            how=["Asigna un método a cada puesto clave con una razón, reescribe un objetivo para que pase SMART y FAST y calcula el "
+                 "bonus con objetivo, pesos y logro. Después lleva los pesos a los inductores de la estrategia."],
             case=dict(name="Glovo", ctx=[
-                "Con repartidores autónomos, Glovo evaluaba y recompensaba a través de su app: una puntuación de excelencia hecha con las "
-                "valoraciones de clientes y socios, el trabajo en las horas de más demanda y la fiabilidad decidía qué repartidores podían reservar "
-                "antes las siguientes franjas, y el pago era por pedido. Cuando el Tribunal Supremo declaró en 2020 que un repartidor era trabajador "
-                "por cuenta ajena, este tipo de puntuación formó parte de las pruebas de que la plataforma dirigía el trabajo, y la Ley Rider de 2021 "
-                "obligó a las plataformas a compartir con los representantes de los trabajadores las reglas de los algoritmos que afectan a las "
-                "condiciones de trabajo. Con repartidores asalariados y una gran plantilla de directores de ciudad, agentes de soporte e "
-                "ingenieros, Glovo necesita métodos de evaluación e incentivos para puestos muy distintos. El caso pregunta cómo evaluar cada puesto "
-                "y qué debe premiar el bonus de un director de ciudad. Los objetivos, los pesos y las cifras en euros de las diapositivas son "
-                "ilustrativos."]),
+                "Con repartidores autónomos, Glovo evaluaba y recompensaba a través de su app: una puntuación de excelencia hecha con "
+                "valoraciones de clientes y socios, trabajo en las horas de más demanda y fiabilidad decidía quién reservaba antes las "
+                "siguientes franjas, y el pago era por pedido. Cuando el Tribunal Supremo declaró en 2020 que un repartidor era "
+                "trabajador por cuenta ajena, esta puntuación formó parte de las pruebas de que la plataforma dirigía el trabajo, y la "
+                "Ley Rider de 2021 obligó a las plataformas a compartir con los representantes de los trabajadores las reglas de los "
+                "algoritmos. Glovo tiene también directores de ciudad, agentes de soporte e ingenieros, así que necesita métodos e "
+                "incentivos para puestos muy distintos. Los objetivos, los pesos y las cifras en euros son ilustrativos."]),
             figs=[
                 dict(case=True, t="Evaluación: la puntuación de Glovo, barata y específica, medía disponibilidad",
                      fig=B.ex_glovo_score("es"),
