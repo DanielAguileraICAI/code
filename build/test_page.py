@@ -162,8 +162,8 @@ function practice(next){
  });
 
  add('study answers on the click', 400, function(){
-  // study mode: a one-answer pick reveals at once; with several answers each tick turns green or red, stays ticked,
-  // and the question finishes when every right option is ticked
+  // study mode: a one-answer pick reveals at once; with several answers a click only ticks or unticks (accent colour)
+  // and "Check answer" marks it: right ticks green, wrong ticks red, missed right options amber
   var all=[].slice.call(sec.querySelectorAll('article.q'));
   var mq=all.filter(function(a){ return a.dataset.kind==='multiple' && a.querySelectorAll('ol.opts li.ok').length>=2 && a.querySelector('ol.opts li:not(.ok)'); })[0];
   var sq=all.filter(function(a){ return a.dataset.kind==='single' && (!mq || a.dataset.test===mq.dataset.test); })[0];
@@ -172,18 +172,24 @@ function practice(next){
   B.cfg({cs:sq.dataset.test, types:[], units:[], only:[], mode:'study'});
   B.start();
   var s=B.state(); if(!s.run||s.run.mode!=='study'){ F('practice: no study run for the click test '+JSON.stringify(s.run)); return false; }
-  var bg=function(li){ return getComputedStyle(li).backgroundColor; }, RED='rgb(249, 230, 230)', GREEN='rgb(229, 244, 236)';
+  var bg=function(li){ return getComputedStyle(li).backgroundColor; }, RED='rgb(249, 230, 230)', GREEN='rgb(229, 244, 236)', AMBER='rgb(255, 244, 220)';
   if(mq){ B.show(s.run.keys.indexOf(mq.dataset.key));   // the bank has no several-answer question today; this part runs once one is added
     var oks=[].slice.call(mq.querySelectorAll('ol.opts li.ok')), bad=mq.querySelector('ol.opts li:not(.ok)');
     bad.click();
-    if(mq.classList.contains('revealed')) F('practice: a wrong tick finished a several-answer question');
-    if(!bad.classList.contains('sel')||bg(bad)!==RED) F('practice: a wrong tick is not red at once: '+bg(bad));
-    bad.click(); if(!bad.classList.contains('sel')) F('practice: a second click unticked a coloured option');
+    if(mq.classList.contains('revealed')) F('practice: a tick finished a several-answer question');
+    if(!bad.classList.contains('sel')) F('practice: a click did not tick a several-answer option');
+    if(bg(bad)===RED||bg(bad)===GREEN) F('practice: a tick is coloured before Check answer: '+bg(bad));
+    if(mq.querySelector('.qkey .qk-v')) F('practice: a several-answer verdict shows before Check answer');
+    bad.click(); if(bad.classList.contains('sel')) F('practice: a second click did not untick');
     oks[0].click();
-    if(bg(oks[0])!==GREEN) F('practice: a right tick is not green at once: '+bg(oks[0]));
-    if(mq.classList.contains('revealed')) F('practice: one right tick of several finished the question');
-    oks.slice(1).forEach(function(li){ li.click(); });
-    if(!mq.classList.contains('revealed')) F('practice: ticking every right option did not finish the question'); }
+    if(bg(oks[0])===GREEN||mq.classList.contains('revealed')) F('practice: a right tick is marked before Check answer');
+    mq.querySelector('.chk').click();
+    if(!mq.classList.contains('revealed')) F('practice: Check answer did not mark a several-answer question');
+    if(bg(oks[0])!==GREEN) F('practice: a right tick is not green after Check answer: '+bg(oks[0]));
+    if(bg(oks[1])!==AMBER) F('practice: a missed right option is not amber: '+bg(oks[1]));
+    var mv=mq.querySelector('.qkey .qk-v'); if(!mv||!mv.classList.contains('qk-part')) F('practice: one right tick of several is not "partly right": '+(mv&&mv.className));
+    else if(getComputedStyle(mv).color!=='rgb(154, 91, 0)') F('practice: the partly-right verdict is not amber: '+getComputedStyle(mv).color);
+    bad.click(); if(bad.classList.contains('sel')) F('practice: a marked question took another tick'); }
   B.show(s.run.keys.indexOf(sq.dataset.key)); if(shown()[0]!==sq) F("practice: could not show the one-answer question"); var w=sq.querySelector('ol.opts li:not(.ok)'), ok=sq.querySelector('ol.opts li.ok');
   if(sq.classList.contains('revealed')) F('practice: a one-answer question is revealed before any pick');
   w.click();

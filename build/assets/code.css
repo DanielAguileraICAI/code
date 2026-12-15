@@ -762,10 +762,7 @@ section.part details.fold[open] > summary::before { content: "\2212"; }
 section.part details.fold > summary:hover { background: #eef3fd; }
 section.part details.fold > .fold-b { padding-top: 12px; }
 section.part details.fold + details.fold { margin-top: 8px; }
-
-/* study mode, several answers: each tick turns green or red at once and stays ticked until the question finishes */
-#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel { cursor: default; }
-#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.ok { background: var(--good-soft); border-color: var(--good); }
-#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.ok .L { background: var(--good); border-color: var(--good); color: #fff; }
-#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.no { background: var(--bad-soft); border-color: var(--bad); }
-#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.no .L { background: var(--bad); border-color: var(--bad); color: #fff; }
+/* several answers, after "Check answer": a right option left unticked is amber, not green */
+#cheat-quiz .q.revealed[data-kind="multiple"] ol.opts li.ok:not(.sel) { border: 1.5px dashed #c98a00; background: #fff4dc; opacity: 1; }
+#cheat-quiz .q.revealed[data-kind="multiple"] ol.opts li.ok:not(.sel) .L { border-color: #c98a00; color: #9a5b00; }
+#cheat-quiz .q.revealed[data-kind="multiple"] ol.opts li.ok:not(.sel)::after { color: #9a5b00; }
