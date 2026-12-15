@@ -161,6 +161,43 @@ function practice(next){
   B.cfg({types:[]});
  });
 
+ add('study answers on the click', 400, function(){
+  // study mode: a one-answer pick reveals at once; with several answers each tick turns green or red, stays ticked,
+  // and the question finishes when every right option is ticked
+  var all=[].slice.call(sec.querySelectorAll('article.q'));
+  var mq=all.filter(function(a){ return a.dataset.kind==='multiple' && a.querySelectorAll('ol.opts li.ok').length>=2 && a.querySelector('ol.opts li:not(.ok)'); })[0];
+  var sq=all.filter(function(a){ return a.dataset.kind==='single' && (!mq || a.dataset.test===mq.dataset.test); })[0];
+  if(!sq){ F('practice: no one-answer question to test'); return false; }
+  var inCase=all.filter(function(a){return a.dataset.test===sq.dataset.test;});
+  B.cfg({cs:sq.dataset.test, types:[], units:[], only:[], mode:'study'});
+  B.start();
+  var s=B.state(); if(!s.run||s.run.mode!=='study'){ F('practice: no study run for the click test '+JSON.stringify(s.run)); return false; }
+  var bg=function(li){ return getComputedStyle(li).backgroundColor; }, RED='rgb(249, 230, 230)', GREEN='rgb(229, 244, 236)';
+  if(mq){ B.show(s.run.keys.indexOf(mq.dataset.key));   // the bank has no several-answer question today; this part runs once one is added
+    var oks=[].slice.call(mq.querySelectorAll('ol.opts li.ok')), bad=mq.querySelector('ol.opts li:not(.ok)');
+    bad.click();
+    if(mq.classList.contains('revealed')) F('practice: a wrong tick finished a several-answer question');
+    if(!bad.classList.contains('sel')||bg(bad)!==RED) F('practice: a wrong tick is not red at once: '+bg(bad));
+    bad.click(); if(!bad.classList.contains('sel')) F('practice: a second click unticked a coloured option');
+    oks[0].click();
+    if(bg(oks[0])!==GREEN) F('practice: a right tick is not green at once: '+bg(oks[0]));
+    if(mq.classList.contains('revealed')) F('practice: one right tick of several finished the question');
+    oks.slice(1).forEach(function(li){ li.click(); });
+    if(!mq.classList.contains('revealed')) F('practice: ticking every right option did not finish the question'); }
+  B.show(s.run.keys.indexOf(sq.dataset.key)); if(shown()[0]!==sq) F("practice: could not show the one-answer question"); var w=sq.querySelector('ol.opts li:not(.ok)'), ok=sq.querySelector('ol.opts li.ok');
+  if(sq.classList.contains('revealed')) F('practice: a one-answer question is revealed before any pick');
+  w.click();
+  if(!sq.classList.contains('revealed')) F('practice: a one-answer pick did not reveal at once');
+  var v=sq.querySelector('.qkey .qk-v'); if(!v||!v.classList.contains('qk-zero')) F('practice: a wrong one-answer pick did not get a wrong verdict at once');
+  if(bg(w)!==RED) F('practice: a wrong one-answer pick is not red: '+bg(w));
+  if(bg(ok)==='rgba(0, 0, 0, 0)'||bg(ok)==='rgb(255, 255, 255)') F('practice: the right option is not shown green after a wrong pick: '+bg(ok));
+  var ans=sq.querySelector('.ans'); if(ans&&!vis(ans)) F('practice: the explanation does not open on the pick');
+  ok.click(); if(ok.classList.contains('sel')) F('practice: a revealed question took a second pick');
+  R.info.instant={multi:mq&&mq.dataset.key, single:sq.dataset.key};
+  document.getElementById('qz-exit').click();
+  B.cfg({cs:''});
+ });
+
  add('study run', 700, function(){
   // a question bank as a card: size and order apply to it (10 shuffled study-sheet questions)
   B.cfg({cs:'', types:[], units:[], only:[], mode:'study', n:'10', order:'shuffle'});

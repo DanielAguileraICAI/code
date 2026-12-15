@@ -196,6 +196,7 @@
   function grade3(q, v) { var p = ptsOf(q); return v >= p - 1e-9 ? 'full' : v > 0 ? 'part' : 'zero'; }
   function refLink(q) { return '<a href="#' + q.dataset.ref + '" class="qref">' + esc(q.dataset.reft) + '</a>'; }
   function uname(u) { return TOPN[u] || T.other; }
+  function instant() { return !!(run && run.mode === 'study' && !run.sim && !run.review); }
 
   // ---------- wire every question once ----------
   Q.forEach(function (q, i) {
@@ -213,10 +214,15 @@
         li.tabIndex = 0; li.setAttribute('role', kind === 'single' ? 'radio' : 'checkbox');
         function pick() {
           if (!run || run.review || q.classList.contains('revealed')) return;
-          var s = S(q), sel = s.sel || [];
-          if (kind === 'single') sel = sel[0] === k ? [] : [k];
+          var s = S(q), sel = s.sel || [], now = instant();
+          // study mode answers on the click: one answer reveals at once; with several, each tick turns green or red and stays,
+          // and the question finishes when every right option is ticked ("Check answer" finishes it earlier)
+          if (kind === 'single') sel = sel[0] === k && !now ? [] : [k];
+          else if (now) { if (sel.indexOf(k) >= 0) return; sel = sel.concat([k]); }
           else sel = sel.indexOf(k) >= 0 ? sel.filter(function (x) { return x !== k; }) : sel.concat([k]);
-          s.sel = sel; paint(q); stats();
+          s.sel = sel;
+          if (now && (kind === 'single' || q._o.every(function (x) { return !x.ok || sel.indexOf(x.k) >= 0; }))) s.done = true;
+          paint(q); stats();
         }
         li.addEventListener('click', pick);
         li.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(); } });
@@ -286,6 +292,7 @@
     var i = q.dataset.i, s = st[i] || {}, pts = ptsOf(q), chip = q.querySelector('.q-top .chip');
     q.querySelectorAll('ol.opts li').forEach(function (li, k) { var on = (s.sel || []).indexOf(k) >= 0; li.classList.toggle('sel', on); li.setAttribute('aria-checked', on ? 'true' : 'false'); });
     q.classList.toggle('revealed', !!s.done);
+    q.classList.toggle('instant', instant());
     q.classList.remove('full', 'partial', 'zero', 'todo');
     var v = s.done ? score(q) : null;
     if (s.done && v == null) { q.classList.add('todo'); chip.textContent = T.markOf(fmt(pts)); }

@@ -1727,6 +1727,13 @@ section.part details.fold[open] > summary::before { content: "\2212"; }
 section.part details.fold > summary:hover { background: #eef3fd; }
 section.part details.fold > .fold-b { padding-top: 12px; }
 section.part details.fold + details.fold { margin-top: 8px; }
+
+/* study mode, several answers: each tick turns green or red at once and stays ticked until the question finishes */
+#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel { cursor: default; }
+#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.ok { background: var(--good-soft); border-color: var(--good); }
+#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.ok .L { background: var(--good); border-color: var(--good); color: #fff; }
+#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.no { background: var(--bad-soft); border-color: var(--bad); }
+#cheat-quiz .q.instant[data-kind="multiple"]:not(.revealed) ol.opts li.sel.no .L { background: var(--bad); border-color: var(--bad); color: #fff; }
 </style></head><body>
 <div id="welcome" aria-hidden="true"><h1 class="wl-full" aria-label="Creación, Organización y Dirección de Empresas"><span class="wl-m wl-k"><span class="wl-c" style="animation-delay:0.020s">C</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.036s">r</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.052s">e</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.068s">a</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.084s">c</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.100s">i</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.116s">ó</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.132s">n</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.148s">,</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.164s">&nbsp;</span></span><span class="wl-m wl-k"><span class="wl-c" style="animation-delay:0.164s">O</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.180s">r</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.196s">g</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.212s">a</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.228s">n</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.244s">i</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.260s">z</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.276s">a</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.292s">c</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.308s">i</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.324s">ó</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.340s">n</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.356s">&nbsp;</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.356s">y</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.372s">&nbsp;</span></span><span class="wl-m wl-k"><span class="wl-c" style="animation-delay:0.372s">D</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.388s">i</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.404s">r</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.420s">e</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.436s">c</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.452s">c</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.468s">i</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.484s">ó</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.500s">n</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.516s">&nbsp;</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.516s">d</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.532s">e</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.548s">&nbsp;</span></span><span class="wl-m wl-k"><span class="wl-c" style="animation-delay:0.548s">E</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.564s">m</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.580s">p</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.596s">r</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.612s">e</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.628s">s</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.644s">a</span></span><span class="wl-m wl-x"><span class="wl-c" style="animation-delay:0.660s">s</span></span></h1></div>
 <div id="view-switch" role="group" aria-label="View"><button type="button" data-view="key" data-f="theory" aria-pressed="true">Theory</button><button type="button" data-view="frame" aria-pressed="false">Framework</button><button type="button" data-view="summary" aria-pressed="false">Summary</button><button type="button" data-view="quiz" aria-pressed="false">Practice</button><a class="vs-lang" href="es/index.html" hreflang="es" aria-label="Versión en español" title="Versión en español"><span class="vs-cur" aria-hidden="true"><svg class="vs-flag" viewBox="0 0 60 30" width="20" height="10" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L30 15L29.1 16.8L-.9 1.8ZM30 15L60 30L60.9 28.2L30.9 13.2ZM60 0L30 15L29.1 13.2L59.1-1.8ZM30 15L0 30L.9 31.8L30.9 16.8Z" fill="#c8102e"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>EN</span><span class="vs-oth" lang="es" aria-hidden="true"><svg class="vs-flag" viewBox="0 0 750 500" width="15" height="10" aria-hidden="true" focusable="false"><rect width="750" height="500" fill="#aa151b"/><rect y="125" width="750" height="250" fill="#f1bf00"/></svg>ES</span></a></div>
@@ -3247,6 +3254,7 @@ window.addEventListener('load',function(){setTimeout(paint,0);});window.addEvent
   function grade3(q, v) { var p = ptsOf(q); return v >= p - 1e-9 ? 'full' : v > 0 ? 'part' : 'zero'; }
   function refLink(q) { return '<a href="#' + q.dataset.ref + '" class="qref">' + esc(q.dataset.reft) + '</a>'; }
   function uname(u) { return TOPN[u] || T.other; }
+  function instant() { return !!(run && run.mode === 'study' && !run.sim && !run.review); }
 
   // ---------- wire every question once ----------
   Q.forEach(function (q, i) {
@@ -3264,10 +3272,15 @@ window.addEventListener('load',function(){setTimeout(paint,0);});window.addEvent
         li.tabIndex = 0; li.setAttribute('role', kind === 'single' ? 'radio' : 'checkbox');
         function pick() {
           if (!run || run.review || q.classList.contains('revealed')) return;
-          var s = S(q), sel = s.sel || [];
-          if (kind === 'single') sel = sel[0] === k ? [] : [k];
+          var s = S(q), sel = s.sel || [], now = instant();
+          // study mode answers on the click: one answer reveals at once; with several, each tick turns green or red and stays,
+          // and the question finishes when every right option is ticked ("Check answer" finishes it earlier)
+          if (kind === 'single') sel = sel[0] === k && !now ? [] : [k];
+          else if (now) { if (sel.indexOf(k) >= 0) return; sel = sel.concat([k]); }
           else sel = sel.indexOf(k) >= 0 ? sel.filter(function (x) { return x !== k; }) : sel.concat([k]);
-          s.sel = sel; paint(q); stats();
+          s.sel = sel;
+          if (now && (kind === 'single' || q._o.every(function (x) { return !x.ok || sel.indexOf(x.k) >= 0; }))) s.done = true;
+          paint(q); stats();
         }
         li.addEventListener('click', pick);
         li.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pick(); } });
@@ -3337,6 +3350,7 @@ window.addEventListener('load',function(){setTimeout(paint,0);});window.addEvent
     var i = q.dataset.i, s = st[i] || {}, pts = ptsOf(q), chip = q.querySelector('.q-top .chip');
     q.querySelectorAll('ol.opts li').forEach(function (li, k) { var on = (s.sel || []).indexOf(k) >= 0; li.classList.toggle('sel', on); li.setAttribute('aria-checked', on ? 'true' : 'false'); });
     q.classList.toggle('revealed', !!s.done);
+    q.classList.toggle('instant', instant());
     q.classList.remove('full', 'partial', 'zero', 'todo');
     var v = s.done ? score(q) : null;
     if (s.done && v == null) { q.classList.add('todo'); chip.textContent = T.markOf(fmt(pts)); }
