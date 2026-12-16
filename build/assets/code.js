@@ -817,6 +817,7 @@
   }
   function slide(c) {
     var s = document.createElement('div'); s.className = 'dk-slide' + (c.querySelector('figure') ? '' : ' nofig') + (c.querySelector('ul li, p.sm-rule') ? '' : ' notext') + (c.classList.contains('big') ? ' big' : '') + (c.classList.contains('tex-on') ? ' tex-on' : '');  // a shown example stays shown
+    var full = c.querySelector('p.sm-full'); if (full) s.appendChild(full.cloneNode(true));  // an acronym tool's full name, over its title
     var h = c.querySelector('h4').cloneNode(true), a = h.querySelector('a');
     if (a) { a.className = 'dk-open'; a.textContent = L.open + ' ↗'; a.removeAttribute('title'); }
     s.appendChild(h);

@@ -747,12 +747,6 @@ Analysing a business case
         Zone III: withdrawal | harvest, sell or close
       ~ ADL against BCG and GE | maturity replaces market growth and adds a reading of risk; all three share the limits of two dimensions and a static, indicative picture
     Where to grow (Ansoff) | same or new products × same or new markets @u7-ansoff @u7-ansoff-f2 @u7-ansoff-f3 @u7-ansoff-f4 %matrix
-      Market penetration | same product, same market: the lowest risk
-        Levers | non-buyers, rivals' customers, more use per customer, buying a rival
-        Limit | the size of the market; in a mature one rivals fight back
-      Product development | a new product for today's customers
-        What it reuses | brand, channel, knowledge of the customer
-        Where it fails | a new technology to master; it can cannibalise the old product
       Market development | today's product in a new segment, use, channel or country
         What it reuses | a proven product
         Where it fails | new customers, rules and rivals; abroad, the CAGE distance
@@ -760,6 +754,12 @@ Analysing a business case
         Why the riskiest | it learns both at once and reuses the least
         How it is entered | most often by acquisition
         Related or unrelated | shared resources, or only a corporate office
+      Market penetration | same product, same market: the lowest risk
+        Levers | non-buyers, rivals' customers, more use per customer, buying a rival
+        Limit | the size of the market; in a mature one rivals fight back
+      Product development | a new product for today's customers
+        What it reuses | brand, channel, knowledge of the customer
+        Where it fails | a new technology to master; it can cannibalise the old product
       ~ Two questions, four directions | product × market says where to grow, not how: building, allying or buying never changes the cell; risk and new capabilities rise from cell 1 to cell 4
       ~ The growth gap | target − today − what each cell adds: count the safe cells first, then diversify, acquire or lower the target, and judge the filler on its return, not its revenue
     Diversification: related or unrelated | worth more together than apart? @u7-diversification @u7-diversification-f2 %grid
@@ -1118,20 +1118,20 @@ Analysing a business case
       ~ Recycling is the loosest loop | it keeps the least value; carbon neutral bought with offsets and scope 3 left out is not a climate strategy
   Implementation and people | can the organisation deliver the strategy? [L]
     Plan or execution? (formulation × implementation) | judge the strategy and its execution apart @u10-matrix @u10-matrix-f2 @u10-matrix-f3 %matrix
-      Success | appropriate strategy, excellent execution: objectives met
-        Both fits hold | the strategy suits the market; the organisation delivers it
-        Objectives met | growth, value or profit, as planned
       Rescue or ruin | weak strategy, excellent execution (roulette)
         Rescue | a capable organisation adapts the plan: a better emergent strategy
         Ruin | efficient execution goes faster down the wrong road
         What decides it | strategy control: do the plan's premises still hold?
+      Success | appropriate strategy, excellent execution: objectives met
+        Both fits hold | the strategy suits the market; the organisation delivers it
+        Objectives met | growth, value or profit, as planned
+      Failure | weak strategy, poor execution: each problem hides the other
+        Hard to diagnose | execution blamed for a strategic mistake, or an untried plan rewritten
+        Way out | decide the strategy first, then align the 7S
       Trouble | sound strategy, poor execution: it looks like a bad plan
         Causes | key tasks unassigned, incentives pulling the other way, missing skills
         The danger | dropping a good plan because results look like a bad one
         Remedy | fix the organisation: structure, systems, people, leadership
-      Failure | weak strategy, poor execution: each problem hides the other
-        Hard to diagnose | execution blamed for a strategic mistake, or an untried plan rewritten
-        Way out | decide the strategy first, then align the 7S
       ~ Two judgements, not one | results alone cannot tell a bad plan from bad execution: judge the strategy as formulated (does it fit customers, rivals, regulation?) and as implemented
       ~ Two fits | the columns test strategic fit (strategy ↔ market, rivals, regulation); the rows test organisational fit (strategy ↔ structure, systems, people, culture)
       ~ Why implementation fails | longer than planned, tasks undefined, missing skills, outside events, weak department heads, no tracking; a staged roll-out is safer

@@ -691,8 +691,9 @@ def fig_cycle(L):
 
 
 def _decline_matrix(s, w, x, y, gw, gh, cells, size=10):
-    s.matrix(x, y, gw, gh, 2, 2, cells, titles=w["dm_titles"], tones=[["green", "orange"], ["orange", "red"]], size=size,
-             xticks=w["dm_x"], yticks=w["dm_y"], xlabel=w["dm_xl"])
+    # the columns run from no strengths to strengths, low to high like the arrow under them: the best cell is the top right
+    s.matrix(x, y, gw, gh, 2, 2, [r[::-1] for r in cells], titles=[r[::-1] for r in w["dm_titles"]], tones=[["orange", "green"], ["red", "orange"]],
+             size=size, xticks=w["dm_x"][::-1], yticks=w["dm_y"], xlabel=w["dm_xl"])
     s.vtext(26, y + gh / 2, w["dm_yl"], size=11, color="fg")
     s.arrow(40, y + gh, 40, y, color="muted", sw=1.2)
 

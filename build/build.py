@@ -455,7 +455,9 @@ def tools_tree(units):
         raise ValueError("tools map: each tool needs exactly one bucket: " + ", ".join(bad))
     ks = []
     for es, en, fns in tools_sheet.BUCKETS:
-        kids = [{"t": fwmap._plain(by[f]["name"]), "g": by[f]["fid"], "a": by[f]["st"]["id"]} for f in fns if f in by]
+        kids = [dict({"t": fwmap._plain(by[f]["name"]), "g": by[f]["fid"], "a": by[f]["st"]["id"]},
+                     **({"n": tools_sheet.FULL[f][LANG != "es" and 1 or 0]} if tools_sheet.FULL.get(f, ("", ""))[LANG != "es" and 1 or 0] else {}))
+                for f in fns if f in by]
         if kids:
             ks.append({"t": es if LANG == "es" else en, "k": kids})
     # the first buckets on the right, the rest on the left, split where the two sides hold the most even number of tools
@@ -480,8 +482,9 @@ def summary_html(units):
             sub = strip_refs(sub[:1].upper() + sub[1:]) if sub else ""
             ex = tool_examples(t)
             exh = '<p class="sm-tex"><b>%s</b>%s</p>' % (T("tex_h"), "".join('<a href="%s">%s</a>' % x for x in ex)) if ex else ""
-            o.append('<div class="sm-card tool" id="tool-%d" data-top="%s"><h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<div class="sm-tbody"><figure class="fig-box">%s%s</figure>%s</div>%s</div>' % (
-                k, T("sm_tools"), k, t["name"], t["fid"], T("open_step"),
+            full = tools_sheet.FULL.get(t["fn"], ("", ""))[LANG != "es" and 1 or 0]
+            o.append('<div class="sm-card tool" id="tool-%d" data-top="%s">%s<h4><span class="n">%d</span>%s<a href="#%s" title="%s">↗</a></h4>%s<div class="sm-tbody"><figure class="fig-box">%s%s</figure>%s</div>%s</div>' % (
+                k, T("sm_tools"), '<p class="sm-full">%s</p>' % full if full else "", k, t["name"], t["fid"], T("open_step"),
                 '<p class="sm-tsub">%s</p>' % sub if sub else "", svg_copy(t["svg"]), acr(t["name"], sub, t["svg"], own=True),
                 tex_bar(t["svg"]), how_html(h, exh) if h else exh))
         o.append("</div></div>")

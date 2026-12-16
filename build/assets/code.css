@@ -477,6 +477,9 @@ nav.land a.land-c.lc-tools .lc-mt { font: 700 13.5px var(--font-body); color: #2
 #sm-deck.dk-tools .nv-d { background: #cfd6e3; } #sm-deck.dk-tools .nv-d:hover { background: #9fb2da; } #sm-deck.dk-tools .nv-d.on { background: var(--accent); }
 
 /* tool slides: the framework's own figure, with a one-line subtitle */
+/* an acronym tool's full name, a title line over the acronym (Daniel) */
+#cheat-summary .sm-card.tool p.sm-full { margin: 0 0 2px; font: 600 15px/1.3 var(--font-body); color: var(--accent); flex: none; }
+#sm-deck .dk-slide p.sm-full { grid-column: 1 / -1; margin: 0 0 -.4cqw; font: 600 1.45cqw/1.3 var(--font-body); color: #2f5bd3; }
 #cheat-summary .sm-card.tool .sm-tsub { margin: -2px 0 6px; font-size: 14px; color: #5b6578; flex: none; }
 #sm-deck .dk-slide .sm-tsub { margin: 0; font-size: 1.3cqw; color: #5b6578; grid-column: 1 / -1; }
 #sm-deck.dk-tools .dk-slide { grid-template-rows: auto auto minmax(0, 1fr); }

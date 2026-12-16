@@ -74,5 +74,23 @@ BUCKETS = [
     ("Implantación y control", "Implementation and control", ["tool_hire_to_retire", "tool_7s", "tool_bsc"]),
 ]
 
+# the full name over a tool whose name is an acronym (Daniel): on its slide, above the name, and as the note of its node on the
+# tools map; the initials stay capitalised where they spell the acronym
+FULL = {
+    "tool_pestel": ("Político, Económico, Social, Tecnológico, Ecológico y Legal",
+                    "Political, Economic, Social, Technological, Environmental and Legal"),
+    "tool_vrio": ("Valioso, Raro, Inimitable y Organizado", "Valuable, Rare, Inimitable and Organised"),
+    "tool_swot": ("Debilidades, Amenazas, Fortalezas y Oportunidades", "Strengths, Weaknesses, Opportunities and Threats"),
+    "tool_bcg": ("Matriz de crecimiento y cuota del Boston Consulting Group", "Boston Consulting Group growth-share matrix"),
+    "tool_ge": ("Matriz de nueve celdas de McKinsey y General Electric (GE)", "McKinsey and General Electric (GE) nine-cell matrix"),
+    "tool_adl": ("Matriz del ciclo de vida de Arthur D. Little", "Arthur D. Little life-cycle matrix"),
+    "tool_esg": ("Criterios ambientales, sociales y de gobernanza", "Environmental, Social and Governance criteria"),
+    "tool_dbm": ("Modelo de negocio digital del Massachusetts Institute of Technology (MIT) y Harvard",
+                 "Massachusetts Institute of Technology (MIT) and Harvard digital business model"),
+    "tool_hire_to_retire": ("Ciclo de recursos humanos, de la contratación a la salida", ""),
+    "tool_7s": ("Estrategia, estructura, sistemas, valores compartidos, estilo, personal y habilidades",
+                "Strategy, Structure, Systems, Shared values, Style, Staff and Skills"),
+}
+
 # one line under each slide's name: what the tool does (paraphrased), by figure function
 SUB = {}

@@ -747,12 +747,6 @@ Análisis de un caso de empresa
         Zona III: retirada | cosechar, vender o cerrar
       ~ La ADL frente a la BCG y la GE | la madurez sustituye al crecimiento del mercado y añade una lectura del riesgo; las tres comparten los límites de dos dimensiones y una foto estática, orientativa
     Dónde crecer (Ansoff) | productos actuales o nuevos × mercados actuales o nuevos @u7-ansoff @u7-ansoff-f2 @u7-ansoff-f3 @u7-ansoff-f4 %matrix
-      Penetración en el mercado | mismo producto, mismo mercado: el menor riesgo
-        Palancas | no compradores, clientes de rivales, más uso por cliente, comprar a un rival
-        Límite | el tamaño del mercado; en uno maduro los rivales responden
-      Desarrollo de productos | un producto nuevo para los clientes actuales
-        Qué reutiliza | marca, canal, conocimiento del cliente
-        Dónde falla | una tecnología nueva que dominar; puede canibalizar el producto antiguo
       Desarrollo de mercados | el producto actual en un segmento, uso, canal o país nuevo
         Qué reutiliza | un producto probado
         Dónde falla | clientes, normas y rivales nuevos; fuera, la distancia CAGE
@@ -760,6 +754,12 @@ Análisis de un caso de empresa
         Por qué la de más riesgo | aprende ambas cosas a la vez y reutiliza lo mínimo
         Cómo se entra | casi siempre comprando
         Relacionada o no | recursos compartidos, o solo un centro corporativo
+      Penetración en el mercado | mismo producto, mismo mercado: el menor riesgo
+        Palancas | no compradores, clientes de rivales, más uso por cliente, comprar a un rival
+        Límite | el tamaño del mercado; en uno maduro los rivales responden
+      Desarrollo de productos | un producto nuevo para los clientes actuales
+        Qué reutiliza | marca, canal, conocimiento del cliente
+        Dónde falla | una tecnología nueva que dominar; puede canibalizar el producto antiguo
       ~ Dos preguntas, cuatro direcciones | producto × mercado dice dónde crecer, no cómo: crear, aliarse o comprar nunca cambia la celda; el riesgo y las capacidades nuevas crecen de la celda 1 a la 4
       ~ La brecha de crecimiento | objetivo − hoy − lo que aporta cada celda: primero las celdas seguras; luego diversificar, comprar o bajar el objetivo, y juzgar el relleno por su rentabilidad
     Diversificación: relacionada o no relacionada | ¿valen más juntos que por separado? @u7-diversification @u7-diversification-f2 %grid
@@ -1118,20 +1118,20 @@ Análisis de un caso de empresa
       ~ Reciclar es el bucle más largo | conserva el menor valor; un neutro en carbono comprado con compensaciones y sin el alcance 3 no es una estrategia climática
   Implantación y personas | ¿puede la organización ejecutar la estrategia? [L]
     ¿Plan o ejecución? (formulación × implantación) | juzgar por separado la estrategia y su ejecución @u10-matrix @u10-matrix-f2 @u10-matrix-f3 %matrix
-      Éxito | estrategia apropiada, ejecución excelente: objetivos cumplidos
-        Se cumplen los dos ajustes | la estrategia encaja con el mercado; la organización la ejecuta
-        Objetivos cumplidos | crecimiento, valor o beneficio, según lo previsto
       Rescate o ruina | estrategia débil, ejecución excelente (ruleta)
         Rescate | una organización capaz adapta el plan: una estrategia emergente mejor
         Ruina | una ejecución eficaz avanza más rápido por el camino equivocado
         Qué lo decide | control estratégico: ¿siguen valiendo las premisas del plan?
+      Éxito | estrategia apropiada, ejecución excelente: objetivos cumplidos
+        Se cumplen los dos ajustes | la estrategia encaja con el mercado; la organización la ejecuta
+        Objetivos cumplidos | crecimiento, valor o beneficio, según lo previsto
+      Fracaso | estrategia débil, ejecución deficiente: cada problema oculta al otro
+        Difícil de diagnosticar | se culpa a la ejecución de un error estratégico, o se reescribe un plan sin probar
+        Salida | decidir primero la estrategia y después alinear las 7S
       Problema | estrategia sensata, ejecución deficiente: parece un mal plan
         Causas | tareas clave sin asignar, incentivos en contra, habilidades que faltan
         El peligro | abandonar un buen plan porque los resultados parecen de uno malo
         Remedio | arreglar la organización: estructura, sistemas, personas, liderazgo
-      Fracaso | estrategia débil, ejecución deficiente: cada problema oculta al otro
-        Difícil de diagnosticar | se culpa a la ejecución de un error estratégico, o se reescribe un plan sin probar
-        Salida | decidir primero la estrategia y después alinear las 7S
       ~ Dos juicios, no uno | los resultados solos no distinguen un mal plan de una mala ejecución: se juzga la estrategia formulada (¿encaja con clientes, rivales y regulación?) y la implantada
       ~ Dos ajustes | las columnas prueban el ajuste estratégico (estrategia ↔ mercado, rivales, regulación); las filas, el organizativo (estrategia ↔ estructura, sistemas, personas, cultura)
       ~ Por qué falla la implantación | más tiempo del previsto, tareas sin definir, faltan habilidades, hechos externos, jefes débiles, sin seguimiento; desplegar por etapas es más seguro

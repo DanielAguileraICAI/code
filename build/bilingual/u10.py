@@ -644,8 +644,9 @@ W = {
 
 # ------------------------------------------------------------------ helpers
 def _matrix(s, w, x, y, gw, gh, cells, size=10.5):
-    s.matrix(x, y, gw, gh, 2, 2, cells, titles=w["titles"], tones=[["green", "orange"], ["orange", "red"]], size=size,
-             xticks=w["xt"], yticks=w["yt"], xlabel=w["xl"], ylabel=w["yl"])
+    # the columns run from inappropriate to appropriate, low to high like the arrow under them: success is the top right
+    s.matrix(x, y, gw, gh, 2, 2, [r[::-1] for r in cells], titles=[r[::-1] for r in w["titles"]], tones=[["orange", "green"], ["red", "orange"]],
+             size=size, xticks=w["xt"][::-1], yticks=w["yt"], xlabel=w["xl"], ylabel=w["yl"])
 
 
 HEX = ["Structure", "Strategy", "Systems", "Style", "Staff", "Skills"]
