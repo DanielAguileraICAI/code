@@ -253,7 +253,7 @@ W["en"].update(
     im_desc="Description: Starbucks' margin per cup rises one for one with the premium it charges over McCafé's 2.30 euros and crosses McCafé's 0.60 margin "
             "at a premium of 1.10, the extra cost of its uniqueness; today the premium is 1.20 and the margin 0.70; if copies cut the premium to 1.00, the margin falls to 0.50.",
     # ---- 6.4 Bowman: framework
-    bw_labels={1: "No frills", 2: "Low price", 3: "Hybrid", 4: "Differentiation", 5: "Focused\ndifferentiation", 6: "Price up,\nsame value",
+    bw_labels={1: "No frills", 2: "Low\nprice", 3: "Hybrid", 4: "Differentiation", 5: "Focused\ndifferentiation", 6: "Price up,\nsame value",
                7: "Price up,\nvalue down", 8: "Less value, same price"},
     bw_fail="likely failure", bw_price="price", bw_value="perceived added value", bw_avg="market average",
     bw_list_t="Eight routes, two criteria",
@@ -322,7 +322,7 @@ W["es"].update(
     im_desc="Descripción: el margen por taza de Starbucks sube uno a uno con el sobreprecio que cobra sobre los 2,30 euros de McCafé y cruza el margen de "
             "McCafé, 0,60, con un sobreprecio de 1,10, el coste extra de su singularidad; hoy el sobreprecio es 1,20 y el margen 0,70; si las copias "
             "bajan el sobreprecio a 1,00, el margen cae a 0,50.",
-    bw_labels={1: "Sin adornos", 2: "Precio bajo", 3: "Híbrida", 4: "Diferenciación", 5: "Diferenciación\nfocalizada", 6: "Más precio,\nmismo valor",
+    bw_labels={1: "Sin adornos", 2: "Precio\nbajo", 3: "Híbrida", 4: "Diferenciación", 5: "Diferenciación\nfocalizada", 6: "Más precio,\nmismo valor",
                7: "Más precio,\nmenos valor", 8: "Menos valor, mismo precio"},
     bw_fail="fracaso\nprobable", bw_price="precio", bw_value="valor añadido percibido", bw_avg="media del mercado",
     bw_list_t="Ocho rutas, dos criterios",
@@ -443,15 +443,15 @@ def ex_imitation(L):
 
 
 # ---------------------------------------------------------------- 6.4 Bowman's clock
-ROUTES = [(1, 225, "blue", "end"), (2, 180, "blue", "top"), (3, 135, "green", "end"), (4, 90, "purple", "top"), (5, 45, "purple", "start"),
+ROUTES = [(1, 225, "blue", "end"), (2, 180, "blue", "end"), (3, 135, "green", "end"), (4, 90, "purple", "top"), (5, 45, "purple", "start"),
           (6, 0, "red", "start"), (7, -45, "red", "start"), (8, -90, "red", "bottom")]
 
 
 def _clock(s, w, labels, grey=()):
-    cx, cy, R = 190, 162, 90
-    s.path("M%d,%d L%d,%d A%d,%d 0 0 1 %d,%d Z" % (cx, cy, cx + R, cy, R, R, cx, cy + R), color="red_s", fill="red_s", sw=0.5)
-    s.path("M%d,%d A%d,%d 0 1 1 %d,%d A%d,%d 0 1 1 %d,%d" % (cx - R, cy, R, R, cx + R, cy, R, R, cx - R, cy), color="line", sw=1, dash="4 3")
-    s.text(cx + 66, cy + 24, w["bw_fail"], size=9.5, color="red", italic=True, bold=True)
+    cx, cy, R, RC = 190, 162, 82, 104     # R: the numbered routes, inside the circle; RC: the circle (Daniel)
+    s.path("M%d,%d L%d,%d A%d,%d 0 0 1 %d,%d Z" % (cx, cy, cx + RC, cy, RC, RC, cx, cy + RC), color="red_s", fill="red_s", sw=0.5)
+    s.path("M%d,%d A%d,%d 0 1 1 %d,%d A%d,%d 0 1 1 %d,%d" % (cx - RC, cy, RC, RC, cx + RC, cy, RC, RC, cx - RC, cy), color="line", sw=1.6)
+    s.text(cx + 66, cy + 24, w["bw_fail"], size=9.5, color="red", bold=True)
     s.arrow(30, 300, 352, 300, color="muted", sw=1.2)
     s.arrow(30, 300, 30, 30, color="muted", sw=1.2)
     s.text(352, 316, w["bw_price"], size=10.5, color="fg", bold=True, anchor="end")
@@ -464,6 +464,7 @@ def _clock(s, w, labels, grey=()):
         a = math.radians(ang)
         ca, sa = math.cos(a), math.sin(a)
         x, y = cx + R * ca, cy - R * sa
+        lx, ly = cx + RC * ca, cy - RC * sa
         t = "line" if n in grey else tone
         s.arrow(cx + 6 * ca, cy - 6 * sa, cx + (R - 13) * ca, cy - (R - 13) * sa, color=t, sw=1.5)
         if n in grey:
@@ -474,11 +475,11 @@ def _clock(s, w, labels, grey=()):
         if not lab:
             continue
         if pos == "top":
-            s.text(x, y - 20, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=tone)
+            s.text(lx, ly - 11, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=tone)
         elif pos == "bottom":
-            s.text(x, y + 26, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=tone)
+            s.text(lx, ly + 14, lab, size=10.5, anchor="middle", valign="middle", bold=True, color=tone)
         else:
-            s.text(x + (16 if pos == "start" else -16), y, lab, size=10.5, anchor=pos, valign="middle", bold=True, color=tone)
+            s.text(lx + (7 if pos == "start" else -7), ly, lab, size=10.5, anchor=pos, valign="middle", bold=True, color=tone)
 
 
 def _dot(s, x, y, r, tone, t, size):
@@ -1313,7 +1314,7 @@ W["en"].update(
              "leadership, differentiation, cost focus and differentiation focus, with stuck in the middle at the centre. Margin bars: the cost "
              "leader lowers its unit cost, the differentiator raises its price, and a firm stuck in the middle keeps a thin margin."),
     T_bow=dict(
-        labels={1: "No frills", 2: "Low price", 3: "Hybrid", 4: "Differentiation", 5: "Focused\ndifferentiation", 6: "Price up,\nsame value",
+        labels={1: "No frills", 2: "Low\nprice", 3: "Hybrid", 4: "Differentiation", 5: "Focused\ndifferentiation", 6: "Price up,\nsame value",
                 7: "Price up,\nless value", 8: "Less value, same price"},
         y="Perceived added value", x="Price (100 = market average)", yt=("high", "low"), xt=("low", "high"),
         cards=[("Price (1–2)", "needs the lowest cost", "orange"),
@@ -1339,7 +1340,7 @@ W["es"].update(
              "margen: el líder en costes baja su coste unitario, el diferenciador sube su precio y quien queda a mitad de camino tiene un "
              "margen fino."),
     T_bow=dict(
-        labels={1: "Sin adornos", 2: "Precio bajo", 3: "Híbrida", 4: "Diferenciación", 5: "Diferenciación\nfocalizada", 6: "Más precio,\nmismo valor",
+        labels={1: "Sin adornos", 2: "Precio\nbajo", 3: "Híbrida", 4: "Diferenciación", 5: "Diferenciación\nfocalizada", 6: "Más precio,\nmismo valor",
                 7: "Más precio,\nmenos valor", 8: "Menos valor, mismo precio"},
         y="Valor añadido percibido", x="Precio (100 = media del mercado)", yt=("alto", "bajo"), xt=("bajo", "alto"),
         cards=[("Precio (1–2)", "exige el menor coste", "orange"),
@@ -1409,7 +1410,6 @@ def tool_generic(L):
 
 
 # ------------------------------------------------------------------ Reloj de Bowman
-BOW_FAM = [(157.5, 247.5, "orange"), (112.5, 157.5, "green"), (22.5, 112.5, "blue"), (-112.5, 22.5, "red")]
 BOW_TONE = {1: "orange", 2: "orange", 3: "green", 4: "blue", 5: "blue", 6: "red", 7: "red", 8: "red"}
 
 
@@ -1417,15 +1417,12 @@ def tool_bowman(L):
     """Tool slide: eight routes from the market average on price × perceived value, shaded by family, and what each family needs."""
     t = W[L]["T_bow"]
     GX, GY, GW, GH = 20 + axes_room(*t["yt"], "100"), 16, 352, 268
-    cx, cy, R, RW = GX + 175, GY + GH / 2, 86, 98
+    # the clock (Daniel): one circle round the market average, eight equal arrows out to the numbered routes on it, names outside
+    cx, cy, R, RC = GX + 172, GY + GH / 2, 84, 102     # R: the numbered routes, inside the circle; RC: the circle
     s = Svg(640, GY + GH + AX_FOOT, t["desc"])
     s.src = TEX_SRC[L]["bowman"]
     firm = {n: name for n, name, *_ in W[L]["db_rows"]}    # the example: the coffee players on the route their price and value take
-    for a1, a2, tone in BOW_FAM:
-        p1 = (cx + RW * math.cos(math.radians(a1)), cy - RW * math.sin(math.radians(a1)))
-        p2 = (cx + RW * math.cos(math.radians(a2)), cy - RW * math.sin(math.radians(a2)))
-        s.path("M%.1f,%.1f L%.1f,%.1f A%d,%d 0 0 0 %.1f,%.1f Z" % (cx, cy, p1[0], p1[1], RW, RW, p2[0], p2[1]),
-               color="white", fill=tone + "_s", sw=1.5)
+    s.path("M%.1f,%.1f A%d,%d 0 1 1 %.1f,%.1f A%d,%d 0 1 1 %.1f,%.1f" % (cx - RC, cy, RC, RC, cx + RC, cy, RC, RC, cx - RC, cy), color="line", sw=1.6)
     matrix_axes(s, GX, GY, GX + GW, GY + GH, t["y"], t["x"], t["yt"][1], t["yt"][0], t["xt"][0], t["xt"][1], ycut=(cy, "100"), xcut=(cx, "100"))
     s.circle(cx, cy, 4, tone="solid_dark")
     for n, ang, _, pos in ROUTES:
@@ -1433,7 +1430,8 @@ def tool_bowman(L):
         a = math.radians(ang)
         ca, sa = math.cos(a), math.sin(a)
         x, y = cx + R * ca, cy - R * sa
-        s.arrow(cx + 7 * ca, cy - 7 * sa, cx + (R - 15) * ca, cy - (R - 15) * sa, color=tone, sw=1.4)
+        lx, ly = cx + RC * ca, cy - RC * sa      # the name hangs off the circle, beyond the number
+        s.arrow(cx + 7 * ca, cy - 7 * sa, cx + (R - 14) * ca, cy - (R - 14) * sa, color=tone, sw=2)
         _ring(s, x, y, 11, tone, str(n))
         for layer, lab, c in (("tpl off" if n in firm else "tpl", t["labels"][n], tone), ("tex", firm.get(n), "fg")):
             if not lab:
@@ -1444,11 +1442,11 @@ def tool_bowman(L):
                 k = 6.25 * lab.count("\n")
             s.group(layer)
             if pos == "top":
-                s.text(x, y - 22 - k, lab, size=BS, anchor="middle", valign="middle", bold=True, color=c)
+                s.text(lx, ly - 12 - k, lab, size=BS, anchor="middle", valign="middle", bold=True, color=c)
             elif pos == "bottom":
-                s.text(x, y + 25 + k, lab, size=BS, anchor="middle", valign="middle", bold=True, color=c)
+                s.text(lx, ly + 14 + k, lab, size=BS, anchor="middle", valign="middle", bold=True, color=c)
             else:
-                s.text(x + (16 if pos == "start" else -16), y, lab, size=BS, anchor=pos, valign="middle", bold=True, color=c)
+                s.text(lx + (7 if pos == "start" else -7), ly, lab, size=BS, anchor=pos, valign="middle", bold=True, color=c)
             s.end()
     X, Wd = 440, 180
     y = GY
