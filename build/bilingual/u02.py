@@ -676,7 +676,7 @@ def fig_stk_frame(L):
     s.text(250, 34, w["st_L"], size=11.5, bold=True, color="green")
     s.text(155, 296, w["st_U"], size=11.5, bold=True, color="orange")
     marks = [(1, 76, 110, "grey"), (2, 234, 110, "grey"), (3, 155, 246, "grey"), (4, 155, 92, "orange"),
-             (5, 120, 182, "orange"), (6, 190, 182, "orange"), (7, 155, 146, "solid_green")]
+             (5, 115, 171, "orange"), (6, 195, 171, "orange"), (7, 155, 148, "solid_green")]
     for n, x, y, tone in marks:
         s.circle(x, y, 11, tone=tone, text=str(n), size=11, bold=True)
     s.text(20, 322, w["st_none"], size=10, color="muted", anchor="start")
@@ -1669,7 +1669,8 @@ def tool_stakeholders(L):
     s.text(cx, uy + 15, ud, size=10, color="muted")
     s.text(_ML, uy + 38, w["tsk_none"], size=10, color="muted", anchor="start")
     # numbered regions; the most attention (7) is the one solid mark
-    marks = {7: (cx, cy - 6, "solid_orange"), 4: (cx, cy - 62, "orange"), 5: (cx - 41, cy + 29, "orange"), 6: (cx + 41, cy + 29, "orange"),
+    # each overlap's ball at the point farthest from every circle edge, so it sits inside its own region (Daniel)
+    marks = {7: (cx, cy - 15, "solid_orange"), 4: (cx, cy - 42, "orange"), 5: (cx - 25, cy, "orange"), 6: (cx + 25, cy, "orange"),
              1: (cx - 86, cy - 48, "grey"), 2: (cx + 86, cy - 48, "grey"), 3: (cx, cy + 76, "grey")}
     for n, (x, y, tone) in marks.items():
         s.circle(x, y, 10.5, tone=tone, text=str(n), size=10.5, bold=True)
