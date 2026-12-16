@@ -673,6 +673,11 @@ def landing(units, cases, fw):
     return "".join(o)
 
 
+# visit counting on the live site (GoatCounter, no cookies, no banner); count.js skips localhost, and on a file:// test build
+# the protocol-relative script does not load at all
+GOATCOUNTER = '<script data-goatcounter="https://danielaguilera.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
+
 def page(units, cases, home_html="", lang_link="", fw=None, ufw=None):
     A = os.path.join(HERE, "assets")
     css = open(os.path.join(A, "dl.css"), encoding="utf-8").read()
@@ -702,7 +707,7 @@ def page(units, cases, home_html="", lang_link="", fw=None, ufw=None):
         if u is units[0]:
             acr_view()
         body.append(unit_html(u))
-    body += ["</main></div>", "<script>%s</script>" % js, "<script>%s</script>" % js_extra, ("<script>%s</script>" % js_map) if fw else "", "</body></html>"]
+    body += ["</main></div>", "<script>%s</script>" % js, "<script>%s</script>" % js_extra, ("<script>%s</script>" % js_map) if fw else "", GOATCOUNTER, "</body></html>"]
     return head + "\n".join(body)
 
 

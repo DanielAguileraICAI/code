@@ -9,6 +9,9 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build import load, strip_tags
+from working import verify
+
+LANG = "en"
 
 errs, warns = [], []
 
@@ -120,6 +123,13 @@ def check_cases(name, m, ids):
                 if not q.get("why"): E("%s: needs why" % wq)
             elif not q.get("answer"): E("%s: open question needs an answer" % wq)
             check_html(wq, q.get("stem", "") + q.get("answer", "") + q.get("why", ""))
+            # numeric workings (working.py): every "=" in a calc block must be true arithmetic
+            for b in verify(q.get("answer", "") + q.get("why", ""), LANG): E("%s: calc line does not add up: %s" % (wq, b))
+            for blk in re.findall(r'<div class="calc">(.*?)</div>', q.get("answer", "") + q.get("why", ""), re.S):
+                for ln in blk.split("\n"):
+                    if len(strip_tags(ln)) > 72: E("%s: calc line over 72 characters (split it): %s" % (wq, strip_tags(ln)))
+            if '<div class="calc">' in q.get("answer", "") and '<ol class="wk">' not in q.get("answer", ""):
+                E("%s: a calc block outside WORK(STEP(...))" % wq)
         print("  %s: %d questions, %.2f points" % (c["id"], len(c["questions"]), tot))
 
 
@@ -128,6 +138,8 @@ def main():
     lang = "en"
     if "--lang" in args:
         i = args.index("--lang"); lang = args[i + 1]; del args[i:i + 2]
+    global LANG
+    LANG = lang
     cdir, kdir = ("content", "cases") if lang == "en" else ("content_" + lang, "cases_" + lang)
     names = args
     if not names:

@@ -1,5 +1,7 @@
 """Material del curso: el caso de clase del profesor (Termoibérica), los casos de clase con sus preguntas de debate, las preguntas de las
 diapositivas y un repaso rápido de teoría (nuevo). Los enunciados están resumidos; las respuestas modelo se han escrito para esta página."""
+from working import WORK, STEP
+
 
 T = lambda rows, head, num=(): (
     '<div class="tbl"><table><thead><tr>' + "".join('<th%s>%s</th>' % (' class="num"' if i in num else "", h) for i, h in enumerate(head)) +
@@ -111,6 +113,14 @@ TERMO = dict(
                   "¿Qué estrategia ha seguido realmente Termoibérica en 2024–2026, aunque nunca la formulara? Justifícalo con tres evidencias del caso.",
              answer="<h4>Estructura</h4><p>Tres bloques, como pide la pregunta: (1) la matriz y sus cuatro estrategias; (2) el veredicto para Termoibérica; "
                     "(3) tres evidencias, y después una línea sobre lo que implica.</p>"
+                    "<h4>Cálculos paso a paso</h4>" + WORK(
+                        STEP("Cumplimiento del plan por país", "Ventas de 2026 como parte de las ventas del plan para 2026 (Anexo 1, M€): mide "
+                             "cuánto se aleja cada operación del plan.",
+                             f="cumplimiento del plan = ventas 2026 ÷ ventas del plan para 2026",
+                             calc=["México    = 12,4 / 24,0 = 52%",
+                                   "Chile     = 6,1 / 9,0 = 68%",
+                                   "Marruecos = 2,5 / 9,0 = 28%"],
+                             r="México y Marruecos, con presión alta en los dos ejes, solo alcanzan el 52% y el 28% del plan.")) +
                     "<h4>La matriz</h4><p>Eje vertical: presión por reducir costes (integración global). Eje horizontal: presión por adaptación local "
                     "(capacidad de respuesta local).</p><ul>"
                     "<li><b>Internacional</b> (baja, baja): explotar fuera el conocimiento y las competencias clave de la empresa matriz; recursos y decisiones "
@@ -132,7 +142,7 @@ TERMO = dict(
                     "<p>No es una estrategia global: una estrategia global busca escala y ubicaciones de bajo coste, mientras que Termoibérica fabrica todo en "
                     "Paterna y es un 35% más cara que los rivales regionales en México. Tampoco es multidoméstica ni transnacional: no se adaptó nada.</p>"
                     "<p class=\"reco\">Implicación: una estrategia internacional solo funciona donde ambas presiones son bajas; México y Marruecos muestran "
-                    "presiones altas en los dos ejes, lo que explica un cumplimiento del plan del 52% (12,4 / 24) y del 28% (2,5 / 9).</p>"),
+                    "presiones altas en los dos ejes, lo que explica un cumplimiento del plan del 52% y del 28%.</p>"),
         dict(pts=1.5, topic="Situar los países; estrategia desde 2027",
              stem="Sitúa cada uno de los tres países en la matriz según las presiones descritas en el caso y argumenta qué estrategia internacional debería "
                   "adoptar Termoibérica a partir de 2027. Indica qué elementos estandarizarías (producto, marca, procesos, programa de instaladores) y cuáles "
@@ -205,12 +215,29 @@ TERMO = dict(
                   "meta para 2027. Explica cómo se enlazan causalmente las perspectivas (mapa estratégico) y qué problema del sistema de incentivos actual "
                   "corrige tu propuesta.",
              answer="<h4>Cuadro de mando</h4>" + T([
-                 ["Financiera", "Crecimiento internacional rentable", "Ventas internacionales ≥ 28 M€ (2026: 21 M€, +33%); margen operativo fuera ≥ −2% (2026: −8,4%)"],
+                 ["Financiera", "Crecimiento internacional rentable", "Ventas internacionales ≥ 28 M€ (2026: 21 M€); margen operativo fuera ≥ −2% (2026: −8,4%)"],
                  ["Clientes", "Instaladores y clientes que confían en la marca fuera de España", "Instaladores certificados fuera ≥ 150 (2026: 57); reclamaciones de garantía ≤ 2,0 por cada 100 equipos (México 4,8)"],
                  ["Procesos internos", "Servir rápido con un producto que encaje", "Plazo de entrega en Chile ≤ 4 semanas (12) con un nivel de servicio de repuestos ≥ 95%; equipo solo frío para México lanzado en el T3 2027"],
                  ["Aprendizaje y crecimiento", "Equipos locales que conocen el modelo Termoibérica", "Rotación del personal local ≤ 15% (México 31%); el 100% de los directores de país y formadores certificados en Paterna"],
              ], ["Perspectiva", "Objetivo", "Indicadores y metas para 2027"]) +
-                    "<p>Margen fuera de España en 2026: (−1,05 − 0,20 − 0,53) / 21,0 = −8,4%. Instaladores certificados en 2026: 35 + 22 + 0 = 57.</p>"
+                    "<h4>Cálculos paso a paso</h4>" + WORK(
+                        STEP("Ventas internacionales 2026", "Ventas de los tres países fuera de España (Anexo 1, M€) y el crecimiento que exige el "
+                             "objetivo de 2027.",
+                             calc=["ventas fuera 2026    = 12,4 + 6,1 + 2,5 = 21,0 M€",
+                                   "crecimiento al objetivo = 28 / 21,0 − 1 = 33%"]),
+                        STEP("Margen operativo fuera de España 2026", "Beneficio operativo de cada país (margen operativo × ventas), sumado y "
+                             "dividido entre las ventas fuera.",
+                             f="margen fuera = suma de beneficios operativos ÷ ventas fuera",
+                             calc=["México   = −8,5% × 12,4 = −1,054 M€",
+                                   "Chile    = −3,2% × 6,1 = −0,195 M€",
+                                   "Marruecos = −21,0% × 2,5 = −0,525 M€",
+                                   "beneficio = −1,054 − 0,195 − 0,525 = −1,774 M€",
+                                   "margen    = −1,774 / 21,0 = −8,4%"],
+                             r="El negocio internacional perdió 1,8 M€ en 2026, un margen del −8,4%."),
+                        STEP("Instaladores certificados fuera 2026", "Instaladores certificados por la empresa en cada país (Anexo 1).",
+                             calc=["instaladores = 35 + 22 + 0 = 57"]),
+                        STEP("Pesos de la nueva prima", "Los cuatro pesos del ejemplo deben sumar la prima completa.",
+                             calc=["pesos = 30% + 20% + 25% + 25% = 100%"])) +
                     "<h4>Mapa estratégico</h4><p>Equipos locales formados y estables e ingeniería dedicada (aprendizaje) → servicio rápido, un producto que "
                     "encaja e instaladores certificados (procesos) → instaladores que recomiendan la marca y menos reclamaciones (clientes) → ventas a precios "
                     "sanos y margen positivo (financiera).</p>"
@@ -249,6 +276,24 @@ TERMO = dict(
                   "los cinco indicadores con los que pedirás al consejo que te evalúe cada trimestre.",
              answer="<h4>Estructura</h4><p>Primero la respuesta, después los cuatro bloques que enumera la pregunta. Una página significa párrafos cortos, "
                     "cifras y nada de repetir teoría.</p>"
+                    "<h4>Cálculos paso a paso</h4>" + WORK(
+                        STEP("Cumplimiento del plan y pérdida fuera", "Ventas de 2026 frente al plan y pérdida operativa de los tres países "
+                             "(Anexo 1, M€).",
+                             f="cumplimiento del plan = ventas 2026 ÷ ventas del plan para 2026",
+                             calc=["México    = 12,4 / 24,0 = 52%",
+                                   "Chile     = 6,1 / 9,0 = 68%",
+                                   "Marruecos = 2,5 / 9,0 = 28%",
+                                   "",
+                                   "pérdida   = 8,5% × 12,4 + 3,2% × 6,1 + 21,0% × 2,5",
+                                   "pérdida   = 1,054 + 0,195 + 0,525 = 1,774 M€ al año"],
+                             r="Fuera alcanzamos el 52%, el 68% y el 28% del plan y perdemos en torno a 1,8 M€ al año."),
+                        STEP("Objetivo de ingresos internacionales para 2028", "México, Chile y Marruecos suman el objetivo; su peso en el grupo "
+                             "supone que Iberia (192 M€ en 2026) crece un 4% al año durante dos años.",
+                             calc=["objetivo 2028    = 24 + 12 + 4 = 40 M€",
+                                   "Iberia 2028      = 192 × 1,04 × 1,04 = 207,7 M€",
+                                   "grupo 2028       = 207,7 + 40 = 247,7 M€",
+                                   "parte fuera      = 40 / 247,7 = 16,1%"],
+                             r="Ingresos internacionales de 40 M€, en torno al 16% de un grupo de 248 M€.")) +
                     "<h4>Propuesta modelo</h4><p><b>Diagnóstico en una línea.</b> Fuera vendimos el 52%, el 68% y el 28% de lo previsto y perdemos 1,8 M€ "
                     "al año porque exportamos el modelo español sin decidir qué tipo de empresa internacional somos; es un problema de estrategia y de "
                     "ejecución, no solo de personas.</p>"
@@ -260,7 +305,7 @@ TERMO = dict(
                     "suministro y licencia para su equipo básico de marca propia con nuestros componentes; si lo rechaza, ejercemos la cláusula de salida y "
                     "solo le suministramos componentes. En paralelo: stock de repuestos en Santiago en seis meses y un equipo solo frío para México en el T3 2027.</p>"
                     "<p><b>Nuevo objetivo.</b> Ingresos internacionales de <b>40 M€ en 2028</b> (México 24, Chile 12, Marruecos 4 en componentes y cánones), "
-                    "en torno al 16% de un grupo de 248 M€ (suponiendo que Iberia crece un 4% al año: 192 × 1,04² ≈ 208, más 40; 40 / 248 = 16%), con el margen "
+                    "en torno al 16% de un grupo de 248 M€ (suponiendo que Iberia crece un 4% al año, hasta unos 208 M€), con el margen "
                     "operativo internacional al menos en equilibrio. El 30% sigue siendo la ambición a largo plazo, no una fecha.</p>"
                     "<p class=\"reco\"><b>Cinco indicadores trimestrales:</b> ventas internacionales y margen operativo por país; instaladores certificados "
                     "fuera de España; plazo de entrega y nivel de servicio de repuestos; reclamaciones de garantía por cada 100 equipos; rotación del personal "

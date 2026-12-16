@@ -1,5 +1,7 @@
 """Course material: the teacher's class case (Termoibérica), the class cases with their discussion questions, the slide questions,
 plus a theory quick-check (new). Statements are summarised and translated; model answers are written for this page."""
+from working import WORK, STEP
+
 
 T = lambda rows, head, num=(): (
     '<div class="tbl"><table><thead><tr>' + "".join('<th%s>%s</th>' % (' class="num"' if i in num else "", h) for i, h in enumerate(head)) +
@@ -104,6 +106,14 @@ TERMO = dict(
                   "strategy has Termoibérica actually followed in 2024–2026, even though it never formulated it? Justify it with three pieces of evidence from the case.",
              answer="<h4>Structure</h4><p>Three blocks, as the question asks: (1) the matrix and its four strategies; (2) the verdict for Termoibérica; (3) three "
                     "pieces of evidence, then one line on what it implies.</p>"
+                    "<h4>Calculations, step by step</h4>" + WORK(
+                        STEP("Plan attainment by country", "Sales in 2026 as a share of the sales in the plan for 2026 (Exhibit 1, €m): the measure "
+                             "of how far each operation is from the plan.",
+                             f="plan attainment = sales 2026 ÷ sales in the plan for 2026",
+                             calc=["Mexico   = 12.4 / 24.0 = 52%",
+                                   "Chile    = 6.1 / 9.0 = 68%",
+                                   "Morocco  = 2.5 / 9.0 = 28%"],
+                             r="Mexico and Morocco, with high pressure on both axes, reach only 52% and 28% of the plan.")) +
                     "<h4>The matrix</h4><p>Vertical axis: pressure for cost reduction (global integration). Horizontal axis: pressure for local adaptation (responsiveness).</p><ul>"
                     "<li><b>International</b> (low, low): exploit the parent's knowledge and core competences abroad; key resources and decisions centralised; little "
                     "adaptation. Strength: leverages what made the company good at home at low adaptation cost. Limit: poor local fit, misses local ideas.</li>"
@@ -122,7 +132,7 @@ TERMO = dict(
                     "<p>It is not a global strategy: a global strategy chases scale and low-cost locations, while Termoibérica makes everything in Paterna and is 35% "
                     "more expensive than regional rivals in Mexico. Nor is it multidomestic or transnational: nothing was adapted.</p>"
                     "<p class=\"reco\">Implication: an international strategy only works where both pressures are low; Mexico and Morocco show high pressures on both "
-                    "axes, which explains plan attainment of 52% (12.4 / 24) and 28% (2.5 / 9).</p>"),
+                    "axes, which explains plan attainment of 52% and 28%.</p>"),
         dict(pts=1.5, topic="Placing the countries; strategy from 2027",
              stem="Place each of the three countries in the matrix according to the pressures described in the case and argue which international strategy "
                   "Termoibérica should adopt from 2027. State which elements you would standardise (product, brand, processes, installer programme) and which you would adapt in each country.",
@@ -185,12 +195,29 @@ TERMO = dict(
                   "processes, learning and growth) propose a strategic objective and two indicators with their 2027 target. Explain how the perspectives are causally "
                   "linked (strategy map) and which problem of the current incentive system your proposal fixes.",
              answer="<h4>Scorecard</h4>" + T([
-                 ["Financial", "Profitable international growth", "International sales ≥ €28m (2026: €21m, +33%); operating margin abroad ≥ −2% (2026: −8.4%)"],
+                 ["Financial", "Profitable international growth", "International sales ≥ €28m (2026: €21m); operating margin abroad ≥ −2% (2026: −8.4%)"],
                  ["Customers", "Installers and customers who trust the brand abroad", "Certified installers abroad ≥ 150 (2026: 57); warranty claims ≤ 2.0 per 100 units (Mexico 4.8)"],
                  ["Internal processes", "Serve fast with a product that fits", "Lead time in Chile ≤ 4 weeks (12) with spare-parts fill rate ≥ 95%; cooling-only unit for Mexico launched by Q3 2027"],
                  ["Learning and growth", "Local teams that know the Termoibérica model", "Local staff turnover ≤ 15% (Mexico 31%); 100% of country managers and trainers certified in Paterna"],
              ], ["Perspective", "Objective", "Indicators and 2027 targets"]) +
-                    "<p>Margin abroad 2026: (−1.05 − 0.20 − 0.53) / 21.0 = −8.4%. Certified installers 2026: 35 + 22 + 0 = 57.</p>"
+                    "<h4>Calculations, step by step</h4>" + WORK(
+                        STEP("International sales 2026", "Sales of the three countries abroad (Exhibit 1, €m), and the growth the 2027 target "
+                             "asks for.",
+                             calc=["sales abroad 2026 = 12.4 + 6.1 + 2.5 = 21.0 €m",
+                                   "growth to target  = 28 / 21.0 − 1 = 33%"]),
+                        STEP("Operating margin abroad 2026", "Operating profit of each country (operating margin × sales), added up and divided by "
+                             "the sales abroad.",
+                             f="margin abroad = sum of operating profits ÷ sales abroad",
+                             calc=["Mexico   = −8.5% × 12.4 = −1.054 €m",
+                                   "Chile    = −3.2% × 6.1 = −0.195 €m",
+                                   "Morocco  = −21.0% × 2.5 = −0.525 €m",
+                                   "profit   = −1.054 − 0.195 − 0.525 = −1.774 €m",
+                                   "margin   = −1.774 / 21.0 = −8.4%"],
+                             r="The international business lost €1.8m in 2026, a margin of −8.4%."),
+                        STEP("Certified installers abroad 2026", "Installers certified by the company in each country (Exhibit 1).",
+                             calc=["installers = 35 + 22 + 0 = 57"]),
+                        STEP("Weights of the new bonus", "The four weights of the example must add up to the whole bonus.",
+                             calc=["weights = 30% + 20% + 25% + 25% = 100%"])) +
                     "<h4>Strategy map</h4><p>Trained, stable local teams and dedicated engineering (learning) → fast service, a fitting product and certified installers "
                     "(processes) → installers who recommend the brand and fewer claims (customers) → sales at healthy prices and positive margin (financial).</p>"
                     "<p class=\"reco\">Incentive fix: today 80% of the bonus rides on units, so managers buy volume with discounts (Mexico −30%) and are punished for "
@@ -224,6 +251,24 @@ TERMO = dict(
                   "implementation decisions (including the answer to the Moroccan partner), the new international revenue target for 2028 and the five indicators "
                   "on which you will ask the board to assess you each quarter.",
              answer="<h4>Structure</h4><p>Answer first, then the four blocks the question lists. One page means short paragraphs, numbers and no theory repetition.</p>"
+                    "<h4>Calculations, step by step</h4>" + WORK(
+                        STEP("Plan attainment and loss abroad", "Sales 2026 against the plan, and the operating loss of the three countries "
+                             "(Exhibit 1, €m).",
+                             f="plan attainment = sales 2026 ÷ sales in the plan for 2026",
+                             calc=["Mexico  = 12.4 / 24.0 = 52%",
+                                   "Chile   = 6.1 / 9.0 = 68%",
+                                   "Morocco = 2.5 / 9.0 = 28%",
+                                   "",
+                                   "loss    = 8.5% × 12.4 + 3.2% × 6.1 + 21.0% × 2.5",
+                                   "loss    = 1.054 + 0.195 + 0.525 = 1.774 €m a year"],
+                             r="Abroad we reached 52%, 68% and 28% of the plan and lose about €1.8m a year."),
+                        STEP("International revenue target for 2028", "Mexico, Chile and Morocco add up to the target; its weight in the group "
+                             "assumes that Iberia (€192m in 2026) grows 4% a year for two years.",
+                             calc=["target 2028    = 24 + 12 + 4 = 40 €m",
+                                   "Iberia 2028    = 192 × 1.04 × 1.04 = 207.7 €m",
+                                   "group 2028     = 207.7 + 40 = 247.7 €m",
+                                   "share abroad   = 40 / 247.7 = 16.1%"],
+                             r="International revenue of €40m, about 16% of a group of €248m.")) +
                     "<h4>Model proposal</h4><p><b>Diagnosis in one line.</b> We sold 52%, 68% and 28% of plan abroad and lose €1.8m a year there because we exported "
                     "the Spanish model without deciding what kind of international company we are; it is a strategy and execution problem, not only people.</p>"
                     "<p><b>Strategy.</b> Transnational with an Americas focus: one platform, brand, quality standard and installer programme; range, sourcing, price and "
@@ -233,7 +278,7 @@ TERMO = dict(
                     "unit under our brand; we offer the partner a supply and licence agreement for its own-brand basic unit using our components; if it refuses, we "
                     "exercise the exit clause and supply components only. In parallel: spare-parts stock in Santiago within six months and a cooling-only unit for Mexico by Q3 2027.</p>"
                     "<p><b>New target.</b> International revenue of <b>€40m in 2028</b> (Mexico 24, Chile 12, Morocco components and royalties 4), about 16% of a "
-                    "€248m group (assuming Iberia grows 4% a year: 192 × 1.04² ≈ 208, plus 40; 40 / 248 = 16%), with the international operating margin at break-even or better. 30% stays the long-term ambition, not a date.</p>"
+                    "€248m group (assuming Iberia grows 4% a year, to about €208m), with the international operating margin at break-even or better. 30% stays the long-term ambition, not a date.</p>"
                     "<p class=\"reco\"><b>Five quarterly indicators:</b> international sales and operating margin by country; certified installers abroad; lead time "
                     "and spare-parts fill rate; warranty claims per 100 units; local staff turnover. If a country misses margin and installer targets for four quarters "
                     "in a row, we bring an exit proposal.</p>"),

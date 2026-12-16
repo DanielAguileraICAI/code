@@ -10,6 +10,7 @@ All companies, people and figures are fictional.
 import math
 
 from svg import Svg, text_width, C
+from working import WORK, STEP
 
 
 # ------------------------------------------------------------------ html helpers
@@ -330,10 +331,16 @@ BRUMA = dict(
                  "perceived value went down (wait 4 → 7 minutes, NPS +38 → +21, one person fewer per shift). A higher price for the same or lower value "
                  "is position 6 or 7 on the clock, and customers leave: tickets −12.5%.",
                  "<b>Option A</b> moves Bruma to positions 1–2 (low price) against chains that already have lower costs and prices: even after a 20% "
-                 "cut its latte would cost 2.80 × 0.8 = €2.24, still 40% above their €1.60.",
+                 "cut its latte would cost €2.24, still 40% above their €1.60.",
                  "<b>Option B</b> moves it to positions 4–5 (differentiation) where the specialty roasters already score 5 on coffee quality: Bruma "
                  "would arrive late, as an imitator with a higher rent base.",
              ]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Latte after a 20% cut", "Option A's price cut applied to Bruma's latte, compared with the bakery chains' €1.60.",
+                      calc=["latte after the cut  = 2.80 × (1 − 20%) = 2.24 €",
+                            "gap to the chains    = 2.24 / 1.60 − 1 = 40%"],
+                      r="Even after the cut Bruma's latte costs 40% more than the bakery chains'."),
+             ) +
              H("Conclusion") +
              RECO("Bruma's problem is not its price level but the lack of a position: in 2026 it charges more for less. Neither A nor B gives it "
                   "something it can be the best at; Q5 tests a third route.")),
@@ -341,30 +348,73 @@ BRUMA = dict(
              stem="Using Exhibit 1, calculate the average café's EBITDA in 2024, in the 2026 plan and in 2026, and the group EBITDA. Explain the fall "
                   "from 2024 to 2026 by its causes (revenue, cost of goods, fixed costs). Then calculate how many tickets a day a café needs to break "
                   "even in 2026 and its margin of safety.",
-             answer=H("Structure") + P("A small P&amp;L per café for the three columns, the group figure, a bridge from 2024 to 2026 and the break-even.") +
-             T([
-                 ["Revenue", "630.0", "700.0", "588.0"],
-                 ["Cost of goods", "−170.1 (27%)", "−196.0 (28%)", "−182.3 (31%)"],
-                 ["Staff + rent + other (fixed)", "−311.0", "−326.0", "−326.0"],
-                 ["<b>Café EBITDA</b>", "<b>148.9</b>", "<b>178.0</b>", "<b>79.7</b>"],
-                 ["Café EBITDA margin", "23.6%", "25.4%", "13.6%"],
-                 ["Group revenue (cafés × revenue per café, €m)", "65.5", "87.5", "70.6"],
-                 ["Group EBITDA (cafés × café EBITDA − central, €m)", "104 × 148.9 − 5,500 = 10.0", "125 × 178 − 6,000 = 16.25", "120 × 79.7 − 6,000 = 3.6"],
-                 ["Group EBITDA margin", "15.2%", "18.6%", "5.1%"],
-             ], ["€k per café", "2024", "2026 plan", "2026"], num=(1, 2, 3)) +
-             H("Analysis") + UL([
-                 "Group revenue grew 7.7% (65.5 → 70.6) but group EBITDA fell by almost two-thirds (10.0 → 3.6) and reached only 22% of the plan "
-                 "(3.6 / 16.25).",
-                 "<b>Bridge per café, 2024 → 2026 (−€69.2k):</b> (1) lower revenue, 630 → 588, at the 2024 contribution margin of 73%: −42 × 0.73 = "
-                 "<b>−30.7k (44% of the fall)</b>; (2) cost of goods up 4 points on 2026 revenue: −0.04 × 588 = <b>−23.5k (34%)</b>; (3) fixed costs up "
-                 "15k (rent +8, staff +5, other +2): <b>−15.0k (22%)</b>. Check: 148.9 − 30.7 − 23.5 − 15.0 = 79.7.",
-                 "Revenue fell because tickets fell 12.5% while the average ticket rose 6.7%: the price rises did not make up for the lost customers.",
-                 "<b>Break-even 2026:</b> contribution per ticket = 4.80 × (1 − 0.31) = €3.31; break-even = 326,000 / 3.312 = 98,430 tickets a year "
-                 "= <b>281 a day</b>; margin of safety = (350 − 281) / 350 = <b>20%</b>. In 2024: 311,000 / (4.50 × 0.73) = 94,673 tickets = 270 a day, "
-                 "margin of safety (400 − 270) / 400 = 32%.",
-                 "Adding each café's share of central costs (6,000 / 120 = €50k), break-even is (326 + 50) / 3.312 = 113,527 tickets = 324 a day: the "
-                 "group is only (350 − 324) / 350 = 7% above break-even.",
-             ]) +
+             answer=H("Structure") + P("A small P&amp;L per café for the three columns, the group figure, a bridge from 2024 to 2026 and the "
+                                       "break-even.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Café EBITDA", "Exhibit 1 gives the revenue, the cost of goods as a share of revenue and the fixed costs of one café: "
+                      "EBITDA is what is left.",
+                      f="café EBITDA = revenue − cost of goods − fixed costs",
+                      calc=["2024:       630.0 − 630.0 × 27% − 311.0 = 148.9 €k",
+                            "2026 plan:  700.0 − 700.0 × 28% − 326.0 = 178.0 €k",
+                            "2026:       588.0 − 588.0 × 31% − 326.0 = 79.7 €k",
+                            "",
+                            "margin 2024:       148.9 / 630 = 23.6%",
+                            "margin 2026 plan:  178.0 / 700 = 25.4%",
+                            "margin 2026:       79.7 / 588 = 13.6%"],
+                      extra=T([
+                          ["Revenue", "630.0", "700.0", "588.0"],
+                          ["Cost of goods", "−170.1 (27%)", "−196.0 (28%)", "−182.3 (31%)"],
+                          ["Staff + rent + other (fixed)", "−311.0", "−326.0", "−326.0"],
+                          ["<b>Café EBITDA</b>", "<b>148.9</b>", "<b>178.0</b>", "<b>79.7</b>"],
+                          ["Café EBITDA margin", "23.6%", "25.4%", "13.6%"],
+                      ], ["€k per café", "2024", "2026 plan", "2026"], num=(1, 2, 3))),
+                 STEP("Group EBITDA", "Multiply by the number of cafés and take off the central costs; do the same with revenue to get the "
+                      "group margin.",
+                      f="group EBITDA = cafés × café EBITDA − central costs",
+                      calc=["EBITDA 2024:       104 × 148.9 − 5,500 = 9,986 €k   (€10.0m)",
+                            "EBITDA 2026 plan:  125 × 178.0 − 6,000 = 16,250 €k  (€16.25m)",
+                            "EBITDA 2026:       120 × 79.7 − 6,000 = 3,564 €k    (€3.6m)",
+                            "",
+                            "revenue 2024:      104 × 630 = 65,520 €k",
+                            "revenue 2026 plan: 125 × 700 = 87,500 €k",
+                            "revenue 2026:      120 × 588 = 70,560 €k",
+                            "growth 2024-26:    70,560 / 65,520 − 1 = 7.7%",
+                            "",
+                            "margin 2024:       9,986 / 65,520 = 15.2%",
+                            "margin 2026 plan:  16,250 / 87,500 = 18.6%",
+                            "margin 2026:       3,564 / 70,560 = 5.1%",
+                            "against the plan:  3,564 / 16,250 = 22%"],
+                      r="Group revenue grew 7.7%, but group EBITDA fell by almost two-thirds (10.0 → 3.6) and reached only 22% of the plan."),
+                 STEP("Bridge per café, 2024 → 2026", "Value each cause on its own and check that the three add up to the fall. Lost revenue "
+                      "costs only its contribution margin (73% in 2024), because the cost of goods goes with it. Fixed costs rose by rent +8, "
+                      "staff +5 and other +2.",
+                      calc=["fall:               148.9 − 79.7 = 69.2 €k",
+                            "(1) lower revenue:  (588 − 630) × 73% = −30.7 €k   44% of the fall",
+                            "(2) cost of goods:  −4% × 588 = −23.5 €k           34%",
+                            "(3) fixed costs:    311 − 326 = −15.0 €k           22%",
+                            "check:              148.9 − 30.7 − 23.5 − 15.0 = 79.7 €k"],
+                      r="Volume is the largest cause (44%): tickets fell 12.5% while the average ticket rose 6.7%, so the price rises did not "
+                        "make up for the lost customers."),
+                 STEP("Break-even 2026", "How many tickets a year pay the café's fixed costs, then per day over 350 opening days.",
+                      f=["contribution per ticket = average ticket × (1 − cost of goods %)",
+                         "break-even = fixed costs ÷ contribution per ticket"],
+                      calc=["contribution      = 4.80 × (1 − 0.31) = 3.312 €",
+                            "break-even        = 326,000 / 3.312 = 98,430 tickets a year",
+                            "per day           = 98,430 / 350 = 281 tickets",
+                            "margin of safety  = (350 − 281) / 350 = 20%"],
+                      r="Break-even at 281 tickets a day; at 350 the margin of safety is 20%."),
+                 STEP("The same in 2024", "Same method with the 2024 ticket, cost of goods and fixed costs, to see how far it has moved.",
+                      calc=["contribution      = 4.50 × (1 − 0.27) = 3.285 €",
+                            "break-even        = 311,000 / 3.285 = 94,673 tickets a year",
+                            "per day           = 94,673 / 350 = 270 tickets",
+                            "margin of safety  = (400 − 270) / 400 = 32%"]),
+                 STEP("Adding the central costs", "Each café also has to carry its share of head office, so the group break-even is higher.",
+                      calc=["share per café    = 6,000 / 120 = 50 €k",
+                            "break-even        = (326,000 + 50,000) / 3.312 = 113,527 tickets a year",
+                            "per day           = 113,527 / 350 = 324 tickets",
+                            "margin of safety  = (350 − 324) / 350 = 7%"],
+                      r="Counting head office, the group is only 7% above break-even."),
+             ) +
              H("Conclusion") +
              RECO("The fall is a squeeze on three fronts at once, and the largest is volume (44%). Any strategy must win customers back first: cutting "
                   "more staff or raising prices again would push the cafés below a break-even that, at group level, is only 7% away.")),
@@ -376,22 +426,55 @@ BRUMA = dict(
                   "Which risks of each generic strategy apply here?",
              answer=H("Structure") + P("Calculate each option against today's café EBITDA of €79.7k, check feasibility, then name the risks of the "
                                        "generic strategy behind each.") +
-             H("Option A: Bruma Express (low price)") + UL([
-                 "New average ticket 4.80 × 0.8 = €3.84; cost of goods per ticket stays 0.31 × 4.80 = €1.49, so the contribution per ticket falls from "
-                 "€3.31 to 3.84 − 1.49 = €2.35 (−29%).",
-                 "Tickets needed to keep today's EBITDA: (326 + 79.7) / 2.352 = 172,500 a year = <b>493 a day, +41%</b>. Just to break even: "
-                 "326,000 / 2.352 = 138,605 a year = 396 a day (+13%).",
+             H("Option A: Bruma Express (low price)") + WORK(
+                 STEP("Contribution per ticket after the cut", "The ticket falls by 20%, but the coffee, milk and food in it cost the same as today.",
+                      f=["new ticket = average ticket × (1 − cut)",
+                         "contribution = new ticket − cost of goods per ticket"],
+                      calc=["new ticket          = 4.80 × 0.8 = 3.84 €",
+                            "cost of goods       = 0.31 × 4.80 = 1.488 €",
+                            "contribution        = 3.84 − 1.488 = 2.352 €",
+                            "change vs today     = 2.352 / 3.312 − 1 = −29%"]),
+                 STEP("Tickets needed", "Fixed costs plus the EBITDA of today (€79.7k) must be paid by the smaller contribution; first to keep "
+                      "today's EBITDA, then only to break even.",
+                      f="tickets needed = (fixed costs + target EBITDA) ÷ contribution per ticket",
+                      calc=["keep EBITDA       = (326,000 + 79,700) / 2.352 = 172,483 a year",
+                            "per day           = 172,483 / 350 = 493 tickets",
+                            "against today     = 493 / 350 − 1 = 41%",
+                            "",
+                            "break-even        = 326,000 / 2.352 = 138,605 a year",
+                            "per day           = 138,605 / 350 = 396 tickets",
+                            "against today     = 396 / 350 − 1 = 13%",
+                            "",
+                            "latte after cut   = 2.80 × 0.8 = 2.24 €",
+                            "against bakeries  = 2.24 / 1.60 − 1 = 40%"],
+                      r="A needs 493 tickets a day (+41%) to keep today's EBITDA, and even to break even 396 (+13%).")) +
+             UL([
                  "Not feasible: a café can serve about 440 tickets a day with today's layout and crews. More volume needs more staff and space, which "
                  "raises the fixed costs that the calculation keeps constant.",
                  "Risks of cost leadership: Bruma is not the lowest-cost operator (prime rents, table service), rivals with a lower cost base can follow "
-                 "any cut, and price is the easiest move to imitate. The bakery chains would still be cheaper (€1.60 against €2.24 a latte).",
+                 "any cut, and price is the easiest move to imitate. The bakery chains would still be cheaper (€1.60 against €2.24 a latte, 40% less).",
              ]) +
-             H("Option B: Bruma Origen (differentiation)") + UL([
-                 "Average ticket 4.80 × 1.15 = €5.52; tickets 350 × 0.9 = 315 a day; revenue 315 × 5.52 × 350 = €608.6k.",
-                 "Contribution = 608.6 × (1 − 0.33) = €407.7k; fixed costs 326 + 25 = €351k; café EBITDA = <b>€56.7k (9.3%)</b>, €23k worse than "
-                 "today, and that is before paying for the refit.",
-                 "Indifference point: contribution per ticket 5.52 × 0.67 = €3.70; tickets needed (351 + 79.7) / 3.698 = 116,461 a year = <b>333 a day</b>. "
-                 "B only beats today if tickets fall by less than 5% after a 15% price rise.",
+             H("Option B: Bruma Origen (differentiation)") + WORK(
+                 STEP("Café EBITDA under B", "Rebuild the café's year with the ticket, volume, cost of goods and staff cost that management expects.",
+                      f=["revenue = tickets a day × new ticket × opening days",
+                         "EBITDA = revenue × (1 − cost of goods %) − fixed costs"],
+                      calc=["new ticket         = 4.80 × 1.15 = 5.52 €",
+                            "tickets a day      = 350 × 0.9 = 315",
+                            "revenue            = 315 × 5.52 × 350 = 608,580 €",
+                            "contribution       = 608.6 × (1 − 0.33) = 407.7 €k",
+                            "fixed costs        = 326 + 25 = 351 €k",
+                            "café EBITDA        = 407.7 − 351 = 56.7 €k",
+                            "margin             = 56.7 / 608.6 = 9.3%",
+                            "against today      = 79.7 − 56.7 = 23.0 €k less"],
+                      r="B gives a café EBITDA of €56.7k (9.3%), €23k worse than today, before paying for the refit."),
+                 STEP("Indifference point", "How many tickets B needs to leave the same EBITDA as today.",
+                      f="tickets needed = (fixed costs + today's EBITDA) ÷ contribution per ticket",
+                      calc=["contribution       = 5.52 × 0.67 = 3.698 €",
+                            "tickets needed     = (351,000 + 79,700) / 3.698 = 116,468 a year",
+                            "per day            = 116,468 / 350 = 333 tickets",
+                            "fall allowed       = (350 − 333) / 350 = 4.9%"],
+                      r="B only beats today if tickets fall by less than 5% after a 15% price rise.")) +
+             UL([
                  "Risks of differentiation: a uniqueness the customer will not pay for, a premium that is too high, and imitation. Here the specialty "
                  "roasters already own the position (coffee quality 5 against 3) and open next to Bruma's best cafés.",
              ]) +
@@ -422,15 +505,30 @@ BRUMA = dict(
                  "<b>Limits</b>: it is a blue ocean in a segment (40 of 120 cafés are in office districts), and coworking spaces or hotel lobbies "
                  "could move in. What is hard to copy within a year is a network of 40 central locations under one membership.",
              ]) +
-             H("Pilot economics per café (annualised, Exhibit 3)") + UL([
-                 "Membership revenue: 160 × €39 × 12 = <b>+€74,880</b>.",
-                 "Visits a year: 160 × 14 × 12 = 26,880. Filter coffee: 26,880 × €0.40 = <b>−€10,752</b>.",
-                 "Extra food and drinks: 26,880 × €2.50 × (1 − 0.31) = <b>+€46,368</b> of contribution.",
-                 "Walk-in tickets lost: 350 × 5% × 350 days = 6,125 tickets × €3.31 = <b>−€20,286</b>.",
-                 "Net extra contribution: 74,880 − 10,752 + 46,368 − 20,286 = <b>€90,210 a year</b>. Payback of the €60,000 refit = 60,000 / 90,210 "
-                 "= 0.67 years, about <b>8 months</b>. The café's EBITDA would go from €79.7k to €169.9k, 24% of revenue of about €700k "
-                 "(588 + 74.9 + 67.2 − 29.4).",
-             ]) +
+             H("Pilot economics per café (annualised, Exhibit 3)") + WORK(
+                 STEP("Membership revenue and filter coffee", "Members pay a fixed fee, and every visit costs the unlimited filter coffee.",
+                      calc=["membership revenue   = 160 × 39 × 12 = 74,880 €",
+                            "visits a year        = 160 × 14 × 12 = 26,880",
+                            "filter coffee cost   = 26,880 × 0.40 = 10,752 €"]),
+                 STEP("Extra food and drinks", "Members buy €2.50 more on each visit; only the margin counts, after the 31% cost of goods.",
+                      calc=["extra sales          = 26,880 × 2.50 = 67,200 €",
+                            "contribution         = 26,880 × 2.50 × (1 − 0.31) = 46,368 €"]),
+                 STEP("Walk-in tickets lost", "Members take seats, so 5% of the walk-in tickets disappear, each worth the 2026 contribution of "
+                      "€3.312.",
+                      calc=["tickets lost a year  = 350 × 5% × 350 = 6,125",
+                            "contribution lost    = 6,125 × 3.312 = 20,286 €",
+                            "revenue lost         = 6,125 × 4.80 = 29,400 €"]),
+                 STEP("Net extra contribution and payback", "Add what the members bring and take off what they cost, then divide the refit by it.",
+                      f=["net extra contribution = membership − filter coffee + extra food and drinks − walk-in loss",
+                         "payback = refit ÷ net extra contribution a year"],
+                      calc=["net extra            = 74,880 − 10,752 + 46,368 − 20,286 = 90,210 €",
+                            "payback              = 60,000 / 90,210 = 0.67 years",
+                            "in months            = 0.67 × 12 = 8 months",
+                            "",
+                            "café EBITDA          = 79.7 + 90.2 = 169.9 €k",
+                            "revenue              = 588 + 74.9 + 67.2 − 29.4 = 700.7 €k",
+                            "margin               = 169.9 / 700.7 = 24%"],
+                      r="Net extra contribution of €90,210 a year per café; the €60,000 refit pays back in about 8 months.")) +
              RECO("Bruma Desk is the only option with a distinctive value curve and positive numbers. Roll it out in the office-district cafés, but "
                   "read the pilot with care: three months in six chosen cafés may overstate the number of members (novelty effect). Even with half the "
                   "members the payback stays under two years (Q7).")),
@@ -448,6 +546,27 @@ BRUMA = dict(
                   "financial impact you expect and four indicators with targets.",
              answer=H("Structure") + P("A board memo: the decision in one sentence, why (tools and numbers), the plan for each type of café, the first "
                                        "six months, the money and the indicators.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Bruma Desk in 40 cafés", "The pilot result of Q5 (€90.2k a year per café) in the 40 office cafés; six of them "
+                      "already have the €60k refit.",
+                      calc=["extra EBITDA  = 40 × 90.2 = 3,608 €k a year   (€3.6m)",
+                            "refits        = 34 × 60 = 2,040 €k             (€2.0m)"]),
+                 STEP("Prudent case: half the members", "The pilot economics of Q5 again with 80 members instead of 160; the walk-in "
+                      "tickets lost stay the same.",
+                      calc=["memberships      = 80 × 39 × 12 = 37,440 €",
+                            "filter coffee    = 80 × 14 × 12 × 0.40 = 5,376 €",
+                            "food and drinks  = 80 × 14 × 12 × 2.50 × (1 − 0.31) = 23,184 €",
+                            "walk-ins lost    = 20,286 €",
+                            "net per café     = 37,440 − 5,376 + 23,184 − 20,286 = 34,962 €",
+                            "payback          = 60,000 / 34,962 = 1.7 years"],
+                      r="With half the members a café still earns €35.0k more a year and repays its refit in 1.7 years."),
+                 STEP("Tickets won back in the other 80 cafés", "Each ticket brings its contribution of €3.31, over 350 opening days.",
+                      calc=["per café   = 20 × 350 × 3.31 = 23,170 €   (€23.2k)",
+                            "80 cafés   = 80 × 23,170 = 1,853,600 €    (€1.9m)"]),
+                 STEP("Group EBITDA in 2028", "Today's EBITDA plus the two effects above.",
+                      calc=["3.6 today + 3.6 Desk + 1.9 tickets = 9.1 €m"],
+                      r="About €9m of group EBITDA in 2028, close to the €10.0m of 2024."),
+             ) +
              H("Proposal") + UL([
                  "<b>Decision.</b> Bruma stops trying to be a bit of everything. Its position becomes “the best place to stay”: Bruma Desk (a blue-ocean "
                  "move) in the 40 cafés in office districts, and in the other 80 cafés a return to the hybrid position of 2024 (fair price, good "
@@ -455,16 +574,14 @@ BRUMA = dict(
                  "<b>Why.</b> Five forces: rivalry, substitutes and suppliers squeeze a mid-priced café. Bowman: in 2026 Bruma charges more for less, "
                  "the failure zone. A needs 493 tickets a day in cafés that can serve 440; B lowers café EBITDA from €79.7k to €56.7k; Desk adds €90k "
                  "a year per café with an 8-month payback.",
-                 "<b>Bruma Desk in 40 cafés.</b> At pilot rates: 40 × €90.2k = €3.6m more EBITDA a year, for 34 × €60k = €2.0m of refits (six "
-                 "cafés are already done). Prudent case with half the members (80): 37,440 − 5,376 + 23,184 − 20,286 = €35.0k per café, payback 1.7 "
-                 "years: still worth doing.",
+                 "<b>Bruma Desk in 40 cafés.</b> At pilot rates: €3.6m more EBITDA a year, for €2.0m of refits (six cafés are already done). "
+                 "Prudent case with half the members (80): €35.0k per café, payback 1.7 years: still worth doing.",
                  "<b>The other 80 cafés.</b> Bring back one person at peak hours where the wait is over five minutes, simplify the menu, no price rise "
-                 "in 2027 and one better house blend. Each 20 tickets a day won back is worth 20 × 350 × €3.31 = €23.2k per café, €1.9m across 80 cafés.",
+                 "in 2027 and one better house blend. Each 20 tickets a day won back is worth €23.2k per café, €1.9m across 80 cafés.",
                  "<b>First six months.</b> (1) Desk in 15 more office cafés by June 2027, plus a corporate membership sold to companies with hybrid work; "
                  "(2) peak staffing and a shorter menu in the other cafés; (3) a 12-month fixed-price contract with the two roasters, and no new "
                  "openings outside office districts.",
-                 "<b>Financial impact.</b> Group EBITDA of about €9m in 2028: 3.6 today + 3.6 from Desk + 1.9 from tickets won back = €9.1m, close to "
-                 "the €10.0m of 2024.",
+                 "<b>Financial impact.</b> Group EBITDA of about €9m in 2028 (€9.1m), close to the €10.0m of 2024.",
              ]) +
              T([
                  ["Desk members per café (40 cafés)", "160 in the pilot", "≥ 120 on average"],
@@ -582,9 +699,8 @@ NORDVIA = dict(
              answer=H("Structure") + P("One line per component with its strength for Nordvía and the evidence; then what the profile says about "
                                        "where to go.") +
              H("Analysis") + T([
-                 ["Adding volume (growth)", "Strong", "Spain grows 2% a year; the plant has 90,000 − 64,000 = 26,000 bikes of idle capacity (29%). "
-                  "Iberia is 97% of €96m = €93.1m; if it stays flat, 35% abroad means a total of 93.1 / 0.65 = €143m, so about €50m abroad, "
-                  "some 33,400 bikes at €1,500."],
+                 ["Adding volume (growth)", "Strong", "Spain grows 2% a year; the plant has 26,000 bikes of idle capacity (29%). "
+                  "If Iberia stays flat at €93.1m, 35% abroad means about €50m of sales abroad, some 33,400 bikes at €1,500."],
                  ["Decreasing costs", "Medium", "More volume spreads the plant's fixed costs and buys cells, frames and motors at better prices; "
                   "but distance eats the gain far away (Mexico: 5 weeks by sea and a 20% duty)."],
                  ["Differentiating (willingness to pay)", "Strong in Europe, weak in Mexico", "The five-year battery warranty (industry: two) is "
@@ -596,6 +712,21 @@ NORDVIA = dict(
                  ["Generating knowledge", "Strong in Germany", "The largest and most demanding market (trekking, cargo, professional dealers) "
                   "works as a lead market: what Nordvía learns there improves its range everywhere."],
              ], ["Component", "For Nordvía", "Evidence"]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Idle capacity", "Exhibit 2 says the plant can assemble 90,000 bikes a year and 64,000 were sold in 2026; the rest is idle.",
+                      f="idle capacity = plant capacity − bikes sold",
+                      calc=["idle capacity      = 90,000 − 64,000 = 26,000 bikes",
+                            "share of the plant = 26,000 / 90,000 = 29%"],
+                      r="Almost a third of the plant is idle: volume abroad would be filled at low extra cost."),
+                 STEP("Revenue abroad needed for 35%", "Keep Iberia flat at 97% of the €96m of 2026; abroad must then be 35% of a larger total, "
+                      "which is how many bikes the 2030 target asks for.",
+                      f=["total revenue = Iberian revenue ÷ (1 − target share abroad)",
+                         "revenue abroad = total revenue − Iberian revenue"],
+                      calc=["Iberia             = 0.97 × 96 = 93.1 €m",
+                            "total revenue      = 93.1 / 0.65 = 143.2 €m",
+                            "abroad             = 143.2 − 93.1 = 50.1 €m",
+                            "bikes abroad       = 50,100,000 / 1,500 = 33,400 bikes"],
+                      r="About €50m and 33,400 bikes abroad (price to the dealer €1,500).")) +
              H("Conclusion") +
              RECO("The case for going abroad is strong on volume, differentiation, risk and knowledge, and all four point to Europe (France and "
                   "Germany), not to Mexico, where only the growth rate is attractive.")),
@@ -616,17 +747,32 @@ NORDVIA = dict(
                   "<b>Low-medium</b>: 1,700 km, 3 days by truck", "<b>High</b>: 9,300 km, 5 weeks by sea; spare parts and warranty service from Spain are not viable"],
                  ["Economic", "<b>Low</b>: GDP per head €41k against €32k; retail price €2,600, close to Nordvía's €2,500",
                   "<b>Low-medium</b>: richer (€50k) and higher prices (€3,000), but the demand is for trekking and cargo, not Nordvía's urban range",
-                  "<b>High</b>: GDP per head €12k (37% of Spain's); average price €1,300, about half of Nordvía's €2,500"],
+                  "<b>High</b>: GDP per head €12k (38% of Spain's); average price €1,300, about half of Nordvía's €2,500"],
                  ["Overall", "<b>Closest</b>", "<b>Medium</b>", "<b>Farthest</b>"],
              ], ["Distance", "France", "Germany", "Mexico"]) +
              UL([
                  "<b>Ranking</b>: France (low on three dimensions), then Germany (low administrative and geographic distance, but cultural distance in "
                  "how bikes are used and sold), and Mexico last (high on administrative, geographic and economic distance).",
                  "<b>The trap</b>: the founder looks at one dimension (a shared language) and at a growth rate. Sharing a language removes only part of "
-                 "the cultural distance, and Mexico is far on the other three. Its 15% growth is on a small base: 0.15 × 120,000 = 18,000 extra bikes "
-                 "a year, against 0.08 × 750,000 = 60,000 in France and 0.03 × 2,000,000 = 60,000 in Germany. And with the 20% duty, a bike sold to the "
+                 "the cultural distance, and Mexico is far on the other three. Its 15% growth is on a small base: 18,000 extra bikes "
+                 "a year, against 60,000 in France and 60,000 in Germany. And with the 20% duty, a bike sold to the "
                  "dealer at €1,500 lands at €1,800 before freight and the dealer's margin, while Mexicans pay €1,300 on average at retail.",
              ]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Extra bikes a year from market growth", "A growth rate means little without the size of the market it applies to: Exhibit 1 "
+                      "gives the market in thousand units and its yearly growth.",
+                      f="extra bikes a year = market size × growth rate",
+                      calc=["Mexico    = 0.15 × 120,000 = 18,000 bikes",
+                            "France    = 0.08 × 750,000 = 60,000 bikes",
+                            "Germany   = 0.03 × 2,000,000 = 60,000 bikes"],
+                      r="Mexico adds 18,000 bikes a year against 60,000 in France or in Germany, despite the highest growth rate."),
+                 STEP("The 20% duty and the Mexican price", "A bike sold to the dealer at €1,500 pays the duty on finished e-bikes; Mexican "
+                      "buyers pay about €1,300 at retail, against Nordvía's €2,500.",
+                      calc=["landed price       = 1,500 × 1.20 = 1,800 €",
+                            "Mexican price      = 1,300 / 2,500 = 52% of Nordvía's"],
+                      r="The duty alone puts the bike above the average Mexican retail price, before freight and the dealer's margin."),
+                 STEP("Economic distance of Mexico", "GDP per head from Exhibit 1, Mexico against Spain.",
+                      calc=["GDP per head       = 12 / 32 = 38%"])) +
              RECO("Enter France first, prepare Germany second and leave Mexico out of the 2030 plan.")),
         dict(pts=1.5, topic="Internationalisation matrix",
              stem="Place the e-bike industry and Nordvía in the internationalisation matrix (pressure for cost reduction against pressure for local "
@@ -668,16 +814,31 @@ NORDVIA = dict(
                  ["Licence to Grupo Ferraz (Mexico)", "Low over quality and technology", "Almost none", "Medium", "Loss of the battery software, warranty damage"],
              ], ["Mode", "Control", "Commitment", "Speed", "Risk"]) +
              H("Analysis") + UL([
-                 "<b>Hainbach's price</b>: €14m = 14 / 1.4 = 10 times EBITDA and 14 / 22 = 0.64 times sales. It is more than Nordvía's cash (€9m), "
-                 "58% of all the money it can raise (14 / (9 + 15)) and 2.8 years of its own operating profit (5.2% × 96 = €5.0m). The dealers are loyal "
+                 "<b>Hainbach's price</b>: €14m is 10 times EBITDA and 0.64 times sales. It is more than Nordvía's cash (€9m), "
+                 "58% of all the money it can raise and 2.8 years of its own operating profit (€5.0m). The dealers are loyal "
                  "to an owner who is leaving, and Nordvía has no German-speaking manager to run it.",
                  "<b>France</b>: the warranty and the service are the advantage, and a distributor with eleven brands will not build them; the "
                  "subsidiary keeps control at a moderate cost (Q5).",
                  "<b>Mexico</b>: a licence is cheap and avoids the 20% duty by assembling locally, but it hands the battery software (the resource that is "
                  "hard to imitate) to a motorbike assembler and puts the five-year warranty in the hands of a partner with no bicycle service network.",
              ]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Price of Hainbach", "Compare the €14m with Hainbach's EBITDA (€1.4m) and sales (€22m), and with what Nordvía has: €9m of cash, "
+                      "up to €15m of bank debt and an operating margin of 5.2% on €96m.",
+                      f=["multiple = price ÷ EBITDA or ÷ sales",
+                         "weight of the price = price ÷ (cash + debt available)"],
+                      calc=["EBITDA multiple    = 14 / 1.4 = 10",
+                            "sales multiple     = 14 / 22 = 0.64",
+                            "money available    = 9 + 15 = 24 €m",
+                            "weight of price    = 14 / 24 = 58%",
+                            "operating profit   = 0.052 × 96 = 5.0 €m",
+                            "years of profit    = 14 / 5.0 = 2.8 years"],
+                      r="The price is 10 times EBITDA, 58% of everything Nordvía can raise and 2.8 years of its operating profit."),
+                 STEP("Staged deal", "Buy 30% of Hainbach now at the same valuation.",
+                      calc=["30% stake          = 0.30 × 14 = 4.2 €m"],
+                      r="A stake of €4.2m instead of €14m.")) +
              H("Recommendation") +
-             RECO("France: own sales subsidiary. Germany: not a full purchase now but a staged deal: 30% of Hainbach for 30% × €14m = €4.2m, with the "
+             RECO("France: own sales subsidiary. Germany: not a full purchase now but a staged deal: 30% of Hainbach for €4.2m, with the "
                   "owner staying for two years, Nordvía batteries in Hainbach bikes and an option to buy the remaining 70% in 2029. Mexico: no licence; "
                   "revisit after Europe, and never with access to the battery software.")),
         dict(pts=1.5, topic="NPV and payback: France",
@@ -692,14 +853,53 @@ NORDVIA = dict(
                  ["Subsidiary: discounted cash flow", "−2.000", "−0.364", "0.496", "1.051", "1.366", "1.490", "<b>2.04</b>"],
                  ["Subsidiary: cumulative cash", "−2.0", "−2.4", "−1.8", "−0.4", "1.6", "4.0", ""],
              ], ["€m", "Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "NPV"], num=(1, 2, 3, 4, 5, 6, 7)) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Discounted cash flows, distributor", "Each cash flow of Exhibit 2 is multiplied by the discount factor of its year (10%).",
+                      f="discounted cash flow = cash flow × discount factor",
+                      calc=["year 0   = −0.2 × 1.000 = −0.200",
+                            "year 1   = 0.4 × 0.909 = 0.364",
+                            "year 2   = 0.6 × 0.826 = 0.496",
+                            "year 3   = 0.7 × 0.751 = 0.526",
+                            "year 4   = 0.8 × 0.683 = 0.546",
+                            "year 5   = 0.8 × 0.621 = 0.497"]),
+                 STEP("Discounted cash flows, subsidiary", "Same method for the own sales subsidiary.",
+                      calc=["year 0   = −2.0 × 1.000 = −2.000",
+                            "year 1   = −0.4 × 0.909 = −0.364",
+                            "year 2   = 0.6 × 0.826 = 0.496",
+                            "year 3   = 1.4 × 0.751 = 1.051",
+                            "year 4   = 2.0 × 0.683 = 1.366",
+                            "year 5   = 2.4 × 0.621 = 1.490"]),
+                 STEP("NPV over five years", "The NPV is the sum of the discounted cash flows of the six years.",
+                      f="NPV = sum of cash flow × discount factor",
+                      calc=["distributor   = −0.200 + 0.364 + 0.496 + 0.526 + 0.546 + 0.497 = 2.229",
+                            "subsidiary    = −2.000 − 0.364 + 0.496 + 1.051 + 1.366 + 1.490 = 2.039",
+                            "difference    = 2.23 − 2.04 = 0.19"],
+                      r="NPV: distributor €2.23m, subsidiary €2.04m; the distributor wins by only €0.19m."),
+                 STEP("Payback", "Add the cash flows without discounting until the total turns positive, then take the fraction of the year in "
+                      "which it happens.",
+                      f="payback = last year with a negative total + the negative total ÷ cash flow of the next year",
+                      calc=["cumulative distributor   = −0.2, 0.2, 0.8, 1.5, 2.3, 3.1",
+                            "cumulative subsidiary    = −2.0, −2.4, −1.8, −0.4, 1.6, 4.0",
+                            "distributor              = 0 + 0.2 / 0.4 = 0.5 years",
+                            "subsidiary               = 3 + 0.4 / 2.0 = 3.2 years"],
+                      r="Payback: distributor 0.5 years, subsidiary 3.2 years."),
+                 STEP("Years 6 and 7 at year-5 levels", "Repeat the year-5 cash flow and discount it with the two extra factors.",
+                      calc=["sum of factors   = 0.564 + 0.513 = 1.077",
+                            "distributor      = 0.8 × 1.077 = 0.86 €m",
+                            "NPV distributor  = 2.23 + 0.86 = 3.09 €m",
+                            "subsidiary       = 2.4 × 1.077 = 2.58 €m",
+                            "NPV subsidiary   = 2.04 + 2.58 = 4.62 €m",
+                            "cash in year 5   = 2.4 / 0.8 = 3 times"],
+                      r="Over seven years the subsidiary is worth €4.62m against €3.09m: it generates three times the cash by year 5."),
+                 STEP("Volume in year 5", "Bikes sold in year 5 compared with the 33,400 bikes abroad that the 2030 target needs (Q1).",
+                      calc=["subsidiary   = 11,000 / 33,400 = 33%",
+                            "distributor  = 6,000 / 33,400 = 18%"])) +
              H("Analysis") + UL([
-                 "<b>NPV over five years</b>: distributor €2.23m, subsidiary €2.04m: the distributor wins by only €0.19m.",
-                 "<b>Payback</b>: distributor 0.2 / 0.4 = 0.5 years; subsidiary 3 + 0.4 / 2.0 = <b>3.2 years</b>. The distributor is faster and less risky.",
-                 "<b>Years 6 and 7</b> at year-5 levels: distributor 2.23 + 0.8 × (0.564 + 0.513) = 2.23 + 0.86 = <b>€3.09m</b>; subsidiary 2.04 + 2.4 × "
-                 "1.077 = 2.04 + 2.58 = <b>€4.62m</b>. As soon as the horizon goes beyond five years, the subsidiary is worth more, because by year 5 it "
-                 "generates three times the cash (2.4 against 0.8).",
-                 "<b>Volume</b>: in year 5 the subsidiary sells 11,000 bikes against 6,000, that is 33% of the 33,400 bikes the 2030 target needs, "
-                 "against 18%.",
+                 "<b>NPV over five years</b>: the distributor wins by only €0.19m.",
+                 "<b>Payback</b>: the distributor is faster (0.5 years against <b>3.2 years</b>) and less risky.",
+                 "<b>Years 6 and 7</b> at year-5 levels: as soon as the horizon goes beyond five years, the subsidiary is worth more (<b>€4.62m</b> "
+                 "against <b>€3.09m</b>), because by year 5 it generates three times the cash.",
+                 "<b>Volume</b>: in year 5 the subsidiary sells 11,000 bikes against 6,000, 33% of the bikes the 2030 target needs against 18%.",
                  "<b>What the numbers leave out</b>: control of dealers and of the service that backs the warranty, the brand built in France, the "
                  "option to reach Belgium and Switzerland from Lyon, and the distributor's incentive (eleven brands, it pushes whichever pays more).",
              ]) +
@@ -725,16 +925,47 @@ NORDVIA = dict(
                  "now, option on the rest in 2029, owner stays, Nordvía batteries in its trekking and cargo bikes). Mexico: not before 2030, and never "
                  "with a licence to the battery software. Why: ADDING points to Europe, CAGE ranks France first and Mexico last, and the NPV of the "
                  "French subsidiary beats the distributor beyond year 5.",
-                 "<b>The 2030 arithmetic.</b> 35% needs about €50m abroad (33,400 bikes). The plan gives: France year 4 = 9,000 bikes × €1,500 = "
-                 "€13.5m; Hainbach consolidated from 2029 = €22m; other EU online sales 3% of €96m = €2.9m. Abroad = €38.4m, that is 38.4 / (93.1 + "
-                 "38.4) = <b>29%</b>. Propose 30% for 2030 and 35% for 2032, when Hainbach sells Nordvía-battery models.",
-                 "<b>Capacity.</b> Vitoria would build 62,000 for Iberia + 9,000 for France + 2,000 online = 73,000 bikes (81% of 90,000); Hainbach "
+                 "<b>The 2030 arithmetic.</b> 35% needs about €50m abroad (33,400 bikes). The plan gives about €38.4m abroad in 2030, "
+                 "<b>29%</b> of revenue: France year 4, Hainbach consolidated from 2029 and other EU online sales. Propose 30% for 2030 and 35% for "
+                 "2032, when Hainbach sells Nordvía-battery models.",
+                 "<b>Capacity.</b> Vitoria would build 73,000 bikes (81% of 90,000) for Iberia, France and online; Hainbach "
                  "keeps assembling in Germany. Building all 33,400 bikes abroad in Vitoria would need 95,400, beyond capacity: another reason to keep "
                  "Hainbach's plant.",
                  "<b>Financing.</b> France needs up to €2.4m (years 0–1) and 30% of Hainbach €4.2m: €6.6m in 2027 out of €24m available (€9m cash + "
                  "€15m of bank debt). The remaining 70% (about €9.8m at the same valuation) is paid in 2029 from cash flow and debt, only if the "
                  "German dealers stay.",
              ]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Revenue abroad in 2030", "Add what each part of the plan sells abroad in 2030 (year 4 in France) and compare it with the "
+                      "total, with Iberia flat at €93.1m (Q1).",
+                      f="share abroad = revenue abroad ÷ (Iberian revenue + revenue abroad)",
+                      calc=["France          = 9,000 × 1,500 / 1,000,000 = 13.5 €m",
+                            "Hainbach        = 22 €m",
+                            "online EU       = 0.03 × 96 = 2.9 €m",
+                            "abroad          = 13.5 + 22 + 2.9 = 38.4 €m",
+                            "total           = 93.1 + 38.4 = 131.5 €m",
+                            "share abroad    = 38.4 / 131.5 = 29%"],
+                      r="The plan reaches 29% abroad in 2030, short of the 35% target."),
+                 STEP("Share abroad in 2028 and 2029", "The same sum for the first years, with France at 3,500 bikes in 2028 and 6,500 in 2029, "
+                      "and Hainbach consolidated from 2029.",
+                      calc=["2028 abroad      = 3,500 × 1,500 / 1,000,000 + 2.9 = 8.15 €m",
+                            "2028 share       = 8.15 / (93.1 + 8.15) = 8%",
+                            "2029 abroad      = 6,500 × 1,500 / 1,000,000 + 22 + 2.9 = 34.65 €m",
+                            "2029 share       = 34.65 / (93.1 + 34.65) = 27%"]),
+                 STEP("Capacity of the Vitoria plant", "Bikes built in Vitoria in 2030 for Iberia, France and online sales, against the 90,000 "
+                      "of capacity; then the case where all the bikes abroad are built there.",
+                      calc=["Vitoria          = 62,000 + 9,000 + 2,000 = 73,000 bikes",
+                            "plant used       = 73,000 / 90,000 = 81%",
+                            "all abroad       = 62,000 + 33,400 = 95,400 bikes"],
+                      r="73,000 bikes use 81% of the plant; building all the bikes abroad in Vitoria (95,400) would exceed it."),
+                 STEP("Financing in 2027", "France needs its cash in the first two years and Hainbach 30% of its price; the funds are the cash "
+                      "and the bank line.",
+                      calc=["France           = 2.0 + 0.4 = 2.4 €m",
+                            "30% of Hainbach  = 0.30 × 14 = 4.2 €m",
+                            "needed 2027      = 2.4 + 4.2 = 6.6 €m",
+                            "available        = 9 + 15 = 24 €m",
+                            "remaining 70%    = 0.70 × 14 = 9.8 €m"],
+                      r="€6.6m in 2027 out of €24m available; €9.8m more in 2029 if the German dealers stay.")) +
              T([
                  ["Bikes sold in France", "1,000 in 2027, 3,500 in 2028 (subsidiary plan)"],
                  ["French dealers signed and trained in battery service", "≥ 60 by end of 2027"],
@@ -842,18 +1073,56 @@ CENDAL = dict(
                   "matrix with its weight in group sales, and say what the matrix recommends for each and how cash should flow between them.",
              answer=H("Structure") + P("Relative market share = own share / largest rival's share (cut at 1); market growth on the vertical axis (cut "
                                        "at 10%); bubble size = sales. Then the logic of each quadrant and the cash flows.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Relative market share", "Exhibit 1 gives Cendal's share and the largest rival's share in each business's segment. The "
+                      "ratio says whether Cendal leads (above 1) or follows (below 1).",
+                      f="relative market share = Cendal's market share ÷ largest rival's share",
+                      calc=["Cendal Mujer  = 14 / 10 = 1.40",
+                            "Brezo         = 12 / 10 = 1.20",
+                            "Cendal Re     = 5 / 18 = 0.28",
+                            "Lino Casa     = 6 / 15 = 0.40",
+                            "Cendal Kids   = 4 / 16 = 0.25"],
+                      r="Only Mujer and Brezo lead their segments (relative share above 1)."),
+                 STEP("Weight in group sales", "Each business's 2026 sales divided by the group's €522m give the size of its bubble.",
+                      f="share of sales = business sales ÷ group sales",
+                      calc=["Cendal Mujer  = 320 / 522 = 61%",
+                            "Brezo         = 85 / 522 = 16%",
+                            "Cendal Re     = 12 / 522 = 2%",
+                            "Lino Casa     = 45 / 522 = 9%",
+                            "Cendal Kids   = 60 / 522 = 11%"]),
+                 STEP("EBIT by business", "Sales 2026 times the EBIT margin of Exhibit 1 gives each business's profit, and the sum is the "
+                      "group's.",
+                      f="EBIT = sales 2026 × EBIT margin",
+                      calc=["Cendal Mujer  = 320 × 11% = 35.2 €m",
+                            "Brezo         = 85 × 9% = 7.65 €m",
+                            "Cendal Re     = 12 × −18% = −2.16 €m",
+                            "Lino Casa     = 45 × 4% = 1.8 €m",
+                            "Cendal Kids   = 60 × −3% = −1.8 €m",
+                            "",
+                            "group EBIT    = 35.2 + 7.7 − 2.2 + 1.8 − 1.8 = 40.7 €m",
+                            "group margin  = 40.7 / 522 = 7.8%"],
+                      r="The group earns €40.7m of EBIT, a margin of 7.8%."),
+                 STEP("Dependence on the cash cow", "How much of the profit Mujer produces, how fast Brezo grows, and how the sales split "
+                      "between the future and the dogs.",
+                      calc=["Mujer in group EBIT    = 35.2 / 40.7 = 87%",
+                            "Brezo in two years     = 85 / 58 = 1.47, so +47%",
+                            "Brezo per year         = 1.21 × 1.21 = 1.46, so about 21% a year",
+                            "star + question mark   = (85 + 12) / 522 = 19% of sales",
+                            "two dogs               = (45 + 60) / 522 = 20% of sales"],
+                      r="87% of the profit and 61% of the sales depend on one business in a market growing 1%; the future is only 19% of "
+                        "sales.")) +
              T([
-                 ["Cendal Mujer", "14 / 10 = 1.40", "1%", "Cash cow", "61%", "320 × 11% = 35.2"],
-                 ["Brezo", "12 / 10 = 1.20", "14%", "Star", "16%", "85 × 9% = 7.7"],
-                 ["Cendal Re", "5 / 18 = 0.28", "25%", "Question mark", "2%", "12 × −18% = −2.2"],
-                 ["Lino Casa", "6 / 15 = 0.40", "3%", "Dog", "9%", "45 × 4% = 1.8"],
-                 ["Cendal Kids", "4 / 16 = 0.25", "−2%", "Dog", "11%", "60 × −3% = −1.8"],
+                 ["Cendal Mujer", "1.40", "1%", "Cash cow", "61%", "35.2"],
+                 ["Brezo", "1.20", "14%", "Star", "16%", "7.7"],
+                 ["Cendal Re", "0.28", "25%", "Question mark", "2%", "−2.2"],
+                 ["Lino Casa", "0.40", "3%", "Dog", "9%", "1.8"],
+                 ["Cendal Kids", "0.25", "−2%", "Dog", "11%", "−1.8"],
                  ["<b>Group</b>", "", "", "", "100% (€522m)", "<b>40.7 (7.8%)</b>"],
              ], ["Business", "Relative share", "Market growth", "Quadrant", "Share of sales", "EBIT 2026 (€m)"], num=(1, 2, 4, 5)) +
              FIG(fig_bcg(), "Grupo Cendal in the BCG matrix (bubble area proportional to sales). Cash should flow from the cow to the star and, in "
                             "stages, to the question mark.") +
              H("Analysis") + UL([
-                 "<b>Mujer, cash cow</b>: leader in a market growing 1%; it earns 35.2 / 40.7 = 87% of group EBIT. BCG says: hold the position with "
+                 "<b>Mujer, cash cow</b>: leader in a market growing 1%; it earns 87% of group EBIT. BCG says: hold the position with "
                  "maintenance investment and use its cash to fund the star and the chosen question marks.",
                  "<b>Brezo, star</b>: leader in a market growing 14%, and growing faster than its market (58 → 85, +47% in two years, about 21% a "
                  "year). Invest to keep the leadership; when the market slows it will be the next cash cow.",
@@ -861,8 +1130,8 @@ CENDAL = dict(
                  "and BCG asks for a choice: invest heavily to become a leader, or leave.",
                  "<b>Lino Casa and Kids, dogs</b>: low relative share in markets growing 3% and −2%. BCG suggests harvesting or divesting; Kids also "
                  "loses money.",
-                 "<b>Balance</b>: 61% of sales depend on one cow in a flat market; the future (star plus question mark) is only (85 + 12) / 522 = 19% "
-                 "of sales, and 20% sits in two dogs ((45 + 60) / 522).",
+                 "<b>Balance</b>: 61% of sales depend on one cow in a flat market; the future (star plus question mark) is only 19% "
+                 "of sales, and 20% sits in the two dogs.",
              ]) +
              RECO("Cash should flow from Mujer to Brezo first and, selectively, to Cendal Re; the two dogs should get no growth investment. The €8m "
                   "and €10m requested by Lino Casa and Kids are the first candidates to cut.")),
@@ -870,12 +1139,32 @@ CENDAL = dict(
              stem="Calculate the weighted industry-attractiveness and competitive-strength scores from Exhibit 2, place the five businesses in the "
                   "nine-cell McKinsey/GE matrix and compare the result with the BCG. Where do the two matrices disagree, and why?",
              answer=H("Structure") + P("Weighted scores, the cell and the zone for each business, then the comparison with the BCG.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Industry attractiveness", "Each factor's score in Exhibit 2 is multiplied by its weight (market size and growth 40%, "
+                      "industry margins 30%, competitive intensity 30%) and the products are added.",
+                      f="attractiveness = Σ (weight × score) over the three industry factors",
+                      calc=["Cendal Mujer  = 0.4 × 2 + 0.3 × 3 + 0.3 × 3 = 2.6",
+                            "Brezo         = 0.4 × 5 + 0.3 × 4 + 0.3 × 3 = 4.1",
+                            "Cendal Re     = 0.4 × 5 + 0.3 × 2 + 0.3 × 2 = 3.2",
+                            "Lino Casa     = 0.4 × 2 + 0.3 × 2 + 0.3 × 2 = 2.0",
+                            "Cendal Kids   = 0.4 × 1 + 0.3 × 2 + 0.3 × 2 = 1.6"],
+                      r="Brezo is the only business in a highly attractive industry (4.1); Mujer and Cendal Re are medium; Lino Casa and Kids "
+                        "are low."),
+                 STEP("Competitive strength", "Same method with the strength factors (relative share 30%, brand and loyalty 40%, cost and "
+                      "supply-chain position 30%).",
+                      f="strength = Σ (weight × score) over the three strength factors",
+                      calc=["Cendal Mujer  = 0.3 × 5 + 0.4 × 4 + 0.3 × 4 = 4.3",
+                            "Brezo         = 0.3 × 4 + 0.4 × 3 + 0.3 × 3 = 3.3",
+                            "Cendal Re     = 0.3 × 1 + 0.4 × 3 + 0.3 × 2 = 2.1",
+                            "Lino Casa     = 0.3 × 2 + 0.4 × 2 + 0.3 × 2 = 2.0",
+                            "Cendal Kids   = 0.3 × 1 + 0.4 × 3 + 0.3 × 2 = 2.1"],
+                      r="Only Mujer is highly strong (4.3); Brezo is medium (3.3); the other three are low (2.0 to 2.1).")) +
              T([
-                 ["Cendal Mujer", "0.4×2 + 0.3×3 + 0.3×3 = <b>2.6</b> (medium)", "0.3×5 + 0.4×4 + 0.3×4 = <b>4.3</b> (high)", "Green: invest to hold and grow selectively"],
-                 ["Brezo", "0.4×5 + 0.3×4 + 0.3×3 = <b>4.1</b> (high)", "0.3×4 + 0.4×3 + 0.3×3 = <b>3.3</b> (medium)", "Green: invest and grow"],
-                 ["Cendal Re", "0.4×5 + 0.3×2 + 0.3×2 = <b>3.2</b> (medium)", "0.3×1 + 0.4×3 + 0.3×2 = <b>2.1</b> (low)", "Red: harvest or divest"],
-                 ["Lino Casa", "0.4×2 + 0.3×2 + 0.3×2 = <b>2.0</b> (low)", "0.3×2 + 0.4×2 + 0.3×2 = <b>2.0</b> (low)", "Red: divest"],
-                 ["Cendal Kids", "0.4×1 + 0.3×2 + 0.3×2 = <b>1.6</b> (low)", "0.3×1 + 0.4×3 + 0.3×2 = <b>2.1</b> (low)", "Red: harvest or divest"],
+                 ["Cendal Mujer", "<b>2.6</b> (medium)", "<b>4.3</b> (high)", "Green: invest to hold and grow selectively"],
+                 ["Brezo", "<b>4.1</b> (high)", "<b>3.3</b> (medium)", "Green: invest and grow"],
+                 ["Cendal Re", "<b>3.2</b> (medium)", "<b>2.1</b> (low)", "Red: harvest or divest"],
+                 ["Lino Casa", "<b>2.0</b> (low)", "<b>2.0</b> (low)", "Red: divest"],
+                 ["Cendal Kids", "<b>1.6</b> (low)", "<b>2.1</b> (low)", "Red: harvest or divest"],
              ], ["Business", "Industry attractiveness", "Competitive strength", "Cell and zone"]) +
              P("Zones: green (invest) = high-high, high attractiveness with medium strength, medium attractiveness with high strength; yellow "
                "(selective) = the diagonal; red (harvest or divest) = the three cells at the bottom right.") +
@@ -951,18 +1240,39 @@ CENDAL = dict(
                   "plan (effect on Kids' EBIT and payback of the closure cost). Which restructuring option (sell, harvest, close, restructure) do you "
                   "recommend for each, and how does it address the views on the board?",
              answer=H("Structure") + P("Numbers for each business, the option chosen, then the stakeholders on the board.") +
-             H("Lino Casa") + UL([
-                 "EBIT = 45 × 4% = €1.8m. The offer of €30m is 30 / 1.8 = <b>16.7 times EBIT</b> and 30 / 45 = 0.67 times sales, for a business whose "
+             H("Lino Casa") + WORK(
+                 STEP("Price of the offer", "Compare the €30m offered with what Lino Casa earns and sells today (Exhibit 1).",
+                      f=["EBIT = sales 2026 × EBIT margin",
+                         "multiple of EBIT = offer ÷ EBIT",
+                         "multiple of sales = offer ÷ sales"],
+                      calc=["EBIT              = 45 × 4% = 1.8 €m",
+                            "multiple of EBIT  = 30 / 1.8 = 16.7 times",
+                            "multiple of sales = 30 / 45 = 0.67 times",
+                            "sales change      = 45 / 47 − 1 = −4%"],
+                      r="The offer is 16.7 times EBIT, for a business whose sales fall 4%.")) + UL([
+                 "The offer of €30m is <b>16.7 times EBIT</b> and 0.67 times sales, for a business whose "
                  "sales are falling (47 → 45, −4%). Keeping it, Cendal would need almost 17 years of today's profit to earn what the buyer pays now.",
                  "Selling also saves the €8m investment request.",
                  "<b>Better parent</b>: a furniture retailer sells bedding and curtains next to beds and sofas and shares the Asian sourcing; Cendal "
                  "shares only a hub with it.",
                  "<b>Option: sell</b> (asset restructuring).",
              ]) +
-             H("Cendal Kids") + UL([
-                 "Closing the 40 weakest stores removes €22m of sales and a €3.0m store-level loss: Kids' EBIT goes from −1.8 to <b>+€1.2m</b> on €38m "
-                 "of sales (3.2%), before any sales won back in the corners.",
-                 "One-off cost €6m: payback 6 / 3.0 = <b>2 years</b>. Investment falls from €10m to €4m, so the cash needed (6 + 4 = €10m) equals the "
+             H("Cendal Kids") + WORK(
+                 STEP("Effect on Kids' EBIT", "Closing the 40 weakest stores removes their sales and their store-level loss (€22m and €3.0m a "
+                      "year). Kids' EBIT in 2026 is 60 × −3% = −1.8 (Exhibit 1).",
+                      calc=["EBIT after closure  = −1.8 + 3.0 = 1.2 €m",
+                            "sales after closure = 60 − 22 = 38 €m",
+                            "EBIT margin         = 1.2 / 38 = 3.2%"],
+                      r="Kids' EBIT goes from −€1.8m to +€1.2m (a margin of 3.2%), before any sales won back in the corners."),
+                 STEP("Payback and cash needed", "The one-off closure cost is recovered with the loss that stops; the plan also needs the "
+                      "smaller investment.",
+                      f="payback = one-off cost ÷ yearly loss avoided",
+                      calc=["payback      = 6 / 3.0 = 2 years",
+                            "cash needed  = 6 + 4 = 10 €m"],
+                      r="Payback in 2 years; cash needed equals the original €10m request.")) + UL([
+                 "Closing the 40 weakest stores turns Kids' EBIT from −1.8 into <b>+€1.2m</b> on €38m of sales (3.2%), before any sales won "
+                 "back in the corners.",
+                 "One-off cost €6m: payback <b>2 years</b>. Investment falls from €10m to €4m, so the cash needed (€10m) equals the "
                  "original request, but it turns a loss into a profit.",
                  "<b>Option: restructure</b> (retrench into a smaller, profitable brand). Selling is not realistic (no buyer for a loss-making brand in "
                  "a declining market), and Kids uses the workshops, the studio and the club; corners in 120 Mujer stores use the family traffic that is "
@@ -980,6 +1290,24 @@ CENDAL = dict(
                   "restructure, sell), how you allocate the €55m plus any disposal proceeds among the investment requests, what you say to the chair "
                   "and to Lluerna Capital, and four indicators with targets for 2029.",
              answer=H("Structure") + P("Roles, money, profit effect, messages to the board, indicators.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Money available and committed", "Three years of free cash flow, less the part of the €60m bond the banks will not "
+                      "refinance, plus the sale of Lino Casa; then what the plan commits.",
+                      f="available = years × free cash flow − (bond − refinanced) + disposal proceeds",
+                      calc=["from operations  = 3 × 25 − (60 − 40) = 55 €m",
+                            "with the sale    = 55 + 30 = 85 €m",
+                            "committed        = 15 + 40 + 10 + 4 + 6 = 75 €m",
+                            "reserved         = 85 − 75 = 10 €m"],
+                      r="€85m available, €75m committed and €10m reserved for the second tranche of Cendal Re."),
+                 STEP("Pro forma EBIT and margin", "Start from the 2026 group EBIT, take out Lino Casa (sold) and add back the store-level loss "
+                      "of the Kids stores that close; sales lose Lino Casa and the €22m of the closed stores.",
+                      calc=["EBIT   = 40.7 − 1.8 + 3.0 = 41.9 €m",
+                            "sales  = 522 − 45 − 22 = 455 €m",
+                            "margin = 41.9 / 455 = 9.2%"],
+                      r="The group margin goes from 7.8% to 9.2%."),
+                 STEP("Brezo target 2029", "Brezo's sales of €85m growing 15% a year for three years (2027, 2028 and 2029).",
+                      calc=["sales 2029 = 85 × 1.15 × 1.15 × 1.15 = 129.3 €m"],
+                      r="About €130m of sales in 2029.")) +
              T([
                  ["Cendal Mujer", "Cash cow: defend the position and fund the group", "15", "15"],
                  ["Brezo", "Star: invest to grow (30 stores, then France)", "40", "40"],
@@ -989,16 +1317,16 @@ CENDAL = dict(
                  ["<b>Total</b>", "", "<b>93</b>", "<b>75 committed + 10 reserved</b>"],
              ], ["Business", "Role", "Requested (€m)", "Proposed (€m)"], num=(2,)) +
              H("Analysis") + UL([
-                 "<b>Money</b>: available 3 × 25 − (60 − 40) = €55m, plus €30m from Lino Casa = €85m. Committed: 15 + 40 + 10 + 4 + 6 = €75m. The "
+                 "<b>Money</b>: available €55m, plus €30m from Lino Casa = €85m. Committed: €75m. The "
                  "remaining €10m is reserved for Cendal Re's second tranche.",
-                 "<b>Profit</b>: pro forma 2026 EBIT = 40.7 − 1.8 (Lino Casa sold) + 3.0 (Kids stores closed) = €41.9m on 522 − 45 − 22 = €455m of "
+                 "<b>Profit</b>: pro forma 2026 EBIT of €41.9m (Lino Casa sold, Kids stores closed) on €455m of "
                  "sales: a margin of <b>9.2%</b> against 7.8%.",
                  "<b>To the chair</b>: Kids is kept, but ADL shows a structural decline, not a bad year; the brand survives because it shrinks.",
                  "<b>To Lluerna Capital</b>: the group is focused on the businesses that share the workshops and the club; Lino Casa is sold at 16.7 "
                  "times EBIT; Cendal Re only gets money against milestones.",
              ]) +
              T([
-                 ["Brezo sales and EBIT margin", "≥ €130m (85 × 1.15³ = 129) and ≥ 10%"],
+                 ["Brezo sales and EBIT margin", "≥ €130m (15% a year from €85m) and ≥ 10%"],
                  ["Cendal Re", "EBIT ≥ 0 by 2028; ≥ 35% of returners buy new the same day (38% today)"],
                  ["Cendal Mujer", "EBIT margin ≥ 11%; design-to-store ≤ 5 weeks"],
                  ["Cendal Kids", "EBIT margin ≥ 3%"],
@@ -1092,6 +1420,15 @@ OLLA = dict(
                   "not? Which of its metrics are vanity metrics and which are actionable?",
              answer=H("Structure") + P("Judge the MVP, then each hypothesis with evidence, then the metrics, and finish with what the company should "
                                        "have done differently.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Growth hypothesis in numbers", "Compare the first and last quarters of Exhibit 1: CAC (paid marketing divided by new "
+                      "subscribers), quarterly marketing from Q4 2025, and the followers.",
+                      calc=["CAC Q1 25         = 13,000 / 260 = 50 €",
+                            "CAC Q3 26         = 84,000 / 700 = 120 €",
+                            "CAC growth        = 120 / 50 = 2.4 times",
+                            "marketing growth  = 84.0 / 57.6 − 1 = 46%",
+                            "follower growth   = 48 / 3 = 16 times"],
+                      r="CAC rose 2.4 times and marketing 46% while subscribers stayed flat; followers grew 16 times.")) +
              H("Analysis") + UL([
                  "<b>The MVP was good</b>: cheap (a form in WhatsApp groups, a borrowed kitchen, a private car), fast (one week) and it asked for real "
                  "money: 38 people paid. It validated the <b>value hypothesis</b> for early adopters: some people will pay €49 for five healthy meals.",
@@ -1112,25 +1449,69 @@ OLLA = dict(
                   "What would the office LTV/CAC be if the real churn were 5% a month? Conclude.",
              answer=H("Structure") + P("CAC by quarter, then LTV = monthly contribution / monthly churn for each model, the ratio against the usual "
                                        "benchmark of 3, the payback in months and a sensitivity on the office churn.") +
-             T([["CAC (€)", "13,000 / 260 = 50", "31,200 / 520 = 60", "45,600 / 570 = 80", "57,600 / 640 = 90", "66,000 / 660 = 100",
-                 "77,000 / 700 = 110", "84,000 / 700 = 120"]],
-               ["", "Q1 25", "Q2 25", "Q3 25", "Q4 25", "Q1 26", "Q2 26", "Q3 26"]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("CAC by quarter", "Paid marketing of each quarter (Exhibit 1) divided by the new subscribers it brought.",
+                      f="CAC = paid marketing ÷ new subscribers",
+                      calc=["Q1 25  = 13,000 / 260 = 50 €",
+                            "Q2 25  = 31,200 / 520 = 60 €",
+                            "Q3 25  = 45,600 / 570 = 80 €",
+                            "Q4 25  = 57,600 / 640 = 90 €",
+                            "Q1 26  = 66,000 / 660 = 100 €",
+                            "Q2 26  = 77,000 / 700 = 110 €",
+                            "Q3 26  = 84,000 / 700 = 120 €"],
+                      r="The cost of a subscriber rose every quarter, from €50 to €120."),
+                 STEP("Lifetime and LTV", "A customer stays on average 1 divided by the monthly churn months, and over that time contributes "
+                      "the monthly contribution of Exhibit 2 (€40.20 per subscriber, €1,000 per site). The office churn is 1 cancellation in 50 "
+                      "site-months.",
+                      f=["expected lifetime = 1 ÷ monthly churn",
+                         "LTV = monthly contribution ÷ monthly churn"],
+                      calc=["office churn           = 1 / 50 = 2%",
+                            "",
+                            "lifetime B2C Q1 25    = 1 / 0.09 = 11.1 months",
+                            "lifetime B2C Q3 26    = 1 / 0.25 = 4 months",
+                            "lifetime office       = 1 / 0.02 = 50 months",
+                            "lifetime office 5%    = 1 / 0.05 = 20 months",
+                            "",
+                            "LTV B2C Q1 25         = 40.2 / 0.09 = 447 €",
+                            "LTV B2C Q3 26         = 40.2 / 0.25 = 161 €",
+                            "LTV office            = 1,000 / 0.02 = 50,000 €",
+                            "LTV office, churn 5%  = 1,000 / 0.05 = 20,000 €"]),
+                 STEP("LTV / CAC and payback", "The usual benchmark is a ratio of at least 3. For the office the acquisition cost counts the "
+                      "€3,000 of sales and free month plus the €4,500 fridge. Payback is the months of contribution needed to recover it.",
+                      f=["LTV / CAC = LTV ÷ acquisition cost",
+                         "months to recover = acquisition cost ÷ monthly contribution"],
+                      calc=["office acquisition cost = 3,000 + 4,500 = 7,500 €",
+                            "",
+                            "ratio B2C Q1 25        = 447 / 50 = 8.9",
+                            "ratio B2C Q3 26        = 161 / 120 = 1.3",
+                            "ratio office           = 50,000 / 7,500 = 6.7",
+                            "ratio office, churn 5% = 20,000 / 7,500 = 2.7",
+                            "",
+                            "payback B2C Q1 25      = 50 / 40.2 = 1.2 months",
+                            "payback B2C Q3 26      = 120 / 40.2 = 3.0 months",
+                            "payback office         = 7,500 / 1,000 = 7.5 months"],
+                      r="B2C falls from 8.9 to 1.3; the office model has 6.7, and still 2.7 if churn were 5%."),
+                 STEP("Reading the office against B2C", "How many subscribers one site is worth, and the value a site still adds at 5% "
+                      "churn.",
+                      calc=["subscribers per site = 1,000 / 40.2 = 25",
+                            "B2C margin left Q3 26 = 161 − 120 = 41 €",
+                            "value at 5% churn   = 20,000 − 7,500 = 12,500 €"])) +
              T([
                  ["Monthly contribution", "€40.20", "€40.20", "€1,000", "€1,000"],
-                 ["Monthly churn", "9%", "25%", "1 / 50 = 2%", "5% (stress test)"],
+                 ["Monthly churn", "9%", "25%", "2%", "5% (stress test)"],
                  ["Expected lifetime (1 / churn)", "11.1 months", "4 months", "50 months", "20 months"],
-                 ["LTV", "40.2 / 0.09 = €447", "40.2 / 0.25 = €161", "1,000 / 0.02 = €50,000", "1,000 / 0.05 = €20,000"],
-                 ["Acquisition cost", "€50", "€120", "3,000 + 4,500 = €7,500", "€7,500"],
+                 ["LTV", "€447", "€161", "€50,000", "€20,000"],
+                 ["Acquisition cost", "€50", "€120", "€7,500", "€7,500"],
                  ["<b>LTV / CAC</b>", "<b>8.9</b>", "<b>1.3</b>", "<b>6.7</b>", "<b>2.7</b>"],
-                 ["Months to recover the CAC", "50 / 40.2 = 1.2", "120 / 40.2 = 3.0", "7,500 / 1,000 = 7.5", "7.5"],
+                 ["Months to recover the CAC", "1.2", "3.0", "7.5", "7.5"],
              ], ["", "B2C Q1 2025", "B2C Q3 2026", "Office (pilot)", "Office if churn 5%"]) +
              H("Analysis") + UL([
                  "<b>B2C</b>: the early adopters were very profitable (ratio 8.9); the mainstream customers bought with Instagram ads are not. In Q3 2026 "
                  "a subscriber leaves €161 of contribution for a €120 CAC: €41 left to pay for the kitchen, the staff and the founders. A ratio of 1.3 "
                  "is far below 3: every euro of extra marketing barely pays for itself.",
-                 "<b>Office</b>: one site contributes as much as 1,000 / 40.2 = 25 subscribers, and recovers its acquisition cost and fridge in 7.5 months.",
+                 "<b>Office</b>: one site contributes as much as 25 subscribers, and recovers its acquisition cost and fridge in 7.5 months.",
                  "<b>Small sample</b>: the 2% churn comes from one cancellation in 50 site-months, so it is fragile. Even at 5% a month the ratio is 2.7 "
-                 "and the site still adds 20,000 − 7,500 = €12,500 of value.",
+                 "and the site still adds €12,500 of value.",
              ]) +
              RECO("Stop paid acquisition for the home subscription: it no longer creates value. The office model has strong unit economics even under "
                   "a pessimistic churn; the priority is to measure its real churn on more sites.")),
@@ -1171,13 +1552,20 @@ OLLA = dict(
                   "legitimacy, urgency). Who are the definitive stakeholders, and how should the founders manage each key group?",
              answer=H("Structure") + P("A table with the three attributes, the type (latent: one attribute; expectant: two; definitive: three), and an "
                                        "action for each.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Volume for the farmers", "The cooperative has minimum volumes, so compare the meals a month that 40 offices would need "
+                      "with what the home subscription needs today (970 subscribers at Q3 2026, 3 boxes of 5 meals a month each).",
+                      calc=["meals per subscriber = 3 × 5 = 15 a month",
+                            "B2C volume today     = 970 × 15 = 14,550 meals a month",
+                            "volume of 40 sites   = 40 × 400 = 16,000 meals a month"],
+                      r="40 sites need 16,000 meals a month, more than today's B2C volume of 14,550.")) +
              T([
                  ["Cierzo Ventures", "Yes: €1.5m and a runway of 4 months", "Yes: future shareholder", "Yes: offer expires 31 January", "<b>Definitive</b>", "Negotiate milestones you can meet (40 sites, churn, waste); accept the focus"],
                  ["Business angels", "Yes: shareholders, must approve the round", "Yes", "Low", "Dominant", "Show them the unit economics (LTV/CAC 1.3 against 6.7) before the meeting"],
                  ["Health inspector (city council)", "Yes: can close the fridges", "Yes: the law", "Yes: from January", "<b>Definitive</b>", "Comply first: telemetry and labels on every fridge, as a fixed cost per site"],
                  ["Head chef and cooks", "Yes: recipes and quality", "Yes", "Medium: may leave", "Dominant, close to definitive", "Involve the chef in an office menu that rotates every 8 weeks"],
                  ["Riders' cooperative", "Low: replaceable, can disrupt B2C", "Yes: contract to June 2027", "Yes: 70% fewer hours", "Dependent", "Honour the contract; offer the van route to two riders"],
-                 ["Farmers' cooperative", "Low", "Yes: contract with minimum volumes", "Medium", "Dependent", "Show that 40 sites × 400 = 16,000 meals a month exceed today's B2C volume of 970 × 15 = 14,550"],
+                 ["Farmers' cooperative", "Low", "Yes: contract with minimum volumes", "Medium", "Dependent", "Show that 40 sites need 16,000 meals a month, more than today's B2C volume of 14,550"],
                  ["Pilot clients (HR directors)", "Yes: they pay the new model", "Yes", "Low", "Dominant", "Quarterly report with cost per employee against meal vouchers"],
                  ["B2C subscribers", "Low", "Yes", "Low", "Discretionary (latent)", "Keep serving them without paid acquisition; fix the menu repetition"],
              ], ["Stakeholder", "Power", "Legitimacy", "Urgency", "Type", "How to manage"]) +
@@ -1187,13 +1575,33 @@ OLLA = dict(
              stem="How many months of runway does Olla Viva have today, and if it stops paid B2C marketing? How much would it cost to reach the 40 sites "
                   "the fund asks for? Decide: persevere, pivot or both, and justify it with the numbers.",
              answer=H("Structure") + P("Runway, the cost of the milestone, then the decision.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Runway today", "Cash in the bank at the end of November 2026 divided by the monthly burn.",
+                      f="runway (months) = cash ÷ monthly burn",
+                      calc=["runway = 380 / 95 = 4.0 months"],
+                      r="4.0 months: the cash runs out in March 2027."),
+                 STEP("Runway without paid B2C marketing", "Take the €28k of B2C ads out of the burn and divide again.",
+                      calc=["burn    = 95 − 28 = 67 €k",
+                            "runway  = 380 / 67 = 5.7 months"],
+                      r="5.7 months."),
+                 STEP("Cost of 40 sites", "Sites still to open (the fund asks for 40; 13 are active), each with its acquisition cost "
+                      "(3,000 sales and free month) and a 4,500 fridge. Then what the 40 sites contribute.",
+                      calc=["sites to open        = 40 − 13 = 27",
+                            "cost per site        = 3,000 + 4,500 = 7,500 €",
+                            "cost of 27 sites     = 27 × 7,500 = 202,500 €",
+                            "share of today cash  = 202.5 / 380 = 53%",
+                            "contribution of 40   = 40 × 1,000 = 40,000 € a month"],
+                      r="€202.5k, more than half of today's cash."),
+                 STEP("Runway with the round", "Cash plus the €1.5m of the fund, at the burn without B2C marketing.",
+                      calc=["runway = (380 + 1,500) / 67 = 28 months"],
+                      r="About 28 months, enough to prove the office model.")) +
              H("Analysis") + UL([
-                 "<b>Runway today</b>: 380 / 95 = <b>4.0 months</b>: the cash runs out in March 2027, two months after the fund's offer expires.",
-                 "<b>Without paid B2C marketing</b>: burn 95 − 28 = €67k, runway 380 / 67 = <b>5.7 months</b> (somewhat less in practice, because the "
+                 "<b>Runway today</b>: <b>4.0 months</b>: the cash runs out in March 2027, two months after the fund's offer expires.",
+                 "<b>Without paid B2C marketing</b>: the burn falls to €67k and the runway is <b>5.7 months</b> (somewhat less in practice, because the "
                  "home subscribers keep leaving at 25% a month and their contribution shrinks).",
-                 "<b>Cost of 40 sites</b>: 27 more sites × (3,000 + 4,500) = <b>€202.5k</b>, more than half of today's cash. Once running, 40 sites "
-                 "contribute 40 × €1,000 = €40k a month.",
-                 "<b>With the round</b>: (380 + 1,500) / 67 = about 28 months of runway, enough to prove the office model.",
+                 "<b>Cost of 40 sites</b>: 27 more sites cost <b>€202.5k</b>, more than half of today's cash. Once running, 40 sites "
+                 "contribute €40k a month.",
+                 "<b>With the round</b>: about 28 months of runway, enough to prove the office model.",
                  "<b>Decision: pivot</b> (customer-segment pivot) to offices. Do not persevere with paid B2C acquisition (LTV/CAC 1.3), and do not do "
                  "both with equal effort: there is cash and management time for one bet. Keep the home subscription as a small business with no paid "
                  "marketing while the kitchen fills with office volume.",
@@ -1331,23 +1739,96 @@ BRIO = dict(
              answer=H("Structure") + P("Profit = revenue − costs, opened down to the drivers in Exhibit 1: gyms, members per gym, fee and other "
                                        "revenue per member, variable cost per member, each fixed cost, central costs. Then quantify each branch.") +
              FIG(fig_tree(), "Brío's profit tree, 2024 → 2026. Every driver except the number of gyms moved against the company.") +
-             T([
-                 ["Revenue per gym: members × (fee + other) × 12", "3,400 × 23.50 × 12 = 958.8", "3,500 × 24.30 × 12 = 1,020.6", "3,200 × 23.00 × 12 = 883.2"],
-                 ["Variable costs per gym", "3,400 × 2.00 × 12 = 81.6", "3,500 × 2.00 × 12 = 84.0", "3,200 × 2.50 × 12 = 96.0"],
-                 ["Fixed costs per gym", "620", "630", "685"],
-                 ["<b>EBIT per gym</b>", "<b>257.2 (26.8%)</b>", "<b>306.6 (30.0%)</b>", "<b>102.2 (11.6%)</b>"],
-                 ["Group revenue (€m)", "46.0", "71.4", "56.5"],
-                 ["<b>Group EBIT (€m)</b>: gyms × EBIT per gym − central", "<b>48 × 257.2 − 4,000 = 8.3 (18.1%)</b>",
-                  "<b>70 × 306.6 − 5,000 = 16.5 (23.0%)</b>", "<b>64 × 102.2 − 5,500 = 1.0 (1.8%)</b>"],
-             ], ["€k", "2024", "2026 plan", "2026 actual"], num=(1, 2, 3)) +
+             H("Calculations, step by step") + WORK(
+                 STEP("EBIT per gym", "Exhibit 1 gives members, fee, other revenue, variable cost and the fixed costs of the average gym; EBIT is "
+                      "what is left of the revenue. Revenue and variable costs are in €, the rest in €k.",
+                      f=["revenue per gym = members × (fee + other revenue per member) × 12",
+                         "EBIT per gym = revenue − variable costs − fixed costs"],
+                      calc=["revenue 2024       = 3,400 × (22.00 + 1.50) × 12 = 958,800 €",
+                            "revenue 2026 plan  = 3,500 × (22.50 + 1.80) × 12 = 1,020,600 €",
+                            "revenue 2026       = 3,200 × (21.50 + 1.50) × 12 = 883,200 €",
+                            "",
+                            "variable 2024      = 3,400 × 2.00 × 12 = 81,600 €",
+                            "variable 2026 plan = 3,500 × 2.00 × 12 = 84,000 €",
+                            "variable 2026      = 3,200 × 2.50 × 12 = 96,000 €",
+                            "",
+                            "fixed 2024         = 180 + 160 + 90 + 70 + 120 = 620 €k",
+                            "fixed 2026 plan    = 190 + 165 + 85 + 70 + 120 = 630 €k",
+                            "fixed 2026         = 205 + 170 + 115 + 75 + 120 = 685 €k",
+                            "",
+                            "EBIT 2024          = 958.8 − 81.6 − 620 = 257.2 €k",
+                            "EBIT 2026 plan     = 1,020.6 − 84.0 − 630 = 306.6 €k",
+                            "EBIT 2026          = 883.2 − 96.0 − 685 = 102.2 €k",
+                            "",
+                            "margin 2024        = 257.2 / 958.8 = 26.8%",
+                            "margin 2026 plan   = 306.6 / 1,020.6 = 30.0%",
+                            "margin 2026        = 102.2 / 883.2 = 11.6%"],
+                      r="EBIT per gym fell from €257.2k to €102.2k, and the plan expected €306.6k."),
+                 STEP("Group revenue and EBIT", "Multiply by the number of gyms and take off the central costs.",
+                      f="group EBIT = gyms × EBIT per gym − central costs",
+                      calc=["revenue 2024       = 48 × 958.8 = 46,022 €k",
+                            "revenue 2026 plan  = 70 × 1,020.6 = 71,442 €k",
+                            "revenue 2026       = 64 × 883.2 = 56,525 €k",
+                            "",
+                            "EBIT 2024          = 48 × 257.2 − 4,000 = 8,346 €k",
+                            "EBIT 2026 plan     = 70 × 306.6 − 5,000 = 16,462 €k",
+                            "EBIT 2026          = 64 × 102.2 − 5,500 = 1,041 €k",
+                            "",
+                            "margin 2024        = 8,346 / 46,022 = 18.1%",
+                            "margin 2026 plan   = 16,462 / 71,442 = 23.0%",
+                            "margin 2026        = 1,041 / 56,525 = 1.8%"],
+                      r="Group EBIT fell from €8.3m to €1.0m, against €16.5m in the plan.",
+                      extra=T([
+                          ["Revenue per gym", "958.8", "1,020.6", "883.2"],
+                          ["Variable costs per gym", "81.6", "84.0", "96.0"],
+                          ["Fixed costs per gym", "620", "630", "685"],
+                          ["<b>EBIT per gym</b>", "<b>257.2 (26.8%)</b>", "<b>306.6 (30.0%)</b>", "<b>102.2 (11.6%)</b>"],
+                          ["Group revenue (€m)", "46.0", "71.4", "56.5"],
+                          ["<b>Group EBIT (€m)</b>", "<b>8.3 (18.1%)</b>", "<b>16.5 (23.0%)</b>", "<b>1.0 (1.8%)</b>"],
+                      ], ["€k", "2024", "2026 plan", "2026 actual"], num=(1, 2, 3))),
+                 STEP("Bridge per gym, 2024 → 2026", "Value each driver on its own and check that they add up to the fall. Members lost cost "
+                      "their contribution (fee + other revenue − variable cost, at 2024 values); the fixed-cost rises are rent +25, energy +25, "
+                      "staff +10 and maintenance +5 (€k).",
+                      calc=["fall in EBIT      = 257.2 − 102.2 = 155.0 €k",
+                            "",
+                            "members           = −200 × (23.50 − 2.00) × 12 = −51,600 €",
+                            "fee               = −0.50 × 3,200 × 12 = −19,200 €",
+                            "variable cost     = −0.50 × 3,200 × 12 = −19,200 €",
+                            "fixed costs       = −(25,000 + 25,000 + 10,000 + 5,000) = −65,000 €",
+                            "total             = −51,600 − 19,200 − 19,200 − 65,000 = −155,000 €",
+                            "check             = 257.2 − 155.0 = 102.2 €k",
+                            "",
+                            "share of members  = 51,600 / 155,000 = 33%",
+                            "share of fee      = 19,200 / 155,000 = 12%",
+                            "share of variable = 19,200 / 155,000 = 12%",
+                            "share of fixed    = 65,000 / 155,000 = 42%",
+                            "rent and energy   = (25,000 + 25,000) / 155,000 = 32%",
+                            "members + fixed   = (51,600 + 65,000) / 155,000 = 75%"],
+                      r="Fixed costs (42%, rent and energy alone 32%) and lost members (33%) explain three-quarters of the fall."),
+                 STEP("Group EBIT, 2024 → 2026", "Start from the 2024 EBIT, take off what the old gyms lost, add what the 16 new gyms earn "
+                      "and take off the rise in central costs.",
+                      calc=["old gyms lose     = −48 × 155.0 = −7,440 €k",
+                            "16 new gyms       = 16 × 102.2 = 1,635 €k",
+                            "central costs     = −(5,500 − 4,000) = −1,500 €k",
+                            "EBIT 2026         = 8,346 − 7,440 + 1,635 − 1,500 = 1,041 €k",
+                            "",
+                            "revenue growth    = 56,525 / 46,022 − 1 = 22.8%"],
+                      r="Revenue grew 23%, but the 16 extra gyms added almost no profit."),
+                 STEP("Gap against the plan", "Start from the planned EBIT, take off the six gyms not opened, the lower EBIT of every gym "
+                      "and the extra central costs.",
+                      calc=["six gyms missing  = −6 × 306.6 = −1,840 €k",
+                            "gap per gym       = −64 × (306.6 − 102.2) = −13,082 €k",
+                            "central costs     = −(5,500 − 5,000) = −500 €k",
+                            "EBIT 2026         = 16,462 − 1,840 − 13,082 − 500 = 1,040 €k"],
+                      r="The problem is not the number of gyms but the economics of each gym."),
+             ) +
              H("Analysis") + UL([
-                 "<b>Per gym, 2024 → 2026: −€155.0k.</b> Members −200 × (23.50 − 2.00) × 12 = <b>−51.6k (33%)</b>; fee −€0.50 × 3,200 × 12 = "
-                 "<b>−19.2k (12%)</b>; variable cost +€0.50 × 3,200 × 12 = <b>−19.2k (12%)</b>; fixed costs +65k (rent +25, energy +25, staff +10, "
-                 "maintenance +5) = <b>−65.0k (42%)</b>. Check: 257.2 − 155.0 = 102.2.",
-                 "<b>Group, 2024 → 2026</b>: 8.3 − 48 × 155.0 (−7.4 on the old gyms) + 16 × 102.2 (+1.6 from the new gyms) − 1.5 (central costs) = "
-                 "€1.0m. Revenue grew 23% (46.0 → 56.5), but the extra gyms added almost no profit.",
-                 "<b>Against plan</b>: 16.5 − 6 × 306.6 (−1.8, six gyms not opened) − 64 × (306.6 − 102.2) (−13.1, the gap per gym) − 0.5 (central) "
-                 "= €1.0m. The problem is not the number of gyms but the economics of each gym.",
+                 "<b>Per gym, 2024 → 2026: −€155.0k.</b> Members −51.6k (33%), fee −19.2k (12%), variable cost −19.2k (12%) and fixed costs "
+                 "−65.0k (42%).",
+                 "<b>Group, 2024 → 2026</b>: from €8.3m to €1.0m. The old gyms lose €7.4m, the 16 new gyms add €1.6m and central costs take €1.5m. "
+                 "Revenue grew 23% (46.0 → 56.5), but the extra gyms added almost no profit.",
+                 "<b>Against plan</b>: the six gyms not opened explain €1.8m and the lower EBIT per gym €13.1m. The problem is not the number "
+                 "of gyms but the economics of each gym.",
              ]) +
              RECO("Fixed costs (42%, with rent and energy alone 32%) and lost members (33%) explain three-quarters of the fall. Opening more gyms "
                   "does not fix it: the plan must work on the cost branches and on keeping members.")),
@@ -1356,33 +1837,112 @@ BRIO = dict(
                   "operating leverage. What happens to the gym's EBIT, and to the group, if members fall by a further 5%?",
              answer=H("Structure") + P("Contribution per member, break-even, margin of safety, DOL = contribution / EBIT = 1 / margin of safety, "
                                        "then the 5% test.") +
-             T([
-                 ["Contribution per member per year", "(22.00 + 1.50 − 2.00) × 12 = €258", "(21.50 + 1.50 − 2.50) × 12 = €246"],
-                 ["Break-even members per gym", "620,000 / 258 = 2,404", "685,000 / 246 = 2,785"],
-                 ["Margin of safety", "(3,400 − 2,404) / 3,400 = 29.3%", "(3,200 − 2,785) / 3,200 = 13.0%"],
-                 ["DOL = contribution / EBIT", "877.2 / 257.2 = 3.4", "787.2 / 102.2 = 7.7"],
-             ], ["Per gym", "2024", "2026"]) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Contribution per member", "What each member leaves in a year after the variable cost (Exhibit 1: fee, other revenue and "
+                      "variable cost per month).",
+                      f="contribution per member = (fee + other revenue − variable cost) × 12",
+                      calc=["2024  = (22.00 + 1.50 − 2.00) × 12 = 258 €",
+                            "2026  = (21.50 + 1.50 − 2.50) × 12 = 246 €"]),
+                 STEP("Break-even and margin of safety", "Members a gym needs to cover its fixed costs, and how far today's members are above "
+                      "that number.",
+                      f=["break-even members = fixed costs per gym ÷ contribution per member",
+                         "margin of safety = (members − break-even) ÷ members"],
+                      calc=["break-even 2024   = 620,000 / 258 = 2,404 members",
+                            "break-even 2026   = 685,000 / 246 = 2,785 members",
+                            "increase          = 2,785 − 2,404 = 381 members",
+                            "",
+                            "margin 2024       = (3,400 − 2,404) / 3,400 = 29.3%",
+                            "margin 2026       = (3,200 − 2,785) / 3,200 = 13.0%"],
+                      r="Break-even rose by almost 400 members and the cushion shrank from 29% to 13%."),
+                 STEP("Degree of operating leverage", "How many percent EBIT moves for each 1% of volume; it is also 1 divided by the margin "
+                      "of safety.",
+                      f="DOL = contribution ÷ EBIT",
+                      calc=["contribution 2024 = 3,400 × 258 = 877,200 €",
+                            "contribution 2026 = 3,200 × 246 = 787,200 €",
+                            "",
+                            "DOL 2024         = 877.2 / 257.2 = 3.4",
+                            "DOL 2026         = 787.2 / 102.2 = 7.7",
+                            "check 2024       = 1 / 29.3% = 3.4",
+                            "check 2026       = 1 / 13.0% = 7.7"],
+                      extra=T([
+                          ["Contribution per member per year", "€258", "€246"],
+                          ["Break-even members per gym", "2,404", "2,785"],
+                          ["Margin of safety", "29.3%", "13.0%"],
+                          ["DOL = contribution / EBIT", "3.4", "7.7"],
+                      ], ["Per gym", "2024", "2026"])),
+                 STEP("A further 5% fall in members, per gym", "Lost members cost their full contribution, because fixed costs do not move.",
+                      calc=["members lost      = 5% × 3,200 = 160",
+                            "EBIT lost         = 160 × 246 = 39,360 €",
+                            "as % of EBIT      = 39.36 / 102.2 = 38.5%",
+                            "with the DOL      = 5% × 7.7 = 38.5%",
+                            "EBIT per gym      = 102.2 − 39.4 = 62.8 €k",
+                            "",
+                            "same fall in 2024 = 5% × 3.4 = 17%"],
+                      r="EBIT per gym falls 38.5%, to €62.8k; in 2024 the same fall would have cost only 17%."),
+                 STEP("A further 5% fall in members, group", "Apply the lower EBIT per gym to 64 gyms, then test the covenant "
+                      "(net debt ≤ 4.0 × EBITDA, EBITDA = EBIT + depreciation of 120 per gym).",
+                      calc=["EBIT              = 64 × 62.8 − 5,500 = −1,481 €k",
+                            "depreciation      = 64 × 120 = 7,680 €k",
+                            "EBITDA            = −1,481 + 7,680 = 6,199 €k",
+                            "net debt / EBITDA = 33,000 / 6,199 = 5.3 times"],
+                      r="The group makes a loss of €1.5m and 5.3 times is above the covenant (4.0): it is broken."),
+                 STEP("Leverage of the group", "Contribution of all gyms against the group EBIT; then the break-even per gym when each gym "
+                      "also carries its share of central costs.",
+                      calc=["group contribution = 64 × 787.2 = 50,381 €k",
+                            "group DOL          = 50,381 / 1,041 = 48.4",
+                            "",
+                            "central per gym    = 5,500 / 64 = 86 €k",
+                            "break-even         = (685 + 86) / 0.246 = 3,134 members",
+                            "margin of safety   = (3,200 − 3,134) / 3,200 = 2%"],
+                      r="At group level the leverage is extreme: DOL of about 48, and break-even only 2% below today's 3,200 members."),
+             ) +
              H("Analysis") + UL([
                  "Break-even rose by almost 400 members (2,404 → 2,785) because fixed costs rose and the contribution per member fell; meanwhile "
                  "members fell. The cushion shrank from 29% to 13%.",
-                 "<b>−5% members</b> (−160): EBIT per gym falls by 160 × 246 = €39.4k, that is 5% × 7.7 = <b>−38.5%</b>, to €62.8k (in 2024 the same "
-                 "fall would have cost only 5% × 3.4 = 17%).",
-                 "<b>Group</b>: 64 × 62.8 − 5,500 = <b>−€1.5m</b>, a loss. EBITDA = −1.5 + 64 × 0.12 = €6.2m, and net debt / EBITDA = 33 / 6.2 = "
-                 "5.3 times: the covenant (4.0) is broken.",
-                 "At group level leverage is extreme: group contribution 64 × 787.2 = €50.4m against EBIT of €1.0m, a DOL of about 48. Including each "
-                 "gym's share of central costs (5,500 / 64 = €86k), break-even is (685 + 86) / 0.246 = 3,134 members, only 2% below today's 3,200.",
+                 "<b>−5% members</b> (−160): EBIT per gym falls by €39.4k, <b>−38.5%</b>, to €62.8k (in 2024 the same fall would have cost only 17%).",
+                 "<b>Group</b>: EBIT of <b>−€1.5m</b>, a loss, and EBITDA of €6.2m: net debt / EBITDA is 5.3 times and the covenant (4.0) is broken.",
+                 "At group level leverage is extreme: a DOL of about 48 (contribution €50.4m against EBIT of €1.0m).",
              ]) +
-             RECO("Brío is on a knife's edge: high fixed costs make every lost member hurt eight times more than in 2024. The priority is to lower "
-                  "the fixed-cost base (break-even) and to protect the member count, not to take risks on price.")),
+             RECO("Brío is on a knife's edge: high fixed costs mean that every 1% of members lost now cuts EBIT by 7.7%, against 3.4% in 2024. The "
+                  "priority is to lower the fixed-cost base (break-even) and to protect the member count, not to take risks on price.")),
         dict(pts=1.0, topic="Industry life cycle",
              stem="In which stage of the industry life cycle is the Spanish low-cost gym segment? Justify it with "
                   "Exhibit 2 and say what strategies the course suggests for that stage and which fit Brío.",
              answer=H("Structure") + P("Calculate growth by period, read the signals (capacity, price, concentration), name the stage and the strategies.") +
-             T([
-                 ["Low-cost members (million): members × share", "5.4 × 22% = 1.19", "5.6 × 30% = 1.68", "6.2 × 36% = 2.23", "6.4 × 38% = 2.43"],
-                 ["Growth per year in the period", "", "12% (2019–22)", "15% (2022–24)", "4% (2024–26)"],
-                 ["Members per low-cost gym", "2,829", "2,625", "2,722", "2,533"],
-             ], ["", "2019", "2022", "2024", "2026"], num=(1, 2, 3, 4)) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Members in low-cost gyms", "Exhibit 2 gives all gym members in Spain and the share that go to low-cost gyms.",
+                      f="low-cost members = members in Spain × share in low-cost gyms",
+                      calc=["2019  = 5.4 × 22% = 1.188 million",
+                            "2022  = 5.6 × 30% = 1.680 million",
+                            "2024  = 6.2 × 36% = 2.232 million",
+                            "2026  = 6.4 × 38% = 2.432 million"]),
+                 STEP("Growth by period", "Total growth in each period, then the yearly rate that produces it.",
+                      calc=["2019 to 2022  = 1.680 / 1.188 − 1 = 41% in 3 years",
+                            "2022 to 2024  = 2.232 / 1.680 − 1 = 33% in 2 years",
+                            "2024 to 2026  = 2.432 / 2.232 − 1 = 9% in 2 years",
+                            "",
+                            "yearly rate: cube root of 1.41 is 1.12, that is 12% a year",
+                            "yearly rate: square root of 1.33 is 1.15, that is 15% a year",
+                            "yearly rate: square root of 1.09 is 1.04, that is 4% a year"],
+                      r="Growth fell from 12–15% a year to 4%."),
+                 STEP("Capacity and concentration", "Members per low-cost gym show whether supply grew faster than demand; the leader's share "
+                      "of the gyms shows consolidation.",
+                      calc=["members per gym 2019 = 1,188,000 / 420 = 2,829",
+                            "members per gym 2022 = 1,680,000 / 640 = 2,625",
+                            "members per gym 2024 = 2,232,000 / 820 = 2,722",
+                            "members per gym 2026 = 2,432,000 / 960 = 2,533",
+                            "",
+                            "gyms 2024 to 2026    = 960 / 820 − 1 = 17%",
+                            "members 2024 to 2026 = 2.432 / 2.232 − 1 = 9%",
+                            "Ritmo24's share      = 310 / 960 = 32%",
+                            "fee 2024 to 2026     = 18.90 / 20.60 − 1 = −8.3%"],
+                      r="In 2024–26 gyms grew twice as fast as members, so members per gym fell; the average fee fell 8%.",
+                      extra=T([
+                          ["Low-cost members (million)", "1.19", "1.68", "2.23", "2.43"],
+                          ["Growth per year in the period", "", "12% (2019–22)", "15% (2022–24)", "4% (2024–26)"],
+                          ["Members per low-cost gym", "2,829", "2,625", "2,722", "2,533"],
+                      ], ["", "2019", "2022", "2024", "2026"], num=(1, 2, 3, 4))),
+             ) +
              H("Analysis") + UL([
                  "<b>Growth is slowing sharply</b>: from 12–15% a year to 4%.",
                  "<b>Excess capacity</b>: in 2024–26 gyms grew 17% (820 → 960) and members only 9% (2.23 → 2.43), so members per gym fell to 2,533.",
@@ -1401,19 +1961,48 @@ BRIO = dict(
                   "where the difference comes from in the value chain, and say which risks of a cost-leadership strategy Brío faces if it fights on price.",
              answer=H("Structure") + P("Cost per member per month = fixed costs / (members × 12) + variable cost; compare; explain the sources; then "
                                        "the risks.") +
-             T([
-                 ["Fixed cost per member per month", "685,000 / 38,400 = €17.84", "690,000 / 49,200 = €14.02", "640,000 / 34,800 = €18.39"],
-                 ["+ variable cost", "€2.50", "€2.10", "€2.40"],
-                 ["<b>Cost per member per month</b>", "<b>€20.34</b>", "<b>€16.12</b>", "<b>€20.79</b>"],
-                 ["Headline fee", "€23.00", "€16.50", "€21.00"],
-             ], ["", "Brío", "Ritmo24", "Nexo Gym"], num=(1, 2, 3)) +
+             H("Calculations, step by step") + WORK(
+                 STEP("Fixed cost per member", "Fixed costs per gym (Exhibit 2, depreciation included) spread over the members of the gym and over "
+                      "twelve months.",
+                      f="fixed cost per member per month = fixed costs per gym ÷ (members per gym × 12)",
+                      calc=["members a year, Brío     = 3,200 × 12 = 38,400",
+                            "members a year, Ritmo24  = 4,100 × 12 = 49,200",
+                            "members a year, Nexo Gym = 2,900 × 12 = 34,800",
+                            "",
+                            "Brío     = 685,000 / 38,400 = 17.84 €",
+                            "Ritmo24  = 690,000 / 49,200 = 14.02 €",
+                            "Nexo Gym = 640,000 / 34,800 = 18.39 €"]),
+                 STEP("Cost per member per month", "Add the variable cost per member and compare it with the headline fee.",
+                      f="cost per member per month = fixed cost per member + variable cost per member",
+                      calc=["Brío     = 17.84 + 2.50 = 20.34 €",
+                            "Ritmo24  = 14.02 + 2.10 = 16.12 €",
+                            "Nexo Gym = 18.39 + 2.40 = 20.79 €",
+                            "",
+                            "gap      = 20.34 − 16.12 = 4.22 €",
+                            "         = 4.22 / 20.34 = 21% lower for Ritmo24"],
+                      r="Ritmo24 is the cost leader: its cost per member is 21% below Brío's.",
+                      extra=T([
+                          ["Fixed cost per member per month", "€17.84", "€14.02", "€18.39"],
+                          ["+ variable cost", "€2.50", "€2.10", "€2.40"],
+                          ["<b>Cost per member per month</b>", "<b>€20.34</b>", "<b>€16.12</b>", "<b>€20.79</b>"],
+                          ["Headline fee", "€23.00", "€16.50", "€21.00"],
+                      ], ["", "Brío", "Ritmo24", "Nexo Gym"], num=(1, 2, 3))),
+                 STEP("Where the gap comes from", "Fixed costs per gym are almost the same, so the difference is the number of members that share them.",
+                      calc=["members, Ritmo24 against Brío = 4,100 / 3,200 − 1 = 28% more"]),
+                 STEP("Brío at a fee of €16.50", "Break-even members per gym if Brío matched Ritmo24's new fee (other revenue 1.50 and variable "
+                      "cost 2.50 per member per month).",
+                      f="break-even members = fixed costs per gym ÷ contribution per member",
+                      calc=["contribution = (16.50 + 1.50 − 2.50) × 12 = 186 €",
+                            "break-even   = 685,000 / 186 = 3,683 members"],
+                      r="Break-even of 3,683 members is above the 3,200 Brío has: at €16.50 each gym would lose money."),
+             ) +
              H("Analysis") + UL([
-                 "<b>No: Ritmo24 is the cost leader</b>, with a cost per member 21% lower than Brío's (20.34 − 16.12 = €4.22).",
+                 "<b>No: Ritmo24 is the cost leader</b>, with a cost per member 21% lower than Brío's (€4.22 less).",
                  "<b>Where it comes from</b>: fixed costs per gym are almost the same (690 against 685), but Ritmo24 spreads them over 28% more members "
                  "(4,100 against 3,200) thanks to bigger gyms (2,500 m²) in retail parks: scale per site and cheaper space per member. Brío pays for "
                  "city-centre locations, old buildings that use more energy, and higher payment and app costs (€2.50 against €2.10).",
-                 "<b>Ritmo24's new fee of €16.50 is below Brío's cost of €20.34.</b> At €16.50 Brío's contribution per member would be (16.50 + 1.50 − "
-                 "2.50) × 12 = €186, and break-even 685,000 / 186 = 3,683 members, above the 3,200 it has.",
+                 "<b>Ritmo24's new fee of €16.50 is below Brío's cost of €20.34.</b> At €16.50 Brío's break-even would be 3,683 members, above "
+                 "the 3,200 it has.",
                  "<b>Risks of fighting on price</b>: the leader's cost advantage makes any price war unwinnable; prices are easy to imitate; and "
                  "chasing volume would worsen the crowding at peak hours, already the top reason to leave (31%).",
              ]) +
@@ -1425,36 +2014,104 @@ BRIO = dict(
                    ("Its degree of operating leverage is 0.25: EBIT barely reacts to volume", False),
                    ("A higher share of fixed costs would lower its operating leverage", False),
                    ("Operating leverage is the same at every level of activity", False)],
-             why="DOL = contribution / EBIT = 600 / 150 = <b>4</b>, so a 10% change in volume moves EBIT by about 40%. It equals 1 / margin of safety "
-                 "(here 25%). More fixed costs raise the DOL, and the DOL falls as volume moves further above break-even."),
+             why=WORK(
+                 STEP("Degree of operating leverage", "The DOL says how many percent EBIT moves for each 1% change in volume. It is also 1 "
+                      "divided by the margin of safety.",
+                      f="DOL = contribution ÷ EBIT",
+                      calc=["DOL                = 600 / 150 = 4",
+                            "10% fall in volume = 10% × 4 = 40% fall in EBIT",
+                            "margin of safety  = 150 / 600 = 25%",
+                            "check             = 1 / 25% = 4"],
+                      r="The DOL is 4: a 10% change in volume moves EBIT by about 40%.")) +
+             P("More fixed costs raise the DOL, and the DOL falls as volume moves further above break-even.")),
         dict(pts=1.5, topic="Options A, B and C in numbers",
              stem="Evaluate the three options per gym and for the group: for A, the effect of the €2.00 cut against the cost of not responding; for B, "
                   "the extra EBIT and payback per gym; for C, the savings, the payback and the new break-even. Check each against the covenant.",
              answer=H("Structure") + P("Each option per gym, then at group level with the covenant test (net debt / EBITDA, with EBITDA = EBIT + €7.68m "
                                        "of depreciation for 64 gyms).") +
-             H("A: respond on price") + UL([
-                 "Contribution per member falls to 246 − 2.00 × 12 = €222. With 3,200 members: EBIT per gym = 3,200 × 222 − 685,000 = <b>€25.4k</b>; "
-                 "group = 64 × 25.4 − 5,500 = <b>−€3.9m</b>; EBITDA €3.8m; 33 / 3.8 = <b>8.7 times</b>: covenant broken.",
-                 "Cost of A: 64 × 3,200 × €2.00 × 12 = <b>€4.9m a year</b>. Cost of not responding: 6% of 3,200 = 192 members × €246 = €47.2k in each "
-                 "of 40 gyms = <b>€1.9m a year</b>. Not responding costs much less.",
-                 "To keep today's EBIT per gym after the cut, Brío would need 787,200 / 222 = 3,546 members (+11%) in a market that is not growing.",
-             ]) +
-             H("B: Brío Plus (per gym)") + UL([
-                 "Upgrades: 3,200 × 18% = 576 × €10 × 12 = €69.1k; extra members: 120 × €246 = €29.5k; instructors −€60.0k. Extra EBIT = <b>€38.6k a "
-                 "year</b>; payback of the €80k refit = <b>2.1 years</b>.",
+             H("A: respond on price") + WORK(
+                 STEP("Effect of the cut on a gym", "The €2.00 cut in the average fee takes €24 a year off the contribution of every member "
+                      "(the contribution per member of 2026 is €246).",
+                      calc=["contribution = 246 − 2.00 × 12 = 222 €",
+                            "EBIT per gym = 3,200 × 222 − 685,000 = 25,400 €"],
+                      r="EBIT per gym falls from €102.2k to €25.4k."),
+                 STEP("Covenant under A", "Group EBIT with 64 gyms, then EBITDA (adding the depreciation of 120 per gym) and net debt over EBITDA.",
+                      calc=["group EBIT        = 64 × 25.4 − 5,500 = −3,874 €k",
+                            "depreciation      = 64 × 120 = 7,680 €k",
+                            "EBITDA            = −3,874 + 7,680 = 3,806 €k",
+                            "net debt / EBITDA = 33,000 / 3,806 = 8.7 times"],
+                      r="Group EBIT of −€3.9m and 8.7 times: the covenant (4.0) is broken."),
+                 STEP("Cost of A against cost of not responding", "A cuts the fee for all members of all gyms; not responding only loses members in "
+                      "the 40 gyms within two kilometres of a Ritmo24.",
+                      calc=["cost of A         = 64 × 3,200 × 2.00 × 12 = 4,915,200 €",
+                            "members lost      = 6% × 3,200 = 192",
+                            "loss per gym      = 192 × 246 = 47,232 €",
+                            "cost of not responding = 40 × 47,232 = 1,889,280 €"],
+                      r="A costs €4.9m a year; not responding costs €1.9m a year. Not responding costs much less."),
+                 STEP("Members needed to compensate the cut", "Contribution that keeps today's EBIT per gym (102.2 + 685 = 787.2 €k), divided by the "
+                      "new contribution per member.",
+                      calc=["members needed = 787,200 / 222 = 3,546",
+                            "increase        = 3,546 / 3,200 − 1 = 11%"],
+                      r="Brío would need 11% more members in a market that is not growing."),
+             ) +
+             H("B: Brío Plus (per gym)") + WORK(
+                 STEP("Extra EBIT per gym", "Revenue from the members who upgrade and from the 120 extra members, minus the instructors "
+                      "(pilot figures).",
+                      f="extra EBIT = upgrade revenue + contribution of extra members − instructors",
+                      calc=["upgrading members = 3,200 × 18% = 576",
+                            "upgrade revenue   = 576 × 10 × 12 = 69,120 €",
+                            "extra members     = 120 × 246 = 29,520 €",
+                            "extra EBIT        = 69,120 + 29,520 − 60,000 = 38,640 €"],
+                      r="Extra EBIT of €38.6k a year per gym."),
+                 STEP("Payback of the refit", "Years of extra EBIT needed to recover the €80k refit of each gym.",
+                      f="payback = investment ÷ yearly extra EBIT",
+                      calc=["payback = 80,000 / 38,640 = 2.1 years"],
+                      r="Payback of 2.1 years."),
+             ) + UL([
                  "It answers the main reason to leave (the gym feels crowded and basic) and wins back people lost to boutique studios.",
              ]) +
-             H("C: Brío Lean (per gym)") + UL([
-                 "Energy: €150k for €45k a year, payback 3.3 years; kiosks: €20k for €30k a year, payback 8 months. Savings €75k a year for €170k.",
-                 "New fixed costs 685 − 75 = €610k; break-even 610,000 / 246 = <b>2,480 members</b> (from 2,785); margin of safety 22.5%; EBIT per gym "
-                 "€177.2k; DOL 4.4 instead of 7.7.",
-                 "Group: 64 × €75k = <b>€4.8m a year</b> of savings for 64 × €170k = €10.9m. Six new gyms cost €7.2m instead of €24m for twenty.",
-             ]) +
-             H("Covenant test, full-year run rate") +
+             H("C: Brío Lean (per gym)") + WORK(
+                 STEP("Savings and payback", "Energy retrofit and kiosks, each with its investment and its yearly saving per gym.",
+                      f="payback = investment ÷ yearly saving",
+                      calc=["energy payback  = 150 / 45 = 3.3 years",
+                            "kiosks payback  = 20 / 30 × 12 = 8 months",
+                            "savings         = 45 + 30 = 75 €k a year",
+                            "investment      = 150 + 20 = 170 €k"],
+                      r="Savings of €75k a year for €170k."),
+                 STEP("New break-even", "The savings lower the fixed costs of the gym, so fewer members cover them.",
+                      calc=["fixed costs     = 685 − 75 = 610 €k",
+                            "break-even      = 610,000 / 246 = 2,480 members",
+                            "margin of safety = (3,200 − 2,480) / 3,200 = 22.5%",
+                            "EBIT per gym    = 102.2 + 75 = 177.2 €k",
+                            "DOL             = 787.2 / 177.2 = 4.4"],
+                      r="Break-even falls from 2,785 to 2,480 members and the DOL from 7.7 to 4.4."),
+                 STEP("Group effect", "Savings and investment in the 64 gyms, and the cost of the openings that are postponed.",
+                      calc=["savings           = 64 × 75 = 4,800 €k a year",
+                            "investment        = 64 × 170 = 10,880 €k",
+                            "6 new gyms        = 6 × 1.2 = 7.2 €m",
+                            "20 new gyms       = 20 × 1.2 = 24.0 €m"],
+                      r="€4.8m a year of savings for €10.9m; six new gyms cost €7.2m instead of €24m for twenty."),
+             ) +
+             H("Covenant test, full-year run rate") + WORK(
+                 STEP("Do nothing on price", "Today's EBIT minus the contribution lost in the 40 gyms near a Ritmo24.",
+                      calc=["group EBIT        = 1,041 − 1,889 = −848 €k",
+                            "EBITDA            = −848 + 7,680 = 6,832 €k",
+                            "net debt / EBITDA = 33,000 / 6,832 = 4.8 times"],
+                      r="4.8 times: covenant broken."),
+                 STEP("No price response + C + B in 20 gyms", "Add the savings of C and the extra EBIT of B in 20 gyms; net debt grows by the "
+                      "investments of C (64 gyms) and the refits of B (20 gyms at €80k).",
+                      calc=["B in 20 gyms      = 20 × 38.64 = 773 €k",
+                            "group EBIT        = 1,041 − 1,889 + 4,800 + 773 = 4,725 €k",
+                            "EBITDA            = 4,725 + 7,680 = 12,405 €k",
+                            "refits of B       = 20 × 80 = 1,600 €k",
+                            "net debt          = 33,000 + 10,880 + 1,600 = 45,480 €k",
+                            "net debt / EBITDA = 45,480 / 12,405 = 3.7 times"],
+                      r="3.7 times: covenant met."),
+             ) +
              T([
-                 ["Do nothing on price", "1.0 − 1.9 = −0.8", "6.8", "33", "4.8×: broken"],
+                 ["Do nothing on price", "−0.8", "6.8", "33", "4.8×: broken"],
                  ["A: respond on price", "−3.9", "3.8", "33", "8.7×: broken"],
-                 ["No price response + C + B in 20 gyms", "1.0 − 1.9 + 4.8 + 0.8 = 4.7", "12.4", "33 + 10.9 + 1.6 = 45.5", "3.7×: met"],
+                 ["No price response + C + B in 20 gyms", "4.7", "12.4", "45.5", "3.7×: met"],
              ], ["Scenario", "Group EBIT (€m)", "EBITDA (€m)", "Net debt (€m)", "Net debt / EBITDA"], num=(1, 2, 3)) +
              RECO("Reject A: it costs €4.9m a year to avoid a €1.9m loss and breaks the covenant. C is necessary in every scenario, and B pays back in "
                   "about two years where it is rolled out. Only the combination keeps Brío within the covenant.")),
@@ -1463,6 +2120,18 @@ BRIO = dict(
                   "what happens to the expansion plan, three actions for the first six months, the effect on EBIT and on the covenant, and four "
                   "indicators with targets.",
              answer=H("Structure") + P("Position, why, the plan, the money and the indicators.") +
+             H("Calculations, step by step") + WORK(
+                 STEP("Group EBIT with the plan", "Start from the EBIT of 2026, take off the members lost to Ritmo24, add the savings of C and "
+                      "the extra EBIT of B in 20 gyms (€38.64k each).",
+                      calc=["B in 20 gyms = 20 × 38.64 = 773 €k",
+                            "group EBIT   = 1,041 − 1,889 + 4,800 + 773 = 4,725 €k",
+                            "EBITDA       = 4,725 + 7,680 = 12,405 €k"],
+                      r="Group EBIT of €4.7m and EBITDA of €12.4m."),
+                 STEP("Covenant", "Net debt grows by the investments of C (64 gyms) and the refits of B (20 gyms).",
+                      calc=["net debt          = 33,000 + 10,880 + 1,600 = 45,480 €k",
+                            "net debt / EBITDA = 45,480 / 12,405 = 3.7 times"],
+                      r="3.7 times, within the covenant (4.0)."),
+             ) +
              H("Proposal") + UL([
                  "<b>Position.</b> Brío stops playing the cost leader. It becomes “the gym next to you, done better”: a hybrid position (Bowman 3) "
                  "built on city-centre locations (62% of members join for location) with a lean cost base and an optional Plus tier. Why not on price: "
@@ -1476,8 +2145,8 @@ BRIO = dict(
                  "first; (2) Brío Plus in the 20 gyms most exposed to Ritmo24 and to boutique studios, extended if at least 15% of members upgrade; "
                  "(3) no price cut, but a loyalty offer for members with more than a year of seniority, and the covenant terms agreed with the bank on "
                  "the basis of this plan.",
-                 "<b>Numbers (full-year run rate).</b> Group EBIT 1.0 − 1.9 (members lost to Ritmo24) + 4.8 (C) + 20 × 0.0386 (B) = €4.7m; EBITDA "
-                 "€12.4m; net debt 45.5; ratio 3.7 times, within the covenant. Break-even per gym falls from 2,785 to 2,480 members.",
+                 "<b>Numbers (full-year run rate).</b> Group EBIT €4.7m (€1.0m today, €1.9m of members lost to Ritmo24, €4.8m saved by C and "
+                 "€0.8m from B); EBITDA €12.4m; net debt €45.5m; ratio 3.7 times, within the covenant. Break-even per gym falls from 2,785 to 2,480 members.",
              ]) +
              T([
                  ["Members per gym", "3,200", "≥ 3,200 (no loss despite Ritmo24)"],

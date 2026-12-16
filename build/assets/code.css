@@ -766,3 +766,13 @@ section.part details.fold + details.fold { margin-top: 8px; }
 #cheat-quiz .q.revealed[data-kind="multiple"] ol.opts li.ok:not(.sel) { border: 1.5px dashed #c98a00; background: #fff4dc; opacity: 1; }
 #cheat-quiz .q.revealed[data-kind="multiple"] ol.opts li.ok:not(.sel) .L { border-color: #c98a00; color: #9a5b00; }
 #cheat-quiz .q.revealed[data-kind="multiple"] ol.opts li.ok:not(.sel)::after { color: #9a5b00; }
+/* numeric workings in the model answers (build/working.py): numbered steps, each with its reason, formula, numbers and result */
+ol.wk { list-style: none; counter-reset: wk; margin: 8px 0 12px; padding: 2px 14px 8px; background: #fbfcfe; border: 1px solid var(--line); border-radius: 10px; }
+li.wk-step { counter-increment: wk; position: relative; padding: 12px 0 6px 34px; margin: 0; border-bottom: 1px solid #eef1f6; }
+li.wk-step:last-child { border-bottom: 0; }
+li.wk-step::before { content: counter(wk); position: absolute; left: 0; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 13px/24px var(--font-body); text-align: center; }
+li.wk-step p.wk-h { margin: 0 0 6px; line-height: 1.55; }
+li.wk-step .wk-f { display: block; width: fit-content; max-width: 100%; font: 600 13.5px/1.5 var(--font-mono); background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 4px 10px; margin: 2px 0 6px; font-variant-ligatures: none; }
+li.wk-step .calc { font: 13.5px/1.6 var(--font-mono); background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 8px 12px; margin: 6px 0; white-space: pre; overflow-x: auto; font-variant-ligatures: none; }
+li.wk-step p.wk-r { margin: 8px 0 4px; padding: 8px 12px; border-left: 4px solid var(--good); background: var(--good-soft); border-radius: 0 8px 8px 0; font-weight: 600; line-height: 1.5; }
+li.wk-step .tbl { margin: 6px 0; }

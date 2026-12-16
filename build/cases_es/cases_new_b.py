@@ -2,6 +2,8 @@
 
 Todas las empresas, personas y cifras son ficticias. Cada número de una respuesta modelo se deriva de los anexos del caso.
 """
+from working import WORK, STEP
+
 
 SOURCE = "Caso nuevo escrito para esta página al estilo del caso de clase Termoibérica. Empresa y datos ficticios."
 
@@ -27,9 +29,14 @@ def voices(rows):
     return tbl(["Quién", "Qué dijo"], [(w, "«%s»" % q) for w, q in rows], num=set())
 
 
-def ans(structure, items, reco=None, analysis="Análisis"):
-    """Respuesta modelo con la forma del SPEC: Estructura / Análisis / Recomendación."""
-    s = "<h4>Estructura</h4><p>%s</p><h4>%s</h4><ul>%s</ul>" % (structure, analysis, "".join("<li>%s</li>" % i for i in items))
+def ans(structure, items, reco=None, analysis="Análisis", work=None):
+    """Respuesta modelo con la forma del SPEC: Estructura / (Cálculos paso a paso) / Análisis / Recomendación.
+    `work` = WORK(STEP(...), ...) de working.py, para cada número que calcula la respuesta."""
+    s = "<h4>Estructura</h4><p>%s</p>" % structure
+    if work:
+        s += "<h4>Cálculos paso a paso</h4>" + work
+    if items:
+        s += "<h4>%s</h4><ul>%s</ul>" % (analysis, "".join("<li>%s</li>" % i for i in items))
     if reco:
         s += '<h4>Recomendación</h4><p class="reco">%s</p>' % reco
     return s
@@ -184,9 +191,34 @@ N06 = dict(
              answer=ans(
                  "Primero los números (real frente a plan), después el mecanismo (dos lados que se necesitan) y luego las condiciones que "
                  "faltan. Cierra con lo que hay que conservar.",
-                 ["<b>La brecha.</b> Explotaciones 6.300 / 18.000 = 35% del plan; socios 14 / 60 = 23%; ingresos 1,8 / 9,0 = 20%. "
-                  "Explotaciones que compraron a un socio: 12% × 6.300 = 756, frente a 50% × 18.000 = 9.000 previstas (8%). Ingresos por "
-                  "explotación registrada: 1,8 M€ / 6.300 = 286 €, frente a 9,0 M€ / 18.000 = 500 € en el plan.",
+                 work=WORK(
+                     STEP("Plataforma frente al plan", "El Anexo 1 da las cifras reales de 2026 y el plan de explotaciones registradas, socios "
+                          "e ingresos; la parte del plan alcanzada mide el tamaño de la brecha.",
+                          f="parte del plan = real ÷ plan",
+                          calc=["explotaciones  = 6.300 / 18.000 = 35%",
+                                "socios          = 14 / 60 = 23%",
+                                "ingresos        = 1,8 / 9,0 = 20%"],
+                          r="Las explotaciones están al 35% del plan, los socios al 23% y los ingresos al 20%."),
+                     STEP("Explotaciones que compraron a un socio", "El plan suponía que la mitad de las explotaciones registradas compraría; "
+                          "solo lo hizo el 12%.",
+                          f="explotaciones compradoras = parte que compró × explotaciones registradas",
+                          calc=["real            = 12% × 6.300 = 756 explotaciones",
+                                "plan            = 50% × 18.000 = 9.000 explotaciones",
+                                "parte del plan  = 756 / 9.000 = 8%"],
+                          r="Solo existe el 8% de las explotaciones compradoras previstas."),
+                     STEP("Ingresos por explotación registrada", "Los ingresos divididos entre las explotaciones registradas muestran lo poco "
+                          "que aporta cada una.",
+                          f="ingresos por explotación = ingresos de la plataforma ÷ explotaciones registradas",
+                          calc=["real  = 1.800.000 / 6.300 = 286 €",
+                                "plan  = 9.000.000 / 18.000 = 500 €"],
+                          r="Cada explotación registrada aporta 286 € frente a los 500 € previstos."),
+                     STEP("Sobrecoste de la plataforma", "La plataforma costó 118 M€ frente a un presupuesto de 95 M€ (Anexo 1).",
+                          f="sobrecoste = coste real ÷ presupuesto − 1",
+                          calc=["118 / 95 − 1 = 24%"],
+                          r="La plataforma superó el presupuesto en un 24%."),
+                 ),
+                 items=["<b>La brecha.</b> La plataforma alcanza solo una fracción del plan en todas las medidas: explotaciones registradas, "
+                  "socios, explotaciones que compraron a través de un socio, ingresos totales e ingresos por explotación (pasos 1 a 3).",
                   "<b>Los dos lados nunca se encontraron.</b> Una plataforma vale más para cada lado cuanto más hay en el otro (efectos de "
                   "red). Los agricultores llegaron por un módulo gratuito (el 70% solo usa el formulario de la PAC) y los socios no llegaron "
                   "porque no había compradores; los compradores no compraban porque había pocos socios. La propuesta a los socios era pobre: "
@@ -195,10 +227,10 @@ N06 = dict(
                   "lanzaron una app con otro banco. En un ámbito solo sobreviven uno o dos impulsores.",
                   "<b>Condiciones que faltan.</b> (1) Una marca de destino para la explotación, que la cooperativa tiene y el banco no; "
                   "(2) una plataforma digital sólida (un sistema central de 1998, nueve meses para llegar a los datos, 118 M€ gastados frente "
-                  "a 95 M€ presupuestados, +24%); (3) datos de todas las interacciones (la mayoría de las explotaciones usa un solo módulo); "
+                  "a 95 M€ presupuestados); (3) datos de todas las interacciones (la mayoría de las explotaciones usa un solo módulo); "
                   "(4) gobernanza de los socios: reglas de precios, de datos compartidos y de neutralidad; (5) talento para gestionarla "
                   "(rotación del 22% en el equipo digital)."],
-                 "Dejar de intentar escalar el marketplace. Conservar lo que los agricultores usan y valoran (el módulo de la PAC y el crédito "
+                 reco="Dejar de intentar escalar el marketplace. Conservar lo que los agricultores usan y valoran (el módulo de la PAC y el crédito "
                  "cuando la ayuda se retrasa, como dice el responsable de agronegocio) y ofrecerlo donde ya están los agricultores: dentro de "
                  "las apps de las cooperativas.")),
         dict(pts=2.0, topic="Las 7S de McKinsey",
@@ -289,11 +321,35 @@ N06 = dict(
              answer=ans(
                  "Primero la decisión, después los números que la justifican y luego la implantación (100 días), los grupos de interés y "
                  "los indicadores trimestrales.",
-                 ["<b>Números.</b> Plazo de recuperación con éxito total: A 38 / 9,0 = 4,2 años; B 12 / 4,0 = 3,0; C 15 / 5,0 = 3,0. "
-                  "Ponderado por la probabilidad de cumplir la condición: A 9,0 × 35% = 3,15 M€ al año, plazo de recuperación "
-                  "38 / 3,15 = 12,1 años; B 4,0 × 60% = 2,4 M€, 12 / 2,4 = 5,0 años; C 5,0 × 75% = 3,75 M€, 15 / 3,75 = 4,0 años. B + C "
-                  "juntas: 27 M€ para 6,15 M€ esperados, 27 / 6,15 = 4,4 años, un tercio del plazo de recuperación esperado de A.",
-                  "<b>Decisión: C + B, congelar A.</b> Omnicanal para los clientes propios de Valdemora y productor modular para los "
+                 work=WORK(
+                     STEP("Plazo de recuperación con éxito total", "El Anexo 2 da la inversión de cada opción y su beneficio anual si todo "
+                          "sale según el plan.",
+                          f="plazo de recuperación = inversión ÷ beneficio anual",
+                          calc=["A  = 38 / 9,0 = 4,2 años",
+                                "B  = 12 / 4,0 = 3,0 años",
+                                "C  = 15 / 5,0 = 3,0 años"],
+                          r="Si todo sale bien, A se recupera en 4,2 años y B y C en 3,0."),
+                     STEP("Plazo de recuperación esperado", "Cada beneficio se pondera por la probabilidad de que se cumpla la condición de "
+                          "la opción; después se recalcula el plazo con el beneficio esperado.",
+                          f=["beneficio esperado = beneficio × probabilidad de cumplir la condición",
+                             "plazo esperado = inversión ÷ beneficio esperado"],
+                          calc=["beneficio A  = 9,0 × 35% = 3,15 M€ al año",
+                                "plazo A       = 38 / 3,15 = 12,1 años",
+                                "",
+                                "beneficio B  = 4,0 × 60% = 2,4 M€ al año",
+                                "plazo B       = 12 / 2,4 = 5,0 años",
+                                "",
+                                "beneficio C  = 5,0 × 75% = 3,75 M€ al año",
+                                "plazo C       = 15 / 3,75 = 4,0 años"],
+                          r="Una vez contado el riesgo, A necesita 12,1 años, B 5,0 y C 4,0."),
+                     STEP("B y C juntas", "Se suman las dos inversiones y los dos beneficios esperados.",
+                          calc=["inversión           = 12 + 15 = 27 M€",
+                                "beneficio esperado  = 2,4 + 3,75 = 6,15 M€ al año",
+                                "plazo               = 27 / 6,15 = 4,4 años",
+                                "frente a A          = 4,4 / 12,1 = 36%"],
+                          r="B + C se recuperan en 4,4 años, alrededor de un tercio del plazo esperado de A."),
+                 ),
+                 items=["<b>Decisión: C + B, congelar A.</b> Omnicanal para los clientes propios de Valdemora y productor modular para los "
                   "agricultores que viven en las apps de las cooperativas (el presidente de la cooperativa está dispuesto a hablar). Mantener "
                   "el módulo de la PAC dentro de la app del banco; dejar de captar socios para el marketplace.",
                   "<b>100 días, tres decisiones.</b> (1) Incentivos: la venta digital de un cliente cuenta para su oficina. (2) Estructura: "
@@ -305,7 +361,7 @@ N06 = dict(
                   "<b>Cinco indicadores trimestrales.</b> Ratio de eficiencia (57% → 53%); clientes con actividad digital (58% → 68%); "
                   "cuentas nuevas de menores de 35 años (27% → 33%); cooperativas y concesionarios conectados y crédito agrario originado a "
                   "través de ellos; plantilla con formación digital (35% → 80%)."],
-                 "Proponer C + B por 27 M€, congelar A y pedir al consejo que juzgue el plan por cinco indicadores que cubren eficiencia, "
+                 reco="Proponer C + B por 27 M€, congelar A y pedir al consejo que juzgue el plan por cinco indicadores que cubren eficiencia, "
                  "clientes, el nuevo canal y personas, no solo por el NPS de la app.")),
     ],
 )
@@ -457,22 +513,31 @@ N07 = dict(
              answer=ans(
                  "Dibuja la matriz (x = impacto en el negocio, y = importancia para los grupos de interés), sitúa los once temas y después "
                  "compara con el plan y aplica la doble materialidad.",
-                 ["<b>Materiales (los dos ≥ 3,5):</b> A contenido reciclado (4,7 / 4,6), C seguridad alimentaria del material reciclado "
+                 work=WORK(
+                     STEP("Peso del alcance 3 en la huella", "El Anexo 1 da el alcance 1+2 (37.000 t de CO2e) y el alcance 3 (262.000 t); la "
+                          "parte que representa explica por qué es material aunque el plan lo ignorara.",
+                          f=["huella = alcance 1+2 + alcance 3",
+                             "peso del alcance 3 = alcance 3 ÷ huella"],
+                          calc=["huella            = 37 + 262 = 299 miles de t",
+                                "peso del alcance 3 = 262 / 299 = 87,6%"],
+                          r="El alcance 3 es el 87,6% de la huella."),
+                 ),
+                 items=["<b>Materiales (los dos ≥ 3,5):</b> A contenido reciclado (4,7 / 4,6), C seguridad alimentaria del material reciclado "
                   "(4,4 / 4,5), B diseño para el reciclaje (4,5 / 4,2), D alcance 3 (4,2 / 3,6), E energía y alcance 1+2 (3,6 / 3,9).",
                   "<b>Altos solo para los grupos de interés:</b> F pérdida de granza (3,8 / 2,4) y G salud y seguridad (3,9 / 3,2).",
                   "<b>Altos solo para el negocio:</b> ninguno; H gobernanza ASG (3,0 / 3,4) se queda justo por debajo en los dos ejes.",
                   "<b>Bajos:</b> I diversidad (2,8 / 2,1), J comunidades (2,2 / 1,9), K agua (1,8 / 1,6).",
-                  "<b>Huecos del plan.</b> Dos temas materiales no tenían meta: el alcance 3 (262.000 t, 262 / (262 + 37) = 87,6% de la "
-                  "huella) y la seguridad alimentaria del material reciclado, que es la licencia para poder vender bandejas de rPET para "
+                  "<b>Huecos del plan.</b> Dos temas materiales no tenían meta: el alcance 3 (el 87,6% de la "
+                  "huella, paso 1) y la seguridad alimentaria del material reciclado, que es la licencia para poder vender bandejas de rPET para "
                   "alimentos.",
                   "<b>La trampa: la pérdida de granza.</b> Con 2,4 en el eje del negocio queda fuera según la regla de la empresa; sin "
                   "embargo, los incidentes subieron de 3 a 5 frente a una meta de 0, una ONG y la prensa están encima, y estos temas suelen "
                   "acabar en regulación, multas y auditorías de clientes. La salud y la seguridad son un caso parecido: 12,8 accidentes por "
                   "millón de horas frente a una meta de 10,0.",
                   "<b>Doble materialidad.</b> Un tema es material si importa por el impacto de la empresa en las personas y el planeta (de "
-                  "dentro afuera) <i>o</i> por el valor financiero de la empresa (de fuera adentro). La regla de «los dos ejes» es demasiado "
+                  "dentro afuera) o por el valor financiero de la empresa (de fuera adentro). La regla de «los dos ejes» es demasiado "
                   "estrecha: con la doble materialidad, F y G también son materiales."],
-                 "Lista de temas materiales para la estrategia y el fondo: A, B, C, D, E más F y G. Fijar metas para los tres que no la "
+                 reco="Lista de temas materiales para la estrategia y el fondo: A, B, C, D, E más F y G. Fijar metas para los tres que no la "
                  "tienen: alcance 3, seguridad alimentaria del material reciclado y pérdida de granza.")),
         dict(pts=0.5, topic="Teoría: alcances de emisiones",
              stem="El CO2 que emiten las plantas petroquímicas que producen la resina virgen que compra Ondaval es, en la huella de carbono "
@@ -493,15 +558,45 @@ N07 = dict(
              answer=ans(
                  "Tres cálculos y una conclusión a partir de ellos; después, las palancas ordenadas según la jerarquía de residuos (reducir, "
                  "reutilizar, reciclar) y por alcance de emisiones.",
-                 ["<b>(a) Peso del alcance 3.</b> Huella = 37 + 262 = 299.000 t de CO2e; alcance 3 = 262 / 299 = 87,6%. El alcance 1+2 es "
-                  "solo el 12,4%: el problema climático es la resina, no las plantas.",
-                  "<b>(b) Efecto de un 35% de contenido reciclado.</b> Toneladas recicladas adicionales = 96.000 × (35% − 14%) = 20.160 t. "
-                  "Cada tonelada sustituida ahorra 2,2 − 0,6 = 1,6 t de CO2e, así que 20.160 × 1,6 = 32.256 t, unas 32.000 t: 32,3 / 262 = "
-                  "12,3% del alcance 3, casi tanto como todo el alcance 1+2 (37.000 t).",
-                  "<b>(c) Ahorro de impuesto.</b> Con un 35%: 40.000 × 65% × 450 € = 11,7 M€, frente a 15,5 M€ hoy: 3,8 M€ al año menos "
-                  "para los clientes españoles (unos 180.000 € por punto porcentual: 400 t × 450 €). Pero comprar 20.160 t más de rPET a "
-                  "+400 €/t cuesta 8,1 M€: el impuesto solo se aplica al 42% de las toneladas, las vendidas en España (40 / 96), así que no "
-                  "paga la prima por sí solo. El contenido reciclado necesita un rPET más barato o un precio mejor, no solo el impuesto.",
+                 work=WORK(
+                     STEP("(a) Peso del alcance 3", "El Anexo 1 da el alcance 1+2 (37.000 t de CO2e) y el alcance 3 (262.000 t).",
+                          f="peso del alcance 3 = alcance 3 ÷ (alcance 1+2 + alcance 3)",
+                          calc=["huella              = 37 + 262 = 299 miles de t",
+                                "peso del alcance 3  = 262 / 299 = 87,6%",
+                                "Alcance 1+2:          37 / 299 = 12,4%"],
+                          r="El alcance 3 es el 87,6% de la huella; el alcance 1+2, el 12,4%."),
+                     STEP("(b) Alcance 3 que ahorra un 35% de contenido reciclado", "El Anexo 3 da el volumen (96.000 t) y las emisiones de la "
+                          "resina virgen y de la reciclada; cada tonelada que pasa de virgen a reciclada ahorra la diferencia.",
+                          f=["toneladas recicladas adicionales = volumen × (cuota nueva − cuota actual)",
+                             "ahorro = toneladas recicladas adicionales × (emisiones de virgen − emisiones de reciclada por tonelada)"],
+                          calc=["toneladas recicladas adicionales = 96.000 × (35% − 14%) = 20.160 t",
+                                "ahorro por tonelada              = 2,2 − 0,6 = 1,6 t de CO2e",
+                                "alcance 3 ahorrado               = 20.160 × 1,6 = 32.256 t",
+                                "parte del alcance 3              = 32,3 / 262 = 12,3%"],
+                          r="Unas 32.000 t menos de alcance 3, el 12,3% de este."),
+                     STEP("(c) Impuesto al plástico que se ahorra", "El impuesto al plástico se paga por el plástico no reciclado que reciben "
+                          "los clientes españoles (40.000 t a 450 € por tonelada); más contenido reciclado reduce la parte gravada.",
+                          f="impuesto = toneladas en España × (1 − cuota reciclada) × impuesto por tonelada",
+                          calc=["impuesto con 35%     = 40.000 × 65% × 450 = 11.700.000 €",
+                                "impuesto hoy (14%)   = 40.000 × 86% × 450 = 15.480.000 €",
+                                "ahorro               = 15,48 − 11,7 = 3,78 M€ al año",
+                                "por punto            = 400 × 450 = 180.000 €"],
+                          r="Los clientes españoles ahorran unos 3,8 M€ al año, 180.000 € por punto porcentual."),
+                     STEP("(c) Coste del rPET adicional", "Comprar en el mercado las toneladas recicladas adicionales cuesta una prima sobre "
+                          "la resina virgen; se compara con el impuesto ahorrado.",
+                          f="prima = toneladas recicladas adicionales × prima por tonelada",
+                          calc=["prima                = 20.160 × 400 = 8.064.000 €",
+                                "parte en España      = 40 / 96 = 42%",
+                                "parte cubierta       = 3,78 / 8,064 = 47%"],
+                          r="El ahorro de impuesto cubre el 47% de la prima de 8,1 M€: por sí solo no la paga."),
+                 ),
+                 items=["<b>(a) Peso del alcance 3.</b> El alcance 3 es casi nueve décimas de la huella y el alcance 1+2 solo el resto: el "
+                  "problema climático es la resina, no las plantas.",
+                  "<b>(b) Efecto de un 35% de contenido reciclado.</b> Subir el contenido reciclado al 35% recorta unas 32.000 t de alcance 3, "
+                  "casi tanto como todo el alcance 1+2 (37.000 t).",
+                  "<b>(c) Ahorro de impuesto.</b> El impuesto baja 3,8 M€ al año para los clientes españoles, pero comprar el rPET adicional "
+                  "cuesta 8,1 M€: el impuesto solo se aplica al 42% de las toneladas, las vendidas en España, así que no paga la prima por "
+                  "sí solo. El contenido reciclado necesita un rPET más barato o un precio mejor, no solo el impuesto.",
                   "<b>Palancas de economía circular.</b> Reducir: extender la pared fina a todas las líneas (12% menos de material). Diseñar "
                   "para el reciclaje: envases monomaterial, del 78% al 100% de las referencias. Reciclar en circuito cerrado: recoger bandejas "
                   "usadas y convertirlas en escamas de grado alimentario (opción 2). Reutilizar: cajas de transporte retornables para los "
@@ -510,7 +605,7 @@ N07 = dict(
                   "calor y sustituir las extrusoras antiguas. Alcance 3: contenido reciclado, resina baja en carbono de los proveedores, "
                   "logística. Medir cada producto con un análisis del ciclo de vida (ACV, LCA) para que los clientes obtengan la huella de "
                   "producto que piden."],
-                 "La mayor palanca individual, tanto en circularidad como en carbono, es el contenido reciclado; el PPA es la victoria más "
+                 reco="La mayor palanca individual, tanto en circularidad como en carbono, es el contenido reciclado; el PPA es la victoria más "
                  "rápida para la meta de alcance 1+2 del banco.")),
         dict(pts=1.5, topic="Métricas y metas ASG",
              stem="Evalúa el plan de 2022 frente a los resultados de 2026 (Anexo 1): calcula qué parte del avance previsto se logró en al "
@@ -519,43 +614,89 @@ N07 = dict(
              answer=ans(
                  "Avance logrado = (real − 2023) / (plan − 2023). Después, las causas (responsable, incentivos, gobernanza, suministro) y el "
                  "cuadro de indicadores.",
-                 ["<b>Avance.</b> Contenido reciclado (14 − 9) / (20 − 9) = 5 / 11 = 45%. Electricidad renovable (31 − 22) / (50 − 22) = "
-                  "9 / 28 = 32%. Alcance 1+2 (41 − 37) / (41 − 34) = 4 / 7 = 57%. Diseño para el reciclaje (78 − 71) / (85 − 71) = 50%. "
-                  "Accidentes (14,2 − 12,8) / (14,2 − 10,0) = 33%. Mujeres en puestos directivos (21 − 18) / (25 − 18) = 43%. Los incidentes "
-                  "de granza fueron a peor (de 3 a 5, con una meta de 0).",
+                 work=WORK(
+                     STEP("Parte del avance previsto", "Para cada indicador, el Anexo 1 da el valor de partida de 2023, la meta del plan para "
+                          "2026 y el resultado de 2026; la parte es la fracción de la distancia prevista que se recorrió.",
+                          f="avance logrado = (resultado − valor de 2023) ÷ (meta − valor de 2023)",
+                          calc=["contenido reciclado:    (14 − 9) / (20 − 9) = 45%",
+                                "electricidad renovable: (31 − 22) / (50 − 22) = 32%",
+                                "alcance 1+2:            (41 − 37) / (41 − 34) = 57%",
+                                "diseño para reciclaje:  (78 − 71) / (85 − 71) = 50%",
+                                "frecuencia accidentes:  (14,2 − 12,8) / (14,2 − 10,0) = 33%",
+                                "mujeres directivas:     (21 − 18) / (25 − 18) = 43%"],
+                          r="Seis indicadores lograron entre el 32% y el 57% del avance previsto; los incidentes de granza fueron a peor."),
+                     STEP("Intensidad del alcance 3", "Emisiones del alcance 3 por tonelada de producto, base de una meta de alcance 3.",
+                          f="intensidad = emisiones del alcance 3 ÷ toneladas vendidas",
+                          calc=["intensidad = 262 / 96 = 2,73 t de CO2e por tonelada de producto"],
+                          r="Hoy 2,73 t de CO2e por tonelada; la meta es 2,4 o menos."),
+                     STEP("Valor de las metas del préstamo", "El descuento de diferencial del préstamo ligado a la sostenibilidad si se cumplen "
+                          "las metas.",
+                          f="ahorro anual = descuento de diferencial × importe del préstamo",
+                          calc=["ahorro = 0,15% × 80.000.000 = 120.000 € al año"],
+                          r="Unos 120.000 € al año: poco."),
+                 ),
+                 items=["<b>Avance.</b> Los incidentes de granza fueron a peor (de 3 a 5, con una meta de 0) y los otros seis indicadores "
+                  "lograron solo entre un tercio y algo más de la mitad del avance previsto (paso 1).",
                   "<b>Por qué.</b> Ningún responsable con poder (una sola persona bajo el director de calidad); incentivos solo de producción "
                   "y merma; el consejo familiar retrasó un año el PPA; nunca se aseguró el suministro de rPET; ningún plan de inversión detrás "
                   "de las metas; el alcance 3 y la seguridad alimentaria no tenían ninguna meta.",
                   "<b>Ambiental (A).</b> Contenido reciclado ≥ 30% (el banco pide el 25%; los clientes, el 30%); alcance 1+2 ≤ 30.000 t (la "
-                  "meta del banco); intensidad del alcance 3 de 262 / 96 = 2,73 t de CO2e por tonelada de producto a ≤ 2,4; incidentes de "
+                  "meta del banco); intensidad del alcance 3 de 2,73 t de CO2e por tonelada de producto (paso 2) a ≤ 2,4; incidentes de "
                   "granza 0, con un programa de manipulación de granza auditado.",
                   "<b>Social (S).</b> Índice de frecuencia de accidentes ≤ 6 por millón de horas; un 30% de mujeres en puestos directivos.",
                   "<b>Gobernanza (G).</b> Un comité ASG del consejo con presidencia independiente; al menos el 20% de la retribución variable "
                   "de directivos y directores de planta ligado a indicadores ASG; análisis anual de doble materialidad e informe verificado "
                   "externamente.",
-                  "<b>Dinero en juego.</b> Cumplir las metas del préstamo ahorra 0,15% × 80 M€ = 120.000 € al año: poco. El valor real es el "
+                  "<b>Dinero en juego.</b> Cumplir las metas del préstamo ahorra unos 120.000 € al año (paso 3): poco. El valor real es el "
                   "capital del fondo y conservar a los clientes que suponen el 58% de las ventas."],
-                 "Menos indicadores, cada uno con dueño y con dinero detrás: una meta, un responsable y un peso en el bonus de alguien.")),
+                 reco="Menos indicadores, cada uno con dueño y con dinero detrás: una meta, un responsable y un peso en el bonus de alguien.")),
         dict(pts=1.5, topic="Opciones: comprar, integrar o sustituir",
              stem="Compara las tres opciones del Anexo 3 con los números (coste del contenido reciclado, ahorros, plazo de recuperación, "
                   "contenido reciclado alcanzado, emisiones) y sus riesgos. ¿Cuál eliges y qué relación tiene la opción 2 con la integración "
                   "vertical?",
              answer=ans(
                  "Un bloque por opción con sus números, después la lógica de la integración vertical y, por último, la elección.",
-                 ["<b>Opción 1, comprar en el mercado.</b> Del 14% al 22%: 96.000 × 8% = 7.680 t × 400 € = 3,1 M€ al año de coste "
-                  "adicional; el impuesto español baja 40.000 × 8% × 450 € = 1,4 M€. Coste neto de unos 1,6 M€ al año, sin inversión, pero se "
-                  "queda en el 22%: por debajo del 30% de los clientes y del 35% de 2030.",
-                  "<b>Opción 2, planta de reciclaje.</b> Ahorro de la empresa mixta 25.000 × 300 € = 7,5 M€ al año; el 60% de Ondaval = "
-                  "4,5 M€; plazo de recuperación 25,2 / 4,5 = 5,6 años. El contenido reciclado llega al 40% desde 2029. Toneladas recicladas "
-                  "adicionales frente a hoy: 96.000 × (40% − 14%) = 24.960 t × 1,6 = unas 40.000 t de CO2e menos en el alcance 3. Riesgos: "
-                  "tecnología, recoger suficientes bandejas usadas, gobernanza de la empresa mixta.",
-                  "<b>Opción 3, bandejas de fibra.</b> 30 M€ para 8.000 t, 8 / 96 = 8,3% del volumen, margen desconocido, una capacidad "
+                 work=WORK(
+                     STEP("Opción 1: comprar en el mercado", "Anexo 3: el contenido reciclado pasa del 14% al 22% comprando rPET con una prima "
+                          "de 400 € por tonelada; el impuesto al plástico que pagan los clientes españoles (450 € por tonelada sobre 40.000 t) "
+                          "baja con él.",
+                          f=["toneladas recicladas adicionales = volumen × (cuota nueva − cuota actual)",
+                             "coste neto = toneladas adicionales × prima − impuesto ahorrado"],
+                          calc=["toneladas recicladas adicionales = 96.000 × 8% = 7.680 t",
+                                "coste adicional      = 7.680 × 400 = 3.072.000 € al año",
+                                "impuesto ahorrado    = 40.000 × 8% × 450 = 1.440.000 €",
+                                "coste neto           = 3,07 − 1,44 = 1,63 M€ al año"],
+                          r="Coste neto de unos 1,6 M€ al año, sin inversión, pero se queda en el 22%."),
+                     STEP("Opción 2: planta de reciclaje", "Anexo 3: la empresa mixta ahorra 300 € por tonelada en 25.000 t; Ondaval tiene el "
+                          "60% y aporta 25,2 M€.",
+                          f=["ahorro de Ondaval = ahorro de la empresa mixta × parte de Ondaval",
+                             "plazo de recuperación = inversión de Ondaval ÷ ahorro anual de Ondaval"],
+                          calc=["ahorro empresa mixta  = 25.000 × 300 = 7.500.000 € al año",
+                                "parte de Ondaval      = 7,5 × 60% = 4,5 M€ al año",
+                                "plazo de recuperación = 25,2 / 4,5 = 5,6 años"],
+                          r="El ahorro de Ondaval es de 4,5 M€ al año, con un plazo de recuperación de 5,6 años."),
+                     STEP("Opción 2: alcance 3 evitado", "Con un 40% de contenido reciclado desde 2029, las toneladas recicladas adicionales "
+                          "frente a hoy evitan la diferencia de emisiones entre resina virgen y reciclada (1,6 t de CO2e por tonelada, Anexo 3).",
+                          calc=["toneladas recicladas adicionales = 96.000 × (40% − 14%) = 24.960 t",
+                                "alcance 3 evitado    = 24.960 × 1,6 = 39.936 t de CO2e"],
+                          r="Unas 40.000 t de CO2e menos en el alcance 3."),
+                     STEP("Opción 3: parte del volumen", "Las bandejas de fibra cubren 8.000 t de las 96.000 t vendidas.",
+                          f="parte del volumen = toneladas de fibra ÷ toneladas totales",
+                          calc=["parte de fibra    = 8.000 / 96.000 = 8,3%",
+                                "sigue siendo plástico = 100% − 8,3% = 91,7%"],
+                          r="La opción 3 toca el 8,3% del volumen; el 92% del negocio sigue siendo plástico."),
+                 ),
+                 items=["<b>Opción 1, comprar en el mercado.</b> No requiere inversión, pero se queda en el 22%: por debajo del 30% de los "
+                  "clientes y del 35% de 2030.",
+                  "<b>Opción 2, planta de reciclaje.</b> El contenido reciclado llega al 40% desde 2029 y el alcance 3 baja unas 40.000 t "
+                  "de CO2e. Riesgos: tecnología, recoger suficientes bandejas usadas, gobernanza de la empresa mixta.",
+                  "<b>Opción 3, bandejas de fibra.</b> 30 M€ para 8.000 t, margen desconocido, una capacidad "
                   "nueva. Cubre la amenaza del cartón, pero no resuelve el 92% del negocio que sigue siendo plástico.",
                   "<b>Integración vertical.</b> La opción 2 es una integración vertical hacia atrás en una actividad de proveedor. La teoría "
                   "de los costes de transacción la apoya: el insumo es escaso, específico en calidad (grado alimentario) e incierto en precio "
                   "y suministro, así que usar el mercado es caro y arriesgado. La empresa mixta reparte la inversión y aporta el saber hacer "
                   "del socio en recogida, del que Ondaval carece."],
-                 "La opción 1 ya, como puente hasta el 22% en 2028; la opción 2 para el 40% desde 2029; y la opción 3 solo como pequeño "
+                 reco="La opción 1 ya, como puente hasta el 22% en 2028; la opción 2 para el 40% desde 2029; y la opción 3 solo como pequeño "
                  "piloto cofinanciado con un cliente cárnico interesado.")),
         dict(pts=1.5, topic="Pregunta integradora",
              stem="Eres Elena Barrachina. Redacta la nota de una página para el consejo familiar del 25 de enero de 2027: la estrategia de "
@@ -698,7 +839,7 @@ N08 = dict(
                  ["<b>Atributos de Mitchell:</b> poder para imponer su voluntad, legitimidad de su reclamación, urgencia de su reclamación. Un "
                   "grupo con los tres es un grupo de interés definitivo; con dos es dominante (poder + legitimidad), dependiente (legitimidad + "
                   "urgencia) o peligroso (poder + urgencia).",
-                  "<b>Inspección de Trabajo y tribunales: definitivos.</b> Poder (9,6 M€ + 21 M€ = 30,6 M€, 2,8 veces la pérdida operativa de "
+                  "<b>Inspección de Trabajo y tribunales: definitivos.</b> Poder (30,6 M€ de exposición, 2,8 veces la pérdida operativa de "
                   "2026), legitimidad (la ley), urgencia (la multa propuesta está sobre la mesa).",
                   "<b>Sindicatos: definitivos.</b> Poder (una huelga en el pico de Navidad), legitimidad (la ley les reconoce la información "
                   "sobre el algoritmo), urgencia (la han pedido tres veces).",
@@ -715,7 +856,12 @@ N08 = dict(
                   "clientes y ayuntamientos. Mantener informados: flotas, la asociación de repartidores autónomos, los repartidores uno a uno."],
                  "Antes del 20 de diciembre: negociar con el sindicato para parar la huelga (calendario de contratación y una comisión sobre "
                  "el algoritmo), abrir conversaciones con la Inspección sobre la regularización y enseñar a los inversores las cifras de coste "
-                 "por pedido de la pregunta 5.")),
+                 "por pedido de la pregunta 5.",
+                 work=WORK(
+                     STEP("Exposición ante la Inspección", "La multa propuesta más las cotizaciones sociales no pagadas, comparadas con la "
+                          "pérdida operativa de 2026, de 11 M€.",
+                          calc=["exposición          = 9,6 + 21,0 = 30,6 M€",
+                                "frente a la pérdida = 30,6 / 11 = 2,8 veces"])))),
         dict(pts=2.0, topic="Ciclo de RRHH: de la contratación a la jubilación",
              stem="Aplica el ciclo de RRHH «de la contratación a la jubilación» (planificación, reclutamiento y selección, inducción y "
                   "formación, evaluación del desempeño, retribución, desarrollo y retención, relaciones laborales y salida) a los repartidores "
@@ -723,15 +869,15 @@ N08 = dict(
                   "falla.",
              answer=ans(
                  "Una línea por etapa del ciclo de RRHH, cada una con una cifra del caso; después, el diagnóstico de conjunto.",
-                 ["<b>Planificación.</b> Las flotas se usan como colchón para los picos: 3,00 de 4,85 millones de horas de repartidor, el "
-                  "62%, vienen de las flotas. No hay un plan de plantilla por ciudad y hora que permita cubrir los picos con empleados.",
+                 ["<b>Planificación.</b> Las flotas se usan como colchón para los picos: el "
+                  "62% de las horas de repartidor vienen de las flotas. No hay un plan de plantilla por ciudad y hora que permita cubrir los picos con empleados.",
                   "<b>Reclutamiento y selección.</b> Empleados: en línea, 420 € por contratación. Flotas: boca a boca, repartidores sin permiso "
-                  "encontrados en Valencia (riesgo legal). Contrataciones de reposición al año: empleados 1.400 × 4,5% × 12 = 756 (0,32 M€); "
-                  "flotas 2.500 × 11,8% × 12 = 3.540, así que la plantilla de las flotas se renueva 1,4 veces al año.",
+                  "encontrados en Valencia (riesgo legal). La plantilla de las flotas se renueva 1,4 veces al año, "
+                  "frente a 0,54 de los empleados.",
                   "<b>Inducción y formación.</b> 12 horas frente a 2, y se nota: accidentes 4,0 frente a 9,5 por 100 repartidores, entregas "
                   "tardías 6% frente a 13%, reclamaciones 3,1 frente a 7,4 por 1.000 pedidos.",
                   "<b>Evaluación del desempeño.</b> Nadie evalúa a los repartidores: el algoritmo los ordena. Seis coordinadores para 3.900 "
-                  "repartidores, uno por cada 650.",
+                  "repartidores, uno por cada 650 (véanse los pasos anteriores).",
                   "<b>Retribución.</b> Empleados: salario por hora más 0,40 € por pedido por encima de dos por hora. Repartidores de flota: "
                   "pago por pedido desconocido. La puntuación premia la velocidad y la aceptación, no la seguridad ni el cuidado.",
                   "<b>Desarrollo y retención.</b> Sin plan de carrera (repartidor, jefe de equipo, coordinador) y sin salario emocional más "
@@ -739,7 +885,29 @@ N08 = dict(
                   "<b>Relaciones laborales y salida.</b> La petición legal del sindicato de información sobre el algoritmo se ignoró tres "
                   "veces; las salidas no se gestionan."],
                  "Recadia gestiona dos plantillas. El tramo de las flotas concentra la rotación, los accidentes, las reclamaciones y el riesgo "
-                 "legal: el ciclo de RRHH debe ser uno solo para todos los repartidores, sea cual sea el modelo de contrato elegido.")),
+                 "legal: el ciclo de RRHH debe ser uno solo para todos los repartidores, sea cual sea el modelo de contrato elegido.",
+                 work=WORK(
+                     STEP("Peso de las flotas en las horas", "El Anexo 1 da las horas de repartidor de cada plantilla; el peso de las flotas "
+                          "muestra cuánta capacidad está fuera de la empresa.",
+                          f="peso de las flotas = horas de flotas ÷ (horas de empleados + horas de flotas)",
+                          calc=["horas totales  = 1,85 + 3,00 = 4,85 millones",
+                                "peso de flotas = 3,00 / 4,85 = 62%"],
+                          r="El 62% de las horas de repartidor vienen de las flotas."),
+                     STEP("Contrataciones de reposición", "La rotación mensual a lo largo de doce meses da los repartidores que hay que "
+                          "reponer en un año; a 420 € por contratación, sale el coste de los empleados.",
+                          f=["contrataciones de reposición = repartidores × rotación mensual × 12",
+                             "veces que se renueva = contrataciones de reposición ÷ repartidores"],
+                          calc=["empleados  = 1.400 × 4,5% × 12 = 756 contrataciones",
+                                "coste      = 756 × 420 = 317.520 €  (0,32 M€)",
+                                "veces      = 756 / 1.400 = 0,54 al año",
+                                "",
+                                "flotas     = 2.500 × 11,8% × 12 = 3.540 contrataciones",
+                                "veces      = 3.540 / 2.500 = 1,4 al año"],
+                          r="La plantilla de las flotas se renueva 1,4 veces al año; la de empleados, 0,54."),
+                     STEP("Repartidores por coordinador", "El caso da 3.900 repartidores y seis coordinadores.",
+                          calc=["repartidores por coordinador = 3.900 / 6 = 650"],
+                          r="Un coordinador por cada 650 repartidores."),
+                 ))),
         dict(pts=1.5, topic="Evaluación del desempeño y retribución",
              stem="Evalúa la puntuación de excelencia como sistema de evaluación del desempeño (qué mide, a qué método se parece, sus efectos "
                   "secundarios). Propón un método de evaluación y un esquema de retribución para los repartidores, y usa el Anexo 1 para "
@@ -762,12 +930,25 @@ N08 = dict(
                   "<b>Propuesta de retribución.</b> Salario fijo por hora (convenio colectivo) + variable por pedido por encima de un umbral + "
                   "un bonus de calidad y seguridad (sin accidentes, reclamaciones por debajo de 3 por 1.000) + pago basado en habilidades por "
                   "certificaciones (bicicleta de carga, supermercado) + elección de turno por antigüedad como salario emocional.",
-                  "<b>Productividad de equilibrio.</b> Coste por pedido de las flotas = 13,20 € / 1,9 = 6,95 €. Un empleado cuesta 15,80 € "
-                  "por hora, así que, para igualarlo, un repartidor que pasa a empleado debe entregar 15,80 / 6,95 = 2,27 pedidos por hora, "
-                  "alrededor de un 20% más que los 1,9 de los repartidores de flota de hoy. Los repartidores asalariados ya entregan 2,3, así "
+                  "<b>Productividad de equilibrio.</b> Un repartidor que pasa a empleado debe entregar alrededor de un 20% más de pedidos "
+                  "por hora que los repartidores de flota de hoy. Los repartidores asalariados ya entregan 2,3, así "
                   "que es alcanzable con formación y menos rotación, pero no automático."],
                  "Sustituir el ranking por una evaluación transparente que premie el reparto seguro y fiable, y fijar 2,3 pedidos por hora "
-                 "como objetivo de productividad del nuevo sistema.")),
+                 "como objetivo de productividad del nuevo sistema.",
+                 work=WORK(
+                     STEP("Productividad de equilibrio", "El Anexo 1 da el coste por hora de repartidor de las flotas y sus pedidos por hora; "
+                          "un empleado cuesta 15,80 € la hora, así que la pregunta es cuántos pedidos por hora hacen esa hora tan barata por "
+                          "pedido como una hora de flota.",
+                          f=["coste por pedido de la flota = coste por hora de la flota ÷ pedidos por hora de la flota",
+                             "pedidos por hora de equilibrio = coste por hora del empleado ÷ coste por pedido de la flota"],
+                          calc=["coste por pedido de flota = 13,20 / 1,9 = 6,95 €",
+                                "pedidos por hora de equilibrio = 15,80 / 6,95 = 2,27",
+                                "aumento sobre hoy = 2,27 / 1,9 − 1 = 20%"],
+                          r="Los que pasan a empleados deben llegar a 2,27 pedidos por hora, un 20% más que los 1,9 de las flotas hoy; los "
+                            "empleados ya llegan a 2,3."),
+                     STEP("Jefes de equipo", "Un jefe por cada 40 repartidores, como se propone arriba, aplicado a los 3.900 repartidores.",
+                          calc=["jefes = 3.900 / 40 = 97,5, unos 100"]),
+                 ))),
         dict(pts=0.5, topic="Teoría: métodos de evaluación",
              stem="¿Qué método de evaluación del desempeño combina elementos del método del incidente crítico y de la escala de calificación "
                   "gráfica, y puntúa al empleado sobre ejemplos de conductas reales en el puesto?",
@@ -787,24 +968,71 @@ N08 = dict(
              answer=ans(
                  "Primero el coste por pedido, después la opción A en dos escenarios (incluido el coste de reclutamiento que asumiría "
                  "Recadia), luego la exposición de la opción B y, por último, la conclusión.",
-                 ["<b>Coste por pedido.</b> Empleados 15,80 € / 2,3 = 6,87 €; flotas 13,20 € / 1,9 = 6,95 €. Los repartidores asalariados "
-                  "cuestan 15,80 / 13,20 = un 20% más por hora, pero ya son más baratos por pedido, porque entregan un 21% más de pedidos por hora.",
-                  "<b>Opción A a 2,3 pedidos por hora.</b> Los 5,70 millones de pedidos de las flotas necesitan 5,70 / 2,3 = 2,48 millones de "
-                  "horas × 15,80 € = 39,2 M€, frente a 3,00 × 13,20 € = 39,6 M€ hoy: 0,4 M€ de ahorro. Recadia asume además el reclutamiento: "
-                  "2.500 × 4,5% × 12 = 1.350 contrataciones × 420 € = 0,57 M€. Neto: unos 0,1 M€ al año de coste adicional, más o menos neutro, "
-                  "más 4,0 M€ una sola vez.",
-                  "<b>Opción A a 1,9 pedidos por hora.</b> 3,00 millones de horas × 15,80 € = 47,4 M€: 7,8 M€ más al año (8,4 M€ con el "
-                  "reclutamiento). La productividad decide el caso.",
-                  "<b>Opción B.</b> Mantiene el coste actual, pero deja sobre la mesa 9,6 M€ + 21 M€ = 30,6 M€ por 2022–2025, y la "
-                  "reclamación de cotizaciones sigue creciendo unos 21 M€ / 4 = 5,25 M€ por cada año más si el tribunal da la razón a la "
-                  "Inspección.",
-                  "<b>Tamaño del problema.</b> Contribución por pedido = 8,92 − 68,8 / 9,96 − 1,10 = 8,92 − 6,91 − 1,10 = 0,91 €; 9,96 "
-                  "millones de pedidos × 0,91 € = unos 9,1 M€ frente a 20 M€ de costes fijos, de ahí la pérdida de unos 11 M€. Cada 10 "
-                  "céntimos de coste de reparto por pedido equivalen a alrededor de 1 M€.",
-                  "<b>Calidad.</b> Si los pedidos de las flotas alcanzaran la calidad de los empleados, las reclamaciones bajarían en 5,70 "
-                  "millones × (7,4 − 3,1) / 1.000 = unas 24.500 al año."],
+                 ["<b>Coste por pedido.</b> Los repartidores asalariados cuestan un 20% más por hora, pero ya son más baratos por pedido, "
+                  "porque entregan un 21% más de pedidos por hora.",
+                  "<b>Opción A a 2,3 pedidos por hora.</b> Ahorra un poco en horas, pero Recadia asume además el reclutamiento. Neto: unos "
+                  "0,1 M€ al año de coste adicional, más o menos neutro, más 4,0 M€ una sola vez.",
+                  "<b>Opción A a 1,9 pedidos por hora.</b> La productividad decide el caso: con la productividad actual de las flotas, la "
+                  "conversión cuesta unos 8 M€ más al año.",
+                  "<b>Opción B.</b> Mantiene el coste actual, pero deja sobre la mesa 30,6 M€ por 2022–2025, y la "
+                  "reclamación de cotizaciones sigue creciendo unos 5 M€ por cada año más si el tribunal da la razón a la Inspección.",
+                  "<b>Tamaño del problema.</b> La contribución por pedido solo cubre una parte de los 20 M€ de costes fijos, de ahí la "
+                  "pérdida de unos 11 M€. Cada 10 céntimos de coste de reparto por pedido equivalen a alrededor de 1 M€.",
+                  "<b>Calidad.</b> Si los pedidos de las flotas alcanzaran la calidad de los empleados, las reclamaciones bajarían en unas "
+                  "24.500 al año."],
                  "La opción A es casi neutra en costes si los repartidores que pasan a empleados llegan a 2,27–2,3 pedidos por hora, y elimina "
-                 "un pasivo que crece unos 5 M€ al año. La opción B es una apuesta por los tribunales con la marca y la huelga como garantía.")),
+                 "un pasivo que crece unos 5 M€ al año. La opción B es una apuesta por los tribunales con la marca y la huelga como garantía.",
+                 work=WORK(
+                     STEP("Coste por pedido de cada modelo", "El Anexo 1 da el coste por hora de repartidor y los pedidos por hora de cada "
+                          "plantilla; dividir uno entre otro da el coste de reparto de un pedido.",
+                          f="coste por pedido = coste por hora de repartidor ÷ pedidos por hora de repartidor",
+                          calc=["empleados  = 15,80 / 2,3 = 6,87 €",
+                                "flotas     = 13,20 / 1,9 = 6,95 €",
+                                "",
+                                "coste por hora, empleados frente a flotas = 15,80 / 13,20 − 1 = 20%",
+                                "pedidos por hora, empleados frente a flotas = 2,3 / 1,9 − 1 = 21%"],
+                          r="Los empleados cuestan un 20% más por hora, pero 0,08 € menos por pedido."),
+                     STEP("Opción A a 2,3 pedidos por hora", "Contratar a los repartidores de flota y que alcancen la productividad de los "
+                          "empleados de hoy: los 5,70 millones de pedidos de las flotas necesitan entonces menos horas, al coste por hora del "
+                          "empleado. Recadia asume además el reclutamiento que hoy pagan las flotas.",
+                          f=["horas necesarias = pedidos de las flotas ÷ pedidos por hora",
+                             "ahorro = coste actual de las flotas − coste de los mismos pedidos con empleados"],
+                          calc=["horas necesarias = 5,70 / 2,3 = 2,478 millones",
+                                "coste con A      = 2,478 × 15,80 = 39,15 M€",
+                                "coste hoy        = 3,00 × 13,20 = 39,60 M€",
+                                "ahorro           = 39,60 − 39,15 = 0,45 M€",
+                                "",
+                                "contrataciones   = 2.500 × 4,5% × 12 = 1.350 al año",
+                                "coste reclutam.  = 1.350 × 420 = 567.000 €  (0,57 M€)",
+                                "coste neto extra = 0,57 − 0,45 = 0,12 M€"],
+                          r="Unos 0,1 M€ al año de coste adicional, más o menos neutro, más 4,0 M€ una sola vez."),
+                     STEP("Opción A a 1,9 pedidos por hora", "La misma conversión, pero con la productividad actual: las 3,00 millones de "
+                          "horas se pagan al coste del empleado.",
+                          calc=["coste con A      = 3,00 × 15,80 = 47,40 M€",
+                                "coste extra      = 47,40 − 39,60 = 7,80 M€",
+                                "con reclutamiento = 7,80 + 0,57 = 8,37 M€"],
+                          r="7,8 M€ más al año (8,4 M€ con el reclutamiento): la productividad decide el caso."),
+                     STEP("Exposición regulatoria de la opción B", "La opción B mantiene el coste, pero no el pasivo: la multa y las "
+                          "cotizaciones impagadas del Anexo 2, y las cotizaciones que siguen devengándose, repartidas en los cuatro años "
+                          "2022–2025.",
+                          calc=["exposición       = 9,6 + 21 = 30,6 M€",
+                                "por año adicional = 21 / 4 = 5,25 M€"],
+                          r="30,6 M€ sobre la mesa, que crecen unos 5 M€ por cada año más."),
+                     STEP("Tamaño del problema", "El Anexo 2 da el ingreso por pedido, el coste de reparto, otros costes variables y los "
+                          "costes fijos: la contribución por pedido muestra por qué Recadia pierde dinero.",
+                          f=["contribución por pedido = ingreso por pedido − coste de reparto por pedido − otros costes variables por pedido",
+                             "resultado operativo = pedidos × contribución por pedido − costes fijos"],
+                          calc=["ingreso por pedido  = 24,00 × 28% + 2,20 = 8,92 €",
+                                "reparto por pedido  = 68,8 / 9,96 = 6,91 €",
+                                "contribución        = 8,92 − 6,91 − 1,10 = 0,91 €",
+                                "contribución total  = 9,96 × 0,91 = 9,06 M€",
+                                "resultado operativo = 9,06 − 20,0 = −10,94 M€",
+                                "10 céntimos/pedido  = 9,96 × 0,10 = 1,0 M€"],
+                          r="La contribución de unos 9,1 M€ no cubre los 20 M€ de costes fijos: una pérdida de unos 11 M€."),
+                     STEP("Mejora de calidad", "Si los pedidos de las flotas tuvieran la tasa de reclamaciones de los de empleados (Anexo 1), "
+                          "las reclamaciones bajarían la diferencia por 1.000 pedidos multiplicada por los pedidos de las flotas.",
+                          calc=["menos reclamaciones = 5.700.000 × (7,4 − 3,1) / 1.000 = 24.510 al año"]),
+                 ))),
         dict(pts=1.0, topic="Propósito y valores",
              stem="El propósito de Recadia promete entregas «de forma justa para todos los que lo hacen posible». ¿Es coherente con la forma "
                   "en que Recadia gestiona a sus repartidores y con su estrategia? ¿Qué lo haría creíble?",
@@ -979,7 +1207,7 @@ N09 = dict(
                   "relacionada: el valor debe venir de recursos compartidos (club de fidelización, compras, distribución, know-how).",
                   "<b>Contraestacionalidad.</b> Plazuela está llena al 79% en noviembre–febrero, cuando los hoteles peninsulares de Orvalia "
                   "están al 48%, y al 66% en julio–agosto, cuando Orvalia está al 92%. Juntas: ingresos de 575 M€, EBITDA de 136 M€; Plazuela "
-                  "sería 165 / 575 = 28,7% de los ingresos, ganados sobre todo en los meses vacíos de Orvalia.",
+                  "sería el 28,7% de los ingresos, ganados sobre todo en los meses vacíos de Orvalia.",
                   "<b>Clientes y canales.</b> 1,2 millones de socios del Club, el 40% de ellos en las ciudades donde opera Plazuela. Plazuela "
                   "vende el 40% en directo frente al 25% de Orvalia, y las dos pagan mucho a las OTA (40% y 55% de las noches de habitación), "
                   "así que pasar reservas al canal directo ahorra comisiones.",
@@ -992,7 +1220,16 @@ N09 = dict(
                   "operación se comporta como una diversificación no relacionada, en la que el valor solo viene de las capacidades de gestión "
                   "de la matriz, y Orvalia no tiene ninguna en ciudades (consejero independiente)."],
                  "La lógica estratégica es real (estacionalidad, Club, canales), pero descansa en sinergias de ingresos entre dos formas "
-                 "distintas de vender una habitación. Con eso hay que contrastar el precio.")),
+                 "distintas de vender una habitación. Con eso hay que contrastar el precio.",
+                 work=WORK(
+                     STEP("Tamaño del grupo conjunto", "Se suman los ingresos y el EBITDA de Orvalia y Plazuela del Anexo 1, y se ve qué parte "
+                          "del grupo sería Plazuela.",
+                          f="peso de Plazuela = ingresos de Plazuela ÷ ingresos conjuntos",
+                          calc=["ingresos = 410 + 165 = 575 M€",
+                                "EBITDA   = 98 + 38 = 136 M€",
+                                "peso     = 165 / 575 = 28,7%"],
+                          r="Plazuela sería el 28,7% de los ingresos conjuntos."),
+                 ))),
         dict(pts=2.0, topic="Sinergias, prima y VAN",
              stem="Clasifica las sinergias del Anexo 2 (de costes, de ingresos, otras). Calcula la prima de adquisición y el valor actual "
                   "neto de las sinergias (después de impuestos, renta perpetua al 10%, con el calendario y los costes de integración). Repite "
@@ -1004,37 +1241,110 @@ N09 = dict(
                   "2,5 M€. De ingresos: estancias urbanas del Club, eventos de invierno y viajes de incentivo (6,0 M€). Otras, que no están en "
                   "las cifras: flujos de caja más estables a lo largo del año, diversificación, talento, tecnología y una "
                   "marca más joven.",
-                  "<b>Prima de adquisición.</b> 530 − 430 = 100 M€, es decir, 100 / 430 = 23,3% sobre el valor independiente.",
-                  "<b>Sinergias después de impuestos.</b> Costes 10,0 × 75% = 7,5 M€ al año; ingresos 6,0 × 75% = 4,5 M€ al año. Como rentas "
-                  "perpetuas al 10%: 7,5 / 0,10 = 75 M€ y 4,5 / 0,10 = 45 M€, 120 M€ en total.",
-                  "<b>Calendario.</b> En el año 1 Orvalia pierde la mitad de las sinergias de costes (3,75) y todas las de ingresos (4,5): "
-                  "8,25, que hoy valen 8,25 / 1,10 = 7,5 M€.",
-                  "<b>VAN de las sinergias.</b> 120 − 7,5 − 20 (integración) = 92,5 M€. Frente a una prima de 100 M€, la operación destruye "
-                  "100 − 92,5 = 7,5 M€ de valor aunque se consigan todas las sinergias.",
-                  "<b>Con un recorte del 50% en las sinergias de ingresos</b> (prudente, porque son las menos seguras): ingresos 2,25 al año → "
-                  "22,5 M€; lo que se pierde en el año 1, 3,75 + 2,25 = 6,0 → 6,0 / 1,10 = 5,5 M€; VAN = 75 + 22,5 − 5,5 − 20 = 72,0 M€. La "
-                  "operación destruye unos 28 M€.",
-                  "<b>Precio máximo (de abandono).</b> Valor independiente + VAN de las sinergias: 430 + 92,5 = 522,5 M€ si todo sale bien; "
-                  "430 + 72,0 = 502 M€ en el caso prudente. Solo con las sinergias de costes: 75 − 3,75 / 1,10 − 20 = 51,6 M€, así que "
-                  "481,6 M€."],
+                  "<b>Prima de adquisición.</b> 100 M€, un 23,3% sobre el valor independiente.",
+                  "<b>Calendario.</b> En el año 1 Orvalia pierde la mitad de las sinergias de costes y todas las de ingresos; ese déficit se "
+                  "descuenta un año y se resta de la renta perpetua.",
+                  "<b>VAN de las sinergias.</b> 92,5 M€ tras los costes de integración. Frente a una prima de 100 M€, la operación destruye "
+                  "7,5 M€ de valor aunque se consigan todas las sinergias.",
+                  "<b>Con un recorte del 50% en las sinergias de ingresos</b> (prudente, porque son las menos seguras): el VAN baja a "
+                  "72,0 M€ y la operación destruye unos 28 M€.",
+                  "<b>Precio máximo (de abandono).</b> Valor independiente + VAN de las sinergias: 522,5 M€ si todo sale bien, 502 M€ en el "
+                  "caso prudente y 481,6 M€ solo con las sinergias de costes."],
                  "A 530 M€ la prima no está justificada: paga al vendedor más de lo que valen las sinergias incluso en el mejor caso. Ofrecer "
-                 "unos 480 M€ (solo sinergias de costes) y retirarse por encima de 500 M€.")),
+                 "unos 480 M€ (solo sinergias de costes) y retirarse por encima de 500 M€.",
+                 work=WORK(
+                     STEP("Prima de adquisición", "La prima es lo que el precio pedido del Anexo 2 paga por encima del valor independiente de "
+                          "Plazuela.",
+                          f=["prima = precio pedido − valor independiente",
+                             "prima % = prima ÷ valor independiente"],
+                          calc=["prima   = 530 − 430 = 100 M€",
+                                "prima % = 100 / 430 = 23,3%"],
+                          r="Orvalia pagaría 100 M€, un 23,3%, por encima del valor independiente."),
+                     STEP("Sinergias después de impuestos, como rentas perpetuas", "El Anexo 2 da el EBITDA en régimen de las sinergias; el "
+                          "impuesto del 25% deja la caja anual, y una renta perpetua sin crecimiento la convierte en un valor de hoy.",
+                          f=["sinergia después de impuestos = EBITDA en régimen × (1 − tipo impositivo)",
+                             "valor de una renta perpetua = importe anual ÷ tasa de descuento"],
+                          calc=["costes     = 10,0 × (1 − 25%) = 7,5 M€ al año",
+                                "ingresos   = 6,0 × (1 − 25%) = 4,5 M€ al año",
+                                "",
+                                "valor costes    = 7,5 / 0,10 = 75 M€",
+                                "valor ingresos  = 4,5 / 0,10 = 45 M€",
+                                "valor total     = 75 + 45 = 120 M€"]),
+                     STEP("Calendario del año 1", "En el año 1 llega solo la mitad de las sinergias de costes y ninguna de ingresos; la renta "
+                          "perpetua suponía el importe completo desde el año 1, así que la caja que falta se descuenta un año y se resta.",
+                          f="valor actual del déficit = caja que falta en el año 1 ÷ (1 + tasa de descuento)",
+                          calc=["sinergias de costes que faltan = 7,5 × 50% = 3,75 M€",
+                                "falta en el año 1             = 3,75 + 4,5 = 8,25 M€",
+                                "valor actual del déficit      = 8,25 / 1,10 = 7,5 M€"]),
+                     STEP("VAN de las sinergias", "Valor de las sinergias, menos el déficit del año 1, menos los 20 M€ de costes de "
+                          "integración pagados al cierre.",
+                          f=["VAN = valor de las sinergias − valor actual del déficit − costes de integración",
+                             "valor creado o destruido = VAN − prima"],
+                          calc=["VAN       = 120 − 7,5 − 20 = 92,5 M€",
+                                "resultado = 92,5 − 100 = −7,5 M€"],
+                          r="VAN de 92,5 M€ frente a una prima de 100 M€: 7,5 M€ de valor destruido aunque se consigan todas las sinergias."),
+                     STEP("Con un recorte del 50% en las sinergias de ingresos", "Las sinergias de ingresos son las menos seguras, así que se "
+                          "reducen a la mitad: cambian la renta perpetua y el déficit del año 1.",
+                          calc=["ingresos al año    = 4,5 × 50% = 2,25 M€",
+                                "valor ingresos     = 2,25 / 0,10 = 22,5 M€",
+                                "déficit del año 1  = 3,75 + 2,25 = 6,0 M€",
+                                "valor actual       = 6,0 / 1,10 = 5,5 M€",
+                                "VAN                = 75 + 22,5 − 5,5 − 20 = 72,0 M€",
+                                "resultado          = 72,0 − 100 = −28,0 M€"],
+                          r="VAN de 72,0 M€: la operación destruye unos 28 M€."),
+                     STEP("Precio máximo (de abandono)", "Lo máximo que Orvalia puede pagar sin destruir valor es el valor independiente más el "
+                          "VAN de las sinergias que espera conseguir. El caso cauto cuenta solo las sinergias de costes.",
+                          f="precio máximo = valor independiente + VAN de las sinergias",
+                          calc=["todas las sinergias = 430 + 92,5 = 522,5 M€",
+                                "recorte del 50%     = 430 + 72,0 = 502,0 M€",
+                                "",
+                                "valor actual del déficit = 3,75 / 1,10 = 3,41 M€",
+                                "VAN, solo costes   = 75 − 3,41 − 20 = 51,6 M€",
+                                "precio solo costes = 430 + 51,6 = 481,6 M€"],
+                          r="Precio máximo entre 500 y 522 M€; ofrecer unos 480 M€ solo con las sinergias de costes."),
+                 ))),
         dict(pts=1.0, topic="Múltiplo de valoración y apalancamiento",
              stem="Con los Anexos 1 y 2, calcula el múltiplo EV/EBITDA del precio pedido y del valor independiente y compáralos con las "
                   "operaciones recientes. Después calcula el apalancamiento de Orvalia tras la operación y su margen frente al covenant. ¿Qué "
                   "implica para la oferta?",
              answer=ans(
                  "Dos múltiplos, comparación con el rango del mercado, apalancamiento y margen, implicación.",
-                 ["<b>Múltiplos.</b> Precio pedido 530 / 38 = 13,9x EBITDA; valor independiente 430 / 38 = 11,3x. Operaciones recientes: "
-                  "11,0x–12,5x. El precio pedido está por encima del máximo del rango: 12,5x serían 12,5 × 38 = 475 M€.",
-                  "<b>Apalancamiento tras la operación.</b> Deuda neta 180 + 350 = 530 M€; EBITDA 98 + 38 = 136 M€; 530 / 136 = 3,9x frente a "
+                 ["<b>Múltiplos.</b> El precio pedido es 13,9x EBITDA y el valor independiente 11,3x, frente a 11,0x–12,5x de las "
+                  "operaciones recientes. El precio pedido está por encima del máximo del rango, que valdría 475 M€.",
+                  "<b>Apalancamiento tras la operación.</b> Una deuda neta de 530 M€ sobre un EBITDA de 136 M€ es 3,9x, frente a "
                   "un covenant de 4,0x.",
-                  "<b>Margen.</b> El covenant permite 4,0 × 136 = 544 M€ de deuda neta: solo 14 M€ de margen. Dicho de otro modo, el EBITDA "
-                  "solo podría caer de 136 a 530 / 4,0 = 132,5, una caída de 3,5 M€ o del 2,6%, antes de romper el covenant: un mal verano, "
+                  "<b>Margen.</b> El covenant permite 544 M€ de deuda neta: solo 14 M€ de margen. Dicho de otro modo, el EBITDA "
+                  "solo podría caer 3,5 M€, un 2,6%, antes de romper el covenant: un mal verano, "
                   "como dice la directora financiera."],
                  "A 530 M€ la oferta es cara por múltiplos y peligrosa por deuda. Harían falta un precio más bajo, más capital o una venta con "
                  "arrendamiento posterior de algunos de los cinco hoteles en propiedad de Plazuela para mantener el "
-                 "apalancamiento cerca de 3,5x.")),
+                 "apalancamiento cerca de 3,5x.",
+                 work=WORK(
+                     STEP("Múltiplos EV/EBITDA", "Se divide el precio pedido y el valor independiente del Anexo 2 entre el EBITDA de Plazuela "
+                          "del Anexo 1, y se compara con el 11,0x–12,5x de las operaciones recientes.",
+                          f="EV/EBITDA = valor de empresa ÷ EBITDA",
+                          calc=["precio pedido      = 530 / 38 = 13,9x",
+                                "valor independiente = 430 / 38 = 11,3x",
+                                "máximo del rango   = 12,5 × 38 = 475 M€"],
+                          r="El precio pedido está por encima del máximo del mercado, que daría 475 M€."),
+                     STEP("Apalancamiento tras la operación", "La operación suma 350 M€ de deuda bancaria nueva a la deuda neta de 180 M€ de "
+                          "Orvalia y el EBITDA de Plazuela al de Orvalia.",
+                          f="apalancamiento = deuda neta ÷ EBITDA",
+                          calc=["deuda neta      = 180 + 350 = 530 M€",
+                                "EBITDA          = 98 + 38 = 136 M€",
+                                "apalancamiento  = 530 / 136 = 3,9x"],
+                          r="Apalancamiento de 3,9x frente a un covenant de 4,0x."),
+                     STEP("Margen frente al covenant", "Cuánta deuda más permite el covenant y cuánto puede caer el EBITDA antes de "
+                          "incumplirlo.",
+                          f=["deuda neta máxima = covenant × EBITDA",
+                             "EBITDA mínimo = deuda neta ÷ covenant"],
+                          calc=["deuda neta máxima = 4,0 × 136 = 544 M€",
+                                "margen            = 544 − 530 = 14 M€",
+                                "EBITDA mínimo     = 530 / 4,0 = 132,5 M€",
+                                "caída posible     = 136 − 132,5 = 3,5 M€",
+                                "caída en %        = 3,5 / 136 = 2,6%"],
+                          r="Solo 14 M€ de margen de deuda: el EBITDA puede caer apenas un 2,6% antes de romper el covenant."),
+                 ))),
         dict(pts=1.5, topic="Riesgos de integración",
              stem="Identifica los principales riesgos de integración de la operación (financieros, legales, operativos, culturales y de "
                   "personas, de clientes y marca, de competidores) con evidencias del caso, y propón cómo reducir cada uno en los primeros "
@@ -1077,19 +1387,34 @@ N09 = dict(
                   "reversibilidad y EBITDA por euro invertido. ¿En qué condiciones sería cada una la mejor opción?",
              answer=ans(
                  "Una comparación breve con cifras y, después, la condición en la que gana cada opción.",
-                 ["<b>Adquisición.</b> 550 M€ (530 + 20) por 38 + 16 = 54 M€ de EBITDA en régimen: 550 / 54 = 10,2 veces el EBITDA, en unos "
+                 ["<b>Adquisición.</b> 550 M€ por 54 M€ de EBITDA en régimen (10,2 veces), en unos "
                   "dos años. Control total, reversibilidad baja, el riesgo más alto (precio, deuda, integración).",
-                  "<b>Alianza estratégica.</b> Un contrato comercial a largo plazo: 3,0 − 0,5 = 2,5 M€ al año sin capital, en un año, "
+                  "<b>Alianza estratégica.</b> Un contrato comercial a largo plazo: 2,5 M€ al año sin capital, en un año, "
                   "totalmente reversible, poco control. Pone a prueba casi sin coste el supuesto más arriesgado de la operación: las sinergias "
                   "de ingresos de los socios del Club y de los eventos.",
-                  "<b>Crecimiento orgánico (desarrollo interno).</b> 60 M€ por 12 M€ de EBITDA = 5,0 veces, lo más barato por euro, pero solo "
+                  "<b>Crecimiento orgánico (desarrollo interno).</b> 60 M€ por 12 M€ de EBITDA (5,0 veces), lo más barato por euro, pero solo "
                   "a partir de 2032, y necesita un know-how urbano que Orvalia no tiene; los alquileres la atan durante 15–20 años. Sin "
                   "repartir beneficios ni fusionar culturas, como señala el curso, pero lento.",
                   "<b>Cuándo gana cada una.</b> Adquisición: solo a un precio por debajo del precio máximo (unos 500 M€) y reteniendo al "
                   "equipo de Plazuela. Alianza: cuando el encaje es incierto, como ahora, o el precio es demasiado alto. Orgánico: una vez que "
                   "Orvalia haya aprendido el negocio urbano, por ejemplo tras dos o tres años de alianza."],
                  "Si el precio se queda en 530 M€, el mejor camino es la alianza ahora y el crecimiento orgánico después, abriendo primero en "
-                 "Madrid y Valencia, donde viven muchos socios del Club.")),
+                 "Madrid y Valencia, donde viven muchos socios del Club.",
+                 work=WORK(
+                     STEP("Capital por euro de EBITDA", "Para cada opción, el capital necesario y el EBITDA que añade en régimen (Anexo 2); el "
+                          "cociente muestra lo que cuesta cada euro de EBITDA.",
+                          f="capital por euro de EBITDA = capital necesario ÷ EBITDA añadido",
+                          calc=["capital de la adquisición = 530 + 20 = 550 M€",
+                                "EBITDA de la adquisición  = 38 + 16 = 54 M€",
+                                "cociente adquisición      = 550 / 54 = 10,2x",
+                                "",
+                                "EBITDA de la alianza      = 3,0 − 0,5 = 2,5 M€ al año, sin capital",
+                                "",
+                                "EBITDA orgánico           = 6 × 2,0 = 12 M€",
+                                "cociente orgánico         = 60 / 12 = 5,0x"],
+                          r="El crecimiento orgánico es lo más barato por euro (5,0x) pero llega en 2032; la alianza no necesita capital; la "
+                            "adquisición cuesta 10,2x."),
+                 ))),
         dict(pts=2.0, topic="Pregunta integradora",
              stem="Eres Nuria Sempere. Redacta la recomendación para el consejo antes de la oferta vinculante del 31 de enero de 2027: pujar "
                   "o no, a qué precio máximo y con qué condiciones; cómo financiarías e integrarías Plazuela si Orvalia gana; y qué debería "
@@ -1102,8 +1427,8 @@ N09 = dict(
                   "Orvalia destruiría entre 7,5 y 28 M€.",
                   "<b>Condiciones.</b> Consentimiento de los propietarios de los seis alquileres; retención de Villalba y del equipo de "
                   "revenue durante 36 meses; Plazuela mantiene su marca y sus sistemas.",
-                  "<b>Financiación.</b> A 500 M€ con los mismos 180 M€ de capital, la deuda es de 320 M€: deuda neta 180 + 320 = 500, y "
-                  "500 / 136 = 3,7x, por debajo de 4,0x y con margen para una mala temporada; un sale and leaseback de algunos hoteles en "
+                  "<b>Financiación.</b> A 500 M€ con los mismos 180 M€ de capital, la deuda es de 320 M€ y el apalancamiento de "
+                  "3,7x, por debajo de 4,0x y con margen para una mala temporada; un sale and leaseback de algunos hoteles en "
                   "propiedad daría más margen.",
                   "<b>Integración.</b> Plazuela como división urbana, dirigida por su consejero delegado; integrar compras, servicios "
                   "centrales, el Club y la venta de eventos; una oficina de integración que siga las sinergias cada trimestre. Indicadores: "
@@ -1113,7 +1438,20 @@ N09 = dict(
                   "<b>Plan B si Orvalia pierde o se retira.</b> Una alianza comercial con una cadena urbana (quizá con el nuevo dueño de "
                   "Plazuela) por 2,5 M€ al año sin capital, y un piloto de «Orvalia City» con dos hoteles en alquiler en Madrid y Valencia."],
                  "Pujar hasta 500 M€ y ni un euro más: la lógica estratégica es sólida, pero a 530 M€ Orvalia pagaría al vendedor por "
-                 "sinergias que solo Orvalia puede crear.")),
+                 "sinergias que solo Orvalia puede crear.",
+                 work=WORK(
+                     STEP("Financiación al precio máximo", "A un precio de 500 M€, con los mismos 180 M€ de capital de la sociedad familiar, "
+                          "el resto es deuda bancaria nueva; el apalancamiento es la deuda neta entre el EBITDA conjunto del Anexo 1.",
+                          f=["deuda nueva = precio − capital",
+                             "apalancamiento = (deuda neta de Orvalia + deuda nueva) ÷ EBITDA conjunto"],
+                          calc=["deuda nueva     = 500 − 180 = 320 M€",
+                                "deuda neta      = 180 + 320 = 500 M€",
+                                "apalancamiento  = 500 / 136 = 3,7x"],
+                          r="Apalancamiento de 3,7x, por debajo del covenant de 4,0x."),
+                     STEP("Sinergias de costes del año 1", "El indicador del año 1 es la mitad de las sinergias de costes en régimen del "
+                          "Anexo 2.",
+                          calc=["objetivo del año 1 = 10,0 × 50% = 5,0 M€"]),
+                 ))),
     ],
 )
 
@@ -1221,22 +1559,42 @@ N10 = dict(
              answer=ans(
                  "Una línea por mercado con su tasa de crecimiento y su etapa, la estrategia que pide esa etapa y, después, la conclusión "
                  "sobre la cartera.",
-                 ["<b>Aceite de oliva en España: madurez que se desliza hacia el declive.</b> Consumo de los hogares 345 / 400 − 1 = −13,8% "
-                  "de 2019 a 2026, alrededor del −2,1% al año; la marca blanca sube del 52% al 61% del volumen de los supermercados "
+                 ["<b>Aceite de oliva en España: madurez que se desliza hacia el declive.</b> El consumo de los hogares cae un 13,8% "
+                  "de 2019 a 2026, alrededor del 2,1% al año; la marca blanca sube del 52% al 61% del volumen de los supermercados "
                   "(commoditización); la marca de Valcorza, −4% al año. Estrategia: eficiencia, defender un segmento o nicho rentable, cosechar "
                   "lo que no compensa. En el declive, las opciones del curso son liderazgo, nicho, cosecha o desinversión.",
                   "<b>AOVE de marca en el exterior: crecimiento.</b> Índice de importaciones de EE. UU. 131, alrededor del 3,9% al año; "
                   "exportaciones mundiales de AOVE envasado 140, alrededor del 4,9% al año; exportaciones de Valcorza +14% al año. Estrategia: "
                   "invertir en marca, distribución y suministro trazable para ganar cuota mientras el mercado crece.",
-                  "<b>Cosméticos y nutracéuticos de la aceituna: de la fase emergente al primer crecimiento.</b> De 40 M€ a 110 M€, 110 / 40 = "
-                  "2,75 veces en siete años, alrededor del 15,5% al año, desde una base pequeña. Estrategia: apuestas pequeñas, aprender, "
+                  "<b>Cosméticos y nutracéuticos de la aceituna: de la fase emergente al primer crecimiento.</b> De 40 M€ a 110 M€ "
+                  "en siete años, alrededor del 15,5% al año, desde una base pequeña. Estrategia: apuestas pequeñas, aprender, "
                   "buscar socios; el diseño dominante y el canal aún no están definidos.",
                   "<b>Granel y subproductos: commodity madura</b> (crecimiento del 0%, margen del 9%).",
                   "<b>Cartera.</b> Los negocios nacionales maduros generan la caja (marca en España: 17,3 M€ de beneficio bruto), el negocio "
-                  "en crecimiento gana el mejor margen (exportación, 26%) y la marca blanca es 150 / 310 = 48% de los ingresos, pero solo "
-                  "9,0 / 41,6 = 22% del beneficio bruto."],
+                  "en crecimiento gana el mejor margen (exportación, 26%) y la marca blanca es el 48% de los ingresos, pero solo "
+                  "el 22% del beneficio bruto."],
                  "Usar la caja de la marca española madura para financiar la exportación, tratar la marca blanca como un negocio que cosechar "
-                 "o al que subir el precio, y entrar en cosmética solo con una apuesta pequeña.")),
+                 "o al que subir el precio, y entrar en cosmética solo con una apuesta pequeña.",
+                 work=WORK(
+                     STEP("Crecimiento de los mercados", "En qué punto del ciclo de vida está cada mercado. El consumo de los hogares y el "
+                          "mercado de cosmética salen del Anexo 1 (de 2019 a 2026, siete años); los índices de EE. UU. y del mundo parten de "
+                          "100 en 2019.",
+                          f=["variación = valor 2026 ÷ valor 2019 − 1",
+                             "tasa anual = (valor 2026 ÷ valor 2019) elevado a 1/7, menos 1"],
+                          calc=["consumo en España      = 345 / 400 − 1 = −13,8%",
+                                "   por año            = −2,1%",
+                                "importaciones EE. UU. = 131 / 100 = 1,31; por año +3,9%",
+                                "export. mundiales     = 140 / 100 = 1,40; por año +4,9%",
+                                "cosmética de oliva    = 110 / 40 = 2,75; por año +15,5%"],
+                          r="España es un mercado maduro y a la baja; la exportación y el mercado de EE. UU. crecen; la cosmética es "
+                            "pequeña y crece deprisa."),
+                     STEP("Peso de la marca blanca", "Qué parte de los ingresos y del beneficio bruto de Valcorza viene de la marca blanca "
+                          "(Anexo 2).",
+                          f="peso = marca blanca ÷ total",
+                          calc=["peso en ingresos           = 150 / 310 = 48%",
+                                "peso en beneficio bruto    = 9,0 / 41,6 = 22%"],
+                          r="La marca blanca es casi la mitad de los ingresos, pero una quinta parte del beneficio bruto."),
+                 ))),
         dict(pts=2.0, topic="Integración vertical y costes de transacción",
              stem="Explica el enfoque de costes de transacción de la integración vertical. Úsalo para evaluar las opciones A (comprar la "
                   "finca) y B (contratos a largo plazo): para A calcula el ahorro anual al precio medio de 2019–2026, el plazo de recuperación "
@@ -1250,36 +1608,82 @@ N10 = dict(
                   "costes administrativos internos de hacer ella misma la actividad (Ct &gt; Cadm), algo probable cuando el activo es "
                   "específico, la incertidumbre es alta y las transacciones son frecuentes. Los contratos a largo plazo y las alianzas son "
                   "híbridos intermedios.",
-                  "<b>A: ahorro.</b> Al precio medio (4,4 €/kg) la finca ahorra 4,4 − 3,9 = 0,5 €/kg × 14.000 t = 7,0 M€ al año; plazo de "
-                  "recuperación 52 / 7,0 = 7,4 años. Cubre 14 / 62 = 23% de las necesidades.",
-                  "<b>A: volatilidad.</b> En 2019 (2,4 €/kg) el aceite propio habría costado (2,4 − 3,9) × 14.000 t = 21,0 M€ más que "
-                  "comprarlo; en 2024 (7,9 €/kg) habría ahorrado (7,9 − 3,9) × 14.000 t = 56,0 M€. Y una sequía también golpea a los olivos "
+                  "<b>A: ahorro.</b> Al precio medio la finca ahorra 7,0 M€ al año y se recupera en 7,4 años. Cubre el 23% de las "
+                  "necesidades.",
+                  "<b>A: volatilidad.</b> En 2019 el aceite propio habría costado 21,0 M€ más que "
+                  "comprarlo; en 2024 habría ahorrado 56,0 M€. Y una sequía también golpea a los olivos "
                   "propios de Valcorza (los derechos de agua se redujeron a la mitad en 2023).",
-                  "<b>A: capacidad para asumirla.</b> Deuda neta 40 + 52 = 92 M€ frente a un EBITDA de 17,0 M€ = 5,4x, por encima del 3,5x de "
-                  "los bancos. Además, la agricultura es una capacidad nueva con costes administrativos altos, y unos olivos de 50 años son el "
+                  "<b>A: capacidad para asumirla.</b> La deuda neta sería de 92 M€ frente a un EBITDA de 17,0 M€, es decir, 5,4x, por "
+                  "encima del 3,5x de los bancos. Además, la agricultura es una capacidad nueva con costes administrativos altos, y unos olivos de 50 años son el "
                   "activo más específico y menos reversible que cabe imaginar.",
-                  "<b>B: coste.</b> 25.000 t × 0,10 €/kg = 2,5 M€ de prima de calidad + 1,2 M€ de agrónomos y software = 3,7 M€ al año. Cubre "
-                  "25 / 62 = 40% de las necesidades, sin capital.",
-                  "<b>B: efecto.</b> En 2024 el techo habría ahorrado (7,9 − 5,6) × 25.000 t = 57,5 M€; en 2019 el suelo habría costado "
-                  "(3,2 − 2,4) × 25.000 t = 20,0 M€. En 2019–2026 el techo ahorra 0,6 + 2,3 = 2,9 €/kg y el suelo cuesta 0,8 + 0,6 + 0,1 = "
+                  "<b>B: coste.</b> 3,7 M€ al año (prima de calidad más agrónomos y software). Cubre "
+                  "el 40% de las necesidades, sin capital.",
+                  "<b>B: efecto.</b> En 2024 el techo habría ahorrado 57,5 M€; en 2019 el suelo habría costado "
+                  "20,0 M€. En 2019–2026 el techo ahorra 2,9 €/kg y el suelo cuesta "
                   "1,5 €/kg: un neto de 1,4 €/kg en ocho años, unos 4,4 M€ al año sobre 25.000 t, más o menos lo que cuesta B.",
                   "<b>Qué compra cada opción.</b> Las dos son un seguro frente al riesgo de precio y de suministro, no un motor de beneficios. "
                   "A compra propiedad y rigidez con una deuda que Valcorza no puede soportar; B compra una banda de precios, casi el doble de "
                   "volumen y la trazabilidad que necesita la exportación (el activo específico es el aceite trazable de una sola finca, que un "
                   "contrato híbrido con agrónomos puede asegurar)."],
                  "Elegir B ahora. Volver a A más adelante solo como participación minoritaria o empresa mixta con una almazara "
-                 "cooperativa, nunca con una deuda por encima de 3,5x.")),
+                 "cooperativa, nunca con una deuda por encima de 3,5x.",
+                 work=WORK(
+                     STEP("Opción A: ahorro y recuperación", "Lo que ahorra al año ser dueño de la finca frente a comprar al precio medio de "
+                          "2019–2026 (Anexo 1), cuánto tarda en volver la inversión de 52 M€ y qué parte de las 62.000 t cubre.",
+                          f=["ahorro por kg = precio medio de mercado − coste propio por kg",
+                             "ahorro al año = ahorro por kg × toneladas ÷ 1.000 (€/kg × t = miles de €)",
+                             "plazo de recuperación = inversión ÷ ahorro al año"],
+                          calc=["primeros cuatro años      = 2,4 + 2,6 + 3,1 + 3,6 = 11,7",
+                                "últimos cuatro años       = 6,2 + 7,9 + 5,3 + 4,1 = 23,5",
+                                "precio medio              = (11,7 + 23,5) / 8 = 4,4 €/kg",
+                                "ahorro por kg             = 4,4 − 3,9 = 0,5 €/kg",
+                                "ahorro al año             = 0,5 × 14.000 / 1.000 = 7,0 M€",
+                                "plazo de recuperación     = 52 / 7,0 = 7,4 años",
+                                "parte de las necesidades  = 14 / 62 = 23%"],
+                          r="A ahorra 7,0 M€ al año de media, se recupera en 7,4 años y cubre el 23% de las necesidades."),
+                     STEP("Opción A: año barato y año caro", "La misma comparación con el precio más bajo (2019) y con el máximo (2024): "
+                          "una cifra negativa es un coste de ser dueño.",
+                          f="resultado = (precio de mercado − coste propio) × toneladas ÷ 1.000",
+                          calc=["2019   = (2,4 − 3,9) × 14.000 / 1.000 = −21,0 M€",
+                                "2024   = (7,9 − 3,9) × 14.000 / 1.000 = 56,0 M€"],
+                          r="Ser dueño pierde 21,0 M€ en un año barato y ahorra 56,0 M€ en uno caro: es un seguro, no un ahorro estable."),
+                     STEP("Opción A: capacidad para asumirla", "Deuda neta tras pagar 52 M€ por la finca, sobre el EBITDA, frente al límite "
+                          "de 3,5x de los bancos.",
+                          f="apalancamiento = (deuda neta + inversión) ÷ EBITDA",
+                          calc=["deuda neta         = 40 + 52 = 92 M€",
+                                "apalancamiento     = 92 / 17,0 = 5,4x"],
+                          r="5,4x supera el 3,5x que aceptan los bancos."),
+                     STEP("Opción B: coste anual", "La prima de calidad de 0,10 €/kg sobre 25.000 t, más los 1,2 M€ al año de agrónomos y "
+                          "software de trazabilidad (Anexo 3).",
+                          f="coste = prima × toneladas ÷ 1.000 + agrónomos y software",
+                          calc=["prima                = 0,10 × 25.000 / 1.000 = 2,5 M€",
+                                "coste anual          = 2,5 + 1,2 = 3,7 M€",
+                                "parte de necesidades = 25 / 62 = 40%"],
+                          r="B cuesta 3,7 M€ al año, no necesita capital y cubre el 40% de las necesidades."),
+                     STEP("Opción B: efecto del techo y del suelo", "El techo de 5,6 €/kg protege en los años por encima de él y el suelo de "
+                          "3,2 €/kg cuesta en los años por debajo. Primero los dos años extremos y después todos los años del Anexo 1.",
+                          f=["ahorro del techo = (precio − techo) × toneladas ÷ 1.000",
+                             "coste del suelo = (suelo − precio) × toneladas ÷ 1.000"],
+                          calc=["techo en 2024        = (7,9 − 5,6) × 25.000 / 1.000 = 57,5 M€",
+                                "suelo en 2019        = (3,2 − 2,4) × 25.000 / 1.000 = 20,0 M€",
+                                "techo, todos los años = 0,6 + 2,3 = 2,9 €/kg (2023 y 2024)",
+                                "suelo, todos los años = 0,8 + 0,6 + 0,1 = 1,5 €/kg (2019 a 2021)",
+                                "neto por kg          = 2,9 − 1,5 = 1,4 €/kg en ocho años",
+                                "neto por año         = 1,4 / 8 = 0,175 €/kg",
+                                "en dinero            = 0,175 × 25.000 / 1.000 = 4,4 M€ al año"],
+                          r="El techo y el suelo valen unos 4,4 M€ al año de media, más o menos lo que cuesta B (3,7 M€)."),
+                 ))),
         dict(pts=1.5, topic="Matriz de Ansoff",
              stem="Clasifica las cinco opciones de crecimiento del Anexo 3 en la matriz de Ansoff y ordénalas con cifras (beneficio bruto "
                   "añadido al año y por euro invertido). ¿A qué dos darías prioridad y por qué?",
              answer=ans(
                  "Clasifica cada opción, calcula el beneficio bruto y el beneficio bruto por euro, ordena y elige dos.",
-                 ["<b>G0, penetración en el mercado:</b> mismo producto, mismo mercado. 55 × 5% = 2,75 M€ de beneficio bruto sin inversión, "
+                 ["<b>G0, penetración en el mercado:</b> mismo producto, mismo mercado. 2,75 M€ de beneficio bruto sin inversión, "
                   "pero con un margen del 5%, revisión trimestral del precio (el problema de 2024) y más dependencia de los supermercados.",
-                  "<b>G1, desarrollo de mercados:</b> mismo producto, mercado nuevo. 40 × 26% = 10,4 M€ al año por 9 M€: 10,4 / 9 = 1,16 € de "
+                  "<b>G1, desarrollo de mercados:</b> mismo producto, mercado nuevo. 10,4 M€ al año por 9 M€: 1,16 € de "
                   "beneficio bruto al año por euro invertido.",
-                  "<b>G2, desarrollo de productos:</b> nuevos formatos, mismo mercado. 12 × 22% = 2,64 M€ por 3 M€: 0,88 € por euro.",
-                  "<b>G3, diversificación relacionada:</b> producto nuevo, mercado nuevo (farmacias). 10 × 45% = 4,5 M€ por 6 M€: 0,75 € por "
+                  "<b>G2, desarrollo de productos:</b> nuevos formatos, mismo mercado. 2,64 M€ por 3 M€: 0,88 € por euro.",
+                  "<b>G3, diversificación relacionada:</b> producto nuevo, mercado nuevo (farmacias). 4,5 M€ por 6 M€: 0,75 € por "
                   "euro.",
                   "<b>G4, diversificación no relacionada:</b> 2,4 M€ de caja por 28 M€: 0,09 € por euro, alrededor de una décima parte que "
                   "las demás.",
@@ -1287,7 +1691,20 @@ N10 = dict(
                   "el mayor riesgo por euro de beneficio bruto."],
                  "Priorizar G1 (un mercado en crecimiento, la mayor rentabilidad, y aprovecha la marca y el suministro trazable de la opción "
                  "B) y G2 (barata, defiende la marca española madura a través de los canales actuales). Dejar G3 como piloto posterior; "
-                 "rechazar G4.")),
+                 "rechazar G4.",
+                 work=WORK(
+                     STEP("Beneficio bruto añadido y rentabilidad por euro", "Para cada opción de crecimiento del Anexo 3: los ingresos "
+                          "adicionales en 2029 por su margen bruto y, después, ese beneficio bruto entre la inversión. G0 no necesita "
+                          "inversión y G4 se juzga por su caja, no por el beneficio bruto.",
+                          f=["beneficio bruto añadido = ingresos adicionales × margen bruto",
+                             "rentabilidad por euro = beneficio bruto añadido ÷ inversión"],
+                          calc=["G0   = 55 × 5% = 2,75 M€ (sin inversión)",
+                                "G1   = 40 × 26% = 10,4 M€;  10,4 / 9 = 1,16 por euro",
+                                "G2   = 12 × 22% = 2,64 M€;  2,64 / 3 = 0,88 por euro",
+                                "G3   = 10 × 45% = 4,5 M€;   4,5 / 6 = 0,75 por euro",
+                                "G4   = 2,4 / 28 = 0,09 por euro (caja al año)"],
+                          r="Orden por rentabilidad: G1 (1,16), G2 (0,88), G3 (0,75), G4 (0,09)."),
+                 ))),
         dict(pts=1.0, topic="Diversificación relacionada y no relacionada",
              stem="¿Es la cosmética a base de aceituna una diversificación relacionada y el parque solar una no relacionada? Con los "
                   "conceptos del curso (economías de alcance, recursos compartidos, parenting, poder de mercado), explica si alguna de las "
@@ -1300,11 +1717,19 @@ N10 = dict(
                   "que la sinergia es real pero pequeña; una alianza con un laboratorio cosmético la capturaría con menos riesgo.",
                   "<b>Parque solar: no relacionada.</b> No comparte nada con el aceite: ni clientes, ni canales, ni habilidades, ni poder de "
                   "mercado. En la diversificación no relacionada el valor solo puede venir de la matriz (parenting, reestructuración, gestión "
-                  "de la cartera), y Valcorza no sabe de energía. Además consume 28 M€: deuda neta 40 + 28 = 68 M€, 68 / 17,0 = 4,0x, por "
+                  "de la cartera), y Valcorza no sabe de energía. Además consume 28 M€, lo que llevaría la deuda neta a 68 M€, 4,0x el EBITDA, por "
                   "encima del 3,5x de los bancos.",
                   "<b>Conclusión.</b> 1 + 1 &gt; 2 es posible, modestamente, con la cosmética; con la solar, 1 + 1 = 2 en el mejor caso, y la "
                   "familia puede invertir en ella desde su propio holding sin cargar a la empresa."],
-                 "Mantener la empresa centrada en el aceite de oliva; si la familia lo desea, que invierta en solar fuera de ella.")),
+                 "Mantener la empresa centrada en el aceite de oliva; si la familia lo desea, que invierta en solar fuera de ella.",
+                 work=WORK(
+                     STEP("Deuda tras el parque solar", "Deuda neta si la empresa paga los 28 M€ del parque solar, sobre el EBITDA, frente "
+                          "al límite de 3,5x de los bancos (Anexo 2).",
+                          f="apalancamiento = (deuda neta + inversión) ÷ EBITDA",
+                          calc=["deuda neta       = 40 + 28 = 68 M€",
+                                "apalancamiento   = 68 / 17,0 = 4,0x"],
+                          r="4,0x supera el 3,5x que aceptan los bancos."),
+                 ))),
         dict(pts=0.5, topic="Teoría: costes de transacción",
              stem="Desde la perspectiva de los costes de transacción, una empresa debe integrar verticalmente una actividad cuando:",
              opts=[("la actividad forma parte de su cadena de valor.", False),
@@ -1322,14 +1747,14 @@ N10 = dict(
              answer=ans(
                  "Por negocio: la estrategia que necesita y si Valcorza tiene la ventaja para jugarla; después, la prueba de atrapado a "
                  "mitad de camino.",
-                 ["<b>Marca blanca: necesita liderazgo en costes.</b> Ingreso por kg 150 / 34 = 4,41 € frente a un precio a granel de 4,1 € "
+                 ["<b>Marca blanca: necesita liderazgo en costes.</b> Ingreso por kg de 4,41 € frente a un precio a granel de 4,1 € "
                   "en 2026: unos 0,3 €/kg para cubrir envasado, logística y beneficio. Valcorza no tiene ventaja en costes en el aceite "
                   "(compras spot) y se enfrenta a dos compradores muy poderosos (la marca blanca es el 61% del volumen de los supermercados). "
                   "Margen del 6%: acepta los precios que le imponen.",
-                  "<b>Marca en España: diferenciación.</b> 96 M€ / 16 = 6,0 €/kg, margen del 18%, pero volumen −4% al año en un mercado "
+                  "<b>Marca en España: diferenciación.</b> 6,0 €/kg, margen del 18%, pero volumen −4% al año en un mercado "
                   "maduro.",
-                  "<b>Exportación: diferenciación con enfoque</b> en AOVE premium trazable: 56 M€ / 8 = 7,0 €/kg, margen del 26%, +14% al "
-                  "año. El 18% de los ingresos (56 / 310), pero el 35% del beneficio bruto (14,6 / 41,6).",
+                  "<b>Exportación: diferenciación con enfoque</b> en AOVE premium trazable: 7,0 €/kg, margen del 26%, +14% al "
+                  "año. El 18% de los ingresos, pero el 35% del beneficio bruto.",
                   "<b>Granel: commodity</b>, sin más estrategia que vender a precio de mercado.",
                   "<b>Atrapado a mitad de camino.</b> Sí, el riesgo es real: el 55% del volumen es un negocio de costes "
                   "en el que Valcorza no tiene ventaja en costes, gestionado en la misma planta y con las mismas compras spot que una marca "
@@ -1337,7 +1762,26 @@ N10 = dict(
                   "mostró quién carga con el riesgo de precio."],
                  "Hacer de la diferenciación la estrategia: aceite premium y trazable para la marca y la exportación. Mantener la marca "
                  "blanca solo con precios indexados al precio en origen, como volumen para llenar la planta, y dejar que baje por debajo del "
-                 "45% del volumen.")),
+                 "45% del volumen.",
+                 work=WORK(
+                     STEP("Ingreso por kilo de cada negocio", "El precio medio de venta de cada negocio, para ver cuál es una commodity y "
+                          "cuál gana una prima (Anexo 2; ingresos en M€ entre volumen en miles de t dan €/kg).",
+                          f="ingreso por kg = ingresos ÷ volumen",
+                          calc=["marca blanca        = 150 / 34 = 4,41 €/kg",
+                                "marca en España     = 96 / 16 = 6,0 €/kg",
+                                "exportación de marca = 56 / 8 = 7,0 €/kg"],
+                          r="La exportación se vende a 7,0 €/kg y la marca blanca a 4,41 €/kg, apenas por encima del precio a granel."),
+                     STEP("Marca blanca frente al precio a granel", "Lo que queda por kilo tras pagar el precio a granel de 2026, 4,1 €/kg.",
+                          f="margen por kg = ingreso por kg − precio a granel",
+                          calc=["marca blanca   = 4,41 − 4,1 = 0,31 €/kg"],
+                          r="Unos 0,3 €/kg para cubrir envasado, logística y beneficio."),
+                     STEP("Peso de la exportación", "La parte de los ingresos y del beneficio bruto que viene de la exportación de marca "
+                          "(Anexo 2).",
+                          f="peso = exportación ÷ total",
+                          calc=["peso en ingresos           = 56 / 310 = 18%",
+                                "peso en beneficio bruto    = 14,6 / 41,6 = 35%"],
+                          r="La exportación es el 18% de los ingresos, pero el 35% del beneficio bruto."),
+                 ))),
         dict(pts=2.0, topic="Pregunta integradora",
              stem="Eres Inés Valcorza. Redacta el plan para el consejo familiar: estrategia de suministro, prioridades de crecimiento con las "
                   "cifras, qué hacer con la marca blanca, el efecto sobre la deuda y los indicadores que seguirás durante tres años.",
@@ -1348,20 +1792,43 @@ N10 = dict(
                   "aceite trazable para la exportación. Sin compra de la finca: llevaría la deuda a 5,4x. Para responder al deseo de tener "
                   "olivos, ofrecer más adelante una participación minoritaria en una almazara cooperativa o el arrendamiento de una finca "
                   "pequeña, dentro del límite de deuda.",
-                  "<b>Crecimiento: G1 + G2.</b> 12 M€ por 10,4 M€ + 2,64 M€ = 13,04 M€ de beneficio bruto adicional al año en 2029; "
+                  "<b>Crecimiento: G1 + G2.</b> 12 M€ por 13,04 M€ de beneficio bruto adicional al año en 2029; "
                   "exportación de 56 M€ a 96 M€. G3 como piloto con un laboratorio cosmético, sin inversión hasta que demuestre su valor. Nada "
                   "de G4 dentro de la empresa.",
-                  "<b>Comprobación de la deuda.</b> En un año de precios tranquilos, los 3,7 M€ de B reducen el EBITDA a 17,0 − 3,7 = "
-                  "13,3 M€. Gastar los 12 M€ de golpe daría (40 + 12) / 13,3 = 3,9x, por encima de 3,5x; así que hay que escalonarlo: los "
-                  "3 M€ de G2 y los primeros 3 M€ de G1 en 2027 dan (40 + 6) / 13,3 = 3,5x, en el límite, y los siguientes tramos de G1 se "
-                  "pagan con el nuevo beneficio bruto. Sin el coste de B, 52 / 17,0 = 3,1x.",
+                  "<b>Comprobación de la deuda.</b> En un año de precios tranquilos, los 3,7 M€ de B reducen el EBITDA a "
+                  "13,3 M€. Gastar los 12 M€ de golpe daría 3,9x, por encima de 3,5x; así que hay que escalonarlo: los "
+                  "3 M€ de G2 y los primeros 3 M€ de G1 en 2027 dan 3,5x, en el límite, y los siguientes tramos de G1 se "
+                  "pagan con el nuevo beneficio bruto. Sin el coste de B, los mismos 12 M€ darían 3,1x.",
                   "<b>Marca blanca.</b> Solo contratos con precios indexados al precio en origen; no pujar por G0 con precios trimestrales; "
                   "reducirla del 55% a menos del 45% del volumen a medida que crece la exportación.",
-                  "<b>Indicadores 2027–2029.</b> Peso del aceite comprado en el mercado spot (85% → 85% − 40% = 45%); margen bruto (13,4% → "
+                  "<b>Indicadores 2027–2029.</b> Peso del aceite comprado en el mercado spot (85% → 45%); margen bruto (13,4% → "
                   "16%); ingresos de exportación (56 M€ → 96 M€); peso del beneficio bruto de los negocios en crecimiento (35% → 45%); deuda "
                   "neta / EBITDA (≤ 3,5x)."],
                  "Asegurar el aceite por contrato, crecer fuera con la marca, reducir el negocio de commodity y mantener las ambiciones de la "
-                 "familia dentro de la deuda que aceptan los bancos.")),
+                 "familia dentro de la deuda que aceptan los bancos.",
+                 work=WORK(
+                     STEP("Crecimiento de G1 y G2", "La inversión, el beneficio bruto adicional y la exportación en 2029 si salen las dos "
+                          "opciones (Anexo 3; los beneficios brutos son los calculados en la pregunta de Ansoff).",
+                          calc=["inversión              = 9 + 3 = 12 M€",
+                                "beneficio bruto extra  = 10,4 + 2,64 = 13,04 M€ al año",
+                                "exportación en 2029    = 56 + 40 = 96 M€"],
+                          r="12 M€ compran 13,04 M€ de beneficio bruto adicional al año y llevan la exportación de 56 M€ a 96 M€."),
+                     STEP("Comprobación de la deuda", "Deuda neta sobre EBITDA tras el coste de la opción B, con toda la inversión de golpe y "
+                          "después escalonada, frente al límite de 3,5x de los bancos. En un año de precios tranquilos, los 3,7 M€ al año de B "
+                          "reducen el EBITDA.",
+                          f=["EBITDA tras B = EBITDA − coste de B",
+                             "apalancamiento = (deuda neta + inversión) ÷ EBITDA"],
+                          calc=["EBITDA tras B           = 17,0 − 3,7 = 13,3 M€",
+                                "12 M€ de golpe en 2027  = (40 + 12) / 13,3 = 3,9x",
+                                "escalonado, G2 más G1   = 3 + 3 = 6 M€",
+                                "apal. escalonado        = (40 + 6) / 13,3 = 3,5x",
+                                "sin el coste de B       = (40 + 12) / 17,0 = 3,1x"],
+                          r="De golpe da 3,9x, por encima del límite; escalonado, 3,5x, en el límite."),
+                     STEP("Compras en el mercado spot tras la opción B", "Parte del aceite que sigue comprándose en el mercado spot cuando B "
+                          "cubre el 40% de las necesidades.",
+                          calc=["peso del spot   = 85% − 40% = 45%"],
+                          r="Las compras spot bajan del 85% al 45%."),
+                 ))),
     ],
 )
 
@@ -1498,8 +1965,8 @@ N11 = dict(
              answer=ans(
                  "Una línea por S con evidencias; agrupa las duras y las blandas; elige y justifica el eslabón más débil.",
                  ["<b>Estrategia.</b> Un objetivo de volumen (25% de las primas en 2027) sin decir qué tipo de aseguradora quiere ser Alcotán "
-                  "en la región; tres modelos distintos a la vez (adquisición, bancaseguros, hub). Resultado: 330 / (2.060 + 330) = 13,8% de "
-                  "las primas frente a 420 / (2.050 + 420) = 17,0% previsto, y pérdidas en los tres países.",
+                  "en la región; tres modelos distintos a la vez (adquisición, bancaseguros, hub). Resultado: el 13,8% de "
+                  "las primas viene de Latinoamérica frente al 17,0% previsto, y hay pérdidas en los tres países.",
                   "<b>Estructura.</b> Funcional y centralizada; un departamento de seis personas bajo el director financiero, sin autoridad "
                   "sobre las funciones que deciden; los productos tardan 7–8 meses frente a 3 en España.",
                   "<b>Sistemas.</b> Bonus ligados en un 70% al crecimiento de las primas; ningún indicador de ratio combinado, capital ni "
@@ -1516,10 +1983,28 @@ N11 = dict(
                   "<b>Duras y blandas.</b> Duras: estrategia, estructura, sistemas. Blandas: valores compartidos, estilo, personal, "
                   "habilidades.",
                   "<b>Eslabón más débil: los sistemas.</b> El bonus basado en primas explica los dos grandes fracasos: Colombia llegó al "
-                  "238 / 220 = 108% del plan bajando precios y acabó con un ratio combinado del 109%; Perú empujó el seguro de vida vinculado y "
-                  "obtuvo un 31% de anulaciones y 9,8 reclamaciones por 10.000 pólizas, 9,8 / 1,2 = unas 8 veces España."],
+                  "108% del plan bajando precios y acabó con un ratio combinado del 109%; Perú empujó el seguro de vida vinculado y "
+                  "obtuvo un 31% de anulaciones y 9,8 reclamaciones por 10.000 pólizas, unas 8 veces España."],
                  "Cambiar primero el sistema de control (mueve el comportamiento), después la estructura (marca la velocidad) y luego el "
-                 "personal y las habilidades.")),
+                 "personal y las habilidades.",
+                 work=WORK(
+                     STEP("Peso de Latinoamérica en las primas", "Las primas reales de los tres países frente al plan, como parte del total "
+                          "del grupo con España (Anexo 1, 2026).",
+                          f="peso de Latinoamérica = primas de Latinoamérica ÷ (España + Latinoamérica)",
+                          calc=["Latinoamérica real   = 238 + 74 + 18 = 330 M€",
+                                "peso real            = 330 / (2.060 + 330) = 13,8%",
+                                "Latinoamérica plan   = 220 + 160 + 40 = 420 M€",
+                                "peso previsto        = 420 / (2.050 + 420) = 17,0%"],
+                          r="Latinoamérica es el 13,8% de las primas frente al 17,0% del plan."),
+                     STEP("Colombia frente a su plan de primas", "Cuánto superó Colombia el objetivo de volumen que premiaba el bonus.",
+                          f="cumplimiento = primas reales ÷ primas del plan",
+                          calc=["Colombia   = 238 / 220 = 108%"],
+                          r="El 108% del plan, logrado bajando precios, con un ratio combinado del 109%."),
+                     STEP("Reclamaciones de Perú frente a España", "Reclamaciones ante el supervisor por 10.000 pólizas, Perú entre España.",
+                          f="proporción = reclamaciones de Perú ÷ reclamaciones de España",
+                          calc=["Perú / España   = 9,8 / 1,2 = 8,2 veces"],
+                          r="Perú tiene unas 8 veces las reclamaciones de España."),
+                 ))),
         dict(pts=1.5, topic="La estructura sigue a la estrategia",
              stem="Explica la idea de que la estructura sigue a la estrategia y la secuencia típica de estructuras a medida que una empresa "
                   "crece y sale al exterior. ¿Es coherente la estructura de Alcotán con su estrategia internacional? Propón la estructura que "
@@ -1553,20 +2038,50 @@ N11 = dict(
                  "El tipo actual, las cifras, el tipo que debería ser cada unidad, los comportamientos disfuncionales.",
                  ["<b>Hoy: centros de ingresos.</b> Los países se juzgan por las primas (70% del bonus), no por los costes, los siniestros ni "
                   "el capital.",
-                  "<b>Resultado técnico</b> = primas × (100% − ratio combinado): Colombia 238 × −9% = −21,4 M€; Perú 74 × −7% = −5,2 M€; "
-                  "Panamá 18 × −3% = −0,5 M€; Latinoamérica −27,1 M€, frente a +123,6 M€ en España (2.060 × 6%).",
-                  "<b>Rentabilidad sobre el capital invertido</b> (resultado técnico / capital): Colombia −21,4 / 270 = −7,9%; Perú "
-                  "−5,2 / 75 = −6,9%; Panamá −0,5 / 12 = alrededor del −4%; región −27,1 / 357 = −7,6%.",
+                  "<b>Resultado técnico</b> (primas × (100% − ratio combinado)): Colombia −21,4 M€, Perú −5,2 M€, Panamá −0,5 M€; "
+                  "Latinoamérica −27,1 M€, frente a +123,6 M€ en España.",
+                  "<b>Rentabilidad sobre el capital invertido</b> (resultado técnico / capital): Colombia −7,9%, Perú −6,9%, Panamá "
+                  "alrededor del −4%; región −7,6%.",
                   "<b>Qué deberían ser.</b> Colombia y Perú: centros de inversión, juzgados por la rentabilidad del capital que consumen, "
                   "porque el capital es el recurso escaso de una mutua. Panamá: un centro de beneficios.",
                   "<b>Comportamientos contrarios a la estrategia.</b> Colombia bajó los precios un 12% para llegar al 108% del plan de primas "
                   "y perdió 21,4 M€. Perú dejó que el banco empujara el seguro de vida vinculado: 31% de anulaciones, 9,8 reclamaciones por "
                   "10.000 pólizas y una investigación del supervisor. Nadie respondía del capital («el capital es problema de Madrid»). El "
                   "curso lo llama una medida inadecuada: fácil de contar, comportamiento equivocado.",
-                  "<b>La petición del banco.</b> Una comisión del 35% añade 7 puntos de gastos: 66% + 7% = 73%, ratio combinado 41% + 73% = "
-                  "114%, una pérdida técnica de 74 × −14% = −10,4 M€ al año con las primas actuales."],
+                  "<b>La petición del banco.</b> Una comisión del 35% añade 7 puntos de gastos, lo que lleva el ratio combinado de Perú al "
+                  "114% y su pérdida técnica a 10,4 M€ al año con las primas actuales."],
                  "Convertir los países en centros de inversión con objetivos de ratio combinado y de rentabilidad sobre el capital, más "
-                 "indicadores de conducta, y limitar el peso del crecimiento de las primas en los bonus.")),
+                 "indicadores de conducta, y limitar el peso del crecimiento de las primas en los bonus.",
+                 work=WORK(
+                     STEP("Resultado técnico por país", "Lo que gana cada país con el seguro antes de los ingresos financieros (Anexo 1, "
+                          "2026): las primas por la diferencia entre 100% y el ratio combinado.",
+                          f="resultado técnico = primas × (100% − ratio combinado)",
+                          calc=["España         = 2.060 × (100% − 94%)  = 123,6 M€",
+                                "Colombia       = 238 × (100% − 109%)   = −21,4 M€",
+                                "Perú           = 74 × (100% − 107%)    = −5,2 M€",
+                                "Panamá         = 18 × (100% − 103%)    = −0,5 M€",
+                                "Latinoamérica  = −21,4 − 5,2 − 0,5     = −27,1 M€"],
+                          r="Latinoamérica pierde 27,1 M€ al año frente a un beneficio de 123,6 M€ en España."),
+                     STEP("Rentabilidad sobre el capital invertido", "El resultado técnico entre el capital puesto en cada país (Anexo 1), "
+                          "porque el capital es el recurso escaso de una mutua.",
+                          f=["rentabilidad sobre el capital = resultado técnico ÷ capital invertido",
+                             "capital invertido = compra + inyección, o pago de acceso + capital"],
+                          calc=["capital de la región = 270 + 75 + 12 = 357 M€",
+                                "Colombia            = −21,4 / 270 = −7,9%",
+                                "Perú                = −5,2 / 75 = −6,9%",
+                                "Panamá              = −0,5 / 12 = −4,2%",
+                                "región              = −27,1 / 357 = −7,6%"],
+                          r="Todos los países destruyen capital: −7,9%, −6,9% y −4,2%, y −7,6% para la región."),
+                     STEP("Efecto de la comisión del 35% del banco", "Perú paga hoy el 28% de las primas como comisión; con el 35% el "
+                          "ratio de gastos sube la diferencia y, con él, el ratio combinado y la pérdida.",
+                          f=["nuevo ratio de gastos = ratio de gastos + (35% − 28%)",
+                             "nuevo ratio combinado = siniestralidad + nuevo ratio de gastos"],
+                          calc=["gastos añadidos      = 35% − 28% = 7%",
+                                "ratio de gastos      = 66% + 7% = 73%",
+                                "ratio combinado      = 41% + 73% = 114%",
+                                "pérdida técnica      = 74 × (100% − 114%) = −10,4 M€"],
+                          r="Perú perdería 10,4 M€ al año con las primas actuales."),
+                 ))),
         dict(pts=0.5, topic="Teoría: centros de responsabilidad",
              stem="Una unidad cuyo responsable se evalúa por la rentabilidad obtenida sobre el capital que tiene asignado es un:",
              opts=[("centro de costes.", False), ("centro de ingresos.", False), ("centro de beneficios.", False), ("centro de inversión.", True)],
@@ -1628,11 +2143,11 @@ N11 = dict(
              answer=ans(
                  "Opción con cifras, tres decisiones, el nuevo objetivo, los indicadores.",
                  ["<b>Opción: concentrar + relanzar.</b> Vender Tequendal por 190 M€ frente a los 270 M€ invertidos materializa una pérdida "
-                  "de 80 M€, mientras que llevar el ratio combinado de Colombia al 98% convertiría −21,4 M€ en +238 × 2% = +4,8 M€ al año. "
+                  "de 80 M€, mientras que llevar el ratio combinado de Colombia al 98% convertiría −21,4 M€ en +4,8 M€ al año. "
                   "Arreglar Colombia con un equipo local, dirigir la región desde Bogotá e integrar Panamá en ella.",
                   "<b>Respuesta al banco.</b> No al 35%: llevaría el ratio combinado de Perú al 114% y la pérdida a 10,4 M€ al año. Ofrecer el "
                   "28% más un bonus ligado a pocas anulaciones y reclamaciones, y aceptar un acuerdo no exclusivo si hace falta. Si el banco "
-                  "insiste en el 35%, salir: la penalización de 15 M€ equivale a unos 15 / 10,4 = 1,4 años de pérdida.",
+                  "insiste en el 35%, salir: la penalización de 15 M€ equivale a unos 1,4 años de pérdida.",
                   "<b>100 días.</b> (1) Nombrar un director general regional en Bogotá que dependa del consejero delegado, con tarificación "
                   "local dentro de los límites de riesgo del grupo. (2) Nuevos bonus desde 2027: como máximo un 30% por primas, un 40% por "
                   "ratio combinado y rentabilidad sobre el capital, un 30% por clientes y conducta. (3) Perú: parar la venta automática de "
@@ -1643,7 +2158,24 @@ N11 = dict(
                   "<b>Cinco indicadores trimestrales.</b> Ratio combinado por país; rentabilidad sobre el capital por país; anulaciones en el "
                   "primer año y reclamaciones por 10.000 pólizas; meses para lanzar un producto; rotación del personal local."],
                  "Pedir al consejo que juzgue Alcotán América por el beneficio y la conducta, no por el volumen, y que lo revise cada "
-                 "trimestre.")),
+                 "trimestre.",
+                 work=WORK(
+                     STEP("Venta de Tequendal", "La pérdida de vender el 70% de Tequendal a la oferta de la familia, frente al capital que "
+                          "Alcotán puso en Colombia (Anexo 1).",
+                          f="pérdida de la venta = capital invertido − precio de venta",
+                          calc=["pérdida de la venta   = 270 − 190 = 80 M€"],
+                          r="La venta materializa una pérdida de 80 M€."),
+                     STEP("Arreglar Colombia", "Lo que ganaría Colombia si su ratio combinado bajara al 98% con las primas actuales de "
+                          "238 M€.",
+                          f="resultado técnico = primas × (100% − ratio combinado)",
+                          calc=["Colombia al 98%   = 238 × (100% − 98%) = 4,8 M€ al año"],
+                          r="De −21,4 M€ a +4,8 M€ al año."),
+                     STEP("Coste de salir de Perú", "La penalización por rescindir el acuerdo con el banco, en años de la pérdida que tendría "
+                          "Perú con una comisión del 35% (calculada en la pregunta de control: 10,4 M€).",
+                          f="años de pérdida = penalización ÷ pérdida anual",
+                          calc=["penalización en años   = 15 / 10,4 = 1,4 años"],
+                          r="La penalización de 15 M€ equivale a unos 1,4 años de esa pérdida."),
+                 ))),
     ],
 )
 
