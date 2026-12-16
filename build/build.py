@@ -445,12 +445,25 @@ def is_tool(st, u):
 
 
 def tools_tree(units):
-    """The third map: the case tools straight off the root, in the order a case uses them; each opens its slide."""
-    ks = [{"t": fwmap._plain(t["name"]), "g": t["fid"], "a": t["st"]["id"]} for t in tool_list(units)]
-    for i, x in enumerate(ks):
-        if i >= (len(ks) + 1) // 2:
-            x["s"] = "L"
-    return {"t": T("fw_tools_root"), "k": ks, "pc": 1}   # pc: each tool starts folded; its "+" shows the slide (Daniel)
+    """The third map: the case tools in buckets by the kind of analysis they give (tools_sheet.BUCKETS), in the order a case uses
+    them; each tool opens its slide."""
+    tl = tool_list(units)
+    by = {t["fn"]: t for t in tl}
+    put = [f for _, _, fns in tools_sheet.BUCKETS for f in fns]
+    bad = sorted(set(f for f in put if put.count(f) > 1) | set(f for f in by if f not in put))
+    if bad:
+        raise ValueError("tools map: each tool needs exactly one bucket: " + ", ".join(bad))
+    ks = []
+    for es, en, fns in tools_sheet.BUCKETS:
+        kids = [{"t": fwmap._plain(by[f]["name"]), "g": by[f]["fid"], "a": by[f]["st"]["id"]} for f in fns if f in by]
+        if kids:
+            ks.append({"t": es if LANG == "es" else en, "k": kids})
+    # the first buckets on the right, the rest on the left, split where the two sides hold the most even number of tools
+    n = [len(b["k"]) for b in ks]
+    cut = min(range(1, len(ks)), key=lambda c: abs(sum(n[:c]) - sum(n[c:]))) if len(ks) > 1 else 1
+    for b in ks[cut:]:
+        b["s"] = "L"
+    return {"t": T("fw_tools_root"), "k": ks, "pc": 1, "bo": 1}   # pc: each tool starts folded, its "+" shows the slide (Daniel); bo: the buckets start open
 
 
 def summary_html(units):

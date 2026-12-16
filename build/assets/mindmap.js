@@ -33,8 +33,10 @@
     n.i = m.N.length; m.N.push(n); n.d = d; n.p = p; n.col = col[1]; n.pc = col[0]; n.side = side;
     (n.k || []).forEach(function (c, j) { prep(m, c, d + 1, n, d === 0 ? PAL[j % PAL.length] : col, d === 0 ? (c.s === 'L' ? 'L' : 'R') : side); });
   }
-  // a map with pc set (the tools map) starts with every picture folded: its node shows a "+" that unfolds the slide
-  function defaults(m) { m.N.forEach(function (n) { n.zc = !!(m.root.pc && n.d >= 1 && n.g && !(n.k && n.k.length)); n.cl = (n.d >= 1 && !!(n.k && n.k.length)) || n.zc; }); }
+  // a map with pc set (the tools map) starts with every picture folded: its node shows a "+" that unfolds the slide;
+  // a map with bo set (the tools map, its buckets) starts with its first branches open, so every tool's name shows at first look
+  // (bo, not pc: prep() gives every node, the root too, a pc colour)
+  function defaults(m) { m.N.forEach(function (n) { n.zc = !!(m.root.pc && n.d >= 1 && n.g && !(n.k && n.k.length)); n.cl = (n.d >= 1 && !!(n.k && n.k.length) && !(m.root.bo && n.d === 1)) || n.zc; }); }
   function kids(n) { return n.k && n.k.length ? n.k : null; }
 
   // ---- figures borrowed from the theory steps, with their ids renamed so the page keeps unique ids

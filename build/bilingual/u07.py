@@ -683,8 +683,9 @@ def fig_ansoff_frame(L):
     w = W[L]
     s = Svg(640, 300, w["af_desc"])
     s.text(235, 18, w["af_t"], size=11.5, bold=True)
-    s.matrix(110, 32, 250, 200, 2, 2, w["af_cells"], titles=w["af_titles"], tones=[["green", "blue"], ["blue", "orange"]], size=10,
-             xticks=w["af_x"], yticks=w["af_y"])
+    # new markets on top, new products on the right: both grow away from the corner, so diversification is top right
+    s.matrix(110, 32, 250, 200, 2, 2, w["af_cells"][::-1], titles=w["af_titles"][::-1], tones=[["blue", "orange"], ["green", "blue"]],
+             size=10, xticks=w["af_x"], yticks=w["af_y"][::-1])
     s.arrow(112, 266, 358, 266, color="orange", sw=1.3)
     s.text(235, 284, w["af_risk"], size=10, color="orange", italic=True)
     s.text(515, 18, w["gg_t"], size=11.5, bold=True)
@@ -1445,9 +1446,9 @@ W["en"].update(
               ("4. Diversification", "related to today's business or not", 3, "orange")],
     ta_bar=["today", "gap"], ta_target="target", ta_exp="expansion",
     ta_f="growth gap = target − today − (1 + 2 + 3)",
-    ta_desc="Description: the Ansoff matrix, existing or new product across, existing or new market down: 1, market penetration, lowest "
+    ta_desc="Description: the Ansoff matrix, existing or new product across, existing or new market up: 1, market penetration, lowest "
             "risk; 2, product development, and 3, market development, middle risk; 4, diversification, highest risk. Below, the growth "
-            "gap: today plus what cells 1, 2 and 3 add (expansion) falls short of the target; an arrow from cell 4 points at the gap.",
+            "gap: today plus what cells 1, 2 and 3 add (expansion) falls short of the target; an arrow from cell 4, top right, points at the gap.",
     ti_chain_t="Value system", ti_chain=["Suppliers", "The firm", "Distributors", "Customers"],
     ti_back="backward", ti_fwd="forward",
     ti_cost_t="Full cost of each option",
@@ -1485,10 +1486,10 @@ W["es"].update(
               ("4. Diversificación", "relacionada o no con el negocio actual", 3, "orange")],
     ta_bar=["hoy", "brecha"], ta_target="objetivo", ta_exp="expansión",
     ta_f="brecha de crecimiento = objetivo − hoy − (1 + 2 + 3)",
-    ta_desc="Descripción: la matriz de Ansoff, producto existente o nuevo en horizontal y mercado existente o nuevo en vertical: 1, "
+    ta_desc="Descripción: la matriz de Ansoff, producto existente o nuevo en horizontal y mercado existente o nuevo hacia arriba: 1, "
             "penetración en el mercado, el menor riesgo; 2, desarrollo de productos, y 3, desarrollo de mercados, riesgo medio; 4, "
             "diversificación, el mayor riesgo. Debajo, la brecha de crecimiento: hoy más lo que aportan las celdas 1, 2 y 3 (expansión) "
-            "no llega al objetivo; una flecha de la celda 4 apunta a la brecha.",
+            "no llega al objetivo; una flecha de la celda 4, arriba a la derecha, apunta a la brecha.",
     ti_chain_t="Sistema de valor", ti_chain=["Proveedores", "La empresa", "Distribuidores", "Clientes"],
     ti_back="hacia atrás", ti_fwd="hacia delante",
     ti_cost_t="Coste completo de cada opción",
@@ -1545,10 +1546,10 @@ def tool_ansoff(L):
     by, bh = Y0 + MH + AX_FOOT - 4, 26    # the growth gap, under the axes
     s = Svg(640, by + bh + 42 + 3 + 16, w["ta_desc"])
     s.src = w["ta_src"]
-    # market runs down (existing, then new), product across: both arrows point to "new"
+    # market runs up (existing, then new), product across: both arrows point to "new", so new/new (4) is top right
     lo, hi = w["ta_ticks"]
-    matrix_axes(s, X0, Y0, 620, Y0 + MH, w["ta_y"], w["ta_x"], lo, hi, lo, hi, yrev=True)
-    pos = [(X0, Y0), (X0 + cw + g, Y0), (X0, Y0 + ch + g), (X0 + cw + g, Y0 + ch + g)]
+    matrix_axes(s, X0, Y0, 620, Y0 + MH, w["ta_y"], w["ta_x"], lo, hi, lo, hi)
+    pos = [(X0, Y0 + ch + g), (X0 + cw + g, Y0 + ch + g), (X0, Y0), (X0 + cw + g, Y0)]
     for k, ((x, y), (t, d, risk, tone)) in enumerate(zip(pos, w["ta_cells"])):
         _tbox(s, x, y, cw, ch, tone)
         s.text(x + 14, y + 26, t, size=_TS["head"], bold=True, color=tone, anchor="start")
@@ -1578,8 +1579,8 @@ def tool_ansoff(L):
         s.text((a + b) / 2, by + bh / 2, lab, size=_TS["body"], color=tone if tone != "grey" else "fg", bold=tone != "grey",
                valign="middle")
     s.text(620, by - 8, w["ta_target"], size=10, color="muted", anchor="end")
-    c4x = 530
-    s.arrow(c4x, Y0 + 2 * ch + g + 4, c4x, by - 4, color="muted", sw=_TS["arrow"])
+    # cell 4 (top right) to the gap: out of its right side, down the margin, into the gap's right end
+    s.path("M621,%s H632 V%s H621" % (Y0 + ch / 2, by + bh / 2), color="muted", sw=_TS["arrow"], head="end")
     s.path("M284,%s V%s H448 V%s" % (by + bh + 4, by + bh + 9, by + bh + 4), color="muted", sw=1.2)
     s.text(366, by + bh + 22, w["ta_exp"], size=10, color="muted")
     s.text(X0 + 258, by + bh + 42, w["ta_f"], size=_TS["body"], color="fg")

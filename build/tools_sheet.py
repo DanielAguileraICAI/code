@@ -52,12 +52,26 @@ TOOLS = [   # in the order a case analysis uses them: identity, environment, ind
      r"\bmit\b|digital business model|modelo de negocio digital"),
     (7, "ESG", "ESG", "u8-esg", "tool_esg", r"\besg\b|\basg\b"),
     (7, "Economía circular", "Circular economy", "u8-circular", "tool_circular", r"circular"),
+    (1, "Lean Startup", "Lean Startup", "u2-lean", "tool_lean_cycle", r"lean|mvp|producto m[ií]nimo|minimum viable|pivot"),
     (8, "Ciclo de RRHH", "Hire-to-retire model", "u8-hr-cycle", "tool_hire_to_retire",
      r"hire|retire|talento|talent|selecci[oó]n|recruit"),
-    (1, "Lean Startup", "Lean Startup", "u2-lean", "tool_lean_cycle", r"lean|mvp|producto m[ií]nimo|minimum viable|pivot"),
     (10, "Modelo de las 7S", "McKinsey 7S model", "u10-7s", "tool_7s", r"\b7s\b|7 s\b"),
     (10, "Cuadro de mando integral", "Balanced Scorecard", "u10-bsc", "tool_bsc",
      r"balanced scorecard|cuadro de mando|\bcmi\b|\bbsc\b"),
+]
+
+# the tools map groups the tools by the kind of analysis they give, in the order a case uses them; the names are the case map's
+# branches (framework/mega.txt), with the outside and the control branches merged. Every tool sits in exactly one bucket.
+BUCKETS = [
+    ("Propósito y grupos de interés", "Purpose and stakeholders", ["tool_mvv", "tool_stakeholders"]),
+    ("Entorno y sector", "Environment and industry", ["tool_pestel", "tool_five_forces", "tool_diamond"]),
+    ("Dentro de la empresa", "Inside the company", ["tool_value_chain", "tool_vrio", "tool_swot"]),
+    ("Estrategia competitiva", "Competitive strategy", ["tool_generic", "tool_bowman"]),
+    ("Estrategia corporativa", "Corporate strategy", ["tool_bcg", "tool_ge", "tool_adl", "tool_ansoff", "tool_integration", "tool_diversification"]),
+    ("Estrategia internacional", "International strategy", ["tool_intl_matrix"]),
+    ("Modelo de negocio, digital, sostenibilidad", "Business model, digital, sustainability",
+     ["tool_platform", "tool_dbm", "tool_esg", "tool_circular", "tool_lean_cycle"]),
+    ("Implantación y control", "Implementation and control", ["tool_hire_to_retire", "tool_7s", "tool_bsc"]),
 ]
 
 # one line under each slide's name: what the tool does (paraphrased), by figure function
