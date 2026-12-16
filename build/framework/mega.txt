@@ -1220,10 +1220,10 @@ Analysing a business case
         Retention | appraisal, pay and career working together
         Turnover is a cost | recruitment, training, lost productivity
       Five strategic decisions | selection, appraisal, incentives, development, labour relations @u8-hr-cycle-f5
-        Selection and promotion | make or buy talent
-        Appraisal | judge the process or the results
-        Incentives | pay the position or the performance
-        Management development | build skills or spot them
+        Selection and promotion | make or buy: promote from inside or hire from outside, most firms mix both
+        Appraisal | process and results; individual, team and company
+        Incentives | the mix of pay for the post and pay for performance
+        Management development | formal and informal programmes that grow and find managers
         Labour relations | unions and employee participation @u8-hr-cycle-f6
           Self-employed or employed | the contract changes every stage of the cycle
           Collective bargaining | worker representatives, information on algorithms

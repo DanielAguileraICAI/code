@@ -526,7 +526,7 @@ CHAPTERS = [
                  "estrategia, no administración: las cinco decisiones deben cambiar cuando cambian la estrategia o la ley, como en Glovo.",
             sm=["Ciclo: planificar → reclutar o reducir plantilla → seleccionar → acoger, formar, desarrollar → evaluar, retribuir, retener → salida.",
                 "Selección: los métodos válidos y fiables reducen los dos errores. Glovo: el contrato convierte capacidad comprada en personas dirigidas."],
-            rule="Decide primero hacer o comprar; después orienta cada práctica de RR. HH. a la misma estrategia.",
+            rule="Fija primero la mezcla de hacer y comprar; después orienta cada práctica de RR. HH. a la misma estrategia.",
         )],
     ),
     dict(

@@ -1220,10 +1220,10 @@ Análisis de un caso de empresa
         Retención | evaluación, retribución y carrera funcionando juntas
         La rotación es un coste | reclutamiento, formación, productividad perdida
       Cinco decisiones estratégicas | selección, evaluación, incentivos, desarrollo, relaciones laborales @u8-hr-cycle-f5
-        Selección y promoción | hacer o comprar talento
-        Evaluación | juzgar el proceso o los resultados
-        Incentivos | pagar el puesto o el rendimiento
-        Desarrollo directivo | formar capacidades o detectarlas
+        Selección y promoción | hacer o comprar: promocionar dentro o contratar fuera, casi todas mezclan ambas
+        Evaluación | proceso y resultados; individuo, equipo y empresa
+        Incentivos | la mezcla de pago por puesto y por rendimiento
+        Desarrollo directivo | programas formales e informales que forman y detectan directivos
         Relaciones laborales | sindicatos y participación de los empleados @u8-hr-cycle-f6
           Autónomo o asalariado | el contrato cambia todas las etapas del ciclo
           Negociación colectiva | representantes de los trabajadores, información sobre algoritmos

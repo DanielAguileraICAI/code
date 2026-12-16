@@ -1080,8 +1080,8 @@ W["en"].update(
     hr_r3=[("Performance", "appraisal against standards"), ("Pay and benefits", "fixed, variable, benefits"), ("Career", "promotion, then exit")],
     hr_exit="Exit: resignation, retirement or dismissal; planning starts the cycle again",
     hr_dt="Five strategic decisions",
-    hr_dl=[("1 Selection, promotion", "make or buy talent"), ("2 Appraisal", "process or results"), ("3 Incentives", "position or performance"),
-           ("4 Management dev.", "build or spot skills"), ("5 Labour relations", "unions, participation")],
+    hr_dl=[("1 Selection, promotion", "inside and outside"), ("2 Appraisal", "process and results"), ("3 Incentives", "post and performance"),
+           ("4 Management dev.", "formal and informal"), ("5 Labour relations", "unions, participation")],
     hr_fit="All five must fit the strategy and each other",
     # selection outcomes, framework
     sl_desc="Description: the four outcomes of a selection decision: accepted and later successful, a correct decision; rejected but would "
@@ -1146,8 +1146,8 @@ W["es"].update(
     hr_r3=[("Desempeño", "evaluación frente a estándares"), ("Retribución", "fijo, variable, beneficios"), ("Carrera", "promoción y salida")],
     hr_exit="Salida: baja voluntaria, jubilación o despido; la planificación reinicia el ciclo",
     hr_dt="Decisiones estratégicas",
-    hr_dl=[("1 Selección, promoción", "hacer o comprar talento"), ("2 Evaluación", "proceso o resultados"), ("3 Incentivos", "puesto o rendimiento"),
-           ("4 Desarrollo directivo", "formar o detectar"), ("5 Relaciones laborales", "sindicatos, participación")],
+    hr_dl=[("1 Selección, promoción", "dentro y fuera"), ("2 Evaluación", "proceso y resultados"), ("3 Incentivos", "puesto y rendimiento"),
+           ("4 Desarrollo directivo", "formal e informal"), ("5 Relaciones laborales", "sindicatos, participación")],
     hr_fit="Las cinco deben encajar con la estrategia y entre sí",
     sl_desc="Descripción: los cuatro resultados de una decisión de selección: aceptado y con éxito después, una decisión correcta; rechazado "
             "pero habría tenido éxito, un error de rechazo; aceptado sin éxito, un error de aceptación; rechazado y habría fracasado, una decisión "
@@ -1750,28 +1750,35 @@ W["en"].update(
     tg_y="Importance to stakeholders", tg_x="Impact on the business", tg_lh=["low", "high"],
     tg_target=("Target", "indicator, date, owner"),
     tg_moves="Does it move revenue, cost, risk or the cost of capital?",
-    tc_desc="Description: the linear economy as a straight line, raw materials, make, use, dispose, with the loops of the R-ladder. "
-            "Design first, R0 to R2, refuse, rethink, reduce, feeds making. R3 reuse and R4 repair loop around use and keep the product; "
-            "R5 to R7 refurbish, remanufacture, repurpose send parts back to making; R8 recycle keeps only the material; R9 recover only "
-            "the energy. The tighter the loop, the more value kept.",
-    tc_nodes=["Raw materials", "Make", "Use", "Dispose"],
-    tc_lin="linear economy",
-    tc_head=("R-ladder", "the tighter the loop, the more value kept"),
-    tc_design=("Design: R0 to R2", "refuse, rethink, reduce"),
-    tc_loops=[("R3 reuse, R4 repair", "keeps the product"), ("R5 refurbish, R6 remanufacture, R7 repurpose", "keeps the parts"),
-              ("R8 recycle", "keeps only the material")],
-    tc_rec=("R9 recover", "keeps only the energy"),
-    th_desc="Description: the employee's path as a loop of stations inside the labour environment: plan, recruit or cut, select, onboard, train, "
-            "appraise, pay, career, exit, and back to plan. At the centre, five strategic decisions; each number sits on the station "
-            "whose policy it sets.",
-    th_st=[("Plan", "people and skills needed"), ("Recruit or cut", "shortage or surplus"), ("Select", "tests, interviews"),
-           ("Onboard", "job and company"), ("Train", "skills, future managers"), ("Appraise", "against standards"),
-           ("Pay", "salary, bonus, benefits"), ("Career", "promotion"), ("Exit", "quit, retire, dismissal")],
-    th_bands=["Attract and select", "Develop", "Retain"],
-    th_core="Five strategic decisions",
-    th_dec=[(2, "make or buy talent"), (5, "judge process or results"), (6, "pay job or performance"), (4, "build or spot managers"),
-            (8, "labour relations")],
-    th_env="Around the cycle: labour market, labour law and unions, technology",
+    tc_desc="Description: the R-ladder from R0 at the top to R9 at the bottom; the higher the rung, the more value is kept. Design: R0 refuse, "
+            "R1 rethink, R2 reduce. The product kept whole: R3 reuse, R4 repair. The parts kept: R5 refurbish, R6 remanufacture, R7 repurpose. "
+            "Only the material: R8 recycle. Only the energy: R9 recover.",
+    tc_rungs=[("Refuse", "deliver the function without the product"), ("Rethink", "use it more intensively, for example shared"),
+              ("Reduce", "less material and energy to make and use it"), ("Reuse", "a second user takes it as it is"),
+              ("Repair", "fix it so it keeps working"), ("Refurbish", "restore and update an old product"),
+              ("Remanufacture", "its parts go into a new product, same function"), ("Repurpose", "it or its parts serve a new function"),
+              ("Recycle", "process the material to use it again"), ("Recover", "burn the material to get energy")],
+    tc_groups=[(0, 2, "green", "Design", "less product needed"), (3, 4, "blue", "Product", "kept whole"),
+               (5, 7, "purple", "Parts", "kept and rebuilt"), (8, 8, "orange", "Material", "only the material kept"),
+               (9, 9, "red", "Energy", "only the energy kept")],
+    tc_up="more value kept",
+    th_desc="Description: the five categories of strategic HR decisions, as rows: selection, promotion and placement; appraisal; incentives; "
+            "management development; labour relations. Selection and management development hang on the make-or-buy mix, most firms do both. "
+            "Kept consistent with each other and with the strategy, they set the policy for the whole process from hire to retire: plan, "
+            "recruit or cut, select, onboard, train, appraise, pay, career, exit; the exit starts planning again. Around it: the labour "
+            "market, labour law and unions, technology.",
+    th_dec=[("Selection, promotion, placement", "who fills each post: promoted from inside or hired from outside"),
+            ("Appraisal", "what is measured: process and results, individual, team and company"),
+            ("Incentives", "the mix of pay for the post and pay for performance, money and other rewards"),
+            ("Management development", "formal and informal programmes that grow and find future managers"),
+            ("Labour relations", "a climate of cooperation: unions, leadership style, staff participation")],
+    th_mob=("Make or buy", [("Make", "hire at entry level, train and promote: builds capabilities over the long run"),
+                            ("Buy", "select people from outside for the post"),
+                            ("Usually both", "the strategy sets the mix")]),
+    th_fit="consistent with each other and with the strategy, they set the policy of every stage",
+    th_st=["Plan", "Recruit or cut", "Select", "Onboard", "Train", "Appraise", "Pay", "Career", "Exit"],
+    th_again="the exit starts planning again",
+    th_env="Around the process: labour market, labour law and unions, technology",
 )
 W["es"].update(
     tp_desc="Descripción: tres lados, clientes, proveedores y vendedores, se conectan a una base común, la plataforma: emparejamiento, "
@@ -1816,28 +1823,35 @@ W["es"].update(
     tg_y="Importancia para los grupos de interés", tg_x="Impacto en el negocio", tg_lh=["baja", "alta"],
     tg_target=("Objetivo", "indicador, fecha, responsable"),
     tg_moves="¿Mueve ingresos, costes, riesgo o coste del capital?",
-    tc_desc="Descripción: la economía lineal como una línea recta, materias primas, fabricar, usar, tirar, con los bucles de la escalera "
-            "de las R. Primero el diseño, R0 a R2, rechazar, repensar, reducir, alimenta la fabricación. R3 reutilizar y R4 reparar giran "
-            "alrededor del uso y conservan el producto; R5 a R7 restaurar, refabricar, readaptar devuelven piezas a la fabricación; R8 "
-            "reciclar conserva solo el material; R9 recuperar, solo la energía. Cuanto más corto el bucle, más valor se conserva.",
-    tc_nodes=["Materias primas", "Fabricar", "Usar", "Tirar"],
-    tc_lin="economía lineal",
-    tc_head=("Escalera de las R", "cuanto más corto el bucle, más valor conserva"),
-    tc_design=("Diseño: R0 a R2", "rechazar, repensar, reducir"),
-    tc_loops=[("R3 reutilizar, R4 reparar", "conserva el producto"), ("R5 restaurar, R6 refabricar, R7 readaptar", "conserva las piezas"),
-              ("R8 reciclar", "conserva solo el material")],
-    tc_rec=("R9 recuperar", "conserva solo la energía"),
-    th_desc="Descripción: el recorrido del empleado como un bucle de estaciones dentro del entorno laboral: planificar, reclutar o reducir, seleccionar, "
-            "acoger, formar, evaluar, retribuir, carrera, salida y vuelta a planificar. En el centro, cinco decisiones estratégicas; cada "
-            "número está en la estación cuya política fija.",
-    th_st=[("Planificar", "personas y habilidades"), ("Reclutar o reducir", "faltan o sobran"), ("Seleccionar", "pruebas, entrevistas"),
-           ("Acoger", "puesto y empresa"), ("Formar", "habilidades, directivos"), ("Evaluar", "frente a estándares"),
-           ("Retribuir", "salario y beneficios"), ("Carrera", "promoción"), ("Salida", "baja, jubilación, despido")],
-    th_bands=["Atraer y seleccionar", "Desarrollar", "Retener"],
-    th_core="Cinco decisiones estratégicas",
-    th_dec=[(2, "hacer o comprar talento"), (5, "evaluar proceso o resultados"), (6, "pagar puesto o rendimiento"),
-            (4, "formar o detectar directivos"), (8, "relaciones laborales")],
-    th_env="Alrededor del ciclo: mercado laboral, legislación laboral y sindicatos, tecnología",
+    tc_desc="Descripción: la escalera de las R, de R0 arriba a R9 abajo; cuanto más arriba, más valor se conserva. Diseño: R0 rechazar, "
+            "R1 repensar, R2 reducir. El producto entero: R3 reutilizar, R4 reparar. Las piezas: R5 restaurar, R6 refabricar, R7 readaptar. "
+            "Solo el material: R8 reciclar. Solo la energía: R9 recuperar.",
+    tc_rungs=[("Rechazar", "cubrir la función sin el producto"), ("Repensar", "usarlo más intensamente, por ejemplo compartido"),
+              ("Reducir", "menos material y energía al fabricarlo y usarlo"), ("Reutilizar", "otro usuario lo usa tal cual"),
+              ("Reparar", "arreglarlo para que siga funcionando"), ("Restaurar", "renovar y actualizar un producto viejo"),
+              ("Refabricar", "sus piezas van a un producto nuevo, misma función"), ("Readaptar", "él o sus piezas sirven a otra función"),
+              ("Reciclar", "procesar el material para volver a usarlo"), ("Recuperar", "quemar el material para obtener energía")],
+    tc_groups=[(0, 2, "green", "Diseño", "se necesita menos producto"), (3, 4, "blue", "Producto", "se conserva entero"),
+               (5, 7, "purple", "Piezas", "se conservan y rehacen"), (8, 8, "orange", "Material", "solo queda el material"),
+               (9, 9, "red", "Energía", "solo queda la energía")],
+    tc_up="más valor conservado",
+    th_desc="Descripción: las cinco categorías de decisiones estratégicas de RR. HH., en filas: selección, promoción y colocación; evaluación; "
+            "incentivos; desarrollo directivo; relaciones laborales. La selección y el desarrollo directivo dependen de la mezcla de hacer y "
+            "comprar, casi todas las empresas hacen las dos. Coherentes entre sí y con la estrategia, fijan la política de todo el proceso: "
+            "planificar, reclutar o reducir, seleccionar, acoger, formar, evaluar, retribuir, carrera, salida; la salida vuelve a la "
+            "planificación. Alrededor: mercado laboral, legislación laboral y sindicatos, tecnología.",
+    th_dec=[("Selección, promoción, colocación", "quién ocupa cada puesto: promocionado dentro o contratado fuera"),
+            ("Evaluación", "qué se mide: proceso y resultados, individuo, equipo y empresa"),
+            ("Incentivos", "la mezcla de pago por puesto y por rendimiento, dinero y otras recompensas"),
+            ("Desarrollo directivo", "programas formales e informales que forman y detectan futuros directivos"),
+            ("Relaciones laborales", "un clima de cooperación: sindicatos, estilo de liderazgo, participación")],
+    th_mob=("Hacer o comprar", [("Hacer", "contratar en la base, formar y promocionar: crea capacidades a largo plazo"),
+                                ("Comprar", "seleccionar fuera a la persona para el puesto"),
+                                ("Casi siempre, las dos", "la estrategia fija la mezcla")]),
+    th_fit="coherentes entre sí y con la estrategia, fijan la política de cada etapa",
+    th_st=["Planificar", "Reclutar o reducir", "Seleccionar", "Acoger", "Formar", "Evaluar", "Retribuir", "Carrera", "Salida"],
+    th_again="la salida vuelve a la planificación",
+    th_env="Alrededor del proceso: mercado laboral, legislación laboral y sindicatos, tecnología",
 )
 
 ML, MR, MT = 20, 620, 16          # the unified margins: 20 left and right, 16 top and bottom
@@ -2001,97 +2015,117 @@ def tool_esg(L):
 
 
 def tool_circular(L):
-    """Economía circular: the linear line with the loops of the R-ladder; each loop says what it keeps, from the product to the energy."""
+    """Economía circular: the whole R-ladder, R0 to R9, each rung named with what it does; on the right what each group of rungs keeps.
+    Top rungs keep the most value (Daniel: complete, every R)."""
     w = W[L]
-    s = Svg(640, 300, w["tc_desc"])
-    Y, H, BW, G = 146, 46, 112, 50
-    xs = [ML + i * (BW + G) for i in range(4)]
-    tones = ["grey", "grey", "blue", "red"]
-    for i, (x, t, tone) in enumerate(zip(xs, w["tc_nodes"], tones)):
-        st = _tbox(s, x, Y, BW, H, tone, solid=i == 2)
-        _lines(s, x + BW / 2, Y + H / 2 + 4, t, BW - 12, size=HEAD, color="white" if i == 2 else (st if tone != "grey" else "fg"),
-               anchor="middle", bold=True)
-    for a, b in zip(xs, xs[1:]):
-        s.arrow(a + BW + 4, Y + H / 2, b - 4, Y + H / 2, color="muted", sw=1.4)
-    s.text(xs[0] + BW + G / 2, Y + H + 16, w["tc_lin"], size=SEC, color="muted")
-    top, bot = Y - 4, Y + H + 4
-    cx = [x + BW / 2 for x in xs]
-    # R8 recycle: from dispose back to raw materials, the widest loop
-    s.path("M%s,%s C%s,%s %s,%s %s,%s" % (cx[3], top, cx[3], 30, cx[0], 30, cx[0], top), color="orange", sw=1.4, head="end")
-    s.text(ML, MT + 14, w["tc_head"][0], size=HEAD, bold=True, anchor="start")
-    s.text(ML, MT + 29, w["tc_head"][1], size=SEC, color="muted", anchor="start")
-    lw = text_width(w["tc_loops"][2][0], HEAD, True) * 1.06 + 8 + text_width(w["tc_loops"][2][1], SEC) * 1.04
-    x8 = MR - lw
-    s.icon("recycle", x8 - 14, MT + 10, size=18, color="orange")
-    s.text(x8, MT + 14, w["tc_loops"][2][0], size=HEAD, color="orange", bold=True, anchor="start")
-    s.text(x8 + text_width(w["tc_loops"][2][0], HEAD, True) * 1.06 + 8, MT + 14, w["tc_loops"][2][1], size=SEC, color="muted",
-           anchor="start")
-    # R5-R7: from use back to make
-    s.path("M%s,%s C%s,%s %s,%s %s,%s" % (cx[2] - 26, top, cx[2] - 26, 120, cx[1] + 26, 120, cx[1] + 26, top), color="green", sw=1.4,
-           head="end")
-    s.text((cx[1] + cx[2]) / 2, 96, w["tc_loops"][1][0], size=HEAD, color="green", bold=True)
-    s.text((cx[1] + cx[2]) / 2, 110, w["tc_loops"][1][1], size=SEC, color="muted")
-    # R3-R4: around use, the tightest loop
-    s.path("M%s,%s C%s,%s %s,%s %s,%s" % (cx[2] + 26, bot, cx[2] + 26, bot + 50, cx[2] - 26, bot + 50, cx[2] - 26, bot), color="green",
-           sw=1.4, head="end")
-    s.text(cx[2], bot + 66, w["tc_loops"][0][0], size=HEAD, color="green", bold=True)
-    s.text(cx[2], bot + 80, w["tc_loops"][0][1], size=SEC, color="muted")
-    # R9 recover, out of dispose
-    RY, RX0 = bot + 34, 494
-    s.arrow(cx[3], bot, cx[3], RY - 4, color="red", sw=1.4)
-    _tbox(s, RX0, RY, MR - RX0, 50, "red")
-    s.icon("bolt", RX0 + 18, RY + 17, size=18, color="red")
-    s.text((RX0 + MR) / 2 + 10, RY + 22, w["tc_rec"][0], size=HEAD, color="red", bold=True)
-    s.text((RX0 + MR) / 2, RY + 40, w["tc_rec"][1], size=SEC, color="muted")
-    # design first, into make
-    DY = bot + 34
-    _tbox(s, xs[1] - 30, DY, BW + 60, 50, "green")
-    s.text(cx[1], DY + 22, w["tc_design"][0], size=HEAD, color="green", bold=True)
-    s.text(cx[1], DY + 39, w["tc_design"][1], size=SEC, color="muted")
-    s.arrow(cx[1] - 30, DY - 4, cx[1] - 30, bot, color="green", sw=1.4)
+    RH, RG, BG = 24, 4, 9                     # rung height, gap inside a group, extra gap between groups
+    groups = w["tc_groups"]                   # (first, last, tone, name, what it keeps)
+    X0, X1, NX, DX = 52, 452, 96, 190         # ladder from X0 to X1: badge, name column, description column
+    ys, y = [], MT
+    for g, (a, b, *_rest) in enumerate(groups):
+        for r in range(a, b + 1):
+            ys.append(y)
+            y += RH + RG
+        y += BG
+    H = y - RG - BG + MT
+    s = Svg(640, H, w["tc_desc"])
+    tone_of = {r: g[2] for g in groups for r in range(g[0], g[1] + 1)}
+    for r, (name, d) in enumerate(w["tc_rungs"]):
+        yy, tone = ys[r], tone_of[r]
+        f, st = _soft(tone)
+        s.rect(X0, yy, X1 - X0, RH, fill=f, stroke=st, rx=6, sw=1)
+        s.rect(X0, yy, 36, RH, fill=st, stroke=st, rx=6, sw=1)
+        s.text(X0 + 18, yy + RH / 2 + 3.6, "R%d" % r, size=SEC, color="white", bold=True)
+        s.text(NX - 2, yy + RH / 2 + 3.8, name, size=BODY, color=st, bold=True, anchor="start")
+        s.text(DX, yy + RH / 2 + 3.5, d, size=SEC, color="fg", anchor="start")
+        if text_width(d, SEC) > X1 - DX - 8 or text_width(name, BODY, True) > DX - NX - 4:
+            raise ValueError("circular rung too long: R%d" % r)
+    # what each group keeps: a bracket on the right of its rungs
+    BX = X1 + 12
+    for a, b, tone, gname, keeps in groups:
+        st = _soft(tone)[1]
+        y0, y1 = ys[a] + 3, ys[b] + RH - 3
+        s.path("M%s,%s H%s V%s H%s" % (BX - 6, y0, BX, y1, BX - 6), color=st, sw=1.4)
+        ym = (y0 + y1) / 2
+        s.text(BX + 10, ym - 2, gname, size=HEAD, color=st, bold=True, anchor="start")
+        s.text(BX + 10, ym + 11, keeps, size=SEC, color="muted", anchor="start")
+    # the direction of the ladder: up keeps more value
+    s.arrow(ML + 10, ys[-1] + RH, ML + 10, ys[0], color="muted", sw=1.4)
+    s.vtext(ML + 1, (ys[0] + ys[-1] + RH) / 2, w["tc_up"], size=SEC, color="muted", bold=True)
     return s.render()
 
 
 def tool_hire_to_retire(L):
-    """Modelo from-hire-to-retire: the employee's path as a loop of stations inside the labour environment. At the centre the five
-    strategic decisions; each number sits on the station whose policy it sets."""
+    """Modelo from-hire-to-retire, as the course gives it: the five categories of strategic HR decisions (each with what it settles;
+    selection and management development hang on the make-or-buy mix), set consistently, then the process they shape from planning
+    to exit, inside the labour environment."""
     w = W[L]
-    H = 356
-    s = Svg(640, H, w["th_desc"])
-    BW, BH, CX, CY = 132, 44, 320, 180
-    pts = [(320, 54), (492, 76), (540, 156), (510, 236), (404, 302), (236, 302), (130, 236), (100, 156), (148, 76)]
-    # the labour environment around the whole cycle, named on its bottom border
-    yb = H - MT - 4
-    s.rect(ML, MT, MR - ML, yb - MT, fill="white", stroke="line", rx=12, sw=1.2, dash="5 4")
-    ew = text_width(w["th_env"], SEC) * 1.06
-    s.rect(MR - 14 - ew - 6, yb - 8, ew + 12, 16, fill="white", stroke="white", rx=2, sw=0)
-    s.text(MR - 14, yb + 3.5, w["th_env"], size=SEC, color="muted", anchor="end")
-    for k in range(9):
-        (x1, y1), (x2, y2) = pts[k], pts[(k + 1) % 9]
-        a1, a2 = _bp(x1, y1, BW, BH, x2, y2), _bp(x2, y2, BW, BH, x1, y1)
-        s.arrow(a1[0], a1[1], a2[0], a2[1], color="muted", sw=1.4, curve=-8)
-    for k, ((x, y), (t, d)) in enumerate(zip(pts, w["th_st"])):
-        st = _tbox(s, x - BW / 2, y - BH / 2, BW, BH, "red" if k == 8 else "purple")
-        s.text(x, y - 3, t, size=HEAD, color=st, bold=True)
-        s.text(x, y + 13, d, size=SEC, color="muted")
-    # the three bands, each beside its stations
-    s.text(MR - 12, MT + 22, w["th_bands"][0], size=HEAD, color="purple", bold=True, anchor="end")
-    s.text(MR - 12, yb - 16, w["th_bands"][1], size=HEAD, color="purple", bold=True, anchor="end")
-    s.text(ML + 12, yb - 16, w["th_bands"][2], size=HEAD, color="purple", bold=True, anchor="start")
-    # the centre: the five strategic decisions, each number also on its station's corner facing the centre
-    bx0, by0, bw0, bh0 = 214, 107, 212, 148
-    s.rect(bx0, by0, bw0, bh0, fill="purple", stroke="purple", rx=7, sw=1.2)
-    s.text(bx0 + bw0 / 2, by0 + 22, w["th_core"], size=HEAD, color="white", bold=True)
-    for i, (k, t) in enumerate(w["th_dec"]):
-        yy = by0 + 44 + i * 22     # numbered balls (r 7): one per row, 8 px clear between them
-        s.circle(bx0 + 18, yy - 3.8, 7, fill="white", stroke="white", tone="white")
-        s.text(bx0 + 18, yy, str(i + 1), size=9, color="purple", bold=True)
-        s.text(bx0 + 31, yy, t, size=BODY, color="white", anchor="start")
-        x, y = pts[k]
-        ccx = x - BW / 2 if x > CX else x + BW / 2
-        ccy = y - BH / 2 if y > CY else y + BH / 2
-        s.circle(ccx, ccy, 8, tone="solid_dark", fill="purple", stroke="white", sw=1.5)
-        s.text(ccx, ccy + 3.3, str(i + 1), size=9, color="white", bold=True)
+    RH, RG = 40, 6
+    X0, TX, BX, X1 = ML, ML + 30, ML + 186, 428
+    ys = [MT + i * (RH + RG) for i in range(5)]
+    s = Svg(640, 10, w["th_desc"])          # height set at the end
+    # the five decision categories, one row each
+    for i, (t, d) in enumerate(w["th_dec"]):
+        y = ys[i]
+        _tbox(s, X0, y, X1 - X0, RH, "purple")
+        s.circle(X0 + 14, y + RH / 2, 8, tone="solid_blue", fill="purple", stroke="purple")
+        s.text(X0 + 14, y + RH / 2 + 3.4, str(i + 1), size=9.5, color="white", bold=True)
+        tl = wrap(t, BX - TX - 10, BODY, True)
+        for k, ln in enumerate(tl):
+            s.text(TX, y + RH / 2 + 4 - (len(tl) - 1) * 6.5 + k * 13, ln, size=BODY, color="purple", bold=True, anchor="start")
+        dl = wrap(d, X1 - BX - 10, SEC)
+        if len(dl) > 2 or len(tl) > 2:
+            raise ValueError("hire-to-retire row too long: %s" % t)
+        for k, ln in enumerate(dl):
+            s.text(BX, y + RH / 2 + 3.5 - (len(dl) - 1) * 6.5 + k * 13, ln, size=SEC, color="fg", anchor="start")
+    # make or buy: the mix behind decisions 1 and 4
+    MX = X1 + 24
+    my0, my1 = ys[0], ys[4] + RH
+    s.rect(MX, my0, MR - MX, my1 - my0, fill="purple", stroke="purple", rx=7, sw=1.2)
+    s.text((MX + MR) / 2, my0 + 22, w["th_mob"][0], size=HEAD, color="white", bold=True)
+    yy = my0 + 42
+    for head, body in w["th_mob"][1]:
+        s.text(MX + 10, yy, head, size=SEC, color="white", bold=True, anchor="start")
+        yy += 13
+        for ln in wrap(body, MR - MX - 20, SEC):
+            s.text(MX + 10, yy, ln, size=SEC, color="white", anchor="start")
+            yy += 13
+        yy += 6
+    if yy > my1:
+        raise ValueError("make-or-buy box overflows")
+    for i in (0, 3):
+        s.line(X1, ys[i] + RH / 2, MX, ys[i] + RH / 2, color="purple", sw=1.6)
+    # the five set the policy of the whole process
+    py = ys[4] + RH + 36
+    s.arrow((X0 + X1) / 2, ys[4] + RH + 4, (X0 + X1) / 2, py - 4, color="muted", sw=1.4)
+    s.text((X0 + X1) / 2 + 10, ys[4] + RH + 23, w["th_fit"], size=SEC, color="muted", anchor="start")
+    # the process from hire to retire, as one chevron strip; the exit restarts planning
+    st = w["th_st"]
+    tw = [text_width(t, SEC, True) for t in st]
+    pad = (MR - ML - sum(tw)) / len(st)
+    if pad < 16:
+        raise ValueError("hire-to-retire stages too wide")
+    PH, N = 30, 7
+    x, cxs = ML, []
+    for k, (t, wd) in enumerate(zip(st, tw)):
+        cw = wd + pad
+        last, first = k == len(st) - 1, k == 0
+        tone = "red" if last else "purple"
+        f, sc = _soft(tone)
+        pts = [(x, py), (x + cw - (0 if last else N / 2), py), (x + cw + (0 if last else N / 2), py + PH / 2),
+               (x + cw - (0 if last else N / 2), py + PH), (x, py + PH)]
+        if not first:
+            pts.append((x + N, py + PH / 2))
+        s.path("M" + " L".join("%.1f,%.1f" % p for p in pts) + " Z", color=sc, fill=f, sw=1.1)
+        tx = x + cw / 2 + (N / 2 if not first else 0) - (0 if last else N / 4)
+        s.text(tx, py + PH / 2 + 3.5, t, size=SEC, color=sc, bold=True)
+        cxs.append(tx)
+        x += cw + 2
+    ry = py + PH + 14
+    s.path("M%.1f,%s V%s H%.1f V%s" % (cxs[-1], py + PH + 3, ry, cxs[0], py + PH + 3), color="red", sw=1.3, head="end")
+    s.text((cxs[0] + cxs[-1]) / 2, ry + 14, w["th_again"], size=SEC, color="red")
+    s.text((ML + MR) / 2, ry + 36, w["th_env"], size=SEC, color="muted")
+    s.h = ry + 36 + MT
     return s.render()
 
 

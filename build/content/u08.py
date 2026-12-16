@@ -503,7 +503,7 @@ CHAPTERS = [
                  "administration: the five decisions must change when the strategy or the law changes, as Glovo's did.",
             sm=["Cycle: plan → recruit or decruit → select → orient, train, develop → appraise, pay, retain → exit; five decisions fit the strategy.",
                 "Selection: valid and reliable methods cut both errors. Glovo: employment turns bought capacity into managed people."],
-            rule="Decide make or buy first; then point every HR practice at the same strategy.",
+            rule="Set the mix of make and buy first; then point every HR practice at the same strategy.",
         )],
     ),
     dict(

@@ -534,7 +534,7 @@ HOW = {
             "steps": [
                 "Deduce de la estrategia qué <b>personas</b> necesita la empresa: cuántas, con qué habilidades y con qué facilidad se sustituyen.",
                 "Recorre el <b>ciclo</b> con hechos del caso: planificar, reclutar o reducir, seleccionar, acoger y formar, evaluar, retribuir, carrera y salida.",
-                "Enuncia las cinco <b>decisiones estratégicas</b>: hacer o comprar talento, evaluar proceso o resultados, pagar puesto o rendimiento, formar o detectar directivos, relaciones laborales.",
+                "Recorre las cinco <b>decisiones estratégicas</b>: selección, promoción y colocación (la mezcla de hacer y comprar), evaluación, incentivos, desarrollo directivo y relaciones laborales.",
                 "Contrasta cada decisión con la estrategia y entre sí; con cifras, compara el <b>coste</b> de las opciones, como despidos frente a desgaste natural.",
             ],
             "out": "Qué etapa del ciclo o decisión no encaja con la estrategia y qué opción, con su coste, la corrige.",
@@ -545,7 +545,7 @@ HOW = {
             "steps": [
                 "Derive from the strategy which <b>people</b> the firm needs: how many, with which skills, and how easily they can be replaced.",
                 "Walk the <b>cycle</b> with case facts: plan, recruit or cut, select, onboard and train, appraise, pay, career and exit.",
-                "State the five <b>strategic decisions</b>: make or buy talent, judge process or results, pay job or performance, build or spot managers, labour relations.",
+                "Go through the five <b>strategic decisions</b>: selection, promotion and placement (the make-or-buy mix), appraisal, incentives, management development and labour relations.",
                 "Test each decision against the strategy and the others; with figures, compare the <b>cost</b> of the options, such as layoffs against natural attrition.",
             ],
             "out": "Which stage of the cycle or decision does not fit the strategy, and which option, with its cost, fixes it.",
