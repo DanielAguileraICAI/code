@@ -167,6 +167,12 @@ def main():
             m = load(os.path.join(HERE, kdir, nm + ".py"))
             print("%s: %d cases" % (nm, len(m.CASES)))
             check_cases(nm, m, cids)
+    if not args:   # the exam playbook (playbook/pb_*.py), both languages in each card
+        import playbook_render
+        sids = {st["id"] for f in glob.glob(os.path.join(HERE, "content", "u[0-9][0-9].py")) for ch in load(f).CHAPTERS for st in ch["steps"]}
+        pb = playbook_render.load_entries(load)
+        for e in playbook_render.validate(pb, sids): E(e)
+        print("playbook: %d cards" % len(pb))
     for w in warns: print("WARN", w)
     for e in errs: print("ERROR", e)
     print("OK" if not errs else "%d errors" % len(errs))

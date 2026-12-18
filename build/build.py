@@ -409,7 +409,9 @@ def step_html(st, num):
 
 def toc_html(units, cases_toc, fw_toc=""):
     o = ['<nav class="toc" id="toc-nav" aria-label="%s"><div class="toc-tools"><button type="button" id="toc-all">%s</button></div>' % (T("toc"), T("show_steps"))]
-    o.append('<div class="cheat-toc csm"><h2>%s</h2><ol><li><a href="#sm-tools-h">%s</a></li><li><a href="#sm-sheet">%s</a></li>%s</ol></div>' % (T("sm_h"), T("sm_tools"), T("sm_sheet"), "".join(
+    import playbook_render
+    o.append('<div class="cheat-toc csm"><h2>%s</h2><ol>%s<li><a href="#sm-tools-h">%s</a></li><li><a href="#sm-sheet">%s</a></li>%s</ol></div>' % (T("sm_h"),
+        '<li><a href="#sm-play">%s</a></li>' % playbook_render.UI[LANG]["h"] if playbook_render.count(load) else "", T("sm_tools"), T("sm_sheet"), "".join(
         '<li><a href="#sm-u%d">%s %d: %s</a></li>' % (u.N, T("unit"), u.N, u.SHORT) for u in units)))
     o.append('<div class="cheat-toc cq"><h2>%s</h2><ol><li><a href="#qz-home" id="qz-toc-home">%s</a></li>'
              '<li><a href="#qz-home" id="qz-toc-dash">%s</a></li>%s</ol></div>' % (T("cases"), T("choose"), T("progress"), cases_toc))
@@ -470,6 +472,8 @@ def tools_tree(units):
 
 def summary_html(units):
     o = ['<section class="cheat" id="cheat-summary"><h1>%s</h1>' % T("sm_h")]
+    import playbook_render
+    o.append(playbook_render.html(LANG, load, {st["id"] for u in units for ch in u.CHAPTERS for st in ch["steps"]}))
     tools = tool_list(units)
     if tools:
         o.append('<h2 class="sm-cards-h" id="sm-tools-h">%s</h2><div class="sm-tools sm-show" id="sm-tools" tabindex="-1"><div class="sm-grid">' % T("sm_tools"))
