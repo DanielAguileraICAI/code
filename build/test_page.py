@@ -215,7 +215,8 @@ function practice(next){
   P.keys=s.run.keys.slice();
   if(!vis(sec.querySelector('.run-bar'))) F('practice: no run bar during a run');
   if(document.getElementById('qz-n').textContent!=='10') F('practice: the run bar does not count 10 questions');
-  if(!document.getElementById('qz-timer').hidden) F('practice: a study run shows a timer');
+  { const tm=document.getElementById('qz-timer');   // a study run: the total counts up from 00:00, no countdown
+    if(tm.hidden || !/^0[0-2]:\d\d$/.test(tm.textContent)) F('practice: a study run shows no elapsed total ('+tm.textContent+')'); }
   var sh=shown(); if(sh.length!==1) F('practice: expected 1 question on screen, got '+sh.length);
   var q=sh[0], ans=q.querySelector('.ans');
   if(ans && vis(ans)) F('practice: answer visible before checking');

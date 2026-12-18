@@ -820,3 +820,13 @@ details.pb-card[open] > summary { border-bottom: 1px dashed var(--line); }
 .pb-body .tbl table { font-size: 13.5px; }
 .pb-ex { margin: 12px 0 0; padding: 8px 12px; background: #eef8f1; border-radius: 8px; }
 .pb-trap { margin: 10px 0 0; padding: 8px 12px; background: #fdf0ef; border-radius: 8px; }
+/* the two clocks of a run: total (countdown in a timed exam, elapsed otherwise) and the current question's 20 minutes */
+#cheat-quiz .qtimer::before { content: attr(data-l); font: 700 10.5px var(--font-body); letter-spacing: .05em; text-transform: uppercase; color: #6b7383; margin-right: 6px; vertical-align: 1px; }
+#cheat-quiz .qtimer.qq { padding: 2px 8px; border-radius: 8px; background: #f3f5fa; }
+#cheat-quiz .qtimer.qq.low { color: #9a5b00; background: #fff4dc; }
+#cheat-quiz .qtimer.qq.over { color: #fff; background: #c2412d; }
+#cheat-quiz .qtimer.qq.over::before { color: #fde3dc; }
+.qt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 4px; font-size: 13.5px; }
+.qt-h { color: #6b7383; margin-right: 4px; }
+.qt-c { padding: 2px 8px; border-radius: 8px; background: #f3f5fa; font-variant-numeric: tabular-nums; }
+.qt-c.over { background: #fdf0ef; color: #b42318; }
