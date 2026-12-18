@@ -27,7 +27,7 @@
     from: 'De: ', theory: '📖 Teoría: ',
     prev: '← Anterior', next: 'Siguiente →', submitQ: 'Entregar ✓', toResults: 'Volver a los resultados', seeScore: 'Ver mi nota ✓', seeMark: 'Ver mi nota del simulacro ✓',
     exit: 'Salir', submit: 'Entregar', qpos: function (k, n) { return 'Pregunta ' + k + ' de ' + n; }, answered: 'respondidas', marked: 'puntuadas',
-    tTotal: 'Total', tQ: 'Pregunta', tOver: 'de más', tPerQ: 'Tiempo por pregunta (20 min cada una)',
+    tTotal: 'Total', tQ: 'Pregunta', tRead: 'Lectura', readDone: 'Empezar a responder', tOver: 'de más', tPerQ: 'Tiempo (20 min de lectura y 20 por pregunta)',
     study: 'Estudio', exam: function (m) { return 'Examen' + (m ? ', ' + m + ' min' : ''); }, keyTag: 'Clave', markTag: 'Corrección',
     blankQ: function (n) { return (n === 1 ? '1 pregunta sigue en blanco' : n + ' preguntas siguen en blanco') + '. ¿Entregar igualmente?'; },
     exitQ: '¿Salir de esta tanda? Tus respuestas no se guardan y no cuenta en tu progreso.',
@@ -94,7 +94,7 @@
     from: 'From: ', theory: '📖 Theory: ',
     prev: '← Previous', next: 'Next →', submitQ: 'Submit run ✓', toResults: 'Back to results', seeScore: 'See my score ✓', seeMark: 'See my simulation mark ✓',
     exit: 'Exit run', submit: 'Submit run', qpos: function (k, n) { return 'Question ' + k + ' of ' + n; }, answered: 'answered', marked: 'marked',
-    tTotal: 'Total', tQ: 'Question', tOver: 'over', tPerQ: 'Time per question (20 min each)',
+    tTotal: 'Total', tQ: 'Question', tRead: 'Reading', readDone: 'Start answering', tOver: 'over', tPerQ: 'Time (20 min of reading, 20 per question)',
     study: 'Study', exam: function (m) { return 'Exam' + (m ? ', ' + m + ' min' : ''); }, keyTag: 'Answer key', markTag: 'Marking',
     blankQ: function (n) { return (n === 1 ? '1 question is' : n + ' questions are') + ' still blank. Submit the run anyway?'; },
     exitQ: 'Leave this run? Your answers are not saved and it does not count in your progress.',
@@ -231,7 +231,7 @@
       act.innerHTML = '<button type="button" class="qbtn chk">' + T.check + '</button>';
     } else {
       var ta = document.createElement('textarea'); ta.className = 'qtext'; ta.placeholder = T.ph; ta.setAttribute('aria-label', T.yours);
-      ta.addEventListener('input', function () { if (!run || run.review || S(q).done) return; S(q).text = ta.value; stats(); });
+      ta.addEventListener('input', function () { if (!run || run.review || S(q).done) return; endReading(); S(q).text = ta.value; stats(); });
       act.appendChild(ta);
       act.insertAdjacentHTML('beforeend', '<button type="button" class="qbtn chk">' + T.model + '</button>');
     }
@@ -319,7 +319,7 @@
   function belowBar(el) { var bar = sec.querySelector('.run-bar'), off = 52 + (bar ? bar.offsetHeight : 0) + 12; jumpTo(el.getBoundingClientRect().top + window.scrollY - off); }
   function show(n, scroll, toQ) {
     var ps = pages(); if (!ps.length) return; var was = ps[page]; qBank(); page = Math.max(0, Math.min(ps.length - 1, n));
-    if (run && !run.review) { run.qIdx = page; run.qOn = Date.now(); }
+    if (run && !run.review && !run.reading) { run.qIdx = page; run.qOn = Date.now(); }
     var cq = ps[page];
     Q.forEach(function (q) { q.classList.toggle('offpage', q !== cq); });
     Object.keys(HEAD).forEach(function (t) { HEAD[t].classList.toggle('offpage', t !== cq.dataset.test || !!run.noHeads); });
@@ -357,22 +357,28 @@
 
   // ---------- timer ----------
   var tick = null;
-  var QMIN = 20;   // minutes a case question gets (Daniel): past them the question clock keeps running as overtime
-  function stopTimer() { clearInterval(tick); tick = null; var qe = $('qz-qtimer'); if (qe) qe.hidden = true; }
+  var QMIN = 20, RMIN = 20;   // minutes a case question gets, and the reading of a whole case before question 1 (Daniel); past them the clock keeps running as overtime
+  function stopTimer() { clearInterval(tick); tick = null; var qe = $('qz-qtimer'), rb = $('qz-readdone'); if (qe) qe.hidden = true; if (rb) rb.hidden = true; }
+  function endReading() {   // "Start answering", or the first keystroke in an answer: question 1's clock starts
+    if (!run || !run.reading) return; run.readMs = Date.now() - run.t0; run.reading = false;
+    if (!run.review) { run.qIdx = page; run.qOn = Date.now(); }
+    var rb = $('qz-readdone'); if (rb) rb.hidden = true;
+  }
   function clock(ms) { var t = Math.floor(ms / 1000), m = Math.floor(t / 60), sx = t % 60; return (m < 10 ? '0' : '') + m + ':' + (sx < 10 ? '0' : '') + sx; }
   function qBank() {   // add the time since the last tick to the question on screen
-    if (!run || run.review || run.qIdx == null) return; var now = Date.now();
+    if (!run || run.review || run.reading || run.qIdx == null) return; var now = Date.now();
     run.qt[run.qIdx] = (run.qt[run.qIdx] || 0) + (now - run.qOn); run.qOn = now;
   }
   function qSpent(k) { return (run.qt[k] || 0) + (k === run.qIdx && !run.review ? Date.now() - run.qOn : 0); }
   function startTimer() {
-    var el = $('qz-timer'), qe = $('qz-qtimer'); stopTimer(); el.hidden = !(run && !run.review);
-    el.dataset.l = T.tTotal; if (qe) qe.dataset.l = T.tQ;
+    var el = $('qz-timer'), qe = $('qz-qtimer'), rb = $('qz-readdone'); stopTimer(); el.hidden = !(run && !run.review);
+    el.dataset.l = T.tTotal;
     if (el.hidden) return;
+    if (rb) { rb.textContent = T.readDone; rb.hidden = !run.reading; rb.onclick = endReading; }
     var timed = run.mode === 'exam' && run.mins, end = run.t0 + run.mins * 60 * 1000, me = run;
     function paintT() { if (run !== me || run.review) { stopTimer(); return; }
-      if (qe) { var cq = pages()[page], open = cq && cq.dataset.kind === 'open'; qe.hidden = !open;
-        if (open) { var left = QMIN * 60000 - qSpent(page), over = left < 0;
+      if (qe) { var cq = pages()[page], rd = run.reading, open = rd || (cq && cq.dataset.kind === 'open'); qe.hidden = !open; qe.dataset.l = rd ? T.tRead : T.tQ;
+        if (open) { var left = rd ? RMIN * 60000 - (Date.now() - run.t0) : QMIN * 60000 - qSpent(page), over = left < 0;
           qe.textContent = over ? '+' + clock(-left) + ' ' + T.tOver : clock(left + 999);
           qe.classList.toggle('over', over); qe.classList.toggle('low', !over && left < 3 * 60000); } }
       if (!timed) { el.textContent = clock(Date.now() - run.t0); el.classList.remove('low'); return; }
@@ -381,8 +387,10 @@
       if (r <= 0) { stopTimer(); finish(true); } }
     paintT(); tick = setInterval(paintT, 500);
   }
-  function qTimes(list, qt) {   // the results line: minutes per written question, overtime in red
-    var c = []; list.forEach(function (q, k) { if (q.dataset.kind !== 'open' || !qt || (qt[k] || 0) < 1000) return; var ms = qt[k], ov = ms - QMIN * 60000;
+  function qTimes(list, qt, rd) {   // the results line: the reading, then minutes per written question, overtime in red
+    var c = [];
+    if (rd) { var ro = rd - RMIN * 60000; c.push('<span class="qt-c' + (ro > 0 ? ' over' : '') + '"><b>' + T.tRead + '</b> ' + mmss(Math.round(rd / 1000)) + (ro > 0 ? ' (+' + mmss(Math.round(ro / 1000)) + ')' : '') + '</span>'); }
+    list.forEach(function (q, k) { if (q.dataset.kind !== 'open' || !qt || (qt[k] || 0) < 1000) return; var ms = qt[k], ov = ms - QMIN * 60000;
       c.push('<span class="qt-c' + (ov > 0 ? ' over' : '') + '"><b>' + num(q) + '</b> ' + mmss(Math.round(ms / 1000)) + (ov > 0 ? ' (+' + mmss(Math.round(ov / 1000)) + ')' : '') + '</span>'); });
     return c.length ? '<div class="qt-row"><span class="qt-h">' + T.tPerQ + '</span>' + c.join('') + '</div>' : '';
   }
@@ -414,7 +422,7 @@
     if (!list.length) return false;
     opt = opt || {}; var md = opt.mode || cfg.mode;
     stopTimer();
-    run = { list: list, mode: md, mins: opt.mins != null ? opt.mins : (md === 'exam' ? cfg.mins : 0), label: lab, t0: Date.now(), hints: {}, review: false, marking: false, qt: {}, qIdx: null, qOn: Date.now(),
+    run = { list: list, mode: md, mins: opt.mins != null ? opt.mins : (md === 'exam' ? cfg.mins : 0), label: lab, t0: Date.now(), hints: {}, review: false, marking: false, qt: {}, qIdx: null, qOn: Date.now(), readMs: 0,
             sim: opt.sim || 0, cb: opt.cb || null, noHeads: !!opt.noHeads, cs: opt.cs || '', locked: false };
     last = null; clearAll();
     Q.forEach(function (q) { q.classList.toggle('hide', list.indexOf(q) < 0); });
@@ -422,6 +430,7 @@
     Object.keys(HEAD).forEach(function (t) { HEAD[t].classList.toggle('hide', !tests[t] || run.noHeads); });
     sec.classList.remove('home-on', 'reviewing', 'marking'); sec.classList.toggle('exam', md === 'exam'); sec.classList.toggle('sim', !!run.sim);
     $('qz-label').textContent = lab; modeTag();
+    run.reading = !!(run.cs && isCase(run.cs));
     page = 0; show(0, false); startTimer(); belowBar($('qz-grid'));
     return true;
   }
@@ -445,7 +454,7 @@
     if (!run || run.review) return;
     var blank = run.list.filter(function (q) { return !answered(q); }).length;
     if (!forced && blank && !confirm(T.blankQ(blank))) return;
-    qBank(); run.qIdx = null; stopTimer(); run.dur = Math.round((Date.now() - run.t0) / 1000);
+    endReading(); qBank(); run.qIdx = null; stopTimer(); run.dur = Math.round((Date.now() - run.t0) / 1000);
     run.list.forEach(function (q) { var s = S(q); s.done = true;
       if (q.dataset.kind === 'open' && s.self == null && !(s.text && s.text.trim())) { s.self = 0; s.auto = true; } });
     run.review = true; $('qz-timer').hidden = true;
@@ -476,11 +485,11 @@
   function done() {
     run.list.forEach(paint);
     var r = tally(run.list), dur = run.dur || Math.round((Date.now() - run.t0) / 1000);
-    if (run.sim) { var cb = run.cb, out = { r: r, list: run.list, snap: snapOf(run.list), dur: dur, qt: run.qt }; run = null; sec.classList.remove('sim', 'marking', 'reviewing'); if (cb) cb(out); return; }
+    if (run.sim) { var cb = run.cb, out = { r: r, list: run.list, snap: snapOf(run.list), dur: dur, qt: run.qt, rd: run.readMs }; run = null; sec.classList.remove('sim', 'marking', 'reviewing'); if (cb) cb(out); return; }
     var res = commit(run.list);
     runs.push({ t: run.label, pct: r.pct, sc: Math.round(Math.max(0, r.sc) * 100) / 100, mx: r.mx, n: run.list.length, f: r.f, mode: run.mode, mins: run.mins, dur: dur, at: Date.now() });
     saveHist();
-    last = { r: r, label: run.label, list: run.list, dur: dur, hints: Object.keys(run.hints).length, mode: run.mode, mins: run.mins, idx: runs.length - 1, res: res, cs: run.cs, qt: run.qt };
+    last = { r: r, label: run.label, list: run.list, dur: dur, hints: Object.keys(run.hints).length, mode: run.mode, mins: run.mins, idx: runs.length - 1, res: res, cs: run.cs, qt: run.qt, rd: run.readMs };
     run = null; goHome();
   }
   function rescore(q) {   // a mark changed while reviewing the run just submitted
@@ -533,7 +542,7 @@
     var h = '', od = $('qz-home').querySelector('.qs-filt'); if (od) filtOpen = od.open;   // the filters stay open or closed across re-renders
     if (last) { var r = last.r;
       h += '<div class="qh-result" id="qz-result"><h3>' + T.resH + esc(last.label) + '</h3><span class="big">' + r.pct + '%</span>' + T.ptsOf(fmt(Math.max(0, r.sc)), fmt(r.mx)) +
-        '<div class="meta">' + T.resMeta(r, mmss(last.dur), last.hints) + '</div>' + qTimes(last.list, last.qt) + bars(r.by) +
+        '<div class="meta">' + T.resMeta(r, mmss(last.dur), last.hints) + '</div>' + qTimes(last.list, last.qt, last.rd) + bars(r.by) +
         '<div class="row"><button type="button" class="qbtn" data-act="review">' + T.bReview + '</button>' + (r.f < last.list.length ? '<button type="button" class="qbtn ghost" data-act="missed">' + T.bMissed + '</button>' : '') +
         '<button type="button" class="qbtn ghost" data-act="again">' + T.bAgain + '</button><button type="button" class="qbtn ghost" data-act="new">' + T.bNew + '</button></div></div>'; }
     var wh = whole(), any = filtered(), p = pool(), n = wh ? caseList(cfg.cs).length : runSize(p), nf = cfg.types.length + cfg.units.length + cfg.only.length;
@@ -681,7 +690,7 @@
     if (simMsg) h += '<p class="fs-msg">' + simMsg + '</p>';
     if (lastSim) { var b = lastSim.p2;
       h += '<div class="qh-result" id="fs-result"><h3>' + esc(T.fsDone(nameOf(lastSim.cs))) + '</h3><span class="fs-grade">' + lastSim.g.toFixed(1) + ' / 10</span>' +
-        '<div class="meta">' + T.fsMeta({ sc: fmt(Math.max(0, b.r.sc)), mx: fmt(b.r.mx), pct: b.r.pct, t: mmss(b.dur) }) + '</div>' + qTimes(b.list, b.qt) +
+        '<div class="meta">' + T.fsMeta({ sc: fmt(Math.max(0, b.r.sc)), mx: fmt(b.r.mx), pct: b.r.pct, t: mmss(b.dur) }) + '</div>' + qTimes(b.list, b.qt, b.rd) +
         bars(b.r.by) +
         '<div class="row"><button type="button" class="qbtn" data-f="r2">' + T.fsR2 + '</button><button type="button" class="qbtn ghost" data-f="start">' + T.fsNew + '</button></div></div>'; }
     h += '<div class="fs-parts one">' +

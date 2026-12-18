@@ -37,7 +37,7 @@ UI = {
                     "<b>la respuesta en la primera línea</b>, el análisis con datos del caso y una conclusión. Lo que va entre corchetes se rellena "
                     "con el caso.",
                rules=[("Primero la respuesta", "La primera línea contesta exactamente lo que pide el enunciado y nombra el modelo. Si el tiempo se acaba, el punto ya está."),
-                      ("Una tabla, no párrafos", "Cinco fuerzas, PESTEL, DAFO, VRIO, pros y contras, cuadro de mando: en tabla, una fila por elemento, una evidencia con cifra por fila."),
+                      ("Una línea por elemento, no párrafos", "El examen es texto plano, sin tablas: cada factor, fuerza o cuadrante en una sola línea, con su evidencia y una cifra. Si hay dos momentos, los dos en la misma línea: Político: sin apoyo (0) → Pacto Verde, 25% de superficie ecológica en 2030 (+1)."),
                       ("Cifras del caso", "Dos o tres cifras por apartado, con la operación escrita (106 / 2.528 = 4,2%) y lo que significa."),
                       ("Cierra cada apartado", "Una frase en negrita que responde al verbo del enunciado: concluye, recomienda, identifica."),
                       ("Tiempo", "Con 8 preguntas en unas 3 horas: 20 minutos de lectura y unos 18 por pregunta. Un apartado del 35% son unos 6 minutos y 120 a 150 palabras.")]),
@@ -47,7 +47,7 @@ UI = {
                     "<b>the answer in the first line</b>, the analysis with the case's data, and a conclusion. Text in square brackets is filled "
                     "from the case.",
                rules=[("Answer first", "The first line answers exactly what the question asks and names the model. If time runs out, the point is already banked."),
-                      ("A table, not paragraphs", "Five forces, PESTEL, SWOT, VRIO, pros and cons, scorecard: as a table, one row per element, one piece of evidence with a figure per row."),
+                      ("One line per element, not paragraphs", "The exam is plain text with no tables: each factor, force or quadrant on a single line, with its evidence and a figure. With two moments, both on the same line: Political: no support (0) → Green Deal, 25% of farmland organic by 2030 (+1)."),
                       ("The case's figures", "Two or three figures per sub-part, with the operation written out (106 / 2,528 = 4.2%) and what it means."),
                       ("Close every sub-part", "One bold sentence that answers the question's verb: conclude, recommend, identify."),
                       ("Time", "With 8 questions in about 3 hours: 20 minutes of reading and about 18 per question. A 35% sub-part is about 6 minutes and 120 to 150 words.")]),
@@ -90,9 +90,10 @@ def html(lang, load, idx):
             link = ' <a href="#%s" class="pb-open" title="%s">↗</a>' % (e["step"], U["open"]) if e.get("step") else ""
             if d.get("grid"):
                 gr = d["grid"]
-                ana = '<div class="tbl"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
-                    "".join("<th>%s</th>" % h for h in gr["head"]),
-                    "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % _blank(c) for c in r) for r in gr["rows"]))
+                # the exam is typed in a plain-text box (no tables, Daniel): each row becomes the line he types
+                line = lambda r, f: "<b>%s:</b> %s" % (f(r[0]), ", ".join(f(c) for c in r[1:]))
+                ana = '<div class="pb-lines"><p class="pb-lh">%s</p>%s</div>' % (
+                    line(gr["head"], lambda x: x), "".join("<p>%s</p>" % line(r, _blank) for r in gr["rows"]))
             else:
                 ana = "<ul>%s</ul>" % "".join("<li>%s</li>" % _blank(s) for s in d.get("steps", []))
             o.append(

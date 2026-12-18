@@ -830,3 +830,9 @@ details.pb-card[open] > summary { border-bottom: 1px dashed var(--line); }
 .qt-h { color: #6b7383; margin-right: 4px; }
 .qt-c { padding: 2px 8px; border-radius: 8px; background: #f3f5fa; font-variant-numeric: tabular-nums; }
 .qt-c.over { background: #fdf0ef; color: #b42318; }
+/* the analysis as the lines typed in the exam's plain-text box */
+.pb-lines { border-left: 3px solid #dfe5f2; padding: 2px 0 2px 12px; }
+.pb-lines p { margin: 3px 0; }
+.pb-lines p.pb-lh { color: #6b7383; font-size: 13px; }
+.pb-lines p.pb-lh b { color: #6b7383; }
+#cheat-quiz #qz-readdone { background: #1f7a3a; }
