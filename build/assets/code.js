@@ -379,7 +379,7 @@
     function paintT() { if (run !== me || run.review) { stopTimer(); return; }
       if (qe) { var cq = pages()[page], rd = run.reading, open = rd || (cq && cq.dataset.kind === 'open'); qe.hidden = !open; qe.dataset.l = rd ? T.tRead : T.tQ;
         if (open) { var left = rd ? RMIN * 60000 - (Date.now() - run.t0) : QMIN * 60000 - qSpent(page), over = left < 0;
-          qe.textContent = over ? '+' + clock(-left) + ' ' + T.tOver : clock(left + 999);
+          qe.textContent = over ? '+' + clock(-left) : clock(left + 999);   // red and a plus sign: overtime, no words (Daniel)
           qe.classList.toggle('over', over); qe.classList.toggle('low', !over && left < 3 * 60000); } }
       if (!timed) { el.textContent = clock(Date.now() - run.t0); el.classList.remove('low'); return; }
       var r = Math.max(0, end - Date.now());

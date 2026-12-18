@@ -1807,9 +1807,9 @@ details.pb-card[open] > summary { border-bottom: 1px dashed var(--line); }
 #cheat-quiz .qtimer.low { color: #b42318; }
 #cheat-quiz .qtimer.qq.low { color: #9a5b00; background: #fff4dc; }
 #cheat-quiz .qtimer.qq.low::before { color: #9a5b00; }
-#cheat-quiz .qtimer.qq.over { color: #fff; background: #c2412d; font-size: 32px; }
+#cheat-quiz .qtimer.qq.over { color: #fff; background: #c2412d; }
 #cheat-quiz .qtimer.qq.over::before { color: #fde3dc; }
-@media (max-width: 700px) { #cheat-quiz .qtimer { font-size: 24px; min-width: 0; } #cheat-quiz .qtimer.qq { font-size: 28px; } #cheat-quiz .qtimer.qq.over { font-size: 22px; } }
+@media (max-width: 700px) { #cheat-quiz .qtimer { font-size: 24px; min-width: 0; } #cheat-quiz .qtimer.qq { font-size: 28px; } }
 #cheat-quiz .run-bar .rb-break { flex-basis: 100%; height: 0; }
 #cheat-quiz .run-bar .rb-clocks { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 #cheat-quiz .run-bar .rb-clocks:empty, #cheat-quiz .run-bar .rb-clocks:not(:has(.qtimer:not([hidden]))) { display: none; }
@@ -4036,7 +4036,7 @@ window.addEventListener('load',function(){setTimeout(paint,0);});window.addEvent
     function paintT() { if (run !== me || run.review) { stopTimer(); return; }
       if (qe) { var cq = pages()[page], rd = run.reading, open = rd || (cq && cq.dataset.kind === 'open'); qe.hidden = !open; qe.dataset.l = rd ? T.tRead : T.tQ;
         if (open) { var left = rd ? RMIN * 60000 - (Date.now() - run.t0) : QMIN * 60000 - qSpent(page), over = left < 0;
-          qe.textContent = over ? '+' + clock(-left) + ' ' + T.tOver : clock(left + 999);
+          qe.textContent = over ? '+' + clock(-left) : clock(left + 999);   // red and a plus sign: overtime, no words (Daniel)
           qe.classList.toggle('over', over); qe.classList.toggle('low', !over && left < 3 * 60000); } }
       if (!timed) { el.textContent = clock(Date.now() - run.t0); el.classList.remove('low'); return; }
       var r = Math.max(0, end - Date.now());

@@ -842,9 +842,9 @@ details.pb-card[open] > summary { border-bottom: 1px dashed var(--line); }
 #cheat-quiz .qtimer.low { color: #b42318; }
 #cheat-quiz .qtimer.qq.low { color: #9a5b00; background: #fff4dc; }
 #cheat-quiz .qtimer.qq.low::before { color: #9a5b00; }
-#cheat-quiz .qtimer.qq.over { color: #fff; background: #c2412d; font-size: 32px; }
+#cheat-quiz .qtimer.qq.over { color: #fff; background: #c2412d; }
 #cheat-quiz .qtimer.qq.over::before { color: #fde3dc; }
-@media (max-width: 700px) { #cheat-quiz .qtimer { font-size: 24px; min-width: 0; } #cheat-quiz .qtimer.qq { font-size: 28px; } #cheat-quiz .qtimer.qq.over { font-size: 22px; } }
+@media (max-width: 700px) { #cheat-quiz .qtimer { font-size: 24px; min-width: 0; } #cheat-quiz .qtimer.qq { font-size: 28px; } }
 #cheat-quiz .run-bar .rb-break { flex-basis: 100%; height: 0; }
 #cheat-quiz .run-bar .rb-clocks { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 #cheat-quiz .run-bar .rb-clocks:empty, #cheat-quiz .run-bar .rb-clocks:not(:has(.qtimer:not([hidden]))) { display: none; }
