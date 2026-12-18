@@ -547,6 +547,7 @@ W["en"].update(
     cv_f=["Price", "Factor the industry\ntakes for granted", "Factor it\nover-serves", "Standard\nfactor", "Factor buyers\nwant more of", "Factor nobody\noffers yet"],
     cv_a=["reduce", "eliminate", "reduce", "keep", "raise", "create"],
     cv_old="industry: rivals' curves look alike (red ocean)", cv_new="new value curve (blue ocean)",
+    cv_y="Offering level", cv_x="Factors the industry competes on",
     cv_errc=[("Eliminate", "Which factors the industry takes for granted should go?", "cost ↓"),
              ("Reduce", "Which should fall well below the industry standard?", "cost ↓"),
              ("Raise", "Which should rise well above the industry standard?", "value ↑"),
@@ -584,6 +585,7 @@ W["es"].update(
     cv_f=["Precio", "Factor que el\nsector da por hecho", "Factor que\nsobreatiende", "Factor\nestándar", "Factor que el\ncliente quiere más", "Factor que aún\nnadie ofrece"],
     cv_a=["reducir", "eliminar", "reducir", "mantener", "incrementar", "crear"],
     cv_old="sector: las curvas de los rivales se parecen (océano rojo)", cv_new="curva de valor nueva (océano azul)",
+    cv_y="Nivel de oferta", cv_x="Factores en los que compite el sector",
     cv_errc=[("Eliminar", "¿Qué factores que el sector da por sentados deben desaparecer?", "coste ↓"),
              ("Reducir", "¿Cuáles deben quedar muy por debajo del estándar del sector?", "coste ↓"),
              ("Incrementar", "¿Cuáles deben quedar muy por encima del estándar del sector?", "valor ↑"),
@@ -645,7 +647,7 @@ def _canvas(s, w, factors, actions, curves, x0, x1, y0, k, lab_size=9.5):
 def fig_canvas(L):
     """Framework: a schematic strategy canvas (industry curve and a new curve) and the four ERRC questions. No company."""
     w = W[L]
-    s = Svg(640, 340, w["cv_desc"])
+    s = Svg(640, 358, w["cv_desc"])
     s.text(330, 16, w["cv_t"], size=11, bold=True)
     s.line(70, 34, 94, 34, color="red", sw=2, dash="6 4")
     s.text(100, 38, w["cv_old"], size=10, color="red", anchor="start", bold=True)
@@ -653,12 +655,15 @@ def fig_canvas(L):
     s.text(440, 38, w["cv_new"], size=10, color="blue", anchor="start", bold=True)
     _canvas(s, w, w["cv_f"], w["cv_a"], [([4, 4, 4.5, 3, 2, 0], "red", "6 4", 2, False), ([2, 0, 1.5, 3, 4.5, 4.5], "blue", None, 2.6, True)],
             70, 620, 178, 24)
+    s.arrow(70, 178, 70, 46, color="fg", sw=1.2)
+    s.vtext(30, 118, w["cv_y"], size=10, color="fg")
+    s.text(345, 241, w["cv_x"], size=10, bold=True, color="fg")
     tones = ["red", "orange", "green", "blue"]
     for i, ((t, q, e), tone) in enumerate(zip(w["cv_errc"], tones)):
         x = 20 + i * 152
-        s.box(x, 236, 146, 64, q, title=t, tone=tone, size=10, title_size=11)
-        s.text(x + 73, 314, e, size=10, bold=True, color=tone)
-    s.text(320, 334, w["cv_sum"], size=10, color="fg", bold=True)
+        s.box(x, 254, 146, 64, q, title=t, tone=tone, size=10, title_size=11)
+        s.text(x + 73, 332, e, size=10, bold=True, color=tone)
+    s.text(320, 352, w["cv_sum"], size=10, color="fg", bold=True)
     return s.render()
 
 
