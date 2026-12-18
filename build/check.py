@@ -92,8 +92,14 @@ def check_unit(m, ids):
     # links to anchors are checked after the full build (tools/test)
 
 
+def check_text(w, s):
+    if "·" in s: E("%s: a middle dot" % w)
+    if re.search(r"<(i|em)[\s>]", s): E("%s: italics" % w)
+
+
 def check_cases(name, m, ids):
     for c in m.CASES:
+        check_text("%s %s" % (name, c.get("id")), repr(c))
         w = "%s %s" % (name, c.get("id"))
         for k in ("id", "kind", "title", "top", "questions"):
             if k not in c: E("%s: missing %s" % (w, k))
@@ -110,6 +116,10 @@ def check_cases(name, m, ids):
         if any("·" in str(v) for v in card.values()): E("%s: a middle dot in the card" % w)
         tot = sum(q["pts"] for q in c["questions"])
         for p in c.get("context", []): check_html(w + " context", p)
+        if c.get("doc") and not c["doc"].get("title"): E("%s: doc needs a title" % w)
+        if c.get("doc"):
+            for p in c.get("context", []):
+                for tbl in re.findall(r"<table.*?</table>", p, re.S): check_html(w + " context table", tbl)
         for ex in c.get("exhibits", []):
             check_html(w + " exhibit", ex["html"])
             for sv in re.findall(r"<svg.*?</svg>", ex["html"], re.S): check_svg(w + " exhibit svg", sv)
@@ -141,6 +151,8 @@ def main():
     global LANG
     LANG = lang
     cdir, kdir = ("content", "cases") if lang == "en" else ("content_" + lang, "cases_" + lang)
+    if "--kdir" in args:   # a staging folder of case modules, e.g. --kdir cases_next
+        i = args.index("--kdir"); kdir = args[i + 1]; del args[i:i + 2]
     names = args
     if not names:
         names = [os.path.basename(f)[:-3] for f in sorted(glob.glob(os.path.join(HERE, cdir, "u[0-9][0-9].py")))]

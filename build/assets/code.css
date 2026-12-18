@@ -789,8 +789,11 @@ details.case-st .case-doc { max-width: 780px; margin: 14px auto 18px; padding: 3
 #cheat-quiz .test-head details.case-st .case-doc ol, #cheat-quiz .test-head details.case-st .case-doc ul { font-size: 15px; line-height: 1.55; margin: 0 0 11px; padding-left: 1.4em; }
 .case-doc h3.doc-ax { margin: 30px 0 4px; padding-top: 16px; border-top: 1px solid #d5dae2; font: 700 18px var(--font-body); color: #111827; }
 .case-doc .doc-ex h4 { font-size: 15px; margin: 16px 0 6px; }
-.case-doc .tbl table { font-size: 13.5px; border-collapse: collapse; width: 100%; }
+.case-doc .tbl table { font-size: 13px; border-collapse: collapse; width: 100%; table-layout: fixed; }
+.case-doc .tbl tr > :first-child { width: 24%; }
 .case-doc .tbl th, .case-doc .tbl td { border: 1px solid #cfd5de; padding: 6px 8px; vertical-align: top; }
 .case-doc .tbl th { background: #f3f5f8; font-weight: 700; font-size: 12.5px; color: #374151; }
-.case-doc td.num, .case-doc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-doc .tbl { overflow-x: auto; }
+.case-doc .tbl th, .case-doc .tbl td { white-space: normal; overflow-wrap: break-word; hyphens: auto; }
+.case-doc td.num, .case-doc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: normal; }
 @media (max-width: 700px) { details.case-st .case-doc { padding: 20px 16px; } .case-doc .doc-run { flex-direction: column; gap: 2px; } }

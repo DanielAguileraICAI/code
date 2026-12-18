@@ -540,16 +540,17 @@ def case_head(c):
         o.append('<p class="case-src">%s</p>' % c["source"])
     if c.get("context") or c.get("exhibits"):
         d = c.get("doc")
+        nb = lambda x: re.sub(r"(\d) (%|€|M€)", "\\1&nbsp;\\2", x)   # a number never splits from its % or € at a line end
         if d:
             # the statement laid out like the exam's PDF: running head, title, subtitle, numbered sections, then the exhibits
             o.append('<details class="case-st"%s><summary>%s</summary><div class="case-doc"><div class="doc-run"><span>%s</span><span>%s</span></div>'
                      '<h3 class="doc-t">%s</h3>%s%s' % (
                          "" if c.get("closed") else " open", T("st"), d.get("run", ""), d.get("tag", ""), d["title"],
-                         '<p class="doc-sub">%s</p>' % d["sub"] if d.get("sub") else "", paras(c.get("context"))))
+                         '<p class="doc-sub">%s</p>' % d["sub"] if d.get("sub") else "", nb(paras(c.get("context")))))
             if c.get("exhibits"):
                 o.append('<h3 class="doc-ax">%s</h3>' % d.get("ax", T("ax")))
             for ex in c.get("exhibits", []):
-                o.append('<div class="doc-ex"><h4>%s</h4>%s</div>' % (ex["title"], ex["html"]))
+                o.append('<div class="doc-ex"><h4>%s</h4>%s</div>' % (ex["title"], nb(ex["html"])))
             o.append("</div></details>")
         else:
             o.append('<details class="case-st"%s><summary>%s</summary><div class="case-body">%s' % (
