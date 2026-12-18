@@ -639,7 +639,7 @@ def practice_html(cases, topn, units=()):
     o.append('<p class="lede">%s</p>' % (T("p_lede") % (len(cases), n_course, n_new, n_q, n_sheet)))
     o.append('<div class="toolbar run-bar" role="group" aria-label="%s"><span class="rb-label" id="qz-label"></span><span class="rb-mode" id="qz-modetag"></span>'
              '<span class="qstat">%s <b id="qz-k">1</b> %s <b id="qz-n">0</b>, <span id="qz-ansl">%s</span> <b id="qz-ans">0</b></span>'
-             '<span class="qtimer" id="qz-timer" hidden>30:00</span><span class="qtimer qq" id="qz-qtimer" hidden>20:00</span><span class="tb-right"><button type="button" class="qbtn" id="qz-readdone" hidden></button><button type="button" class="qbtn ghost" id="qz-exit">%s</button>'
+             '<span class="rb-break"></span><span class="rb-clocks"><span class="qtimer qq" id="qz-qtimer" hidden>20:00</span><span class="qtimer" id="qz-timer" hidden>30:00</span></span><span class="tb-right"><button type="button" class="qbtn" id="qz-readdone" hidden></button><button type="button" class="qbtn ghost" id="qz-exit">%s</button>'
              '<button type="button" class="qbtn" id="qz-submit">%s</button></span><span class="rb-prog" aria-hidden="true"><i id="qz-prog"></i></span></div>'
              '<div id="qz-home"></div><div id="fs-home"></div><div class="qgrid" id="qz-grid" aria-label="%s"></div>' % (
                  T("rb_aria"), T("rb_q"), T("rb_of"), T("rb_ans"), T("rb_exit"), T("rb_submit"), T("grid_aria")))
