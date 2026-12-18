@@ -1,5 +1,5 @@
 """Examen final real del curso pasado (2025-26): el caso Veritas con sus ocho preguntas tal como se pusieron, cada una el 12,5% de la nota.
-El texto del caso es un caso publicado con derechos de autor: el enunciado resume sus hechos; las respuestas modelo se han escrito para esta página."""
+El texto del caso es un caso publicado con derechos de autor: el enunciado se ha reescrito en el formato del curso con sus hechos; las respuestas modelo se han escrito para esta página."""
 from working import WORK, STEP
 
 
@@ -10,62 +10,139 @@ T = lambda rows, head, num=(): (
 
 VERITAS = dict(
     id="qz-c05", kind="course", order=0,
-    title="Veritas: un supermercado ecológico cuando todos venden ecológico",
+    title="Veritas: ecológico para todos",
     toc="Veritas (examen final del curso pasado)",
     top=[3, 6, 8, 2, 4, 7],
     meta="Examen final real del curso pasado, todo el temario, 10 puntos, unas 3 horas",
     card=dict(sector="Distribución de alimentación ecológica", type="Examen final real 2025–26",
               brief="La primera cadena de supermercados ecológicos de España y primera B Corp europea del sector tuvo sus primeras pérdidas cuando todos empezaron a vender ecológico y creció el greenwashing.",
               ask="¿Cómo puede Veritas seguir siendo diferente y qué plan debe seguir en 2026–2029?"),
+    doc=dict(run="Creación, organización y dirección de empresas, 2026-2027", tag="Caso Veritas, examen final 2025-26",
+             title="Veritas: ecológico para todos", sub="Caso sobre estrategia competitiva, propósito e impacto positivo"),
     source="Examen final real del curso pasado (2025–26): las ocho preguntas tal como se pusieron, cada una vale el 12,5% de la nota (1,25 "
-           "puntos sobre 10). El caso es un caso publicado de escuela de negocios y no se reproduce: el enunciado de abajo resume sus hechos "
-           "con nuestras palabras. El examen pregunta por 2025 y el caso termina en 2022; las respuestas usan las cifras del caso y dicen "
-           "cuándo suponen algo.",
+           "puntos sobre 10). El caso es un caso publicado de escuela de negocios; el enunciado de abajo está reescrito en el formato del curso, "
+           "con nuestras palabras y con los hechos y cifras del caso. El examen pregunta por 2025 y el caso termina en 2022; las respuestas usan "
+           "las cifras del caso y dicen cuándo suponen algo.",
     context=[
-        "<p><b>1. La empresa.</b> Veritas es una cadena española de supermercados ecológicos fundada en Barcelona en 2002 por las familias "
-        "de su fundador y consejero delegado, Silvio Elías, y del grupo de aceites Borges, con otros socios. El fundador conoció los productos "
-        "ecológicos como comprador en una cadena de supermercados holandesa. El objetivo era normalizar la compra ecológica: una cadena "
-        "especializada de supermercados, que no existía en España, con volumen suficiente para reducir el diferencial de precio que alejaba "
-        "al cliente (debido a una logística ineficiente, demasiados intermediarios y márgenes muy amplios).</p>",
-        "<p>Las siete primeras tiendas (2002–03) se presentaban como “productos ecológicos” y solo atrajeron a los convencidos, que compraban "
-        "de vez en cuando. Veritas se reposicionó hacia la <b>alimentación saludable y “de verdad” para todos</b>, convirtió al personal de "
-        "tienda en educador y habló con el cliente con talleres, una revista, boletines y redes sociales. Las ventas crecieron entre el 15% y "
-        "el 25% al año desde 2005; ganó dinero desde 2009 y abrió unas tres tiendas al año con una inversión de 300.000 a 500.000 € cada una. "
-        "El sobreprecio frente a la alimentación convencional bajó del 50–100% a cerca del 20%.</p>",
-        "<p><b>2. El negocio en 2020.</b> Ventas del grupo de <b>106 M€</b> (+8%), una cuota del 9,5% de la distribución especializada en "
-        "productos ecológicos en España (24,8% en Cataluña), 77 tiendas, un canal online que creció más del 200% en 2020, 770 empleados y más "
-        "de 6.000 referencias ecológicas certificadas, 550 de marca propia. Todo lo que vende es ecológico. <b>2021 lo cerró con pérdidas</b>, "
-        "las primeras en mucho tiempo.</p>",
-        "<p><b>3. El mercado.</b> Lo ecológico era solo el 2,5% del gasto en alimentación en España, frente al 12,1% de Dinamarca, el 11,3% de "
-        "Austria o el 6,4% de Alemania (anexo 1). En una encuesta de 2021, el 29% de los consumidores europeos no pagaría más por comida "
-        "ecológica y solo el 14% pagaría más de un 10% extra. Los motivos de compra eran la salud, evitar pesticidas, el medio ambiente, el "
-        "bienestar animal y el sabor. Las cadenas generalistas entraron: Carrefour con más de 2.000 productos ecológicos, tienda online y "
-        "tiendas ecológicas desde 2017; Eroski con 1.600 referencias (un 6% de marca propia); la marca ecológica de Aldi en el 21% de sus "
-        "tiques; Lidl, Dia y otras con un 15% o más de la cesta básica certificada. También se multiplicaron los especialistas (Naturitas, "
-        "Herbolario Navarro, Planeta Huerto y otros). En 2022 un sindicato agrario catalán acusó a una cadena regional con pocos productos "
-        "ecológicos de presentarse como supermercado ecológico: competencia desleal que además presionaba a la baja el precio en origen.</p>",
-        "<p>La directora de comunicación, marketing e impacto de Veritas resumía el problema: lo ecológico ya resulta atractivo, pero el "
-        "cliente no mira detrás de la etiqueta, y una cadena que pone “bio” en sus bolsas puede vender cien productos ecológicos de diez mil. "
-        "La dirección admitía que, si su estrategia se apoya en un producto ecológico y un precio, una gran cadena podría copiarla mañana.</p>",
-        "<p><b>4. El impacto.</b> En 2016 Veritas fue la primera cadena de supermercados de Europa certificada como <b>B Corp</b>, con 80,3 "
-        "puntos (el umbral es 80 y el máximo 200); llegó a 96,8 en 2018 y a 97,6 en 2020, frente a 50,9 de una empresa convencional (anexo 2). "
-        "Su modelo de negocio de impacto es la reducción de tóxicos: solo vende productos ecológicos. La recertificación, ahora cada tres años, "
-        "tocaba en 2023, y B Lab actualiza su evaluación con regularidad. Algunas iniciativas:</p>",
-        "<ul><li><b>Proveedores</b>: 530 proveedores nacionales (88%), agricultores y distribuidores de todos los tamaños; un manual de buenas "
-        "prácticas para llevarlos hacia la agricultura regenerativa; la exigencia de envases sin bisfenol, que hizo que algunos descubrieran "
-        "que lo usaban.</li>"
-        "<li><b>Residuos</b>: un residuo orgánico de primera calidad por cuya recogida todavía paga (“una mina de oro”); la cerveza Segunda "
-        "Vida, hecha con el pan que no se vende; donaciones de alimentos a punto de caducar, limitadas por lo que pueden absorber las entidades "
-        "locales; una cocina central que convierte la fruta y verdura tocada en compotas y salsas con un mínimo del 70% de materia "
-        "aprovechada.</li>"
-        "<li><b>Envases</b>: botellas de agua de vidrio retornables con un 80% de retorno pero un gran coste logístico; un sistema anterior de "
-        "botellas de vino retornables llegó al 15% de retorno y se abandonó porque lavarlas en una planta lejana hacía cada botella más cara "
-        "que una nueva.</li>"
-        "<li><b>Energía</b>: electricidad 100% renovable, emisiones un 46% por debajo de 2015 pese a tener 42 tiendas más, cambio de gases "
-        "refrigerantes (−60%).</li></ul>",
-        "<p><b>5. El dilema.</b> Lo ecológico ya no diferencia por sí solo. ¿Puede Veritas unir su propósito y su impacto con la "
-        "diferenciación que necesita, qué tensiones aparecen entre ambos, entenderá el cliente el esfuerzo y puede una certificación como "
-        "B Corp protegerla del greenwashing?</p>",
+        "<h4>1. Veritas: ecológico para todos</h4>",
+        "<p>A comienzos de 2022 Silvio Elías, fundador y consejero delegado de Veritas, tenía sobre la mesa un dato que la empresa no veía desde "
+        "hacía muchos años: la cadena de supermercados ecológicos había cerrado 2021 en pérdidas. La alimentación ecológica, la idea sobre la que "
+        "Elías había levantado el negocio veinte años antes, ya no era algo exclusivo de Veritas: todas las grandes cadenas de España tenían "
+        "lineales ecológicos y cada vez más tiendas se presentaban como verdes sin mucho que lo respaldara. Además, en 2023 tocaba renovar "
+        "la certificación B Corp, y cada renovación había supuesto aspirar a más puntos.</p>",
+        "<p>Elías llegó a lo ecológico casi por casualidad. Tras licenciarse en Empresariales a finales de los noventa pasó dos años en el "
+        "departamento de compras de Albert Heijn, la cadena holandesa de supermercados con el 27% de su mercado, donde descubrió una categoría "
+        "nueva: productos cultivados sin abonos sintéticos ni restos químicos, cada vez más pedidos. De vuelta en Barcelona en 1999 entró en el departamento comercial de Caprabo, participó en el lanzamiento de su tienda online "
+        "y logró que el responsable de compras de fruta y verdura probara algunos productos con certificado ecológico en unas cuantas tiendas. Se "
+        "vendieron bien.</p>",
+        "<p>En 2002 la familia Elías y la familia Pont, propietaria del grupo aceitero Borges, fundaron Veritas junto con otros socios. Pusieron "
+        "capital y experiencia en distribución alimentaria, y un objetivo: que comprar ecológico fuera algo normal. Según Elías, el producto "
+        "ecológico estaba disperso y mezclado con dietética en tiendas pequeñas, y su precio superaba con mucho su sobrecoste real por una "
+        "logística ineficiente, demasiados intermediarios y márgenes excesivos. La respuesta fue una "
+        "cadena de supermercados especializados en ecológico, un formato que aún no existía en España, con volumen suficiente para bajar los "
+        "precios.</p>",
+        "<p>Las siete primeras tiendas, abiertas en 2002 y 2003, lucían el rótulo «Veritas, productos ecológicos». No salió como esperaban. Quien ya conocía "
+        "el producto ecológico entraba; quien lo veía como algo raro o «hippy» se quedaba fuera. Veritas solo captó a los "
+        "convencidos, que, según recordaba el consejero Xavier Pont, compraban algún artículo de vez en cuando en lugar de hacer allí la compra de "
+        "la semana.</p>",
+        "<p>La empresa cambió el rumbo. En lugar de la palabra ecológico puso en el centro la <b>alimentación saludable para todos</b>, apoyada en "
+        "la idea de alimento de verdad y en sus valores: salud, sabor, cercanía, biodiversidad, medio ambiente y consumo consciente y responsable. "
+        "El logotipo pasó a ser «Veritas: alimentos de verdad». Desde 2005 las ventas crecieron entre un 15% y un 25% al año; desde 2009 la "
+        "empresa ganó dinero y aceleró hasta unas tres aperturas al año, con una inversión media de 300.000 a 500.000 euros por tienda.</p>",
+        "<p>Pont atribuía el cambio a dos factores. Uno fue el precio: el sobreprecio frente a lo convencional bajó del 50–100% inicial a cerca "
+        "del 20%. El otro fue la educación. Veritas renovó sus tiendas, convirtió a su "
+        "personal en educadores y habló con los clientes por todos los canales: buzón de sugerencias, talleres, la revista Veritas, redes "
+        "sociales, correos y un boletín semanal.</p>",
+        "<p><b>El negocio en 2020.</b> El grupo cerró 2020 con una facturación de <b>106 millones de euros</b>, un 8% más que en 2019, y lideraba "
+        "la distribución especializada en productos ecológicos en España con una cuota del 9,5%, que subía al 24,8% en Cataluña, su región de "
+        "origen. Tenía 77 tiendas y un canal online cuyas ventas habían crecido más de un 200% sobre 2019, y empleaba a 770 personas. Vendía más "
+        "de 6.000 referencias ecológicas certificadas, más de 550 de ellas con marca Veritas; todo lo que había en sus lineales era ecológico. Su "
+        "propósito declarado era aumentar la esperanza y la calidad de vida de las personas y del planeta mediante la alimentación ecológica y un "
+        "modo de vida sostenible, y el impacto era uno de sus cinco valores, junto con el liderazgo, la pasión, la honestidad y la amabilidad.</p>",
+        "<h4>2. Un mercado en el que todos venden ecológico</h4>",
+        "<p>Lo ecológico seguía ocupando poco espacio en la cesta española. En 2020 suponía el 2,5% del gasto en alimentación en España, igual que "
+        "en Irlanda, frente al 12,1% de Dinamarca, el 11,3% de Austria, el 10,8% de Suiza, el 6,5% de Francia, el 6,4% de Alemania y el "
+        "3,5% de Italia. En dinero, las ventas minoristas ecológicas en España fueron de 2.528 millones de euros, una fracción de las de Alemania "
+        "o Francia (anexo 1). Para cualquier minorista ecológico, el margen de crecimiento parecía enorme.</p>",
+        "<p>Cuánto estaba dispuesto a pagar el cliente era otra cuestión. En una encuesta de 2021 a consumidores europeos, el 29% dijo que no "
+        "pagaría nada más por la comida ecológica, el 35% solo aceptaría un pequeño sobreprecio, el 22% pagaría hasta un 10% más y el 14% "
+        "pagaría más de un 10% extra. En España los principales motivos para comprar ecológico eran la salud, evitar pesticidas, el medio "
+        "ambiente, el bienestar animal y, en último lugar, el sabor.</p>",
+        "<p><b>Las cadenas generalistas.</b> Las grandes cadenas entraron. Alcampo, El Corte Inglés, Carrefour y Eroski eran "
+        "las cuatro grandes con surtido ecológico. Carrefour decía tener más de 2.000 productos ecológicos y tiendas online ecológicas, y abrió su "
+        "primera tienda ecológica en 2017 con planes de abrir más. Eroski lanzó en 2020 dos marcas ecológicas, una para envasados "
+        "y otra para frescos, y llegó a 1.600 referencias ecológicas a finales de 2022, solo un 6% de ellas de marca propia. Gadis, Condis, "
+        "Consum, Aldi, Caprabo y BM ofrecían en versión ecológica certificada el 25% o más de la cesta básica. Aldi indicaba que el 21% de sus "
+        "tiques incluía al menos un producto de su marca ecológica, tres o cuatro de media. MAS, Lidl y Dia llegaban al menos al 15%.</p>",
+        "<p><b>Los especialistas.</b> También se multiplicaron las cadenas especializadas: Espacio Orgánico, Naturitas, Herbolario Navarro, "
+        "Planeta Huerto y Biosano, entre otras. A principios de 2022 una cadena regional catalana con una selección reducida de productos "
+        "ecológicos quedó en el centro de una polémica por presentarse como supermercado ecológico. El sindicato agrario catalán denunció que era "
+        "competencia desleal frente a los distribuidores que certifican toda su actividad y que además presionaba a la baja el precio que se paga "
+        "al agricultor ecológico.</p>",
+        T([
+            ["Peso de lo ecológico en lo que vende", "El 100% del surtido", "Un surtido dentro de una tienda convencional: del 15% al 25% o más de la cesta básica", "Mayoritariamente ecológico"],
+            ["Referencias ecológicas", "Más de 6.000, más de 550 de marca propia", "Carrefour más de 2.000; Eroski 1.600 (6% de marca propia)", "El caso no lo indica"],
+            ["Formato", "77 supermercados y una tienda online", "Hipermercados, supermercados y descuento; alguna tienda ecológica (Carrefour desde 2017); tiendas online ecológicas", "Cadenas más pequeñas, herbolarios y tiendas online"],
+            ["Cómo presenta lo ecológico", "Alimentación de verdad y saludable para todos; el personal como educador", "Una etiqueta o línea más en la tienda (marcas «bio»)", "Oferta especializada para el comprador convencido"],
+            ["Principal activo", "Veinte años como pionera, confianza, B Corp desde 2016", "Afluencia a la tienda, escala y poder de compra", "Cercanía al comprador convencido"],
+        ], ["", "Veritas", "Supermercados generalistas", "Otros especialistas"]),
+        "<p>Sophie Pagnon, directora de comunicación, marketing e impacto de Veritas, veía aquí uno de los principales problemas de la empresa. "
+        "Quince años antes costaba explicar lo ecológico, que muchos tomaban por comida dietética e insípida para gente rara; ahora estaba de "
+        "moda. Lo que no se había ganado era un cliente lo bastante maduro como para "
+        "mirar detrás del mensaje. Una cadena podía imprimir «bio» en sus bolsas y vender cien referencias ecológicas entre diez mil, y muchos "
+        "clientes darían por hecho que toda la tienda era igual. La dirección lo tenía claro: si su estrategia se apoyaba solo en un producto "
+        "ecológico y un precio, Carrefour o cualquier otro podría copiarla al día siguiente.</p>",
+        "<p>Veritas confiaba en que, con el tiempo, el consumidor distinguiría lo ecológico de verdad de lo que lo era sobre todo en el "
+        "marketing. La diferencia importaba para la salud (más nutrientes, según los científicos), para el suelo, la biodiversidad y el agua, y "
+        "para las comunidades rurales, porque muchos productores ecológicos trabajaban fincas pequeñas.</p>",
+        "<h4>3. Medir y gestionar el impacto</h4>",
+        "<p>En 2016 Veritas fue la primera cadena de supermercados de Europa certificada como <b>B Corp</b>. Para Elías el paso confirmaba lo que "
+        "la empresa defendía desde 2002. La Evaluación de Impacto B pide a cada empresa que defina primero su modelo de negocio de impacto, la "
+        "forma en que está diseñada para generar un beneficio concreto a uno de sus grupos de interés. El de Veritas estaba en el área de medio "
+        "ambiente: la <b>reducción de tóxicos</b>, porque solo vendía productos ecológicos. Propósito y negocio estaban alineados desde el origen y, "
+        "aun así, la primera evaluación le dio 80,3 puntos, apenas tres décimas por encima del umbral de 80, en una escala cuyo máximo es 200.</p>",
+        "<p>La evaluación cubre cinco áreas de impacto (gobernanza, trabajadores, comunidad, medio ambiente y clientes), cada una dividida en temas "
+        "de impacto; unos se refieren a la operación diaria y otros al modelo de negocio. Veritas llegó a 96,8 puntos en 2018, 16,5 más que en la "
+        "primera evaluación, señal de que quería mejorar y no solo conservar el sello. En 2020, recertificada por tercera vez, obtuvo 97,6, frente "
+        "a una media de 50,9 de las empresas convencionales que hacen la evaluación (anexo 2). El avance no era lineal, porque B Lab revisa la "
+        "herramienta con regularidad para elevar el listón; en 2023 iba por su sexta versión. La recertificación, antes cada dos años, era ahora "
+        "cada tres, y la siguiente tocaba en 2023.</p>",
+        "<p>Para Pagnon la evaluación era una hoja de ruta útil, paralela a los objetivos propios de la empresa, y buscar el impacto por "
+        "convicción obligaba a superar muchas barreras, entre ellas concienciar al cliente. Para un minorista el esfuerzo es "
+        "mayor que para una empresa de servicios: quien mueve bienes de consumo arrastra impactos ambientales propios de su modelo y debe "
+        "trabajar más los temas operativos. Destacaban cuatro.</p>",
+        "<p><b>Proveedores.</b> Veritas trabajaba con 530 proveedores nacionales, el 88% del total, desde pequeños agricultores hasta "
+        "distribuidores. Ser ecológico era la única condición innegociable, pero quedaba mucho recorrido. La empresa preparaba un manual de buenas "
+        "prácticas para llevar, por ejemplo, a un productor de tomate ya ecológico hacia prácticas regenerativas que recuperan el suelo. Con "
+        "visitas y consejos prácticos a 530 proveedores, el impacto de la empresa se multiplicaba. Cuando Veritas exigió envases libres de bisfenol A, algunos descubrieron que los suyos lo contenían.</p>",
+        "<p><b>Residuos.</b> El residuo orgánico de sus centros de producción era de primera calidad y daba un compost excelente, pero Veritas "
+        "seguía pagando por su recogida; para Pagnon era una mina de oro por explotar, con la trazabilidad y el volumen como claves. Un proyecto circular ya en marcha era Segunda Vida, una cerveza elaborada con el pan no vendido de 20 tiendas: con 100 kilos de "
+        "pan se hacen 900 litros de cerveza; en 2021 la empresa convirtió 150 kilos de pan en cerveza y entre 2020 y 2021 vendió 477.172 unidades. "
+        "Los alimentos a punto de caducar se donaban, pero cada entidad absorbía lo que podía y algunas recogían una vez por semana, así que "
+        "Veritas combinaba varias, probando cada solución en pocas tiendas antes de extenderla. La fruta y la verdura "
+        "golpeadas pero en buen estado volvían a la cocina central para convertirse en compotas o tomate frito, con una etiqueta que indicaba el "
+        "porcentaje de materia prima aprovechada, como mínimo el 70%; los volúmenes no daban para venderlos todo el año.</p>",
+        "<p><b>Envases.</b> Las botellas de agua de vidrio retornables habían alcanzado un 80% de retorno, un gran resultado, pero para crear el hábito había que premiar al cliente y mantener el producto retornable más barato que el desechable, y el "
+        "coste logístico era enorme, de modo que el sistema reducía márgenes. Un sistema anterior de botellas de vino retornables, unos cinco años "
+        "antes, logró un 15% de retorno, pero la única planta capaz de lavarlas y esterilizarlas estaba en Alicante: recogerlas tienda a tienda, "
+        "lavarlas allí y devolverlas a cada bodega hacía que una botella lavada costara mucho más que una nueva, y el proyecto se abandonó.</p>",
+        "<p><b>Energía.</b> El frío que exige el producto fresco tiene un coste climático. Toda la energía de las "
+        "instalaciones del grupo procedía de fuentes renovables. Según la memoria integrada de 2020, las emisiones eran un 46% inferiores a las "
+        "de 2015 pese a tener 42 tiendas más. La sustitución de los gases refrigerantes de sus neveras ya había reducido un 60% las emisiones "
+        "correspondientes.</p>",
+        "<h4>4. La decisión</h4>",
+        "<p>A comienzos de 2022 Elías tenía que fijar el rumbo, y las posiciones a su alrededor tiraban en direcciones distintas. Pagnon sostenía que el impacto era lo que hacía a Veritas realmente distinta, pero admitía que el cliente no miraba "
+        "detrás de la etiqueta y que proyectos como los envases retornables costaban dinero. La lectura del pasado de Xavier Pont apuntaba a otro "
+        "lado: la empresa se había vuelto rentable cuando creció el volumen y se estrechó la diferencia de precio, y las pérdidas de 2021 hacían "
+        "urgente el margen. Y la dirección advertía que producto ecológico y precio era justo lo que podían copiar las generalistas. Elías tiene que llevar a su consejo una respuesta a tres preguntas:</p>",
+        "<ol><li>Cómo se diferenciará Veritas ahora que ser 100% ecológica ya no basta, y cómo defenderá su posición frente a las cadenas "
+        "generalistas y frente a los demás especialistas.</li>"
+        "<li>En qué áreas y temas de impacto debe avanzar antes de la recertificación de 2023 que además la distingan de sus competidores, y qué "
+        "tensiones entre impacto y rentabilidad tendrá que gestionar.</li>"
+        "<li>Cómo explicará su esfuerzo a los clientes, y si una certificación como B Corp puede ayudarla de verdad frente a quienes hacen "
+        "greenwashing.</li></ol>",
+        "<p>Elías no quiere solo más puntos: quiere usar la recertificación para aprender y mejorar, y explicar a sus clientes qué significa, para "
+        "ellos y para el planeta, comprar en un supermercado ecológico en todo lo que vende. Si lo entenderán es la pregunta abierta.</p>",
     ],
     exhibits=[
         dict(title="Anexo 1. La alimentación ecológica en Europa, 2020", html=T([
@@ -74,25 +151,34 @@ VERITAS = dict(
             ["Italia", "3.872", "60,4", "64", "3,5%"],
             ["España", "2.528", "46,7", "54", "2,5%"],
         ], ["País", "Ventas minoristas ecológicas (M€)", "Población (millones)", "Por habitante (€)", "Peso de lo ecológico en el gasto en alimentación"], num=(1, 2, 3, 4)) +
-            "<p>El gasto por habitante se ha recalculado con las dos primeras columnas (ventas ÷ población). Otros pesos: Dinamarca 12,1%, "
-            "Austria 11,3%, Suiza 10,8%, Irlanda 2,5%.</p>"),
-        dict(title="Anexo 2. Evaluación de impacto B de Veritas, 2020 (puntos)", html=T([
-            ["Gobernanza", "16,1", "misión asegurada 10,0, ética y transparencia 5,2"],
-            ["Trabajadores", "19,2", "salud, bienestar y seguridad 8,4, compromiso 3,2"],
-            ["Comunidad", "20,2", "impacto económico 6,6, cadena de suministro 5,3"],
+            "<p>Los cuatro mayores mercados de la UE. El gasto por habitante se ha recalculado con las dos primeras columnas (ventas ÷ población). "
+            "Otros pesos en el gasto en alimentación: Dinamarca 12,1%, Austria 11,3%, Suiza 10,8%, Irlanda 2,5%. Disposición a pagar más por la "
+            "comida ecológica (consumidores europeos, 2021): nada más 29%, un pequeño sobreprecio 35%, hasta un 10% más 22%, más de un 10% más 14%.</p>"),
+        dict(title="Anexo 2. Evaluación de Impacto B de Veritas, 2020 (puntos)", html=T([
+            ["Gobernanza", "16,1", "misión asegurada 10,0, ética y transparencia 5,2, misión y compromiso 0,9"],
+            ["Trabajadores", "19,2", "salud, bienestar y seguridad 8,4, compromiso y satisfacción 3,2, desarrollo profesional 2,0, seguridad financiera 1,9"],
+            ["Comunidad", "20,2", "impacto económico 6,6, gestión de la cadena de suministro 5,3, compromiso cívico y donaciones 3,2, diversidad, equidad e inclusión 2,9"],
             ["Clientes", "2,8", "solo gestión de clientes"],
-            ["Medio ambiente", "39,0", "reducción de tóxicos (modelo de negocio de impacto) 13,5, aire y clima 10,7, agua 1,0"],
-            ["Total", "97,6", "empresa convencional 50,9; umbral de certificación 80; máximo 200"],
-        ], ["Área de impacto", "Puntos", "Detalle"], num=(1,))),
+            ["Medio ambiente", "39,0", "reducción de tóxicos (modelo de negocio de impacto) 13,5, aire y clima 10,7, gestión ambiental 6,6, tierra y vida 6,6, agua 1,0"],
+            ["Total", "97,6", "media de una empresa convencional 50,9; umbral de certificación 80; máximo 200"],
+        ], ["Área de impacto", "Puntos", "Detalle"], num=(1,)) +
+            "<p>Puntuaciones publicadas por B Lab. Evaluaciones anteriores: 80,3 puntos en 2016 y 96,8 en 2018.</p>"),
         dict(title="Anexo 3. Fechas clave", html=T([
-            ["2002–03", "Fundación; siete tiendas que venden “productos ecológicos”"],
-            ["2005–2020", "Reposicionamiento hacia alimentación de verdad para todos; ventas +15–25% al año"],
+            ["2002–03", "Fundación por las familias Elías y Pont; siete tiendas que venden «productos ecológicos»"],
+            ["2005–2020", "Reposicionamiento hacia la alimentación de verdad para todos; ventas +15–25% al año"],
             ["2009", "Primeros beneficios; unas tres aperturas al año"],
             ["2016", "Primera cadena de supermercados de Europa certificada B Corp (80,3 puntos)"],
             ["2020", "106 M€ de ventas, 77 tiendas, 9,5% de la distribución especializada, 97,6 puntos B"],
             ["2021", "Primeras pérdidas en mucho tiempo"],
             ["2023", "Toca recertificarse como B Corp"],
         ], ["Año", "Hecho"])),
+        dict(title="Anexo 4. Las iniciativas de impacto en cifras", html=T([
+            ["Energía", "100% renovable; emisiones −46% frente a 2015 con 42 tiendas más", "Sustitución de gases refrigerantes (−60% de sus emisiones); rutas de reparto más limpias"],
+            ["Cerveza Segunda Vida", "Pan de 20 tiendas; 100 kg de pan para 900 litros; 477.172 unidades vendidas en 2020–21", "Convierte un residuo en producto"],
+            ["Productos de la cocina central", "Al menos un 70% de materia prima aprovechada", "Volúmenes pequeños, no se venden todo el año"],
+            ["Agua en botellas retornables", "80% de retorno", "Premio al cliente y un coste logístico muy alto: menos margen"],
+            ["Botellas de vino retornables (abandonado)", "Cerca de un 15% de retorno", "Planta de lavado en Alicante; una botella lavada costaba más que una nueva"],
+        ], ["Iniciativa", "Cifra", "Efecto y coste"])),
     ],
     questions=[
         # ---------------------------------------------------------------- 1

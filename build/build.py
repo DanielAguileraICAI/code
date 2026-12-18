@@ -28,7 +28,7 @@ UI = {
         sm_h="Summary",
         sm_sheet="The study sheet", sm_cards="Unit by unit",
         open_step="Open the full step", toc="Contents", show_steps="Show all steps", cases="Cases", choose="Set up a run", progress="Your progress",
-        course="Course material", new="New case", st="Case statement and exhibits", t_single="single", t_multi="multiple", t_open="open",
+        course="Course material", new="New case", st="Case statement and exhibits", ax="Exhibits", t_single="single", t_multi="multiple", t_open="open",
         q="Q", sheet_badge="Study sheet", fin_toc="Final simulation",
         p_h="Exam cases: questions and model answers",
         p_lede=("The CODE final exam is a <b>business case</b> with reasoning questions on the course tools and a few theory questions. "
@@ -61,7 +61,7 @@ UI = {
         sm_h="Resumen",
         sm_sheet="La ficha de estudio", sm_cards="Unidad a unidad",
         open_step="Abrir el paso completo", toc="Índice", show_steps="Mostrar todos los pasos", cases="Casos", choose="Preparar una tanda", progress="Tu progreso",
-        course="Material del curso", new="Caso nuevo", st="Enunciado y anexos", t_single="una opción", t_multi="varias opciones", t_open="abierta",
+        course="Material del curso", new="Caso nuevo", st="Enunciado y anexos", ax="Anexos", t_single="una opción", t_multi="varias opciones", t_open="abierta",
         q="P", sheet_badge="Ficha de estudio", fin_toc="Simulacro final",
         p_h="Casos de examen: preguntas y respuestas modelo",
         p_lede=("El examen final de CODE es un <b>caso práctico</b> con preguntas de razonamiento sobre la asignatura y alguna pregunta teórica. "
@@ -539,11 +539,24 @@ def case_head(c):
     if c.get("source"):
         o.append('<p class="case-src">%s</p>' % c["source"])
     if c.get("context") or c.get("exhibits"):
-        o.append('<details class="case-st"%s><summary>%s</summary><div class="case-body">%s' % (
-            "" if c.get("closed") else " open", T("st"), paras(c.get("context"))))
-        for ex in c.get("exhibits", []):
-            o.append('<div class="case-ex"><h4>%s</h4>%s</div>' % (ex["title"], ex["html"]))
-        o.append("</div></details>")
+        d = c.get("doc")
+        if d:
+            # the statement laid out like the exam's PDF: running head, title, subtitle, numbered sections, then the exhibits
+            o.append('<details class="case-st"%s><summary>%s</summary><div class="case-doc"><div class="doc-run"><span>%s</span><span>%s</span></div>'
+                     '<h3 class="doc-t">%s</h3>%s%s' % (
+                         "" if c.get("closed") else " open", T("st"), d.get("run", ""), d.get("tag", ""), d["title"],
+                         '<p class="doc-sub">%s</p>' % d["sub"] if d.get("sub") else "", paras(c.get("context"))))
+            if c.get("exhibits"):
+                o.append('<h3 class="doc-ax">%s</h3>' % d.get("ax", T("ax")))
+            for ex in c.get("exhibits", []):
+                o.append('<div class="doc-ex"><h4>%s</h4>%s</div>' % (ex["title"], ex["html"]))
+            o.append("</div></details>")
+        else:
+            o.append('<details class="case-st"%s><summary>%s</summary><div class="case-body">%s' % (
+                "" if c.get("closed") else " open", T("st"), paras(c.get("context"))))
+            for ex in c.get("exhibits", []):
+                o.append('<div class="case-ex"><h4>%s</h4>%s</div>' % (ex["title"], ex["html"]))
+            o.append("</div></details>")
     o.append("</div>")
     return "".join(o)
 

@@ -779,3 +779,18 @@ li.wk-step .wk-f { display: block; width: fit-content; max-width: 100%; font: 60
 li.wk-step .calc { font: 13.5px/1.6 var(--font-mono); background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 8px 12px; margin: 6px 0; white-space: pre; overflow-x: auto; font-variant-ligatures: none; }
 li.wk-step p.wk-r { margin: 8px 0 4px; padding: 8px 12px; border-left: 4px solid var(--good); background: var(--good-soft); border-radius: 0 8px 8px 0; font-weight: 600; line-height: 1.5; }
 li.wk-step .tbl { margin: 6px 0; }
+/* the case statement laid out like the exam PDF: a white sheet with a running head, title, numbered sections and the exhibits */
+details.case-st .case-doc { max-width: 780px; margin: 14px auto 18px; padding: 34px 46px 30px; background: #fff; border: 1px solid #dfe3ea; box-shadow: 0 2px 10px rgba(20,30,50,.07); }
+.case-doc .doc-run { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 6px; margin-bottom: 22px; border-bottom: 1px solid #d5dae2; font: 500 12px var(--font-body); color: #6b7383; }
+.case-doc h3.doc-t { margin: 0 0 4px; font: 700 24px/1.25 var(--font-body); color: #111827; }
+.case-doc p.doc-sub { margin: 0 0 18px !important; font-size: 15px; color: #4b5563 !important; }
+.case-doc h4 { margin: 22px 0 8px; font: 700 16px var(--font-body); color: #111827; letter-spacing: 0; text-transform: none; }
+#cheat-quiz .test-head details.case-st .case-doc p { font-size: 15px; line-height: 1.6; text-align: justify; hyphens: auto; margin: 0 0 11px; }
+#cheat-quiz .test-head details.case-st .case-doc ol, #cheat-quiz .test-head details.case-st .case-doc ul { font-size: 15px; line-height: 1.55; margin: 0 0 11px; padding-left: 1.4em; }
+.case-doc h3.doc-ax { margin: 30px 0 4px; padding-top: 16px; border-top: 1px solid #d5dae2; font: 700 18px var(--font-body); color: #111827; }
+.case-doc .doc-ex h4 { font-size: 15px; margin: 16px 0 6px; }
+.case-doc .tbl table { font-size: 13.5px; border-collapse: collapse; width: 100%; }
+.case-doc .tbl th, .case-doc .tbl td { border: 1px solid #cfd5de; padding: 6px 8px; vertical-align: top; }
+.case-doc .tbl th { background: #f3f5f8; font-weight: 700; font-size: 12.5px; color: #374151; }
+.case-doc td.num, .case-doc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 700px) { details.case-st .case-doc { padding: 20px 16px; } .case-doc .doc-run { flex-direction: column; gap: 2px; } }

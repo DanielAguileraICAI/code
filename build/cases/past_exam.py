@@ -1,5 +1,5 @@
 """Last year's real final exam (2025-26): the Veritas case with its eight questions as set, each 12.5% of the grade.
-The case text is a published, copyrighted business-school case: the statement summarises its facts; model answers are written for this page."""
+The case text is a published, copyrighted business-school case: the statement is rewritten in the course format with its facts; model answers are written for this page."""
 from working import WORK, STEP
 
 
@@ -10,53 +10,137 @@ T = lambda rows, head, num=(): (
 
 VERITAS = dict(
     id="qz-c05", kind="course", order=0,
-    title="Veritas: an organic supermarket when everyone sells organic",
+    title="Veritas: organic for everyone",
     toc="Veritas (last year's final)",
     top=[3, 6, 8, 2, 4, 7],
     meta="Last year's real final exam, the whole course, 10 points, about 3 hours",
     card=dict(sector="Organic food retail", type="Real final exam 2025–26",
               brief="Spain's first organic supermarket chain and Europe's first B Corp supermarket made its first loss as every grocer began selling organic and greenwashing spread.",
               ask="How can Veritas stay different, and what plan should it follow for 2026–2029?"),
+    doc=dict(run="Creación, Organización y Dirección de Empresas, 2026-2027", tag="Veritas case, final exam 2025-26",
+             title="Veritas: organic for everyone", sub="Case on competitive strategy, purpose and positive impact"),
     source="Last year's real final exam (2025–26): the eight questions as set, each worth 12.5% of the grade (1.25 points out of 10). The case "
-           "itself is a published business-school case and is not reproduced: the statement below summarises its facts in our own words. The "
-           "exam asks about 2025, while the case ends in 2022; the answers use the case's figures and say so where they assume.",
+           "is a published business-school case; the statement below is rewritten in the course format, in our own words, with the case's facts "
+           "and figures. The exam asks about 2025, while the case ends in 2022; the answers use the case's figures and say so where they assume.",
     context=[
-        "<p><b>1. The company.</b> Veritas is a Spanish chain of organic supermarkets founded in Barcelona in 2002 by the families of its founder "
-        "and CEO, Silvio Elías, and of the Borges oil group, with other partners. The founder had met organic food as a buyer at a Dutch "
-        "supermarket chain. The aim was to make organic shopping normal: a specialised supermarket chain, which did not exist in Spain, with enough "
-        "volume to cut the price gap that kept customers away (a gap blamed on inefficient logistics, too many intermediaries and wide margins).</p>",
-        "<p>The first seven stores (2002–03) sold themselves as “organic products” and only attracted committed believers who bought now and then. "
-        "Veritas repositioned to <b>healthy, “real” food for everyone</b>, turned store staff into educators and talked to customers through "
-        "workshops, a magazine, newsletters and social media. Sales grew 15–25% a year from 2005; it made profits from 2009 and opened about three "
-        "stores a year at €300,000–500,000 each. The price premium over conventional food fell from 50–100% to about 20%.</p>",
-        "<p><b>2. The business in 2020.</b> Group sales of <b>€106m</b> (+8%), a 9.5% share of specialised organic retail in Spain (24.8% in "
-        "Catalonia), 77 stores, an online channel that grew over 200% in 2020, 770 employees and more than 6,000 certified organic references, "
-        "550 of them under its own brand. Everything it sells is organic. In <b>2021 it closed with a loss</b>, the first in a long time.</p>",
-        "<p><b>3. The market.</b> Organic food was only 2.5% of food spending in Spain against 12.1% in Denmark, 11.3% in Austria and 6.4% in "
-        "Germany (Exhibit 1). In a 2021 survey, 29% of European consumers would not pay more for organic food and only 14% would pay over 10% "
-        "more. Health, avoiding pesticides, the environment, animal welfare and taste were the reasons to buy. Generalist grocers moved in: "
-        "Carrefour with over 2,000 organic products, online organic shops and organic stores since 2017; Eroski with 1,600 references (6% own "
-        "brand); Aldi's organic brand in 21% of its tickets; Lidl, Dia and others with 15% or more of the basic basket certified. Specialists "
-        "multiplied too (Naturitas, Herbolario Navarro, Planeta Huerto and others). In 2022 a Catalan farmers' union accused a regional chain "
-        "with few organic products of presenting itself as an organic supermarket: unfair competition that also pushed farm-gate prices down.</p>",
-        "<p>Veritas's head of communication, marketing and impact summed up the problem: organic is now attractive, but customers do not look "
-        "behind the label, and a chain that prints “bio” on its bags may sell a hundred organic products out of ten thousand. Management "
-        "admitted that if its strategy rests on an organic product and a price, a large chain could copy it tomorrow.</p>",
-        "<p><b>4. Impact.</b> In 2016 Veritas became the first supermarket chain in Europe certified as a <b>B Corp</b>, with 80.3 points "
-        "(the threshold is 80, the maximum 200); it reached 96.8 in 2018 and 97.6 in 2020, against 50.9 for an ordinary company (Exhibit 2). "
-        "Its impact business model is the reduction of toxins: it sells only organic products. Recertification, now every three years, was due "
-        "in 2023, and B Lab updates its assessment regularly. Some initiatives:</p>",
-        "<ul><li><b>Suppliers</b>: 530 national suppliers (88%), farmers and distributors of every size; a good-practice manual to move them "
-        "towards regenerative farming; a requirement for BPA-free packaging that made some suppliers discover the substance in theirs.</li>"
-        "<li><b>Waste</b>: first-grade organic waste it still pays to have collected (“a gold mine”); Segunda Vida beer brewed from unsold bread; "
-        "donations of food close to its date, limited by what local charities can absorb; a central kitchen that turns bruised produce into "
-        "jams and sauces with at least 70% recovered raw material.</li>"
-        "<li><b>Packaging</b>: returnable glass water bottles with an 80% return rate but a heavy logistics cost; an earlier returnable wine "
-        "bottle scheme reached 15% returns and was dropped because washing in a distant plant made each bottle dearer than a new one.</li>"
-        "<li><b>Energy</b>: 100% renewable electricity, emissions 46% below 2015 despite 42 more stores, refrigerant gases changed (−60%).</li></ul>",
-        "<p><b>5. The dilemma.</b> Organic no longer differentiates by itself. Can Veritas link its purpose and impact to the differentiation it "
-        "needs, what tensions arise between the two, will customers understand the effort, and can a certification like B Corp protect it "
-        "against greenwashing?</p>",
+        "<h4>1. Veritas: organic for everyone</h4>",
+        "<p>At the start of 2022 Silvio Elías, founder and chief executive of Veritas, had a result on his desk that the company had not seen for "
+        "many years: the chain of organic supermarkets had closed 2021 with a loss. Organic food, the idea on which Elías had built the business twenty years "
+        "earlier, was no longer something only Veritas offered: every large grocer in Spain had organic shelves, and more shops called themselves "
+        "green without much to back it up. On top of that, Veritas had to "
+        "renew its B Corp certification in 2023, and each renewal had so far meant aiming for a higher score.</p>",
+        "<p>Elías had met organic food almost by chance. After a business degree at the end of the 1990s he spent two years in the purchasing "
+        "department of Albert Heijn, the Dutch supermarket chain with 27% of its home market, where a new category was being created: products "
+        "grown with natural rather than synthetic fertilisers, free of chemical residues and increasingly asked for by shoppers. Back in Barcelona "
+        "in 1999 he joined the commercial department of Caprabo, helped launch its online shop and convinced the fruit and vegetable buyer to list "
+        "some certified organic products in a few stores. They sold well.</p>",
+        "<p>In 2002 the Elías family and the Pont family, owners of the Borges oil group, founded Veritas with a few other partners. They brought "
+        "capital and experience in food retail, and one objective: to make buying organic food normal. Elías's diagnosis was that organic products "
+        "were scattered, hard to find and mixed in small shops with diet products, and that their prices were far higher than their real extra "
+        "cost justified, because logistics were inefficient, there were too many intermediaries and margins were excessive. The answer was a "
+        "chain of specialised organic supermarkets, a format that did not yet exist in Spain, with enough volume to bring prices down.</p>",
+        "<p>The first seven stores, opened in 2002 and 2003, carried a sign reading “Veritas, organic products”. The founders wanted to do everything "
+        "at once: build the range, lower prices, make shopping easy and teach people what organic meant. It did not work as hoped. Shoppers either "
+        "already knew what organic food was or thought of it as something strange and “hippy”, and stayed outside. Veritas captured only the "
+        "believers, who, as board member Xavier Pont recalled, bought a few items now and then rather than doing their weekly shop there.</p>",
+        "<p>The company changed course. Instead of the word organic it put <b>healthy food for everyone</b> at the centre, built around the idea of "
+        "real food and the values behind it: health, taste, proximity, biodiversity, the environment and conscious, responsible consumption. The logo "
+        "became “Veritas: real food”. From 2005 sales grew between 15% and 25% a "
+        "year; from 2009 the company made profits and sped up to about three new stores a year, at an average investment of €300,000 to €500,000 "
+        "per store.</p>",
+        "<p>Pont attributed the turnaround to two factors. One was price: the premium over conventional food, at first "
+        "between 50% and 100%, fell to around 20%, and interest grew. Another was education. Veritas redesigned its stores, turned shop staff into "
+        "educators and talked to customers through every channel it had: suggestion boxes, cooking and consumption workshops, the Veritas magazine, "
+        "social media, emails and a weekly newsletter.</p>",
+        "<p><b>The business in 2020.</b> The group closed 2020 with revenue of <b>€106 million</b>, 8% more than in 2019, and led the specialised "
+        "organic retail channel in Spain with a 9.5% share, rising to 24.8% in Catalonia, its home region. It had 77 stores and an online channel "
+        "whose sales had grown by more than 200% on 2019, and employed 770 people. It sold more than 6,000 certified organic references, over 550 of "
+        "them under the Veritas brand; everything on its shelves was organic. Its stated purpose was to raise the life expectancy and quality of life "
+        "of people and the planet through organic food and a sustainable way of living, and impact was one of its five declared values, together "
+        "with leadership, passion, honesty and kindness.</p>",
+        "<h4>2. A market where everyone sells organic</h4>",
+        "<p>Organic food still had a small place in Spanish shopping baskets. In 2020 it accounted for 2.5% of food spending in Spain, the same as "
+        "in Ireland, against 12.1% in Denmark, 11.3% in Austria, 10.8% in Switzerland, 6.5% in France, 6.4% in Germany and 3.5% in Italy. Measured "
+        "in money, Spanish organic retail sales were €2,528 million, a fraction of Germany's or France's (Exhibit 1). For Veritas and every other "
+        "retailer of organic food, the room to grow looked very large.</p>",
+        "<p>How much shoppers would pay for it was another matter. In a 2021 survey of European consumers, 29% said they would pay nothing extra for "
+        "organic food, 35% would accept only a small premium, 22% would pay up to 10% more and 14% would pay more than 10% more. In Spain the main "
+        "reasons to buy organic were health, avoiding pesticides, the environment, animal welfare and, last, taste.</p>",
+        "<p><b>The generalists.</b> The large grocery chains saw the demand and moved in. Alcampo, El Corte Inglés, Carrefour and Eroski were the four "
+        "big chains with organic ranges. Carrefour claimed more than 2,000 organic products, had online organic shops, opened its first organic store "
+        "in 2017 and planned more. Eroski launched two organic brands in 2020, one for packaged food and one for fresh products, and reached 1,600 "
+        "organic references by the end of 2022, only 6% of them own brand. Gadis, Condis, Consum, Aldi, Caprabo and BM offered certified organic "
+        "versions of 25% or more of the basic shopping basket. Aldi reported that 21% of its tickets "
+        "included at least one product of its organic brand, three or four on average. MAS, Lidl and Dia reached at least 15%.</p>",
+        "<p><b>The specialists.</b> Specialised organic chains multiplied as well: Espacio Orgánico, Naturitas, Herbolario Navarro, Planeta Huerto "
+        "and Biosano, among others. Early in 2022 a Catalan regional chain that carried a limited selection of organic products found itself at "
+        "the centre of a controversy for presenting itself as an organic supermarket. The Catalan farmers' union complained that this was unfair "
+        "competition against retailers who certified their whole activity, and that it also pushed down the prices paid to organic farmers.</p>",
+        T([
+            ["Organic share of what is sold", "100% of the range", "A range inside a conventional store: 15% to 25% or more of the basic basket", "Mostly organic"],
+            ["Organic references", "More than 6,000, over 550 own brand", "Carrefour more than 2,000; Eroski 1,600 (6% own brand)", "Not given in the case"],
+            ["Format", "77 supermarkets and an online shop", "Hypermarkets, supermarkets and discounters; a few organic stores (Carrefour since 2017); online organic shops", "Smaller chains, herbalist shops and online stores"],
+            ["How organic is presented", "Real, healthy food for everyone; staff as educators", "One more label or line in the store (“bio” brands)", "Specialist offer for committed buyers"],
+            ["Main asset", "Twenty years as pioneer, trust, B Corp since 2016", "Store traffic, scale and buying power", "Closeness to the committed buyer"],
+        ], ["", "Veritas", "General supermarkets", "Other specialists"]),
+        "<p>Sophie Pagnon, Veritas's director of communication, marketing and impact, saw this as one of the company's main problems. Fifteen years "
+        "earlier the hard part had been explaining organic food, which many took for tasteless diet food for odd people. That battle had been "
+        "won; organic was now fashionable. What had not been won was a shopper mature enough to look "
+        "behind the message. A chain could print “bio” on its bags and sell a hundred organic references out of ten thousand, and many customers "
+        "would assume the whole store was the same. Management was blunt about the consequence: Veritas's offer was entirely organic, but if its "
+        "strategy rested on an organic product and a price and nothing more, Carrefour or anyone else could copy it tomorrow.</p>",
+        "<p>Veritas believed that, over time, consumers would learn to tell genuinely organic food from food that was organic mainly in its "
+        "marketing. The difference mattered for health (scientists pointed to a higher nutrient content) and for the soil, biodiversity and "
+        "water, a resource under severe strain as the climate changes. It also had a social side: many organic growers worked small farms and "
+        "were involved in their local communities.</p>",
+        "<h4>3. Measuring and managing impact</h4>",
+        "<p>In 2016 Veritas became the first supermarket chain in Europe to be certified as a <b>B Corp</b>. For Elías the step confirmed what the "
+        "company had stood for since 2002. The B Impact Assessment asks each company first to define its impact business model, the way it is designed to "
+        "create a specific benefit for one of its stakeholders. Veritas's model sat in the environment area: <b>toxin reduction</b>, because it sold "
+        "only organic products. Purpose and business had been aligned from the start, yet the first assessment gave Veritas 80.3 points, only three "
+        "tenths above the threshold of 80, on a scale whose maximum is 200.</p>",
+        "<p>The assessment covers five impact areas (governance, workers, community, environment and customers), each divided into impact topics; "
+        "some topics concern day-to-day operations and others the business model. Veritas reached 96.8 points in 2018, 16.5 more than in its first "
+        "assessment, a sign that it wanted to improve and not only to keep the seal. In 2020, recertified for the third time, it scored 97.6, against "
+        "an average of 50.9 for conventional companies that take the assessment (Exhibit 2). The progress was not linear, because B Lab revises the "
+        "tool regularly to raise its standards; by 2023 it was in its sixth version. Recertification, once every two years, now took place every "
+        "three, and the next was due in 2023.</p>",
+        "<p>Pagnon saw the assessment as a useful roadmap, but one that ran in parallel to the company's own goals; pursuing impact out of "
+        "conviction meant overcoming many barriers, including making customers aware of it. For a retailer the effort is larger than for, say, a service firm: a business that moves "
+        "consumer goods carries environmental consequences built into its distribution model, so it has to work harder on the operational topics of "
+        "the assessment. Four of them stood out.</p>",
+        "<p><b>Suppliers.</b> Veritas worked with 530 Spanish suppliers, 88% of the total, from small farmers to distributors. Being organic was the "
+        "one condition none could skip, but there was plenty of room to go further. The company was writing a good-practice manual to encourage, for "
+        "example, a grower whose tomatoes were already organic to adopt regenerative practices that also rebuild the health of the soil and the "
+        "ecosystem. The work required visits and practical advice; spread across 530 suppliers, it multiplied the company's own impact. When Veritas demanded packaging free of bisphenol A, some discovered that their packaging contained it.</p>",
+        "<p><b>Waste.</b> The organic waste of its production centres was of first quality and made excellent compost, yet Veritas still paid to have it collected; Pagnon called it a gold mine and saw traceability and "
+        "volume as the keys to turning it into income. A circular project already working was Segunda Vida, a beer brewed from the unsold bread of "
+        "20 stores: 100 kilos of bread make 900 litres of beer; in 2021 the company turned 150 kilos of bread into beer, and it sold 477,172 units "
+        "over 2020 and 2021. Food close to its date was donated, but each charity could only absorb so much, and some collected only once a week, so Veritas "
+        "combined several near each store, testing each solution in a few stores before extending it. Bruised but sound fruit and vegetables went back to the central kitchen to become compotes "
+        "or tomato sauce, labelled with their share of recovered raw material, at least 70%; volumes were too small to sell them all year.</p>",
+        "<p><b>Packaging.</b> Returnable glass water bottles had reached an 80% return rate, a result the company found excellent, but to build the "
+        "habit it had to reward customers and keep the returnable product cheaper than the disposable one, and the logistics cost was enormous, so "
+        "the scheme cut margins. An earlier scheme for returnable wine bottles, about five years before, reached a 15% return rate, but the only plant able to wash "
+        "and sterilise them was in Alicante: collecting them store by store, washing them there and sending them back to each winery made a washed "
+        "bottle much dearer than a new one, and the project was dropped.</p>",
+        "<p><b>Energy.</b> Fresh produce is essential to a supermarket, and refrigeration has a climate cost. All the energy used in the group's "
+        "premises came from renewable sources. According to the 2020 integrated report, emissions were 46% lower than in 2015 even though the "
+        "chain had 42 more stores. Replacing the refrigerant gases in its fridges had already cut the related emissions by 60%.</p>",
+        "<h4>4. The decision</h4>",
+        "<p>In the first weeks of 2022 Elías had to set the course for the coming years. The positions around him pulled in different directions. Pagnon argued that impact was what made Veritas genuinely different, but admitted that customers did not look behind the label and that "
+        "projects such as returnable packaging cost money. Xavier Pont's reading of the past pointed elsewhere: the company had become profitable when "
+        "volume grew and the price gap narrowed, and the 2021 loss made margins urgent. And management itself warned that an offer made of organic products at a price "
+        "was exactly what the generalists could copy. Elías has to bring to his board an answer to three questions:</p>",
+        "<ol><li>How Veritas will differentiate itself now that being 100% organic is no longer enough, and how it will defend its position against "
+        "both the generalists and the other specialists.</li>"
+        "<li>In which impact areas and topics it should advance before the 2023 recertification that would also set it apart from its competitors, "
+        "and which tensions between impact and profitability it must manage.</li>"
+        "<li>How it will explain its effort to customers, and whether a certification such as B Corp can really help it against those who practise "
+        "greenwashing.</li></ol>",
+        "<p>Elías does not want only a higher score. He wants to use the recertification to learn and improve across the company, and to explain "
+        "to customers what it means, for them and for the planet, to shop in a supermarket that is organic in everything it sells. Whether they "
+        "will understand is the open question.</p>",
     ],
     exhibits=[
         dict(title="Exhibit 1. Organic food in Europe, 2020", html=T([
@@ -65,18 +149,20 @@ VERITAS = dict(
             ["Italy", "3,872", "60.4", "64", "3.5%"],
             ["Spain", "2,528", "46.7", "54", "2.5%"],
         ], ["Country", "Organic retail sales (€m)", "Population (m)", "Per inhabitant (€)", "Organic share of food spending"], num=(1, 2, 3, 4)) +
-            "<p>Per-inhabitant spending recomputed from the first two columns (sales ÷ population). Other shares: Denmark 12.1%, Austria 11.3%, "
-            "Switzerland 10.8%, Ireland 2.5%.</p>"),
+            "<p>The four largest EU markets. Per-inhabitant spending recomputed from the first two columns (sales ÷ population). Other shares of "
+            "food spending: Denmark 12.1%, Austria 11.3%, Switzerland 10.8%, Ireland 2.5%. Willingness to pay more for organic food (European "
+            "consumers, 2021): nothing extra 29%, a small premium 35%, up to 10% more 22%, over 10% more 14%.</p>"),
         dict(title="Exhibit 2. Veritas's B Impact Assessment, 2020 (points)", html=T([
-            ["Governance", "16.1", "mission locked 10.0, ethics and transparency 5.2"],
-            ["Workers", "19.2", "health, wellness and safety 8.4, engagement 3.2"],
-            ["Community", "20.2", "economic impact 6.6, supply chain 5.3"],
+            ["Governance", "16.1", "mission locked 10.0, ethics and transparency 5.2, mission and engagement 0.9"],
+            ["Workers", "19.2", "health, wellness and safety 8.4, engagement and satisfaction 3.2, career development 2.0, financial security 1.9"],
+            ["Community", "20.2", "economic impact 6.6, supply chain management 5.3, civic engagement and giving 3.2, diversity, equity and inclusion 2.9"],
             ["Customers", "2.8", "customer stewardship only"],
-            ["Environment", "39.0", "toxin reduction (impact business model) 13.5, air and climate 10.7, water 1.0"],
-            ["Overall", "97.6", "ordinary company 50.9; certification threshold 80; maximum 200"],
-        ], ["Impact area", "Score", "Detail"], num=(1,))),
+            ["Environment", "39.0", "toxin reduction (impact business model) 13.5, air and climate 10.7, environmental management 6.6, land and life 6.6, water 1.0"],
+            ["Overall", "97.6", "average conventional company 50.9; certification threshold 80; maximum 200"],
+        ], ["Impact area", "Score", "Detail"], num=(1,)) +
+            "<p>Scores as published by B Lab. Earlier assessments: 80.3 points in 2016 and 96.8 in 2018.</p>"),
         dict(title="Exhibit 3. Key dates", html=T([
-            ["2002–03", "Founded; seven stores selling “organic products”"],
+            ["2002–03", "Veritas founded by the Elías and Pont families; seven stores selling “organic products”"],
             ["2005–2020", "Repositioned to real food for everyone; sales +15–25% a year"],
             ["2009", "First profits; about three openings a year"],
             ["2016", "First European supermarket chain certified B Corp (80.3 points)"],
@@ -84,6 +170,13 @@ VERITAS = dict(
             ["2021", "First loss in a long time"],
             ["2023", "B Corp recertification due"],
         ], ["Year", "Event"])),
+        dict(title="Exhibit 4. Impact initiatives in figures", html=T([
+            ["Energy", "100% renewable; emissions −46% against 2015 with 42 more stores", "Refrigerant gases replaced (−60% of their emissions); cleaner delivery routes"],
+            ["Segunda Vida beer", "Bread from 20 stores; 100 kg of bread for 900 litres; 477,172 units sold in 2020–21", "Turns a waste into a product"],
+            ["Central kitchen products", "At least 70% recovered raw material", "Small volumes, not on sale all year"],
+            ["Returnable water bottles", "80% return rate", "Customer reward and a very high logistics cost: lower margin"],
+            ["Returnable wine bottles (dropped)", "About 15% return rate", "Washing plant in Alicante; a washed bottle cost more than a new one"],
+        ], ["Initiative", "Figure", "Effect and cost"])),
     ],
     questions=[
         # ---------------------------------------------------------------- 1
